@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm namespace.
 
 /// <summary>
 /// Objective-sense symmetric tournament selection with sampling with replacement.
@@ -18,7 +18,7 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
         if (tournamentSize < 2) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(tournamentSize)); // Stop this path and report the exception instead of returning a partial result.
 
-        TournamentSize = tournamentSize;
+        TournamentSize = tournamentSize; // Set the tournament size for later work on this path.
     } // Complete TournamentGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Number of competitors compared in a tournament.</summary>
@@ -47,7 +47,7 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
         int bestIndex = // Keep the best index available while comparing subsequent candidates.
             random.NextInt32(population.Count); // Draw an integer from the current random source.
 
-        for (int draw = 1;
+        for (int draw = 1; // Process the indexed range using draw to select the current entry.
              draw < TournamentSize; // Keep this pass within the range ending at TournamentSize.
              draw++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the draw index.
@@ -55,10 +55,10 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
                 random.NextInt32(population.Count); // Draw an integer from the current random source.
 
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
-                    population[challengerIndex].Objective,
-                    population[bestIndex].Objective))
+                    population[challengerIndex].Objective, // Read the objective value for IsBetter.
+                    population[bestIndex].Objective)) // Read the objective value for IsBetter.
             { // Enter the replacement path only for a better objective under the configured sense.
-                bestIndex =
+                bestIndex = // Set the best index for later work on this path.
                     challengerIndex;
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing draw.

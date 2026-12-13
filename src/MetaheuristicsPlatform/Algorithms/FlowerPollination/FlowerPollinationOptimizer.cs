@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.FlowerPollination;
+namespace MetaheuristicsPlatform.Algorithms.FlowerPollination; // Keep the following types in the MetaheuristicsPlatform.Algorithms.FlowerPollination namespace.
 
 /// <summary>Implements Flower Pollination Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization mixing global Levy pollination and local flower constancy</remarks>
@@ -21,7 +21,7 @@ public sealed class FlowerPollinationOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.FlowerPollinationAlgorithm,
+            Id = MetaheuristicAlgorithmIds.FlowerPollinationAlgorithm, // Set the id for later work on this path.
             Name = "Flower Pollination Algorithm", // Set the constructed object's name before using it.
             Acronym = "FPA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -65,17 +65,17 @@ public sealed class FlowerPollinationOptimizer :
                 "FPA requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
 
         IBoundedContinuousSearchSpace searchSpace =
-            continuousProblem.SearchSpace;
+            continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
         int dimension =
-            searchSpace.Dimension;
+            searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "FPA requires a positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         int n =
-            parameters.PopulationSize;
+            parameters.PopulationSize; // Read the current population size into the local n.
 
         double[][] flowers =
             new double[n][]; // Reserve the ordered storage for flowers before its entries are used.
@@ -88,7 +88,7 @@ public sealed class FlowerPollinationOptimizer :
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -99,7 +99,7 @@ public sealed class FlowerPollinationOptimizer :
         var state =
             new FlowerPollinationState( // Construct the value used for the current algorithm state before invoking its consumers.
                 0, // Supply this fixed value at argument 1 of FlowerPollinationState.
-                FlowerPollinationPhase.Initialization,
+                FlowerPollinationPhase.Initialization, // Read the initialization value for FlowerPollinationState.
                 n, // Carry the computed n into FlowerPollinationState.
                 0, // Supply this fixed value at argument 4 of FlowerPollinationState.
                 0, // Supply this fixed value at argument 5 of FlowerPollinationState.
@@ -149,8 +149,8 @@ public sealed class FlowerPollinationOptimizer :
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new FlowerPollinationState(
-                    iteration - 1,
-                    FlowerPollinationPhase.Search,
+                    iteration - 1, // Pass the difference of these values to FlowerPollinationState.
+                    FlowerPollinationPhase.Search, // Read the search value for FlowerPollinationState.
                     n, // Carry the computed n into FlowerPollinationState.
                     globalCount, // Use the current global count for FlowerPollinationState.
                     localCount, // Use the current local count for FlowerPollinationState.
@@ -219,7 +219,7 @@ public sealed class FlowerPollinationOptimizer :
 
                 RequireFinite(candidateObjective);
 
-                if (problem.Sense.IsBetter(
+                if (problem.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                         candidateObjective, // Pass the proposed candidate objective to IsBetter.
                         objectives[i])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
                 { // Enter the replacement path only for a better objective under the configured sense.
@@ -247,14 +247,14 @@ public sealed class FlowerPollinationOptimizer :
             } // Finish the current indexed update before advancing i.
 
             bestIndex = // Refresh the best index before downstream comparisons or updates.
-                BestIndex(
+                BestIndex( // Use the result of BestIndex to refresh the best index.
                     objectives, // Pass the objective coordinates to BestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new FlowerPollinationState(
                     iteration, // Capture the current iteration index in the state snapshot.
-                    FlowerPollinationPhase.CompletedIteration,
+                    FlowerPollinationPhase.CompletedIteration, // Read the completed iteration value for FlowerPollinationState.
                     n, // Carry the computed n into FlowerPollinationState.
                     globalCount, // Use the current global count for FlowerPollinationState.
                     localCount, // Use the current local count for FlowerPollinationState.
@@ -273,8 +273,8 @@ public sealed class FlowerPollinationOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumFlowerPollinationIterations",
-                "The configured FPA iteration limit was reached."),
+                "MaximumFlowerPollinationIterations", // Supply the literal text used by Stop on this path.
+                "The configured FPA iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -286,17 +286,17 @@ public sealed class FlowerPollinationOptimizer :
             StandardNormal(random); // Use this value as a factor in the product.
 
         double v =
-            StandardNormal(random);
+            StandardNormal(random); // Use the result of StandardNormal as the v for subsequent work.
 
         double denominator =
             Math.Pow( // Apply the specified exponent to the supplied base.
                 Math.Abs(v), // Use the magnitude so the sign does not affect this quantity.
-                2.0 / 3.0);
+                2.0 / 3.0); // Use the normalized result as input 2 to Pow.
 
         if (denominator < 1e-15) // Enter this case when the value reaches the lower side of the comparison boundary.
-            denominator = 1e-15;
+            denominator = 1e-15; // Set the denominator for later work on this path.
 
-        return u / denominator;
+        return u / denominator; // Return the computed value without retaining local intermediate state.
     } // End LevyStep after resolving its result or failure path.
 
     private static double StandardNormal(
@@ -310,11 +310,11 @@ public sealed class FlowerPollinationOptimizer :
         double u2 =
             random.NextDouble(); // Draw the stochastic input from the current random source.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             Math.Sqrt( // Take the square root of the expression assembled below.
-                -2.0 * Math.Log(u1)) *
+                -2.0 * Math.Log(u1)) * // Use the scaled result as input 1 to Sqrt.
             Math.Cos( // Use this value as a factor in the product.
-                2.0 * Math.PI * u2);
+                2.0 * Math.PI * u2); // Use the scaled result as input 1 to Cos.
     } // End StandardNormal after resolving its result or failure path.
 
     private static int BestIndex(
@@ -323,7 +323,7 @@ public sealed class FlowerPollinationOptimizer :
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
 
-        for (int i = 1; i < values.Length; i++)
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                     values[i], // Interpret the indexed entry from the coordinate values in the comparison without recomputing it.

@@ -1,10 +1,10 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Matheuristics;
+using MetaheuristicsPlatform.Matheuristics; // Bring the MetaheuristicsPlatform.Matheuristics contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump namespace.
 
 /// <summary>Implements Improved Feasibility Pump for the platform.</summary>
 /// <remarks>Catalog applicability: MIP feasibility search where objective quality matters in addition to attaining integrality.</remarks>
@@ -15,15 +15,15 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.ImprovedFeasibilityPump,
+            Id = MetaheuristicAlgorithmIds.ImprovedFeasibilityPump, // Set the id for later work on this path.
             Name = "Improved Feasibility Pump", // Set the constructed object's name before using it.
             Acronym = "IFP", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.Hybrid |
+                MetaheuristicMechanism.Hybrid | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -69,8 +69,8 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
 
         MatheuristicSolveResult relaxationResult =
             ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
-                domain,
-                new ExactRepairRequest(),
+                domain, // Supply domain as input 1 to SolveRelaxation.
+                new ExactRepairRequest(), // Construct the value consumed as input 2 to SolveRelaxation.
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
@@ -86,13 +86,13 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         { // Perform one pass while the loop condition still permits progress.
             MatheuristicPoint rounded =
                 ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
-                    domain,
-                    relaxation);
+                    domain, // Supply domain as input 1 to RoundRelaxation.
+                    relaxation); // Supply relaxation as input 2 to RoundRelaxation.
 
             if (rounded.IsIntegerFeasible)
             { // Keep the work that depends on this condition within the guarded path.
-                if (ExactRepairToolkit.Better(
-                        rounded,
+                if (ExactRepairToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
+                        rounded, // Supply rounded as input 1 to Better.
                         best, // Pass the best solution retained so far to Better.
                         domain.Sense)) // Pass the configured optimization direction to Better.
                     best = rounded; // Update the best solution retained so far for the current search step.
@@ -109,16 +109,16 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
             relaxationResult = // Replace the relaxation result with the value returned by SolveRelaxation.
-                ExactRepairToolkit.SolveRelaxation(
-                    domain,
-                    request,
+                ExactRepairToolkit.SolveRelaxation( // Use the result of SolveRelaxation to refresh the relaxation result.
+                    domain, // Supply domain as input 1 to SolveRelaxation.
+                    request, // Supply request as input 2 to SolveRelaxation.
                     cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                     ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
             trace.Add("improved-feasibility-pump-weighted-projection");
 
-            relaxation =
-                relaxationResult.HasSolution
+            relaxation = // Set the relaxation for later work on this path.
+                relaxationResult.HasSolution // Select the next relaxation through the condition below.
                     ? relaxationResult.Point // Use this value when the preceding condition holds.
                     : null; // Use this alternative when the preceding condition fails.
 
@@ -127,9 +127,9 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
-            trace,
-            exactSolves,
-            relaxationSolves,
+            trace, // Supply trace as input 2 to Result.
+            exactSolves, // Supply exactSolves as input 3 to Result.
+            relaxationSolves, // Supply relaxationSolves as input 4 to Result.
             iteration, // Pass the current iteration index to Result.
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.

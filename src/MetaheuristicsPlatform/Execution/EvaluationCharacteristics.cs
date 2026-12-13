@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Execution;
+namespace MetaheuristicsPlatform.Execution; // Keep the following types in the MetaheuristicsPlatform.Execution namespace.
 
 /// <summary>
 /// Execution-relevant properties of a problem's candidate evaluation.

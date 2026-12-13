@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation;
+namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the MetaheuristicsPlatform.Evaluation namespace.
 
 /// <summary>
 /// Projects an improved phenotype back into the metaheuristic candidate/encoding.

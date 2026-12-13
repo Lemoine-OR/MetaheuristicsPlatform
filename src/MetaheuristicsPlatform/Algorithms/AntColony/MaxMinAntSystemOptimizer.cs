@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.AntColony;
+namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>
 /// Generic MAX-MIN Ant System of Stutzle and Hoos (2000).
@@ -15,8 +15,8 @@ public sealed class MaxMinAntSystemOptimizer<
     TPheromoneKey,
     TEnumerator> :
     IMetaheuristic<TSolution, MaxMinAntSystemParameters>
-    where TPheromoneKey : notnull
-    where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent>
+    where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
+    where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for MaxMinAntSystemOptimizer within this type.
     private readonly AntSystemConstructionEngine<
         TSolution,TComponent,TPheromoneKey,TEnumerator> _construction;
@@ -34,31 +34,31 @@ public sealed class MaxMinAntSystemOptimizer<
         IAntSystemDepositPolicy<TSolution> depositPolicy, // Policy that computes pheromone deposits.
         IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null) // Optional equality comparer for pheromone keys.
     { // Establish the initial state of MaxMinAntSystemOptimizer.
-        _construction =
+        _construction = // Set the construction for later work on this path.
             new AntSystemConstructionEngine<
                 TSolution,TComponent,TPheromoneKey,TEnumerator>(
                 constructionModel ??
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
-        _depositPolicy =
-            depositPolicy ??
+        _depositPolicy = // Set the deposit policy for later work on this path.
+            depositPolicy ?? // Compute the next deposit policy from the following expression.
             throw new ArgumentNullException(nameof(depositPolicy)); // Supply the fallback when the preferred value is unavailable.
 
-        _pheromoneKeyComparer = pheromoneKeyComparer;
+        _pheromoneKeyComparer = pheromoneKeyComparer; // Set the pheromone key comparer for later work on this path.
     } // Complete MaxMinAntSystemOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.MaxMinAntSystem,
+        Id = MetaheuristicAlgorithmIds.MaxMinAntSystem, // Set the id for later work on this path.
         Name = "MAX-MIN Ant System - Stutzle-Hoos", // Set the constructed object's name before using it.
         Acronym = "MMAS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = // Group the implementation under the scientific families listed below.
-            MetaheuristicFamily.SwarmIntelligence |
+            MetaheuristicFamily.SwarmIntelligence | // Compute the next families from the following expression.
             MetaheuristicFamily.Constructive, // Include this flag alongside the other capabilities described by the mask.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-            MetaheuristicMechanism.Swarm |
+            MetaheuristicMechanism.Swarm | // Compute the next mechanisms from the following expression.
             MetaheuristicMechanism.Constructive | // Include this flag alongside the other capabilities described by the mask.
             MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
             MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
@@ -103,7 +103,7 @@ public sealed class MaxMinAntSystemOptimizer<
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>( // Construct the value used for the context carrying run state and services before invoking its consumers.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
                 problem, // Pass the problem definition to OptimizationContext<TSolution>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -115,7 +115,7 @@ public sealed class MaxMinAntSystemOptimizer<
             new AntSystemPheromoneMemory<TPheromoneKey>( // Construct the value used for pheromones before invoking its consumers.
                 parameters.InitialPheromone, // Use the configured initial pheromone for this operation.
                 parameters.EvaporationRate, // Use the configured evaporation rate for this operation.
-                _pheromoneKeyComparer,
+                _pheromoneKeyComparer, // Supply _pheromoneKeyComparer as input 3 to AntSystemPheromoneMemory<TPheromoneKey>.
                 parameters.MinimumPheromone, // Use the configured minimum pheromone for this operation.
                 parameters.MaximumPheromone); // Use the configured maximum pheromone for this operation.
 
@@ -146,13 +146,13 @@ public sealed class MaxMinAntSystemOptimizer<
             bool hasIterationBest = false;
             bool improvedThisIteration = false;
 
-            for (int ant = 0; ant < parameters.AntCount; ant++)
+            for (int ant = 0; ant < parameters.AntCount; ant++) // Process the indexed range using ant to select the current entry.
             { // Process the current item selected by the ant index.
                 AntColonyConstructionResult<TSolution,TPheromoneKey> construction =
                     _construction.Construct( // Compute construction from the inputs supplied in the following call.
                         problem, // Pass the problem definition to Construct.
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                        pheromones,
+                        pheromones, // Supply pheromones as input 3 to Construct.
                         parameters.Alpha, // Use the configured alpha for this operation.
                         parameters.Beta, // Use the configured beta for this operation.
                         parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
@@ -163,37 +163,37 @@ public sealed class MaxMinAntSystemOptimizer<
                 transitionEvaluations += construction.TransitionEvaluations; // Accumulate this contribution in the transition evaluations.
 
                 state = new AdvancedAntColonyState( // Update the current algorithm state for the current search step.
-                    iteration - 1,
+                    iteration - 1, // Pass the difference of these values to AdvancedAntColonyState.
                     antsConstructed, // Carry the computed ants constructed into AdvancedAntColonyState.
                     constructionSteps, // Carry the computed construction steps into AdvancedAntColonyState.
                     transitionEvaluations, // Carry the computed transition evaluations into AdvancedAntColonyState.
-                    pheromones.Count,
+                    pheromones.Count, // Read the count value for AdvancedAntColonyState.
                     globalUpdates, // Carry the computed global updates into AdvancedAntColonyState.
                     0, // Supply this fixed value at argument 7 of AdvancedAntColonyState.
                     restarts, // Carry the computed restarts into AdvancedAntColonyState.
                     nonImproving, // Carry the computed non improving into AdvancedAntColonyState.
-                    hasIterationBest ? iterationBestObjective : null);
+                    hasIterationBest ? iterationBestObjective : null); // Select the argument value according to the condition of this call path.
 
                 double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate(construction.Solution, state); // Compute the objective value using the operation and inputs below.
 
-                if (!hasIterationBest ||
+                if (!hasIterationBest || // Take this branch when any of the stated alternatives holds.
                     problem.Sense.IsBetter(objective, iterationBestObjective)) // Allow this alternative condition to satisfy the check.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    iterationBestObjective = objective;
+                    iterationBestObjective = objective; // Set the iteration best objective for later work on this path.
                     iterationBestSolution = solutionCloner.Clone(construction.Solution); // Replace the iteration best solution with the value returned by Clone.
                     iterationBestPath = construction.PheromoneKeys.ToArray(); // Replace the iteration best path with the value returned by ToArray.
-                    hasIterationBest = true;
+                    hasIterationBest = true; // Set the has iteration best for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
 
-                if (!hasGlobalBest ||
+                if (!hasGlobalBest || // Take this branch when any of the stated alternatives holds.
                     problem.Sense.IsBetter(objective, globalBestObjective)) // Allow this alternative condition to satisfy the check.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    globalBestObjective = objective;
+                    globalBestObjective = objective; // Set the global best objective for later work on this path.
                     globalBestSolution = solutionCloner.Clone(construction.Solution); // Update the global best solution for the current search step.
                     globalBestPath = construction.PheromoneKeys.ToArray(); // Replace the global best path with the value returned by ToArray.
-                    hasGlobalBest = true;
-                    improvedThisIteration = true;
+                    hasGlobalBest = true; // Set the has global best for later work on this path.
+                    improvedThisIteration = true; // Set the improved this iteration for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
@@ -223,23 +223,23 @@ public sealed class MaxMinAntSystemOptimizer<
             double reinforcementObjective;
 
             if (parameters.BestSource == // Apply the case that requires these values to match.
-                MaxMinAntSystemBestSource.IterationBest)
+                MaxMinAntSystemBestSource.IterationBest) // Compare the preceding value against this reference.
             { // Keep the work that requires this condition separate from its alternative.
-                reinforcementSolution = iterationBestSolution;
-                reinforcementPath = iterationBestPath;
-                reinforcementObjective = iterationBestObjective;
+                reinforcementSolution = iterationBestSolution; // Set the reinforcement solution for later work on this path.
+                reinforcementPath = iterationBestPath; // Set the reinforcement path for later work on this path.
+                reinforcementObjective = iterationBestObjective; // Set the reinforcement objective for later work on this path.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                reinforcementSolution = globalBestSolution;
-                reinforcementPath = globalBestPath;
-                reinforcementObjective = globalBestObjective;
+                reinforcementSolution = globalBestSolution; // Set the reinforcement solution for later work on this path.
+                reinforcementPath = globalBestPath; // Set the reinforcement path for later work on this path.
+                reinforcementObjective = globalBestObjective; // Set the reinforcement objective for later work on this path.
             } // Finish the alternative path before continuing.
 
             double deposit =
                 _depositPolicy.GetDeposit( // Compute deposit from the inputs supplied in the following call.
                     in reinforcementSolution, // Pass reinforcementSolution by read-only reference to GetDeposit.
-                    reinforcementObjective,
+                    reinforcementObjective, // Supply reinforcementObjective as input 2 to GetDeposit.
                     0, // Use this fixed numeric input at argument 3 of GetDeposit.
                     1, // Use this fixed numeric input at argument 4 of GetDeposit.
                     problem); // Pass the problem definition to GetDeposit.
@@ -256,17 +256,17 @@ public sealed class MaxMinAntSystemOptimizer<
                 globalUpdates++;
             } // Finish the current key before advancing the sequence.
 
-            nonImproving =
-                improvedThisIteration
+            nonImproving = // Set the non improving for later work on this path.
+                improvedThisIteration // Select the next non improving through the condition below.
                     ? 0 // Use this value when the preceding condition holds.
                     : nonImproving + 1; // Use this alternative when the preceding condition fails.
 
-            if (parameters.RestartAfterNonImprovingIterations > 0 &&
+            if (parameters.RestartAfterNonImprovingIterations > 0 && // Require all the stated predicates before taking this branch.
                 nonImproving >= parameters.RestartAfterNonImprovingIterations)
             { // Keep the work that depends on this condition within the guarded path.
-                pheromones.Reset();
+                pheromones.Reset(); // Prepare state through Reset before consuming it.
                 restarts++;
-                nonImproving = 0;
+                nonImproving = 0; // Set the non improving for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             state = new AdvancedAntColonyState( // Update the current algorithm state for the current search step.
@@ -274,7 +274,7 @@ public sealed class MaxMinAntSystemOptimizer<
                 antsConstructed, // Carry the computed ants constructed into AdvancedAntColonyState.
                 constructionSteps, // Carry the computed construction steps into AdvancedAntColonyState.
                 transitionEvaluations, // Carry the computed transition evaluations into AdvancedAntColonyState.
-                pheromones.Count,
+                pheromones.Count, // Read the count value for AdvancedAntColonyState.
                 globalUpdates, // Carry the computed global updates into AdvancedAntColonyState.
                 0, // Supply this fixed value at argument 7 of AdvancedAntColonyState.
                 restarts, // Carry the computed restarts into AdvancedAntColonyState.
@@ -282,7 +282,7 @@ public sealed class MaxMinAntSystemOptimizer<
                 iterationBestObjective); // Carry the computed iteration best objective into AdvancedAntColonyState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                iterationBestObjective,
+                iterationBestObjective, // Supply iterationBestObjective as input 1 to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
@@ -296,8 +296,8 @@ public sealed class MaxMinAntSystemOptimizer<
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumMaxMinAntSystemIterations",
-                "The configured MAX-MIN Ant System iteration limit was reached."),
+                "MaximumMaxMinAntSystemIterations", // Supply the literal text used by Stop on this path.
+                "The configured MAX-MIN Ant System iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up MaxMinAntSystemOptimizer.

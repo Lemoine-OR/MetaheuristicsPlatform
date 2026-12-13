@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Static Watts-Strogatz-style small-world communication graph.
@@ -35,9 +35,9 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
             throw new ArgumentOutOfRangeException(nameof(rewiringProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        NeighborhoodSize = neighborhoodSize;
-        RewiringProbability = rewiringProbability;
-        IncludeSelf = includeSelf;
+        NeighborhoodSize = neighborhoodSize; // Set the neighborhood size for later work on this path.
+        RewiringProbability = rewiringProbability; // Set the rewiring probability for later work on this path.
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete WattsStrogatzSmallWorldTopology construction after its initialization steps.
 
     /// <summary>Configured number of entries considered in the neighborhood.</summary>
@@ -50,7 +50,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "small-world-watts-strogatz",
+        Id = "small-world-watts-strogatz", // Set the id for later work on this path.
         Name = "Small World (Watts-Strogatz style)", // Set the constructed object's name before using it.
         Dynamics = PsoTopologyDynamics.RandomStatic, // Set the constructed object's dynamics before using it.
         IsPublishedExactVariant = false, // Set the constructed object's is published exact variant before using it.
@@ -79,7 +79,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            for (int d = 1; d <= half; d++)
+            for (int d = 1; d <= half; d++) // Process the indexed range using d to select the current entry.
             { // Process the current item selected by the d index.
                 int target = (i + d) % n;
                 edges.Add(UndirectedGraphBuilder.Encode(i, target));
@@ -88,19 +88,19 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            for (int d = 1; d <= half; d++)
+            for (int d = 1; d <= half; d++) // Process the indexed range using d to select the current entry.
             { // Process the current item selected by the d index.
                 int originalTarget = (i + d) % n;
                 ulong original = UndirectedGraphBuilder.Encode(i, originalTarget);
 
-                if (!edges.Contains(original) ||
+                if (!edges.Contains(original) || // Take this branch when any of the stated alternatives holds.
                     random.NextDouble() >= RewiringProbability) // Draw the stochastic input from the current random source.
                 { // Exclude the current entry from the rest of this iteration.
                     continue; // Leave this item out when it fails the membership criterion above.
                 } // Process only entries that survive this filter.
 
                 List<int> candidates = [];
-                for (int candidate = 0; candidate < n; candidate++)
+                for (int candidate = 0; candidate < n; candidate++) // Process the indexed range using candidate to select the current entry.
                 { // Process the current item selected by the candidate index.
                     if (candidate == i) // Apply the case that requires these values to match.
                     { // Exclude the current entry from the rest of this iteration.
@@ -108,7 +108,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                     } // Process only entries that survive this filter.
 
                     ulong key = UndirectedGraphBuilder.Encode(i, candidate);
-                    if (!edges.Contains(key))
+                    if (!edges.Contains(key)) // Handle the case rejected by the predicate.
                     { // Keep the work that depends on this condition within the guarded path.
                         candidates.Add(candidate);
                     } // Rejoin the enclosing operation after handling this condition.
@@ -131,7 +131,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         foreach (ulong encoded in edges) // Process each encoded from the supplied sequence.
         { // Handle the current encoded from the input sequence.
             UndirectedGraphBuilder.Decode(
-                encoded,
+                encoded, // Supply encoded as input 1 to Decode.
                 out int first, // Receive the first produced by Decode in this scope.
                 out int second); // Receive the second produced by Decode in this scope.
 
@@ -139,6 +139,6 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         } // Finish the current encoded before advancing the sequence.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up WattsStrogatzSmallWorldTopology.

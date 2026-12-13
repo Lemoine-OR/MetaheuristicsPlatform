@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the MetaheuristicsPlatform.Algorithms.Neighborhood contracts into scope for this file.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>
 /// Reactive GRASP of Prais and Ribeiro.
@@ -22,24 +22,24 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         IGraspConstructionProcedure<TSolution> construction, // Receive the construction through the IGraspConstructionProcedure<TSolution> contract.
         ILocalSearchProcedure<TSolution> localSearch) // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
     { // Establish the initial state of ReactiveGraspOptimizer.
-        _construction =
-            construction ?? throw new ArgumentNullException(nameof(construction));
-        _localSearch =
-            localSearch ?? throw new ArgumentNullException(nameof(localSearch));
+        _construction = // Set the construction for later work on this path.
+            construction ?? throw new ArgumentNullException(nameof(construction)); // Compute the next construction from the following expression.
+        _localSearch = // Set the local search for later work on this path.
+            localSearch ?? throw new ArgumentNullException(nameof(localSearch)); // Compute the next local search from the following expression.
     } // Complete ReactiveGraspOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "reactive-grasp-prais-ribeiro-2000",
+        Id = "reactive-grasp-prais-ribeiro-2000", // Set the id for later work on this path.
         Name = "Reactive GRASP - Prais-Ribeiro", // Set the constructed object's name before using it.
         Acronym = "R-GRASP", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = // Group the implementation under the scientific families listed below.
-            MetaheuristicFamily.Constructive |
+            MetaheuristicFamily.Constructive | // Compute the next families from the following expression.
             MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-            MetaheuristicMechanism.Constructive |
+            MetaheuristicMechanism.Constructive | // Compute the next mechanisms from the following expression.
             MetaheuristicMechanism.Neighborhood | // Include this flag alongside the other capabilities described by the mask.
             MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -78,7 +78,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -114,16 +114,16 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int alphaIndex = // Record the alpha index for later lookup or update.
-                controller.SelectAlphaIndex(context.Random);
+                controller.SelectAlphaIndex(context.Random); // Use the result of SelectAlphaIndex as the alpha index for subsequent work.
 
             double alpha =
-                controller.GetAlpha(alphaIndex);
+                controller.GetAlpha(alphaIndex); // Use the result of GetAlpha as the alpha for subsequent work.
 
             GraspConstructionResult<TSolution> constructionResult =
                 _construction.Construct( // Compute construction result from the inputs supplied in the following call.
                     problem, // Pass the problem definition to Construct.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                    alpha,
+                    alpha, // Supply alpha as input 3 to Construct.
                     parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
@@ -133,16 +133,16 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 constructionResult.GreedyScoreEvaluations;
 
             state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
-                outerIteration - 1,
+                outerIteration - 1, // Pass the difference of these values to ReactiveGraspState.
                 totalConstructionSteps, // Carry the computed total construction steps into ReactiveGraspState.
                 totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into ReactiveGraspState.
                 totalAcceptedLocalMoves, // Carry the computed total accepted local moves into ReactiveGraspState.
                 alpha, // Carry the computed alpha into ReactiveGraspState.
-                controller.DistinctObserved,
-                controller.ProbabilityUpdates);
+                controller.DistinctObserved, // Read the distinct observed value for ReactiveGraspState.
+                controller.ProbabilityUpdates); // Read the probability updates value for ReactiveGraspState.
 
             TSolution solution =
-                constructionResult.Solution;
+                constructionResult.Solution; // Read the current solution into the local solution.
 
             double fitness = // Compute the fitness data once for the operations that follow.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -172,13 +172,13 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             if (localResult.StoppingDecision.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
-                    outerIteration - 1,
+                    outerIteration - 1, // Pass the difference of these values to ReactiveGraspState.
                     totalConstructionSteps, // Carry the computed total construction steps into ReactiveGraspState.
                     totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into ReactiveGraspState.
                     totalAcceptedLocalMoves, // Carry the computed total accepted local moves into ReactiveGraspState.
                     alpha, // Carry the computed alpha into ReactiveGraspState.
-                    controller.DistinctObserved,
-                    controller.ProbabilityUpdates);
+                    controller.DistinctObserved, // Read the distinct observed value for ReactiveGraspState.
+                    controller.ProbabilityUpdates); // Read the probability updates value for ReactiveGraspState.
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     localResult.StoppingDecision, // Use localResult's stopping decision as an input to Complete.
@@ -195,8 +195,8 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into ReactiveGraspState.
                 totalAcceptedLocalMoves, // Carry the computed total accepted local moves into ReactiveGraspState.
                 alpha, // Carry the computed alpha into ReactiveGraspState.
-                controller.DistinctObserved,
-                controller.ProbabilityUpdates);
+                controller.DistinctObserved, // Read the distinct observed value for ReactiveGraspState.
+                controller.ProbabilityUpdates); // Read the probability updates value for ReactiveGraspState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 fitness, // Carry the fitness data across the search step boundary.
@@ -213,16 +213,16 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumReactiveGraspIterations",
-                "The configured Reactive GRASP outer-iteration limit was reached."),
-            new ReactiveGraspState(
+                "MaximumReactiveGraspIterations", // Supply the literal text used by Stop on this path.
+                "The configured Reactive GRASP outer-iteration limit was reached."), // Supply the literal text used by Stop on this path.
+            new ReactiveGraspState( // Construct the value consumed as input 2 to Complete.
                 parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
                 totalConstructionSteps, // Carry the computed total construction steps into ReactiveGraspState.
                 totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into ReactiveGraspState.
                 totalAcceptedLocalMoves, // Carry the computed total accepted local moves into ReactiveGraspState.
-                state.CurrentAlpha,
-                controller.DistinctObserved,
-                controller.ProbabilityUpdates));
+                state.CurrentAlpha, // Read the current alpha value for ReactiveGraspState.
+                controller.DistinctObserved, // Read the distinct observed value for ReactiveGraspState.
+                controller.ProbabilityUpdates)); // Read the probability updates value for ReactiveGraspState.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up ReactiveGraspOptimizer.
 

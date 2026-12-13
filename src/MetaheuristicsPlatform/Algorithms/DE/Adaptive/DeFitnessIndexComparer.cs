@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.State;
+using MetaheuristicsPlatform.Algorithms.DE.State; // Bring the MetaheuristicsPlatform.Algorithms.DE.State contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
@@ -18,7 +18,7 @@ internal sealed class DeFitnessIndexComparer :
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of DeFitnessIndexComparer.
         _population = // Update the parent population for the current search step.
-            population ??
+            population ?? // Compute the next population from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(population)); // Use the value computed by nameof as an input to ArgumentNullException.
 
@@ -35,25 +35,25 @@ internal sealed class DeFitnessIndexComparer :
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         double leftFitness =
-            _population.GetFitness(left);
+            _population.GetFitness(left); // Use the result of GetFitness as the left fitness for subsequent work.
 
         double rightFitness =
-            _population.GetFitness(right);
+            _population.GetFitness(right); // Use the result of GetFitness as the right fitness for subsequent work.
 
-        if (_sense.IsBetter(
-                leftFitness,
-                rightFitness))
+        if (_sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
+                leftFitness, // Supply leftFitness as input 1 to IsBetter.
+                rightFitness)) // Supply rightFitness as input 2 to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
             return -1;
         } // Keep the improvement update within the successful comparison branch.
 
-        if (_sense.IsBetter(
-                rightFitness,
-                leftFitness))
+        if (_sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
+                rightFitness, // Supply rightFitness as input 1 to IsBetter.
+                leftFitness)) // Supply leftFitness as input 2 to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
             return 1;
         } // Keep the improvement update within the successful comparison branch.
 
-        return left.CompareTo(right);
+        return left.CompareTo(right); // Return the result produced by CompareTo directly to the caller.
     } // End Compare after resolving its result or failure path.
 } // End the scope of the members that make up DeFitnessIndexComparer.

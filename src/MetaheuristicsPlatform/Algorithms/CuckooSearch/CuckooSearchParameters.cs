@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.CuckooSearch;
+namespace MetaheuristicsPlatform.Algorithms.CuckooSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CuckooSearch namespace.
 
 /// <summary>Defines the settings passed to the Cuckoo Search implementation.</summary>
 public sealed class CuckooSearchParameters : IMetaheuristicParameters

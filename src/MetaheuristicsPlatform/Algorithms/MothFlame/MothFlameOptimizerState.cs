@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.MothFlame;
+namespace MetaheuristicsPlatform.Algorithms.MothFlame; // Keep the following types in the MetaheuristicsPlatform.Algorithms.MothFlame namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum MothFlameOptimizerPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

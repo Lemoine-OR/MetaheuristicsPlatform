@@ -21,7 +21,7 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
     private PsoParameters _sequential = null!;
     private PsoParameters _parallel = null!;
 
-    [Params(48, 56, 64, 80, 96, 112, 128)]
+    [Params(48, 56, 64, 80, 96, 112, 128)] // Measure separate cases for the supplied parameter values.
     public int SwarmSize { get; set; }
 
     public int Dimension => 32;
@@ -29,7 +29,7 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
     { // Prepare reusable inputs outside the timed benchmark iterations.
-        _optimizer = new ParticleSwarmOptimizer();
+        _optimizer = new ParticleSwarmOptimizer(); // Set the optimizer for later work on this path.
 
         _problem = // Update the problem definition for the current search step.
             new ContinuousOptimizationProblem(
@@ -54,13 +54,13 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
         _sequential = Create(PsoExecutionMode.Sequential); // Replace the sequential with the value returned by Create.
         _parallel = Create(PsoExecutionMode.Parallel); // Replace the parallel with the value returned by Create.
 
-        _runtime = new OptimizationOptions
+        _runtime = new OptimizationOptions // Set the runtime for later work on this path.
         { // Supply the configuration values before the constructed object is used.
             Seed = 0x13579BDF2468ACE0UL, // Set the constructed object's seed before using it.
             CallbackEvents = OptimizationCallbackEvents.None // Set the constructed object's callback events before using it.
         }; // Keep the completed fixture settings together as one input.
 
-        _stopping = new MaxIterationsStoppingCriterion(30);
+        _stopping = new MaxIterationsStoppingCriterion(30); // Set the stopping for later work on this path.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
@@ -95,6 +95,6 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
             _problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            _stopping,
-            _runtime);
+            _stopping, // Supply _stopping as input 4 to Optimize.
+            _runtime); // Supply _runtime as input 5 to Optimize.
 } // End the fixture scope for PsoParallelCrossoverBenchmarks.

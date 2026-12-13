@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.TA;
+namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TA namespace.
 
 /// <summary>Parameters for Dueck-Scheuer Threshold Accepting.</summary>
 public sealed class ThresholdAcceptingParameters :
@@ -80,7 +80,7 @@ public sealed class ThresholdAcceptingParameters :
         } // Continue into the operation only when the guard permits it.
 
         IThresholdAcceptingSchedule schedule =
-            CreateThresholdSchedule();
+            CreateThresholdSchedule(); // Use the result of CreateThresholdSchedule as the schedule for subsequent work.
 
         if (schedule is ExplicitThresholdSchedule && // Reject the invalid input or state before the remaining operation can use it.
             ExplicitThresholds is not null && // Require this additional condition before taking the guarded path.
@@ -99,19 +99,19 @@ public sealed class ThresholdAcceptingParameters :
         if (CustomThresholdSchedule is not null)
         { // Use the optional input only after verifying that it was supplied.
             return // Pass the resulting custom threshold schedule back to the caller.
-                CustomThresholdSchedule;
+                CustomThresholdSchedule; // Compute the value returned to the caller at this exit point.
         } // Rejoin the common path after processing the available optional input.
 
         return
-            ThresholdSchedule switch
+            ThresholdSchedule switch // Compute the value returned to the caller at this exit point.
             { // Choose an outcome according to the incoming mode or category.
                 ThresholdAcceptingScheduleKind.Linear => // Resolve the result for this explicit selection case.
                     new LinearThresholdSchedule(
-                        LinearDecrement),
+                        LinearDecrement), // Supply LinearDecrement as input 1 to LinearThresholdSchedule.
 
                 ThresholdAcceptingScheduleKind.Geometric => // Resolve the result for this explicit selection case.
                     new GeometricThresholdSchedule(
-                        GeometricAlpha),
+                        GeometricAlpha), // Supply GeometricAlpha as input 1 to GeometricThresholdSchedule.
 
                 ThresholdAcceptingScheduleKind.Explicit => // Resolve the result for this explicit selection case.
                     new ExplicitThresholdSchedule(

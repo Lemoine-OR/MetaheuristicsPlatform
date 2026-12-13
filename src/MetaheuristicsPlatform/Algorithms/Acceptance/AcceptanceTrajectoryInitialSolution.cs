@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Acceptance;
+namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Creates the starting solution for stochastic acceptance-based trajectories.</summary>
 public interface IAcceptanceTrajectoryInitialSolutionGenerator<TSolution>
@@ -25,7 +25,7 @@ public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSoluti
     public DelegateAcceptanceTrajectoryInitialSolutionGenerator( // Creates an adapter around a caller-supplied callback.
         Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> factory) // Callback or factory used to create the requested run component.
     { // Establish the initial state of DelegateAcceptanceTrajectoryInitialSolutionGenerator.
-        _factory = factory ?? throw new ArgumentNullException(nameof(factory));
+        _factory = factory ?? throw new ArgumentNullException(nameof(factory)); // Set the factory for later work on this path.
     } // Complete DelegateAcceptanceTrajectoryInitialSolutionGenerator construction after its initialization steps.
 
     /// <summary>Produces a starting solution for the supplied problem.</summary>
@@ -36,6 +36,6 @@ public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSoluti
     { // Prepare the inputs and configuration assembled by Create.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
-        return _factory(problem, random);
+        return _factory(problem, random); // Return the result produced by _factory directly to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up DelegateAcceptanceTrajectoryInitialSolutionGenerator.

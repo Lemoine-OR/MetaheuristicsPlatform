@@ -23,7 +23,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1007/s11009-006-9753-0");
+                "10.1007/s11009-006-9753-0"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -32,7 +32,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                new ContinuousCrossEntropyParameters
+                new ContinuousCrossEntropyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     SampleCount = 10, // Set the constructed object's sample count before using it.
                     EliteFraction = 0.2, // Set the constructed object's elite fraction before using it.
@@ -58,7 +58,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                new ContinuousCrossEntropyParameters
+                new ContinuousCrossEntropyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     SampleCount = 10, // Set the constructed object's sample count before using it.
                     EliteFraction = 0.2, // Set the constructed object's elite fraction before using it.
@@ -66,7 +66,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
                     MinimumStandardDeviation = 1e-14 // Set the constructed object's minimum standard deviation before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(13),
+                new MaxEvaluationsStoppingCriterion(13), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -124,7 +124,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                     CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
-                    new ContinuousCrossEntropyParameters
+                    new ContinuousCrossEntropyParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         SampleCount = 8, // Set the constructed object's sample count before using it.
                         MaximumIterations = 1, // Bound the number of search updates this fixture can run.
@@ -150,7 +150,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(6), // Use the value computed by CreateSphere as an input to Optimize.
-            new ContinuousCrossEntropyParameters
+            new ContinuousCrossEntropyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 SampleCount = 30, // Set the constructed object's sample count before using it.
                 EliteFraction = 0.2, // Set the constructed object's elite fraction before using it.

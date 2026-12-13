@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Trajectory.Moves;
+namespace MetaheuristicsPlatform.Trajectory.Moves; // Keep the following types in the MetaheuristicsPlatform.Trajectory.Moves namespace.
 
 /// <summary>
 /// Optional exact objective evaluator for a move without applying the move.

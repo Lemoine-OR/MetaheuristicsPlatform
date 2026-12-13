@@ -24,7 +24,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "10.1109/ICEC.1995.487460"
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for genocop-iii-michalewicz-nazhiyath-1995: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
-$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "genocop-iii-michalewicz-nazhiyath-1995" })
+$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "genocop-iii-michalewicz-nazhiyath-1995" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for genocop-iii-michalewicz-nazhiyath-1995." }
 if ([string]$entries[0].doi -ne "10.1109/ICEC.1995.487460") { throw "Scientific catalog DOI mismatch for genocop-iii-michalewicz-nazhiyath-1995." }
 Write-Host "Scientific structured contract GREEN: genocop-iii-michalewicz-nazhiyath-1995" -ForegroundColor Green # Emit the operation status to the runner log.

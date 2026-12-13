@@ -1,7 +1,7 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.DE;
+namespace MetaheuristicsPlatform.Algorithms.DE; // Keep the following types in the MetaheuristicsPlatform.Algorithms.DE namespace.
 
 /// <summary>
 /// Allocation-free distinct DE donor-index sampling.
@@ -25,28 +25,28 @@ public static class DeDistinctIndexSampler
         out int r3) // Receives the third donor index.
     { // Draw the values required by the sampling operation.
         r1 = // Replace the r1 with the value returned by NextDifferent.
-            NextDifferent(
+            NextDifferent( // Use the result of NextDifferent to refresh the r1.
                 random, // Pass the caller's random stream to NextDifferent.
                 populationSize, // Pass the active population size to NextDifferent.
-                excluded);
+                excluded); // Supply excluded as input 3 to NextDifferent.
 
         do
         { // Attempt the work before checking whether another pass is needed.
             r2 = // Replace the r2 with the value returned by NextDifferent.
-                NextDifferent(
+                NextDifferent( // Use the result of NextDifferent to refresh the r2.
                     random, // Pass the caller's random stream to NextDifferent.
                     populationSize, // Pass the active population size to NextDifferent.
-                    excluded);
+                    excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
         while (r2 == r1);
 
         do
         { // Attempt the work before checking whether another pass is needed.
             r3 = // Replace the r3 with the value returned by NextDifferent.
-                NextDifferent(
+                NextDifferent( // Use the result of NextDifferent to refresh the r3.
                     random, // Pass the caller's random stream to NextDifferent.
                     populationSize, // Pass the active population size to NextDifferent.
-                    excluded);
+                    excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
         while (r3 == r1 ||
                r3 == r2);
@@ -75,18 +75,18 @@ public static class DeDistinctIndexSampler
         Sample3(
             random, // Continue sampling from the stream supplied by the caller.
             populationSize, // Use the active population size when determining the next selection.
-            excluded,
-            out r1,
-            out r2,
-            out r3);
+            excluded, // Supply excluded as input 3 to Sample3.
+            out r1, // Supply r1 as input 4 to Sample3.
+            out r2, // Supply r2 as input 5 to Sample3.
+            out r3); // Supply r3 as input 6 to Sample3.
 
         do
         { // Attempt the work before checking whether another pass is needed.
             r4 = // Replace the r4 with the value returned by NextDifferent.
-                NextDifferent(
+                NextDifferent( // Use the result of NextDifferent to refresh the r4.
                     random, // Pass the caller's random stream to NextDifferent.
                     populationSize, // Pass the active population size to NextDifferent.
-                    excluded);
+                    excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
         while (r4 == r1 ||
                r4 == r2 ||
@@ -95,10 +95,10 @@ public static class DeDistinctIndexSampler
         do
         { // Attempt the work before checking whether another pass is needed.
             r5 = // Replace the r5 with the value returned by NextDifferent.
-                NextDifferent(
+                NextDifferent( // Use the result of NextDifferent to refresh the r5.
                     random, // Pass the caller's random stream to NextDifferent.
                     populationSize, // Pass the active population size to NextDifferent.
-                    excluded);
+                    excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
         while (r5 == r1 ||
                r5 == r2 ||
@@ -106,7 +106,7 @@ public static class DeDistinctIndexSampler
                r5 == r4);
     } // End the sampling operation with the resulting value or output slots.
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     private static int NextDifferent(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.

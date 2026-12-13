@@ -10,7 +10,7 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Join-Chars([int[]]$Codes) { # Keep the work and temporary values for Join-Chars local to this helper.
     $builder = New-Object System.Text.StringBuilder
     foreach ($code in $Codes) { [void]$builder.Append([char]$code) }
-    return $builder.ToString()
+    return $builder.ToString() # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Join-Chars completes.
 
 $badPatterns = @(
@@ -43,8 +43,8 @@ $roots = @(
     (Join-Path $Root ".github")
 ) + $AdditionalPath
 
-$files = New-Object System.Collections.Generic.List[System.IO.FileInfo]
-foreach ($candidate in $roots) {
+$files = New-Object System.Collections.Generic.List[System.IO.FileInfo] # Collect the files for the next processing step.
+foreach ($candidate in $roots) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path -LiteralPath $candidate)) { continue }
     $item = Get-Item -LiteralPath $candidate
     if ($item.PSIsContainer) { # Apply this part of the workflow only when its input or state condition holds.
@@ -55,17 +55,17 @@ foreach ($candidate in $roots) {
     elseif ($extensions -contains $item.Extension.ToLowerInvariant()) { # Apply this part of the workflow only when its input or state condition holds.
         $files.Add($item)
     } # Return to the common path after the condition-dependent work.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $failures = New-Object System.Collections.Generic.List[string]
 foreach ($file in $files) { # Process the current file before advancing the input collection.
-    $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
-    foreach ($bad in $badPatterns) {
+    $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8) # Retain the text for rendering or validation.
+    foreach ($bad in $badPatterns) { # Handle each entry in the supplied collection before moving to the next one.
         if ($text.Contains($bad)) { # Choose this path based on the expected content check.
             $failures.Add($file.FullName)
             break
         } # Complete the actions selected by the expected content check.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 } # Complete the work for the current file before moving to the next item.
 
 if ($failures.Count -gt 0) { # Choose this path based on the number of matches.

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
+namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch namespace.
 
 /// <summary>Tracks scores and weights for adaptive destroy and repair selection.</summary>
 public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and weights for adaptive destroy and repair selection.
@@ -11,14 +11,14 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
     /// <returns>The index selected by weighted sampling.</returns>
     public static int SelectIndex(IReadOnlyList<double> weights, IRandomSource random) // Samples an index using the supplied weights.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        ArgumentNullException.ThrowIfNull(weights);
+        ArgumentNullException.ThrowIfNull(weights); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (weights.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException("Adaptive LNS operator pool must be non-empty.", nameof(weights)); // Stop this path and report the exception instead of returning a partial result.
 
         double total = 0.0; // Initialize the running sum before accumulating contributions.
-        for (int i = 0; i < weights.Count; i++)
+        for (int i = 0; i < weights.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double weight = weights[i]; // Read the configured weight data from the relevant indexed position.
             if (!double.IsFinite(weight) || weight < 0.0) // Reject the invalid input or state before the remaining operation can use it.
@@ -30,19 +30,19 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
             throw new InvalidOperationException("Adaptive LNS operator-weight sum is non-finite."); // Stop this path and report the exception instead of returning a partial result.
 
         if (total <= 0.0) // Handle the case where the running sum has no positive value.
-            return random.NextInt32(weights.Count);
+            return random.NextInt32(weights.Count); // Return the result produced by NextInt32 directly to the caller.
 
         double target = random.NextDouble() * total;
         double cumulative = 0.0;
 
-        for (int i = 0; i < weights.Count; i++)
+        for (int i = 0; i < weights.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             cumulative += weights[i]; // Accumulate this contribution in the cumulative.
             if (target < cumulative) // Enter this case when the value reaches the lower side of the comparison boundary.
                 return i;
         } // Finish the current indexed update before advancing i.
 
-        return weights.Count - 1;
+        return weights.Count - 1; // Return the computed value without retaining local intermediate state.
     } // Return the selected item or outcome before the caller applies the next update.
 
     /// <summary>Combines the old operator weight with the mean reward over its uses.</summary>
@@ -71,7 +71,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
 
         double averageScore = accumulatedScore / usageCount;
 
-        return ((1.0 - reactionFactor) * currentWeight) +
+        return ((1.0 - reactionFactor) * currentWeight) + // Return the computed value without retaining local intermediate state.
                (reactionFactor * averageScore); // Include this value in the accumulated sum.
     } // Finish the update before the next search step observes the resulting state.
 
@@ -91,10 +91,10 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
     { // Prepare the local state needed to produce the result of DetermineReward.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
-        if (!isNovel) return 0.0;
-        if (isNewGlobalBest) return parameters.GlobalBestReward;
-        if (accepted && improvesCurrent) return parameters.ImprovingReward;
-        if (accepted) return parameters.AcceptedReward;
+        if (!isNovel) return 0.0; // Handle the case rejected by the predicate.
+        if (isNewGlobalBest) return parameters.GlobalBestReward; // Use the is new global best flag to select this path.
+        if (accepted && improvesCurrent) return parameters.ImprovingReward; // Require all the stated predicates before taking this branch.
+        if (accepted) return parameters.AcceptedReward; // Use the accepted flag to select this path.
         return 0.0;
     } // End DetermineReward after resolving its result or failure path.
 } // End the scope of the members that make up AdaptiveLargeNeighborhoodAdaptation.

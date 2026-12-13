@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>Defines the settings passed to the Simulated Annealing implementation.</summary>
 public sealed class SimulatedAnnealingParameters :
@@ -88,7 +88,7 @@ public sealed class SimulatedAnnealingParameters :
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
-                InitialTemperature) ||
+                InitialTemperature) || // Supply InitialTemperature as input 1 to IsFinite.
             InitialTemperature <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -96,7 +96,7 @@ public sealed class SimulatedAnnealingParameters :
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
-                MinimumTemperature) ||
+                MinimumTemperature) || // Supply MinimumTemperature as input 1 to IsFinite.
             MinimumTemperature <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -124,7 +124,7 @@ public sealed class SimulatedAnnealingParameters :
         } // Continue into the operation only when the guard permits it.
 
         ISimulatedAnnealingCoolingSchedule schedule =
-            CreateCoolingSchedule();
+            CreateCoolingSchedule(); // Use the result of CreateCoolingSchedule as the schedule for subsequent work.
 
         if (schedule is ISimulatedAnnealingStatisticalCoolingSchedule && // Reject the invalid input or state before the remaining operation can use it.
             TransitionsPerTemperatureLevel < 2)
@@ -141,23 +141,23 @@ public sealed class SimulatedAnnealingParameters :
         if (CustomCoolingSchedule is not null)
         { // Use the optional input only after verifying that it was supplied.
             return // Pass the resulting custom cooling schedule back to the caller.
-                CustomCoolingSchedule;
+                CustomCoolingSchedule; // Compute the value returned to the caller at this exit point.
         } // Rejoin the common path after processing the available optional input.
 
         return
-            CoolingSchedule switch
+            CoolingSchedule switch // Compute the value returned to the caller at this exit point.
             { // Choose an outcome according to the incoming mode or category.
                 SimulatedAnnealingCoolingScheduleKind.Geometric => // Resolve the result for this explicit selection case.
                     new GeometricCoolingSchedule(
-                        GeometricAlpha),
+                        GeometricAlpha), // Supply GeometricAlpha as input 1 to GeometricCoolingSchedule.
 
                 SimulatedAnnealingCoolingScheduleKind.LundyMees => // Resolve the result for this explicit selection case.
                     new LundyMeesCoolingSchedule(
-                        LundyMeesBeta),
+                        LundyMeesBeta), // Supply LundyMeesBeta as input 1 to LundyMeesCoolingSchedule.
 
                 SimulatedAnnealingCoolingScheduleKind.Linear => // Resolve the result for this explicit selection case.
                     new LinearCoolingSchedule(
-                        LinearDecrement),
+                        LinearDecrement), // Supply LinearDecrement as input 1 to LinearCoolingSchedule.
 
                 SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic => // Resolve the result for this explicit selection case.
                     new HajekLogarithmicCoolingSchedule(),
@@ -167,24 +167,24 @@ public sealed class SimulatedAnnealingParameters :
 
                 SimulatedAnnealingCoolingScheduleKind.IngberVeryFast => // Resolve the result for this explicit selection case.
                     new IngberVeryFastCoolingSchedule(
-                        IngberDimension,
-                        IngberC),
+                        IngberDimension, // Supply IngberDimension as input 1 to IngberVeryFastCoolingSchedule.
+                        IngberC), // Supply IngberC as input 2 to IngberVeryFastCoolingSchedule.
 
                 SimulatedAnnealingCoolingScheduleKind.TsallisStarioloGeneralized => // Resolve the result for this explicit selection case.
                     new TsallisStarioloGeneralizedCoolingSchedule(
-                        TsallisVisitingQ),
+                        TsallisVisitingQ), // Supply TsallisVisitingQ as input 1 to TsallisStarioloGeneralizedCoolingSchedule.
 
                 SimulatedAnnealingCoolingScheduleKind.AartsVanLaarhovenStatistical => // Resolve the result for this explicit selection case.
                     new AartsVanLaarhovenStatisticalCoolingSchedule(
-                        AartsVanLaarhovenDelta),
+                        AartsVanLaarhovenDelta), // Supply AartsVanLaarhovenDelta as input 1 to AartsVanLaarhovenStatisticalCoolingSchedule.
 
                 SimulatedAnnealingCoolingScheduleKind.HuangStatistical => // Resolve the result for this explicit selection case.
                     new HuangStatisticalCoolingSchedule(
-                        HuangLambda),
+                        HuangLambda), // Supply HuangLambda as input 1 to HuangStatisticalCoolingSchedule.
 
                 SimulatedAnnealingCoolingScheduleKind.TrikiAdaptive => // Resolve the result for this explicit selection case.
                     new TrikiAdaptiveCoolingSchedule(
-                        TrikiTargetMeanObjectiveDecrease),
+                        TrikiTargetMeanObjectiveDecrease), // Supply TrikiTargetMeanObjectiveDecrease as input 1 to TrikiAdaptiveCoolingSchedule.
 
                 _ => // Use this fallback for modes that have no more specific branch.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.

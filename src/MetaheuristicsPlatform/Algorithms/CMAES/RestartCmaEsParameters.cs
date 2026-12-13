@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.CMAES;
+namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CMAES namespace.
 
 /// <summary>Parameters shared by IPOP-CMA-ES and BIPOP-CMA-ES.</summary>
 public sealed class RestartCmaEsParameters : IMetaheuristicParameters

@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Dynamics contracts into scope for this file.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Scientific namespace.
 
 internal static class ScientificCanonicalPsoRunner
 { // Keep the implementation and owned state for ScientificCanonicalPsoRunner within this type.
@@ -27,7 +27,7 @@ internal static class ScientificCanonicalPsoRunner
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
-        ArgumentNullException.ThrowIfNull(dynamics);
+        ArgumentNullException.ThrowIfNull(dynamics); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
@@ -91,13 +91,13 @@ internal static class ScientificCanonicalPsoRunner
             Array.Copy(personalBest[bestIndex], globalBest, dimension);
 
             PsoVelocityCoefficients coefficients =
-                dynamics.GetCoefficients(iteration - 1L);
+                dynamics.GetCoefficients(iteration - 1L); // Use the result of GetCoefficients as the coefficients for subsequent work.
 
             state = new ScientificCanonicalPsoState( // Update the current algorithm state for the current search step.
-                iteration - 1,
+                iteration - 1, // Pass the difference of these values to ScientificCanonicalPsoState.
                 variant, // Carry the computed variant into ScientificCanonicalPsoState.
                 swarmSize, // Capture the number of particles in the swarm in the state snapshot.
-                personalBestFitness[bestIndex]);
+                personalBestFitness[bestIndex]); // Read the selected entry for input 4 to ScientificCanonicalPsoState.
 
             for (int particle = 0; particle < swarmSize; particle++) // Index this pass using the number of particles in the swarm as its boundary.
             { // Process the current item selected by the particle index.
@@ -125,7 +125,7 @@ internal static class ScientificCanonicalPsoRunner
                 double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
                 RequireFinite(fitness);
 
-                if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
+                if (problem.Sense.IsBetter(fitness, personalBestFitness[particle])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
                     Array.Copy(positions[particle], personalBest[particle], dimension);
@@ -141,7 +141,7 @@ internal static class ScientificCanonicalPsoRunner
                 iteration, // Capture the current iteration index in the state snapshot.
                 variant, // Carry the computed variant into ScientificCanonicalPsoState.
                 swarmSize, // Capture the number of particles in the swarm in the state snapshot.
-                personalBestFitness[bestIndex]);
+                personalBestFitness[bestIndex]); // Read the selected entry for input 4 to ScientificCanonicalPsoState.
 
             context.CompleteIteration(personalBestFitness[bestIndex], state);
 
@@ -152,15 +152,15 @@ internal static class ScientificCanonicalPsoRunner
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumScientificPsoIterations",
-                "The configured scientific PSO iteration limit was reached."),
+                "MaximumScientificPsoIterations", // Supply the literal text used by Stop on this path.
+                "The configured scientific PSO iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreateMatrix(int rows, int columns)
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
-        for (int row = 0; row < rows; row++)
+        for (int row = 0; row < rows; row++) // Process the indexed range using row to select the current entry.
             result[row] = new double[columns]; // Store this step's value in the selected entry of result.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
@@ -168,8 +168,8 @@ internal static class ScientificCanonicalPsoRunner
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], values[best]))
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], values[best])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 best = i; // Update the best solution retained so far for the current search step.
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.

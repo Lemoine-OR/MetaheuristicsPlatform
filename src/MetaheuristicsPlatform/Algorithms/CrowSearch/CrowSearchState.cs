@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.CrowSearch;
+namespace MetaheuristicsPlatform.Algorithms.CrowSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CrowSearch namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum CrowSearchPhase { // Identifies the algorithm phase reported by a search checkpoint.

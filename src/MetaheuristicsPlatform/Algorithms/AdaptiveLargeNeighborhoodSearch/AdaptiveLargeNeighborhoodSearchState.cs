@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
+namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch namespace.
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
 /// <param name="IterationsCompleted">Number of completed iterations.</param>

@@ -45,7 +45,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
         var policy =
             new ShadeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
-        policy.Initialize(
+        policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             populationSize); // Use the active population size when building the requested state or component.
 
@@ -53,7 +53,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
                 20260814UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
-                Xoshiro256StarStarRandomSourceFactory.Instance);
+                Xoshiro256StarStarRandomSourceFactory.Instance); // Read the instance value for DeTargetRandomStreams.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
@@ -65,7 +65,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
         policy.PrepareGeneration(
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
-            streams);
+            streams); // Supply streams as input 3 to PrepareGeneration.
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize; // Keep this pass within the range ending at populationSize.
@@ -77,7 +77,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 value.DifferentialWeight, // Use value's differential weight as an input to InRange.
-                double.Epsilon,
+                double.Epsilon, // Read the epsilon value for InRange.
                 1.0); // Use this fixed numeric input at argument 3 of InRange.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
@@ -97,7 +97,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
             new ShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 memorySize: 4); // Set the memory size input explicitly for ShadeParameterAdaptationPolicy.
 
-        policy.Initialize(
+        policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 2); // Set the active population size input explicitly for Initialize.
 
@@ -146,7 +146,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
         policy.CompleteGeneration(
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
-            feedback);
+            feedback); // Supply feedback as input 3 to CompleteGeneration.
 
         // Weights = 0.25 and 0.75.
         // weighted arithmetic CR = 0.25*0.3 + 0.75*0.9 = 0.75.
@@ -160,9 +160,9 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
         // (0.25*0.2    + 0.75*0.8) = 0.753846153846...
         double expectedF =
             (0.25 * 0.2 * 0.2 + // Use this value as the numerator.
-             0.75 * 0.8 * 0.8) /
+             0.75 * 0.8 * 0.8) / // Add this contribution to the preceding terms.
             (0.25 * 0.2 + // Use this denominator to scale the numerator.
-             0.75 * 0.8);
+             0.75 * 0.8); // Add this contribution to the preceding terms.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expectedF, // Supply the expected value from the fixture's contract.
@@ -184,7 +184,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
             new ShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 memorySize: 4); // Set the memory size input explicitly for ShadeParameterAdaptationPolicy.
 
-        policy.Initialize(
+        policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 1); // Set the active population size input explicitly for Initialize.
 
@@ -209,7 +209,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
         policy.CompleteGeneration(
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
-            feedback);
+            feedback); // Supply feedback as input 3 to CompleteGeneration.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0, // Supply the expected value from the fixture's contract.

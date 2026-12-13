@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Speciation namespace.
 
 /// <summary>Defines the settings passed to the Species Based Pso implementation.</summary>
 public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters

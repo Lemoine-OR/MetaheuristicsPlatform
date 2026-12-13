@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Graphs;
+namespace MetaheuristicsPlatform.Graphs; // Keep the following types in the MetaheuristicsPlatform.Graphs namespace.
 
 /// <summary>
 /// Structural metrics for an undirected neighborhood graph.

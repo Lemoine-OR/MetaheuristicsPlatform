@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch;
+namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GravitationalSearch namespace.
 
 /// <summary>Implements Gravitational Search Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using fitness-dependent masses, decaying gravitational attraction and velocity updates</remarks>
@@ -16,7 +16,7 @@ public sealed class GravitationalSearchOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.GravitationalSearch,
+            Id = MetaheuristicAlgorithmIds.GravitationalSearch, // Set the id for later work on this path.
             Name = "Gravitational Search Algorithm", // Set the constructed object's name before using it.
             Acronym = "GSA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -74,7 +74,7 @@ public sealed class GravitationalSearchOptimizer :
         double[][] accelerations = CreatePopulation(n, dimension);
 
         var context = new OptimizationContext<double[]>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new GravitationalSearchState(
@@ -102,7 +102,7 @@ public sealed class GravitationalSearchOptimizer :
 
             int kBest = Math.Clamp(
                 (int)Math.Round( // Project this proposed value into the permitted interval.
-                    n * (2.0 + (1.0 - (double)iteration / parameters.MaximumIterations) * 98.0) / 100.0,
+                    n * (2.0 + (1.0 - (double)iteration / parameters.MaximumIterations) * 98.0) / 100.0, // Use the normalized result as input 1 to Round.
                     MidpointRounding.AwayFromZero), // Use MidpointRounding's away from zero as an input to Round.
                 1, // Supply the smallest value admitted by the projection.
                 n); // Supply the largest value admitted by the projection.
@@ -115,7 +115,7 @@ public sealed class GravitationalSearchOptimizer :
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
-                for (int rank = 0; rank < kBest; rank++)
+                for (int rank = 0; rank < kBest; rank++) // Process the indexed range using rank to select the current entry.
                 { // Process the current item selected by the rank index.
                     int j = massOrder[rank];
                     if (j == i) continue; // Apply the case that requires these values to match.
@@ -139,8 +139,8 @@ public sealed class GravitationalSearchOptimizer :
             } // Finish the current indexed update before advancing i.
 
             state = new GravitationalSearchState( // Update the current algorithm state for the current search step.
-                iteration - 1,
-                GravitationalSearchPhase.Search,
+                iteration - 1, // Pass the difference of these values to GravitationalSearchState.
+                GravitationalSearchPhase.Search, // Read the search value for GravitationalSearchState.
                 n, // Carry the computed n into GravitationalSearchState.
                 kBest, // Carry the computed k best into GravitationalSearchState.
                 gravity, // Carry the computed gravity into GravitationalSearchState.
@@ -152,7 +152,7 @@ public sealed class GravitationalSearchOptimizer :
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     nextVelocities[i][d] = // Store this step's value in the selected entry of nextVelocities[i].
-                        inertiaRandom * velocities[i][d] + accelerations[i][d];
+                        inertiaRandom * velocities[i][d] + accelerations[i][d]; // Compute the next selected buffer entry from the following expression.
                     nextPositions[i][d] = // Store this step's value in the selected entry of nextPositions[i].
                         positions[i][d] + nextVelocities[i][d]; // Include the indexed entry from the indexed entry from the particle coordinates as an additive contribution.
                 } // Finish the current indexed update before advancing d.
@@ -172,7 +172,7 @@ public sealed class GravitationalSearchOptimizer :
 
             state = new GravitationalSearchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                GravitationalSearchPhase.CompletedIteration,
+                GravitationalSearchPhase.CompletedIteration, // Read the completed iteration value for GravitationalSearchState.
                 n, // Carry the computed n into GravitationalSearchState.
                 kBest, // Carry the computed k best into GravitationalSearchState.
                 gravity, // Carry the computed gravity into GravitationalSearchState.
@@ -186,15 +186,15 @@ public sealed class GravitationalSearchOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumGravitationalSearchIterations",
-                "The configured GSA iteration limit was reached."),
+                "MaximumGravitationalSearchIterations", // Supply the literal text used by Stop on this path.
+                "The configured GSA iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] result = new double[count][];
-        for (int i = 0; i < count; i++) result[i] = new double[dimension];
+        for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
@@ -205,17 +205,17 @@ public sealed class GravitationalSearchOptimizer :
     { // Perform this calculation using local intermediate values.
         double best = objectives[0]; // Read the best solution retained so far from the relevant indexed position.
         double worst = objectives[0];
-        for (int i = 1; i < objectives.Length; i++)
+        for (int i = 1; i < objectives.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (sense.IsBetter(objectives[i], best)) best = objectives[i];
-            if (sense.IsBetter(worst, objectives[i])) worst = objectives[i];
+            if (sense.IsBetter(objectives[i], best)) best = objectives[i]; // Use the predicate's outcome to decide whether to enter the guarded work.
+            if (sense.IsBetter(worst, objectives[i])) worst = objectives[i]; // Use the predicate's outcome to decide whether to enter the guarded work.
         } // Finish the current indexed update before advancing i.
 
         double denominator = best - worst;
         if (Math.Abs(denominator) <= 1e-15) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Keep the work that depends on this condition within the guarded path.
             double uniform = 1.0 / objectives.Length;
-            for (int i = 0; i < masses.Length; i++) masses[i] = uniform;
+            for (int i = 0; i < masses.Length; i++) masses[i] = uniform; // Process the indexed range using i to select the current entry.
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -223,14 +223,14 @@ public sealed class GravitationalSearchOptimizer :
         for (int i = 0; i < objectives.Length; i++) // Visit each element of objectives in index order.
         { // Process the current item selected by the i index.
             masses[i] = (objectives[i] - worst) / denominator; // Store this step's value in the selected entry of masses.
-            if (masses[i] < 0.0 && masses[i] > -1e-12) masses[i] = 0.0;
+            if (masses[i] < 0.0 && masses[i] > -1e-12) masses[i] = 0.0; // Require all the stated predicates before taking this branch.
             sum += masses[i]; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
         if (!(sum > 0.0) || !double.IsFinite(sum)) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException("GSA mass normalization failed."); // Stop this path and report the exception instead of returning a partial result.
 
-        for (int i = 0; i < masses.Length; i++) masses[i] /= sum;
+        for (int i = 0; i < masses.Length; i++) masses[i] /= sum; // Process the indexed range using i to select the current entry.
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static int[] RankMassesDescending(ReadOnlySpan<double> masses)
@@ -248,8 +248,8 @@ public sealed class GravitationalSearchOptimizer :
     private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestObjective.
         double best = values[0]; // Read the best solution retained so far from the relevant indexed position.
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], best)) best = values[i];
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], best)) best = values[i]; // Use the predicate's outcome to decide whether to enter the guarded work.
         return best; // Return the best solution retained so far to the caller.
     } // End BestObjective after resolving its result or failure path.
 

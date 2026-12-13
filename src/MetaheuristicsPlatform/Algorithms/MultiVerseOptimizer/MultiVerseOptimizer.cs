@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer;
+namespace MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer; // Keep the following types in the MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer namespace.
 
 /// <summary>Implements Multi-Verse Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Non-negative-cost bounded continuous minimization using white-hole exchange and best-universe wormholes</remarks>
@@ -28,12 +28,12 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<double[]> Optimize(IOptimizationProblem<double[]> problem,MultiVerseOptimizerParameters parameters,ISolutionCloner<double[]> solutionCloner,IStoppingCriterion stoppingCriterion,OptimizationOptions? options=null,IOptimizationCallback<double[]>? callback=null,CancellationToken cancellationToken=default) // Start the platform lifecycle with the problem and policies chosen by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
-        ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);ArgumentNullException.ThrowIfNull(solutionCloner);ArgumentNullException.ThrowIfNull(stoppingCriterion);parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);ArgumentNullException.ThrowIfNull(solutionCloner);ArgumentNullException.ThrowIfNull(stoppingCriterion);parameters.Validate(); // Apply the ThrowIfNull guard before using the current inputs.
         if(problem.Sense != OptimizationSense.Minimize)throw new NotSupportedException("Canonical MVO preserves the original minimization-oriented inflation-rate roulette and requires minimization."); // Reject the invalid input or state before the remaining operation can use it.
         if(problem is not ISpanContinuousOptimizationProblem continuousProblem)throw new NotSupportedException("MVO requires ISpanContinuousOptimizationProblem."); // Reject the invalid input or state before the remaining operation can use it.
         IBoundedContinuousSearchSpace searchSpace=continuousProblem.SearchSpace;int d=searchSpace.Dimension;if(d<=0)throw new InvalidOperationException("MVO requires a positive dimension.");
         int n=parameters.PopulationSize;double[][] u=CreatePopulation(n,d);double[] f=new double[n];var context=new OptimizationContext<double[]>(Descriptor,problem,solutionCloner,stoppingCriterion,options,callback,cancellationToken);var state=new MultiVerseOptimizerState(0,MultiVerseOptimizerPhase.Initialization,parameters.WormholeExistenceProbabilityMinimum,1.0,null);context.Start(state);
-        for(int i=0;i<n;i++){searchSpace.Sample(context.Random,u[i]);f[i]=context.Evaluate(u[i],state);RequireNonNegative(f[i]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);}
+        for(int i=0;i<n;i++){searchSpace.Sample(context.Random,u[i]);f[i]=context.Evaluate(u[i],state);RequireNonNegative(f[i]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);} // Process the indexed range using i to select the current entry.
         double[] best=new double[d]; // Allocate storage for the best solution retained so far before filling its entries.
         for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
@@ -41,10 +41,10 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
             double norm=Math.Sqrt(order.Sum(i=>f[i]*f[i]));double[] ni=new double[n];if(norm>0.0)for(int rank=0;rank<n;rank++)ni[rank]=f[order[rank]]/norm;
             double wep=parameters.WormholeExistenceProbabilityMinimum+(double)iteration/parameters.MaximumIterations*(parameters.WormholeExistenceProbabilityMaximum-parameters.WormholeExistenceProbabilityMinimum);double tdr=1.0-Math.Pow((double)iteration/parameters.MaximumIterations,1.0/parameters.ExploitationAccuracy);
             double[][] next=CreatePopulation(n,d);Array.Copy(best,next[0],d);ReadOnlySpan<double> lo=searchSpace.LowerBounds,hi=searchSpace.UpperBounds;
-            for(int rank=1;rank<n;rank++)
+            for(int rank=1;rank<n;rank++) // Process the indexed range using rank to select the current entry.
             { // Process the current item selected by the rank index.
                 int sourceIndex=order[rank];Array.Copy(u[sourceIndex],next[rank],d); // Record the source index for later lookup or update.
-                for(int j=0;j<d;j++)
+                for(int j=0;j<d;j++) // Process the indexed range using j to select the current entry.
                 { // Process the current item selected by the j index.
                     if(context.Random.NextDouble()<ni[rank]){int donorRank=OriginalRoulette(ni,context.Random);next[rank][j]=u[order[donorRank]][j];} // Enter this case when the value reaches the lower side of the comparison boundary.
                     if(context.Random.NextDouble()<wep){double step=tdr*((hi[j]-lo[j])*context.Random.NextDouble()+lo[j]);next[rank][j]=context.Random.NextDouble()<0.5?best[j]+step:best[j]-step;} // Enter this case when the value reaches the lower side of the comparison boundary.
@@ -52,7 +52,7 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
                 searchSpace.Clamp(next[rank]);
             } // Finish the current indexed update before advancing rank.
             state=new MultiVerseOptimizerState(iteration-1,MultiVerseOptimizerPhase.WhiteHoleAndWormhole,wep,tdr,bestFitness); // Update the current algorithm state for the current search step.
-            for(int rank=0;rank<n;rank++){u[rank]=next[rank];f[rank]=context.Evaluate(u[rank],state);RequireNonNegative(f[rank]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);}
+            for(int rank=0;rank<n;rank++){u[rank]=next[rank];f[rank]=context.Evaluate(u[rank],state);RequireNonNegative(f[rank]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);} // Process the indexed range using rank to select the current entry.
             int bi=BestIndex(f);state=new MultiVerseOptimizerState(iteration,MultiVerseOptimizerPhase.CompletedIteration,wep,tdr,f[bi]);context.CompleteIteration(state.BestInflationRate,state);var itStop=context.EvaluateStopping(state);if(itStop.ShouldStop)return context.Complete(itStop,state);
         } // Finish the current indexed update before advancing iteration.
         return context.Complete(StoppingDecision.Stop("MaximumMVOIterations","The configured MVO iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.

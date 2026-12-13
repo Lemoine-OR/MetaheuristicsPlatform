@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso namespace.
 
 /// <summary>Implements Species-Based Particle Swarm Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class SpeciesBasedPsoOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.SpeciesBasedPso,
+            Id = MetaheuristicAlgorithmIds.SpeciesBasedPso, // Set the id for later work on this path.
             Name = "Species-Based Particle Swarm Optimization", // Set the constructed object's name before using it.
             Acronym = "SPSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -60,10 +60,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
     ReadOnlySpan<double> lower =
-        problem.SearchSpace.LowerBounds;
+        problem.SearchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
     ReadOnlySpan<double> upper =
-        problem.SearchSpace.UpperBounds;
+        problem.SearchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
     for (int iteration = 0; // Index this pass using the configured iteration limit as its boundary.
          iteration < parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
@@ -73,16 +73,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         int[] leader =
         BuildSpecies( // Compute leader from the inputs supplied in the following call.
-            swarm,
+            swarm, // Supply swarm as input 1 to BuildSpecies.
             parameters.NicheRadius, // Use the configured niche radius for this operation.
             problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-        for (int i = 0; i < swarm.Count; i++)
+        for (int i = 0; i < swarm.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double[] leaderPosition =
-                swarm[leader[i]].PersonalBest;
+                swarm[leader[i]].PersonalBest; // Read the current personal best into the local leader position.
 
-            for (int d = 0;
+            for (int d = 0; // Process the indexed range using d to select the current entry.
                  d < swarm[i].Position.Length; // Keep this pass within the range ending at swarm[i].Position.Length.
                  d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
@@ -107,43 +107,43 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             } // Finish the current indexed update before advancing d.
 
             swarm[i].Objective = // Update the objective on the existing instance.
-                problem.Evaluate(
-                    swarm[i].Position);
+                problem.Evaluate( // Use the result of Evaluate to refresh the objective.
+                    swarm[i].Position); // Read the position value for Evaluate.
 
             evaluations++; // Advance the objective-evaluation count after accounting for the current item.
 
-            if (MultimodalToolkit.Better(
-                    swarm[i].Objective,
-                    swarm[i].PersonalBestObjective,
+            if (MultimodalToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
+                    swarm[i].Objective, // Read the objective value for Better.
+                    swarm[i].PersonalBestObjective, // Read the personal best objective value for Better.
                     problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
             { // Keep the work that depends on this condition within the guarded path.
                 swarm[i].PersonalBestObjective = // Update the personal best objective on the existing instance.
                     swarm[i].Objective;
 
                 Array.Copy(
-                    swarm[i].Position,
-                    swarm[i].PersonalBest,
-                    swarm[i].Position.Length);
+                    swarm[i].Position, // Read the position value for Copy.
+                    swarm[i].PersonalBest, // Read the personal best value for Copy.
+                    swarm[i].Position.Length); // Read the length value for Copy.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
     } // Finish the current indexed update before advancing iteration.
 
     List<MultimodalCandidate> archive = // Compute the donor or solution archive once for the operations that follow.
         swarm // Compute the donor or solution archive using the operation and inputs below.
-            .Select(candidate =>
+            .Select(candidate => // Project each input entry to the form consumed by the next stage.
                 new MultimodalCandidate(
-                    (double[])candidate.PersonalBest.Clone(),
-                    candidate.PersonalBestObjective))
+                    (double[])candidate.PersonalBest.Clone(), // Pass the value using the double[] representation expected at this point.
+                    candidate.PersonalBestObjective)) // Read the personal best objective value for MultimodalCandidate.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
     double resultRadius =
-        parameters.NicheRadius;
+        parameters.NicheRadius; // Read the current niche radius into the local result radius.
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
         MultimodalToolkit.ExtractDistinctOptima( // Use the value computed by ExtractDistinctOptima as an input to MultimodalOptimizationResult.
             archive, // Pass the donor or solution archive to ExtractDistinctOptima.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-            resultRadius,
+            resultRadius, // Supply resultRadius as input 3 to ExtractDistinctOptima.
             parameters.MaximumOptima), // Use the configured maximum optima for this operation.
         evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
         parameters.MaximumIterations, // Pass the configured iteration limit to MultimodalOptimizationResult.
@@ -156,14 +156,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BuildSpecies.
         int[] leader =
-            Enumerable.Repeat(-1, swarm.Count)
+            Enumerable.Repeat(-1, swarm.Count) // Use the result of ToArray as the leader for subsequent work.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         int[] order =
-            Enumerable.Range(0, swarm.Count)
-                .OrderBy(index =>
+            Enumerable.Range(0, swarm.Count) // Use the result of ToArray as the order for subsequent work.
+                .OrderBy(index => // Apply the stated ordering key to the sequence.
                     MultimodalToolkit.Key(
-                        swarm[index].Objective,
+                        swarm[index].Objective, // Read the objective value for Key.
                         sense)) // Pass the objective direction to Key.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -176,10 +176,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             foreach (int seed in seeds) // Process each seed from the supplied sequence.
             { // Handle the current seed from the input sequence.
                 if (MultimodalToolkit.Distance( // Enter this case when the value reaches the lower side of the comparison boundary.
-                        swarm[seed].Position,
-                        swarm[index].Position) <= radius)
+                        swarm[seed].Position, // Read the position value for Distance.
+                        swarm[index].Position) <= radius) // Read the position value for Distance.
                 { // Keep the work that depends on this condition within the guarded path.
-                    chosenSeed = seed;
+                    chosenSeed = seed; // Set the chosen seed for later work on this path.
                     break; // End the current traversal once this branch establishes its outcome.
                 } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current seed before advancing the sequence.
@@ -187,7 +187,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             if (chosenSeed < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
                 seeds.Add(index);
-                chosenSeed = index;
+                chosenSeed = index; // Set the chosen seed for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             leader[index] = chosenSeed; // Store this step's value in the selected entry of leader.

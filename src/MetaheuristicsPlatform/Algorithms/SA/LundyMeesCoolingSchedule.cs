@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Lundy-Mees cooling: T_next = T / (1 + beta * T).
@@ -25,7 +25,7 @@ public sealed class LundyMeesCoolingSchedule :
                 nameof(beta)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Beta = beta;
+        Beta = beta; // Set the beta for later work on this path.
     } // Complete LundyMeesCoolingSchedule construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
@@ -42,7 +42,7 @@ public sealed class LundyMeesCoolingSchedule :
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
         double temperature =
-            context.CurrentTemperature;
+            context.CurrentTemperature; // Read the current current temperature into the local temperature.
 
         if (!double.IsFinite(temperature) || // Reject the invalid input or state before the remaining operation can use it.
             temperature <= 0.0)
@@ -51,7 +51,7 @@ public sealed class LundyMeesCoolingSchedule :
                 nameof(context)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             temperature / // Use the current temperature as the numerator.
             (1.0 + // Use this denominator to scale the numerator.
              Beta * // Use the beta as a factor in the product.

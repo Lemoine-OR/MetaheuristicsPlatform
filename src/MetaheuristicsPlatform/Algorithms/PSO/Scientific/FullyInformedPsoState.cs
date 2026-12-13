@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Scientific namespace.
 
 internal sealed record FullyInformedPsoState(
     int CompletedIterations, // Receive the completed iterations through the int contract.

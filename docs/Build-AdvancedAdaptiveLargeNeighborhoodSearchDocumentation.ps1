@@ -8,11 +8,11 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Html([string]$Value) { # Encode data before inserting it into HTML.
-    return [System.Net.WebUtility]::HtmlEncode($Value)
+    return [System.Net.WebUtility]::HtmlEncode($Value) # Return the stated value or end the helper on this control path.
 } # Keep the HTML encoding local to this helper.
 
 function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer shared by the generated artifacts.
-    $directory = Split-Path -Parent $Path
+    $directory = Split-Path -Parent $Path # Resolve the directory for the file operation that follows.
 
     if ($directory -and
         -not (Test-Path -LiteralPath $directory)) {
@@ -43,9 +43,9 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "advanced-adaptive-large-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "advanced-adaptive-large-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -115,7 +115,7 @@ $($cards -join "`n")
 "@
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "advanced-adaptive-large-neighborhood-search-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $componentDirectory "advanced-adaptive-large-neighborhood-search-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     $page
 
 $homePath = # Locate the generated home page before inspecting or updating its links.

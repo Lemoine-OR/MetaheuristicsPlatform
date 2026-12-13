@@ -1,7 +1,7 @@
 using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
 using MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Matheuristics;
+using MetaheuristicsPlatform.Matheuristics; // Bring the MetaheuristicsPlatform.Matheuristics contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
@@ -16,8 +16,8 @@ public class MipAdaptiveLargeNeighborhoodSearchOptimizerBenchmarks // Keep the b
     { // Enter the measured operation after fixture setup.
         return new MipAdaptiveLargeNeighborhoodSearchOptimizer() // Return the best recorded objective to the caller.
             .Optimize( // Measure or verify the production search with the configured fixture.
-                _domain,
-                new MipAdaptiveLargeNeighborhoodSearchParameters(),
+                _domain, // Supply _domain as input 1 to Optimize.
+                new MipAdaptiveLargeNeighborhoodSearchParameters(), // Construct the value consumed as input 2 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.

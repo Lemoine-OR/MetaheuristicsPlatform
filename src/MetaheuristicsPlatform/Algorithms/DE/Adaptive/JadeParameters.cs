@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the MetaheuristicsPlatform.Algorithms.DE.Execution contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
@@ -79,11 +79,11 @@ public sealed class JadeParameters :
                 "p must identify at least one p-best candidate."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ArgumentNullException.ThrowIfNull(
-            VariationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            VariationExecution); // Supply VariationExecution as input 1 to ThrowIfNull.
 
-        ArgumentNullException.ThrowIfNull(
-            EvaluationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
         VariationExecution.Validate();
         EvaluationExecution.Validate();
@@ -93,8 +93,8 @@ public sealed class JadeParameters :
 
     internal JadeParameterAdaptationPolicy CreateAdaptationPolicy() =>
         new( // Assemble the target-typed result using the ordered inputs below.
-            InitialMeanDifferentialWeight,
-            InitialMeanCrossoverProbability,
+            InitialMeanDifferentialWeight, // Supply InitialMeanDifferentialWeight as input 1 to the enclosing constructor.
+            InitialMeanCrossoverProbability, // Supply InitialMeanCrossoverProbability as input 2 to the enclosing constructor.
             AdaptationRate, // Use the current adaptation rate for the target-typed constructor.
-            DistributionScale);
+            DistributionScale); // Supply DistributionScale as input 4 to the enclosing constructor.
 } // End the scope of the members that make up JadeParameters.

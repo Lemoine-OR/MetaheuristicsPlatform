@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Computes the stochastic attraction contribution for one particle.

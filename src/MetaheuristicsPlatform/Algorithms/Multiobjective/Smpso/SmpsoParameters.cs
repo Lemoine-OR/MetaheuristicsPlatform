@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso namespace.
 /// <summary>Defines the settings passed to the Smpso implementation.</summary>
 public sealed class SmpsoParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for SmpsoParameters within this type.

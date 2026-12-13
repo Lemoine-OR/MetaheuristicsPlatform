@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch;
+namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch namespace.
 /// <summary>Defines the settings passed to the Symbiotic Organisms Search implementation.</summary>
 public sealed class SymbioticOrganismsSearchParameters : IMetaheuristicParameters { // Defines the settings passed to the Symbiotic Organisms Search implementation.
     /// <summary>Configured population size for the search.</summary>

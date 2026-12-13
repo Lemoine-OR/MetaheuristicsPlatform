@@ -42,11 +42,11 @@ $required = @(
     "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md"
 ) # Finish collecting the inputs for the next operation.
 
-foreach ($relative in $required) {
+foreach ($relative in $required) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "CMA-ES validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsOptimizer.cs"
@@ -105,7 +105,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\cma-es-component-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entries = @($catalog.entries)
+$entries = @($catalog.entries) # Collect the entries for the next processing step.
 
 foreach ($foundationId in @(
     "cma.sampling.multivariate-normal",
@@ -122,7 +122,7 @@ foreach ($foundationId in @(
         [string]$foundation[0].status -ne "implemented") {
         throw "CMA-ES validation: foundation identity '$foundationId' is missing, duplicated or not implemented." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 foreach ($id in @(
     "cma.sampling.multivariate-normal",
@@ -172,7 +172,7 @@ foreach ($pageRelative in @(
     "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md",
     "docs\pages\components\cma-es-components.md"
 )) { # Finish collecting the input list before processing its entries.
-    $text = Read-Utf8 $pageRelative
+    $text = Read-Utf8 $pageRelative # Retain the text for rendering or validation.
 
     if ([regex]::IsMatch($text, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
         throw "CMA-ES validation: '$pageRelative' contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
@@ -181,8 +181,8 @@ foreach ($pageRelative in @(
     if ([regex]::IsMatch($text, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stated validation precondition.
         throw "CMA-ES validation: '$pageRelative' contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "CMA-ES validation passed: canonical full covariance + positive logarithmic recombination + CSA + rank-one/rank-mu adaptation + stable v0.46 foundation identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

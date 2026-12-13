@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Execution; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Execution namespace.
 
 /// <summary>
 /// Performance controls for homogeneous PSO particle-level CPU execution.
@@ -56,10 +56,10 @@ public sealed class PsoExecutionOptions
     { // Prepare the local state needed to produce the result of ShouldParallelize.
         Validate();
 
-        if (particleCount <= 1 ||
+        if (particleCount <= 1 || // Take this branch when any of the stated alternatives holds.
             Environment.ProcessorCount <= 1)
         { // Apply the case selected by the size of the inputs or current state.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Finish processing the size-dependent case.
 
         return Mode switch

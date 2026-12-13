@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// One central hub connected to every other particle.
@@ -20,8 +20,8 @@ public sealed class HubAndSpokeTopology : IPsoTopology
             throw new ArgumentOutOfRangeException(nameof(hubIndex)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        HubIndex = hubIndex;
-        IncludeSelf = includeSelf;
+        HubIndex = hubIndex; // Set the hub index for later work on this path.
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete HubAndSpokeTopology construction after its initialization steps.
 
     /// <summary>The index of the particle that acts as the hub.</summary>
@@ -32,7 +32,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "hub-and-spoke",
+        Id = "hub-and-spoke", // Set the id for later work on this path.
         Name = "Hub-and-Spoke", // Set the constructed object's name before using it.
         Aliases = new[] { "star (Kennedy & Mendes 2002)" }, // Set the constructed object's aliases before using it.
         Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
@@ -58,7 +58,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 
-        for (int i = 0; i < context.SwarmSize; i++)
+        for (int i = 0; i < context.SwarmSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (i != HubIndex) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
@@ -67,6 +67,6 @@ public sealed class HubAndSpokeTopology : IPsoTopology
         } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up HubAndSpokeTopology.

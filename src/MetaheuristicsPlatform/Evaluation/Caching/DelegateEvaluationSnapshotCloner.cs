@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Caching;
+namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Caching namespace.
 
 /// <summary>Adapts a caller-supplied snapshot function to the evaluation cache.</summary>
 /// <typeparam name="T">Value accepted and returned by the snapshot function.</typeparam>
@@ -13,8 +13,8 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
     public DelegateEvaluationSnapshotCloner( // Stores the function used to capture snapshots.
         Func<T, T> clone) // Function responsible for isolating mutable state.
     { // Establish the initial state of DelegateEvaluationSnapshotCloner.
-        _clone =
-            clone ??
+        _clone = // Set the clone for later work on this path.
+            clone ?? // Compute the next clone from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(clone)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateEvaluationSnapshotCloner construction after its initialization steps.

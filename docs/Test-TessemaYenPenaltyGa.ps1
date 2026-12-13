@@ -24,7 +24,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "10.1109/TSMCA.2009.2013333"
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for adaptive-penalty-formulation-ga-tessema-yen-2009: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
-$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "adaptive-penalty-formulation-ga-tessema-yen-2009" })
+$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "adaptive-penalty-formulation-ga-tessema-yen-2009" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for adaptive-penalty-formulation-ga-tessema-yen-2009." }
 if ([string]$entries[0].doi -ne "10.1109/TSMCA.2009.2013333") { throw "Scientific catalog DOI mismatch for adaptive-penalty-formulation-ga-tessema-yen-2009." }
 Write-Host "Scientific structured contract GREEN: adaptive-penalty-formulation-ga-tessema-yen-2009" -ForegroundColor Green # Emit the operation status to the runner log.

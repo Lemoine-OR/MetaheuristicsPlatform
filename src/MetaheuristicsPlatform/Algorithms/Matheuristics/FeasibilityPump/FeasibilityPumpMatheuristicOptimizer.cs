@@ -1,10 +1,10 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Matheuristics;
+using MetaheuristicsPlatform.Matheuristics; // Bring the MetaheuristicsPlatform.Matheuristics contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.FeasibilityPump;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.FeasibilityPump; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.FeasibilityPump namespace.
 
 /// <summary>Implements Feasibility Pump for the platform.</summary>
 /// <remarks>Catalog applicability: Generic MIP feasibility search when the domain can solve relaxation projections and test integer feasibility.</remarks>
@@ -15,15 +15,15 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.FeasibilityPumpMatheuristic,
+            Id = MetaheuristicAlgorithmIds.FeasibilityPumpMatheuristic, // Set the id for later work on this path.
             Name = "Feasibility Pump", // Set the constructed object's name before using it.
             Acronym = "FP", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.Hybrid |
+                MetaheuristicMechanism.Hybrid | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -69,12 +69,12 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
 
         MatheuristicSolveResult relaxationResult =
             ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
-                domain,
-                new ExactRepairRequest(),
+                domain, // Supply domain as input 1 to SolveRelaxation.
+                new ExactRepairRequest(), // Construct the value consumed as input 2 to SolveRelaxation.
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
-        if (!relaxationResult.HasSolution)
+        if (!relaxationResult.HasSolution) // Handle the case rejected by the predicate.
             return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
                 best, trace, exactSolves, relaxationSolves, 0, seed); // Pass the best solution retained so far to Result.
 
@@ -90,13 +90,13 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         {
             MatheuristicPoint rounded =
                 ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
-                    domain,
-                    relaxation);
+                    domain, // Supply domain as input 1 to RoundRelaxation.
+                    relaxation); // Supply relaxation as input 2 to RoundRelaxation.
 
             if (rounded.IsIntegerFeasible)
             { // Keep the work that depends on this condition within the guarded path.
-                if (ExactRepairToolkit.Better(
-                        rounded,
+                if (ExactRepairToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
+                        rounded, // Supply rounded as input 1 to Better.
                         best, // Pass the best solution retained so far to Better.
                         domain.Sense)) // Pass the configured optimization direction to Better.
                     best = rounded; // Update the best solution retained so far for the current search step.
@@ -109,10 +109,10 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
             double[] target = // Compute the target candidate index once for the operations that follow.
                 rounded.Values.ToArray(); // Compute the target candidate index using the operation and inputs below.
 
-            if (previousTarget is not null &&
+            if (previousTarget is not null && // Require all the stated predicates before taking this branch.
                 SameVector(previousTarget, target)) // Require this additional condition before taking the guarded path.
                 PerturbBinaryTarget(
-                    domain,
+                    domain, // Supply domain as input 1 to PerturbBinaryTarget.
                     target, // Pass the target candidate index to PerturbBinaryTarget.
                     random); // Pass the caller's random stream to PerturbBinaryTarget.
 
@@ -122,30 +122,30 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
             relaxationResult = // Replace the relaxation result with the value returned by SolveRelaxation.
-                ExactRepairToolkit.SolveRelaxation(
-                    domain,
-                    request,
+                ExactRepairToolkit.SolveRelaxation( // Use the result of SolveRelaxation to refresh the relaxation result.
+                    domain, // Supply domain as input 1 to SolveRelaxation.
+                    request, // Supply request as input 2 to SolveRelaxation.
                     cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                     ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
             trace.Add("feasibility-pump-projection");
 
-            if (!relaxationResult.HasSolution)
+            if (!relaxationResult.HasSolution) // Handle the case rejected by the predicate.
                 break; // End the current traversal once this branch establishes its outcome.
 
-            relaxation =
-                relaxationResult.Point ??
+            relaxation = // Set the relaxation for later work on this path.
+                relaxationResult.Point ?? // Compute the next relaxation from the following expression.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Feasibility Pump projection returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-            previousTarget = target;
+            previousTarget = target; // Set the previous target for later work on this path.
         }
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
-            trace,
-            exactSolves,
-            relaxationSolves,
+            trace, // Supply trace as input 2 to Result.
+            exactSolves, // Supply exactSolves as input 3 to Result.
+            relaxationSolves, // Supply relaxationSolves as input 4 to Result.
             iteration, // Pass the current iteration index to Result.
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
@@ -165,13 +165,13 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         IReadOnlyList<double> right) // Receive the right through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of SameVector.
         if (left.Count != right.Count) // Handle the case where the compared values differ.
-            return false;
+            return false; // Report the negative outcome for this path.
 
-        for (int index = 0; index < left.Count; index++)
+        for (int index = 0; index < left.Count; index++) // Process the indexed range using index to select the current entry.
             if (left[index] != right[index]) // Handle the case where the compared values differ.
-                return false;
+                return false; // Report the negative outcome for this path.
 
-        return true;
+        return true; // Report the affirmative outcome for this path.
     } // End SameVector after resolving its result or failure path.
 
     private static void PerturbBinaryTarget(
@@ -180,16 +180,16 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for PerturbBinaryTarget to the current operation.
         int[] binary =
-            ExactRepairToolkit.BinaryIndices(domain);
+            ExactRepairToolkit.BinaryIndices(domain); // Use the result of BinaryIndices as the binary for subsequent work.
 
         if (binary.Length == 0) // Apply the case that requires these values to match.
-            return;
+            return; // Leave the operation without executing the remaining statements.
 
         int index =
             binary[random.NextInt32(binary.Length)];
 
         target[index] = // Write the indexed entry from the target candidate index into its indexed slot.
-            target[index] >= 0.5
+            target[index] >= 0.5 // Select the next selected buffer entry through the condition below.
                 ? 0.0 // Use this value when the preceding condition holds.
                 : 1.0; // Use this alternative when the preceding condition fails.
     } // Return control to the caller after PerturbBinaryTarget completes.

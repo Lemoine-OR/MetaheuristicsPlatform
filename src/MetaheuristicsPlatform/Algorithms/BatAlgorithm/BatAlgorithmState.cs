@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BatAlgorithm namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum BatAlgorithmPhase // Identifies the algorithm phase reported by a search checkpoint.

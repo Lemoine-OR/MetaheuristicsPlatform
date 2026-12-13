@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Selects the best personal-best position among topology-defined informers.
@@ -15,7 +15,7 @@ public static class BestNeighborhoodGuideSelector
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         ReadOnlySpan<int> neighbors =
-            context.Graph.GetNeighbors(particle);
+            context.Graph.GetNeighbors(particle); // Use the result of GetNeighbors as the neighbors for subsequent work.
 
         if (neighbors.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -27,13 +27,13 @@ public static class BestNeighborhoodGuideSelector
         double bestFitness = // Compute the best objective recorded so far once for the operations that follow.
             context.GetPersonalBestFitness(best); // Compute the best objective recorded so far using the operation and inputs below.
 
-        for (int i = 1; i < neighbors.Length; i++)
+        for (int i = 1; i < neighbors.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int candidate = neighbors[i]; // Read the candidate solution from the relevant indexed position.
             double candidateFitness = // Compute the proposed fitness once for the operations that follow.
                 context.GetPersonalBestFitness(candidate); // Compute the proposed fitness using the operation and inputs below.
 
-            if (context.Sense.IsBetter(
+            if (context.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                 candidateFitness, // Pass the proposed fitness to IsBetter.
                 bestFitness)) // Pass the best objective recorded so far to IsBetter.
             { // Enter the replacement path only for a better objective under the configured sense.

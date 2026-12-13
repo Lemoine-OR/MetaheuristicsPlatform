@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum ImperialistCompetitiveAlgorithmPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

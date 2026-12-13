@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.Random;
+using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the MetaheuristicsPlatform.Algorithms.DE.Random contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
@@ -19,8 +19,8 @@ public sealed class FixedDeParameterAdaptationPolicy :
     { // Establish the initial state of FixedDeParameterAdaptationPolicy.
         _parameters = // Update the method-specific settings for the current search step.
             new DeControlParameters(
-                differentialWeight,
-                crossoverProbability);
+                differentialWeight, // Supply differentialWeight as input 1 to DeControlParameters.
+                crossoverProbability); // Supply crossoverProbability as input 2 to DeControlParameters.
 
         _parameters.Validate();
     } // Complete FixedDeParameterAdaptationPolicy construction after its initialization steps.
@@ -40,7 +40,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Workspace for target-specific control parameters.
         int activePopulationSize) // Number of active targets when the run starts.
     { // Prepare the state consumed by the first search update.
-        ArgumentNullException.ThrowIfNull(buffers);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -69,8 +69,8 @@ public sealed class FixedDeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Workspace receiving the control parameters.
         DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
     { // Limit intermediate state for PrepareGeneration to the current operation.
-        ArgumentNullException.ThrowIfNull(buffers);
-        ArgumentNullException.ThrowIfNull(randomStreams);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(randomStreams); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -95,14 +95,14 @@ public sealed class FixedDeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
     { // Resolve the final state and accounting for this operation.
-        ArgumentNullException.ThrowIfNull(buffers);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
         if (feedback.Length != // Reject the invalid input or state before the remaining operation can use it.
-            context.ActivePopulationSize)
+            context.ActivePopulationSize) // Compare the preceding value against this reference.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.", // Supply this fixed value at argument 1 of ArgumentException.

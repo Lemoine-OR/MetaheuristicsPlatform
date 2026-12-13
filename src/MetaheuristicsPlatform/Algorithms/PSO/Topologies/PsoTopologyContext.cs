@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Read-only state exposed to topology construction and rebuild logic.
@@ -26,11 +26,11 @@ public sealed class PsoTopologyContext
             throw new ArgumentOutOfRangeException(nameof(swarmSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        SwarmSize = swarmSize;
-        Iteration = iteration;
-        Sense = sense;
+        SwarmSize = swarmSize; // Set the swarm size for later work on this path.
+        Iteration = iteration; // Set the iteration for later work on this path.
+        Sense = sense; // Set the sense for later work on this path.
         _currentFitness = currentFitness ?? Array.Empty<double>(); // Update the current fitness for the current search step.
-        _personalBestFitness = personalBestFitness ?? Array.Empty<double>();
+        _personalBestFitness = personalBestFitness ?? Array.Empty<double>(); // Set the personal best fitness for later work on this path.
         _positions = positions; // Update the particle coordinates for the current search step.
 
         if (_currentFitness.Length != 0 && // Reject the invalid input or state before the remaining operation can use it.

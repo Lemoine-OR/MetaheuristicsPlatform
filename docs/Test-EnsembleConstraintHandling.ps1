@@ -24,7 +24,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "10.1109/TEVC.2009.2033582"
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for ensemble-constraint-handling-mallipeddi-suganthan-2010: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
-$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "ensemble-constraint-handling-mallipeddi-suganthan-2010" })
+$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "ensemble-constraint-handling-mallipeddi-suganthan-2010" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for ensemble-constraint-handling-mallipeddi-suganthan-2010." }
 if ([string]$entries[0].doi -ne "10.1109/TEVC.2009.2033582") { throw "Scientific catalog DOI mismatch for ensemble-constraint-handling-mallipeddi-suganthan-2010." }
 Write-Host "Scientific structured contract GREEN: ensemble-constraint-handling-mallipeddi-suganthan-2010" -ForegroundColor Green # Emit the operation status to the runner log.

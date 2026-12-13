@@ -29,4 +29,4 @@ $notes = "# MetaheuristicsPlatform $Version`r`n`r`n$body`r`n"
 $parent = Split-Path -Parent $OutputPath
 if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
 [System.IO.File]::WriteAllText($OutputPath, $notes, [System.Text.UTF8Encoding]::new($false))
-Write-Output $OutputPath
+Write-Output $OutputPath # Pass the selected value to the pipeline consumer.

@@ -42,7 +42,7 @@ foreach ($relative in @(
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Advanced ACO validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $acs =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonySystemOptimizer.cs"
@@ -124,7 +124,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\advanced-ant-colony-optimization-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entries = @($catalog.entries)
+$entries = @($catalog.entries) # Collect the entries for the next processing step.
 $implemented = @($entries | Where-Object status -eq "implemented")
 $deferred = @($entries | Where-Object status -eq "reviewed-deferred")
 
@@ -144,7 +144,7 @@ foreach ($pageRelative in @(
     "docs\pages\algorithms\max-min-ant-system-stutzle-hoos-2000.md",
     "docs\pages\components\advanced-ant-colony-optimization.md"
 )) { # Finish collecting the input list before processing its entries.
-    $page = Read-Utf8 $pageRelative
+    $page = Read-Utf8 $pageRelative # Retain the page for rendering or validation.
 
     if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
         throw "Advanced ACO validation: '$pageRelative' contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
@@ -153,8 +153,8 @@ foreach ($pageRelative in @(
     if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stated validation precondition.
         throw "Advanced ACO validation: '$pageRelative' contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Advanced ACO validation passed: ACS + MMAS public algorithms, shared construction engine/memory, 8 executable mechanisms, 2 reviewed/deferred variants." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

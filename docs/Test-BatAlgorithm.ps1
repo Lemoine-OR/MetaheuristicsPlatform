@@ -23,7 +23,7 @@ foreach ($requiredPath in @(
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.

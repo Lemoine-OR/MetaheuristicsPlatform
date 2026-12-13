@@ -61,10 +61,10 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
     public void CanonicalJdeImprovesSphere()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            new SelfAdaptiveDifferentialEvolutionOptimizer()
+            new SelfAdaptiveDifferentialEvolutionOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
-                    new JdeParameters
+                    new JdeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = 100, // Fix the initial population size for this scenario.
                         VariationExecution = // Set the constructed object's variation execution before using it.
@@ -81,7 +81,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                             } // Finish setting the selected fields before passing the constructed object onward.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxIterationsStoppingCriterion(100),
+                    new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
@@ -98,7 +98,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
     public void Descriptor_ContainsBrestReferenceAndAdaptiveMechanism()
     { // Set up the input and exercise the contract under test.
         var descriptor =
-            new SelfAdaptiveDifferentialEvolutionOptimizer()
+            new SelfAdaptiveDifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -107,13 +107,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
-                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive));
+                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive)); // Read the adaptive value for HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1109/TEVC.2006.872133");
+                "10.1109/TEVC.2006.872133"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
@@ -124,7 +124,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
         return new SelfAdaptiveDifferentialEvolutionOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
-                new JdeParameters
+                new JdeParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 64, // Fix the initial population size for this scenario.
                     VariationExecution = // Set the constructed object's variation execution before using it.
@@ -141,7 +141,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxIterationsStoppingCriterion(30),
+                new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
@@ -162,7 +162,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                for (int i = 0;
+                for (int i = 0; // Process the indexed range using i to select the current entry.
                      i < position.Length; // Keep this pass within the range ending at position.Length.
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.

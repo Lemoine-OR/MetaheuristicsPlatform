@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.WhaleOptimization;
+namespace MetaheuristicsPlatform.Algorithms.WhaleOptimization; // Keep the following types in the MetaheuristicsPlatform.Algorithms.WhaleOptimization namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum WhaleOptimizationAlgorithmPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

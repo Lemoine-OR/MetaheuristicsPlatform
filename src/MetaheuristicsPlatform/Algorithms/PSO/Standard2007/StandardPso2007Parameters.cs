@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Standard2007 namespace.
 
 /// <summary>Defines the settings passed to the Standard Pso2007 implementation.</summary>
 public sealed class StandardPso2007Parameters : IMetaheuristicParameters

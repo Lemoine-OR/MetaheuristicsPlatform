@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Speciation namespace.
 
 internal sealed record SpeciesBasedPsoState(
     int CompletedIterations, // Receive the completed iterations through the int contract.

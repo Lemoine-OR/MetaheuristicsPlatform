@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Dynamics namespace.
 
 /// <summary>Defines iteration-dependent PSO velocity dynamics.</summary>
 public interface IPsoVelocityDynamics // Defines iteration-dependent PSO velocity dynamics.

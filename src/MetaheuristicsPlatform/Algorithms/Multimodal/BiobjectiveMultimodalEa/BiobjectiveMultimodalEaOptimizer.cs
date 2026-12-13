@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa namespace.
 
 /// <summary>Implements Bi-Objective Evolutionary Multimodal Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class BiobjectiveMultimodalEaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.BiobjectiveMultimodalEa,
+            Id = MetaheuristicAlgorithmIds.BiobjectiveMultimodalEa, // Set the id for later work on this path.
             Name = "Bi-Objective Evolutionary Multimodal Optimizer", // Set the constructed object's name before using it.
             Acronym = "BiOMEA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -95,16 +95,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultimodalToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 offspring.Add(
                     MultimodalToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
@@ -115,8 +115,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             population = // Update the parent population for the current search step.
-                BuildBiobjectiveScores(
-                    union,
+                BuildBiobjectiveScores( // Use the result of BuildBiobjectiveScores to refresh the population.
+                    union, // Supply union as input 1 to BuildBiobjectiveScores.
                     parameters.PopulationSize, // Pass the configured population size to BuildBiobjectiveScores.
                     problem, // Pass the problem definition to BuildBiobjectiveScores.
                     parameters.GradientStep, // Use the configured gradient step for this operation.
@@ -144,16 +144,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         double[] gradientNorm =
             new double[candidates.Count]; // Reserve the ordered storage for gradient norm before its entries are used.
 
-        for (int i = 0; i < candidates.Count; i++)
+        for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
             gradientNorm[i] = // Store this step's value in the selected entry of gradientNorm.
-                GradientNorm(
-                    candidates[i].Position,
+                GradientNorm( // Use the result of GradientNorm to refresh the selected buffer entry.
+                    candidates[i].Position, // Read the position value for GradientNorm.
                     problem, // Pass the problem definition to GradientNorm.
-                    gradientStep,
+                    gradientStep, // Supply gradientStep as input 3 to GradientNorm.
                     ref evaluations); // Pass the objective-evaluation count to GradientNorm.
 
         List<int> remaining =
-            Enumerable.Range(0, candidates.Count)
+            Enumerable.Range(0, candidates.Count) // Use the result of ToList as the remaining for subsequent work.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         List<MultimodalCandidate> selected =
@@ -175,12 +175,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
                     double leftObjective =
                         MultimodalToolkit.Key( // Compute left objective from the inputs supplied in the following call.
-                            candidates[j].Objective,
+                            candidates[j].Objective, // Read the objective value for Key.
                             problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
                     double rightObjective =
                         MultimodalToolkit.Key( // Compute right objective from the inputs supplied in the following call.
-                            candidates[i].Objective,
+                            candidates[i].Objective, // Read the objective value for Key.
                             problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
                     bool noWorseObjective =
@@ -195,26 +195,26 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         gradientNorm[j] < // Use this value on the left side of the range comparison.
                         gradientNorm[i]; // Use this value on the right side of the range comparison.
 
-                    if (noWorseObjective &&
+                    if (noWorseObjective && // Require all the stated predicates before taking this branch.
                         noWorseGradient && // Require this additional condition before taking the guarded path.
                         strictlyBetter) // Require this additional condition before taking the guarded path.
                     { // Keep the work that depends on this condition within the guarded path.
-                        dominated = true;
+                        dominated = true; // Set the dominated for later work on this path.
                         break; // End the current traversal once this branch establishes its outcome.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current j before advancing the sequence.
 
-                if (!dominated)
+                if (!dominated) // Handle the case rejected by the predicate.
                     front.Add(i);
             } // Finish the current i before advancing the sequence.
 
             foreach (int i in // Process each i from the supplied sequence.
                 front
-                    .OrderBy(index =>
+                    .OrderBy(index => // Apply the stated ordering key to the sequence.
                         gradientNorm[index])
-                    .ThenBy(index =>
+                    .ThenBy(index => // Apply the stated ordering key to the sequence.
                         MultimodalToolkit.Key(
-                            candidates[index].Objective,
+                            candidates[index].Objective, // Read the objective value for Key.
                             problem.Sense))) // Carry the problem's minimize or maximize direction into this operation.
             { // Handle the current i from the input sequence.
                 if (selected.Count >= populationSize) // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -237,10 +237,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
     { // Prepare the local state needed to produce the result of GradientNorm.
         ReadOnlySpan<double> lower =
-            problem.SearchSpace.LowerBounds;
+            problem.SearchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
         ReadOnlySpan<double> upper =
-            problem.SearchSpace.UpperBounds;
+            problem.SearchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
         double squaredNorm = 0.0;
 
@@ -274,10 +274,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             double fPlus =
-                problem.Evaluate(plus);
+                problem.Evaluate(plus); // Use the result of Evaluate as the f plus for subsequent work.
 
             double fMinus =
-                problem.Evaluate(minus);
+                problem.Evaluate(minus); // Use the result of Evaluate as the f minus for subsequent work.
 
             evaluations += 2; // Accumulate this contribution in the objective-evaluation count.
 
@@ -286,10 +286,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 denominator; // Use this denominator to scale the numerator.
 
             squaredNorm += // Accumulate this contribution in the squared norm.
-                derivative * derivative;
+                derivative * derivative; // Compute the next squared norm from the following expression.
         } // Finish the current indexed update before advancing d.
 
-        return Math.Sqrt(squaredNorm);
+        return Math.Sqrt(squaredNorm); // Return the result produced by Sqrt directly to the caller.
     } // End GradientNorm after resolving its result or failure path.
 
 } // End the scope of the members that make up BiobjectiveMultimodalEaOptimizer.

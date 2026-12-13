@@ -1,10 +1,10 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Metropolis acceptance rule used by simulated annealing.
@@ -60,7 +60,7 @@ public sealed class MetropolisAcceptancePolicy :
                 nameof(temperature)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Temperature =
+        Temperature = // Set the temperature for later work on this path.
             temperature;
     } // Return control to the caller after SetTemperature completes.
 
@@ -79,9 +79,9 @@ public sealed class MetropolisAcceptancePolicy :
 
         // Skipping the draw here keeps the stream aligned with the worsening decisions.
         if (context.Quality != // Handle the case where the compared values differ.
-            TrajectoryTransitionQuality.Worsening)
+            TrajectoryTransitionQuality.Worsening) // Compare the preceding value against this reference.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return true;
+            return true; // Report the affirmative outcome for this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         // Orient the objective change so that a worsening move has a positive loss.
@@ -94,10 +94,10 @@ public sealed class MetropolisAcceptancePolicy :
         // Use the loss-to-temperature ratio as the dimensionless exponent.
         double probability =
             AcceptanceProbability( // Compute probability from the inputs supplied in the following call.
-                degradation,
-                Temperature);
+                degradation, // Supply degradation as input 1 to AcceptanceProbability.
+                Temperature); // Supply Temperature as input 2 to AcceptanceProbability.
 
-        return
+        return // Use the comparison outcome as the method's result.
             random.NextDouble() < // Draw the stochastic input from the current random source.
             probability; // Use the probability on the right side of the range comparison.
     } // End ShouldAccept after resolving its result or failure path.
@@ -114,8 +114,8 @@ public sealed class MetropolisAcceptancePolicy :
         double currentObjective, // Objective before the move.
         double candidateObjective) // Objective at the proposed point.
     { // Perform this calculation using local intermediate values.
-        return
-            TrajectoryObjectiveComparison.ComputeDegradation(
+        return // Return the result produced by ComputeDegradation directly to the caller.
+            TrajectoryObjectiveComparison.ComputeDegradation( // Compute the value returned to the caller at this exit point.
                 sense, // Pass the objective direction to ComputeDegradation.
                 currentObjective, // Pass the incumbent objective to ComputeDegradation.
                 candidateObjective); // Pass the proposed candidate objective to ComputeDegradation.
@@ -151,8 +151,8 @@ public sealed class MetropolisAcceptancePolicy :
             return 1.0;
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return
-            Math.Exp(
+        return // Return the result produced by Exp directly to the caller.
+            Math.Exp( // Compute the value returned to the caller at this exit point.
                 -degradation / // Use this value as the numerator.
                 temperature); // Use the current temperature as the normalization divisor.
     } // End AcceptanceProbability after resolving its result or failure path.

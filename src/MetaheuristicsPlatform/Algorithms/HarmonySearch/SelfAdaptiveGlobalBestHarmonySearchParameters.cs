@@ -64,7 +64,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                MaximumImprovisations,
+                MaximumImprovisations, // Supply MaximumImprovisations as input 2 to ArgumentOutOfRangeException.
                 "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
@@ -72,20 +72,20 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(LearningPeriod), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                LearningPeriod,
+                LearningPeriod, // Supply LearningPeriod as input 2 to ArgumentOutOfRangeException.
                 "Learning period must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ValidateInRange(
             InitialMeanHarmonyMemoryConsiderationRate, // Use the current initial mean harmony memory consideration rate for ValidateInRange.
-            HarmonyMemoryConsiderationRateMinimum,
-            HarmonyMemoryConsiderationRateMaximum,
+            HarmonyMemoryConsiderationRateMinimum, // Supply HarmonyMemoryConsiderationRateMinimum as input 2 to ValidateInRange.
+            HarmonyMemoryConsiderationRateMaximum, // Supply HarmonyMemoryConsiderationRateMaximum as input 3 to ValidateInRange.
             nameof(InitialMeanHarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateInRange.
 
         ValidateInRange(
             InitialMeanPitchAdjustmentRate, // Use the current initial mean pitch adjustment rate for ValidateInRange.
-            PitchAdjustmentRateMinimum,
-            PitchAdjustmentRateMaximum,
+            PitchAdjustmentRateMinimum, // Supply PitchAdjustmentRateMinimum as input 2 to ValidateInRange.
+            PitchAdjustmentRateMaximum, // Supply PitchAdjustmentRateMaximum as input 3 to ValidateInRange.
             nameof(InitialMeanPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateInRange.
 
         if (!double.IsFinite(MinimumPitchAdjustmentBandwidth) || // Reject the invalid input or state before the remaining operation can use it.
@@ -93,7 +93,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumPitchAdjustmentBandwidth), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                MinimumPitchAdjustmentBandwidth,
+                MinimumPitchAdjustmentBandwidth, // Supply MinimumPitchAdjustmentBandwidth as input 2 to ArgumentOutOfRangeException.
                 "BWmin must be finite and strictly positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
@@ -102,7 +102,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumPitchAdjustmentBandwidthFractionOfRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                MaximumPitchAdjustmentBandwidthFractionOfRange,
+                MaximumPitchAdjustmentBandwidthFractionOfRange, // Supply MaximumPitchAdjustmentBandwidthFractionOfRange as input 2 to ArgumentOutOfRangeException.
                 "The BWmax range fraction must be finite and strictly positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
@@ -134,7 +134,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(coordinateSpan), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                coordinateSpan,
+                coordinateSpan, // Supply coordinateSpan as input 2 to ArgumentOutOfRangeException.
                 "Coordinate span must be finite and strictly positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
@@ -155,7 +155,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
             return MinimumPitchAdjustmentBandwidth; // Pass the resulting minimum pitch adjustment bandwidth back to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             maximumBandwidth - // Use the maximum bandwidth as the starting value of the difference.
             (((maximumBandwidth - // Subtract this value from the first term.
                MinimumPitchAdjustmentBandwidth) / // Subtract the minimum pitch adjustment bandwidth from the first term.
@@ -174,8 +174,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
             value > maximum)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                parameterName,
-                value,
+                parameterName, // Supply parameterName as input 1 to ArgumentOutOfRangeException.
+                value, // Supply value as input 2 to ArgumentOutOfRangeException.
                 $"Value must be finite and in [{minimum},{maximum}].");
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.

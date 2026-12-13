@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
+namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the following types in the MetaheuristicsPlatform.Algorithms.IteratedGreedy namespace.
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
 /// <param name="IterationsCompleted">Number of completed iterations.</param>

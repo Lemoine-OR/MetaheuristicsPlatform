@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch;
+namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BigBangBigCrunch namespace.
 
 /// <summary>Defines the settings passed to the Big Bang Big Crunch implementation.</summary>
 public sealed class BigBangBigCrunchParameters : IMetaheuristicParameters

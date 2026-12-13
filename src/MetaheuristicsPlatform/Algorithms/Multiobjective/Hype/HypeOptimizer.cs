@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Hype;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Hype; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Hype namespace.
 
 /// <summary>Implements HypE for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -16,7 +16,7 @@ public sealed class HypeOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.Hype,
+            Id = MetaheuristicAlgorithmIds.Hype, // Set the id for later work on this path.
             Name = "Hypervolume Estimation Algorithm", // Set the constructed object's name before using it.
             Acronym = "HypE", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -82,14 +82,14 @@ public sealed class HypeOptimizer :
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random, // Supply the caller's random stream to the evaluation operation.
                             smallerIsBetter: false)]; // Set the smaller is better input explicitly for TournamentByFitness.
 
                 MoCandidate second =
                     population[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random, // Supply the caller's random stream to the evaluation operation.
                             smallerIsBetter: false)]; // Set the smaller is better input explicitly for TournamentByFitness.
@@ -104,10 +104,10 @@ public sealed class HypeOptimizer :
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
@@ -115,7 +115,7 @@ public sealed class HypeOptimizer :
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
@@ -126,8 +126,8 @@ public sealed class HypeOptimizer :
             union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             population = // Update the parent population for the current search step.
-                EnvironmentalSelection(
-                    union,
+                EnvironmentalSelection( // Use the result of EnvironmentalSelection to refresh the population.
+                    union, // Supply union as input 1 to EnvironmentalSelection.
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     parameters.HypervolumeSamples, // Use the configured hypervolume samples for this operation.
                     problem.ObjectiveSenses, // Use problem's objective senses as an input to EnvironmentalSelection.
@@ -151,15 +151,15 @@ public sealed class HypeOptimizer :
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<MoCandidate> working =
-            union
-                .Select(MultiobjectiveToolkit.Clone)
+            union // Use the result of ToList as the working for subsequent work.
+                .Select(MultiobjectiveToolkit.Clone) // Project each input entry to the form consumed by the next stage.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         while (working.Count > size) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             List<List<MoCandidate>> fronts =
                 MultiobjectiveToolkit.SortFronts( // Compute fronts from the inputs supplied in the following call.
-                    working,
+                    working, // Supply working as input 1 to SortFronts.
                     senses); // Pass the directions for the objective coordinates to SortFronts.
 
             List<MoCandidate> last =
@@ -172,8 +172,8 @@ public sealed class HypeOptimizer :
             } // Finish processing the size-dependent case.
 
             AssignEstimatedHypervolumeFitness(
-                last,
-                samples,
+                last, // Supply last as input 1 to AssignEstimatedHypervolumeFitness.
+                samples, // Supply samples as input 2 to AssignEstimatedHypervolumeFitness.
                 senses, // Supply the directions for the objective coordinates to the evaluation operation.
                 random); // Supply the caller's random stream to the evaluation operation.
 
@@ -196,25 +196,25 @@ public sealed class HypeOptimizer :
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for AssignEstimatedHypervolumeFitness to the current operation.
         if (candidates.Count == 0) // Apply the case that requires these values to match.
-            return;
+            return; // Leave the operation without executing the remaining statements.
 
         int objectives = senses.Count;
         double[] lower = // Compute the lower bound once for the operations that follow.
             Enumerable.Repeat( // Compute the lower bound using the operation and inputs below.
-                double.PositiveInfinity,
+                double.PositiveInfinity, // Read the positive infinity value for Repeat.
                 objectives) // Pass the objective coordinates to Repeat.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         double[] upper = // Compute the upper bound once for the operations that follow.
             Enumerable.Repeat( // Compute the upper bound using the operation and inputs below.
-                double.NegativeInfinity,
+                double.NegativeInfinity, // Read the negative infinity value for Repeat.
                 objectives) // Pass the objective coordinates to Repeat.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         double[][] points =
             new double[candidates.Count][]; // Reserve the ordered storage for points before its entries are used.
 
-        for (int i = 0; i < candidates.Count; i++)
+        for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             points[i] = // Store this step's value in the selected entry of points.
                 new double[objectives];
@@ -266,7 +266,7 @@ public sealed class HypeOptimizer :
 
         int[] dominators = new int[points.Length];
 
-        for (int draw = 0; draw < samples; draw++)
+        for (int draw = 0; draw < samples; draw++) // Process the indexed range using draw to select the current entry.
         { // Process the current item selected by the draw index.
             for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
                  objective < objectives; // Keep this pass within the range ending at objectives.
@@ -290,11 +290,11 @@ public sealed class HypeOptimizer :
                     if (points[i][objective] > // Enter this case when the value reaches the upper side of the comparison boundary.
                         sample[objective]) // Use this value on the right side of the range comparison.
                     { // Keep the work that depends on this condition within the guarded path.
-                        dominates = false;
+                        dominates = false; // Set the dominates for later work on this path.
                         break; // End the current traversal once this branch establishes its outcome.
                     } // Rejoin the enclosing operation after handling this condition.
 
-                if (dominates)
+                if (dominates) // Use the dominates flag to select this path.
                     dominators[dominatorCount++] = i; // Store this step's value in the selected entry of dominators.
             } // Finish the current indexed update before advancing i.
 
@@ -305,11 +305,11 @@ public sealed class HypeOptimizer :
                 1.0 / // Use this value as the numerator.
                 dominatorCount; // Use this denominator to scale the numerator.
 
-            for (int i = 0; i < dominatorCount; i++)
+            for (int i = 0; i < dominatorCount; i++) // Process the indexed range using i to select the current entry.
                 contribution[dominators[i]] += credit; // Accumulate the contribution in the selected entry of contribution.
         } // Finish the current indexed update before advancing draw.
 
-        for (int i = 0; i < candidates.Count; i++)
+        for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
             candidates[i].Fitness = // Update the fitness on the existing instance.
                 contribution[i] / // Use this value as the numerator.
                 samples; // Use this denominator to scale the numerator.

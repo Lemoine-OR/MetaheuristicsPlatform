@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling namespace.
 /// <summary>Defines the settings passed to the Ensemble Constraint Handling implementation.</summary>
 public sealed class EnsembleConstraintHandlingParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for EnsembleConstraintHandlingParameters within this type.

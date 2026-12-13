@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>Direction in which the domain-defined GRASP greedy score is better.</summary>
 public enum GraspGreedyScoreSense // Direction in which the domain-defined GRASP greedy score is better.
@@ -29,7 +29,7 @@ public interface IGraspConstructionModel<
     TSolution,
     TCandidate,
     TEnumerator>
-    where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate>
+    where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IGraspConstructionModel within this type.
     /// <summary>Gets whether lower or higher greedy scores are preferred.</summary>
     GraspGreedyScoreSense GreedyScoreSense { get; } // Gets whether lower or higher greedy scores are preferred.

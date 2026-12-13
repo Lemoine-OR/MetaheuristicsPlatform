@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Static Barabasi-Albert-style preferential-attachment graph.
@@ -34,9 +34,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             throw new ArgumentOutOfRangeException(nameof(edgesPerNewNode)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        InitialCliqueSize = initialCliqueSize;
-        EdgesPerNewNode = edgesPerNewNode;
-        IncludeSelf = includeSelf;
+        InitialCliqueSize = initialCliqueSize; // Set the initial clique size for later work on this path.
+        EdgesPerNewNode = edgesPerNewNode; // Set the edges per new node for later work on this path.
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete BarabasiAlbertScaleFreeTopology construction after its initialization steps.
 
     /// <summary>The number of particles in the initial fully connected group.</summary>
@@ -49,7 +49,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "scale-free-barabasi-albert",
+        Id = "scale-free-barabasi-albert", // Set the id for later work on this path.
         Name = "Scale Free (Barabasi-Albert style)", // Set the constructed object's name before using it.
         Dynamics = PsoTopologyDynamics.RandomStatic, // Set the constructed object's dynamics before using it.
         IsPublishedExactVariant = false, // Set the constructed object's is published exact variant before using it.
@@ -76,9 +76,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         var builder = new UndirectedGraphBuilder(n);
         int[] degrees = new int[n];
 
-        for (int i = 0; i < InitialCliqueSize; i++)
+        for (int i = 0; i < InitialCliqueSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            for (int j = i + 1; j < InitialCliqueSize; j++)
+            for (int j = i + 1; j < InitialCliqueSize; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 builder.AddEdge(i, j);
                 degrees[i]++;
@@ -86,7 +86,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
-        for (int node = InitialCliqueSize; node < n; node++)
+        for (int node = InitialCliqueSize; node < n; node++) // Process the indexed range using node to select the current entry.
         { // Process the current item selected by the node index.
             int targetCount = Math.Min(EdgesPerNewNode, node); // Track the target count separately from the candidate data.
             HashSet<int> selected = [];
@@ -111,7 +111,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         } // Finish the current indexed update before advancing node.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int SelectPreferentialTarget(
@@ -122,9 +122,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         long totalWeight = 0;
 
-        for (int i = 0; i < exclusiveUpperBound; i++)
+        for (int i = 0; i < exclusiveUpperBound; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (!excluded.Contains(i))
+            if (!excluded.Contains(i)) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
                 totalWeight += Math.Max(1, degrees[i]); // Accumulate this contribution in the total weight.
             } // Rejoin the enclosing operation after handling this condition.
@@ -133,9 +133,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         double draw = random.NextDouble() * totalWeight;
         long cumulative = 0;
 
-        for (int i = 0; i < exclusiveUpperBound; i++)
+        for (int i = 0; i < exclusiveUpperBound; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (excluded.Contains(i))
+            if (excluded.Contains(i)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Apply the operation only to entries that satisfy the membership check.
                 continue; // Leave this item out when it fails the membership criterion above.
             } // Keep the membership-dependent work within this branch.
@@ -147,9 +147,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
-        for (int i = exclusiveUpperBound - 1; i >= 0; i--)
+        for (int i = exclusiveUpperBound - 1; i >= 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (!excluded.Contains(i))
+            if (!excluded.Contains(i)) // Handle the case rejected by the predicate.
             { // Resolve this case immediately instead of running the rest of the operation.
                 return i;
             } // Continue into the remaining work only when this early-return condition does not hold.

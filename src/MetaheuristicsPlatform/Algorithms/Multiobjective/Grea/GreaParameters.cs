@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Grea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Grea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Grea namespace.
 /// <summary>Defines the settings passed to the Grea implementation.</summary>
 public sealed class GreaParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for GreaParameters within this type.

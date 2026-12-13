@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
+namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ScatterSearch namespace.
 
 /// <summary>
 /// Generic Scatter Search foundation implementing the five-method template:
@@ -84,43 +84,43 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         IScatterSearchDistance<TSolution> distance, // Distance function or component used to compare solutions.
         IScatterSearchReferenceSetRebuildingMethod<TSolution>? referenceSetRebuilding) // Optional procedure used to rebuild the reference set.
     { // Establish the initial state of ScatterSearchOptimizer.
-        _diversification =
-            diversification ??
+        _diversification = // Set the diversification for later work on this path.
+            diversification ?? // Compute the next diversification from the following expression.
             throw new ArgumentNullException(nameof(diversification)); // Supply the fallback when the preferred value is unavailable.
 
-        _improvement =
+        _improvement = // Set the improvement for later work on this path.
             improvement;
 
-        _referenceSetUpdate =
-            referenceSetUpdate ??
+        _referenceSetUpdate = // Set the reference set update for later work on this path.
+            referenceSetUpdate ?? // Compute the next reference set update from the following expression.
             throw new ArgumentNullException(nameof(referenceSetUpdate)); // Supply the fallback when the preferred value is unavailable.
 
-        _subsetGeneration =
-            subsetGeneration ??
+        _subsetGeneration = // Set the subset generation for later work on this path.
+            subsetGeneration ?? // Compute the next subset generation from the following expression.
             throw new ArgumentNullException(nameof(subsetGeneration)); // Supply the fallback when the preferred value is unavailable.
 
-        _combination =
-            combination ??
+        _combination = // Set the combination for later work on this path.
+            combination ?? // Compute the next combination from the following expression.
             throw new ArgumentNullException(nameof(combination)); // Supply the fallback when the preferred value is unavailable.
 
         _distance = // Update the computed distance for the current search step.
-            distance ??
+            distance ?? // Compute the next distance from the following expression.
             throw new ArgumentNullException(nameof(distance)); // Supply the fallback when the preferred value is unavailable.
 
-        _referenceSetRebuilding =
+        _referenceSetRebuilding = // Set the reference set rebuilding for later work on this path.
             referenceSetRebuilding;
     } // Complete ScatterSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = "scatter-search-marti-laguna-glover-2006",
+        Id = "scatter-search-marti-laguna-glover-2006", // Set the id for later work on this path.
         Name = "Scatter Search", // Set the constructed object's name before using it.
         Acronym = "SS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-            MetaheuristicMechanism.EvolutionaryOperators |
+            MetaheuristicMechanism.EvolutionaryOperators | // Compute the next mechanisms from the following expression.
             MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
             MetaheuristicMechanism.Constructive, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -170,7 +170,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>( // Construct the value used for the context carrying run state and services before invoking its consumers.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
                 problem, // Pass the problem definition to OptimizationContext<TSolution>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -202,7 +202,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             new List<ScatterSearchReferencePoint<TSolution>>( // Construct the value used for the parent population before invoking its consumers.
                 parameters.DiversificationPopulationSize); // Use the configured diversification population size for this operation.
 
-        for (int i = 0; i < parameters.DiversificationPopulationSize; i++)
+        for (int i = 0; i < parameters.DiversificationPopulationSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -230,7 +230,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             diversificationEvaluated++;
 
             population.Add(
-                new ScatterSearchReferencePoint<TSolution>(
+                new ScatterSearchReferencePoint<TSolution>( // Construct the value consumed as input 1 to Add.
                     solutionCloner.Clone(solution), // Capture a copy for use independently of subsequent updates.
                     objective, // Pass the objective value to ScatterSearchReferencePoint<TSolution>.
                     isNew: true)); // Set the is new input explicitly for ScatterSearchReferencePoint<TSolution>.
@@ -257,8 +257,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             new List<ScatterSearchReferencePoint<TSolution>>( // Construct the value used for reference set before invoking its consumers.
                 parameters.ReferenceSetSize); // Use the configured reference set size for this operation.
 
-        _referenceSetUpdate.Initialize(
-            referenceSet,
+        _referenceSetUpdate.Initialize( // Prepare state through Initialize before consuming it.
+            referenceSet, // Supply referenceSet as input 1 to Initialize.
             population, // Use the parent population when building the requested state or component.
             parameters.ReferenceSetSize, // Use the configured reference set size for this operation.
             parameters.QualityReferenceSetSize, // Use the configured quality reference set size for this operation.
@@ -267,7 +267,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             solutionCloner); // Use the caller's snapshot policy when retaining candidate state.
 
         state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-            CreateState(
+            CreateState( // Use the result of CreateState to refresh the state.
                 0, // Use this fixed numeric input at argument 1 of CreateState.
                 diversificationEvaluated, // Carry the computed diversification evaluated into CreateState.
                 referenceSet, // Carry the computed reference set into CreateState.
@@ -289,7 +289,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             IReadOnlyList<ScatterSearchSubset<TSolution>> subsets =
-                _subsetGeneration.Generate(referenceSet);
+                _subsetGeneration.Generate(referenceSet); // Use the result of Generate as the subsets for subsequent work.
 
             subsetsGenerated += // Accumulate this contribution in the subsets generated.
                 subsets.Count;
@@ -300,8 +300,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             if (subsets.Count == 0) // Apply the case that requires these values to match.
             { // Apply the case selected by the size of the inputs or current state.
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                    CreateState(
-                        iteration - 1,
+                    CreateState( // Use the result of CreateState to refresh the state.
+                        iteration - 1, // Pass the difference of these values to CreateState.
                         diversificationEvaluated, // Carry the computed diversification evaluated into CreateState.
                         referenceSet, // Carry the computed reference set into CreateState.
                         subsetsGenerated, // Carry the computed subsets generated into CreateState.
@@ -311,13 +311,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                        "ReferenceSetStable",
-                        "No new reference subset remains to be combined."),
+                        "ReferenceSetStable", // Supply the literal text used by Stop on this path.
+                        "No new reference subset remains to be combined."), // Supply the literal text used by Stop on this path.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Finish processing the size-dependent case.
 
             long updatesBeforeIteration =
-                referenceSetUpdates;
+                referenceSetUpdates; // Keep referenceSetUpdates as the initial updates before iteration for this operation.
 
             bool refreshImmediately = false;
 
@@ -325,7 +325,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             { // Handle the current subset from the input sequence.
                 IEnumerable<TSolution> combined =
                     _combination.Combine(
-                        subset,
+                        subset, // Supply subset as input 1 to Combine.
                         problem, // Pass the problem definition to Combine.
                         context.Random) ?? // Use the run-owned random stream instead of drawing from unrelated state.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -353,8 +353,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     } // Rejoin the common path after processing the available optional input.
 
                     state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                        CreateState(
-                            iteration - 1,
+                        CreateState( // Use the result of CreateState to refresh the state.
+                            iteration - 1, // Pass the difference of these values to CreateState.
                             diversificationEvaluated, // Carry the computed diversification evaluated into CreateState.
                             referenceSet, // Carry the computed reference set into CreateState.
                             subsetsGenerated, // Carry the computed subsets generated into CreateState.
@@ -375,9 +375,9 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             objective, // Pass the objective value to ScatterSearchReferencePoint<TSolution>.
                             isNew: true); // Set the is new input explicitly for ScatterSearchReferencePoint<TSolution>.
 
-                    if (_referenceSetUpdate.TryUpdate(
-                            referenceSet,
-                            candidatePoint,
+                    if (_referenceSetUpdate.TryUpdate( // Use the predicate's outcome to decide whether to enter the guarded work.
+                            referenceSet, // Supply referenceSet as input 1 to TryUpdate.
+                            candidatePoint, // Supply candidatePoint as input 2 to TryUpdate.
                             _distance, // Pass the computed distance to TryUpdate.
                             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                             solutionCloner)) // Pass the solution snapshot policy to TryUpdate.
@@ -385,15 +385,15 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                         referenceSetUpdates++;
 
                         if (parameters.ReferenceSetRefreshMode == // Apply the case that requires these values to match.
-                            ScatterSearchReferenceSetRefreshMode.DynamicImmediate)
+                            ScatterSearchReferenceSetRefreshMode.DynamicImmediate) // Compare the preceding value against this reference.
                         { // Keep the work that depends on this condition within the guarded path.
-                            refreshImmediately = true;
+                            refreshImmediately = true; // Set the refresh immediately for later work on this path.
                         } // Rejoin the enclosing operation after handling this condition.
                     } // Rejoin the enclosing operation after handling this condition.
 
                     state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                        CreateState(
-                            iteration - 1,
+                        CreateState( // Use the result of CreateState to refresh the state.
+                            iteration - 1, // Pass the difference of these values to CreateState.
                             diversificationEvaluated, // Carry the computed diversification evaluated into CreateState.
                             referenceSet, // Carry the computed reference set into CreateState.
                             subsetsGenerated, // Carry the computed subsets generated into CreateState.
@@ -407,16 +407,16 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                         return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
-                    if (refreshImmediately)
+                    if (refreshImmediately) // Use the refresh immediately flag to select this path.
                         break; // End the current traversal once this branch establishes its outcome.
                 } // Finish the current rawCandidate before advancing the sequence.
 
-                if (refreshImmediately)
+                if (refreshImmediately) // Use the refresh immediately flag to select this path.
                     break; // End the current traversal once this branch establishes its outcome.
             } // Finish the current subset before advancing the sequence.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                CreateState(
+                CreateState( // Use the result of CreateState to refresh the state.
                     iteration, // Capture the current iteration index in the state snapshot.
                     diversificationEvaluated, // Carry the computed diversification evaluated into CreateState.
                     referenceSet, // Carry the computed reference set into CreateState.
@@ -435,19 +435,19 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
-            if (refreshImmediately)
+            if (refreshImmediately) // Use the refresh immediately flag to select this path.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             if (referenceSetUpdates == updatesBeforeIteration) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                if (_referenceSetRebuilding is not null &&
+                if (_referenceSetRebuilding is not null && // Require all the stated predicates before taking this branch.
                     referenceSetRebuilds < parameters.MaximumReferenceSetRebuilds)
                 { // Keep the work that depends on this condition within the guarded path.
                     var rebuildPopulation =
                         new List<ScatterSearchReferencePoint<TSolution>>( // Construct the value used for rebuild population before invoking its consumers.
                             parameters.RebuildDiversificationPopulationSize); // Use the configured rebuild diversification population size for this operation.
 
-                    for (int rebuildIndex = 0;
+                    for (int rebuildIndex = 0; // Process the indexed range using rebuildIndex to select the current entry.
                          rebuildIndex < parameters.RebuildDiversificationPopulationSize; // Keep this pass within the range ending at parameters.RebuildDiversificationPopulationSize.
                          rebuildIndex++) // Advance the rebuild index before processing the next candidate.
                     { // Process the current item selected by the rebuildIndex index.
@@ -471,19 +471,19 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
                         double rebuildObjective =
                             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                                rebuildSolution,
+                                rebuildSolution, // Supply rebuildSolution as input 1 to Evaluate.
                                 state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                         diversificationEvaluated++;
 
                         rebuildPopulation.Add(
-                            new ScatterSearchReferencePoint<TSolution>(
+                            new ScatterSearchReferencePoint<TSolution>( // Construct the value consumed as input 1 to Add.
                                 solutionCloner.Clone(rebuildSolution), // Capture a copy for use independently of subsequent updates.
-                                rebuildObjective,
+                                rebuildObjective, // Supply rebuildObjective as input 2 to ScatterSearchReferencePoint<TSolution>.
                                 isNew: true)); // Set the is new input explicitly for ScatterSearchReferencePoint<TSolution>.
 
                         state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                            CreateState(
+                            CreateState( // Use the result of CreateState to refresh the state.
                                 iteration, // Capture the current iteration index in the state snapshot.
                                 diversificationEvaluated, // Carry the computed diversification evaluated into CreateState.
                                 referenceSet, // Carry the computed reference set into CreateState.
@@ -499,9 +499,9 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             return context.Complete(rebuildStop, state); // Finalize optimization through the shared context so its accounting is retained.
                     } // Finish the current indexed update before advancing rebuildIndex.
 
-                    if (_referenceSetRebuilding.TryRebuild(
-                            referenceSet,
-                            rebuildPopulation,
+                    if (_referenceSetRebuilding.TryRebuild( // Use the predicate's outcome to decide whether to enter the guarded work.
+                            referenceSet, // Supply referenceSet as input 1 to TryRebuild.
+                            rebuildPopulation, // Supply rebuildPopulation as input 2 to TryRebuild.
                             parameters.QualityReferenceSetSize, // Use the configured quality reference set size for this operation.
                             _distance, // Pass the computed distance to TryRebuild.
                             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
@@ -514,14 +514,14 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                        "ReferenceSetStable",
-                        "The complete Scatter Search round produced no accepted RefSet update and no enabled RefSet rebuild refreshed the search."),
+                        "ReferenceSetStable", // Supply the literal text used by Stop on this path.
+                        "The complete Scatter Search round produced no accepted RefSet update and no enabled RefSet rebuild refreshed the search."), // Supply the literal text used by Stop on this path.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing iteration.
 
         state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-            CreateState(
+            CreateState( // Use the result of CreateState to refresh the state.
                 parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
                 diversificationEvaluated, // Carry the computed diversification evaluated into CreateState.
                 referenceSet, // Carry the computed reference set into CreateState.
@@ -532,8 +532,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumScatterSearchIterations",
-                "The configured Scatter Search round limit was reached."),
+                "MaximumScatterSearchIterations", // Supply the literal text used by Stop on this path.
+                "The configured Scatter Search round limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -548,12 +548,12 @@ public sealed class ScatterSearchOptimizer<TSolution> :
     { // Prepare the inputs and configuration assembled by CreateState.
         int newReferenceSolutions =
             referenceSet.Count( // Compute new reference solutions from the inputs supplied in the following call.
-                static point => point.IsNew);
+                static point => point.IsNew); // Provide the callback that supplies this argument's behavior when invoked.
 
         return new ScatterSearchState( // Package this path's result using ScatterSearchState.
             iterationsCompleted, // Carry the computed iterations completed into ScatterSearchState.
             diversificationEvaluated, // Carry the computed diversification evaluated into ScatterSearchState.
-            referenceSet.Count,
+            referenceSet.Count, // Read the count value for ScatterSearchState.
             newReferenceSolutions, // Carry the computed new reference solutions into ScatterSearchState.
             subsetsGenerated, // Carry the computed subsets generated into ScatterSearchState.
             combinedEvaluated, // Carry the computed combined evaluated into ScatterSearchState.

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Graph Based Hyper Heuristic implementation.</summary>
 public sealed class GraphBasedHyperHeuristicParameters : IMetaheuristicParameters

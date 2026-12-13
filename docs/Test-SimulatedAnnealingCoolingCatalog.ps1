@@ -17,7 +17,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entries = @($catalog.entries)
+$entries = @($catalog.entries) # Collect the entries for the next processing step.
 
 if ($entries.Count -lt 13) { # Check the number of matching entries before using the result.
     throw "SA cooling catalog validation: expected at least 13 reviewed entries." # Fail when the result count does not meet the contract.
@@ -56,7 +56,7 @@ if ($page.Contains("\(") -or
     throw "SA cooling catalog validation: Doxygen Markdown must use \f$...\f$ for inline mathematics, not \(...\)." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$coolingDocumentationBuilderPath =
+$coolingDocumentationBuilderPath = # Resolve the cooling documentation builder path for the file operation that follows.
     Join-Path $Root "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $coolingDocumentationBuilderPath)) { # Check that the required path exists before accessing it.
@@ -72,15 +72,15 @@ if ([System.Text.RegularExpressions.Regex]::IsMatch(
     throw "SA cooling catalog validation: documentation builder must not use PowerShell automatic variable name HOME (case-insensitive)." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$enumPath =
+$enumPath = # Resolve the enum path for the file operation that follows.
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleKind.cs" # Resolve the child location relative to the selected base path.
-$idsPath =
+$idsPath = # Resolve the ids path for the file operation that follows.
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleIds.cs" # Resolve the child location relative to the selected base path.
-$runtimeCatalogPath =
+$runtimeCatalogPath = # Resolve the runtime catalog path for the file operation that follows.
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleCatalog.cs" # Resolve the child location relative to the selected base path.
-$parametersPath =
+$parametersPath = # Resolve the parameters path for the file operation that follows.
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingParameters.cs" # Resolve the child location relative to the selected base path.
-$optimizerPath =
+$optimizerPath = # Resolve the optimizer path for the file operation that follows.
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingOptimizer.cs" # Resolve the child location relative to the selected base path.
 
 foreach ($path in @($enumPath,$idsPath,$runtimeCatalogPath,$parametersPath,$optimizerPath)) { # Process the current source or artifact path before advancing the input collection.
@@ -96,13 +96,13 @@ $parametersSource = Get-Content -LiteralPath $parametersPath -Raw -Encoding UTF8
 $optimizerSource = Get-Content -LiteralPath $optimizerPath -Raw -Encoding UTF8
 
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
-    foreach ($field in $requiredFields) {
+    foreach ($field in $requiredFields) { # Handle each entry in the supplied collection before moving to the next one.
         $value = $entry.$field
         if ($null -eq $value -or
             [string]::IsNullOrWhiteSpace([string]$value)) {
             throw "SA cooling catalog validation: '$($entry.id)' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 
     $id = [string]$entry.id
 
@@ -125,13 +125,13 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         "implemented" {
             $implemented++
 
-            foreach ($field in @("kind","implementationClass","sourcePath")) {
+            foreach ($field in @("kind","implementationClass","sourcePath")) { # Handle each entry in the supplied collection before moving to the next one.
                 $value = $entry.$field
                 if ($null -eq $value -or
                     [string]::IsNullOrWhiteSpace([string]$value)) {
                     throw "SA cooling catalog validation: implemented entry '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
                 } # Continue only if this validation guard passes.
-            }
+            } # Finish the per-entry work before advancing the enumeration.
 
             $sourcePath = # Resolve the input path used for the subsequent read or validation.
                 Join-Path $Root ([string]$entry.sourcePath) # Resolve the child location relative to the selected base path.
@@ -214,7 +214,7 @@ $version = # Read the repository version associated with the documentation.
     Get-Content -LiteralPath $versionPath -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$versionText = [string]$version.version
+$versionText = [string]$version.version # Retain the version text for rendering or validation.
 $versionMatch = [System.Text.RegularExpressions.Regex]::Match(
     $versionText,
     '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')

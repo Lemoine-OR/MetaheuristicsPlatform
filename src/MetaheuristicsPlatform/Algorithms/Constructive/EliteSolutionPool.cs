@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>
 /// Fixed-capacity quality/diversity elite pool for GRASP path relinking.
@@ -36,14 +36,14 @@ public sealed class EliteSolutionPool<TSolution>
         } // Continue into the operation only when the guard permits it.
 
         _distance = // Update the computed distance for the current search step.
-            distance ?? throw new ArgumentNullException(nameof(distance));
+            distance ?? throw new ArgumentNullException(nameof(distance)); // Compute the next distance from the following expression.
         _problem = // Update the problem definition for the current search step.
-            problem ?? throw new ArgumentNullException(nameof(problem));
+            problem ?? throw new ArgumentNullException(nameof(problem)); // Compute the next problem from the following expression.
         _solutionCloner = // Update the solution snapshot policy for the current search step.
-            solutionCloner ?? throw new ArgumentNullException(nameof(solutionCloner));
+            solutionCloner ?? throw new ArgumentNullException(nameof(solutionCloner)); // Compute the next solution cloner from the following expression.
 
-        _minimumDistance = minimumDistance;
-        _solutions = new TSolution[capacity];
+        _minimumDistance = minimumDistance; // Set the minimum distance for later work on this path.
+        _solutions = new TSolution[capacity]; // Set the solutions for later work on this path.
         _fitness = new double[capacity]; // Update the fitness data for the current search step.
     } // Complete EliteSolutionPool construction after its initialization steps.
 
@@ -63,15 +63,15 @@ public sealed class EliteSolutionPool<TSolution>
         out bool replaced) // Return the replaced through this output parameter.
     { // Attempt the operation while keeping an explicit outcome for the caller.
         ValidateFitness(fitness);
-        replaced = false;
+        replaced = false; // Set the replaced for later work on this path.
 
         int exactDuplicate =
-            FindExactDuplicate(in solution);
+            FindExactDuplicate(in solution); // Use the result of FindExactDuplicate as the exact duplicate for subsequent work.
 
         if (exactDuplicate >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
         { // Resolve this case immediately instead of running the rest of the operation.
             return ReplaceDuplicateIfBetter( // Return the result of the operation configured by the following arguments.
-                exactDuplicate,
+                exactDuplicate, // Supply exactDuplicate as input 1 to ReplaceDuplicateIfBetter.
                 in solution, // Pass the solution representation to ReplaceDuplicateIfBetter.
                 fitness, // Pass the fitness data to ReplaceDuplicateIfBetter.
                 out replaced); // Receive replaced as an output of ReplaceDuplicateIfBetter.
@@ -79,7 +79,7 @@ public sealed class EliteSolutionPool<TSolution>
 
         if (_count < Capacity) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Keep the work that depends on this condition within the guarded path.
-            if (!IsSufficientlyDiverse(
+            if (!IsSufficientlyDiverse( // Handle the case rejected by the predicate.
                     in solution, // Pass the solution representation to IsSufficientlyDiverse.
                     excludedIndex: -1)) // Set the excluded index input explicitly for IsSufficientlyDiverse.
             { // Resolve this case immediately instead of running the rest of the operation.
@@ -91,16 +91,16 @@ public sealed class EliteSolutionPool<TSolution>
         } // Rejoin the enclosing operation after handling this condition.
 
         int worstIndex = // Record the worst index for later lookup or update.
-            FindWorstIndex();
+            FindWorstIndex(); // Use the result of FindWorstIndex as the worst index for subsequent work.
 
-        if (!_problem.Sense.IsBetter(
+        if (!_problem.Sense.IsBetter( // Handle the case rejected by the predicate.
                 fitness, // Pass the fitness data to IsBetter.
                 _fitness[worstIndex])) // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
         { // Enter the replacement path only for a better objective under the configured sense.
             return false; // Report that this attempt could not produce a usable result.
         } // Keep the improvement update within the successful comparison branch.
 
-        if (!IsSufficientlyDiverse(
+        if (!IsSufficientlyDiverse( // Handle the case rejected by the predicate.
                 in solution, // Pass the solution representation to IsSufficientlyDiverse.
                 worstIndex)) // Use the current worst index for IsSufficientlyDiverse.
         { // Resolve this case immediately instead of running the rest of the operation.
@@ -112,7 +112,7 @@ public sealed class EliteSolutionPool<TSolution>
             in solution, // Pass the solution representation to ReplaceOwned.
             fitness); // Pass the fitness data to ReplaceOwned.
 
-        replaced = true;
+        replaced = true; // Set the replaced for later work on this path.
         return true; // Report that the attempted operation succeeded.
     } // Return the outcome after resolving the method's success and failure paths.
 
@@ -126,15 +126,15 @@ public sealed class EliteSolutionPool<TSolution>
         out bool replaced) // Return the replaced through this output parameter.
     { // Attempt the operation while keeping an explicit outcome for the caller.
         ValidateFitness(fitness);
-        replaced = false;
+        replaced = false; // Set the replaced for later work on this path.
 
         int exactDuplicate =
-            FindExactDuplicate(in solution);
+            FindExactDuplicate(in solution); // Use the result of FindExactDuplicate as the exact duplicate for subsequent work.
 
         if (exactDuplicate >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
         { // Resolve this case immediately instead of running the rest of the operation.
             return ReplaceDuplicateIfBetter( // Return the result of the operation configured by the following arguments.
-                exactDuplicate,
+                exactDuplicate, // Supply exactDuplicate as input 1 to ReplaceDuplicateIfBetter.
                 in solution, // Pass the solution representation to ReplaceDuplicateIfBetter.
                 fitness, // Pass the fitness data to ReplaceDuplicateIfBetter.
                 out replaced); // Receive replaced as an output of ReplaceDuplicateIfBetter.
@@ -142,7 +142,7 @@ public sealed class EliteSolutionPool<TSolution>
 
         if (_count < Capacity) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Keep the work that depends on this condition within the guarded path.
-            if (!IsSufficientlyDiverse(
+            if (!IsSufficientlyDiverse( // Handle the case rejected by the predicate.
                     in solution, // Pass the solution representation to IsSufficientlyDiverse.
                     excludedIndex: -1)) // Set the excluded index input explicitly for IsSufficientlyDiverse.
             { // Resolve this case immediately instead of running the rest of the operation.
@@ -154,9 +154,9 @@ public sealed class EliteSolutionPool<TSolution>
         } // Rejoin the enclosing operation after handling this condition.
 
         int bestIndex = // Keep the best index available while comparing subsequent candidates.
-            FindBestIndex();
+            FindBestIndex(); // Use the result of FindBestIndex as the best index for subsequent work.
         int worstIndex = // Record the worst index for later lookup or update.
-            FindWorstIndex();
+            FindWorstIndex(); // Use the result of FindWorstIndex as the worst index for subsequent work.
 
         bool improvesBest =
             _problem.Sense.IsBetter( // Compute improves best from the inputs supplied in the following call.
@@ -168,12 +168,12 @@ public sealed class EliteSolutionPool<TSolution>
                 fitness, // Pass the fitness data to IsBetter.
                 _fitness[worstIndex]); // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
 
-        if (!improvesBest && !improvesWorst)
+        if (!improvesBest && !improvesWorst) // Require all the stated predicates before taking this branch.
         { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that this attempt could not produce a usable result.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (!improvesBest &&
+        if (!improvesBest && // Require all the stated predicates before taking this branch.
             !IsSufficientlyDiverse( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to IsSufficientlyDiverse.
                 excludedIndex: -1)) // Set the excluded index input explicitly for IsSufficientlyDiverse.
@@ -184,9 +184,9 @@ public sealed class EliteSolutionPool<TSolution>
         int replacementIndex = -1; // Record the replacement index for later lookup or update.
         int closestDistance = int.MaxValue; // Retain the closest distance for the comparison or update below.
 
-        for (int i = 0; i < _count; i++)
+        for (int i = 0; i < _count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (_problem.Sense.IsBetter(
+            if (_problem.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                     _fitness[i], // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
                     fitness)) // Pass the fitness data to IsBetter.
             { // Enter the replacement path only for a better objective under the configured sense.
@@ -200,8 +200,8 @@ public sealed class EliteSolutionPool<TSolution>
 
             if (distance < closestDistance) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                closestDistance = distance;
-                replacementIndex = i;
+                closestDistance = distance; // Set the closest distance for later work on this path.
+                replacementIndex = i; // Set the replacement index for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
@@ -215,7 +215,7 @@ public sealed class EliteSolutionPool<TSolution>
             in solution, // Pass the solution representation to ReplaceOwned.
             fitness); // Pass the fitness data to ReplaceOwned.
 
-        replaced = true;
+        replaced = true; // Set the replaced for later work on this path.
         return true; // Report that the attempted operation succeeded.
     } // Return the outcome after resolving the method's success and failure paths.
 
@@ -232,7 +232,7 @@ public sealed class EliteSolutionPool<TSolution>
         } // Rejoin the enclosing operation after handling this condition.
 
         int index =
-            FindBestIndex();
+            FindBestIndex(); // Use the result of FindBestIndex as the index for subsequent work.
 
         solution = _solutions[index]; // Load the solution representation from the selected buffer position.
         fitness = _fitness[index]; // Load the fitness data from the selected buffer position.
@@ -268,7 +268,7 @@ public sealed class EliteSolutionPool<TSolution>
             in initiatingSolution, // Pass initiatingSolution by read-only reference to TrySelectGuide.
             random, // Continue sampling from the stream supplied by the caller.
             out guidingSolution, // Receive guidingSolution as an output of TrySelectGuide.
-            out _);
+            out _); // Supply _ as input 4 to TrySelectGuide.
 
     /// <summary>
     /// Selects a distinct guide and returns the objective value already stored with it.
@@ -284,7 +284,7 @@ public sealed class EliteSolutionPool<TSolution>
         int eligible = 0;
         int selectedIndex = -1; // Record the selected index for later lookup or update.
 
-        for (int i = 0; i < _count; i++)
+        for (int i = 0; i < _count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (GetValidatedDistance( // Apply the case that requires these values to match.
                     in initiatingSolution, // Pass initiatingSolution by read-only reference to GetValidatedDistance.
@@ -297,14 +297,14 @@ public sealed class EliteSolutionPool<TSolution>
 
             if (random.NextInt32(eligible) == 0) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                selectedIndex = i;
+                selectedIndex = i; // Set the selected index for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
         if (selectedIndex < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Keep the work that depends on this condition within the guarded path.
-            guidingSolution = default!;
-            guidingFitness = double.NaN;
+            guidingSolution = default!; // Set the guiding solution for later work on this path.
+            guidingFitness = double.NaN; // Set the guiding fitness for later work on this path.
             return false; // Report that this attempt could not produce a usable result.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -315,8 +315,8 @@ public sealed class EliteSolutionPool<TSolution>
 
     internal EliteSolutionPool<TSolution> CreateEmptySibling() =>
         new( // Assemble the target-typed result using the ordered inputs below.
-            Capacity,
-            _minimumDistance,
+            Capacity, // Supply Capacity as input 1 to the enclosing constructor.
+            _minimumDistance, // Supply _minimumDistance as input 2 to the enclosing constructor.
             _distance, // Initialize the constructed value using the computed distance.
             _problem, // Initialize the constructed value using the problem definition.
             _solutionCloner); // Initialize the constructed value using the solution snapshot policy.
@@ -324,7 +324,7 @@ public sealed class EliteSolutionPool<TSolution>
     private int FindExactDuplicate(
         in TSolution solution) // Inspect the current solution without replacing the caller's value.
     { // Prepare the local state needed to produce the result of FindExactDuplicate.
-        for (int i = 0; i < _count; i++)
+        for (int i = 0; i < _count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (GetValidatedDistance( // Apply the case that requires these values to match.
                     in solution, // Use the solution representation as an input to the comparison.
@@ -341,13 +341,13 @@ public sealed class EliteSolutionPool<TSolution>
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
 
-        for (int i = 1; i < _count; i++)
+        for (int i = 1; i < _count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (_problem.Sense.IsBetter(
+            if (_problem.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                     _fitness[i], // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
                     _fitness[bestIndex])) // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
-                bestIndex = i;
+                bestIndex = i; // Set the best index for later work on this path.
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
@@ -358,13 +358,13 @@ public sealed class EliteSolutionPool<TSolution>
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int worstIndex = 0; // Record the worst index for later lookup or update.
 
-        for (int i = 1; i < _count; i++)
+        for (int i = 1; i < _count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (_problem.Sense.IsBetter(
+            if (_problem.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                     _fitness[worstIndex], // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
                     _fitness[i])) // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
-                worstIndex = i;
+                worstIndex = i; // Set the worst index for later work on this path.
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
@@ -375,7 +375,7 @@ public sealed class EliteSolutionPool<TSolution>
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         int excludedIndex) // Use the caller's excluded index to scope this operation.
     { // Prepare the local state needed to produce the result of IsSufficientlyDiverse.
-        for (int i = 0; i < _count; i++)
+        for (int i = 0; i < _count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (i == excludedIndex) // Apply the case that requires these values to match.
             { // Exclude the current entry from the rest of this iteration.
@@ -399,13 +399,13 @@ public sealed class EliteSolutionPool<TSolution>
         double fitness, // Use the fitness data supplied by the caller.
         out bool replaced) // Return the replaced through this output parameter.
     { // Prepare the local state needed to produce the result of ReplaceDuplicateIfBetter.
-        replaced = false;
+        replaced = false; // Set the replaced for later work on this path.
 
-        if (!_problem.Sense.IsBetter(
+        if (!_problem.Sense.IsBetter( // Handle the case rejected by the predicate.
                 fitness, // Pass the fitness data to IsBetter.
                 _fitness[duplicateIndex])) // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Keep the improvement update within the successful comparison branch.
 
         ReplaceOwned(
@@ -413,8 +413,8 @@ public sealed class EliteSolutionPool<TSolution>
             in solution, // Pass the solution representation to ReplaceOwned.
             fitness); // Pass the fitness data to ReplaceOwned.
 
-        replaced = true;
-        return true;
+        replaced = true; // Set the replaced for later work on this path.
+        return true; // Report the affirmative outcome for this path.
     } // End ReplaceDuplicateIfBetter after resolving its result or failure path.
 
     private void AddOwned(

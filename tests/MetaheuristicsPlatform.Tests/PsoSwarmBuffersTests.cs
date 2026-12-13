@@ -13,10 +13,10 @@ public sealed class PsoSwarmBuffersTests // Group the scenarios that exercise th
                 dimension: 4); // Set the dimension input explicitly for PsoSwarmBuffers.
 
         Span<double> first =
-            buffers.GetPosition(0);
+            buffers.GetPosition(0); // Use the result of GetPosition as the first for subsequent work.
 
         Span<double> second =
-            buffers.GetPosition(1);
+            buffers.GetPosition(1); // Use the result of GetPosition as the second for subsequent work.
 
         first.Fill(1.0); // Initialize the selected region with a uniform value.
         second.Fill(2.0); // Initialize the selected region with a uniform value.

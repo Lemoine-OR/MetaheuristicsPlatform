@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the MetaheuristicsPlatform.Algorithms.Neighborhood contracts into scope for this file.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
+namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch namespace.
 
 /// <summary>
 /// Generic Large Neighborhood Search foundation following Shaw's destroy-and-repair
@@ -47,20 +47,20 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         ILargeNeighborhoodRepairOperator<TSolution,TRemoved> repair, // Operator that repairs or reconstructs a candidate.
         ILargeNeighborhoodAcceptancePolicy acceptance) // Policy that decides whether to retain a proposed solution.
     { // Establish the initial state of LargeNeighborhoodSearchOptimizer.
-        _initial =
-            initialSolutionGenerator ??
+        _initial = // Set the initial for later work on this path.
+            initialSolutionGenerator ?? // Compute the next initial from the following expression.
             throw new ArgumentNullException(nameof(initialSolutionGenerator)); // Supply the fallback when the preferred value is unavailable.
 
-        _destroy =
-            destroy ??
+        _destroy = // Set the destroy for later work on this path.
+            destroy ?? // Compute the next destroy from the following expression.
             throw new ArgumentNullException(nameof(destroy)); // Supply the fallback when the preferred value is unavailable.
 
-        _repair =
-            repair ??
+        _repair = // Set the repair for later work on this path.
+            repair ?? // Compute the next repair from the following expression.
             throw new ArgumentNullException(nameof(repair)); // Supply the fallback when the preferred value is unavailable.
 
-        _acceptance =
-            acceptance ??
+        _acceptance = // Set the acceptance for later work on this path.
+            acceptance ?? // Compute the next acceptance from the following expression.
             throw new ArgumentNullException(nameof(acceptance)); // Supply the fallback when the preferred value is unavailable.
     } // Complete LargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
@@ -68,13 +68,13 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.LargeNeighborhoodSearch,
+            Id = MetaheuristicAlgorithmIds.LargeNeighborhoodSearch, // Set the id for later work on this path.
             Name = "Large Neighborhood Search - Shaw", // Set the constructed object's name before using it.
             Acronym = "LNS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.TrajectoryBased, // Set the constructed object's families before using it.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.Neighborhood |
+                MetaheuristicMechanism.Neighborhood | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Trajectory | // Include this flag alongside the other capabilities described by the mask.
                 MetaheuristicMechanism.Constructive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -123,7 +123,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>( // Construct the value used for the context carrying run state and services before invoking its consumers.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
                 problem, // Pass the problem definition to OptimizationContext<TSolution>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -139,9 +139,9 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         var initialState =
             new LargeNeighborhoodSearchState( // Construct the value used for initial state before invoking its consumers.
                 0, // Supply this fixed value at argument 1 of LargeNeighborhoodSearchState.
-                double.NaN,
+                double.NaN, // Read the na n value for LargeNeighborhoodSearchState.
                 problem.Sense.WorstValue(), // Use the value computed by WorstValue as an input to LargeNeighborhoodSearchState.
-                double.NaN,
+                double.NaN, // Read the na n value for LargeNeighborhoodSearchState.
                 parameters.DestructionSize, // Use the configured destruction size for this operation.
                 destroyInvocations, // Carry the computed destroy invocations into LargeNeighborhoodSearchState.
                 repairInvocations, // Carry the computed repair invocations into LargeNeighborhoodSearchState.
@@ -158,7 +158,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         double currentObjective = // Compute the incumbent objective once for the operations that follow.
             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                 current, // Supply the incumbent solution to the evaluation operation.
-                initialState);
+                initialState); // Supply initialState as input 2 to Evaluate.
 
         RequireFiniteObjective(
             currentObjective); // Pass the incumbent objective to RequireFiniteObjective.
@@ -214,11 +214,11 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             repairInvocations++;
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                CreateState(
-                    iteration - 1,
+                CreateState( // Use the result of CreateState to refresh the state.
+                    iteration - 1, // Pass the difference of these values to CreateState.
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                    double.NaN,
+                    double.NaN, // Read the na n value for CreateState.
                     parameters.DestructionSize, // Use the configured destruction size for this operation.
                     destroyInvocations, // Carry the computed destroy invocations into CreateState.
                     repairInvocations, // Carry the computed repair invocations into CreateState.
@@ -234,8 +234,8 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 candidateObjective); // Pass the proposed candidate objective to RequireFiniteObjective.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                CreateState(
-                    iteration - 1,
+                CreateState( // Use the result of CreateState to refresh the state.
+                    iteration - 1, // Pass the difference of these values to CreateState.
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     candidateObjective, // Capture the proposed candidate objective in the state snapshot.
@@ -266,7 +266,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     candidateObjective, // Pass the proposed candidate objective to LargeNeighborhoodAcceptanceContext.
                     context.State.BestFitness); // Pass the best recorded fitness to LargeNeighborhoodAcceptanceContext.
 
-            if (_acceptance.ShouldAccept(
+            if (_acceptance.ShouldAccept( // Use the predicate's outcome to decide whether to enter the guarded work.
                     in acceptanceContext, // Pass acceptanceContext by read-only reference to ShouldAccept.
                     context.Random)) // Use the run-owned random stream instead of drawing from unrelated state.
             { // Keep the work that requires this condition separate from its alternative.
@@ -284,7 +284,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             } // Finish the alternative path before continuing.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                CreateState(
+                CreateState( // Use the result of CreateState to refresh the state.
                     iteration, // Capture the current iteration index in the state snapshot.
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
@@ -313,8 +313,8 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumLargeNeighborhoodSearchIterations",
-                "The configured Large Neighborhood Search iteration limit was reached."),
+                "MaximumLargeNeighborhoodSearchIterations", // Supply the literal text used by Stop on this path.
+                "The configured Large Neighborhood Search iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -329,15 +329,15 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         long acceptedCandidates, // Receive the accepted candidates through the long contract.
         long rejectedCandidates) => // Receive the rejected candidates through the long contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            iterationsCompleted,
+            iterationsCompleted, // Supply iterationsCompleted as input 1 to the enclosing constructor.
             currentObjective, // Initialize the constructed value using the incumbent objective.
             bestObjective, // Initialize the constructed value using the best objective recorded so far.
-            lastCandidateObjective,
+            lastCandidateObjective, // Supply lastCandidateObjective as input 4 to the enclosing constructor.
             destructionSize, // Use the current destruction size for the target-typed constructor.
-            destroyInvocations,
-            repairInvocations,
-            acceptedCandidates,
-            rejectedCandidates);
+            destroyInvocations, // Supply destroyInvocations as input 6 to the enclosing constructor.
+            repairInvocations, // Supply repairInvocations as input 7 to the enclosing constructor.
+            acceptedCandidates, // Supply acceptedCandidates as input 8 to the enclosing constructor.
+            rejectedCandidates); // Supply rejectedCandidates as input 9 to the enclosing constructor.
 
     private static void RequireFiniteObjective(
         double objective) // Use the objective value supplied by the caller.

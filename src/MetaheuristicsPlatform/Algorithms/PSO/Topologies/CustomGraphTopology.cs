@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Uses a caller-provided immutable communication graph.
@@ -20,11 +20,11 @@ public sealed class CustomGraphTopology : IPsoTopology
         string id = "custom-graph", // Stable identifier under which the component can be selected.
         string name = "Custom Graph") // Human-readable name used to present the component.
     { // Establish the initial state of CustomGraphTopology.
-        _graph = graph ?? throw new ArgumentNullException(nameof(graph));
+        _graph = graph ?? throw new ArgumentNullException(nameof(graph)); // Set the graph for later work on this path.
 
-        Descriptor = new PsoTopologyDescriptor
+        Descriptor = new PsoTopologyDescriptor // Set the descriptor for later work on this path.
         { // Supply the configuration values before the constructed object is used.
-            Id = id,
+            Id = id, // Set the id for later work on this path.
             Name = name, // Set the constructed object's name before using it.
             Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
             IsPublishedExactVariant = false, // Set the constructed object's is published exact variant before using it.

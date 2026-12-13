@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// attribute can represent the value just left, thereby forbidding an immediate reversal.
 /// </remarks>
 public interface ITabuAttributeProvider<TSolution, TMove, TAttribute>
-    where TAttribute : notnull
+    where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ITabuAttributeProvider within this type.
     /// <summary>Obtains the attribute to test against tabu memory.</summary>
     /// <param name="solution">Solution before applying the move.</param>

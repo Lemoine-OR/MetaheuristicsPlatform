@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII namespace.
 internal static class ReferenceDirectionUtilities
 { // Keep the implementation and owned state for ReferenceDirectionUtilities within this type.
     public static double[][] DasDennis(int objectives, int divisions)
@@ -10,7 +10,7 @@ internal static class ReferenceDirectionUtilities
         List<double[]> result = new();
         int[] current = new int[objectives]; // Allocate storage for the incumbent solution before filling its entries.
         Generate(result, current, 0, divisions, divisions);
-        return result.ToArray();
+        return result.ToArray(); // Return the result produced by ToArray directly to the caller.
     } // End DasDennis after resolving its result or failure path.
     public static double[][] NormalizeObjectives(
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
@@ -19,7 +19,7 @@ internal static class ReferenceDirectionUtilities
         int n = candidates.Count;
         int m = senses.Count;
         double[] ideal = new double[m];
-        for (int objective = 0; objective < m; objective++)
+        for (int objective = 0; objective < m; objective++) // Process the indexed range using objective to select the current entry.
         { // Process the current item selected by the objective index.
             ideal[objective] = double.PositiveInfinity; // Store this step's value in the selected entry of ideal.
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -32,7 +32,7 @@ internal static class ReferenceDirectionUtilities
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             translated[i] = new double[m]; // Store this step's value in the selected entry of translated.
-            for (int objective = 0; objective < m; objective++)
+            for (int objective = 0; objective < m; objective++) // Process the indexed range using objective to select the current entry.
             { // Process the current item selected by the objective index.
                 translated[i][objective] = // Store this step's value in the selected entry of translated[i].
                     MultiobjectiveToolkit.Normalize(candidates[i].Objectives[objective], senses[objective]) - // Use this value as the starting value of the difference.
@@ -41,8 +41,8 @@ internal static class ReferenceDirectionUtilities
             } // Finish the current indexed update before advancing objective.
         } // Finish the current indexed update before advancing i.
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
-            for (int objective = 0; objective < m; objective++)
-                translated[i][objective] /= Math.Max(maxima[objective], 1e-12);
+            for (int objective = 0; objective < m; objective++) // Process the indexed range using objective to select the current entry.
+                translated[i][objective] /= Math.Max(maxima[objective], 1e-12); // Normalize the selected buffer entry by this divisor.
         return translated; // Pass the resulting translated back to the caller.
     } // End NormalizeObjectives after resolving its result or failure path.
     public static (int Reference, double Distance) Associate(
@@ -51,7 +51,7 @@ internal static class ReferenceDirectionUtilities
     { // Prepare the local state needed to produce the result of Associate.
         int bestReference = 0; // Keep the best reference available while comparing subsequent candidates.
         double bestDistance = double.PositiveInfinity; // Keep the best distance available while comparing subsequent candidates.
-        for (int reference = 0; reference < directions.Count; reference++)
+        for (int reference = 0; reference < directions.Count; reference++) // Process the indexed range using reference to select the current entry.
         { // Process the current item selected by the reference index.
             double dot = 0.0;
             double norm = 0.0;
@@ -70,8 +70,8 @@ internal static class ReferenceDirectionUtilities
             distance = Math.Sqrt(distance); // Update the computed distance for the current search step.
             if (distance < bestDistance) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                bestDistance = distance;
-                bestReference = reference;
+                bestDistance = distance; // Set the best distance for later work on this path.
+                bestReference = reference; // Set the best reference for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing reference.
         return (bestReference, bestDistance);
@@ -92,7 +92,7 @@ internal static class ReferenceDirectionUtilities
             output.Add(vector);
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
-        for (int value = 0; value <= remaining; value++)
+        for (int value = 0; value <= remaining; value++) // Process the indexed range using value to select the current entry.
         { // Process the current item selected by the value index.
             current[index] = value; // Write the indexed entry from the incumbent solution into its indexed slot.
             Generate(output, current, index + 1, remaining - value, divisions);

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesConservingGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesConservingGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesConservingGa namespace.
 
 /// <summary>Defines the settings passed to the Species Conserving Ga implementation.</summary>
 public sealed class SpeciesConservingGaParameters : IMetaheuristicParameters

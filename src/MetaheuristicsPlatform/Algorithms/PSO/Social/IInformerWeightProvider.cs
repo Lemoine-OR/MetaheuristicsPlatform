@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Supplies non-negative relative weights for one particle's topology-defined informers.

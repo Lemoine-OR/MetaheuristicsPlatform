@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs namespace.
 /// <summary>Defines the settings passed to the Mo Cma Es implementation.</summary>
 public sealed class MoCmaEsParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for MoCmaEsParameters within this type.

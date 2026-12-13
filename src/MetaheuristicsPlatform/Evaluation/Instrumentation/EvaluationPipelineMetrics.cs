@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
+namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Instrumentation namespace.
 
 /// <summary>
 /// Lock-free aggregate metrics sink for evaluation pipelines.
@@ -97,29 +97,29 @@ public sealed class EvaluationPipelineMetrics :
     /// <returns>The current instrumentation snapshot.</returns>
     public EvaluationPipelineMetricsSnapshot Snapshot() => // Collects the current evaluation counters and elapsed times.
         new( // Assemble the target-typed result using the ordered inputs below.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 1.
                 ref _evaluationCount), // Allow Read to update _evaluationCount in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 2.
                 ref _repairCount), // Allow Read to update _repairCount in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 3.
                 ref _improvementCount), // Allow Read to update _improvementCount in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 4.
                 ref _feedbackCount), // Allow Read to update _feedbackCount in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 5.
                 ref _cacheHitCount), // Allow Read to update _cacheHitCount in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 6.
                 ref _cacheMissCount), // Allow Read to update _cacheMissCount in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 7.
                 ref _decodeTicks), // Allow Read to update _decodeTicks in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 8.
                 ref _repairTicks), // Allow Read to update _repairTicks in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 9.
                 ref _improveTicks), // Allow Read to update _improveTicks in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 10.
                 ref _evaluateTicks), // Allow Read to update _evaluateTicks in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 11.
                 ref _feedbackTicks), // Allow Read to update _feedbackTicks in the caller's storage.
-            Interlocked.Read(
+            Interlocked.Read( // Use the value computed by Read as argument 12.
                 ref _totalTicks)); // Allow Read to update _totalTicks in the caller's storage.
 
     /// <summary>Copies the accumulated total evaluation latency distribution.</summary>
@@ -130,17 +130,17 @@ public sealed class EvaluationPipelineMetrics :
         long[] copy =
             new long[HistogramBucketCount]; // Reserve the ordered storage for copy before its entries are used.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < copy.Length; // Keep this pass within the range ending at copy.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             copy[i] = // Store this step's value in the selected entry of copy.
-                Interlocked.Read(
+                Interlocked.Read( // Use the result of Read to refresh the selected buffer entry.
                     ref _totalLatencyBuckets[i]); // Pass the selected entry from _totalLatencyBuckets to Read.
         } // Finish the current indexed update before advancing i.
 
         return new EvaluationLatencyHistogramSnapshot( // Package this path's result using EvaluationLatencyHistogramSnapshot.
-            copy);
+            copy); // Supply copy as input 1 to EvaluationLatencyHistogramSnapshot.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Clears the accumulated instrumentation counters and timing data.</summary>
@@ -194,7 +194,7 @@ public sealed class EvaluationPipelineMetrics :
             ref _totalTicks, // Allow Exchange to update _totalTicks in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < _totalLatencyBuckets.Length; // Keep this pass within the range ending at _totalLatencyBuckets.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -214,7 +214,7 @@ public sealed class EvaluationPipelineMetrics :
 
         int bucket =
             System.Numerics.BitOperations.Log2( // Compute bucket from the inputs supplied in the following call.
-                value);
+                value); // Supply value as input 1 to Log2.
 
         return Math.Min( // Return the result of the operation configured by the following arguments.
             HistogramBucketCount - 1, // Use this as the first value in the min comparison.

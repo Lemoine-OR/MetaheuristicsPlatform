@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.WhaleOptimization;
+namespace MetaheuristicsPlatform.Algorithms.WhaleOptimization; // Keep the following types in the MetaheuristicsPlatform.Algorithms.WhaleOptimization namespace.
 /// <summary>Defines the settings passed to the Whale Optimization Algorithm implementation.</summary>
 public sealed class WhaleOptimizationAlgorithmParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for WhaleOptimizationAlgorithmParameters within this type.

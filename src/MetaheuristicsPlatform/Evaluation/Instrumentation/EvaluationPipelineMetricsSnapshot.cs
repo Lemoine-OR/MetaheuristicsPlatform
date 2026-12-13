@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
+namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Instrumentation namespace.
 
 /// <summary>
 /// Atomic point-in-time snapshot of aggregate pipeline metrics.

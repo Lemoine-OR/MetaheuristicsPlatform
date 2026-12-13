@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>Assigns the same relative weight to every informer.</summary>
 public sealed class EqualInformerWeightProvider : IInformerWeightProvider

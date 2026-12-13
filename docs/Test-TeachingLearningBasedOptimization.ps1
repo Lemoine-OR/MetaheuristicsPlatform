@@ -14,7 +14,7 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check tha
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
 $entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "teaching-learning-based-optimization-rao-savsani-vakharia-2011" })
@@ -24,7 +24,7 @@ if ([string]$entry[0].doi -ne "10.1016/j.cad.2010.12.015") { throw "Scientific c
 if ([string]$entry[0].class -ne "TeachingLearningBasedOptimizationOptimizer") { throw "Scientific contract runtime class mismatch for teaching-learning-based-optimization-rao-savsani-vakharia-2011." }
 if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for teaching-learning-based-optimization-rao-savsani-vakharia-2011." }
 
-$page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8)
+$page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8) # Retain the page for rendering or validation.
 if (-not $page.Contains("10.1016/j.cad.2010.12.015") -or -not $page.Contains("teaching-learning-based-optimization-rao-savsani-vakharia-2011") -or -not $page.Contains("### Update equations / iterations")) { # Check that this source or generated artifact contains the required marker.
     throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.

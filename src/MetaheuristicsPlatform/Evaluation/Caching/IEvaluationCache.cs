@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Caching;
+namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Caching namespace.
 
 /// <summary>
 /// Thread-safe cache contract for evaluation outcomes.
@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 /// <typeparam name="TKey">Non-null key used to identify an evaluation.</typeparam>
 /// <typeparam name="TValue">Outcome retained for the key.</typeparam>
 public interface IEvaluationCache<TKey, TValue>
-    where TKey : notnull
+    where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IEvaluationCache within this type.
     /// <summary>Gets the number of entries currently retained by the cache.</summary>
     int Count { get; } // Gets the number of entries currently retained by the cache.

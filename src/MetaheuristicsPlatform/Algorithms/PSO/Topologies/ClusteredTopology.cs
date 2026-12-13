@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Generic clustered topology: particles are split into contiguous cliques,
@@ -33,9 +33,9 @@ public sealed class ClusteredTopology : IPsoTopology
             throw new ArgumentOutOfRangeException(nameof(gatewaysPerAdjacentPair)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        ClusterCount = clusterCount;
-        GatewaysPerAdjacentPair = gatewaysPerAdjacentPair;
-        IncludeSelf = includeSelf;
+        ClusterCount = clusterCount; // Set the cluster count for later work on this path.
+        GatewaysPerAdjacentPair = gatewaysPerAdjacentPair; // Set the gateways per adjacent pair for later work on this path.
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete ClusteredTopology construction after its initialization steps.
 
     /// <summary>The number of groups into which particles are partitioned.</summary>
@@ -48,7 +48,7 @@ public sealed class ClusteredTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "clustered-general",
+        Id = "clustered-general", // Set the id for later work on this path.
         Name = "General Clustered", // Set the constructed object's name before using it.
         Aliases = new[] { "FourClusters-inspired generalized structure" }, // Set the constructed object's aliases before using it.
         Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
@@ -81,14 +81,14 @@ public sealed class ClusteredTopology : IPsoTopology
 
         if (clusters.Count > 1) // Enter this case when the value reaches the upper side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
-            for (int cluster = 0; cluster < clusters.Count; cluster++)
+            for (int cluster = 0; cluster < clusters.Count; cluster++) // Process the indexed range using cluster to select the current entry.
             { // Process the current item selected by the cluster index.
                 int next = (cluster + 1) % clusters.Count;
                 int gatewayCount = Math.Min( // Track the gateway count separately from the candidate data.
                     GatewaysPerAdjacentPair, // Use this as the first value in the min comparison.
                     Math.Min(clusters[cluster].Length, clusters[next].Length)); // Compare against this second value before choosing the min.
 
-                for (int gateway = 0; gateway < gatewayCount; gateway++)
+                for (int gateway = 0; gateway < gatewayCount; gateway++) // Process the indexed range using gateway to select the current entry.
                 { // Process the current item selected by the gateway index.
                     builder.AddEdge(
                         clusters[cluster][gateway], // Pass the selected entry from clusters[cluster] to AddEdge.
@@ -98,7 +98,7 @@ public sealed class ClusteredTopology : IPsoTopology
         } // Finish processing the size-dependent case.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     private List<int[]> BuildClusters(int swarmSize)
@@ -108,12 +108,12 @@ public sealed class ClusteredTopology : IPsoTopology
         int remainder = swarmSize % ClusterCount;
         int nextParticle = 0;
 
-        for (int cluster = 0; cluster < ClusterCount; cluster++)
+        for (int cluster = 0; cluster < ClusterCount; cluster++) // Process the indexed range using cluster to select the current entry.
         { // Process the current item selected by the cluster index.
             int size = baseSize + (cluster < remainder ? 1 : 0);
             int[] members = new int[size];
 
-            for (int i = 0; i < size; i++)
+            for (int i = 0; i < size; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 members[i] = nextParticle++; // Store this step's value in the selected entry of members.
             } // Finish the current indexed update before advancing i.

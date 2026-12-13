@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
+using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Bring the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm contracts into scope for this file.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the MetaheuristicsPlatform.Algorithms.Neighborhood contracts into scope for this file.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Memetic;
+namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Memetic namespace.
 
 /// <summary>
 /// Canonical GA-backed memetic algorithm: shared generational evolutionary search plus
@@ -63,37 +63,37 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         IMemeticLocalSearchPolicy? localSearchPolicy = null, // Policy that determines when to apply local search.
         IMemeticLearningPolicy? learningPolicy = null) // Policy that controls how local improvements are written back.
     { // Establish the initial state of MemeticAlgorithmOptimizer.
-        _memeticExtension =
+        _memeticExtension = // Set the memetic extension for later work on this path.
             new MemeticGeneticExecutionExtension<TSolution>(
-                localSearch,
+                localSearch, // Supply localSearch as input 1 to MemeticGeneticExecutionExtension<TSolution>.
                 localSearchPolicy ??
                     new EveryOffspringMemeticLocalSearchPolicy(), // Supply the fallback when the preferred value is unavailable.
                 learningPolicy ??
                     new LamarckianMemeticLearningPolicy()); // Supply the fallback when the preferred value is unavailable.
 
-        _engine =
+        _engine = // Set the engine for later work on this path.
             new GenerationalGeneticAlgorithmOptimizer<TSolution>(
-                initializer,
-                parentSelection,
-                crossover,
-                mutation,
-                Descriptor,
-                _memeticExtension);
+                initializer, // Supply initializer as input 1 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
+                parentSelection, // Supply parentSelection as input 2 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
+                crossover, // Supply crossover as input 3 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
+                mutation, // Supply mutation as input 4 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
+                Descriptor, // Supply Descriptor as input 5 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
+                _memeticExtension); // Supply _memeticExtension as input 6 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
     } // Complete MemeticAlgorithmOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.MemeticAlgorithm,
+        Id = MetaheuristicAlgorithmIds.MemeticAlgorithm, // Set the id for later work on this path.
         Name = "Memetic Algorithm - Moscato", // Set the constructed object's name before using it.
         Acronym = "MA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = // Group the implementation under the scientific families listed below.
-            MetaheuristicFamily.Evolutionary |
+            MetaheuristicFamily.Evolutionary | // Compute the next families from the following expression.
             MetaheuristicFamily.LocalSearch | // Include this flag alongside the other capabilities described by the mask.
             MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-            MetaheuristicMechanism.EvolutionaryOperators |
+            MetaheuristicMechanism.EvolutionaryOperators | // Compute the next mechanisms from the following expression.
             MetaheuristicMechanism.Hybrid | // Include this flag alongside the other capabilities described by the mask.
             MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -136,7 +136,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        _memeticExtension.Reset();
+        _memeticExtension.Reset(); // Prepare state through Reset before consuming it.
 
         return _engine.Optimize( // Return the result of the operation configured by the following arguments.
             problem, // Supply the objective, search space, and optimization sense for this run.

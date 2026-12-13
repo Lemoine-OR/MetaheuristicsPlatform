@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Graphs;
+namespace MetaheuristicsPlatform.Graphs; // Keep the following types in the MetaheuristicsPlatform.Graphs namespace.
 
 /// <summary>Computes diagnostic structural metrics for undirected topology graphs.</summary>
 public static class GraphMetricsCalculator // Computes diagnostic structural metrics for undirected topology graphs.
@@ -6,7 +6,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
     /// <summary>Computes graph metrics.</summary>
     public static GraphMetrics Compute(NeighborhoodGraph graph) // Computes graph metrics.
     { // Perform this calculation using local intermediate values.
-        ArgumentNullException.ThrowIfNull(graph);
+        ArgumentNullException.ThrowIfNull(graph); // Apply the ThrowIfNull guard before using the current inputs.
 
         int n = graph.NodeCount;
         int[] degrees = new int[n];
@@ -31,7 +31,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             double delta = degrees[i] - averageDegree;
             degreeVariance += delta * delta; // Accumulate this contribution in the degree variance.
         } // Finish the current indexed update before advancing i.
-        degreeVariance /= n;
+        degreeVariance /= n; // Normalize the degree variance by this divisor.
 
         int structuralEdges = graph.EdgeCount - graph.SelfLoopCount;
         double maximumEdges = n <= 1 ? 0.0 : n * (n - 1) / 2.0;
@@ -44,18 +44,18 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         double clustering = ComputeAverageClustering(graph);
 
         return new GraphMetrics( // Package this path's result using GraphMetrics.
-            n,
-            graph.EdgeCount,
-            graph.SelfLoopCount,
-            connectedComponents,
-            minDegree,
-            maxDegree,
-            averageDegree,
-            degreeVariance,
-            density,
-            diameter,
-            averagePathLength,
-            clustering);
+            n, // Supply n as input 1 to GraphMetrics.
+            graph.EdgeCount, // Read the edge count value for GraphMetrics.
+            graph.SelfLoopCount, // Read the self loop count value for GraphMetrics.
+            connectedComponents, // Supply connectedComponents as input 4 to GraphMetrics.
+            minDegree, // Supply minDegree as input 5 to GraphMetrics.
+            maxDegree, // Supply maxDegree as input 6 to GraphMetrics.
+            averageDegree, // Supply averageDegree as input 7 to GraphMetrics.
+            degreeVariance, // Supply degreeVariance as input 8 to GraphMetrics.
+            density, // Supply density as input 9 to GraphMetrics.
+            diameter, // Supply diameter as input 10 to GraphMetrics.
+            averagePathLength, // Supply averagePathLength as input 11 to GraphMetrics.
+            clustering); // Supply clustering as input 12 to GraphMetrics.
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static int StructuralDegree(NeighborhoodGraph graph, int node)
@@ -79,7 +79,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         int components = 0;
         Queue<int> queue = new();
 
-        for (int start = 0; start < n; start++)
+        for (int start = 0; start < n; start++) // Process the indexed range using start to select the current entry.
         { // Process the current item selected by the start index.
             if (visited[start])
             { // Exclude the current entry from the rest of this iteration.
@@ -96,7 +96,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
                 foreach (int neighbor in graph.GetNeighbors(current)) // Process each neighbor from the supplied sequence.
                 { // Handle the current neighbor from the input sequence.
-                    if (neighbor == current || visited[neighbor])
+                    if (neighbor == current || visited[neighbor]) // Take this branch when any of the stated alternatives holds.
                     { // Exclude the current entry from the rest of this iteration.
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Process only entries that survive this filter.
@@ -121,7 +121,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         int[] distances = new int[n];
         Queue<int> queue = new();
 
-        for (int source = 0; source < n; source++)
+        for (int source = 0; source < n; source++) // Process the indexed range using source to select the current entry.
         { // Process the current item selected by the source index.
             Array.Fill(distances, -1); // Initialize the selected region with a uniform value.
             distances[source] = 0; // Store this step's value in the selected entry of distances.
@@ -135,7 +135,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
                 foreach (int neighbor in graph.GetNeighbors(current)) // Process each neighbor from the supplied sequence.
                 { // Handle the current neighbor from the input sequence.
-                    if (neighbor == current || distances[neighbor] >= 0)
+                    if (neighbor == current || distances[neighbor] >= 0) // Take this branch when any of the stated alternatives holds.
                     { // Exclude the current entry from the rest of this iteration.
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Process only entries that survive this filter.
@@ -171,7 +171,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         int n = graph.NodeCount;
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-        for (int node = 0; node < n; node++)
+        for (int node = 0; node < n; node++) // Process the indexed range using node to select the current entry.
         { // Process the current item selected by the node index.
             List<int> structuralNeighbors = [];
             foreach (int neighbor in graph.GetNeighbors(node)) // Process each neighbor from the supplied sequence.
@@ -189,11 +189,11 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             } // Process only entries that survive this filter.
 
             int connectedPairs = 0;
-            for (int i = 0; i < degree; i++)
+            for (int i = 0; i < degree; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                for (int j = i + 1; j < degree; j++)
+                for (int j = i + 1; j < degree; j++) // Process the indexed range using j to select the current entry.
                 { // Process the current item selected by the j index.
-                    if (graph.ContainsEdge(
+                    if (graph.ContainsEdge( // Use the predicate's outcome to decide whether to enter the guarded work.
                         structuralNeighbors[i], // Pass the selected entry from structuralNeighbors to ContainsEdge.
                         structuralNeighbors[j])) // Pass the selected entry from structuralNeighbors to ContainsEdge.
                     { // Keep the work that depends on this condition within the guarded path.
@@ -206,6 +206,6 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             sum += connectedPairs / possiblePairs; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing node.
 
-        return sum / n;
+        return sum / n; // Return the computed value without retaining local intermediate state.
     } // Complete the calculation before returning to the surrounding algorithm.
 } // End the scope of the members that make up GraphMetricsCalculator.

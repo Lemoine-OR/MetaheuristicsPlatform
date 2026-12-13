@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Dimension-dependent very-fast cooling law introduced by Ingber.
@@ -34,8 +34,8 @@ public sealed class IngberVeryFastCoolingSchedule :
                 nameof(c)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Dimension = dimension;
-        C = c;
+        Dimension = dimension; // Set the dimension for later work on this path.
+        C = c; // Set the c for later work on this path.
     } // Complete IngberVeryFastCoolingSchedule construction after its initialization steps.
 
     /// <summary>Number of coordinates per solution.</summary>
@@ -55,14 +55,14 @@ public sealed class IngberVeryFastCoolingSchedule :
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
         double annealingTime =
-            context.CompletedTemperatureLevels;
+            context.CompletedTemperatureLevels; // Read the current completed temperature levels into the local annealing time.
 
         double exponent =
             Math.Pow( // Apply the specified exponent to the supplied base.
-                annealingTime,
-                1.0 / Dimension);
+                annealingTime, // Supply annealingTime as input 1 to Pow.
+                1.0 / Dimension); // Use the normalized result as input 2 to Pow.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             context.InitialTemperature * // Use this value as a factor in the product.
             Math.Exp( // Use this value as a factor in the product.
                 -C * // Use this value as a factor in the product.

@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesConservingGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesConservingGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesConservingGa namespace.
 
 /// <summary>Implements Species Conserving Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class SpeciesConservingGaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.SpeciesConservingGa,
+            Id = MetaheuristicAlgorithmIds.SpeciesConservingGa, // Set the id for later work on this path.
             Name = "Species Conserving Genetic Algorithm", // Set the constructed object's name before using it.
             Acronym = "SCGA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -96,16 +96,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             MultimodalToolkit.PolynomialMutate(
-                child,
+                child, // Supply child as input 1 to PolynomialMutate.
                 problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                 random, // Pass the caller's random stream to PolynomialMutate.
-                mutationProbability,
+                mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                 parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             offspring.Add(
                 MultimodalToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                     problem, // Supply the problem definition to the evaluation operation.
-                    child,
+                    child, // Supply child as input 2 to Evaluate.
                     ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
         } // Return to the condition before attempting another pass.
 
@@ -116,7 +116,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
         population = // Update the parent population for the current search step.
-            ConserveSpeciesSeeds(union, parameters.PopulationSize, parameters.NicheRadius, problem.Sense);
+            ConserveSpeciesSeeds(union, parameters.PopulationSize, parameters.NicheRadius, problem.Sense); // Use the result of ConserveSpeciesSeeds to refresh the population.
     } // Finish the current indexed update before advancing generation.
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
@@ -137,12 +137,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of ConserveSpeciesSeeds.
         List<MultimodalCandidate> pool =
-            candidates.ToList();
+            candidates.ToList(); // Use the result of ToList as the pool for subsequent work.
 
         List<MultimodalCandidate> seeds =
             FindSpeciesSeeds( // Compute seeds from the inputs supplied in the following call.
-                pool,
-                speciesRadius,
+                pool, // Supply pool as input 1 to FindSpeciesSeeds.
+                speciesRadius, // Supply speciesRadius as input 2 to FindSpeciesSeeds.
                 sense); // Pass the objective direction to FindSpeciesSeeds.
 
         List<MultimodalCandidate> selected =
@@ -160,7 +160,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             if (selected.Count >= populationSize) // Enter this case when the value reaches the upper side of the comparison boundary.
                 break; // End the current traversal once this branch establishes its outcome.
 
-            if (!selected.Contains(candidate))
+            if (!selected.Contains(candidate)) // Handle the case rejected by the predicate.
                 selected.Add(candidate);
         } // Finish the current candidate before advancing the sequence.
 
@@ -180,7 +180,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     item.Objective, // Use item's objective as an input to Key.
                     sense))) // Pass the objective direction to Key.
         { // Handle the current candidate from the input sequence.
-            if (seeds.All(seed =>
+            if (seeds.All(seed => // Use the predicate's outcome to decide whether to enter the guarded work.
                 MultimodalToolkit.Distance( // Use this value on the left side of the range comparison.
                     seed.Position, // Use seed's position as an input to Distance.
                     candidate.Position) > // Use candidate's position as an input to Distance.

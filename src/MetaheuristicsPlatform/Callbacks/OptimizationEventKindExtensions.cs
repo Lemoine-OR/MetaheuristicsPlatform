@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Callbacks;
+namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the MetaheuristicsPlatform.Callbacks namespace.
 
 /// <summary>Maps lifecycle event kinds to callback-selection flags.</summary>
 public static class OptimizationEventKindExtensions // Maps lifecycle event kinds to callback-selection flags.

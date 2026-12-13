@@ -51,8 +51,8 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             CreateAcs().Optimize( // Compute result from the inputs supplied in the following call.
-                new TargetProblem(),
-                new AntColonySystemParameters
+                new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
+                new AntColonySystemParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 4, // Set the constructed object's ant count before using it.
                     MaximumIterations = 3 // Bound the number of search updates this fixture can run.
@@ -71,14 +71,14 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             CreateMmas().Optimize( // Compute result from the inputs supplied in the following call.
-                new TargetProblem(),
-                new MaxMinAntSystemParameters
+                new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
+                new MaxMinAntSystemParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 10, // Set the constructed object's ant count before using it.
                     MaximumIterations = 10 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(5),
+                new MaxEvaluationsStoppingCriterion(5), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
@@ -91,8 +91,8 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
     public void SameSeedProducesSameAcsResult()
     { // Set up the input and exercise the contract under test.
         var a = CreateAcs().Optimize(
-            new TargetProblem(),
-            new AntColonySystemParameters
+            new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
+            new AntColonySystemParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 6, // Set the constructed object's ant count before using it.
                 MaximumIterations = 4 // Bound the number of search updates this fixture can run.
@@ -103,8 +103,8 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         var b = CreateAcs().Optimize(
-            new TargetProblem(),
-            new AntColonySystemParameters
+            new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
+            new AntColonySystemParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 6, // Set the constructed object's ant count before using it.
                 MaximumIterations = 4 // Bound the number of search updates this fixture can run.
@@ -127,22 +127,22 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.AntColonySystem, // Use MetaheuristicAlgorithmIds's ant colony system as an input to Register.
-            () => acs,
+            () => acs, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.MaxMinAntSystem, // Use MetaheuristicAlgorithmIds's max min ant system as an input to Register.
-            () => mmas,
+            () => mmas, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
 
         Assert.Same( // Verify that the operation preserves reference identity.
-            acs,
+            acs, // Supply acs as input 1 to Same.
             MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 AntColonySystemOptimizer<int,int,int,ThreeCandidateEnumerator>>(
                 MetaheuristicAlgorithmIds.AntColonySystem)); // Use the stable identifier associated with the concrete type expected by this test.
 
         Assert.Same( // Verify that the operation preserves reference identity.
-            mmas,
+            mmas, // Supply mmas as input 1 to Same.
             MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MaxMinAntSystemOptimizer<int,int,int,ThreeCandidateEnumerator>>(
                 MetaheuristicAlgorithmIds.MaxMinAntSystem)); // Use the stable identifier associated with the concrete type expected by this test.
@@ -151,14 +151,14 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
     private static AntColonySystemOptimizer<
         int,int,int,ThreeCandidateEnumerator> CreateAcs() =>
         new( // Assemble the target-typed result using the ordered inputs below.
-            new SumToTargetConstructionModel(),
-            new ConstantAntSystemDepositPolicy<int>(1.0));
+            new SumToTargetConstructionModel(), // Construct the value consumed as input 1 to the enclosing constructor.
+            new ConstantAntSystemDepositPolicy<int>(1.0)); // Construct the value consumed as input 2 to the enclosing constructor.
 
     private static MaxMinAntSystemOptimizer<
         int,int,int,ThreeCandidateEnumerator> CreateMmas() =>
         new( // Assemble the target-typed result using the ordered inputs below.
-            new SumToTargetConstructionModel(),
-            new ConstantAntSystemDepositPolicy<int>(0.1));
+            new SumToTargetConstructionModel(), // Construct the value consumed as input 1 to the enclosing constructor.
+            new ConstantAntSystemDepositPolicy<int>(0.1)); // Construct the value consumed as input 2 to the enclosing constructor.
 
     private sealed class TargetProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for TargetProblem together.
@@ -178,12 +178,12 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
 
             if (_index <= 3) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                component = _index;
-                return true;
+                component = _index; // Set the component for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            component = default;
-            return false;
+            component = default; // Set the component for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ThreeCandidateEnumerator.
 

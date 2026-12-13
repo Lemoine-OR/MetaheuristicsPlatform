@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Evaluation.Caching;
+using MetaheuristicsPlatform.Evaluation.Caching; // Bring the MetaheuristicsPlatform.Evaluation.Caching contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -13,8 +13,8 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
         int factoryCalls = 0;
 
         Task<int>[] tasks =
-            Enumerable.Range(0, 32)
-                .Select(
+            Enumerable.Range(0, 32) // Use the result of ToArray as the tasks for subsequent work.
+                .Select( // Project each input entry to the form consumed by the next stage.
                     _ => // Supply a callback that the enclosing operation invokes with its current input.
                         Task.Run(
                             () => // Supply a callback that the enclosing operation invokes with its current input.
@@ -32,7 +32,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         int[] values =
-            await Task.WhenAll(tasks);
+            await Task.WhenAll(tasks); // Wait for the asynchronous operation before consuming the values.
 
         Assert.All( // Apply the property being tested to every returned element.
             values, // Pass the coordinate values to All.
@@ -69,7 +69,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
         EvaluationCacheLookup<int> retry =
             cache.GetOrAdd( // Compute retry from the inputs supplied in the following call.
                 1, // Use this fixed numeric input at argument 1 of GetOrAdd.
-                static _ => 10);
+                static _ => 10); // Provide the callback that supplies this argument's behavior when invoked.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             retry.IsHit); // Use retry's is hit as an input to False.

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones;
+namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.BareBones namespace.
 
 /// <summary>Defines the settings passed to the Bare Bones Pso implementation.</summary>
 public sealed class BareBonesPsoParameters : IMetaheuristicParameters

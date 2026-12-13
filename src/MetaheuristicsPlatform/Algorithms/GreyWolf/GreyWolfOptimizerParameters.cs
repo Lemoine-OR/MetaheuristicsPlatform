@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.GreyWolf;
+namespace MetaheuristicsPlatform.Algorithms.GreyWolf; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GreyWolf namespace.
 
 /// <summary>Defines the settings passed to the Grey Wolf Optimizer implementation.</summary>
 public sealed class GreyWolfOptimizerParameters : IMetaheuristicParameters

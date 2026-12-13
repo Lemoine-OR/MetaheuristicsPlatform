@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.Random;
+using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the MetaheuristicsPlatform.Algorithms.DE.Random contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
@@ -43,15 +43,15 @@ public sealed class JdeParameterAdaptationPolicy :
         double differentialWeightAdaptationProbability = 0.1, // Probability of updating a target's differential weight.
         double crossoverAdaptationProbability = 0.1) // Probability of updating a target's crossover setting.
     { // Establish the initial state of JdeParameterAdaptationPolicy.
-        _initialParameters =
+        _initialParameters = // Set the initial parameters for later work on this path.
             new DeControlParameters(
-                initialDifferentialWeight,
-                initialCrossoverProbability);
+                initialDifferentialWeight, // Supply initialDifferentialWeight as input 1 to DeControlParameters.
+                initialCrossoverProbability); // Supply initialCrossoverProbability as input 2 to DeControlParameters.
 
         _initialParameters.Validate();
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
-                differentialWeightLowerBound) ||
+                differentialWeightLowerBound) || // Supply differentialWeightLowerBound as input 1 to IsFinite.
             differentialWeightLowerBound <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -59,7 +59,7 @@ public sealed class JdeParameterAdaptationPolicy :
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
-                differentialWeightRange) ||
+                differentialWeightRange) || // Supply differentialWeightRange as input 1 to IsFinite.
             differentialWeightRange <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -78,23 +78,23 @@ public sealed class JdeParameterAdaptationPolicy :
         } // Continue into the operation only when the guard permits it.
 
         ValidateProbability(
-            differentialWeightAdaptationProbability,
+            differentialWeightAdaptationProbability, // Supply differentialWeightAdaptationProbability as input 1 to ValidateProbability.
             nameof(differentialWeightAdaptationProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
         ValidateProbability(
-            crossoverAdaptationProbability,
+            crossoverAdaptationProbability, // Supply crossoverAdaptationProbability as input 1 to ValidateProbability.
             nameof(crossoverAdaptationProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        DifferentialWeightLowerBound =
+        DifferentialWeightLowerBound = // Set the differential weight lower bound for later work on this path.
             differentialWeightLowerBound;
 
-        DifferentialWeightRange =
+        DifferentialWeightRange = // Set the differential weight range for later work on this path.
             differentialWeightRange;
 
-        DifferentialWeightAdaptationProbability =
+        DifferentialWeightAdaptationProbability = // Set the differential weight adaptation probability for later work on this path.
             differentialWeightAdaptationProbability;
 
-        CrossoverAdaptationProbability =
+        CrossoverAdaptationProbability = // Set the crossover adaptation probability for later work on this path.
             crossoverAdaptationProbability;
     } // Complete JdeParameterAdaptationPolicy construction after its initialization steps.
 
@@ -129,7 +129,7 @@ public sealed class JdeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Workspace for target-specific control parameters.
         int activePopulationSize) // Number of active targets when the run starts.
     { // Prepare the state consumed by the first search update.
-        ArgumentNullException.ThrowIfNull(buffers);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -158,8 +158,8 @@ public sealed class JdeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Workspace receiving the control parameters.
         DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
     { // Limit intermediate state for PrepareGeneration to the current operation.
-        ArgumentNullException.ThrowIfNull(buffers);
-        ArgumentNullException.ThrowIfNull(randomStreams);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(randomStreams); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -206,8 +206,8 @@ public sealed class JdeParameterAdaptationPolicy :
 
             var trial =
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
-                    trialF,
-                    trialCr);
+                    trialF, // Supply trialF as input 1 to DeControlParameters.
+                    trialCr); // Supply trialCr as input 2 to DeControlParameters.
 
             buffers.SetTrial(
                 target, // Pass the target candidate index to SetTrial.
@@ -224,14 +224,14 @@ public sealed class JdeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
     { // Resolve the final state and accounting for this operation.
-        ArgumentNullException.ThrowIfNull(buffers);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
         if (feedback.Length != // Reject the invalid input or state before the remaining operation can use it.
-            context.ActivePopulationSize)
+            context.ActivePopulationSize) // Compare the preceding value against this reference.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.", // Supply this fixed value at argument 1 of ArgumentException.
@@ -269,7 +269,7 @@ public sealed class JdeParameterAdaptationPolicy :
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                parameterName);
+                parameterName); // Supply parameterName as input 1 to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 

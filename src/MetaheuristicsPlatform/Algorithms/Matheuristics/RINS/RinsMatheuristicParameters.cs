@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RINS;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RINS; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.RINS namespace.
 
 /// <summary>Defines the settings passed to the Rins Matheuristic implementation.</summary>
 public sealed class RinsMatheuristicParameters : IMetaheuristicParameters

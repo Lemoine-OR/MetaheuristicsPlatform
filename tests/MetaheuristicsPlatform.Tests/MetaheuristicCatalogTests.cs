@@ -8,12 +8,12 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
     public void StableIdsAreUniqueAndNonEmpty()
     { // Set up the input and exercise the contract under test.
         string[] ids =
-            MetaheuristicCatalog.All
-                .Select(static entry => entry.Id)
+            MetaheuristicCatalog.All // Use the result of ToArray as the ids for subsequent work.
+                .Select(static entry => entry.Id) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.All( // Apply the property being tested to every returned element.
-            ids,
+            ids, // Supply ids as input 1 to All.
             static id => // Supply a callback that the enclosing operation invokes with its current input.
                 Assert.False( // Require the scenario's rejection or negative predicate to hold.
                     string.IsNullOrWhiteSpace(id))); // Use the value computed by IsNullOrWhiteSpace as an input to False.
@@ -32,19 +32,19 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
             MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry => // Supply a callback that the enclosing operation invokes with its current input.
                 entry.Id ==
-                MetaheuristicAlgorithmIds.ParticleSwarm);
+                MetaheuristicAlgorithmIds.ParticleSwarm); // Compare the preceding value against this reference.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry => // Supply a callback that the enclosing operation invokes with its current input.
                 entry.Id ==
-                MetaheuristicAlgorithmIds.DifferentialEvolution);
+                MetaheuristicAlgorithmIds.DifferentialEvolution); // Compare the preceding value against this reference.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry => // Supply a callback that the enclosing operation invokes with its current input.
                 entry.Id ==
-                MetaheuristicAlgorithmIds.SimulatedAnnealing);
+                MetaheuristicAlgorithmIds.SimulatedAnnealing); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -61,7 +61,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
                 MetaheuristicAlgorithmIds.SimulatedAnnealing); // Use MetaheuristicAlgorithmIds's simulated annealing as an input to Create.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
-            algorithm);
+            algorithm); // Supply algorithm as input 1 to NotNull.
     } // End the scenario after all assertions have been evaluated.
 
     private sealed class DummyAlgorithm

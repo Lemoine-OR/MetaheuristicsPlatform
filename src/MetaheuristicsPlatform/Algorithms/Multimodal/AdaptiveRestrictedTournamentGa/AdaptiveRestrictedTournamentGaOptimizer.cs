@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa namespace.
 
 /// <summary>Implements Adaptive Restricted Tournament Selection Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class AdaptiveRestrictedTournamentGaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.AdaptiveRestrictedTournamentGa,
+            Id = MetaheuristicAlgorithmIds.AdaptiveRestrictedTournamentGa, // Set the id for later work on this path.
             Name = "Adaptive Restricted Tournament Selection Genetic Algorithm", // Set the constructed object's name before using it.
             Acronym = "ARTS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -100,28 +100,28 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultimodalToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultimodalCandidate offspring =
                     MultimodalToolkit.Evaluate( // Compute offspring from the inputs supplied in the following call.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
                 int competitor =
                     AdaptiveRestrictedCompetitor( // Compute competitor from the inputs supplied in the following call.
                         population, // Pass the parent population to AdaptiveRestrictedCompetitor.
                         offspring.Position, // Use offspring's position as an input to AdaptiveRestrictedCompetitor.
-                        window,
+                        window, // Supply window as input 3 to AdaptiveRestrictedCompetitor.
                         random); // Pass the caller's random stream to AdaptiveRestrictedCompetitor.
 
-                if (MultimodalToolkit.Better(
+                if (MultimodalToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                         offspring.Objective, // Use offspring's objective as an input to Better.
-                        population[competitor].Objective,
+                        population[competitor].Objective, // Read the objective value for Better.
                         problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     population[competitor] = offspring; // Write the indexed entry from the parent population into its indexed slot.
             } // Finish the current indexed update before advancing childIndex.
@@ -149,22 +149,22 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         double bestDistance = // Keep the best distance available while comparing subsequent candidates.
             MultimodalToolkit.Distance( // Compute best distance from the inputs supplied in the following call.
-                population[best].Position,
-                offspring);
+                population[best].Position, // Read the position value for Distance.
+                offspring); // Supply offspring as input 2 to Distance.
 
-        for (int i = 1; i < window; i++)
+        for (int i = 1; i < window; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int index =
                 random.NextInt32(population.Count); // Draw an integer from the current random source.
 
             double distance = // Compute the computed distance once for the operations that follow.
                 MultimodalToolkit.Distance( // Compute the computed distance using the operation and inputs below.
-                    population[index].Position,
-                    offspring);
+                    population[index].Position, // Read the position value for Distance.
+                    offspring); // Supply offspring as input 2 to Distance.
 
             if (distance < bestDistance) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                bestDistance = distance;
+                bestDistance = distance; // Set the best distance for later work on this path.
                 best = index; // Update the best solution retained so far for the current search step.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.

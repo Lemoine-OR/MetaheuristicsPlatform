@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Extreme Value Mab Hyper Heuristic implementation.</summary>
 public sealed class ExtremeValueMabHyperHeuristicParameters : IMetaheuristicParameters

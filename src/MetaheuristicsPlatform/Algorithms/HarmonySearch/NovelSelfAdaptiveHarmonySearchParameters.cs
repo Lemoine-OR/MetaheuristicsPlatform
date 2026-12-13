@@ -30,7 +30,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(dimension)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
-        return 1.0 - (1.0 / (dimension + 1.0));
+        return 1.0 - (1.0 / (dimension + 1.0)); // Return the computed value without retaining local intermediate state.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

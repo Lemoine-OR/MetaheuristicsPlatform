@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso namespace.
 
 /// <summary>Defines the settings passed to the Vector Niche Pso implementation.</summary>
 public sealed class VectorNichePsoParameters : IMetaheuristicParameters

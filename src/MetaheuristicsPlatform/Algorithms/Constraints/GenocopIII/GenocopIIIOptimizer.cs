@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Constraints; // Use the constraint evaluation contr
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII namespace.
 
 /// <summary>Implements GENOCOP III for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
@@ -13,7 +13,7 @@ public sealed class GenocopIIIOptimizer : IConstrainedOptimizer<GenocopIIIParame
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.GenocopIII, Name = "GENOCOP III", Acronym = "GENOCOP-III",
+        Id = MetaheuristicAlgorithmIds.GenocopIII, Name = "GENOCOP III", Acronym = "GENOCOP-III", // Set the id for later work on this path.
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary, // Set the constructed object's solution model before using it.
         Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true, // Set the constructed object's mechanisms before using it.
         References = new[] { GenocopIIIOptimizerReferences.Primary } // Set the constructed object's references before using it.

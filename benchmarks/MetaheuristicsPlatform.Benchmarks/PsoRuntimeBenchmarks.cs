@@ -10,10 +10,10 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     private PsoSwarmBuffers _buffers = null!;
     private double[] _result = null!;
 
-    [Params(32, 128)]
+    [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; }
 
-    [Params(32, 256, 1024)]
+    [Params(32, 256, 1024)] // Measure separate cases for the supplied parameter values.
     public int SwarmSize { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
@@ -22,9 +22,9 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
         _buffers = // Update the search workspace for the current search step.
             new PsoSwarmBuffers(
                 SwarmSize, // Use the current swarm size for PsoSwarmBuffers.
-                Dimension);
+                Dimension); // Supply Dimension as input 2 to PsoSwarmBuffers.
 
-        _result =
+        _result = // Set the result for later work on this path.
             new double[SwarmSize];
 
         for (int particle = 0; // Process the particle at the current swarm index.
@@ -32,9 +32,9 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             Span<double> position =
-                _buffers.GetPosition(particle);
+                _buffers.GetPosition(particle); // Use the result of GetPosition as the position for subsequent work.
 
-            for (int d = 0;
+            for (int d = 0; // Process the indexed range using d to select the current entry.
                  d < Dimension; // Keep this pass within the range ending at Dimension.
                  d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
@@ -57,7 +57,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
 
             double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-            for (int d = 0;
+            for (int d = 0; // Process the indexed range using d to select the current entry.
                  d < position.Length; // Keep this pass within the range ending at position.Length.
                  d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
@@ -74,8 +74,8 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     { // Enter the measured operation after fixture setup.
         PsoRangeExecutor.ForParticles(
             SwarmSize, // Use the current swarm size for ForParticles.
-            Dimension,
-            new PsoExecutionOptions
+            Dimension, // Supply Dimension as input 2 to ForParticles.
+            new PsoExecutionOptions // Construct the value consumed as input 3 to ForParticles.
             { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Parallel // Select the behavior branch that this fixture is intended to exercise.
             }, // Keep the completed fixture settings together as one input.
@@ -91,7 +91,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
 
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int d = 0;
+                    for (int d = 0; // Process the indexed range using d to select the current entry.
                          d < position.Length; // Keep this pass within the range ending at position.Length.
                          d++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the d index.

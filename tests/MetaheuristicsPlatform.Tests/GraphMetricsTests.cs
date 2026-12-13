@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
@@ -14,11 +14,11 @@ public sealed class GraphMetricsTests // Group the scenarios that exercise this 
         var context = new PsoTopologyContext(
             5, // Supply this fixed value at argument 1 of PsoTopologyContext.
             0, // Supply this fixed value at argument 2 of PsoTopologyContext.
-            OptimizationSense.Minimize);
+            OptimizationSense.Minimize); // Read the minimize value for PsoTopologyContext.
 
         NeighborhoodGraph graph = topology.CreateGraph(
             context, // Use the context carrying run state and services when building the requested state or component.
-            new Xoshiro256StarStarRandomSource(1UL));
+            new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         GraphMetrics metrics = GraphMetricsCalculator.Compute(graph);
 

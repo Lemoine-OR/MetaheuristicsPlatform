@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe namespace.
 
 /// <summary>Implements MOEA/D-DE for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -16,7 +16,7 @@ public sealed class MoeadDeOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.MoeadDe,
+            Id = MetaheuristicAlgorithmIds.MoeadDe, // Set the id for later work on this path.
             Name = "MOEA/D-DE", // Set the constructed object's name before using it.
             Acronym = "MOEA/D-DE", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -55,7 +55,7 @@ public sealed class MoeadDeOptimizer :
         List<MoCandidate> population = // Compute the parent population once for the operations that follow.
             MultiobjectiveToolkit.Initialize( // Compute the parent population using the operation and inputs below.
                 problem, // Provide the objective and representation used to prepare the algorithm state.
-                n,
+                n, // Supply n as input 2 to Initialize.
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
@@ -76,7 +76,7 @@ public sealed class MoeadDeOptimizer :
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
         int[] allIndices =
-            Enumerable.Range(0, n)
+            Enumerable.Range(0, n) // Use the result of ToArray as the all indices for subsequent work.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
@@ -85,7 +85,7 @@ public sealed class MoeadDeOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            for (int subproblem = 0;
+            for (int subproblem = 0; // Process the indexed range using subproblem to select the current entry.
                  subproblem < n; // Keep this pass within the range ending at n.
                  subproblem++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the subproblem index.
@@ -107,7 +107,7 @@ public sealed class MoeadDeOptimizer :
 
                 while (second == first) // Recheck the continuation condition before performing another pass.
                     second = // Refresh the second from the selected indexed value.
-                        pool[
+                        pool[ // Read the selected indexed value into the second.
                             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                                 pool.Length)]; // Set the exclusive upper endpoint of the integer draw.
 
@@ -121,7 +121,7 @@ public sealed class MoeadDeOptimizer :
                      coordinate < d; // Keep this pass within the range ending at d.
                      coordinate++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the coordinate index.
-                    if (coordinate == forced ||
+                    if (coordinate == forced || // Take this branch when any of the stated alternatives holds.
                         random.NextDouble() < // Draw the stochastic input from the current random source.
                         parameters.CrossoverProbability) // Use this value on the right side of the range comparison.
                         child[coordinate] = // Store this step's value in the selected entry of child.
@@ -137,10 +137,10 @@ public sealed class MoeadDeOptimizer :
                 MoCandidate candidate = // Compute the candidate solution once for the operations that follow.
                     MultiobjectiveToolkit.Evaluate( // Compute the candidate solution using the operation and inputs below.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
-                for (int objective = 0;
+                for (int objective = 0; // Process the indexed range using objective to select the current entry.
                      objective < ideal.Length; // Keep this pass within the range ending at ideal.Length.
                      objective++) // Advance the objective value after accounting for the current item.
                     ideal[objective] = // Store this step's value in the selected entry of ideal.
@@ -162,14 +162,14 @@ public sealed class MoeadDeOptimizer :
                         MultiobjectiveToolkit.Tchebycheff( // Compute candidate value from the inputs supplied in the following call.
                             candidate.Objectives, // Use candidate's objectives as an input to Tchebycheff.
                             weights[neighbor], // Pass the selected entry from weights to Tchebycheff.
-                            ideal,
+                            ideal, // Supply ideal as input 3 to Tchebycheff.
                             problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
                     double currentValue =
                         MultiobjectiveToolkit.Tchebycheff( // Compute current value from the inputs supplied in the following call.
-                            population[neighbor].Objectives,
+                            population[neighbor].Objectives, // Read the objectives value for Tchebycheff.
                             weights[neighbor], // Pass the selected entry from weights to Tchebycheff.
-                            ideal,
+                            ideal, // Supply ideal as input 3 to Tchebycheff.
                             problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
                     if (candidateValue <= currentValue) // Enter this case when the value reaches the lower side of the comparison boundary.
@@ -201,7 +201,7 @@ public sealed class MoeadDeOptimizer :
         double[][] weights = // Allocate storage for the configured weight data before filling its entries.
             new double[count][]; // Allocate the array that will hold the configured weight data.
 
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (objectives == 2) // Apply the case that requires these values to match.
             { // Keep the work that requires this condition separate from its alternative.
@@ -220,7 +220,7 @@ public sealed class MoeadDeOptimizer :
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
                 weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
-                    MultiobjectiveAdvancedToolkit.RandomWeights(
+                    MultiobjectiveAdvancedToolkit.RandomWeights( // Use the result of RandomWeights to refresh the selected buffer entry.
                         objectives, // Pass the objective coordinates to RandomWeights.
                         random); // Pass the caller's random stream to RandomWeights.
         } // Finish the current indexed update before advancing i.
@@ -240,13 +240,13 @@ public sealed class MoeadDeOptimizer :
             int index = i;
 
             result[i] = // Store this step's value in the selected entry of result.
-                Enumerable.Range(0, n)
-                    .OrderBy(
+                Enumerable.Range(0, n) // Use the result of ToArray to refresh the selected buffer entry.
+                    .OrderBy( // Apply the stated ordering key to the sequence.
                         other => // Supply a callback that the enclosing operation invokes with its current input.
                             DistanceSquared(
                                 weights[index], // Use the indexed entry from the configured weight data as an input to the comparison.
                                 weights[other])) // Use the indexed entry from the configured weight data as an input to the comparison.
-                    .Take(size)
+                    .Take(size) // Restrict the sequence to the requested number of leading entries.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
         } // Finish the current indexed update before advancing i.
 

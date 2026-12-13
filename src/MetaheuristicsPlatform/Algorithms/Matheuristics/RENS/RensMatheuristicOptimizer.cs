@@ -1,10 +1,10 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Matheuristics;
+using MetaheuristicsPlatform.Matheuristics; // Bring the MetaheuristicsPlatform.Matheuristics contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.RENS namespace.
 
 /// <summary>Implements Relaxation Enforced Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: MIP/MINLP-style domains exposing a relaxation and exact restricted solve.</remarks>
@@ -15,15 +15,15 @@ public sealed class RensMatheuristicOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.RensMatheuristic,
+            Id = MetaheuristicAlgorithmIds.RensMatheuristic, // Set the id for later work on this path.
             Name = "Relaxation Enforced Neighborhood Search", // Set the constructed object's name before using it.
             Acronym = "RENS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.Hybrid |
+                MetaheuristicMechanism.Hybrid | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -69,8 +69,8 @@ public sealed class RensMatheuristicOptimizer :
 
         MatheuristicSolveResult relaxationResult =
             ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
-                domain,
-                new ExactRepairRequest(),
+                domain, // Supply domain as input 1 to SolveRelaxation.
+                new ExactRepairRequest(), // Construct the value consumed as input 2 to SolveRelaxation.
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
@@ -83,15 +83,15 @@ public sealed class RensMatheuristicOptimizer :
 
             ExactRepairRequest request =
                 BuildRensBounds( // Compute request from the inputs supplied in the following call.
-                    domain,
-                    relaxation,
+                    domain, // Supply domain as input 1 to BuildRensBounds.
+                    relaxation, // Supply relaxation as input 2 to BuildRensBounds.
                     parameters.IntegralityTolerance, // Use the configured integrality tolerance for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
             MatheuristicSolveResult exactResult =
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
-                    domain,
-                    request,
+                    domain, // Supply domain as input 1 to SolveExact.
+                    request, // Supply request as input 2 to SolveExact.
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
@@ -104,16 +104,16 @@ public sealed class RensMatheuristicOptimizer :
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "RENS exact rounding returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-                if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
+                if (ExactRepairToolkit.Better(candidate, best, domain.Sense)) // Use the predicate's outcome to decide whether to enter the guarded work.
                     best = candidate; // Update the best solution retained so far for the current search step.
             } // Rejoin the enclosing operation after handling this condition.
         } // Rejoin the enclosing operation after handling this condition.
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
-            trace,
-            exactSolves,
-            relaxationSolves,
+            trace, // Supply trace as input 2 to Result.
+            exactSolves, // Supply exactSolves as input 3 to Result.
+            relaxationSolves, // Supply relaxationSolves as input 4 to Result.
             1, // Use this fixed numeric input at argument 5 of Result.
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
@@ -127,10 +127,10 @@ public sealed class RensMatheuristicOptimizer :
         Dictionary<int, double> fixings = new();
         Dictionary<int, MatheuristicVariableBound> bounds = new();
 
-        for (int index = 0; index < domain.VariableKinds.Count; index++)
+        for (int index = 0; index < domain.VariableKinds.Count; index++) // Process the indexed range using index to select the current entry.
         { // Process the current item selected by the index index.
             if (domain.VariableKinds[index] == // Apply the case that requires these values to match.
-                    MatheuristicVariableKind.Continuous)
+                    MatheuristicVariableKind.Continuous) // Compare the preceding value against this reference.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             double value =
@@ -138,7 +138,7 @@ public sealed class RensMatheuristicOptimizer :
 
             double rounded =
                 Math.Round( // Compute rounded from the inputs supplied in the following call.
-                    value,
+                    value, // Supply value as input 1 to Round.
                     MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
             if (Math.Abs(value - rounded) <= tolerance) // Enter this case when the value reaches the lower side of the comparison boundary.

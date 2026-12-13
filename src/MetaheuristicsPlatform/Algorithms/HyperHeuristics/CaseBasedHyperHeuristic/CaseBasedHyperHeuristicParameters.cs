@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Case Based Hyper Heuristic implementation.</summary>
 public sealed class CaseBasedHyperHeuristicParameters : IMetaheuristicParameters

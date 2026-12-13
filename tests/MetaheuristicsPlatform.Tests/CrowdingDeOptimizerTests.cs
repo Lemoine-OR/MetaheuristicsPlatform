@@ -48,7 +48,7 @@ public sealed class CrowdingDeOptimizerTests // Group the scenarios that exercis
         for (int j = i + 1; j < result.Optima.Count; j++) // Visit only later optima to avoid duplicate pairs and self-comparison.
             Assert.True( // Require the predicate below to hold for the resulting state.
                 MultimodalDistance( // Use this value on the left side of the range comparison.
-                    result.Optima[i].Solution,
+                    result.Optima[i].Solution, // Read the solution value for MultimodalDistance.
                     result.Optima[j].Solution) > 0.0); // Check the two reported solutions are at positive distance.
     } // End the scenario after all assertions have been evaluated.
 
@@ -58,12 +58,12 @@ public sealed class CrowdingDeOptimizerTests // Group the scenarios that exercis
     { // Prepare the local state needed to produce the result of MultimodalDistance.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
-        for (int i = 0; i < first.Count; i++)
+        for (int i = 0; i < first.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
-        return Math.Sqrt(sum);
+        return Math.Sqrt(sum); // Return the result produced by Sqrt directly to the caller.
     } // End MultimodalDistance after resolving its result or failure path.
 } // End the fixture scope for CrowdingDeOptimizerTests.

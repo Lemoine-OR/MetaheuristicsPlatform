@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea namespace.
 /// <summary>Defines the settings passed to the Theta Dea implementation.</summary>
 public sealed class ThetaDeaParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for ThetaDeaParameters within this type.

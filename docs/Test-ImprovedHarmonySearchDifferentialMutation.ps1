@@ -6,12 +6,12 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8File([string]$Relative) { # Keep the work and temporary values for Read-Utf8File local to this helper.
     $p=Join-Path $Root $Relative
     if(-not(Test-Path -LiteralPath $p -PathType Leaf)){throw "IHSDE validation: missing '$Relative'."}
-    return [System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8)
+    return [System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8) # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Read-Utf8File completes.
 $optimizer=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\ImprovedHarmonySearchDifferentialMutationOptimizer.cs"
 $parameters=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\ImprovedHarmonySearchDifferentialMutationParameters.cs"
 $tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\ImprovedHarmonySearchDifferentialMutationTests.cs"
-$page=Read-Utf8File "docs\\pages\\algorithms\\improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012.md"
+$page=Read-Utf8File "docs\\pages\\algorithms\\improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012.md" # Retain the page for rendering or validation.
 $science=$optimizer+$parameters+$page
 
 foreach($marker in @( # Check each required content marker against the generated documentation.

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones;
+namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.BareBones namespace.
 
 internal sealed record BareBonesPsoState(
     int CompletedIterations, // Receive the completed iterations through the int contract.

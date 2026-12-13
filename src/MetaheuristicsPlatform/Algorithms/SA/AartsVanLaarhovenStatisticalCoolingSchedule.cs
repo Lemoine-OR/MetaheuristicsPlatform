@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Statistical cooling decrement associated with Aarts and van Laarhoven.
@@ -24,7 +24,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
                 nameof(delta)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Delta = delta;
+        Delta = delta; // Set the delta for later work on this path.
     } // Complete AartsVanLaarhovenStatisticalCoolingSchedule construction after its initialization steps.
 
     /// <summary>The statistical-distance parameter controlling the cooling step.</summary>
@@ -58,7 +58,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
             (3.0 * // Use this denominator to scale the numerator.
              sigma); // Use the sigma as a factor in the product.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             context.CurrentTemperature / // Use this value as the numerator.
             denominator; // Use this denominator to scale the numerator.
     } // End the lookup after resolving the requested value or its failure path.
@@ -73,7 +73,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         } // Continue into the operation only when the guard permits it.
 
         double variance =
-            context.LevelObjectiveVariance;
+            context.LevelObjectiveVariance; // Read the current level objective variance into the local variance.
 
         if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.
             variance < 0.0)
@@ -82,7 +82,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
                 "Aarts-van Laarhoven cooling requires a finite non-negative level objective variance."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        return
+        return // Return the result produced by Sqrt directly to the caller.
             Math.Sqrt( // Take the square root of the expression assembled below.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     0.0, // Use this as the first value in the max comparison.

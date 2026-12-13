@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones;
+namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.BareBones namespace.
 
 /// <summary>Implements Bare Bones Particle Swarm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous optimization using velocity-free Gaussian sampling around personal/global best positions</remarks>
@@ -16,7 +16,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.BareBonesParticleSwarm,
+            Id = MetaheuristicAlgorithmIds.BareBonesParticleSwarm, // Set the id for later work on this path.
             Name = "Bare Bones Particle Swarm", // Set the constructed object's name before using it.
             Acronym = "BBPSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -69,7 +69,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         var context = new OptimizationContext<double[]>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new BareBonesPsoState(0, n, null);
@@ -95,7 +95,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
             Array.Copy(personalBest[globalBestIndex], globalBest, dimension);
 
             state = new BareBonesPsoState( // Update the current algorithm state for the current search step.
-                iteration - 1, n, personalBestFitness[globalBestIndex]);
+                iteration - 1, n, personalBestFitness[globalBestIndex]); // Pass the difference of these values to BareBonesPsoState.
 
             for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
             { // Process the current item selected by the particle index.
@@ -118,7 +118,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
                 double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
                 RequireFinite(fitness);
 
-                if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
+                if (problem.Sense.IsBetter(fitness, personalBestFitness[particle])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
                     Array.Copy(positions[particle], personalBest[particle], dimension);
@@ -145,21 +145,21 @@ public sealed class BareBonesParticleSwarmOptimizer :
     private static double NextStandardNormal(double u1, double u2)
     { // Prepare the local state needed to produce the result of NextStandardNormal.
         double safeU1 = Math.Max(u1, double.Epsilon);
-        return Math.Sqrt(-2.0 * Math.Log(safeU1)) * Math.Cos(2.0 * Math.PI * u2);
+        return Math.Sqrt(-2.0 * Math.Log(safeU1)) * Math.Cos(2.0 * Math.PI * u2); // Return the computed value without retaining local intermediate state.
     } // End NextStandardNormal after resolving its result or failure path.
 
     private static double[][] CreateMatrix(int rows, int columns)
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
-        for (int row = 0; row < rows; row++) result[row] = new double[columns];
+        for (int row = 0; row < rows; row++) result[row] = new double[columns]; // Process the indexed range using row to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], values[best])) best = i;
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], values[best])) best = i; // Use the predicate's outcome to decide whether to enter the guarded work.
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 

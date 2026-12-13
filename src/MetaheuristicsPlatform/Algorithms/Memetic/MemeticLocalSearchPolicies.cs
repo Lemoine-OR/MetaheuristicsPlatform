@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Memetic;
+namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Memetic namespace.
 
 /// <summary>Inputs available to a memetic local-search application policy.</summary>
 public readonly record struct MemeticLocalSearchCandidateContext(
@@ -78,7 +78,7 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
         if (period <= 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(period)); // Stop this path and report the exception instead of returning a partial result.
 
-        Period = period;
+        Period = period; // Set the period for later work on this path.
     } // Complete PeriodicMemeticLocalSearchPolicy construction after its initialization steps.
 
     /// <summary>Interval between applications of the periodic policy.</summary>
@@ -103,8 +103,8 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
             context.Generation % Period == 0;
 
         return new( // Package the values below in the result type declared by this method.
-            apply,
-            apply ? 1.0 : 0.0);
+            apply, // Supply apply as input 1 to the enclosing constructor.
+            apply ? 1.0 : 0.0); // Select the argument value according to the condition of this call path.
     } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up PeriodicMemeticLocalSearchPolicy.
 
@@ -126,7 +126,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
                 nameof(probability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Probability = probability;
+        Probability = probability; // Set the probability for later work on this path.
     } // Complete ProbabilisticMemeticLocalSearchPolicy construction after its initialization steps.
 
     /// <summary>Probability used by the selection or activation policy.</summary>
@@ -155,7 +155,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
 
         return new( // Package the values below in the result type declared by this method.
             random.NextDouble() < Probability, // Draw the stochastic input from the current random source.
-            Probability);
+            Probability); // Supply Probability as input 2 to the enclosing constructor.
     } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up ProbabilisticMemeticLocalSearchPolicy.
 
@@ -180,7 +180,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
                 nameof(fraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Fraction = fraction;
+        Fraction = fraction; // Set the fraction for later work on this path.
     } // Complete TopFractionMemeticLocalSearchPolicy construction after its initialization steps.
 
     /// <summary>The fraction of the ranked population selected for local search.</summary>
@@ -212,8 +212,8 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
             context.OffspringRank < selected;
 
         return new( // Package the values below in the result type declared by this method.
-            apply,
-            apply ? 1.0 : 0.0);
+            apply, // Supply apply as input 1 to the enclosing constructor.
+            apply ? 1.0 : 0.0); // Select the argument value according to the condition of this call path.
     } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up TopFractionMemeticLocalSearchPolicy.
 
@@ -256,9 +256,9 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
                 nameof(stagnationWindow)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        MinimumProbability = minimumProbability;
-        MaximumProbability = maximumProbability;
-        StagnationWindow = stagnationWindow;
+        MinimumProbability = minimumProbability; // Set the minimum probability for later work on this path.
+        MaximumProbability = maximumProbability; // Set the maximum probability for later work on this path.
+        StagnationWindow = stagnationWindow; // Set the stagnation window for later work on this path.
     } // Complete StagnationAdaptiveMemeticLocalSearchPolicy construction after its initialization steps.
 
     /// <summary>Lower bound of the adaptive probability range.</summary>
@@ -304,6 +304,6 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
 
         return new( // Package the values below in the result type declared by this method.
             random.NextDouble() < probability, // Draw the stochastic input from the current random source.
-            probability);
+            probability); // Supply probability as input 2 to the enclosing constructor.
     } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up StagnationAdaptiveMemeticLocalSearchPolicy.

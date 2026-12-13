@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Delegates;
+namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Delegates namespace.
 
 /// <summary>Maps a search candidate to a decoded solution.</summary>
 /// <typeparam name="TCandidate">Candidate or encoding supplied to the operation.</typeparam>

@@ -67,14 +67,14 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new LargeNeighborhoodSearchOptimizer<int,int>( // Construct the value used for optimizer before invoking its consumers.
-                new ConstantInitial(10),
-                new RecordingDestroy(trace),
-                new ImprovingRepair(trace));
+                new ConstantInitial(10), // Construct the value consumed as input 1 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new RecordingDestroy(trace), // Construct the value consumed as input 2 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new ImprovingRepair(trace)); // Construct the value consumed as input 3 to LargeNeighborhoodSearchOptimizer<int,int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new MinProblem(),
-                new LargeNeighborhoodSearchParameters
+                new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+                new LargeNeighborhoodSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2, // Set the constructed object's destruction size before using it.
                     MaximumIterations = 1 // Bound the number of search updates this fixture can run.
@@ -110,14 +110,14 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new LargeNeighborhoodSearchOptimizer<int,int>( // Construct the value used for optimizer before invoking its consumers.
-                new ConstantInitial(10),
-                new SentinelDestroy(),
-                new SentinelRepair());
+                new ConstantInitial(10), // Construct the value consumed as input 1 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new SentinelDestroy(), // Construct the value consumed as input 2 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new SentinelRepair()); // Construct the value consumed as input 3 to LargeNeighborhoodSearchOptimizer<int,int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new RejectPartialProblem(),
-                new LargeNeighborhoodSearchParameters
+                new RejectPartialProblem(), // Construct the value consumed as input 1 to Optimize.
+                new LargeNeighborhoodSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 1 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
@@ -136,20 +136,20 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new LargeNeighborhoodSearchOptimizer<int,int>( // Construct the value used for optimizer before invoking its consumers.
-                new ConstantInitial(10),
-                new RecordingDestroy(new List<string>()),
-                new ImprovingRepair(new List<string>()));
+                new ConstantInitial(10), // Construct the value consumed as input 1 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new RecordingDestroy(new List<string>()), // Construct the value consumed as input 2 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new ImprovingRepair(new List<string>())); // Construct the value consumed as input 3 to LargeNeighborhoodSearchOptimizer<int,int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new MinProblem(),
-                new LargeNeighborhoodSearchParameters
+                new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+                new LargeNeighborhoodSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2, // Set the constructed object's destruction size before using it.
                     MaximumIterations = 10 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(2),
+                new MaxEvaluationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -175,14 +175,14 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new LargeNeighborhoodSearchOptimizer<int,int>( // Construct the value used for optimizer before invoking its consumers.
-                new ConstantInitial(10),
-                new RecordingDestroy(new List<string>()),
-                new WorseningRepair());
+                new ConstantInitial(10), // Construct the value consumed as input 1 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new RecordingDestroy(new List<string>()), // Construct the value consumed as input 2 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new WorseningRepair()); // Construct the value consumed as input 3 to LargeNeighborhoodSearchOptimizer<int,int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new MinProblem(),
-                new LargeNeighborhoodSearchParameters
+                new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+                new LargeNeighborhoodSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2, // Set the constructed object's destruction size before using it.
                     MaximumIterations = 1 // Bound the number of search updates this fixture can run.
@@ -205,10 +205,10 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
     public void SameSeedProducesSameDestroyRepairTrajectory()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<int> first =
-            RunSeeded();
+            RunSeeded(); // Use the result of RunSeeded as the first for subsequent work.
 
         OptimizationResult<int> second =
-            RunSeeded();
+            RunSeeded(); // Use the result of RunSeeded as the second for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -243,13 +243,13 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
 
         var configured =
             new LargeNeighborhoodSearchOptimizer<int,int>( // Construct the value used for configured before invoking its consumers.
-                new ConstantInitial(10),
-                new RecordingDestroy(new List<string>()),
-                new ImprovingRepair(new List<string>()));
+                new ConstantInitial(10), // Construct the value consumed as input 1 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new RecordingDestroy(new List<string>()), // Construct the value consumed as input 2 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new ImprovingRepair(new List<string>())); // Construct the value consumed as input 3 to LargeNeighborhoodSearchOptimizer<int,int>.
 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.LargeNeighborhoodSearch, // Use MetaheuristicAlgorithmIds's large neighborhood search as an input to Register.
-            () => configured,
+            () => configured, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
 
         LargeNeighborhoodSearchOptimizer<int,int> created =
@@ -257,8 +257,8 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
                 MetaheuristicAlgorithmIds.LargeNeighborhoodSearch); // Use MetaheuristicAlgorithmIds's large neighborhood search as an input to Create.
 
         Assert.Same( // Verify that the operation preserves reference identity.
-            configured,
-            created);
+            configured, // Supply configured as input 1 to Same.
+            created); // Supply created as input 2 to Same.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -283,13 +283,13 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
     { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new LargeNeighborhoodSearchOptimizer<int,int>( // Construct the value used for optimizer before invoking its consumers.
-                new ConstantInitial(20),
-                new RandomDestroy(),
-                new RandomRepair());
+                new ConstantInitial(20), // Construct the value consumed as input 1 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new RandomDestroy(), // Construct the value consumed as input 2 to LargeNeighborhoodSearchOptimizer<int,int>.
+                new RandomRepair()); // Construct the value consumed as input 3 to LargeNeighborhoodSearchOptimizer<int,int>.
 
         return optimizer.Optimize( // Return the result of the operation configured by the following arguments.
-            new MinProblem(),
-            new LargeNeighborhoodSearchParameters
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new LargeNeighborhoodSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 3, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 8 // Bound the number of search updates this fixture can run.
@@ -315,7 +315,7 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
                 throw new ArgumentOutOfRangeException(nameof(nextDouble)); // Stop this path and report the exception instead of returning a partial result.
             } // Keep the validation failure inside the guard condition.
 
-            _nextDouble =
+            _nextDouble = // Set the next double for later work on this path.
                 nextDouble;
         } // Complete CountingRandomSource construction after its initialization steps.
 
@@ -489,7 +489,7 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
-            partialSolution =
+            partialSolution = // Set the partial solution for later work on this path.
                 -999;
 
             return destructionSize; // Pass the resulting destruction size back to the caller.

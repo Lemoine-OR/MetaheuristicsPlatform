@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Cooperative namespace.
 
 /// <summary>
 /// Cooperative PSO using the CPSO-SK component decomposition of
@@ -18,7 +18,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.CooperativeParticleSwarm,
+            Id = MetaheuristicAlgorithmIds.CooperativeParticleSwarm, // Set the id for later work on this path.
             Name = "Cooperative Particle Swarm Optimization (CPSO-SK)", // Set the constructed object's name before using it.
             Acronym = "CPSO-SK", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -81,7 +81,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         var context = new OptimizationContext<double[]>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new CooperativePsoState(0, subSwarmCount, subSwarmSize, null);
@@ -89,7 +89,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
         searchSpace.Sample(context.Random, contextVector);
 
-        for (int s = 0; s < subSwarmCount; s++)
+        for (int s = 0; s < subSwarmCount; s++) // Process the indexed range using s to select the current entry.
         { // Process the current item selected by the s index.
             int length = lengths[s];
             positions[s] = CreateMatrix(subSwarmSize, length); // Write the indexed entry from the particle coordinates into its indexed slot.
@@ -98,9 +98,9 @@ public sealed class CooperativeParticleSwarmOptimizer :
             personalBestFitness[s] = new double[subSwarmSize]; // Store this step's value in the selected entry of personalBestFitness.
             bestComponent[s] = new double[length]; // Store this step's value in the selected entry of bestComponent.
 
-            for (int p = 0; p < subSwarmSize; p++)
+            for (int p = 0; p < subSwarmSize; p++) // Process the indexed range using p to select the current entry.
             { // Process the current item selected by the p index.
-                for (int d = 0; d < length; d++)
+                for (int d = 0; d < length; d++) // Process the indexed range using d to select the current entry.
                 { // Process the current item selected by the d index.
                     int globalD = starts[s] + d;
                     positions[s][p][d] = // Write the indexed entry from the indexed entry from the indexed entry from the particle coordinates into its indexed slot.
@@ -113,7 +113,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
                         parameters.InitialVelocityRangeFraction; // Use this value as a factor in the product.
 
                     velocities[s][p][d] = // Write the indexed entry from the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
-                        (2.0 * context.Random.NextDouble() - 1.0) * vmax;
+                        (2.0 * context.Random.NextDouble() - 1.0) * vmax; // Compute the next selected buffer entry from the following expression.
                 } // Finish the current indexed update before advancing d.
 
                 Compose(candidate, contextVector, positions[s][p], starts[s], length);
@@ -138,20 +138,20 @@ public sealed class CooperativeParticleSwarmOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             state = new CooperativePsoState( // Update the current algorithm state for the current search step.
-                iteration - 1, subSwarmCount, subSwarmSize, contextFitness);
+                iteration - 1, subSwarmCount, subSwarmSize, contextFitness); // Pass the difference of these values to CooperativePsoState.
 
-            for (int s = 0; s < subSwarmCount; s++)
+            for (int s = 0; s < subSwarmCount; s++) // Process the indexed range using s to select the current entry.
             { // Process the current item selected by the s index.
                 int length = lengths[s];
                 int best = BestIndex(personalBestFitness[s], problem.Sense); // Compute the best solution retained so far once for the operations that follow.
                 Array.Copy(personalBest[s][best], bestComponent[s], length);
 
-                for (int p = 0; p < subSwarmSize; p++)
+                for (int p = 0; p < subSwarmSize; p++) // Process the indexed range using p to select the current entry.
                 { // Process the current item selected by the p index.
-                    for (int d = 0; d < length; d++)
+                    for (int d = 0; d < length; d++) // Process the indexed range using d to select the current entry.
                     { // Process the current item selected by the d index.
                         velocities[s][p][d] = // Write the indexed entry from the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
-                            parameters.InertiaWeight * velocities[s][p][d] +
+                            parameters.InertiaWeight * velocities[s][p][d] + // Compute the next selected buffer entry from the following expression.
                             parameters.CognitiveCoefficient * // Use this value as a factor in the product.
                                 context.Random.NextDouble() * // Draw the stochastic input from the current random source.
                                 (personalBest[s][p][d] - positions[s][p][d]) + // Use this value as a factor in the product.
@@ -163,14 +163,14 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
                         int globalD = starts[s] + d;
                         positions[s][p][d] = // Write the indexed entry from the indexed entry from the indexed entry from the particle coordinates into its indexed slot.
-                            Math.Clamp(positions[s][p][d], lower[globalD], upper[globalD]);
+                            Math.Clamp(positions[s][p][d], lower[globalD], upper[globalD]); // Use the result of Clamp to refresh the selected buffer entry.
                     } // Finish the current indexed update before advancing d.
 
                     Compose(candidate, contextVector, positions[s][p], starts[s], length);
                     double fitness = context.Evaluate(candidate, state); // Compute the fitness data once for the operations that follow.
                     RequireFinite(fitness);
 
-                    if (problem.Sense.IsBetter(fitness, personalBestFitness[s][p]))
+                    if (problem.Sense.IsBetter(fitness, personalBestFitness[s][p])) // Use the predicate's outcome to decide whether to enter the guarded work.
                     { // Enter the replacement path only for a better objective under the configured sense.
                         personalBestFitness[s][p] = fitness; // Store this step's value in the selected entry of personalBestFitness[s].
                         Array.Copy(positions[s][p], personalBest[s][p], length);
@@ -199,8 +199,8 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumCpsoIterations",
-                "The configured CPSO-SK iteration limit was reached."),
+                "MaximumCpsoIterations", // Supply the literal text used by Stop on this path.
+                "The configured CPSO-SK iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -224,7 +224,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         int remainder = dimension % groups;
         int offset = 0;
 
-        for (int group = 0; group < groups; group++)
+        for (int group = 0; group < groups; group++) // Process the indexed range using group to select the current entry.
         { // Process the current item selected by the group index.
             int length = baseLength + (group < remainder ? 1 : 0);
             starts[group] = offset; // Store this step's value in the selected entry of starts.
@@ -254,7 +254,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
     private static double[][] CreateMatrix(int rows, int columns)
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
-        for (int row = 0; row < rows; row++)
+        for (int row = 0; row < rows; row++) // Process the indexed range using row to select the current entry.
             result[row] = new double[columns]; // Store this step's value in the selected entry of result.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
@@ -262,8 +262,8 @@ public sealed class CooperativeParticleSwarmOptimizer :
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], values[best]))
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], values[best])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 best = i; // Update the best solution retained so far for the current search step.
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.

@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -93,13 +93,13 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         var op = new CountingIntMoveOperator();
         var a = new GreatDelugeOptimizer<int,int,int>(
-            new ConstantInitial(0),new ConstantMove(+10),op,new IntDelta());
+            new ConstantInitial(0),new ConstantMove(+10),op,new IntDelta()); // Construct the value consumed as input 1 to GreatDelugeOptimizer<int,int,int>.
 
         var result = a.Optimize(
-            new MinProblem(),
-            new GreatDelugeParameters { RainSpeed = 0.1 },
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new GreatDelugeParameters { RainSpeed = 0.1 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(2),
+            new MaxEvaluationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(0,result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -112,13 +112,13 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         var op = new CountingIntMoveOperator();
         var a = new RecordToRecordTravelOptimizer<int,int,int>(
-            new ConstantInitial(0),new ConstantMove(+10),op,new IntDelta());
+            new ConstantInitial(0),new ConstantMove(+10),op,new IntDelta()); // Construct the value consumed as input 1 to RecordToRecordTravelOptimizer<int,int,int>.
 
         var result = a.Optimize(
-            new MinProblem(),
-            new RecordToRecordTravelParameters { Deviation = 1.0 },
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new RecordToRecordTravelParameters { Deviation = 1.0 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(2),
+            new MaxEvaluationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(0,result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -130,13 +130,13 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         var op = new CountingIntMoveOperator();
         var a = new RecordToRecordTravelOptimizer<int,int,int>(
-            new ConstantInitial(0),new ConstantMove(+1),op,new IntDelta());
+            new ConstantInitial(0),new ConstantMove(+1),op,new IntDelta()); // Construct the value consumed as input 1 to RecordToRecordTravelOptimizer<int,int,int>.
 
         var result = a.Optimize(
-            new MinProblem(),
-            new RecordToRecordTravelParameters { Deviation = 2.0 },
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new RecordToRecordTravelParameters { Deviation = 2.0 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(2),
+            new MaxEvaluationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(0,result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -147,16 +147,16 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     public void GreatDelugeDoesNotPromoteRejectedImprovingProbe()
     { // Set up the input and exercise the contract under test.
         var a = new GreatDelugeOptimizer<int,int,int>(
-            new ConstantInitial(10),
-            new SequenceMoves(-1,-1),
-            new CountingIntMoveOperator(),
-            new IntDelta());
+            new ConstantInitial(10), // Construct the value consumed as input 1 to GreatDelugeOptimizer<int,int,int>.
+            new SequenceMoves(-1,-1), // Construct the value consumed as input 2 to GreatDelugeOptimizer<int,int,int>.
+            new CountingIntMoveOperator(), // Construct the value consumed as input 3 to GreatDelugeOptimizer<int,int,int>.
+            new IntDelta()); // Construct the value consumed as input 4 to GreatDelugeOptimizer<int,int,int>.
 
         var result = a.Optimize(
-            new MinProblem(),
-            new GreatDelugeParameters { RainSpeed = 100.0 },
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new GreatDelugeParameters { RainSpeed = 100.0 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(3),
+            new MaxEvaluationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(9,result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -206,7 +206,7 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         public ConstantMove(int move) => _move = move;
         public bool TrySampleMove(in int solution,IRandomSource random,out int move)
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            move = _move;
+            move = _move; // Set the move for later work on this path.
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMove.

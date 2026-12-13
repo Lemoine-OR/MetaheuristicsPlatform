@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching namespace.
 
 /// <summary>Defines the settings passed to the Local Branching Matheuristic implementation.</summary>
 public sealed class LocalBranchingMatheuristicParameters : IMetaheuristicParameters

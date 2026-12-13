@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch;
+namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch namespace.
 
 /// <summary>Implements Symbiotic Organisms Search for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with parameter-free mutualism, commensalism and parasitism phases</remarks>
@@ -14,7 +14,7 @@ public sealed class SymbioticOrganismsSearchOptimizer : IMetaheuristic<double[],
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id=MetaheuristicAlgorithmIds.SymbioticOrganismsSearch, Name="Symbiotic Organisms Search", Acronym="SOS",
+        Id=MetaheuristicAlgorithmIds.SymbioticOrganismsSearch, Name="Symbiotic Organisms Search", Acronym="SOS", // Set the id for later work on this path.
         SolutionModel=MetaheuristicSolutionModel.Population, Families=MetaheuristicFamily.SwarmIntelligence, // Set the constructed object's solution model before using it.
         Mechanisms=MetaheuristicMechanism.Swarm, SearchSpaces=SearchSpaceKind.Continuous, IsStochastic=true, // Set the constructed object's mechanisms before using it.
         References=[SymbioticOrganismsSearchReferences.ChengPrayogo2014] // Set the constructed object's references before using it.
@@ -33,19 +33,19 @@ public sealed class SymbioticOrganismsSearchOptimizer : IMetaheuristic<double[],
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<double[]> Optimize(IOptimizationProblem<double[]> problem, SymbioticOrganismsSearchParameters parameters, ISolutionCloner<double[]> solutionCloner, IStoppingCriterion stoppingCriterion, OptimizationOptions? options=null, IOptimizationCallback<double[]>? callback=null, CancellationToken cancellationToken=default) // Start the platform lifecycle with the problem and policies chosen by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
-        ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);ArgumentNullException.ThrowIfNull(solutionCloner);ArgumentNullException.ThrowIfNull(stoppingCriterion);parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);ArgumentNullException.ThrowIfNull(solutionCloner);ArgumentNullException.ThrowIfNull(stoppingCriterion);parameters.Validate(); // Apply the ThrowIfNull guard before using the current inputs.
         if(problem is not ISpanContinuousOptimizationProblem continuousProblem)throw new NotSupportedException("SOS requires ISpanContinuousOptimizationProblem."); // Reject the invalid input or state before the remaining operation can use it.
         IBoundedContinuousSearchSpace searchSpace=continuousProblem.SearchSpace; int d=searchSpace.Dimension;if(d<=0)throw new InvalidOperationException("SOS requires a positive dimension.");
         int n=parameters.PopulationSize; double[][] x=CreatePopulation(n,d); double[] f=new double[n]; double[] best=new double[d], oldI=new double[d], oldJ=new double[d], ci=new double[d], cj=new double[d], parasite=new double[d];
         var context=new OptimizationContext<double[]>(Descriptor,problem,solutionCloner,stoppingCriterion,options,callback,cancellationToken); var state=new SymbioticOrganismsSearchState(0,SymbioticOrganismsSearchPhase.Initialization,-1,null);context.Start(state);
-        for(int i=0;i<n;i++){searchSpace.Sample(context.Random,x[i]);f[i]=context.Evaluate(x[i],state);RequireFinite(f[i]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);}
+        for(int i=0;i<n;i++){searchSpace.Sample(context.Random,x[i]);f[i]=context.Evaluate(x[i],state);RequireFinite(f[i]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);} // Process the indexed range using i to select the current entry.
         for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
-            for(int i=0;i<n;i++)
+            for(int i=0;i<n;i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 cancellationToken.ThrowIfCancellationRequested(); int bi=BestIndex(f,problem.Sense);Array.Copy(x[bi],best,d); // Observe cancellation before doing more work at this point.
                 int j=OtherIndex(i,n,context.Random.NextInt32(n-1));Array.Copy(x[i],oldI,d);Array.Copy(x[j],oldJ,d);int bf1=1+context.Random.NextInt32(2),bf2=1+context.Random.NextInt32(2);
-                for(int k=0;k<d;k++){double mv=0.5*(oldI[k]+oldJ[k]);ci[k]=oldI[k]+context.Random.NextDouble()*(best[k]-mv*bf1);cj[k]=oldJ[k]+context.Random.NextDouble()*(best[k]-mv*bf2);} searchSpace.Clamp(ci);searchSpace.Clamp(cj);
+                for(int k=0;k<d;k++){double mv=0.5*(oldI[k]+oldJ[k]);ci[k]=oldI[k]+context.Random.NextDouble()*(best[k]-mv*bf1);cj[k]=oldJ[k]+context.Random.NextDouble()*(best[k]-mv*bf2);} searchSpace.Clamp(ci);searchSpace.Clamp(cj); // Process the indexed range using k to select the current entry.
                 state=new SymbioticOrganismsSearchState(iteration-1,SymbioticOrganismsSearchPhase.Mutualism,i,f[bi]); double fi=context.Evaluate(ci,state),fj=context.Evaluate(cj,state);RequireFinite(fi);RequireFinite(fj);if(problem.Sense.IsBetter(fi,f[i])){Array.Copy(ci,x[i],d);f[i]=fi;}if(problem.Sense.IsBetter(fj,f[j])){Array.Copy(cj,x[j],d);f[j]=fj;} var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state); // Update the current algorithm state for the current search step.
                 bi=BestIndex(f,problem.Sense);Array.Copy(x[bi],best,d);j=OtherIndex(i,n,context.Random.NextInt32(n-1));for(int k=0;k<d;k++)ci[k]=x[i][k]+(2.0*context.Random.NextDouble()-1.0)*(best[k]-x[j][k]);searchSpace.Clamp(ci);state=new SymbioticOrganismsSearchState(iteration-1,SymbioticOrganismsSearchPhase.Commensalism,i,f[bi]);fi=context.Evaluate(ci,state);RequireFinite(fi);if(problem.Sense.IsBetter(fi,f[i])){Array.Copy(ci,x[i],d);f[i]=fi;}stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state); // Replace the bi with the value returned by BestIndex.
                 j=OtherIndex(i,n,context.Random.NextInt32(n-1));Array.Copy(x[i],parasite,d);bool changed=false;ReadOnlySpan<double> lo=searchSpace.LowerBounds,hi=searchSpace.UpperBounds;for(int k=0;k<d;k++){if(context.Random.NextDouble()<0.5){parasite[k]=lo[k]+context.Random.NextDouble()*(hi[k]-lo[k]);changed=true;}}if(!changed){int k=context.Random.NextInt32(d);parasite[k]=lo[k]+context.Random.NextDouble()*(hi[k]-lo[k]);}state=new SymbioticOrganismsSearchState(iteration-1,SymbioticOrganismsSearchPhase.Parasitism,i,f[BestIndex(f,problem.Sense)]);double fp=context.Evaluate(parasite,state);RequireFinite(fp);if(problem.Sense.IsBetter(fp,f[j])){Array.Copy(parasite,x[j],d);f[j]=fp;}stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state); // Replace the j with the value returned by OtherIndex.

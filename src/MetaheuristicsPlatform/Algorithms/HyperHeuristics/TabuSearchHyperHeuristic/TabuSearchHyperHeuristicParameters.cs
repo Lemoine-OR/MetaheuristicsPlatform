@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Tabu Search Hyper Heuristic implementation.</summary>
 public sealed class TabuSearchHyperHeuristicParameters : IMetaheuristicParameters

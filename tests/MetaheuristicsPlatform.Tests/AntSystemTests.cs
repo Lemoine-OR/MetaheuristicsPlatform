@@ -13,7 +13,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     public void DescriptorUsesStableCanonicalIdAndReference()
     { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
-            CreateOptimizer();
+            CreateOptimizer(); // Use the result of CreateOptimizer as the optimizer for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "ant-system-dorigo-maniezzo-colorni-1996", // Supply the expected value from the fixture's contract.
@@ -63,12 +63,12 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     public void FullIterationsUseExactlyOneObjectiveEvaluationPerAnt()
     { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
-            CreateOptimizer();
+            CreateOptimizer(); // Use the result of CreateOptimizer as the optimizer for subsequent work.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new TargetProblem(),
-                new AntSystemParameters
+                new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
+                new AntSystemParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 4, // Set the constructed object's ant count before using it.
                     MaximumIterations = 3, // Bound the number of search updates this fixture can run.
@@ -91,18 +91,18 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     public void GlobalEvaluationBudgetStopsInsideColonyWithoutOvershoot()
     { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
-            CreateOptimizer();
+            CreateOptimizer(); // Use the result of CreateOptimizer as the optimizer for subsequent work.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new TargetProblem(),
-                new AntSystemParameters
+                new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
+                new AntSystemParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 10, // Set the constructed object's ant count before using it.
                     MaximumIterations = 10 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(5),
+                new MaxEvaluationsStoppingCriterion(5), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
@@ -115,10 +115,10 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> first =
-            CreateOptimizer();
+            CreateOptimizer(); // Use the result of CreateOptimizer as the first for subsequent work.
 
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> second =
-            CreateOptimizer();
+            CreateOptimizer(); // Use the result of CreateOptimizer as the second for subsequent work.
 
         AntSystemParameters parameters =
             new() // Construct the value that holds the method-specific settings.
@@ -130,8 +130,8 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
             }; // Keep the completed fixture settings together as one input.
 
         OptimizationResult<int> a =
-            first.Optimize(
-                new TargetProblem(),
+            first.Optimize( // Use the result of Optimize as the a for subsequent work.
+                new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
                 parameters, // Apply the method-specific configuration selected by the caller.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -139,8 +139,8 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         OptimizationResult<int> b =
-            second.Optimize(
-                new TargetProblem(),
+            second.Optimize( // Use the result of Optimize as the b for subsequent work.
+                new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
                 parameters, // Apply the method-specific configuration selected by the caller.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -164,7 +164,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 1.0, // Use this fixed numeric input at argument 2 of GetDeposit.
                 0, // Use this fixed numeric input at argument 3 of GetDeposit.
                 1, // Use this fixed numeric input at argument 4 of GetDeposit.
-                new MaximizeProblem()));
+                new MaximizeProblem())); // Construct the value consumed as input 5 to GetDeposit.
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => policy.GetDeposit( // Defer the invalid call until the assertion can observe its exception.
@@ -172,7 +172,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 0.0, // Use this fixed numeric input at argument 2 of GetDeposit.
                 0, // Use this fixed numeric input at argument 3 of GetDeposit.
                 1, // Use this fixed numeric input at argument 4 of GetDeposit.
-                new TargetProblem()));
+                new TargetProblem())); // Construct the value consumed as input 5 to GetDeposit.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -180,13 +180,13 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AntSystemOptimizer<int, int, int, EmptyCandidateEnumerator>( // Construct the value used for optimizer before invoking its consumers.
-                new EmptyModel(),
-                new ConstantAntSystemDepositPolicy<int>());
+                new EmptyModel(), // Construct the value consumed as input 1 to AntSystemOptimizer<int, int, int, EmptyCandidateEnumerator>.
+                new ConstantAntSystemDepositPolicy<int>()); // Construct the value consumed as input 2 to AntSystemOptimizer<int, int, int, EmptyCandidateEnumerator>.
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
-                new TargetProblem(),
-                new AntSystemParameters
+                new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
+                new AntSystemParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 1, // Set the constructed object's ant count before using it.
                     MaximumIterations = 1 // Bound the number of search updates this fixture can run.
@@ -202,13 +202,13 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>( // Construct the value used for optimizer before invoking its consumers.
-                new ZeroHeuristicModel(),
-                new ConstantAntSystemDepositPolicy<int>());
+                new ZeroHeuristicModel(), // Construct the value consumed as input 1 to AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>.
+                new ConstantAntSystemDepositPolicy<int>()); // Construct the value consumed as input 2 to AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>.
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
-                new TargetProblem(),
-                new AntSystemParameters
+                new TargetProblem(), // Construct the value consumed as input 1 to Optimize.
+                new AntSystemParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 1, // Set the constructed object's ant count before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
@@ -224,11 +224,11 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     public void StableIdSupportsTypedFactoryRegistration()
     { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> configured =
-            CreateOptimizer();
+            CreateOptimizer(); // Use the result of CreateOptimizer as the configured for subsequent work.
 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.AntSystem, // Use MetaheuristicAlgorithmIds's ant system as an input to Register.
-            () => configured,
+            () => configured, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
 
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> created =
@@ -242,8 +242,8 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     private static AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>
         CreateOptimizer() =>
         new( // Assemble the target-typed result using the ordered inputs below.
-            new SumToTargetConstructionModel(),
-            new ConstantAntSystemDepositPolicy<int>(1.0));
+            new SumToTargetConstructionModel(), // Construct the value consumed as input 1 to the enclosing constructor.
+            new ConstantAntSystemDepositPolicy<int>(1.0)); // Construct the value consumed as input 2 to the enclosing constructor.
 
     private sealed class TargetProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for TargetProblem together.
@@ -271,12 +271,12 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
 
             if (_index <= 3) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                component = _index;
-                return true;
+                component = _index; // Set the component for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            component = default;
-            return false;
+            component = default; // Set the component for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ThreeCandidateEnumerator.
 
@@ -285,8 +285,8 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     { // Keep scenario setup and checks for EmptyCandidateEnumerator together.
         public bool MoveNext(out int component)
         { // Prepare the local state needed to produce the result of MoveNext.
-            component = default;
-            return false;
+            component = default; // Set the component for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for EmptyCandidateEnumerator.
 

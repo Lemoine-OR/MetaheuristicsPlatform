@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>
 /// Standalone Variable Neighborhood Descent (VND) over an ordered sequence of reusable
@@ -20,10 +20,10 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Receive the initial generator through the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract.
         IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods) // Receive the neighborhoods through the IReadOnlyList<ILocalSearchProcedure<TSolution>> contract.
     { // Establish the initial state of VariableNeighborhoodDescentOptimizer.
-        _initialGenerator =
-            initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
+        _initialGenerator = // Set the initial generator for later work on this path.
+            initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator)); // Compute the next initial generator from the following expression.
 
-        ArgumentNullException.ThrowIfNull(neighborhoods);
+        ArgumentNullException.ThrowIfNull(neighborhoods); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (neighborhoods.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -32,8 +32,8 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
                 nameof(neighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count];
-        for (int i = 0; i < neighborhoods.Count; i++)
+        _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count]; // Set the neighborhoods for later work on this path.
+        for (int i = 0; i < neighborhoods.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             _neighborhoods[i] = neighborhoods[i] ?? // Store this step's value in the selected entry of _neighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -45,7 +45,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "variable-neighborhood-descent",
+        Id = "variable-neighborhood-descent", // Set the id for later work on this path.
         Name = "Variable Neighborhood Descent", // Set the constructed object's name before using it.
         Acronym = "VND", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -81,7 +81,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -101,7 +101,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         } // Keep the early return scoped to a positive stop decision.
 
         var procedure = new VariableNeighborhoodDescentProcedure<TSolution>(
-            _neighborhoods,
+            _neighborhoods, // Supply _neighborhoods as input 1 to VariableNeighborhoodDescentProcedure<TSolution>.
             parameters.MaximumNeighborhoodRestarts); // Use the configured maximum neighborhood restarts for this operation.
 
         LocalSearchProcedureResult result = procedure.Improve(
@@ -120,14 +120,14 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         { // Resolve this case immediately instead of running the rest of the operation.
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
                 StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                    "VariableNeighborhoodLocalOptimum",
-                    "No strict improvement remains in any configured VND neighborhood."));
+                    "VariableNeighborhoodLocalOptimum", // Supply the literal text used by Stop on this path.
+                    "No strict improvement remains in any configured VND neighborhood.")); // Supply the literal text used by Stop on this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumNeighborhoodRestarts",
-                "The configured VND neighborhood-restart safety cap was reached."));
+                "MaximumNeighborhoodRestarts", // Supply the literal text used by Stop on this path.
+                "The configured VND neighborhood-restart safety cap was reached.")); // Supply the literal text used by Stop on this path.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up VariableNeighborhoodDescentOptimizer.
 
@@ -149,12 +149,12 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods, // Receive the shaking neighborhoods through the IReadOnlyList<ISolutionPerturbation<TSolution>> contract.
         ILocalSearchProcedure<TSolution> localSearch) // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
     { // Establish the initial state of VariableNeighborhoodSearchOptimizer.
-        _initialGenerator =
-            initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
-        _localSearch =
-            localSearch ?? throw new ArgumentNullException(nameof(localSearch));
+        _initialGenerator = // Set the initial generator for later work on this path.
+            initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator)); // Compute the next initial generator from the following expression.
+        _localSearch = // Set the local search for later work on this path.
+            localSearch ?? throw new ArgumentNullException(nameof(localSearch)); // Compute the next local search from the following expression.
 
-        ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
+        ArgumentNullException.ThrowIfNull(shakingNeighborhoods); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (shakingNeighborhoods.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -163,10 +163,10 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                 nameof(shakingNeighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        _shakingNeighborhoods =
+        _shakingNeighborhoods = // Set the shaking neighborhoods for later work on this path.
             new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];
 
-        for (int i = 0; i < shakingNeighborhoods.Count; i++)
+        for (int i = 0; i < shakingNeighborhoods.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             _shakingNeighborhoods[i] = shakingNeighborhoods[i] ?? // Store this step's value in the selected entry of _shakingNeighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -178,7 +178,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "variable-neighborhood-search-mladenovic-hansen",
+        Id = "variable-neighborhood-search-mladenovic-hansen", // Set the id for later work on this path.
         Name = "Variable Neighborhood Search - Mladenovic-Hansen", // Set the constructed object's name before using it.
         Acronym = "VNS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -214,7 +214,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -236,7 +236,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         int acceptedCandidates = 0;
         long acceptedLocalMoves = 0;
 
-        for (int cycle = 1; cycle <= parameters.MaximumCycles; cycle++)
+        for (int cycle = 1; cycle <= parameters.MaximumCycles; cycle++) // Process the indexed range using cycle to select the current entry.
         { // Process the current item selected by the cycle index.
             int neighborhoodIndex = 0; // Record the neighborhood index for later lookup or update.
 
@@ -281,12 +281,12 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                     return context.Complete(localResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
                 } // Keep the termination handling within the positive stop branch.
 
-                if (problem.Sense.IsBetter(candidateFitness, currentFitness))
+                if (problem.Sense.IsBetter(candidateFitness, currentFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     current = candidate; // Update the incumbent solution for the current search step.
                     currentFitness = candidateFitness; // Update the current fitness for the current search step.
                     acceptedCandidates++;
-                    neighborhoodIndex = 0;
+                    neighborhoodIndex = 0; // Set the neighborhood index for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
                 else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
@@ -311,9 +311,9 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumVnsCycles",
-                "The configured Variable Neighborhood Search cycle limit was reached."),
-            new VariableNeighborhoodSearchState(
+                "MaximumVnsCycles", // Supply the literal text used by Stop on this path.
+                "The configured Variable Neighborhood Search cycle limit was reached."), // Supply the literal text used by Stop on this path.
+            new VariableNeighborhoodSearchState( // Construct the value consumed as input 2 to Complete.
                 CyclesCompleted: parameters.MaximumCycles, // Use the configured maximum cycles for this operation.
                 NeighborhoodIndex: _shakingNeighborhoods.Length, // Set the neighborhood index input explicitly for VariableNeighborhoodSearchState.
                 NeighborhoodCount: _shakingNeighborhoods.Length, // Set the neighborhood count input explicitly for VariableNeighborhoodSearchState.

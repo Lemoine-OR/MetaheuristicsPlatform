@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer;
+namespace MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer; // Keep the following types in the MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer namespace.
 /// <summary>Defines the settings passed to the Equilibrium Optimizer implementation.</summary>
 public sealed class EquilibriumOptimizerParameters : IMetaheuristicParameters { // Defines the settings passed to the Equilibrium Optimizer implementation.
     /// <summary>Configured population size for the search.</summary>

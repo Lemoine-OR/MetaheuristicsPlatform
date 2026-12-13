@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Stopping;
+namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops after a maximum elapsed wall-clock duration.</summary>
 public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
@@ -15,7 +15,7 @@ public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
             throw new ArgumentOutOfRangeException(nameof(maxElapsed)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        MaxElapsed = maxElapsed;
+        MaxElapsed = maxElapsed; // Set the max elapsed for later work on this path.
     } // Complete MaxElapsedTimeStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive elapsed-time limit.</summary>

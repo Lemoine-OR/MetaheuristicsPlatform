@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.SineCosine;
+namespace MetaheuristicsPlatform.Algorithms.SineCosine; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SineCosine namespace.
 
 /// <summary>Implements Sine Cosine Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with sine/cosine oscillation around the best destination</remarks>
@@ -16,7 +16,7 @@ public sealed class SineCosineAlgorithmOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.SineCosineAlgorithm,
+            Id = MetaheuristicAlgorithmIds.SineCosineAlgorithm, // Set the id for later work on this path.
             Name = "Sine Cosine Algorithm", // Set the constructed object's name before using it.
             Acronym = "SCA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -70,7 +70,7 @@ public sealed class SineCosineAlgorithmOptimizer :
         double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
 
         var context = new OptimizationContext<double[]>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             problem, // Pass the problem definition to OptimizationContext<double[]>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -80,7 +80,7 @@ public sealed class SineCosineAlgorithmOptimizer :
 
         var state = new SineCosineAlgorithmState(
             0, // Supply this fixed value at argument 1 of SineCosineAlgorithmState.
-            SineCosineAlgorithmPhase.Initialization,
+            SineCosineAlgorithmPhase.Initialization, // Read the initialization value for SineCosineAlgorithmState.
             n, // Carry the computed n into SineCosineAlgorithmState.
             parameters.InitialAmplitude, // Use the configured initial amplitude for this operation.
             null); // Supply this fixed value at argument 5 of SineCosineAlgorithmState.
@@ -113,10 +113,10 @@ public sealed class SineCosineAlgorithmOptimizer :
                 (1.0 - sourceTime / parameters.MaximumIterations); // Use this value as a factor in the product.
 
             state = new SineCosineAlgorithmState( // Update the current algorithm state for the current search step.
-                iteration - 1,
-                SineCosineAlgorithmPhase.Search,
+                iteration - 1, // Pass the difference of these values to SineCosineAlgorithmState.
+                SineCosineAlgorithmPhase.Search, // Read the search value for SineCosineAlgorithmState.
                 n, // Carry the computed n into SineCosineAlgorithmState.
-                r1,
+                r1, // Supply r1 as input 4 to SineCosineAlgorithmState.
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -127,7 +127,7 @@ public sealed class SineCosineAlgorithmOptimizer :
                     double r3 = 2.0 * context.Random.NextDouble();
                     double r4 = context.Random.NextDouble();
                     double distance = Math.Abs( // Compute the computed distance once for the operations that follow.
-                        r3 * destination[d] - agents[i][d]);
+                        r3 * destination[d] - agents[i][d]); // Pass the difference of these values to Abs.
 
                     double oscillation =
                         r4 < 0.5 // Resolve oscillation using the condition that selects the appropriate value.
@@ -136,7 +136,7 @@ public sealed class SineCosineAlgorithmOptimizer :
 
                     next[i][d] = // Store this step's value in the selected entry of next[i].
                         agents[i][d] + // Include this value in the accumulated sum.
-                        r1 * oscillation * distance;
+                        r1 * oscillation * distance; // Add this contribution to the preceding terms.
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(next[i]);
@@ -153,9 +153,9 @@ public sealed class SineCosineAlgorithmOptimizer :
 
             state = new SineCosineAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                SineCosineAlgorithmPhase.CompletedIteration,
+                SineCosineAlgorithmPhase.CompletedIteration, // Read the completed iteration value for SineCosineAlgorithmState.
                 n, // Carry the computed n into SineCosineAlgorithmState.
-                r1,
+                r1, // Supply r1 as input 4 to SineCosineAlgorithmState.
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration(state.BestFitness, state);
@@ -167,15 +167,15 @@ public sealed class SineCosineAlgorithmOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumSineCosineIterations",
-                "The configured SCA iteration limit was reached."),
+                "MaximumSineCosineIterations", // Supply the literal text used by Stop on this path.
+                "The configured SCA iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] population = new double[count][]; // Allocate storage for the parent population before filling its entries.
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < count; i++) // Process the indexed range using i to select the current entry.
             population[i] = new double[dimension]; // Write the indexed entry from the parent population into its indexed slot.
         return population; // Return the parent population to the caller.
     } // Finish construction before returning the requested component or value.
@@ -183,9 +183,9 @@ public sealed class SineCosineAlgorithmOptimizer :
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        for (int i = 1; i < values.Length; i++)
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (sense.IsBetter(values[i], values[best]))
+            if (sense.IsBetter(values[i], values[best])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 best = i; // Update the best solution retained so far for the current search step.
         } // Finish the current indexed update before advancing i.
         return best; // Return the best solution retained so far to the caller.

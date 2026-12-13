@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Callbacks;
+namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the MetaheuristicsPlatform.Callbacks namespace.
 
 /// <summary>
 /// Immutable standardized callback payload shared by every metaheuristic.

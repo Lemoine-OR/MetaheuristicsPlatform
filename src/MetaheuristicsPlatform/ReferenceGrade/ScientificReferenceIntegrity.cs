@@ -1,8 +1,8 @@
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.RegularExpressions;
+using System.Security.Cryptography; // Bring the System.Security.Cryptography contracts into scope for this file.
+using System.Text; // Bring the System.Text contracts into scope for this file.
+using System.Text.RegularExpressions; // Bring the System.Text.RegularExpressions contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.ReferenceGrade;
+namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in the MetaheuristicsPlatform.ReferenceGrade namespace.
 
 /// <summary>Stores the citation and scientific identifier locked for an algorithm.</summary>
 /// <param name="StableId">Stable catalog identifier associated with the entry.</param>
@@ -33,9 +33,9 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
 
         string normalized = value.Trim();
         normalized = Regex.Replace( // Replace the normalized with the value returned by Replace.
-            normalized,
-            @"^(https?://(dx\.)?doi\.org/|doi:\s*)",
-            string.Empty,
+            normalized, // Supply normalized as input 1 to Replace.
+            @"^(https?://(dx\.)?doi\.org/|doi:\s*)", // Supply the literal text used by Replace on this path.
+            string.Empty, // Read the empty value for Replace.
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         normalized = normalized.ToLowerInvariant(); // Replace the normalized with the value returned by ToLowerInvariant.
@@ -52,7 +52,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
     public static string ComputeReferenceSetFingerprint( // Derives a fingerprint from the scientific reference set.
         IEnumerable<LockedScientificReference> references) // The scientific references included in the fingerprint.
     { // Perform this calculation using local intermediate values.
-        ArgumentNullException.ThrowIfNull(references);
+        ArgumentNullException.ThrowIfNull(references); // Apply the ThrowIfNull guard before using the current inputs.
         LockedScientificReference[] items = references.ToArray();
         if (items.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -66,14 +66,14 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
                 "Scientific reference identity fields must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
         string[] canonical = items
-            .Select(x => new
+            .Select(x => new // Project each input entry to the form consumed by the next stage.
             {
                 x.StableId,
                 Doi = NormalizeDoi(x.PrimaryIdentifier),
                 x.Citation
             })
-            .OrderBy(x => x.StableId, StringComparer.Ordinal)
-            .Select(x => $"{x.StableId}|{x.Doi}|{x.Citation.Trim()}")
+            .OrderBy(x => x.StableId, StringComparer.Ordinal) // Apply the stated ordering key to the sequence.
+            .Select(x => $"{x.StableId}|{x.Doi}|{x.Citation.Trim()}") // Project each input entry to the form consumed by the next stage.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         if (canonical.Select(x => x.Split('|')[0]).Distinct(StringComparer.Ordinal).Count() != canonical.Length) // Reject the invalid input or state before the remaining operation can use it.

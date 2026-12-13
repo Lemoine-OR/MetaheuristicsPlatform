@@ -229,14 +229,14 @@ $requiredFields = @(
 $ids = @{}
 
 foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
-    foreach ($field in $requiredFields) {
+    foreach ($field in $requiredFields) { # Handle each entry in the supplied collection before moving to the next one.
         $value = $algorithm.$field
 
         if ($null -eq $value -or
             [string]::IsNullOrWhiteSpace([string]$value)) {
             throw "Documentation parity: '$($algorithm.id)' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 
     if ($ids.ContainsKey($algorithm.id)) { # Check the stated validation precondition.
         throw "Documentation parity: duplicate stable ID '$($algorithm.id)'." # Stop before proceeding with invalid or incomplete inputs.
@@ -254,7 +254,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     $page = # Hold the rendered page text for the checks or updates below.
         [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8)
 
-    $requiredPageMarkers = @(
+    $requiredPageMarkers = @( # Collect the required page markers for the next processing step.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
         "## Complexity", # Require an account of computational cost.
@@ -288,7 +288,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
 foreach ($family in $families) { # Process the current scientific family before advancing the input collection.
-    $familyPath =
+    $familyPath = # Resolve the family path for the file operation that follows.
         Join-Path $Root "docs\pages\families\$($family.id).md" # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path $familyPath)) { # Check that the required path exists before accessing it.
@@ -300,7 +300,7 @@ foreach ($family in $families) { # Process the current scientific family before 
             $familyPath,
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-    foreach ($familyLine in $familyLines) {
+    foreach ($familyLine in $familyLines) { # Handle each entry in the supplied collection before moving to the next one.
         $subpageCount = # Keep the count for the later report or validation condition.
             [regex]::Matches(
                 [string]$familyLine,
@@ -310,10 +310,10 @@ foreach ($family in $families) { # Process the current scientific family before 
             throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "Documentation parity: family page '$($family.id)' contains multiple @subpage directives on one line.")
         } # Continue only if this validation guard passes.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 } # Complete the work for the current scientific family before moving to the next item.
 
-$requiredRepoFiles = @(
+$requiredRepoFiles = @( # Collect the required repo files for the next processing step.
     "README.md",
     "CHANGELOG.md",
     "version.json",
@@ -688,11 +688,11 @@ $requiredRepoFiles = @(
     "tools\Get-BuildTarget.ps1"
 ) # Finish collecting the inputs for the next operation.
 
-foreach ($relative in $requiredRepoFiles) {
+foreach ($relative in $requiredRepoFiles) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Documentation parity: required ULSAlgorithms-parity file missing: '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $readme =
     [System.IO.File]::ReadAllText((Join-Path $Root "README.md"), [System.Text.Encoding]::UTF8)
@@ -704,7 +704,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
 
-$idsSourcePath =
+$idsSourcePath = # Resolve the ids source path for the file operation that follows.
     Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path $idsSourcePath)) { # Check that the required path exists before accessing it.
@@ -738,10 +738,10 @@ if ([string]::IsNullOrWhiteSpace($currentVersion) -or
         $currentVersion)
 } # Continue only if this validation guard passes.
 
-$citationPath =
+$citationPath = # Resolve the citation path for the file operation that follows.
     Join-Path $Root "CITATION.cff" # Resolve the child location relative to the selected base path.
 
-$citationText =
+$citationText = # Retain the citation text for rendering or validation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $citationPath,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -778,7 +778,7 @@ $changelogVersionMarker =
     $currentVersion +
     "]"
 
-$changelogText =
+$changelogText = # Retain the changelog text for rendering or validation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "CHANGELOG.md"),
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -796,7 +796,7 @@ $apiVersionMarker =
     "## v" +
     $currentVersion
 
-$apiStabilityText =
+$apiStabilityText = # Retain the api stability text for rendering or validation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "API-STABILITY.md"),
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -875,7 +875,7 @@ Write-Host "Documentation parity validation passed: $($algorithms.Count) algorit
 # Assert.Single(collection.Where(predicate)) is rejected by xUnit analyzers.
 # Use Assert.Single(collection, predicate) so violations fail during documentation
 # parity before the more expensive build stage.
-$testRoot =
+$testRoot = # Resolve the test root for the file operation that follows.
     Join-Path $Root "tests" # Resolve the child location relative to the selected base path.
 
 if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path based on the path existence check.
@@ -884,10 +884,10 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path b
 
     $xunit2031Violations =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
-                -LiteralPath $testRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-                -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-                -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
+                -LiteralPath $testRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+                -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
                 -Filter "*.cs" | # Limit the enumerated inputs to files matching this filter.
             Where-Object { # Keep only the entries matching the following predicate.
                 $source = # Keep the current input text available for the checks or transformations below.

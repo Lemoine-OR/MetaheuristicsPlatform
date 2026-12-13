@@ -18,7 +18,7 @@ function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this scr
 } # Return to the caller after decoding the requested file.
 
 function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shared by the generated artifacts.
-    $directory = Split-Path -Parent $Path
+    $directory = Split-Path -Parent $Path # Resolve the directory for the file operation that follows.
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Path $directory -Force | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
@@ -30,7 +30,7 @@ function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shar
 } # Finish writing the generated text before continuing with downstream checks.
 
 function Html([string]$Value) { # Encode data before inserting it into HTML.
-    return [System.Net.WebUtility]::HtmlEncode($Value)
+    return [System.Net.WebUtility]::HtmlEncode($Value) # Return the stated value or end the helper on this control path.
 } # Keep the HTML encoding local to this helper.
 
 $catalogPath = # Resolve the catalog path before reading its records.
@@ -58,7 +58,7 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
     $formula = [string]$entry.formula
     $formulaEncoded = Html $formula
 
-    $formulaHtml =
+    $formulaHtml = # Retain the formula html for rendering or validation.
         if ($formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' + $formulaEncoded + '\]</div>'
         } # Return to the common path after the condition-dependent work.
@@ -126,7 +126,7 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     $page
 
 $catalogTarget =
@@ -139,7 +139,7 @@ Write-Utf8 `
 $homePath = # Locate the generated home page before inspecting or updating its links.
     Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
-$homeHtml =
+$homeHtml = # Retain the home html for rendering or validation.
     Read-Utf8 $homePath
 
 if (-not $homeHtml.Contains(
@@ -172,7 +172,7 @@ if (-not $homeHtml.Contains(
 <div class="card"><h3><a href="components/memetic-algorithm-components.html">Memetic Algorithm Components</a></h3><div class="meta">5 local-improvement policies &middot; Lamarckian / Baldwinian learning &middot; adaptive stagnation control</div><span class="id">ma.*</span></div>
 '@
 
-    $homeHtml =
+    $homeHtml = # Retain the home html for rendering or validation.
         $homeHtml.Insert(
             $insertAt,
             "`n" + $card)
@@ -180,7 +180,7 @@ if (-not $homeHtml.Contains(
     Write-Utf8 $homePath $homeHtml
 } # Complete the actions selected by the expected content check.
 
-$algorithmPath =
+$algorithmPath = # Resolve the algorithm path for the file operation that follows.
     Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html" # Resolve the child location relative to the selected base path.
 
 $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.

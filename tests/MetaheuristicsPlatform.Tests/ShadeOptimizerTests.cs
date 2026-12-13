@@ -75,10 +75,10 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
                 seed); // Pass the seed controlling the stochastic sequence to ComputeInitialBest.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            new ShadeOptimizer()
+            new ShadeOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     problem, // Supply the objective, search space, and optimization sense for this run.
-                    new ShadeParameters
+                    new ShadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
                             populationSize,
@@ -96,7 +96,7 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
                             } // Finish setting the selected fields before passing the constructed object onward.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxIterationsStoppingCriterion(50),
+                    new MaxIterationsStoppingCriterion(50), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = seed, // Fix the random stream for repeatable execution of this fixture.
@@ -116,7 +116,7 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
     public void DescriptorContainsCanonicalReference()
     { // Set up the input and exercise the contract under test.
         var descriptor =
-            new ShadeOptimizer()
+            new ShadeOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -125,17 +125,17 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
-                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive));
+                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive)); // Read the adaptive value for HasFlag.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
-                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased));
+                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased)); // Read the memory based value for HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1109/CEC.2013.6557555");
+                "10.1109/CEC.2013.6557555"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
@@ -146,7 +146,7 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
         return new ShadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
-                new ShadeParameters
+                new ShadeParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 64, // Fix the initial population size for this scenario.
                     MemorySize = 64, // Set the constructed object's memory size before using it.
@@ -164,7 +164,7 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxIterationsStoppingCriterion(30),
+                new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
@@ -182,14 +182,14 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
                 seed, // Pass the seed controlling the stochastic sequence to DeTargetRandomStreams.
-                Xoshiro256StarStarRandomSourceFactory.Instance);
+                Xoshiro256StarStarRandomSourceFactory.Instance); // Read the instance value for DeTargetRandomStreams.
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[ // Allocate the array that will hold the candidate solution.
                 problem.SearchSpace.Dimension];
 
         double best = // Keep the best available while comparing subsequent candidates.
-            double.PositiveInfinity;
+            double.PositiveInfinity; // Read the current positive infinity into the local best.
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize; // Keep this pass within the range ending at populationSize.
@@ -224,7 +224,7 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                for (int i = 0;
+                for (int i = 0; // Process the indexed range using i to select the current entry.
                      i < position.Length; // Keep this pass within the range ending at position.Length.
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.

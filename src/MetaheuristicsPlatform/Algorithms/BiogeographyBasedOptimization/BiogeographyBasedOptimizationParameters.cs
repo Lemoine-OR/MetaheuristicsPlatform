@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization;
+namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization namespace.
 
 /// <summary>Defines the settings passed to the Biogeography Based Optimization implementation.</summary>
 public sealed class BiogeographyBasedOptimizationParameters : IMetaheuristicParameters

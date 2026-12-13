@@ -8,21 +8,21 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 
 $errors = New-Object System.Collections.Generic.List[string]
 
-$markdownFiles = @(
-    Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
-        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
-        -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-        -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+$markdownFiles = @( # Collect the markdown files for the next processing step.
+    Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
+        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+        -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+        -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
         -Filter "*.md" # Limit the enumerated inputs to files matching this filter.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($file in $markdownFiles) { # Process the current file before advancing the input collection.
-    $content = Get-Content $file.FullName -Raw
+    $content = Get-Content $file.FullName -Raw # Retain the content for rendering or validation.
     $matches = [regex]::Matches(
         $content,
         '\[[^\]]+\]\((?!https?://|mailto:|#)([^)]+)\)')
 
-    foreach ($match in $matches) {
+    foreach ($match in $matches) { # Handle each entry in the supplied collection before moving to the next one.
         $target = $match.Groups[1].Value.Split('#')[0]
 
         if ([string]::IsNullOrWhiteSpace($target)) { # Choose this path based on whether the required text is present.
@@ -36,24 +36,24 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
         if (-not (Test-Path $resolved)) { # Choose this path based on the path existence check.
             $errors.Add("$($file.FullName): broken local link '$target'")
         } # Complete the actions selected by the path existence check.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 } # Complete the work for the current file before moving to the next item.
 
 $site =
     Join-Path $Root "Documentation\site" # Resolve the child location relative to the selected base path.
 
 if (Test-Path $site) { # Choose this path based on the path existence check.
-    $htmlFiles = @(
+    $htmlFiles = @( # Collect the html files for the next processing step.
         Get-ChildItem $site -Recurse -File -Filter "*.html" # Collect the matching file-system entries before applying downstream filters.
     ) # Finish collecting the inputs for the next operation.
 
     foreach ($file in $htmlFiles) { # Process the current file before advancing the input collection.
-        $content = Get-Content $file.FullName -Raw
+        $content = Get-Content $file.FullName -Raw # Retain the content for rendering or validation.
         $matches = [regex]::Matches(
             $content,
             '(?:href|src)="(?!https?://|mailto:|#|javascript:)([^"]+)"')
 
-        foreach ($match in $matches) {
+        foreach ($match in $matches) { # Handle each entry in the supplied collection before moving to the next one.
             $target = $match.Groups[1].Value.Split('#')[0].Split('?')[0]
 
             if ([string]::IsNullOrWhiteSpace($target)) { # Choose this path based on whether the required text is present.
@@ -67,7 +67,7 @@ if (Test-Path $site) { # Choose this path based on the path existence check.
             if (-not (Test-Path $resolved)) { # Choose this path based on the path existence check.
                 $errors.Add("$($file.FullName): broken generated link '$target'")
             } # Complete the actions selected by the path existence check.
-        }
+        } # Finish the per-entry work before advancing the enumeration.
     } # Complete the work for the current file before moving to the next item.
 } # Complete the actions selected by the path existence check.
 

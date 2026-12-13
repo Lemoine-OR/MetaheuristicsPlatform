@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
+namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch namespace.
 
 /// <summary>
 /// Destroys part of an owned candidate solution and returns domain-owned information
@@ -58,8 +58,8 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     public DelegateLargeNeighborhoodDestroyOperator( // Creates an adapter around a caller-supplied callback.
         LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> destroy) // Operator used to remove parts of a candidate solution.
     { // Establish the initial state of DelegateLargeNeighborhoodDestroyOperator.
-        _destroy =
-            destroy ??
+        _destroy = // Set the destroy for later work on this path.
+            destroy ?? // Compute the next destroy from the following expression.
             throw new ArgumentNullException(nameof(destroy)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateLargeNeighborhoodDestroyOperator construction after its initialization steps.
 
@@ -100,8 +100,8 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
     public DelegateLargeNeighborhoodRepairOperator( // Creates an adapter around a caller-supplied callback.
         LargeNeighborhoodRepairDelegate<TSolution,TRemoved> repair) // Operator that repairs or reconstructs a candidate.
     { // Establish the initial state of DelegateLargeNeighborhoodRepairOperator.
-        _repair =
-            repair ??
+        _repair = // Set the repair for later work on this path.
+            repair ?? // Compute the next repair from the following expression.
             throw new ArgumentNullException(nameof(repair)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateLargeNeighborhoodRepairOperator construction after its initialization steps.
 

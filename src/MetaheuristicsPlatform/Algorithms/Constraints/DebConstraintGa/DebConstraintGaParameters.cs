@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa namespace.
 
 /// <summary>Defines the settings passed to the Deb Constraint Ga implementation.</summary>
 public sealed class DebConstraintGaParameters : IMetaheuristicParameters

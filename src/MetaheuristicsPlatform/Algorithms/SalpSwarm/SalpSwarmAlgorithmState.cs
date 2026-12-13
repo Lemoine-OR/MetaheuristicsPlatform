@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SalpSwarm;
+namespace MetaheuristicsPlatform.Algorithms.SalpSwarm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SalpSwarm namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum SalpSwarmAlgorithmPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

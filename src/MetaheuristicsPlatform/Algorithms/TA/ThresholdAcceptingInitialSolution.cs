@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.TA;
+namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TA namespace.
 
 /// <summary>Creates the starting solution of a Threshold Accepting trajectory.</summary>
 public interface IThresholdAcceptingInitialSolutionGenerator<TSolution>
@@ -33,8 +33,8 @@ public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution
             IRandomSource, // Callback or factory used to create the requested run component.
             TSolution> factory)
     { // Establish the initial state of DelegateThresholdAcceptingInitialSolutionGenerator.
-        _factory =
-            factory ?? throw new ArgumentNullException(nameof(factory));
+        _factory = // Set the factory for later work on this path.
+            factory ?? throw new ArgumentNullException(nameof(factory)); // Compute the next factory from the following expression.
     } // Complete DelegateThresholdAcceptingInitialSolutionGenerator construction after its initialization steps.
 
     /// <summary>Produces a starting solution for the supplied problem.</summary>
@@ -48,8 +48,8 @@ public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        return
-            _factory(
+        return // Return the result produced by _factory directly to the caller.
+            _factory( // Compute the value returned to the caller at this exit point.
                 problem, // Pass the problem definition to _factory.
                 random); // Pass the caller's random stream to _factory.
     } // Finish construction before returning the requested component or value.

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Dynamics namespace.
 
 /// <summary>
 /// Clerc-Kennedy constriction dynamics.
@@ -13,12 +13,12 @@ public sealed class ClercKennedyConstrictionDynamics :
         double phi = 4.10, // Sum of the acceleration coefficients used in the constriction calculation.
         double kappa = 1.0) // Scaling coefficient in the constriction calculation.
     { // Establish the initial state of ClercKennedyConstrictionDynamics.
-        Phi = phi;
-        Kappa = kappa;
+        Phi = phi; // Set the phi for later work on this path.
+        Kappa = kappa; // Set the kappa for later work on this path.
         Chi = // Replace the chi with the value returned by Compute.
-            PsoConstrictionFactor.Compute(
-                phi,
-                kappa);
+            PsoConstrictionFactor.Compute( // Use the result of Compute to refresh the chi.
+                phi, // Supply phi as input 1 to Compute.
+                kappa); // Supply kappa as input 2 to Compute.
     } // Complete ClercKennedyConstrictionDynamics construction after its initialization steps.
 
     /// <summary>The sum of the cognitive and social acceleration coefficients.</summary>
@@ -37,6 +37,6 @@ public sealed class ClercKennedyConstrictionDynamics :
     public PsoVelocityCoefficients GetCoefficients( // Obtains the velocity-update coefficients for a search iteration.
         long iteration) => // Search iteration at which this operation is invoked.
         new( // Assemble the target-typed result using the ordered inputs below.
-            Chi,
-            Chi);
+            Chi, // Supply Chi as input 1 to the enclosing constructor.
+            Chi); // Supply Chi as input 2 to the enclosing constructor.
 } // End the scope of the members that make up ClercKennedyConstrictionDynamics.

@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Matheuristics;
+using MetaheuristicsPlatform.Matheuristics; // Bring the MetaheuristicsPlatform.Matheuristics contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -15,8 +15,8 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests // Group the scenari
 
         MatheuristicOptimizationResult result =
             new GeneralMipFeasibilityPumpOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                domain,
-                new GeneralMipFeasibilityPumpParameters(),
+                domain, // Supply domain as input 1 to Optimize.
+                new GeneralMipFeasibilityPumpParameters(), // Construct the value consumed as input 2 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 77553311UL // Fix the random stream for repeatable execution of this fixture.

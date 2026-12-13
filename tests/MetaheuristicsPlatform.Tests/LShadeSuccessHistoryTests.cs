@@ -11,7 +11,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             new LShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
                 capacity: 6); // Set the capacity input explicitly for LShadeSuccessHistoryMemory.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < 6; // Keep this pass within the range ending at 6.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -35,7 +35,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             new LShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
                 capacity: 1); // Set the capacity input explicitly for LShadeSuccessHistoryMemory.
 
-        memory.UpdateTerminalCrossover();
+        memory.UpdateTerminalCrossover(); // Apply the change through UpdateTerminalCrossover before the following search work.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             memory.IsCrossoverTerminal(0)); // Use the value computed by IsCrossoverTerminal as an input to True.
@@ -44,7 +44,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             0.0, // Supply the expected value from the fixture's contract.
             memory.GetCrossoverProbability(0)); // Read the observed result to compare against the expectation.
 
-        memory.Update(
+        memory.Update( // Apply the change through Update before the following search work.
             weightedLehmerMeanCr: 0.8, // Set the weighted lehmer mean cr input explicitly for Update.
             weightedLehmerMeanF: 0.7); // Set the weighted lehmer mean f input explicitly for Update.
 
@@ -66,7 +66,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             new LShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 memorySize: 6); // Set the memory size input explicitly for LShadeParameterAdaptationPolicy.
 
-        policy.Initialize(
+        policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 2); // Set the active population size input explicitly for Initialize.
 
@@ -115,19 +115,19 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
         policy.CompleteGeneration(
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
-            feedback);
+            feedback); // Supply feedback as input 3 to CompleteGeneration.
 
         double expectedCr =
             (0.25 * 0.3 * 0.3 + // Use this value as the numerator.
-             0.75 * 0.9 * 0.9) /
+             0.75 * 0.9 * 0.9) / // Add this contribution to the preceding terms.
             (0.25 * 0.3 + // Use this denominator to scale the numerator.
-             0.75 * 0.9);
+             0.75 * 0.9); // Add this contribution to the preceding terms.
 
         double expectedF =
             (0.25 * 0.2 * 0.2 + // Use this value as the numerator.
-             0.75 * 0.8 * 0.8) /
+             0.75 * 0.8 * 0.8) / // Add this contribution to the preceding terms.
             (0.25 * 0.2 + // Use this denominator to scale the numerator.
-             0.75 * 0.8);
+             0.75 * 0.8); // Add this contribution to the preceding terms.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expectedCr, // Supply the expected value from the fixture's contract.
@@ -154,7 +154,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             new LShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 memorySize: 1); // Set the memory size input explicitly for LShadeParameterAdaptationPolicy.
 
-        policy.Initialize(
+        policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 1); // Set the active population size input explicitly for Initialize.
 
@@ -188,7 +188,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
         policy.CompleteGeneration(
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
-            feedback);
+            feedback); // Supply feedback as input 3 to CompleteGeneration.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             policy.Memory.IsCrossoverTerminal(0)); // Use the value computed by IsCrossoverTerminal as an input to True.

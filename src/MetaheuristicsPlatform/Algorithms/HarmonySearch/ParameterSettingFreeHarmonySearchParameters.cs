@@ -47,7 +47,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                MaximumImprovisations,
+                MaximumImprovisations, // Supply MaximumImprovisations as input 2 to ArgumentOutOfRangeException.
                 "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
@@ -55,7 +55,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RehearsalMemoryCycles), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                RehearsalMemoryCycles,
+                RehearsalMemoryCycles, // Supply RehearsalMemoryCycles as input 2 to ArgumentOutOfRangeException.
                 "Rehearsal memory cycles must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
@@ -64,7 +64,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidthFractionOfRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                PitchAdjustmentBandwidthFractionOfRange,
+                PitchAdjustmentBandwidthFractionOfRange, // Supply PitchAdjustmentBandwidthFractionOfRange as input 2 to ArgumentOutOfRangeException.
                 "Pitch-adjustment bandwidth fraction must be finite and nonnegative."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.

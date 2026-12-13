@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -20,7 +20,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 AddMove,
                 int>(
                 moveOperator,
-                static (
+                static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy(),
@@ -83,7 +83,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 AddMove,
                 int>(
                 moveOperator,
-                static (
+                static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy(),
@@ -137,7 +137,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 AddMove,
                 int>(
                 moveOperator,
-                static (
+                static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy());
@@ -199,7 +199,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 AddMove,
                 int>(
                 moveOperator,
-                static (
+                static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution _) =>
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "test"), // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -282,7 +282,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
 
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
-                    undo);
+                    undo); // Supply undo as input 1 to IntSolution.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingAddMoveOperator.
 

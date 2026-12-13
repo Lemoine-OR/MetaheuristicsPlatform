@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood defin
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>Shares trajectory execution and progress accounting between move-based local search optimizers.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -17,7 +17,7 @@ public abstract class LocalSearchOptimizerBase<
     TMove,
     TUndo,
     TEnumerator> : IMetaheuristic<TSolution, LocalSearchParameters>
-    where TEnumerator : struct, INeighborhoodEnumerator<TMove>
+    where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for LocalSearchOptimizerBase within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
@@ -41,12 +41,12 @@ public abstract class LocalSearchOptimizerBase<
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null, // The optional evaluator for incremental objective changes.
         IMoveApplicability<TSolution, TMove>? moveApplicability = null) // The optional predicate used to test whether a move can be applied.
     { // Establish the initial state of LocalSearchOptimizerBase.
-        _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
-        _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
-        _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
-        _selectionPolicy = selectionPolicy;
-        _deltaEvaluator = deltaEvaluator;
-        _moveApplicability = moveApplicability;
+        _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator)); // Set the initial generator for later work on this path.
+        _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood)); // Set the neighborhood for later work on this path.
+        _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator)); // Set the move operator for later work on this path.
+        _selectionPolicy = selectionPolicy; // Set the selection policy for later work on this path.
+        _deltaEvaluator = deltaEvaluator; // Set the delta evaluator for later work on this path.
+        _moveApplicability = moveApplicability; // Set the move applicability for later work on this path.
     } // Complete LocalSearchOptimizerBase construction after its initialization steps.
 
     /// <summary>Gets metadata and scientific classification for this algorithm implementation.</summary>
@@ -80,7 +80,7 @@ public abstract class LocalSearchOptimizerBase<
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<TSolution>.
 
         context.Start();
@@ -92,11 +92,11 @@ public abstract class LocalSearchOptimizerBase<
             return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
 
         var procedure = new MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>(
-            _neighborhood,
-            _moveOperator,
-            _selectionPolicy,
-            _deltaEvaluator,
-            _moveApplicability,
+            _neighborhood, // Supply _neighborhood as input 1 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
+            _moveOperator, // Supply _moveOperator as input 2 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
+            _selectionPolicy, // Supply _selectionPolicy as input 3 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
+            _deltaEvaluator, // Supply _deltaEvaluator as input 4 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
+            _moveApplicability, // Supply _moveApplicability as input 5 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
             parameters.MaximumAcceptedMoves); // Use the configured maximum accepted moves for this operation.
 
         LocalSearchProcedureResult result = procedure.Improve(
@@ -123,7 +123,7 @@ public sealed class BestImprovementLocalSearchOptimizer<
     TMove,
     TUndo,
     TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator>
-    where TEnumerator : struct, INeighborhoodEnumerator<TMove>
+    where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for BestImprovementLocalSearchOptimizer within this type.
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
@@ -144,7 +144,7 @@ public sealed class BestImprovementLocalSearchOptimizer<
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = "local-search-best-improvement",
+        Id = "local-search-best-improvement", // Set the id for later work on this path.
         Name = "Local Search - Best Improvement", // Set the constructed object's name before using it.
         Acronym = "LS-BI", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -163,7 +163,7 @@ public sealed class FirstImprovementLocalSearchOptimizer<
     TMove,
     TUndo,
     TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator>
-    where TEnumerator : struct, INeighborhoodEnumerator<TMove>
+    where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for FirstImprovementLocalSearchOptimizer within this type.
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
@@ -184,7 +184,7 @@ public sealed class FirstImprovementLocalSearchOptimizer<
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = "local-search-first-improvement",
+        Id = "local-search-first-improvement", // Set the id for later work on this path.
         Name = "Local Search - First Improvement", // Set the constructed object's name before using it.
         Acronym = "LS-FI", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.

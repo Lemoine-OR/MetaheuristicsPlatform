@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO;
+namespace MetaheuristicsPlatform.Algorithms.PSO; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO namespace.
 
 /// <summary>Lightweight PSO-specific state exposed to callbacks/stopping rules.</summary>
 public readonly record struct PsoIterationState(

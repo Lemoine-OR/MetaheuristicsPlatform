@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>Representative PSO influence-policy factory catalog.</summary>
 public static class PsoInfluenceCatalog // Representative PSO influence-policy factory catalog.
@@ -17,6 +17,6 @@ public static class PsoInfluenceCatalog // Representative PSO influence-policy f
 
             new WeightedFullyInformedInfluencePolicy(
                 totalAccelerationCoefficient: 4.10, // Set the total acceleration coefficient input explicitly for WeightedFullyInformedInfluencePolicy.
-                EqualInformerWeightProvider.Instance)
+                EqualInformerWeightProvider.Instance) // Read the instance value for WeightedFullyInformedInfluencePolicy.
         }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up PsoInfluenceCatalog.

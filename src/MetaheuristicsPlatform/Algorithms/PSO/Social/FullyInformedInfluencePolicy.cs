@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Fully Informed Particle Swarm (FIPS) attraction structure.
@@ -32,7 +32,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
                 nameof(totalAccelerationCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        TotalAccelerationCoefficient =
+        TotalAccelerationCoefficient = // Set the total acceleration coefficient for later work on this path.
             totalAccelerationCoefficient;
     } // Complete FullyInformedInfluencePolicy construction after its initialization steps.
 
@@ -42,7 +42,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     public PsoInfluenceDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "fips-equal-informer",
+        Id = "fips-equal-informer", // Set the id for later work on this path.
         Name = "Fully Informed Particle Swarm (FIPS)", // Set the constructed object's name before using it.
         UsesOwnPersonalBest = false, // Set the constructed object's uses own personal best before using it.
         UsesSingleNeighborhoodGuide = false, // Set the constructed object's uses single neighborhood guide before using it.
@@ -78,7 +78,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         } // Continue into the operation only when the guard permits it.
 
         ReadOnlySpan<int> informers =
-            context.Graph.GetNeighbors(particle);
+            context.Graph.GetNeighbors(particle); // Use the result of GetNeighbors as the informers for subsequent work.
 
         if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -97,7 +97,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         foreach (int informer in informers) // Process each informer from the supplied sequence.
         { // Handle the current informer from the input sequence.
             ReadOnlySpan<double> informerBest =
-                context.GetPersonalBestPosition(informer);
+                context.GetPersonalBestPosition(informer); // Use the result of GetPersonalBestPosition as the informer best for subsequent work.
 
             for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
             { // Process the current item selected by the d index.

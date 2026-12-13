@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
-namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
+namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following types in the MetaheuristicsPlatform.SearchSpaces.Continuous namespace.
 
 /// <summary>
 /// Standard bounded continuous optimization problem backed by a span-based objective.
@@ -29,23 +29,23 @@ public sealed class ContinuousOptimizationProblem :
         EvaluationVariabilityHint evaluationVariabilityHint = // Expected spread of evaluation durations.
             EvaluationVariabilityHint.Uniform)
     { // Establish the initial state of ContinuousOptimizationProblem.
-        SearchSpace =
-            searchSpace ??
+        SearchSpace = // Set the search space for later work on this path.
+            searchSpace ?? // Compute the next search space from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(searchSpace)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        Sense = sense;
+        Sense = sense; // Set the sense for later work on this path.
 
         _objective = // Update the objective value for the current search step.
-            objective ??
+            objective ?? // Compute the next objective from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(objective)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        EvaluationCharacteristics =
+        EvaluationCharacteristics = // Set the evaluation characteristics for later work on this path.
             new EvaluationCharacteristics(
-                supportsParallelEvaluation,
-                evaluationCostHint,
-                evaluationVariabilityHint);
+                supportsParallelEvaluation, // Supply supportsParallelEvaluation as input 1 to EvaluationCharacteristics.
+                evaluationCostHint, // Supply evaluationCostHint as input 2 to EvaluationCharacteristics.
+                evaluationVariabilityHint); // Supply evaluationVariabilityHint as input 3 to EvaluationCharacteristics.
     } // Complete ContinuousOptimizationProblem construction after its initialization steps.
 
     /// <summary>Gets the domain and required candidate dimension.</summary>
@@ -70,8 +70,8 @@ public sealed class ContinuousOptimizationProblem :
     /// <exception cref="ArgumentException">The array length differs from the search-space dimension.</exception>
     public double Evaluate(double[] solution) // Evaluates an array through the span overload without copying its coordinates.
     { // Keep the evaluation state and temporary results scoped to this call.
-        ArgumentNullException.ThrowIfNull(solution);
-        return Evaluate(solution.AsSpan());
+        ArgumentNullException.ThrowIfNull(solution); // Apply the ThrowIfNull guard before using the current inputs.
+        return Evaluate(solution.AsSpan()); // Return the result produced by Evaluate directly to the caller.
     } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>Evaluates a coordinate span of the configured dimension.</summary>
@@ -83,7 +83,7 @@ public sealed class ContinuousOptimizationProblem :
         ReadOnlySpan<double> solution) // Candidate coordinates consumed by the objective callback.
     { // Keep the evaluation state and temporary results scoped to this call.
         if (solution.Length != // Reject the invalid input or state before the remaining operation can use it.
-            SearchSpace.Dimension)
+            SearchSpace.Dimension) // Compare the preceding value against this reference.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected solution dimension {SearchSpace.Dimension}, " + // Include this value in the accumulated sum.
@@ -92,6 +92,6 @@ public sealed class ContinuousOptimizationProblem :
         } // Continue into the operation only when the guard permits it.
 
         // Forward the original span once its dimension matches the objective contract.
-        return _objective(solution);
+        return _objective(solution); // Return the result produced by _objective directly to the caller.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up ContinuousOptimizationProblem.

@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa namespace.
 
 /// <summary>Implements Clearing Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class ClearingGaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.ClearingGa,
+            Id = MetaheuristicAlgorithmIds.ClearingGa, // Set the id for later work on this path.
             Name = "Clearing Genetic Algorithm", // Set the constructed object's name before using it.
             Acronym = "Clearing-GA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -96,16 +96,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             MultimodalToolkit.PolynomialMutate(
-                child,
+                child, // Supply child as input 1 to PolynomialMutate.
                 problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                 random, // Pass the caller's random stream to PolynomialMutate.
-                mutationProbability,
+                mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                 parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             offspring.Add(
                 MultimodalToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                     problem, // Supply the problem definition to the evaluation operation.
-                    child,
+                    child, // Supply child as input 2 to Evaluate.
                     ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
         } // Return to the condition before attempting another pass.
 
@@ -116,7 +116,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
         population = // Update the parent population for the current search step.
-            ApplyClearing(union, parameters.PopulationSize, parameters.NicheRadius, parameters.NicheCapacity, problem.Sense);
+            ApplyClearing(union, parameters.PopulationSize, parameters.NicheRadius, parameters.NicheCapacity, problem.Sense); // Use the result of ApplyClearing to refresh the population.
     } // Finish the current indexed update before advancing generation.
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
@@ -138,8 +138,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Apply the proposed operation to the supplied candidate or state.
         List<MultimodalCandidate> ordered =
-            candidates
-                .OrderBy(candidate =>
+            candidates // Use the result of ToList as the ordered for subsequent work.
+                .OrderBy(candidate => // Apply the stated ordering key to the sequence.
                     MultimodalToolkit.Key(
                         candidate.Objective, // Use candidate's objective as an input to Key.
                         sense)) // Pass the objective direction to Key.
@@ -148,21 +148,21 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         foreach (MultimodalCandidate candidate in ordered) // Process each candidate from the supplied sequence.
             candidate.Cleared = false; // Update the cleared on the existing instance.
 
-        for (int i = 0; i < ordered.Count; i++)
+        for (int i = 0; i < ordered.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (ordered[i].Cleared)
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             int winners = 1;
 
-            for (int j = i + 1; j < ordered.Count; j++)
+            for (int j = i + 1; j < ordered.Count; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 if (ordered[j].Cleared)
                     continue; // Leave this entry out of the remaining work for the current pass.
 
                 if (MultimodalToolkit.Distance( // Enter this case when the value reaches the upper side of the comparison boundary.
-                        ordered[i].Position,
-                        ordered[j].Position) >
+                        ordered[i].Position, // Read the position value for Distance.
+                        ordered[j].Position) > // Read the position value for Distance.
                     nicheRadius) // Use the niche radius on the right side of the range comparison.
                     continue; // Leave this entry out of the remaining work for the current pass.
 
@@ -177,13 +177,13 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
-        return ordered
-            .OrderBy(candidate => candidate.Cleared ? 1 : 0)
-            .ThenBy(candidate =>
+        return ordered // Return the result produced by ToList directly to the caller.
+            .OrderBy(candidate => candidate.Cleared ? 1 : 0) // Apply the stated ordering key to the sequence.
+            .ThenBy(candidate => // Apply the stated ordering key to the sequence.
                 MultimodalToolkit.Key(
                     candidate.Objective, // Use candidate's objective as an input to Key.
                     sense)) // Pass the objective direction to Key.
-            .Take(populationSize)
+            .Take(populationSize) // Restrict the sequence to the requested number of leading entries.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // End the update before the surrounding search consumes the resulting state.
 

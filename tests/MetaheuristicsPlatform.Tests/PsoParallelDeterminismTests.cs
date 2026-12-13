@@ -35,7 +35,7 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
             new PsoParticleRandomStreams( // Construct the value used for streams before invoking its consumers.
                 swarmSize, // Pass the number of particles in the swarm to PsoParticleRandomStreams.
                 20260814UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.
-                Xoshiro256StarStarRandomSourceFactory.Instance);
+                Xoshiro256StarStarRandomSourceFactory.Instance); // Read the instance value for PsoParticleRandomStreams.
 
         double[] result =
             new double[swarmSize]; // Reserve the ordered storage for result before its entries are used.
@@ -43,7 +43,7 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
         PsoRangeExecutor.ForParticles(
             swarmSize, // Pass the number of particles in the swarm to ForParticles.
             dimension, // Pass the number of decision coordinates to ForParticles.
-            new PsoExecutionOptions
+            new PsoExecutionOptions // Construct the value consumed as input 3 to ForParticles.
             { // Supply the configuration values before the constructed object is used.
                 Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                 MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.

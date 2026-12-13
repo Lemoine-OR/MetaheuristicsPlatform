@@ -16,7 +16,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
         Assert.Equal("novel-self-adaptive-harmony-search-luo-2013", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference => reference.Doi == "10.1155/2013/653749");
+            reference => reference.Doi == "10.1155/2013/653749"); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -100,16 +100,16 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new( // Assemble the target-typed result using the ordered inputs below.
-            BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
+            BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), // Use the value computed by Uniform as argument 1.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateLinear(
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new( // Assemble the target-typed result using the ordered inputs below.
-            BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0),
+            BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0), // Use the value computed by Uniform as argument 1.
             sense, // Initialize the constructed value using the objective direction.
-            static x => x[0]);
+            static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
     { // Prepare the local state needed to produce the result of Sphere.

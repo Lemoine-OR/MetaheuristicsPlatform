@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Parameters;
+namespace MetaheuristicsPlatform.Parameters; // Keep the following types in the MetaheuristicsPlatform.Parameters namespace.
 
 /// <summary>
 /// Parameter object for algorithms that require no algorithm-specific configuration.

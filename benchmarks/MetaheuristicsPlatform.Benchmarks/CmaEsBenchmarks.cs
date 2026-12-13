@@ -29,7 +29,7 @@ public class CmaEsBenchmarks // Keep the benchmark operation with the reusable i
         OptimizationResult<double[]> result =
             _optimizer.Optimize( // Compute result from the inputs supplied in the following call.
                 _problem, // Supply the objective, search space, and optimization sense for this run.
-                new CmaEsParameters
+                new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 16, // Fix the initial population size for this scenario.
                     ParentCount = 8, // Set the constructed object's parent count before using it.
@@ -37,8 +37,8 @@ public class CmaEsBenchmarks // Keep the benchmark operation with the reusable i
                     InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-                new MaxEvaluationsStoppingCriterion(320),
-                new OptimizationOptions { Seed = 123456UL });
+                new MaxEvaluationsStoppingCriterion(320), // Construct the value consumed as input 4 to Optimize.
+                new OptimizationOptions { Seed = 123456UL }); // Construct the value consumed as input 5 to Optimize.
 
         return result.BestFitness; // Return the best recorded fitness to the caller.
     } // Finish the measurement workload after returning its observable result.

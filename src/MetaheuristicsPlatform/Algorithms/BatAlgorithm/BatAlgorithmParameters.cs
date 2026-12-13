@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BatAlgorithm namespace.
 
 /// <summary>Defines the settings passed to the Bat Algorithm implementation.</summary>
 public sealed class BatAlgorithmParameters : IMetaheuristicParameters

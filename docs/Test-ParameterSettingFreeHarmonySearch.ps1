@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path =
+    $path = # Resolve the path for the file operation that follows.
         Join-Path $Root $Relative # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
@@ -85,7 +85,7 @@ foreach ($testMarker in @(
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "PSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -101,7 +101,7 @@ $ids =
         "parameter-setting-free-harmony-search-geem-sim-2010"
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($identity in $ids) {
+foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
     if (@(
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
@@ -110,7 +110,7 @@ foreach ($identity in $ids) {
     ).Count -ne 1) {
         throw "PSF-HS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $psf =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -149,6 +149,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "PSF-HS validation passed: Geem-Sim 2010 OTM rehearsal/performance HMCR-PAR adaptation executable; zero-denominator corner case explicit." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

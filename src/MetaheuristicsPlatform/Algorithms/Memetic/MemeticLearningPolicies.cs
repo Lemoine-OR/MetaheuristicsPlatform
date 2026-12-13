@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.Memetic;
+namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Memetic namespace.
 
 /// <summary>Inheritance semantics after individual local learning.</summary>
 public enum MemeticLearningMode // Inheritance semantics after individual local learning.

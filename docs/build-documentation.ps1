@@ -8,11 +8,11 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Html([string]$value) { # Encode data before inserting it into HTML.
-    return [System.Net.WebUtility]::HtmlEncode($value)
+    return [System.Net.WebUtility]::HtmlEncode($value) # Return the stated value or end the helper on this control path.
 } # Keep the HTML encoding local to this helper.
 
 function Write-Utf8([string]$path, [string]$content) { # Define the text writer shared by the generated artifacts.
-    $directory = Split-Path -Parent $path
+    $directory = Split-Path -Parent $path # Resolve the directory for the file operation that follows.
     if ($directory -and -not (Test-Path $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
@@ -24,7 +24,7 @@ function Write-Utf8([string]$path, [string]$content) { # Define the text writer 
 } # Finish writing the generated text before continuing with downstream checks.
 
 function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and temporary values for Get-MarkdownApiExample local to this helper.
-    $path = Join-Path $Root $RelativePage
+    $path = Join-Path $Root $RelativePage # Resolve the path for the file operation that follows.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Canonical algorithm page not found: '$RelativePage'." # Report the missing path as a validation failure.
@@ -53,10 +53,10 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
         throw "Canonical algorithm page '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    return $code.Groups["code"].Value.Trim()
+    return $code.Groups["code"].Value.Trim() # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Get-MarkdownApiExample completes.
 function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and temporary values for Get-DoxygenPageFile local to this helper.
-    $path = Join-Path $Root $RelativePage
+    $path = Join-Path $Root $RelativePage # Resolve the path for the file operation that follows.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Canonical algorithm page not found: '$RelativePage'." # Report the missing path as a validation failure.
@@ -73,7 +73,7 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
             '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b')
 
     if ($explicit.Success) { # Apply this part of the workflow only when its input or state condition holds.
-        return $explicit.Groups["id"].Value + ".html"
+        return $explicit.Groups["id"].Value + ".html" # Return the stated value or end the helper on this control path.
     } # Return to the common path after the condition-dependent work.
 
     $relative =
@@ -91,7 +91,7 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
         $relative = $relative.Substring(0, $relative.Length - 3)
     } # Return to the common path after the condition-dependent work.
 
-    return 'md_' + $relative.Replace('/', '_2') + '.html'
+    return 'md_' + $relative.Replace('/', '_2') + '.html' # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Get-DoxygenPageFile completes.
 function PageShell(
     [string]$title,
@@ -100,7 +100,7 @@ function PageShell(
 
     $logo = "${relativePrefix}assets/metaheuristicsplatform-logo.svg"
     $css = "${relativePrefix}assets/site.css"
-    $homePage = "${relativePrefix}index.html"
+    $homePage = "${relativePrefix}index.html" # Retain the home page for rendering or validation.
     $api = "${relativePrefix}api/index.html"
 
     return @"
@@ -225,7 +225,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
     $apiExample =
         Get-MarkdownApiExample ([string]$algorithm.page)
 
-    $apiExampleHtml =
+    $apiExampleHtml = # Retain the api example html for rendering or validation.
         Html $apiExample
 
     $doxygenPageFile =
@@ -308,7 +308,7 @@ else {
         Pop-Location # Restore the calling location after the checkout-scoped operation.
     } # Finish cleanup before control returns to the caller.
 
-    $doxygenText =
+    $doxygenText = # Retain the doxygen text for rendering or validation.
         @($doxygenOutput |
           ForEach-Object { [string]$_ }) # Apply the following mapping to each pipeline input.
 
@@ -338,7 +338,7 @@ else {
             $doxygenBuildLog)
     } # Continue only with the expected number of matches.
 
-    $doxygenHtml =
+    $doxygenHtml = # Retain the doxygen html for rendering or validation.
         Join-Path $Root "Documentation\doxygen\html" # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path $doxygenHtml)) { # Check that the required path exists before accessing it.
@@ -366,18 +366,18 @@ else {
 & (Join-Path $Root "docs\Build-CmaEsDocumentation.ps1") -Root $Root -Site $site
 # Inject the project favicon into every generated HTML page, including Doxygen output.
 $allHtmlPages = Get-ChildItem -LiteralPath $site -Recurse -Filter "*.html" -File
-foreach ($htmlPage in $allHtmlPages) {
-    $htmlText = [System.IO.File]::ReadAllText($htmlPage.FullName, [System.Text.Encoding]::UTF8)
+foreach ($htmlPage in $allHtmlPages) { # Handle each entry in the supplied collection before moving to the next one.
+    $htmlText = [System.IO.File]::ReadAllText($htmlPage.FullName, [System.Text.Encoding]::UTF8) # Retain the html text for rendering or validation.
     if (-not $htmlText.Contains('metaheuristicsplatform-favicon.svg')) { # Choose this path based on the expected content check.
         $relativeFile = $htmlPage.FullName.Substring($site.Length).TrimStart('\','/')
         $depth = ([regex]::Matches($relativeFile, '[\\/]').Count)
         $prefix = ""
         for ($i = 0; $i -lt $depth; $i++) { $prefix += "../" }
         $iconTag = '<link rel="icon" type="image/svg+xml" href="' + $prefix + 'assets/metaheuristicsplatform-favicon.svg">'
-        $htmlText = $htmlText.Replace('</head>', $iconTag + "`n</head>")
+        $htmlText = $htmlText.Replace('</head>', $iconTag + "`n</head>") # Retain the html text for rendering or validation.
         Write-Utf8 $htmlPage.FullName $htmlText
     } # Complete the actions selected by the expected content check.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 & (Join-Path $Root "docs\Test-RenderedPortalQuality.ps1") -Root $Root -Site $site
 & (Join-Path $Root "docs\Test-TextEncoding.ps1") -Root $Root -AdditionalPath $site

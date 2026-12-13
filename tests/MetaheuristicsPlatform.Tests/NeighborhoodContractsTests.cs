@@ -26,7 +26,7 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             cursor.MoveNext( // Use the value computed by MoveNext as an input to False.
-                out _));
+                out _)); // Supply _ as input 1 to MoveNext.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             -1, // Supply the expected value from the fixture's contract.
@@ -59,16 +59,16 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
             switch (_position++)
             { // Dispatch the work using the requested mode or representation.
                 case 0:
-                    move = -1;
-                    return true;
+                    move = -1; // Set the move for later work on this path.
+                    return true; // Report the affirmative outcome for this path.
 
                 case 1:
-                    move = +1;
-                    return true;
+                    move = +1; // Set the move for later work on this path.
+                    return true; // Report the affirmative outcome for this path.
 
                 default: // Handle values not matched by any explicit case.
-                    move = default;
-                    return false;
+                    move = default; // Set the move for later work on this path.
+                    return false; // Report the negative outcome for this path.
             } // Rejoin the common path after the selected case finishes.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for IntegerMoveEnumerator.

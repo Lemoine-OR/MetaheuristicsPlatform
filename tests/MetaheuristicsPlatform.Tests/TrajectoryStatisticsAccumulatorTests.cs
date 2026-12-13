@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Trajectory;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -34,10 +34,10 @@ public sealed class TrajectoryStatisticsAccumulatorTests // Group the scenarios 
                 Quality: // Set the quality input explicitly for TrajectoryStepResult.
                     TrajectoryTransitionQuality.Worsening);
 
-        statistics.Record(
+        statistics.Record( // Run Record at this point so subsequent work observes the recorded state.
             in improving); // Pass improving by read-only reference to Record.
 
-        statistics.Record(
+        statistics.Record( // Run Record at this point so subsequent work observes the recorded state.
             in worsening); // Pass worsening by read-only reference to Record.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

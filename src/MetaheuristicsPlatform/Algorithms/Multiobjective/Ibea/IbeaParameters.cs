@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea namespace.
 /// <summary>Defines the settings passed to the Ibea implementation.</summary>
 public sealed class IbeaParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for IbeaParameters within this type.

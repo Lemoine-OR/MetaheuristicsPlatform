@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch;
+namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GravitationalSearch namespace.
 
 /// <summary>Defines the settings passed to the Gravitational Search implementation.</summary>
 public sealed class GravitationalSearchParameters : IMetaheuristicParameters

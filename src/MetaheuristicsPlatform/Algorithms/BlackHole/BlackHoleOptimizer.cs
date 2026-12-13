@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.BlackHole;
+namespace MetaheuristicsPlatform.Algorithms.BlackHole; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BlackHole namespace.
 
 /// <summary>Implements Black Hole Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Positive-cost bounded continuous minimization using attraction to the current black hole and event-horizon replacement</remarks>
@@ -14,7 +14,7 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.BlackHoleAlgorithm, Name = "Black Hole Algorithm", Acronym = "BH",
+        Id = MetaheuristicAlgorithmIds.BlackHoleAlgorithm, Name = "Black Hole Algorithm", Acronym = "BH", // Set the id for later work on this path.
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Other, // Set the constructed object's solution model before using it.
         Mechanisms = MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true, // Set the constructed object's mechanisms before using it.
         References = [BlackHoleReferences.Hatamlou2013] // Set the constructed object's references before using it.
@@ -34,19 +34,19 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<double[]> Optimize(IOptimizationProblem<double[]> problem, BlackHoleParameters parameters, ISolutionCloner<double[]> solutionCloner, IStoppingCriterion stoppingCriterion, OptimizationOptions? options=null, IOptimizationCallback<double[]>? callback=null, CancellationToken cancellationToken=default) // Start the platform lifecycle with the problem and policies chosen by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
-        ArgumentNullException.ThrowIfNull(problem); ArgumentNullException.ThrowIfNull(parameters); ArgumentNullException.ThrowIfNull(solutionCloner); ArgumentNullException.ThrowIfNull(stoppingCriterion); parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); ArgumentNullException.ThrowIfNull(parameters); ArgumentNullException.ThrowIfNull(solutionCloner); ArgumentNullException.ThrowIfNull(stoppingCriterion); parameters.Validate(); // Apply the ThrowIfNull guard before using the current inputs.
         if (problem.Sense != OptimizationSense.Minimize) throw new NotSupportedException("Canonical Black Hole Algorithm requires minimization because the published event-horizon radius uses raw objective values."); // Reject the invalid input or state before the remaining operation can use it.
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) throw new NotSupportedException("Black Hole Algorithm requires ISpanContinuousOptimizationProblem."); // Reject the invalid input or state before the remaining operation can use it.
         IBoundedContinuousSearchSpace searchSpace=continuousProblem.SearchSpace; int dimension=searchSpace.Dimension; if(dimension<=0) throw new InvalidOperationException("Black Hole Algorithm requires a positive dimension.");
         int n=parameters.PopulationSize; double[][] stars=CreatePopulation(n,dimension); double[] f=new double[n];
         var context=new OptimizationContext<double[]>(Descriptor,problem,solutionCloner,stoppingCriterion,options,callback,cancellationToken);
         var state=new BlackHoleState(0,BlackHolePhase.Initialization,n,null,null); context.Start(state);
-        for(int i=0;i<n;i++){ searchSpace.Sample(context.Random,stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]); var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state); }
+        for(int i=0;i<n;i++){ searchSpace.Sample(context.Random,stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]); var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state); } // Process the indexed range using i to select the current entry.
         int bh=BestIndex(f);
         for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); state=new BlackHoleState(iteration-1,BlackHolePhase.Attraction,n,f[bh],null); // Observe cancellation before doing more work at this point.
-            for(int i=0;i<n;i++)
+            for(int i=0;i<n;i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 if(i==bh) continue; double r=context.Random.NextDouble(); // Apply the case that requires these values to match.
                 for(int d=0;d<dimension;d++) stars[i][d]=stars[i][d]+r*(stars[bh][d]-stars[i][d]); // Index this pass using the number of decision coordinates as its boundary.
@@ -56,7 +56,7 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
             } // Finish the current indexed update before advancing i.
             double sum=0.0; for(int i=0;i<n;i++) sum+=f[i]; if(!(sum>0.0)||!double.IsFinite(sum)) throw new InvalidOperationException("Black Hole event-horizon denominator must be finite and positive."); // Initialize the running sum before accumulating contributions.
             double radius=Math.Abs(f[bh]/sum); state=new BlackHoleState(iteration-1,BlackHolePhase.EventHorizon,n,f[bh],radius);
-            for(int i=0;i<n;i++)
+            for(int i=0;i<n;i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 if(i==bh) continue; if(Distance(stars[i],stars[bh])>=radius) continue; // Apply the case that requires these values to match.
                 searchSpace.Sample(context.Random,stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]); if(f[i]<f[bh]) Swap(stars,f,i,bh);

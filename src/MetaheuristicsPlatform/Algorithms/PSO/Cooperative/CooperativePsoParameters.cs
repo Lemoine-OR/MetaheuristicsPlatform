@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Cooperative namespace.
 
 /// <summary>Defines the settings passed to the Cooperative Pso implementation.</summary>
 public sealed class CooperativePsoParameters : IMetaheuristicParameters

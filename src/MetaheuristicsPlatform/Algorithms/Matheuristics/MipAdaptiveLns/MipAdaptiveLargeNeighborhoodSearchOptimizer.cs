@@ -1,10 +1,10 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Matheuristics;
+using MetaheuristicsPlatform.Matheuristics; // Bring the MetaheuristicsPlatform.Matheuristics contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns namespace.
 
 /// <summary>Implements MIP-based Adaptive Large Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: Combinatorial/MIP problems where exact reoptimization is an effective repair mechanism for large destroyed neighborhoods.</remarks>
@@ -15,15 +15,15 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.MipAdaptiveLargeNeighborhoodSearch,
+            Id = MetaheuristicAlgorithmIds.MipAdaptiveLargeNeighborhoodSearch, // Set the id for later work on this path.
             Name = "MIP-based Adaptive Large Neighborhood Search", // Set the constructed object's name before using it.
             Acronym = "MIP-ALNS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.Hybrid |
+                MetaheuristicMechanism.Hybrid | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -73,20 +73,20 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
         {
             HashSet<int> destroy =
                 SelectDestroySet( // Compute destroy from the inputs supplied in the following call.
-                    domain.VariableKinds.Count,
+                    domain.VariableKinds.Count, // Read the count value for SelectDestroySet.
                     destroyFraction, // Carry the computed destroy fraction into SelectDestroySet.
                     random); // Continue sampling from the stream supplied by the caller.
 
             Dictionary<int, double> fixings = new();
 
-            for (int index = 0; index < domain.VariableKinds.Count; index++)
-                if (!destroy.Contains(index))
+            for (int index = 0; index < domain.VariableKinds.Count; index++) // Process the indexed range using index to select the current entry.
+                if (!destroy.Contains(index)) // Handle the case rejected by the predicate.
                     fixings[index] = best.Values[index]; // Store this step's value in the selected entry of fixings.
 
             MatheuristicSolveResult exactResult =
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
-                    domain,
-                    new ExactRepairRequest
+                    domain, // Supply domain as input 1 to SolveExact.
+                    new ExactRepairRequest // Construct the value consumed as input 2 to SolveExact.
                     { // Supply the configuration values before the constructed object is used.
                         FixedValues = fixings, // Set the constructed object's fixed values before using it.
                         NodeLimit = parameters.NodeLimit // Set the constructed object's node limit before using it.
@@ -103,7 +103,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "MIP-ALNS exact repair returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-                if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
+                if (ExactRepairToolkit.Better(candidate, best, domain.Sense)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Keep the work that depends on this condition within the guarded path.
                     best = candidate; // Update the best solution retained so far for the current search step.
                     destroyFraction = // Replace the destroy fraction with the value returned by Max.
@@ -122,9 +122,9 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
-            trace,
-            exactSolves,
-            relaxationSolves,
+            trace, // Supply trace as input 2 to Result.
+            exactSolves, // Supply exactSolves as input 3 to Result.
+            relaxationSolves, // Supply relaxationSolves as input 4 to Result.
             iteration, // Pass the current iteration index to Result.
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.

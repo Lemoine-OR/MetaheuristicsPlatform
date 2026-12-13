@@ -33,7 +33,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
         int checksum =
             0;
 
-        for (int iteration = 1; iteration <= 1000; iteration++)
+        for (int iteration = 1; iteration <= 1000; iteration++) // Process the indexed range using iteration to select the current entry.
         { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select( // Compute selection from the inputs supplied in the following call.
@@ -44,9 +44,9 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                 selection.DestroyIndex + // Include this value in the accumulated sum.
                 selection.RepairIndex; // Include this value in the accumulated sum.
 
-            session.RecordOutcome(
+            session.RecordOutcome( // Run RecordOutcome at this point so subsequent work observes the recorded state.
                 in selection, // Pass selection by read-only reference to RecordOutcome.
-                (iteration % 17) + 1.0);
+                (iteration % 17) + 1.0); // Pass the sum of these contributions to RecordOutcome.
 
             session.CompleteIteration(
                 iteration); // Carry the current iteration index across the search step boundary.
@@ -59,7 +59,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
     public int PairCoupledSegmentedRouletteSelection()
     { // Enter the measured operation after fixture setup.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
-            new PairCoupledSegmentedRouletteOperatorSelectionStrategy()
+            new PairCoupledSegmentedRouletteOperatorSelectionStrategy() // Use the result of CreateSession as the session for subsequent work.
                 .CreateSession(
                     8, // Use this fixed numeric input at argument 1 of CreateSession.
                     6, // Use this fixed numeric input at argument 2 of CreateSession.
@@ -72,7 +72,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
         int checksum =
             0;
 
-        for (int iteration = 1; iteration <= 1000; iteration++)
+        for (int iteration = 1; iteration <= 1000; iteration++) // Process the indexed range using iteration to select the current entry.
         { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select( // Compute selection from the inputs supplied in the following call.
@@ -83,9 +83,9 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                 selection.DestroyIndex + // Include this value in the accumulated sum.
                 selection.RepairIndex; // Include this value in the accumulated sum.
 
-            session.RecordOutcome(
+            session.RecordOutcome( // Run RecordOutcome at this point so subsequent work observes the recorded state.
                 in selection, // Pass selection by read-only reference to RecordOutcome.
-                (iteration % 17) + 1.0);
+                (iteration % 17) + 1.0); // Pass the sum of these contributions to RecordOutcome.
 
             session.CompleteIteration(
                 iteration); // Carry the current iteration index across the search step boundary.

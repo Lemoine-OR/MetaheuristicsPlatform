@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.HyperHeuristics; // Use the common domain and low-level heuristic abstractions.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic namespace.
 
 /// <summary>Implements Case-Based Heuristic Selection for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
@@ -15,12 +15,12 @@ public sealed class CaseBasedHyperHeuristicOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.CaseBasedHyperHeuristic,
+            Id = MetaheuristicAlgorithmIds.CaseBasedHyperHeuristic, // Set the id for later work on this path.
             Name = "Case-Based Heuristic Selection", // Set the constructed object's name before using it.
             Acronym = "CB-HH", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
@@ -78,21 +78,21 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
             HyperHeuristicCandidate candidate = // Compute the candidate solution once for the operations that follow.
                 HyperHeuristicToolkit.CloneAndApply( // Compute the candidate solution using the operation and inputs below.
-                    domain, current, selected, random, ref evaluations);
+                    domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
             double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense);
             cases.Add(new CaseRecord(domain.Describe(current.Solution), selected, reward));
             if (cases.Count > parameters.MaximumCases) cases.RemoveAt(0); // Enter this case when the value reaches the upper side of the comparison boundary.
             if (reward > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
 
-            if (HyperHeuristicToolkit.Better(
+            if (HyperHeuristicToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                     current.Objective, // Use current's objective as an input to Better.
                     best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
                         current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
-                        current.Objective);
+                        current.Objective); // Read the objective value for HyperHeuristicCandidate.
 
             trace.Add(domain.Heuristics[selected].Id);
         } // Finish the current indexed update before advancing iteration.
@@ -104,7 +104,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     private static int RetrieveCase(IReadOnlyList<CaseRecord> cases, IReadOnlyList<double> features, int count, IRandomSource random)
     { // Prepare the local state needed to produce the result of RetrieveCase.
         if (cases.Count == 0) return random.NextInt32(count); // Apply the case that requires these values to match.
-        return cases.OrderBy(x => HyperHeuristicToolkit.FeatureDistance(x.Features, features)).ThenByDescending(x => x.Reward).First().HeuristicIndex;
+        return cases.OrderBy(x => HyperHeuristicToolkit.FeatureDistance(x.Features, features)).ThenByDescending(x => x.Reward).First().HeuristicIndex; // Expose the resulting heuristic index to the caller.
     } // End RetrieveCase after resolving its result or failure path.
 
     private sealed record CaseRecord(double[] Features, int HeuristicIndex, double Reward);

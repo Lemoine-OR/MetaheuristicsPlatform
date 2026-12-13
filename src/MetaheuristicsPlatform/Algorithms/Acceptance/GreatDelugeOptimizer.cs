@@ -3,10 +3,10 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
-namespace MetaheuristicsPlatform.Algorithms.Acceptance;
+namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>
 /// High-performance classical Great Deluge optimizer.
@@ -32,16 +32,16 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
         IReversibleMoveOperator<TSolution,TMove,TUndo> moveOperator, // Operator responsible for applying a proposed move.
         IMoveObjectiveDeltaEvaluator<TSolution,TMove>? deltaEvaluator = null) // Optional evaluator for objective changes attributable to a move.
     { // Establish the initial state of GreatDelugeOptimizer.
-        _initial = initialSolutionGenerator ?? throw new ArgumentNullException(nameof(initialSolutionGenerator));
-        _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
-        _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
-        _delta = deltaEvaluator;
+        _initial = initialSolutionGenerator ?? throw new ArgumentNullException(nameof(initialSolutionGenerator)); // Set the initial for later work on this path.
+        _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood)); // Set the neighborhood for later work on this path.
+        _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator)); // Set the move operator for later work on this path.
+        _delta = deltaEvaluator; // Set the delta for later work on this path.
     } // Complete GreatDelugeOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = "great-deluge-dueck-1993",
+        Id = "great-deluge-dueck-1993", // Set the id for later work on this path.
         Name = "Great Deluge Algorithm", // Set the constructed object's name before using it.
         Acronym = "GDA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -83,14 +83,14 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor, problem, solutionCloner, stoppingCriterion, options, callback, cancellationToken);
+            Descriptor, problem, solutionCloner, stoppingCriterion, options, callback, cancellationToken); // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
 
         TSolution solution = _initial.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
         var statistics = new TrajectoryStatisticsAccumulator();
         int failures = 0;
 
         var initialState = new GreatDelugeState(
-            double.NaN, problem.Sense.WorstValue(), double.NaN, parameters.RainSpeed,
+            double.NaN, problem.Sense.WorstValue(), double.NaN, parameters.RainSpeed, // Read the na n value for GreatDelugeState.
             0,0,0,0,0,0,0,0); // Supply this fixed value at argument 5 of GreatDelugeState.
 
         context.Start(initialState);
@@ -98,10 +98,10 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
 
         var policy = new GreatDelugeAcceptancePolicy(current);
         var executor = new ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>(
-            _moveOperator,
-            (in TSolution candidate) => problem.Evaluate(candidate),
-            policy,
-            _delta);
+            _moveOperator, // Supply _moveOperator as input 1 to ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>.
+            (in TSolution candidate) => problem.Evaluate(candidate), // Provide the callback that supplies this argument's behavior when invoked.
+            policy, // Supply policy as input 3 to ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>.
+            _delta); // Supply _delta as input 4 to ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>.
 
         GreatDelugeState state = CreateState( // Compute the current algorithm state once for the operations that follow.
             current, context.State.BestFitness, policy.WaterLevel, parameters.RainSpeed, in statistics, failures); // Capture the incumbent solution in the state snapshot.
@@ -115,7 +115,7 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            if (!_neighborhood.TrySampleMove(in solution, context.Random, out TMove move))
+            if (!_neighborhood.TrySampleMove(in solution, context.Random, out TMove move)) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
                 failures++;
                 state = CreateState( // Update the current algorithm state for the current search step.
@@ -124,7 +124,7 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
                 if (failures >= parameters.MaximumConsecutiveSamplingFailures) // Enter this case when the value reaches the upper side of the comparison boundary.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         StoppingDecision.Stop("NeighborhoodExhausted", // Use the value computed by Stop as an input to Complete.
-                            "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
+                            "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."), // Supply the literal text used by Stop on this path.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
@@ -132,7 +132,7 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Rejoin the enclosing operation after handling this condition.
 
-            failures = 0;
+            failures = 0; // Set the failures for later work on this path.
             transition++;
 
             TrajectoryStepResult step = executor.Execute( // Compute the size of the proposed update once for the operations that follow.
@@ -140,7 +140,7 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
                 current, // Pass the incumbent solution to Execute.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 in move, // Pass the existing move by read-only reference without copying its representation.
-                transition,
+                transition, // Supply transition as input 5 to Execute.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
@@ -149,7 +149,7 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
                 context, solutionCloner, in solution, in step); // Pass the context carrying run state and services to RegisterVisitedStep.
 
             current = step.ResultingObjective; // Update the incumbent solution for the current search step.
-            statistics.Record(in step);
+            statistics.Record(in step); // Run Record at this point so subsequent work observes the recorded state.
             policy.AdvanceLevel(problem.Sense, parameters.RainSpeed);
 
             state = CreateState( // Update the current algorithm state for the current search step.
@@ -170,6 +170,6 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
         int failures) => // Receive the failures through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             current,best,level,rainSpeed, // Initialize the constructed value using the incumbent solution.
-            statistics.Attempts,statistics.Accepted,statistics.Improving,statistics.Equal,
-            statistics.Worsening,statistics.DeltaEvaluations,statistics.FullEvaluations,failures);
+            statistics.Attempts,statistics.Accepted,statistics.Improving,statistics.Equal, // Read the attempts value for the enclosing constructor.
+            statistics.Worsening,statistics.DeltaEvaluations,statistics.FullEvaluations,failures); // Read the worsening value for the enclosing constructor.
 } // End the scope of the members that make up GreatDelugeOptimizer.

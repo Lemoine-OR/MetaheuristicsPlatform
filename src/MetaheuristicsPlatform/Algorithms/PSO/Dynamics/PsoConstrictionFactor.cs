@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Dynamics namespace.
 
 /// <summary>
 /// Clerc-Kennedy constriction factor.
@@ -34,7 +34,7 @@ public static class PsoConstrictionFactor
                 (phi * phi) - // Use this value as the starting value of the difference.
                 (4.0 * phi)); // Subtract this value from the first term.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             (2.0 * kappa) / // Use this value as the numerator.
             Math.Abs( // Use the magnitude so the sign does not affect this quantity.
                 2.0 - // Use this value as the starting value of the difference.

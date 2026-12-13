@@ -1,8 +1,8 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Exact regular DCluster topology proposed by El Dor et al.
@@ -38,8 +38,8 @@ public sealed class DClusterTopology : IPsoTopology
             throw new ArgumentOutOfRangeException(nameof(clusterSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        ClusterSize = clusterSize;
-        IncludeSelf = includeSelf;
+        ClusterSize = clusterSize; // Set the cluster size for later work on this path.
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete DClusterTopology construction after its initialization steps.
 
     /// <summary>The configured size of a D-cluster.</summary>
@@ -50,7 +50,7 @@ public sealed class DClusterTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "dcluster-exact",
+        Id = "dcluster-exact", // Set the id for later work on this path.
         Name = "DCluster", // Set the constructed object's name before using it.
         Aliases = new[] { "Dynamic Cluster" }, // Set the constructed object's aliases before using it.
         Dynamics = PsoTopologyDynamics.FitnessDynamic, // Set the constructed object's dynamics before using it.
@@ -89,24 +89,24 @@ public sealed class DClusterTopology : IPsoTopology
             context.SwarmSize).ToArray(); // Use context's swarm size as an input to Range.
 
         Array.Sort( // Order the supplied entries before the next selection or lookup.
-            ranked,
-            (first, second) => CompareWorstFirst(
+            ranked, // Supply ranked as input 1 to Sort.
+            (first, second) => CompareWorstFirst( // Provide the callback that supplies this argument's behavior when invoked.
                 context, // Use the context carrying run state and services as an input to the comparison.
-                first,
-                second));
+                first, // Supply first as input 2 to CompareWorstFirst.
+                second)); // Supply second as input 3 to CompareWorstFirst.
 
         var builder =
             new UndirectedGraphBuilder(context.SwarmSize); // Construct the value used for builder before invoking its consumers.
 
         int numberOfClusters = ClusterSize + 1;
 
-        for (int cluster = 0;
+        for (int cluster = 0; // Process the indexed range using cluster to select the current entry.
              cluster < numberOfClusters; // Keep this pass within the range ending at numberOfClusters.
              cluster++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the cluster index.
             ReadOnlySpan<int> members =
                 ranked.AsSpan( // Compute members from the inputs supplied in the following call.
-                    cluster * ClusterSize,
+                    cluster * ClusterSize, // Use the scaled result as input 1 to AsSpan.
                     ClusterSize); // Use the current cluster size for AsSpan.
 
             builder.AddClique(members);
@@ -115,7 +115,7 @@ public sealed class DClusterTopology : IPsoTopology
         // The first ranked cluster is the central (worst) cluster.
         // Each central particle is linked to the worst member (first ranked
         // member) of one distinct outer cluster.
-        for (int outer = 1;
+        for (int outer = 1; // Process the indexed range using outer to select the current entry.
              outer < numberOfClusters; // Keep this pass within the range ending at numberOfClusters.
              outer++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the outer index.
@@ -124,15 +124,15 @@ public sealed class DClusterTopology : IPsoTopology
                 ranked[outer * ClusterSize];
 
             builder.AddEdge(
-                centralParticle,
-                outerWorstParticle);
+                centralParticle, // Supply centralParticle as input 1 to AddEdge.
+                outerWorstParticle); // Supply outerWorstParticle as input 2 to AddEdge.
         } // Finish the current indexed update before advancing outer.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(
-            builder,
-            IncludeSelf);
+            builder, // Supply builder as input 1 to AddOptionalSelfLoops.
+            IncludeSelf); // Supply IncludeSelf as input 2 to AddOptionalSelfLoops.
 
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int CompareWorstFirst(
@@ -141,33 +141,33 @@ public sealed class DClusterTopology : IPsoTopology
         int second) // Receive the second through the int contract.
     { // Prepare the local state needed to produce the result of CompareWorstFirst.
         double firstFitness =
-            context.GetCurrentFitness(first);
+            context.GetCurrentFitness(first); // Use the result of GetCurrentFitness as the first fitness for subsequent work.
 
         double secondFitness =
-            context.GetCurrentFitness(second);
+            context.GetCurrentFitness(second); // Use the result of GetCurrentFitness as the second fitness for subsequent work.
 
         bool firstNaN = double.IsNaN(firstFitness);
         bool secondNaN = double.IsNaN(secondFitness);
 
-        if (firstNaN || secondNaN)
+        if (firstNaN || secondNaN) // Take this branch when any of the stated alternatives holds.
         { // Keep the work that depends on this condition within the guarded path.
-            if (firstNaN && secondNaN)
+            if (firstNaN && secondNaN) // Require all the stated predicates before taking this branch.
             { // Resolve this case immediately instead of running the rest of the operation.
-                return first.CompareTo(second);
+                return first.CompareTo(second); // Return the result produced by CompareTo directly to the caller.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
             return firstNaN ? -1 : 1; // Choose the caller-visible result according to the condition below.
         } // Rejoin the enclosing operation after handling this condition.
 
         int comparison =
-            firstFitness.CompareTo(secondFitness);
+            firstFitness.CompareTo(secondFitness); // Use the result of CompareTo as the comparison for subsequent work.
 
         // Worst first:
         // - minimization: largest objective first => reverse ascending compare
         // - maximization: smallest objective first => ordinary ascending compare
         if (context.Sense == OptimizationSense.Minimize) // Apply the case that requires these values to match.
         { // Keep the work that depends on this condition within the guarded path.
-            comparison = -comparison;
+            comparison = -comparison; // Set the comparison for later work on this path.
         } // Rejoin the enclosing operation after handling this condition.
 
         return comparison != 0 // Choose the caller-visible result according to the condition below.

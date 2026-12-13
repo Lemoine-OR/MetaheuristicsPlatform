@@ -38,21 +38,21 @@ public readonly struct TabuSearchState
         int activeTabuAttributes, // Number of attributes currently restricted by tabu memory.
         int lastTabuTenure) // Most recent tenure used to register a tabu restriction.
     { // Establish the initial state of TabuSearchState.
-        CurrentObjective = currentObjective;
-        BestObjective = bestObjective;
-        MovesExamined = movesExamined;
-        ApplicableMoves = applicableMoves;
-        CandidateEvaluations = candidateEvaluations;
-        DeltaEvaluations = deltaEvaluations;
-        FullEvaluations = fullEvaluations;
-        TabuRejections = tabuRejections;
-        AspirationOverrides = aspirationOverrides;
-        SelectedMoves = selectedMoves;
-        ImprovingMoves = improvingMoves;
-        EqualMoves = equalMoves;
-        WorseningMoves = worseningMoves;
-        ActiveTabuAttributes = activeTabuAttributes;
-        LastTabuTenure = lastTabuTenure;
+        CurrentObjective = currentObjective; // Set the current objective for later work on this path.
+        BestObjective = bestObjective; // Set the best objective for later work on this path.
+        MovesExamined = movesExamined; // Set the moves examined for later work on this path.
+        ApplicableMoves = applicableMoves; // Set the applicable moves for later work on this path.
+        CandidateEvaluations = candidateEvaluations; // Set the candidate evaluations for later work on this path.
+        DeltaEvaluations = deltaEvaluations; // Set the delta evaluations for later work on this path.
+        FullEvaluations = fullEvaluations; // Set the full evaluations for later work on this path.
+        TabuRejections = tabuRejections; // Set the tabu rejections for later work on this path.
+        AspirationOverrides = aspirationOverrides; // Set the aspiration overrides for later work on this path.
+        SelectedMoves = selectedMoves; // Set the selected moves for later work on this path.
+        ImprovingMoves = improvingMoves; // Set the improving moves for later work on this path.
+        EqualMoves = equalMoves; // Set the equal moves for later work on this path.
+        WorseningMoves = worseningMoves; // Set the worsening moves for later work on this path.
+        ActiveTabuAttributes = activeTabuAttributes; // Set the active tabu attributes for later work on this path.
+        LastTabuTenure = lastTabuTenure; // Set the last tabu tenure for later work on this path.
     } // Complete TabuSearchState construction after its initialization steps.
 
     /// <summary>Objective of the current search state.</summary>

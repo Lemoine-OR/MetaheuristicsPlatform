@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA namespace.
 
 /// <summary>Defines the settings passed to the Cmsa Matheuristic implementation.</summary>
 public sealed class CmsaMatheuristicParameters : IMetaheuristicParameters

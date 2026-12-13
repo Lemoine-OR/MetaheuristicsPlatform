@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Dynamics namespace.
 
 /// <summary>
 /// Linearly interpolated inertia schedule over a configured iteration horizon.
@@ -36,9 +36,9 @@ public sealed class LinearInertiaDynamics :
                 nameof(transitionIterations)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        InitialWeight = initialWeight;
-        FinalWeight = finalWeight;
-        TransitionIterations =
+        InitialWeight = initialWeight; // Set the initial weight for later work on this path.
+        FinalWeight = finalWeight; // Set the final weight for later work on this path.
+        TransitionIterations = // Set the transition iterations for later work on this path.
             transitionIterations;
     } // Complete LinearInertiaDynamics construction after its initialization steps.
 

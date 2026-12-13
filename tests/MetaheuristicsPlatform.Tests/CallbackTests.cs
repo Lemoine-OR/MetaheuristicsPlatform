@@ -12,7 +12,7 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
     { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
-            Id = "test",
+            Id = "test", // Set the id for later work on this path.
             Name = "Test Algorithm", // Set the constructed object's name before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
@@ -25,9 +25,9 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
 
         var context = new OptimizationContext<double>(
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
-            new ScalarProblem(),
-            new ImmutableSolutionCloner<double>(),
-            new MaxIterationsStoppingCriterion(1),
+            new ScalarProblem(), // Construct the value consumed as input 2 to OptimizationContext<double>.
+            new ImmutableSolutionCloner<double>(), // Construct the value consumed as input 3 to OptimizationContext<double>.
+            new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to OptimizationContext<double>.
             callback: trace); // Set the callback input explicitly for OptimizationContext<double>.
 
         context.Start();

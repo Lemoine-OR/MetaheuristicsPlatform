@@ -21,7 +21,7 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
                 new double[2], // Allocate the array that will hold the context carrying run state and services.
                 swarmSize: 2, // Set the swarm size input explicitly for PsoSocialContext.
                 dimension: 4, // Set the dimension input explicitly for PsoSocialContext.
-                OptimizationSense.Minimize);
+                OptimizationSense.Minimize); // Read the minimize value for PsoSocialContext.
 
         Assert.False(context.HasGraph); // Require the predicate for this rejection case to be false.
 
@@ -33,10 +33,10 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
     public void FullyConnectedCanonical_SequentialAndParallelRemainEquivalent()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
-            Run(PsoExecutionMode.Sequential);
+            Run(PsoExecutionMode.Sequential); // Use the result of Run as the sequential for subsequent work.
 
         OptimizationResult<double[]> parallel =
-            Run(PsoExecutionMode.Parallel);
+            Run(PsoExecutionMode.Parallel); // Use the result of Run as the parallel for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             sequential.BestFitness, // Supply the expected value from the fixture's contract.
@@ -61,7 +61,7 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0;
+                    for (int i = 0; // Process the indexed range using i to select the current entry.
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
@@ -76,7 +76,7 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
 
         return new ParticleSwarmOptimizer().Optimize( // Return the result of the operation configured by the following arguments.
             problem, // Supply the objective, search space, and optimization sense for this run.
-            new PsoParameters
+            new PsoParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 64, // Set the constructed object's swarm size before using it.
                 Topology = // Set the constructed object's topology before using it.
@@ -97,7 +97,7 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
                     } // Finish setting the selected fields before passing the constructed object onward.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            new MaxIterationsStoppingCriterion(15),
+            new MaxIterationsStoppingCriterion(15), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.

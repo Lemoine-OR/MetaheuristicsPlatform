@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.CrowSearch;
+namespace MetaheuristicsPlatform.Algorithms.CrowSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CrowSearch namespace.
 
 /// <summary>Implements Crow Search Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using personal hiding-place memory, crow following, flight length and awareness-controlled random relocation</remarks>
@@ -16,7 +16,7 @@ public sealed class CrowSearchOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.CrowSearch,
+            Id = MetaheuristicAlgorithmIds.CrowSearch, // Set the id for later work on this path.
             Name = "Crow Search Algorithm", // Set the constructed object's name before using it.
             Acronym = "CSA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -72,7 +72,7 @@ public sealed class CrowSearchOptimizer :
         double[] memoryObjectives = new double[n];
 
         var context = new OptimizationContext<double[]>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new CrowSearchState(
@@ -97,8 +97,8 @@ public sealed class CrowSearchOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             state = new CrowSearchState( // Update the current algorithm state for the current search step.
-                iteration - 1,
-                CrowSearchPhase.Search,
+                iteration - 1, // Pass the difference of these values to CrowSearchState.
+                CrowSearchPhase.Search, // Read the search value for CrowSearchState.
                 n, // Carry the computed n into CrowSearchState.
                 randomRelocations, // Carry the computed random relocations into CrowSearchState.
                 BestObjective(memoryObjectives, problem.Sense)); // Use the value computed by BestObjective as an input to CrowSearchState.
@@ -116,7 +116,7 @@ public sealed class CrowSearchOptimizer :
                     { // Process the current item selected by the d index.
                         nextPositions[i][d] = // Store this step's value in the selected entry of nextPositions[i].
                             positions[i][d] + // Include the indexed entry from the indexed entry from the particle coordinates as an additive contribution.
-                            r * parameters.FlightLength *
+                            r * parameters.FlightLength * // Add this contribution to the preceding terms.
                             (memories[followedCrow][d] - positions[i][d]); // Use this value as a factor in the product.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the selected case before the common continuation.
@@ -130,7 +130,7 @@ public sealed class CrowSearchOptimizer :
                 nextObjectives[i] = context.Evaluate(nextPositions[i], state); // Store this step's value in the selected entry of nextObjectives.
                 RequireFinite(nextObjectives[i]);
 
-                if (problem.Sense.IsBetter(nextObjectives[i], memoryObjectives[i]))
+                if (problem.Sense.IsBetter(nextObjectives[i], memoryObjectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     Array.Copy(nextPositions[i], memories[i], dimension);
                     memoryObjectives[i] = nextObjectives[i]; // Store this step's value in the selected entry of memoryObjectives.
@@ -147,7 +147,7 @@ public sealed class CrowSearchOptimizer :
             double bestMemory = BestObjective(memoryObjectives, problem.Sense); // Keep the best memory available while comparing subsequent candidates.
             state = new CrowSearchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                CrowSearchPhase.CompletedIteration,
+                CrowSearchPhase.CompletedIteration, // Read the completed iteration value for CrowSearchState.
                 n, // Carry the computed n into CrowSearchState.
                 randomRelocations, // Carry the computed random relocations into CrowSearchState.
                 bestMemory); // Carry the computed best memory into CrowSearchState.
@@ -160,23 +160,23 @@ public sealed class CrowSearchOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumCrowSearchIterations",
-                "The configured CSA iteration limit was reached."),
+                "MaximumCrowSearchIterations", // Supply the literal text used by Stop on this path.
+                "The configured CSA iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] result = new double[count][];
-        for (int i = 0; i < count; i++) result[i] = new double[dimension];
+        for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestObjective.
         double best = values[0]; // Read the best solution retained so far from the relevant indexed position.
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], best)) best = values[i];
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], best)) best = values[i]; // Use the predicate's outcome to decide whether to enter the guarded work.
         return best; // Return the best solution retained so far to the caller.
     } // End BestObjective after resolving its result or failure path.
 

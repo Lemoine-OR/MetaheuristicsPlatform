@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation;
+namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the MetaheuristicsPlatform.Evaluation namespace.
 
 /// <summary>Computes the objective/fitness of a decoded solution.</summary>
 /// <typeparam name="TSolution">Decoded problem representation accepted by the objective.</typeparam>

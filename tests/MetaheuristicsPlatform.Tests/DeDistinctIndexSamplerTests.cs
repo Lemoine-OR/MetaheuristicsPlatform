@@ -13,7 +13,7 @@ public sealed class DeDistinctIndexSamplerTests // Group the scenarios that exer
                 .Instance
                 .Create(12345UL);
 
-        for (int repeat = 0;
+        for (int repeat = 0; // Process the indexed range using repeat to select the current entry.
              repeat < 100; // Keep this pass within the range ending at 100.
              repeat++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the repeat index.

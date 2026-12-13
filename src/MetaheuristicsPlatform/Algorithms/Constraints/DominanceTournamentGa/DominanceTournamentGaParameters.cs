@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa namespace.
 
 /// <summary>Defines the settings passed to the Dominance Tournament Ga implementation.</summary>
 public sealed class DominanceTournamentGaParameters : IMetaheuristicParameters

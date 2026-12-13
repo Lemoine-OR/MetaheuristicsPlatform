@@ -11,7 +11,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "v0.25 VNS validation: missing '$Relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-    return [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
+    return [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8) # Return the stated value or end the helper on this control path.
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains([string]$Relative, [string[]]$Markers) { # Define a reusable check for required text in an input file.
@@ -24,7 +24,7 @@ function Require-Contains([string]$Relative, [string[]]$Markers) { # Define a re
 } # Return successfully once every required marker has been checked.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
-$versionText = [version]([string]$version.version)
+$versionText = [version]([string]$version.version) # Retain the version text for rendering or validation.
 if ($versionText -lt [version]"0.25.0") { # Check the repository version against the guard used by this validator.
     throw "v0.25 VNS validation: expected repository version 0.25.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
@@ -119,17 +119,17 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $futureTokens = @(
 
 ) # Finish collecting the inputs for the next operation.
-$neighborhoodFiles = Get-ChildItem `
-    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+$neighborhoodFiles = Get-ChildItem <# Collect the neighborhood files for the next processing step. #> `
+    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     -Filter "*.cs" -File # Limit the enumerated inputs to files matching this filter.
 
 foreach ($file in $neighborhoodFiles) { # Process the current file before advancing the input collection.
-    $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
-    foreach ($token in $futureTokens) {
+    $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8) # Retain the text for rendering or validation.
+    foreach ($token in $futureTokens) { # Handle each entry in the supplied collection before moving to the next one.
         if ($text.Contains($token)) { # Check that this source or generated artifact contains the required marker.
             throw "v0.25 VNS validation: future algorithm '$token' must not be preintroduced." # Report the missing marker so the affected input can be identified.
         } # Continue only after the expected content has been found.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 } # Complete the work for the current file before moving to the next item.
 
 Write-Host "Variable Neighborhood Search validation passed: VND + canonical basic VNS." -ForegroundColor Green # Emit the operation status to the runner log.

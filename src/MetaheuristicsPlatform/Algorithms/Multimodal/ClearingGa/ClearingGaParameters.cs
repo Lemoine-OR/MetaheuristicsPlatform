@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa namespace.
 
 /// <summary>Defines the settings passed to the Clearing Ga implementation.</summary>
 public sealed class ClearingGaParameters : IMetaheuristicParameters

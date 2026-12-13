@@ -11,7 +11,7 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
     { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
-            Id = "test",
+            Id = "test", // Set the id for later work on this path.
             Name = "Test Algorithm", // Set the constructed object's name before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
@@ -23,8 +23,8 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         var context = new OptimizationContext<double>(
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
             problem, // Pass the problem definition to OptimizationContext<double>.
-            new ImmutableSolutionCloner<double>(),
-            new MaxIterationsStoppingCriterion(2));
+            new ImmutableSolutionCloner<double>(), // Construct the value consumed as input 3 to OptimizationContext<double>.
+            new MaxIterationsStoppingCriterion(2)); // Construct the value consumed as input 4 to OptimizationContext<double>.
 
         Assert.Equal(TimeSpan.Zero, context.State.Elapsed); // Compare the observed result with the fixture's expectation.
         context.Start();
@@ -51,7 +51,7 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
     { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
-            Id = "evaluation-limit-test",
+            Id = "evaluation-limit-test", // Set the id for later work on this path.
             Name = "Evaluation limit test", // Set the constructed object's name before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
@@ -67,8 +67,8 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         context = new OptimizationContext<double>( // Update the context carrying run state and services for the current search step.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
             problem, // Pass the problem definition to OptimizationContext<double>.
-            new ImmutableSolutionCloner<double>(),
-            new MaxEvaluationsStoppingCriterion(1));
+            new ImmutableSolutionCloner<double>(), // Construct the value consumed as input 3 to OptimizationContext<double>.
+            new MaxEvaluationsStoppingCriterion(1)); // Construct the value consumed as input 4 to OptimizationContext<double>.
         context.Start();
 
         Assert.False(context.EvaluateStopping().ShouldStop); // Require the predicate for this rejection case to be false.
@@ -86,7 +86,7 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
             get
             { // Resolve the value exposed by this property.
                 OnSenseRead?.Invoke();
-                return OptimizationSense.Minimize;
+                return OptimizationSense.Minimize; // Expose the resulting minimize to the caller.
             } // Finish reading the property value.
         } // Close the access contract before the next type member.
 

@@ -40,7 +40,7 @@ foreach ($relative in @(
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Advanced ALNS validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs"
@@ -97,7 +97,7 @@ foreach ($doi in @(
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAdaptiveLargeNeighborhoodSearchTests.cs"
@@ -144,6 +144,6 @@ if (@($publicCatalog.algorithms |
     throw "Advanced ALNS validation: canonical v0.53 ALNS identity must remain unique." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Advanced ALNS validation passed: pair-coupled segmented roulette + alpha-UCB pair learning + Threshold/RTR acceptance composition; v0.54 public-algorithm floor preserved." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

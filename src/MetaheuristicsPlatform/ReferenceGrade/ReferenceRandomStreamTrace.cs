@@ -1,8 +1,8 @@
-using System.Buffers.Binary;
-using System.Security.Cryptography;
-using System.Text;
+using System.Buffers.Binary; // Bring the System.Buffers.Binary contracts into scope for this file.
+using System.Security.Cryptography; // Bring the System.Security.Cryptography contracts into scope for this file.
+using System.Text; // Bring the System.Text contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.ReferenceGrade;
+namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in the MetaheuristicsPlatform.ReferenceGrade namespace.
 
 /// <summary>Records how one named random stream was identified and seeded.</summary>
 /// <param name="StreamName">Name used to identify the random substream.</param>
@@ -22,7 +22,7 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
     /// <param name="masterSeed">Seed from which the named random streams are derived.</param>
     public ReferenceRandomStreamTrace(ulong masterSeed) // Initializes the component with the supplied settings.
     { // Establish the initial state of ReferenceRandomStreamTrace.
-        MasterSeed = masterSeed;
+        MasterSeed = masterSeed; // Set the master seed for later work on this path.
     } // Complete ReferenceRandomStreamTrace construction after its initialization steps.
 
     /// <summary>The root seed used to derive named random streams.</summary>

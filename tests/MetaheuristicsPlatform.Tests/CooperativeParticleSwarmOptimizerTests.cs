@@ -57,7 +57,7 @@ public sealed class CooperativePsoScientificTests // Group the scenarios that ex
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new( // Assemble the target-typed result using the ordered inputs below.
-            BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
+            BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), // Use the value computed by Uniform as argument 1.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 

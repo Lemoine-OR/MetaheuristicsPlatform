@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -140,7 +140,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.ShouldAccept( // Use the value computed by ShouldAccept as an input to False.
                 in worsening, // Pass worsening by read-only reference to ShouldAccept.
-                new FixedRandomSource()));
+                new FixedRandomSource())); // Construct the value consumed as input 2 to ShouldAccept.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -250,8 +250,8 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new IdentityMinimizationProblem(),
-                new ThresholdAcceptingParameters
+                new IdentityMinimizationProblem(), // Construct the value consumed as input 1 to Optimize.
+                new ThresholdAcceptingParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     InitialThreshold = 1.0, // Set the constructed object's initial threshold before using it.
                     MinimumThreshold = 0.0, // Set the constructed object's minimum threshold before using it.
@@ -259,7 +259,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                     StopAtMinimumThreshold = false // Set the constructed object's stop at minimum threshold before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(2),
+                new MaxEvaluationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -295,8 +295,8 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new IdentityMinimizationProblem(),
-                new ThresholdAcceptingParameters
+                new IdentityMinimizationProblem(), // Construct the value consumed as input 1 to Optimize.
+                new ThresholdAcceptingParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     InitialThreshold = 1.0, // Set the constructed object's initial threshold before using it.
                     MinimumThreshold = 0.0, // Set the constructed object's minimum threshold before using it.
@@ -352,7 +352,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1016/0021-9991(90)90201-B");
+                "10.1016/0021-9991(90)90201-B"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -404,7 +404,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         public ConstantInitialSolutionGenerator(
             int value) // Receive the value through the int contract.
         { // Establish the initial state of ConstantInitialSolutionGenerator.
-            _value = value;
+            _value = value; // Set the value for later work on this path.
         } // Complete ConstantInitialSolutionGenerator construction after its initialization steps.
 
         public int Create(
@@ -421,7 +421,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         public ConstantMoveNeighborhood(
             int move) // Receive the move through the int contract.
         { // Establish the initial state of ConstantMoveNeighborhood.
-            _move = move;
+            _move = move; // Set the move for later work on this path.
         } // Complete ConstantMoveNeighborhood construction after its initialization steps.
 
         public bool TrySampleMove(
@@ -429,7 +429,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             out int move) // Return the move through this output parameter.
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            move =
+            move = // Set the move for later work on this path.
                 _move;
 
             return true; // Report that the attempted operation succeeded.

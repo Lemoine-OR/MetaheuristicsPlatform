@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path =
+    $path = # Resolve the path for the file operation that follows.
         Join-Path $Root $Relative # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
@@ -27,7 +27,7 @@ if ([version][string]$version.version -lt [version]"0.57.0") { # Check the repos
     throw "Global-best Harmony Search validation requires repository version 0.57.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$requiredFiles =
+$requiredFiles = # Collect the required files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchOptimizer.cs",
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchParameters.cs",
@@ -37,11 +37,11 @@ $requiredFiles =
         "docs\pages\algorithms\global-best-harmony-search-omran-mahdavi-2008.md"
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($relative in $requiredFiles) {
+foreach ($relative in $requiredFiles) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) { # Check that the required path exists before accessing it.
         throw "Global-best Harmony Search validation: required file missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchOptimizer.cs"
@@ -96,7 +96,7 @@ foreach ($testMarker in @(
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Global-best Harmony Search validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -120,7 +120,7 @@ foreach ($identity in @(
     if ($matches.Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Global-best Harmony Search validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $ghs =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -176,6 +176,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Global-best Harmony Search validation passed: Omran-Mahdavi 2008 dynamic PAR + bandwidth-free cross-coordinate pitch preserved; SGHS remains a separate catalog identity." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

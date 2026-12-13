@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Delegates;
+namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Delegates namespace.
 
 /// <summary>Adapts a caller&apos;s improvement operation to the evaluation pipeline.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -14,7 +14,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
     public DelegateSolutionImprover( // Compatibility constructor for mutable reference-type solutions.
         SolutionMutationDelegate<TSolution> improve) // Receive the improve through the SolutionMutationDelegate<TSolution> contract.
     { // Establish the initial state of DelegateSolutionImprover.
-        ArgumentNullException.ThrowIfNull(improve);
+        ArgumentNullException.ThrowIfNull(improve); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (typeof(TSolution).IsValueType) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -24,7 +24,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
                 nameof(improve)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        _byValueImprove = improve;
+        _byValueImprove = improve; // Set the by value improve for later work on this path.
     } // Complete DelegateSolutionImprover construction after its initialization steps.
 
     /// <summary>
@@ -33,8 +33,8 @@ public sealed class DelegateSolutionImprover<TSolution> :
     public DelegateSolutionImprover( // Preferred constructor. Correct for both reference and value types.
         RefSolutionMutationDelegate<TSolution> improve) // Receive the improve through the RefSolutionMutationDelegate<TSolution> contract.
     { // Establish the initial state of DelegateSolutionImprover.
-        _byRefImprove =
-            improve ??
+        _byRefImprove = // Set the by ref improve for later work on this path.
+            improve ?? // Compute the next by ref improve from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(improve)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateSolutionImprover construction after its initialization steps.

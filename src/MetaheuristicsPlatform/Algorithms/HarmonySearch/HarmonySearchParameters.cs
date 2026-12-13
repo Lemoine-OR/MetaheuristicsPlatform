@@ -39,7 +39,7 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                MaximumImprovisations,
+                MaximumImprovisations, // Supply MaximumImprovisations as input 2 to ArgumentOutOfRangeException.
                 "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
@@ -56,7 +56,7 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidth), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                PitchAdjustmentBandwidth,
+                PitchAdjustmentBandwidth, // Supply PitchAdjustmentBandwidth as input 2 to ArgumentOutOfRangeException.
                 "Pitch-adjustment bandwidth must be finite and non-negative."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
@@ -70,8 +70,8 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                parameterName,
-                value,
+                parameterName, // Supply parameterName as input 1 to ArgumentOutOfRangeException.
+                value, // Supply value as input 2 to ArgumentOutOfRangeException.
                 "Probability parameters must be finite and in [0,1]."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.

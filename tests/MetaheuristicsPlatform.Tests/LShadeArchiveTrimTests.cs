@@ -18,7 +18,7 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
                 .Instance
                 .Create(123UL);
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < 10; // Keep this pass within the range ending at 10.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -30,7 +30,7 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
                 }; // Complete the ordered fixture data before the next operation.
 
             archive.Add(
-                vector,
+                vector, // Supply vector as input 1 to Add.
                 random); // Pass the caller's random stream to Add.
         } // Finish the current indexed update before advancing i.
 

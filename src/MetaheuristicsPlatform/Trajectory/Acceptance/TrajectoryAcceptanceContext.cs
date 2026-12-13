@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Trajectory.Acceptance;
+namespace MetaheuristicsPlatform.Trajectory.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Trajectory.Acceptance namespace.
 
 /// <summary>Supplies the objective values and iteration used to decide trajectory acceptance.</summary>
 /// <param name="Sense">Direction used to compare objective values.</param>
@@ -18,7 +18,7 @@ public readonly record struct TrajectoryAcceptanceContext(
     /// <summary>Classification of the candidate objective relative to the current objective.</summary>
     public TrajectoryTransitionQuality Quality =>
         TrajectoryObjectiveComparison.Classify(
-            Sense,
-            CandidateObjective,
-            CurrentObjective);
+            Sense, // Supply Sense as input 1 to Classify.
+            CandidateObjective, // Supply CandidateObjective as input 2 to Classify.
+            CurrentObjective); // Supply CurrentObjective as input 3 to Classify.
 } // End the scope of the members that make up TrajectoryAcceptanceContext.

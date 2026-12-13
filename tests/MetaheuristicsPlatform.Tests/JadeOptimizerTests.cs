@@ -63,8 +63,8 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(true)]
-    [InlineData(false)]
+    [InlineData(true)] // Supply one fixed input case to the parameterized test.
+    [InlineData(false)] // Supply one fixed input case to the parameterized test.
     public void OptionalArchiveModesRunAndImproveInitialPopulation(
         bool useArchive) // Receive the use archive through the bool contract.
     { // Set up the input and exercise the contract under test.
@@ -81,10 +81,10 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                 seed); // Pass the seed controlling the stochastic sequence to ComputeInitialBest.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            new JadeOptimizer()
+            new JadeOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     problem, // Supply the objective, search space, and optimization sense for this run.
-                    new JadeParameters
+                    new JadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = populationSize, // Fix the initial population size for this scenario.
                         UseExternalArchive = useArchive, // Set the constructed object's use external archive before using it.
@@ -102,7 +102,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                             } // Finish setting the selected fields before passing the constructed object onward.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxIterationsStoppingCriterion(50),
+                    new MaxIterationsStoppingCriterion(50), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = seed, // Fix the random stream for repeatable execution of this fixture.
@@ -122,7 +122,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     public void DescriptorContainsCanonicalReferenceAndAdaptiveMemoryMechanisms()
     { // Set up the input and exercise the contract under test.
         var descriptor =
-            new JadeOptimizer()
+            new JadeOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -131,17 +131,17 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
-                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive));
+                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive)); // Read the adaptive value for HasFlag.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
-                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased));
+                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased)); // Read the memory based value for HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1109/TEVC.2009.2014613");
+                "10.1109/TEVC.2009.2014613"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
@@ -153,7 +153,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
         return new JadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
-                new JadeParameters
+                new JadeParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 64, // Fix the initial population size for this scenario.
                     UseExternalArchive = useArchive, // Set the constructed object's use external archive before using it.
@@ -171,7 +171,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxIterationsStoppingCriterion(30),
+                new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
@@ -189,14 +189,14 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
             new MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams.
                 seed, // Pass the seed controlling the stochastic sequence to MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams.
-                Xoshiro256StarStarRandomSourceFactory.Instance);
+                Xoshiro256StarStarRandomSourceFactory.Instance); // Read the instance value for MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams.
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[ // Allocate the array that will hold the candidate solution.
                 problem.SearchSpace.Dimension];
 
         double best = // Keep the best available while comparing subsequent candidates.
-            double.PositiveInfinity;
+            double.PositiveInfinity; // Read the current positive infinity into the local best.
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize; // Keep this pass within the range ending at populationSize.
@@ -231,7 +231,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                for (int i = 0;
+                for (int i = 0; // Process the indexed range using i to select the current entry.
                      i < position.Length; // Keep this pass within the range ending at position.Length.
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.

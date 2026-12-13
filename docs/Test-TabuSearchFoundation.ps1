@@ -18,17 +18,17 @@ $required = @(
     "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs"
 ) # Finish collecting the inputs for the next operation.
 
-foreach ($relative in $required) {
+foreach ($relative in $required) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Tabu Search foundation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $version = # Read the repository version associated with the documentation.
     Get-Content (Join-Path $Root "version.json") -Raw | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$versionText = [string]$version.version
+$versionText = [string]$version.version # Retain the version text for rendering or validation.
 $versionMatch =
     [System.Text.RegularExpressions.Regex]::Match(
         $versionText,
@@ -56,7 +56,7 @@ $optimizer =
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchOptimizer.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
 
-$optimizerMarkers = @(
+$optimizerMarkers = @( # Collect the optimizer markers for the next processing step.
     "IEnumeratedNeighborhood",
     "IReversibleMoveOperator",
     "IMoveObjectiveDeltaEvaluator",
@@ -79,7 +79,7 @@ if ([System.Text.RegularExpressions.Regex]::IsMatch(
     throw "Tabu Search foundation: a static lambda used as the right operand of ?? must be parenthesized." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$context =
+$context = # Retain the context for rendering or validation.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Core\OptimizationContext.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
@@ -150,7 +150,7 @@ if ($memory.Contains("Queue<ExpirationEntry>")) { # Check that this source or ge
     throw "Tabu Search foundation: FIFO expiration queue is invalid for varying tenure." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$familyPage =
+$familyPage = # Retain the family page for rendering or validation.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "docs\pages\families\trajectory-based-methods.md" # Resolve the child location relative to the selected base path.
     ) -Raw
@@ -198,7 +198,7 @@ if ($page.Contains('\\f$')) { # Check that this source or generated artifact con
     throw "Tabu Search foundation: Doxygen inline math delimiter contains a doubled backslash." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$foundationTestsPath =
+$foundationTestsPath = # Resolve the foundation tests path for the file operation that follows.
     Join-Path $Root "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs" # Resolve the child location relative to the selected base path.
 
 $foundationTests =

@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaII;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaII namespace.
 
 /// <summary>Implements NSGA-II for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class NsgaIIOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.NsgaII,
+            Id = MetaheuristicAlgorithmIds.NsgaII, // Set the id for later work on this path.
             Name = "NSGA-II", // Set the constructed object's name before using it.
             Acronym = "NSGA-II", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -101,10 +101,10 @@ public sealed class NsgaIIOptimizer :
                         parameters.CrossoverDistributionIndex); // Use the configured crossover distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.MutationDistributionIndex); // Use the configured mutation distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
@@ -112,7 +112,7 @@ public sealed class NsgaIIOptimizer :
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
@@ -125,8 +125,8 @@ public sealed class NsgaIIOptimizer :
             combined.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             population = // Update the parent population for the current search step.
-                MultiobjectiveToolkit.NsgaEnvironmentalSelection(
-                    combined,
+                MultiobjectiveToolkit.NsgaEnvironmentalSelection( // Use the result of NsgaEnvironmentalSelection to refresh the population.
+                    combined, // Supply combined as input 1 to NsgaEnvironmentalSelection.
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
         } // Finish the current indexed update before advancing generation.

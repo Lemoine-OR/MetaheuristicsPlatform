@@ -13,7 +13,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     public void DescriptorUsesStableIdAndEvolutionaryClassification()
     { // Set up the input and exercise the contract under test.
         GenerationalGeneticAlgorithmOptimizer<int> optimizer =
-            CreateIntOptimizer();
+            CreateIntOptimizer(); // Use the result of CreateIntOptimizer as the optimizer for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             MetaheuristicAlgorithmIds.GeneticAlgorithm, // Supply the expected value from the fixture's contract.
@@ -37,7 +37,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1007/978-3-662-05094-1_3");
+                "10.1007/978-3-662-05094-1_3"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -99,7 +99,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 population, // Use the parent population when determining the next selection.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                new SequenceRandomSource(0, 1));
+                new SequenceRandomSource(0, 1)); // Construct the value consumed as input 3 to SelectParent.
 
         Assert.Equal(1, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
@@ -122,7 +122,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 population, // Use the parent population when determining the next selection.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
-                new SequenceRandomSource(0, 1));
+                new SequenceRandomSource(0, 1)); // Construct the value consumed as input 3 to SelectParent.
 
         Assert.Equal(0, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
@@ -135,18 +135,18 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 5, 3, 8, 1, 7); // Supply this fixed value at argument 1 of CountingInitializer.
 
         GenerationalGeneticAlgorithmOptimizer<int> optimizer =
-            CreateIntOptimizer(initializer);
+            CreateIntOptimizer(initializer); // Use the result of CreateIntOptimizer as the optimizer for subsequent work.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new LinearProblem(OptimizationSense.Minimize),
-                new GeneticAlgorithmParameters
+                new LinearProblem(OptimizationSense.Minimize), // Construct the value consumed as input 1 to Optimize.
+                new GeneticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 5, // Fix the initial population size for this scenario.
                     MaximumGenerations = 10 // Bound the number of generations used by this verification workload.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(3),
+                new MaxEvaluationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(3L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
@@ -160,11 +160,11 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         GenerationalGeneticAlgorithmOptimizer<int> optimizer =
             CreateIntOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new CountingInitializer(0, 1, 2, 3));
+                new CountingInitializer(0, 1, 2, 3)); // Construct the value consumed as input 1 to CreateIntOptimizer.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             RunOneGeneration( // Compute result from the inputs supplied in the following call.
-                optimizer,
+                optimizer, // Supply optimizer as input 1 to RunOneGeneration.
                 populationSize: 4, // Set the population size input explicitly for RunOneGeneration.
                 eliteCount: 0); // Set the elite count input explicitly for RunOneGeneration.
 
@@ -177,11 +177,11 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         GenerationalGeneticAlgorithmOptimizer<int> optimizer =
             CreateIntOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new CountingInitializer(0, 1, 2, 3));
+                new CountingInitializer(0, 1, 2, 3)); // Construct the value consumed as input 1 to CreateIntOptimizer.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             RunOneGeneration( // Compute result from the inputs supplied in the following call.
-                optimizer,
+                optimizer, // Supply optimizer as input 1 to RunOneGeneration.
                 populationSize: 4, // Set the population size input explicitly for RunOneGeneration.
                 eliteCount: 1); // Set the elite count input explicitly for RunOneGeneration.
 
@@ -194,11 +194,11 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         GenerationalGeneticAlgorithmOptimizer<int> optimizer =
             CreateIntOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new CountingInitializer(0, 1, 2, 3, 4));
+                new CountingInitializer(0, 1, 2, 3, 4)); // Construct the value consumed as input 1 to CreateIntOptimizer.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             RunOneGeneration( // Compute result from the inputs supplied in the following call.
-                optimizer,
+                optimizer, // Supply optimizer as input 1 to RunOneGeneration.
                 populationSize: 5, // Set the population size input explicitly for RunOneGeneration.
                 eliteCount: 0); // Set the elite count input explicitly for RunOneGeneration.
 
@@ -211,15 +211,15 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new CountingInitializer(0, 1, 2, 3),
-                new FixedParentSelection(),
-                new ThrowingCrossover(),
-                new NoOpMutation());
+                new CountingInitializer(0, 1, 2, 3), // Construct the value consumed as input 1 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new FixedParentSelection(), // Construct the value consumed as input 2 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new ThrowingCrossover(), // Construct the value consumed as input 3 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new NoOpMutation()); // Construct the value consumed as input 4 to GenerationalGeneticAlgorithmOptimizer<int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new LinearProblem(OptimizationSense.Minimize),
-                new GeneticAlgorithmParameters
+                new LinearProblem(OptimizationSense.Minimize), // Construct the value consumed as input 1 to Optimize.
+                new GeneticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
                     MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
@@ -227,7 +227,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                     MutationProbability = 0.0 // Set the constructed object's mutation probability before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxIterationsStoppingCriterion(1),
+                new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(8L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
@@ -238,15 +238,15 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new CountingInitializer(0, 1, 2, 3),
-                new FixedParentSelection(),
-                new CountingCrossover(),
-                new ThrowingMutation());
+                new CountingInitializer(0, 1, 2, 3), // Construct the value consumed as input 1 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new FixedParentSelection(), // Construct the value consumed as input 2 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new CountingCrossover(), // Construct the value consumed as input 3 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new ThrowingMutation()); // Construct the value consumed as input 4 to GenerationalGeneticAlgorithmOptimizer<int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new LinearProblem(OptimizationSense.Minimize),
-                new GeneticAlgorithmParameters
+                new LinearProblem(OptimizationSense.Minimize), // Construct the value consumed as input 1 to Optimize.
+                new GeneticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
                     MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
@@ -254,7 +254,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                     MutationProbability = 0.0 // Set the constructed object's mutation probability before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxIterationsStoppingCriterion(1),
+                new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(8L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
@@ -268,22 +268,22 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
 
         var mutation =
             new CountingMutation( // Construct the value used for mutation before invoking its consumers.
-                static value => value - 1);
+                static value => value - 1); // Provide the callback that supplies this argument's behavior when invoked.
 
         var selection =
             new FixedParentSelection(); // Construct the value used for selection before invoking its consumers.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new CountingInitializer(0, 1, 2, 3),
-                selection,
-                crossover,
-                mutation);
+                new CountingInitializer(0, 1, 2, 3), // Construct the value consumed as input 1 to GenerationalGeneticAlgorithmOptimizer<int>.
+                selection, // Supply selection as input 2 to GenerationalGeneticAlgorithmOptimizer<int>.
+                crossover, // Supply crossover as input 3 to GenerationalGeneticAlgorithmOptimizer<int>.
+                mutation); // Supply mutation as input 4 to GenerationalGeneticAlgorithmOptimizer<int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new LinearProblem(OptimizationSense.Minimize),
-                new GeneticAlgorithmParameters
+                new LinearProblem(OptimizationSense.Minimize), // Construct the value consumed as input 1 to Optimize.
+                new GeneticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
                     MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
@@ -291,7 +291,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                     MutationProbability = 1.0 // Set the constructed object's mutation probability before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxIterationsStoppingCriterion(1),
+                new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(4, selection.Calls); // Compare the observed result with the fixture's expectation.
@@ -304,10 +304,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<int> first =
-            RunSeeded(seed: 123456789UL);
+            RunSeeded(seed: 123456789UL); // Use the result of RunSeeded as the first for subsequent work.
 
         OptimizationResult<int> second =
-            RunSeeded(seed: 123456789UL);
+            RunSeeded(seed: 123456789UL); // Use the result of RunSeeded as the second for subsequent work.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
@@ -333,22 +333,22 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int[]>( // Construct the value used for optimizer before invoking its consumers.
-                initializer,
-                selection,
-                crossover,
-                new NoOpArrayMutation());
+                initializer, // Supply initializer as input 1 to GenerationalGeneticAlgorithmOptimizer<int[]>.
+                selection, // Supply selection as input 2 to GenerationalGeneticAlgorithmOptimizer<int[]>.
+                crossover, // Supply crossover as input 3 to GenerationalGeneticAlgorithmOptimizer<int[]>.
+                new NoOpArrayMutation()); // Construct the value consumed as input 4 to GenerationalGeneticAlgorithmOptimizer<int[]>.
 
         _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
-            new ArrayLinearProblem(),
-            new GeneticAlgorithmParameters
+            new ArrayLinearProblem(), // Construct the value consumed as input 1 to Optimize.
+            new GeneticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 4, // Fix the initial population size for this scenario.
                 MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
                 CrossoverProbability = 1.0, // Set the constructed object's crossover probability before using it.
                 MutationProbability = 0.0 // Set the constructed object's mutation probability before using it.
             }, // Keep the completed fixture settings together as one input.
-            new ArraySolutionCloner<int>(),
-            new MaxIterationsStoppingCriterion(1),
+            new ArraySolutionCloner<int>(), // Construct the value consumed as input 3 to Optimize.
+            new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         int[] observedParents =
@@ -364,11 +364,11 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     public void StableIdSupportsTypedFactoryRegistration()
     { // Set up the input and exercise the contract under test.
         GenerationalGeneticAlgorithmOptimizer<int> optimizer =
-            CreateIntOptimizer();
+            CreateIntOptimizer(); // Use the result of CreateIntOptimizer as the optimizer for subsequent work.
 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.GeneticAlgorithm, // Use MetaheuristicAlgorithmIds's genetic algorithm as an input to Register.
-            () => optimizer,
+            () => optimizer, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
 
         GenerationalGeneticAlgorithmOptimizer<int> created =
@@ -384,8 +384,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int eliteCount) => // Use the caller's elite count to scope this operation.
         optimizer.Optimize( // Exercise the configured search through its usual entry point.
-            new LinearProblem(OptimizationSense.Minimize),
-            new GeneticAlgorithmParameters
+            new LinearProblem(OptimizationSense.Minimize), // Construct the value consumed as input 1 to Optimize.
+            new GeneticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = populationSize, // Fix the initial population size for this scenario.
                 MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
@@ -394,7 +394,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 EliteCount = eliteCount // Set the constructed object's elite count before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(1),
+            new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static OptimizationResult<int> RunSeeded(
@@ -402,14 +402,14 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new RandomInitializer(),
-                new TournamentGeneticParentSelectionMethod<int>(3),
-                new AveragingCrossover(),
-                new RandomStepMutation());
+                new RandomInitializer(), // Construct the value consumed as input 1 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new TournamentGeneticParentSelectionMethod<int>(3), // Construct the value consumed as input 2 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new AveragingCrossover(), // Construct the value consumed as input 3 to GenerationalGeneticAlgorithmOptimizer<int>.
+                new RandomStepMutation()); // Construct the value consumed as input 4 to GenerationalGeneticAlgorithmOptimizer<int>.
 
         return optimizer.Optimize( // Return the result of the operation configured by the following arguments.
-            new LinearProblem(OptimizationSense.Minimize),
-            new GeneticAlgorithmParameters
+            new LinearProblem(OptimizationSense.Minimize), // Construct the value consumed as input 1 to Optimize.
+            new GeneticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 6, // Fix the initial population size for this scenario.
                 MaximumGenerations = 3, // Bound the number of generations used by this verification workload.
@@ -418,7 +418,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 EliteCount = 1 // Set the constructed object's elite count before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(3),
+            new MaxIterationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = seed // Fix the random stream for repeatable execution of this fixture.
@@ -431,16 +431,16 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         new( // Assemble the target-typed result using the ordered inputs below.
             initializer ??
             new CountingInitializer(0, 1, 2, 3), // Supply the fallback when the preferred value is unavailable.
-            new FixedParentSelection(),
-            new CountingCrossover(),
-            new NoOpMutation());
+            new FixedParentSelection(), // Construct the value consumed as input 2 to the enclosing constructor.
+            new CountingCrossover(), // Construct the value consumed as input 3 to the enclosing constructor.
+            new NoOpMutation()); // Construct the value consumed as input 4 to the enclosing constructor.
 
     private sealed class LinearProblem :
         IOptimizationProblem<int>
     { // Keep scenario setup and checks for LinearProblem together.
         public LinearProblem(
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-            Sense = sense;
+            Sense = sense; // Set the sense for later work on this path.
 
         public OptimizationSense Sense { get; }
 
@@ -519,8 +519,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             Calls++;
 
             return new GeneticOffspringPair<int>( // Package this path's result using GeneticOffspringPair<int>.
-                firstParent,
-                secondParent);
+                firstParent, // Supply firstParent as input 1 to GeneticOffspringPair<int>.
+                secondParent); // Supply secondParent as input 2 to GeneticOffspringPair<int>.
         } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for CountingCrossover.
 
@@ -537,8 +537,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 (firstParent + secondParent) / 2;
 
             return new GeneticOffspringPair<int>( // Package this path's result using GeneticOffspringPair<int>.
-                midpoint,
-                firstParent + secondParent - midpoint);
+                midpoint, // Supply midpoint as input 1 to GeneticOffspringPair<int>.
+                firstParent + secondParent - midpoint); // Pass the difference of these values to GeneticOffspringPair<int>.
         } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for AveragingCrossover.
 
@@ -571,7 +571,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
 
         public CountingMutation(
             Func<int,int> mutation) => // Receive the mutation through the Func<int,int> contract.
-            _mutation = mutation;
+            _mutation = mutation; // Set the mutation for later work on this path.
 
         public int Calls { get; private set; }
 
@@ -582,7 +582,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         { // Prepare the local state needed to produce the result of Mutate.
             Calls++;
 
-            return _mutation(solution);
+            return _mutation(solution); // Return the result produced by _mutation directly to the caller.
         } // End Mutate after resolving its result or failure path.
     } // End the fixture scope for CountingMutation.
 
@@ -662,8 +662,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             ];
 
             return new GeneticOffspringPair<int[]>( // Package this path's result using GeneticOffspringPair<int[]>.
-                firstParent,
-                secondParent);
+                firstParent, // Supply firstParent as input 1 to GeneticOffspringPair<int[]>.
+                secondParent); // Supply secondParent as input 2 to GeneticOffspringPair<int[]>.
         } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for RecordingArrayCrossover.
 
@@ -719,7 +719,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
 
             _index++;
 
-            return Math.Abs(raw % exclusiveMax);
+            return Math.Abs(raw % exclusiveMax); // Return the result produced by Abs directly to the caller.
         } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32(
@@ -729,7 +729,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             if (exclusiveMax <= inclusiveMin) // Reject the invalid input or state before the remaining operation can use it.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
-            return inclusiveMin +
+            return inclusiveMin + // Return the computed value without retaining local intermediate state.
                 NextInt32(exclusiveMax - inclusiveMin); // Draw an integer from the current random source.
         } // End NextInt32 after resolving its result or failure path.
 

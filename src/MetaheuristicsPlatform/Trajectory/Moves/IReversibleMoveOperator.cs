@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Trajectory.Moves;
+namespace MetaheuristicsPlatform.Trajectory.Moves; // Keep the following types in the MetaheuristicsPlatform.Trajectory.Moves namespace.
 
 /// <summary>
 /// Move operator that can restore the exact pre-move solution without cloning it.

@@ -16,7 +16,7 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
 
     private ContinuousOptimizationProblem _problem = null!;
 
-    [Params("16x128", "32x64", "64x32", "128x16")]
+    [Params("16x128", "32x64", "64x32", "128x16")] // Measure separate cases for the supplied parameter values.
     public string Shape { get; set; } = null!;
 
     private int PopulationSize { get; set; }
@@ -27,17 +27,17 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
     public void Setup()
     { // Prepare reusable inputs outside the timed benchmark iterations.
         string[] parts =
-            Shape.Split('x');
+            Shape.Split('x'); // Use the result of Split as the parts for subsequent work.
 
         PopulationSize = // Replace the population size with the value returned by Parse.
-            int.Parse(
+            int.Parse( // Use the result of Parse to refresh the population size.
                 parts[0], // Pass the selected entry from parts to Parse.
-                System.Globalization.CultureInfo.InvariantCulture);
+                System.Globalization.CultureInfo.InvariantCulture); // Read the invariant culture value for Parse.
 
         Dimension = // Replace the dimension with the value returned by Parse.
-            int.Parse(
+            int.Parse( // Use the result of Parse to refresh the dimension.
                 parts[1], // Pass the selected entry from parts to Parse.
-                System.Globalization.CultureInfo.InvariantCulture);
+                System.Globalization.CultureInfo.InvariantCulture); // Read the invariant culture value for Parse.
 
         _problem = // Update the problem definition for the current search step.
             new ContinuousOptimizationProblem(
@@ -50,7 +50,7 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0;
+                    for (int i = 0; // Process the indexed range using i to select the current entry.
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
@@ -84,7 +84,7 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
         OptimizationResult<double[]> result =
             _optimizer.Optimize( // Compute result from the inputs supplied in the following call.
                 _problem, // Supply the objective, search space, and optimization sense for this run.
-                new DifferentialEvolutionParameters
+                new DifferentialEvolutionParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = // Fix the initial population size for this scenario.
                         PopulationSize,
@@ -110,7 +110,7 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxIterationsStoppingCriterion(30),
+                new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.

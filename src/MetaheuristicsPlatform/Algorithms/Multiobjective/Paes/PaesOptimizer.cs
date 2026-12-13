@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Paes;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Paes; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Paes namespace.
 /// <summary>Implements Pareto Archived Evolution Strategy for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
@@ -11,7 +11,7 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.Paes,
+        Id = MetaheuristicAlgorithmIds.Paes, // Set the id for later work on this path.
         Name = "Pareto Archived Evolution Strategy", // Set the constructed object's name before using it.
         Acronym = "PAES", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.

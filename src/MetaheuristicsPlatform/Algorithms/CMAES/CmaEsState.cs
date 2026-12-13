@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.CMAES;
+namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CMAES namespace.
 
 /// <summary>Observable state of one completed CMA-ES generation.</summary>
 public readonly record struct CmaEsState(

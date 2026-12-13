@@ -1,7 +1,7 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Random;
+namespace MetaheuristicsPlatform.Algorithms.DE.Random; // Keep the following types in the MetaheuristicsPlatform.Algorithms.DE.Random namespace.
 
 /// <summary>
 /// Deterministic target-owned random streams.
@@ -28,9 +28,9 @@ public sealed class DeTargetRandomStreams
                 nameof(populationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ArgumentNullException.ThrowIfNull(factory);
+        ArgumentNullException.ThrowIfNull(factory); // Apply the ThrowIfNull guard before using the current inputs.
 
-        _streams =
+        _streams = // Set the streams for later work on this path.
             new IRandomSource[
                 populationSize];
 
@@ -40,12 +40,12 @@ public sealed class DeTargetRandomStreams
         { // Process the current item selected by the target index.
             ulong streamSeed =
                 RandomStreamSeed.Derive( // Compute stream seed from the inputs supplied in the following call.
-                    rootSeed,
+                    rootSeed, // Supply rootSeed as input 1 to Derive.
                     0x4445000000000000UL + // Include this value in the accumulated sum.
                     (ulong)target); // Include this value in the accumulated sum.
 
             _streams[target] = // Store this step's value in the selected entry of _streams.
-                factory.Create(
+                factory.Create( // Compute the next selected buffer entry from the following expression.
                     streamSeed) ?? // Carry the computed stream seed into Create.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Random-source factory returned null."); // Supply this fixed value at argument 1 of InvalidOperationException.

@@ -23,7 +23,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1007/s10898-007-9149-x");
+                "10.1007/s10898-007-9149-x"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -32,7 +32,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new ArtificialBeeColonyParameters
+                new ArtificialBeeColonyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4, // Set the constructed object's food source count before using it.
                     MaximumCycles = 1, // Set the constructed object's maximum cycles before using it.
@@ -57,14 +57,14 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new ArtificialBeeColonyParameters
+                new ArtificialBeeColonyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4, // Set the constructed object's food source count before using it.
                     MaximumCycles = 100, // Set the constructed object's maximum cycles before using it.
                     AbandonmentLimit = 1000 // Set the constructed object's abandonment limit before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(5),
+                new MaxEvaluationsStoppingCriterion(5), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -82,7 +82,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(2), // Use the value computed by CreateConstantProblem as an input to Optimize.
-                new ArtificialBeeColonyParameters
+                new ArtificialBeeColonyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4, // Set the constructed object's food source count before using it.
                     MaximumCycles = 1, // Set the constructed object's maximum cycles before using it.
@@ -124,13 +124,13 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
                 MetaheuristicAlgorithmIds.ArtificialBeeColony); // Use MetaheuristicAlgorithmIds's artificial bee colony as an input to Create.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
-            optimizer);
+            optimizer); // Supply optimizer as input 1 to NotNull.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new ArtificialBeeColonyParameters
+            new ArtificialBeeColonyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 FoodSourceCount = 8, // Set the constructed object's food source count before using it.
                 MaximumCycles = 6, // Set the constructed object's maximum cycles before using it.
@@ -160,7 +160,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static _ => 1.0);
+            static _ => 1.0); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
@@ -187,6 +187,6 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
-                Name);
+                Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for ArtificialBeeColonyTests.

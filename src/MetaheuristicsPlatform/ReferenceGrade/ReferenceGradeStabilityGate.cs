@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.ReferenceGrade;
+namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in the MetaheuristicsPlatform.ReferenceGrade namespace.
 
 /// <summary>Groups the records required by the reference-grade stability gate.</summary>
 /// <param name="Provenance">Scientific provenance supplied to the gate.</param>
@@ -39,14 +39,14 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
     public static ReferenceGradeGateReport Evaluate( // Checks the supplied evidence against the reference-grade stability rules.
         ReferenceGradeGateInput input) // The evidence and criteria evaluated by the gate.
     { // Keep the evaluation state and temporary results scoped to this call.
-        ArgumentNullException.ThrowIfNull(input);
-        ArgumentNullException.ThrowIfNull(input.Provenance);
-        ArgumentNullException.ThrowIfNull(input.Reproducibility);
-        ArgumentNullException.ThrowIfNull(input.ParameterSchemas);
-        ArgumentNullException.ThrowIfNull(input.BenchmarkProtocol);
-        ArgumentNullException.ThrowIfNull(input.Composition);
-        ArgumentNullException.ThrowIfNull(input.RandomTrace);
-        ArgumentNullException.ThrowIfNull(input.References);
+        ArgumentNullException.ThrowIfNull(input); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(input.Provenance); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(input.Reproducibility); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(input.ParameterSchemas); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(input.BenchmarkProtocol); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(input.Composition); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(input.RandomTrace); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(input.References); // Apply the ThrowIfNull guard before using the current inputs.
 
         input.Provenance.Validate();
         input.Reproducibility.Validate();
@@ -80,9 +80,9 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
 
         return new ReferenceGradeGateReport( // Package this path's result using ReferenceGradeGateReport.
             true, // Supply this fixed value at argument 1 of ReferenceGradeGateReport.
-            checks,
-            provenance,
-            reproducibility,
-            references);
+            checks, // Supply checks as input 2 to ReferenceGradeGateReport.
+            provenance, // Supply provenance as input 3 to ReferenceGradeGateReport.
+            reproducibility, // Supply reproducibility as input 4 to ReferenceGradeGateReport.
+            references); // Supply references as input 5 to ReferenceGradeGateReport.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up ReferenceGradeStabilityGate.

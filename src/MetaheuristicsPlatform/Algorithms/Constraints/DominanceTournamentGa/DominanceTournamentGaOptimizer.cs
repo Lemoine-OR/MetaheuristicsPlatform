@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Constraints; // Use the constraint evaluation contr
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa namespace.
 
 /// <summary>Implements Dominance-Based Tournament Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
@@ -13,7 +13,7 @@ public sealed class DominanceTournamentGaOptimizer : IConstrainedOptimizer<Domin
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.DominanceTournamentGa, Name = "Dominance-Based Tournament Genetic Algorithm", Acronym = "DBT-GA",
+        Id = MetaheuristicAlgorithmIds.DominanceTournamentGa, Name = "Dominance-Based Tournament Genetic Algorithm", Acronym = "DBT-GA", // Set the id for later work on this path.
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary, // Set the constructed object's solution model before using it.
         Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true, // Set the constructed object's mechanisms before using it.
         References = new[] { DominanceTournamentGaOptimizerReferences.Primary } // Set the constructed object's references before using it.
@@ -26,7 +26,7 @@ public sealed class DominanceTournamentGaOptimizer : IConstrainedOptimizer<Domin
 /// <returns>The recorded optimization outcome.</returns>
 public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, DominanceTournamentGaParameters parameters, OptimizationOptions? options=null, CancellationToken cancellationToken=default) // Runs this optimizer for the supplied problem and algorithm configuration.
 { // Enter the optimization pipeline for the supplied problem and controls.
-    ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);parameters.Validate();
+    ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);parameters.Validate(); // Apply the ThrowIfNull guard before using the current inputs.
     IRandomSource random=ConstraintToolkit.CreateRandom(options,out ulong seed);int evaluations=0; // Compute the caller's random stream once for the operations that follow.
     List<ConstrainedCandidate> population=ConstraintToolkit.Initialize(problem,parameters.PopulationSize,random,ref evaluations); // Compute the parent population once for the operations that follow.
     double mutationProbability=parameters.MutationProbability<0.0?1.0/problem.SearchSpace.Dimension:parameters.MutationProbability;

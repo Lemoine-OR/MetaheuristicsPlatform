@@ -10,7 +10,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     public void SingleSolutionSearch_UsesCommonContext()
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
-            "single-probe",
+            "single-probe", // Supply the fixture text expected by Descriptor.
             MetaheuristicSolutionModel.SingleSolution, // Use MetaheuristicSolutionModel's single solution as an input to Descriptor.
             MetaheuristicFamily.TrajectoryBased, // Use MetaheuristicFamily's trajectory based as an input to Descriptor.
             MetaheuristicMechanism.Trajectory); // Use MetaheuristicMechanism's trajectory as an input to Descriptor.
@@ -42,7 +42,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     public void PopulationBasedSearch_UsesSameCommonContext()
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
-            "population-probe",
+            "population-probe", // Supply the fixture text expected by Descriptor.
             MetaheuristicSolutionModel.Population, // Use MetaheuristicSolutionModel's population as an input to Descriptor.
             MetaheuristicFamily.Evolutionary, // Use MetaheuristicFamily's evolutionary as an input to Descriptor.
             MetaheuristicMechanism.EvolutionaryOperators); // Use MetaheuristicMechanism's evolutionary operators as an input to Descriptor.
@@ -80,7 +80,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     public void NeighborhoodBasedSearch_UsesSameCommonContext()
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
-            "neighborhood-probe",
+            "neighborhood-probe", // Supply the fixture text expected by Descriptor.
             MetaheuristicSolutionModel.SingleSolution, // Use MetaheuristicSolutionModel's single solution as an input to Descriptor.
             MetaheuristicFamily.LocalSearch | MetaheuristicFamily.TrajectoryBased,
             MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory);
@@ -91,7 +91,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         double current = 10.0;
         context.Evaluate(current);
 
-        for (int iteration = 0; iteration < 3; iteration++)
+        for (int iteration = 0; iteration < 3; iteration++) // Process the indexed range using iteration to select the current entry.
         { // Process the current item selected by the iteration index.
             double left = current - 1.0;
             double right = current + 1.0;
@@ -114,10 +114,10 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     private static OptimizationContext<double> NewContext(MetaheuristicDescriptor descriptor) =>
         new( // Assemble the target-typed result using the ordered inputs below.
             descriptor, // Initialize the constructed value using the implementation descriptor.
-            new ScalarProblem(),
-            new ImmutableSolutionCloner<double>(),
-            new MaxIterationsStoppingCriterion(3),
-            new OptimizationOptions { Seed = 1UL });
+            new ScalarProblem(), // Construct the value consumed as input 2 to the enclosing constructor.
+            new ImmutableSolutionCloner<double>(), // Construct the value consumed as input 3 to the enclosing constructor.
+            new MaxIterationsStoppingCriterion(3), // Construct the value consumed as input 4 to the enclosing constructor.
+            new OptimizationOptions { Seed = 1UL }); // Construct the value consumed as input 5 to the enclosing constructor.
 
     private static MetaheuristicDescriptor Descriptor(
         string id,
@@ -126,7 +126,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         MetaheuristicMechanism mechanism) => // Receive the mechanism through the MetaheuristicMechanism contract.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = id,
+            Id = id, // Set the id for later work on this path.
             Name = id, // Set the constructed object's name before using it.
             SolutionModel = solutionModel, // Set the constructed object's solution model before using it.
             Families = family, // Set the constructed object's families before using it.

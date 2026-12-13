@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>Parameters for Reactive GRASP following Prais and Ribeiro.</summary>
 public sealed class ReactiveGraspParameters : IMetaheuristicParameters
@@ -22,7 +22,7 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     { // Keep the property's read and write policies with its declaration.
         get => _alphaValues;
         set => _alphaValues =
-            value ?? throw new ArgumentNullException(nameof(value));
+            value ?? throw new ArgumentNullException(nameof(value)); // Compute the next alpha values from the following expression.
     } // Close the access contract before the next type member.
 
     /// <summary>
@@ -60,7 +60,7 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
                     "Every Reactive GRASP alpha value must be finite and lie in [0,1]."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
             } // Keep the validation failure inside the guard condition.
 
-            for (int j = 0; j < i; j++)
+            for (int j = 0; j < i; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 if (_alphaValues[j].Equals(alpha)) // Reject the invalid input or state before the remaining operation can use it.
                 { // Stop at the input or state boundary when the preceding guard fails.

@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Constraints; // Use the constraint evaluation contr
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling namespace.
 
 /// <summary>Implements Ensemble of Constraint Handling Techniques for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
@@ -13,7 +13,7 @@ public sealed class EnsembleConstraintHandlingOptimizer : IConstrainedOptimizer<
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.EnsembleConstraintHandling, Name = "Ensemble of Constraint Handling Techniques", Acronym = "ECHT",
+        Id = MetaheuristicAlgorithmIds.EnsembleConstraintHandling, Name = "Ensemble of Constraint Handling Techniques", Acronym = "ECHT", // Set the id for later work on this path.
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary, // Set the constructed object's solution model before using it.
         Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true, // Set the constructed object's mechanisms before using it.
         References = new[] { EnsembleConstraintHandlingOptimizerReferences.Primary } // Set the constructed object's references before using it.

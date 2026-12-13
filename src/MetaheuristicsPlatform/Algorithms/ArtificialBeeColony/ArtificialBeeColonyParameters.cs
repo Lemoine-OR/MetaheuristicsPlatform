@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
+namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ArtificialBeeColony namespace.
 
 /// <summary>Parameters of the canonical continuous Artificial Bee Colony algorithm.</summary>
 public sealed class ArtificialBeeColonyParameters : IMetaheuristicParameters

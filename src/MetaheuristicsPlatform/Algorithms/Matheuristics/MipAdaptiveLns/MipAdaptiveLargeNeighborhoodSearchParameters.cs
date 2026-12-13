@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns namespace.
 
 /// <summary>Defines the settings passed to the Mip Adaptive Large Neighborhood Search implementation.</summary>
 public sealed class MipAdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters

@@ -22,13 +22,13 @@ public readonly struct TabuTenureContext
         long tabuRejections, // Number of proposals rejected by tabu memory.
         long aspirationOverrides) // Number of tabu restrictions overridden by aspiration.
     { // Establish the initial state of TabuTenureContext.
-        Iteration = iteration;
-        PreviousObjective = previousObjective;
-        SelectedObjective = selectedObjective;
-        BestObjective = bestObjective;
-        MovesExamined = movesExamined;
-        TabuRejections = tabuRejections;
-        AspirationOverrides = aspirationOverrides;
+        Iteration = iteration; // Set the iteration for later work on this path.
+        PreviousObjective = previousObjective; // Set the previous objective for later work on this path.
+        SelectedObjective = selectedObjective; // Set the selected objective for later work on this path.
+        BestObjective = bestObjective; // Set the best objective for later work on this path.
+        MovesExamined = movesExamined; // Set the moves examined for later work on this path.
+        TabuRejections = tabuRejections; // Set the tabu rejections for later work on this path.
+        AspirationOverrides = aspirationOverrides; // Set the aspiration overrides for later work on this path.
     } // Complete TabuTenureContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>

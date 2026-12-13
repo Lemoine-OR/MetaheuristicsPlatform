@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.ReferenceGrade;
+namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in the MetaheuristicsPlatform.ReferenceGrade namespace.
 
 /// <summary>Defines the dataset, seeds, repetition counts, and time limit for a benchmark protocol.</summary>
 /// <param name="ProtocolId">Identifier of the benchmarking protocol.</param>

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.FlowerPollination;
+namespace MetaheuristicsPlatform.Algorithms.FlowerPollination; // Keep the following types in the MetaheuristicsPlatform.Algorithms.FlowerPollination namespace.
 
 /// <summary>Defines the settings passed to the Flower Pollination implementation.</summary>
 public sealed class FlowerPollinationParameters : IMetaheuristicParameters

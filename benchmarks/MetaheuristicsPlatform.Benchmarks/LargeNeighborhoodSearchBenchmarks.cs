@@ -12,9 +12,9 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
 { // Keep scenario setup and checks for LargeNeighborhoodSearchBenchmarks together.
     private readonly LargeNeighborhoodSearchOptimizer<int,int> _optimizer =
         new( // Construct the value used for optimizer before invoking its consumers.
-            new ConstantInitial(),
-            new SyntheticDestroy(),
-            new SyntheticRepair());
+            new ConstantInitial(), // Construct the value consumed as input 1 to the enclosing constructor.
+            new SyntheticDestroy(), // Construct the value consumed as input 2 to the enclosing constructor.
+            new SyntheticRepair()); // Construct the value consumed as input 3 to the enclosing constructor.
 
     private readonly LargeNeighborhoodSearchParameters _parameters =
         new() // Construct the value that holds the method-specific settings.
@@ -26,10 +26,10 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
     [Benchmark] // Include this operation in the benchmark workload.
     public double LargeNeighborhoodSearch() =>
         _optimizer.Optimize(
-            new SyntheticProblem(),
+            new SyntheticProblem(), // Construct the value consumed as input 1 to Optimize.
             _parameters, // Pass the method-specific settings to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(501),
+            new MaxEvaluationsStoppingCriterion(501), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
     private sealed class SyntheticProblem : IOptimizationProblem<int>

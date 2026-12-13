@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -62,17 +62,17 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
 
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
-                new PsoTopologyContext(
+                new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     3, // Supply this fixed value at argument 1 of PsoTopologyContext.
                     0, // Supply this fixed value at argument 2 of PsoTopologyContext.
                     sense), // Pass the objective direction to PsoTopologyContext.
-                new Xoshiro256StarStarRandomSource(1UL));
+                new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         return new PsoSocialContext( // Package this path's result using PsoSocialContext.
             positions, // Pass the particle coordinates to PsoSocialContext.
             personalBest, // Pass the particle's historical best state to PsoSocialContext.
             fitness, // Pass the fitness data to PsoSocialContext.
-            graph,
+            graph, // Supply graph as input 4 to PsoSocialContext.
             sense); // Pass the objective direction to PsoSocialContext.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 } // End the fixture scope for BestNeighborhoodGuideSelectorTests.

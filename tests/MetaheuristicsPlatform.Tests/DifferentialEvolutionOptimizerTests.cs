@@ -68,22 +68,22 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
     } // End the scenario after all assertions have been evaluated.
 
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         DeMutationStrategy.Rand1,
         DeCrossoverStrategy.Binomial)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         DeMutationStrategy.Best1,
         DeCrossoverStrategy.Binomial)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         DeMutationStrategy.CurrentToBest1,
         DeCrossoverStrategy.Binomial)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         DeMutationStrategy.Rand2,
         DeCrossoverStrategy.Binomial)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         DeMutationStrategy.Rand1,
         DeCrossoverStrategy.Exponential)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         DeMutationStrategy.Best1,
         DeCrossoverStrategy.Exponential)]
     public void ClassicalStrategies_RunAndRemainInsideBounds(
@@ -95,15 +95,15 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 42UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential, // Use EvaluationExecutionMode's sequential as an input to Run.
-                mutation,
-                crossover);
+                mutation, // Supply mutation as input 4 to Run.
+                crossover); // Supply crossover as input 5 to Run.
 
         Assert.All( // Apply the property being tested to every returned element.
             result.BestSolution, // Use result's best solution as an input to All.
             value => // Supply a callback that the enclosing operation invokes with its current input.
                 Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                    value,
-                    -5.12,
+                    value, // Supply value as input 1 to InRange.
+                    -5.12, // Pass the negated value as input 2 to InRange.
                     5.12)); // Use this fixed numeric input at argument 3 of InRange.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
@@ -132,7 +132,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 problem, // Supply the objective, search space, and optimization sense for this run.
-                new DifferentialEvolutionParameters
+                new DifferentialEvolutionParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = populationSize, // Fix the initial population size for this scenario.
                     DifferentialWeight = 0.7, // Set the constructed object's differential weight before using it.
@@ -155,7 +155,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxIterationsStoppingCriterion(50),
+                new MaxIterationsStoppingCriterion(50), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed, // Fix the random stream for repeatable execution of this fixture.
@@ -180,10 +180,10 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
                 seed, // Pass the seed controlling the stochastic sequence to DeTargetRandomStreams.
-                Xoshiro256StarStarRandomSourceFactory.Instance);
+                Xoshiro256StarStarRandomSourceFactory.Instance); // Read the instance value for DeTargetRandomStreams.
 
         double best = // Keep the best available while comparing subsequent candidates.
-            double.PositiveInfinity;
+            double.PositiveInfinity; // Read the current positive infinity into the local best.
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[ // Allocate the array that will hold the candidate solution.
@@ -223,10 +223,10 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
 
         return optimizer.Optimize( // Return the result of the operation configured by the following arguments.
             CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
-            new DifferentialEvolutionParameters
+            new DifferentialEvolutionParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = // Fix the initial population size for this scenario.
-                    mutation == DeMutationStrategy.Rand2
+                    mutation == DeMutationStrategy.Rand2 // Select the next population size through the condition below.
                         ? 72 // Use this value when the preceding condition holds.
                         : 64, // Use this alternative when the preceding condition fails.
                 DifferentialWeight = 0.7, // Set the constructed object's differential weight before using it.
@@ -251,7 +251,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                     } // Finish setting the selected fields before passing the constructed object onward.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            new MaxIterationsStoppingCriterion(20),
+            new MaxIterationsStoppingCriterion(20), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = seed // Fix the random stream for repeatable execution of this fixture.
@@ -272,7 +272,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                for (int i = 0;
+                for (int i = 0; // Process the indexed range using i to select the current entry.
                      i < position.Length; // Keep this pass within the range ending at position.Length.
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.

@@ -41,7 +41,7 @@ if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expe
     throw "Scientific contract: page missing for multiobjective-cma-es-igel-hansen-roth-2007." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
-$pageText =
+$pageText = # Retain the page text for rendering or validation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $pagePath, # Select the rendered page whose content is read by this call.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.

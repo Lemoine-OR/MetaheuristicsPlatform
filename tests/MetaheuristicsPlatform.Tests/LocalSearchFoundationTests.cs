@@ -16,10 +16,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(3)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(3),
-            new LocalSearchParameters(),
+            new QuadraticProblem(3), // Construct the value consumed as input 1 to Optimize.
+            new LocalSearchParameters(), // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(100),
+            new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(3, result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -33,10 +33,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(3)); // Use the value computed by Initial as an input to FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(3),
-            new LocalSearchParameters(),
+            new QuadraticProblem(3), // Construct the value consumed as input 1 to Optimize.
+            new LocalSearchParameters(), // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(100),
+            new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(3, result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -49,10 +49,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             Initial(0), new TwoStepNeighborhood(), new StepMoveOperator(), new QuadraticDelta(2)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(2),
-            new LocalSearchParameters { MaximumAcceptedMoves = 1 },
+            new QuadraticProblem(2), // Construct the value consumed as input 1 to Optimize.
+            new LocalSearchParameters { MaximumAcceptedMoves = 1 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(100),
+            new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(2, result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -65,10 +65,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             Initial(0), new TwoStepNeighborhood(), new StepMoveOperator(), new QuadraticDelta(2)); // Use the value computed by Initial as an input to FirstImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(2),
-            new LocalSearchParameters { MaximumAcceptedMoves = 1 },
+            new QuadraticProblem(2), // Construct the value consumed as input 1 to Optimize.
+            new LocalSearchParameters { MaximumAcceptedMoves = 1 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(100),
+            new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(1, result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -82,10 +82,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             Initial(0), new LineNeighborhood(), moveOperator, new QuadraticDelta(1)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
-            new QuadraticProblem(1),
-            new LocalSearchParameters { MaximumAcceptedMoves = 1 },
+            new QuadraticProblem(1), // Construct the value consumed as input 1 to Optimize.
+            new LocalSearchParameters { MaximumAcceptedMoves = 1 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(100),
+            new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(1, moveOperator.ApplyCount); // Compare the observed result with the fixture's expectation.
@@ -100,10 +100,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             Initial(0), new LineNeighborhood(), moveOperator); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
-            new QuadraticProblem(1),
-            new LocalSearchParameters { MaximumAcceptedMoves = 1 },
+            new QuadraticProblem(1), // Construct the value consumed as input 1 to Optimize.
+            new LocalSearchParameters { MaximumAcceptedMoves = 1 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(100),
+            new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(moveOperator.ApplyCount >= 3); // Require the predicate for this scenario to hold.
@@ -118,10 +118,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             Initial(0), new LineNeighborhood(), moveOperator, new QuadraticDelta(2)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(2),
-            new LocalSearchParameters(),
+            new QuadraticProblem(2), // Construct the value consumed as input 1 to Optimize.
+            new LocalSearchParameters(), // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(2),
+            new MaxEvaluationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal("MaxEvaluations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
@@ -137,10 +137,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new PeakDelta(2)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new PeakProblem(2),
-            new LocalSearchParameters(),
+            new PeakProblem(2), // Construct the value consumed as input 1 to Optimize.
+            new LocalSearchParameters(), // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(100),
+            new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(2, result.BestSolution); // Compare the observed result with the fixture's expectation.
@@ -159,9 +159,9 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>(
-                new LineNeighborhood(),
-                new StepMoveOperator(),
-                (LocalSearchSelectionPolicy)999));
+                new LineNeighborhood(), // Construct the value consumed as input 1 to MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>.
+                new StepMoveOperator(), // Construct the value consumed as input 2 to MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>.
+                (LocalSearchSelectionPolicy)999)); // Pass the value using the LocalSearchSelectionPolicy representation expected at this point.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -223,16 +223,16 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             _index++;
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                move = new StepMove(-1);
-                return true;
+                move = new StepMove(-1); // Set the move for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
             if (_index == 2) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                move = new StepMove(1);
-                return true;
+                move = new StepMove(1); // Set the move for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
-            move = default;
-            return false;
+            move = default; // Set the move for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for LineEnumerator.
 
@@ -250,16 +250,16 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             _index++;
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                move = new StepMove(1);
-                return true;
+                move = new StepMove(1); // Set the move for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
             if (_index == 2) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                move = new StepMove(2);
-                return true;
+                move = new StepMove(2); // Set the move for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
-            move = default;
-            return false;
+            move = default; // Set the move for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for TwoStepEnumerator.
 

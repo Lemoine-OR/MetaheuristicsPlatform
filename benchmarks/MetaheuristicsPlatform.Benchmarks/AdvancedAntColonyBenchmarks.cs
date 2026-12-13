@@ -19,18 +19,18 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AntColonySystemOptimizer<int,int,int,Enumerator>( // Construct the value used for optimizer before invoking its consumers.
-                _model,
-                _deposit);
+                _model, // Supply _model as input 1 to AntColonySystemOptimizer<int,int,int,Enumerator>.
+                _deposit); // Supply _deposit as input 2 to AntColonySystemOptimizer<int,int,int,Enumerator>.
 
         return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
-            new AntColonySystemParameters
+            new AntColonySystemParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 32, // Set the constructed object's ant count before using it.
                 MaximumIterations = 5 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(10000),
+            new MaxEvaluationsStoppingCriterion(10000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 
@@ -39,18 +39,18 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MaxMinAntSystemOptimizer<int,int,int,Enumerator>( // Construct the value used for optimizer before invoking its consumers.
-                _model,
-                _deposit);
+                _model, // Supply _model as input 1 to MaxMinAntSystemOptimizer<int,int,int,Enumerator>.
+                _deposit); // Supply _deposit as input 2 to MaxMinAntSystemOptimizer<int,int,int,Enumerator>.
 
         return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
-            new MaxMinAntSystemParameters
+            new MaxMinAntSystemParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 32, // Set the constructed object's ant count before using it.
                 MaximumIterations = 5 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(10000),
+            new MaxEvaluationsStoppingCriterion(10000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 
@@ -68,11 +68,11 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
             _i++;
             if (_i <= 4) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                component = _i;
-                return true;
+                component = _i; // Set the component for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
-            component = 0;
-            return false;
+            component = 0; // Set the component for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for Enumerator.
 

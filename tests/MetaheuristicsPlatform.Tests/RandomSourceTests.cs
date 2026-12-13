@@ -10,7 +10,7 @@ public sealed class RandomSourceTests // Group the scenarios that exercise this 
         var first = new Xoshiro256StarStarRandomSource(123456789UL);
         var second = new Xoshiro256StarStarRandomSource(123456789UL);
 
-        for (int i = 0; i < 1000; i++)
+        for (int i = 0; i < 1000; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             Assert.Equal(first.NextUInt64(), second.NextUInt64()); // Compare the observed result with the fixture's expectation.
         } // Finish the current indexed update before advancing i.
@@ -30,7 +30,7 @@ public sealed class RandomSourceTests // Group the scenarios that exercise this 
     { // Set up the input and exercise the contract under test.
         var random = new Xoshiro256StarStarRandomSource(42UL);
 
-        for (int i = 0; i < 10000; i++)
+        for (int i = 0; i < 10000; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double value = random.NextDouble();
             Assert.True(value >= 0.0); // Require the predicate for this scenario to hold.
@@ -43,7 +43,7 @@ public sealed class RandomSourceTests // Group the scenarios that exercise this 
     { // Set up the input and exercise the contract under test.
         var random = new Xoshiro256StarStarRandomSource(42UL);
 
-        for (int i = 0; i < 10000; i++)
+        for (int i = 0; i < 10000; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int value = random.NextInt32(-17, 23);
             Assert.InRange(value, -17, 22); // Verify that the observed value lies within the specified interval.

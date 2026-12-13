@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BatAlgorithm namespace.
 
 /// <summary>Implements Bat Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with frequency-tuned motion, pulse-rate local search and loudness acceptance</remarks>
@@ -16,13 +16,13 @@ public sealed class BatAlgorithmOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.BatAlgorithm,
+            Id = MetaheuristicAlgorithmIds.BatAlgorithm, // Set the id for later work on this path.
             Name = "Bat Algorithm", // Set the constructed object's name before using it.
             Acronym = "BA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.Swarm |
+                MetaheuristicMechanism.Swarm | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -62,17 +62,17 @@ public sealed class BatAlgorithmOptimizer :
                 "Bat Algorithm requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
 
         IBoundedContinuousSearchSpace searchSpace =
-            continuousProblem.SearchSpace;
+            continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
         int dimension =
-            searchSpace.Dimension;
+            searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Bat Algorithm requires a positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         int n =
-            parameters.PopulationSize;
+            parameters.PopulationSize; // Read the current population size into the local n.
 
         double[][] positions = // Allocate storage for the particle coordinates before filling its entries.
             new double[n][]; // Allocate the array that will hold the particle coordinates.
@@ -86,12 +86,12 @@ public sealed class BatAlgorithmOptimizer :
         double[] loudness =
             Enumerable.Repeat( // Compute loudness from the inputs supplied in the following call.
                 parameters.InitialLoudness, // Use the configured initial loudness for this operation.
-                n).ToArray();
+                n).ToArray(); // Supply n as input 2 to Repeat.
 
         double[] pulseRates =
             Enumerable.Repeat( // Compute pulse rates from the inputs supplied in the following call.
                 parameters.InitialPulseRate, // Use the configured initial pulse rate for this operation.
-                n).ToArray();
+                n).ToArray(); // Supply n as input 2 to Repeat.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
@@ -104,7 +104,7 @@ public sealed class BatAlgorithmOptimizer :
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -115,7 +115,7 @@ public sealed class BatAlgorithmOptimizer :
         var state =
             new BatAlgorithmState( // Construct the value used for the current algorithm state before invoking its consumers.
                 0, // Supply this fixed value at argument 1 of BatAlgorithmState.
-                BatAlgorithmPhase.Initialization,
+                BatAlgorithmPhase.Initialization, // Read the initialization value for BatAlgorithmState.
                 n, // Carry the computed n into BatAlgorithmState.
                 0, // Supply this fixed value at argument 4 of BatAlgorithmState.
                 parameters.InitialLoudness, // Use the configured initial loudness for this operation.
@@ -166,12 +166,12 @@ public sealed class BatAlgorithmOptimizer :
                 objectives[bestIndex];
 
             double meanLoudness =
-                loudness.Average();
+                loudness.Average(); // Use the result of Average as the mean loudness for subsequent work.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new BatAlgorithmState(
-                    iteration - 1,
-                    BatAlgorithmPhase.Search,
+                    iteration - 1, // Pass the difference of these values to BatAlgorithmState.
+                    BatAlgorithmPhase.Search, // Read the search value for BatAlgorithmState.
                     n, // Carry the computed n into BatAlgorithmState.
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
                     meanLoudness, // Carry the computed mean loudness into BatAlgorithmState.
@@ -235,7 +235,7 @@ public sealed class BatAlgorithmOptimizer :
                         candidateObjective, // Pass the proposed candidate objective to IsBetter.
                         bestObjective); // Pass the best objective recorded so far to IsBetter.
 
-                if (context.Random.NextDouble() <
+                if (context.Random.NextDouble() < // Require all the stated predicates before taking this branch.
                         loudness[i] && // Use this value on the right side of the range comparison.
                     improvesGlobalBest) // Require this additional condition before taking the guarded path.
                 { // Keep the work that depends on this condition within the guarded path.
@@ -280,14 +280,14 @@ public sealed class BatAlgorithmOptimizer :
             } // Finish the current indexed update before advancing i.
 
             bestIndex = // Refresh the best index before downstream comparisons or updates.
-                BestIndex(
+                BestIndex( // Use the result of BestIndex to refresh the best index.
                     objectives, // Pass the objective coordinates to BestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new BatAlgorithmState(
                     iteration, // Capture the current iteration index in the state snapshot.
-                    BatAlgorithmPhase.CompletedIteration,
+                    BatAlgorithmPhase.CompletedIteration, // Read the completed iteration value for BatAlgorithmState.
                     n, // Carry the computed n into BatAlgorithmState.
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
                     loudness.Average(), // Use the value computed by Average as an input to BatAlgorithmState.
@@ -306,8 +306,8 @@ public sealed class BatAlgorithmOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumBatAlgorithmIterations",
-                "The configured Bat Algorithm iteration limit was reached."),
+                "MaximumBatAlgorithmIterations", // Supply the literal text used by Stop on this path.
+                "The configured Bat Algorithm iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -317,7 +317,7 @@ public sealed class BatAlgorithmOptimizer :
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
 
-        for (int i = 1; i < values.Length; i++)
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                     values[i], // Interpret the indexed entry from the coordinate values in the comparison without recomputing it.

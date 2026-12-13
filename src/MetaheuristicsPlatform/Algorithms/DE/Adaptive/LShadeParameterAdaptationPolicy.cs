@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.Random;
+using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the MetaheuristicsPlatform.Algorithms.DE.Random contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
@@ -33,12 +33,12 @@ public sealed class LShadeParameterAdaptationPolicy :
                 nameof(distributionScale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        _memory =
+        _memory = // Set the memory for later work on this path.
             new LShadeSuccessHistoryMemory(
                 memorySize, // Use the current memory size for LShadeSuccessHistoryMemory.
-                initialMemoryValue);
+                initialMemoryValue); // Supply initialMemoryValue as input 2 to LShadeSuccessHistoryMemory.
 
-        DistributionScale =
+        DistributionScale = // Set the distribution scale for later work on this path.
             distributionScale;
     } // Complete LShadeParameterAdaptationPolicy construction after its initialization steps.
 
@@ -72,7 +72,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Workspace for target-specific control parameters.
         int activePopulationSize) // Number of active targets when the run starts.
     { // Prepare the state consumed by the first search update.
-        ArgumentNullException.ThrowIfNull(buffers);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -106,8 +106,8 @@ public sealed class LShadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Workspace receiving the control parameters.
         DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
     { // Limit intermediate state for PrepareGeneration to the current operation.
-        ArgumentNullException.ThrowIfNull(buffers);
-        ArgumentNullException.ThrowIfNull(randomStreams);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(randomStreams); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -126,10 +126,10 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             double cr;
 
-            if (_memory.IsCrossoverTerminal(
+            if (_memory.IsCrossoverTerminal( // Use the predicate's outcome to decide whether to enter the guarded work.
                     memoryIndex)) // Use the current memory index for IsCrossoverTerminal.
             { // Keep the work that requires this condition separate from its alternative.
-                cr = 0.0;
+                cr = 0.0; // Set the cr for later work on this path.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
@@ -139,7 +139,7 @@ public sealed class LShadeParameterAdaptationPolicy :
                             random, // Continue sampling from the stream supplied by the caller.
                             _memory.GetCrossoverProbability( // Use the value computed by GetCrossoverProbability as an input to SampleNormal.
                                 memoryIndex), // Use the current memory index for GetCrossoverProbability.
-                            DistributionScale),
+                            DistributionScale), // Supply DistributionScale as input 3 to SampleNormal.
                         0.0, // Supply the smallest value admitted by the projection.
                         1.0); // Supply the largest value admitted by the projection.
             } // Finish the alternative path before continuing.
@@ -149,25 +149,25 @@ public sealed class LShadeParameterAdaptationPolicy :
             do
             { // Attempt the work before checking whether another pass is needed.
                 f = // Replace the f with the value returned by SampleCauchy.
-                    DeRandomDistributions.SampleCauchy(
+                    DeRandomDistributions.SampleCauchy( // Use the result of SampleCauchy to refresh the f.
                         random, // Continue sampling from the stream supplied by the caller.
                         _memory.GetDifferentialWeight( // Use the value computed by GetDifferentialWeight as an input to SampleCauchy.
                             memoryIndex), // Use the current memory index for GetDifferentialWeight.
-                        DistributionScale);
+                        DistributionScale); // Supply DistributionScale as input 3 to SampleCauchy.
             } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
                    double.IsNaN(f)); // Allow this alternative condition to satisfy the check.
 
-            if (f > 1.0 ||
+            if (f > 1.0 || // Take this branch when any of the stated alternatives holds.
                 double.IsPositiveInfinity(f)) // Allow this alternative condition to satisfy the check.
             { // Keep the work that depends on this condition within the guarded path.
-                f = 1.0;
+                f = 1.0; // Set the f for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             var trial =
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
-                    f,
-                    cr);
+                    f, // Supply f as input 1 to DeControlParameters.
+                    cr); // Supply cr as input 2 to DeControlParameters.
 
             buffers.SetTrial(
                 target, // Pass the target candidate index to SetTrial.
@@ -184,7 +184,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
     { // Resolve the final state and accounting for this operation.
-        ArgumentNullException.ThrowIfNull(buffers);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -216,7 +216,7 @@ public sealed class LShadeParameterAdaptationPolicy :
                     nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            if (!item.Accepted)
+            if (!item.Accepted) // Handle the case rejected by the predicate.
             { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
@@ -249,11 +249,11 @@ public sealed class LShadeParameterAdaptationPolicy :
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
 
-        if (_memory.IsCrossoverTerminal(
+        if (_memory.IsCrossoverTerminal( // Take this branch when any of the stated alternatives holds.
                 _memory.Position) || // Use _memory's position as an input to IsCrossoverTerminal.
             maximumSuccessfulCr == 0.0)
         { // Keep the work that depends on this condition within the guarded path.
-            _memory.UpdateTerminalCrossover();
+            _memory.UpdateTerminalCrossover(); // Apply the change through UpdateTerminalCrossover before the following search work.
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -269,7 +269,7 @@ public sealed class LShadeParameterAdaptationPolicy :
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
 
-            if (!item.Accepted)
+            if (!item.Accepted) // Handle the case rejected by the predicate.
             { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
@@ -283,10 +283,10 @@ public sealed class LShadeParameterAdaptationPolicy :
                     target); // Pass the target candidate index to GetTrial.
 
             double cr =
-                successful.CrossoverProbability;
+                successful.CrossoverProbability; // Read the current crossover probability into the local cr.
 
             double f =
-                successful.DifferentialWeight;
+                successful.DifferentialWeight; // Read the current differential weight into the local f.
 
             weightedCrSquared += // Accumulate this contribution in the weighted cr squared.
                 weight * cr * cr; // Use the configured weight data in the multiplicative term.
@@ -309,7 +309,7 @@ public sealed class LShadeParameterAdaptationPolicy :
             weightedFSquared / // Use the weighted fsquared as the numerator.
             weightedF; // Use this denominator to scale the numerator.
 
-        _memory.Update(
+        _memory.Update( // Apply the change through Update before the following search work.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 weightedLehmerCr, // Project this proposed value into the permitted interval.
                 double.Epsilon, // Supply the smallest value admitted by the projection.

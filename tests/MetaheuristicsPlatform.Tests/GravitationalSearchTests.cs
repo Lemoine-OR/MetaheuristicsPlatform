@@ -71,7 +71,7 @@ public sealed class GSAScientificTests // Group the scenarios that exercise this
         var problem = new ContinuousOptimizationProblem(
             BoundedContinuousSearchSpace.Uniform(3, -1.0, 1.0), // Compute the problem definition using the operation and inputs below.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static x => 1.0);
+            static x => 1.0); // Provide the callback that supplies this argument's behavior when invoked.
         OptimizationResult<double[]> result = new GravitationalSearchOptimizer().Optimize(
             problem, // Supply the objective, search space, and optimization sense for this run.
             new GravitationalSearchParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.

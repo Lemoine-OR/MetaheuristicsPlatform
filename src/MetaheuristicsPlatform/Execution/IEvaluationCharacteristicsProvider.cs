@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Execution;
+namespace MetaheuristicsPlatform.Execution; // Keep the following types in the MetaheuristicsPlatform.Execution namespace.
 
 /// <summary>
 /// Implemented by optimization problems that can describe evaluation scheduling characteristics.

@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm namespace.
 
 /// <summary>Classical one-point crossover for equal-length array representations.</summary>
 public sealed class OnePointGeneticCrossoverMethod<T> :
@@ -30,7 +30,7 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
         int cut =
             random.NextInt32(1, firstParent.Length); // Draw an integer from the current random source.
 
-        for (int index = cut;
+        for (int index = cut; // Process the indexed range using index to select the current entry.
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
@@ -46,8 +46,8 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
         T[] secondParent, // Receive the second parent through the T[] contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Check the preconditions handled by ValidateParents.
-        ArgumentNullException.ThrowIfNull(firstParent);
-        ArgumentNullException.ThrowIfNull(secondParent);
+        ArgumentNullException.ThrowIfNull(firstParent); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(secondParent); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (firstParent.Length != secondParent.Length) // Reject the invalid input or state before the remaining operation can use it.
@@ -75,8 +75,8 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
         OnePointGeneticCrossoverMethod<T>.ValidateParents(
-            firstParent,
-            secondParent,
+            firstParent, // Supply firstParent as input 1 to ValidateParents.
+            secondParent, // Supply secondParent as input 2 to ValidateParents.
             random); // Pass the caller's random stream to ValidateParents.
 
         T[] firstChild = (T[])firstParent.Clone();
@@ -93,7 +93,7 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
                 left + 1, // Set the inclusive lower endpoint of the integer draw.
                 firstParent.Length + 1); // Set the exclusive upper endpoint of the integer draw.
 
-        for (int index = left;
+        for (int index = left; // Process the indexed range using index to select the current entry.
              index < right; // Keep this pass within the range ending at right.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
@@ -122,7 +122,7 @@ public sealed class UniformGeneticCrossoverMethod<T> :
             throw new ArgumentOutOfRangeException(nameof(exchangeProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        ExchangeProbability = exchangeProbability;
+        ExchangeProbability = exchangeProbability; // Set the exchange probability for later work on this path.
     } // Complete UniformGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>The probability of exchanging a gene at an eligible position.</summary>
@@ -141,14 +141,14 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
         OnePointGeneticCrossoverMethod<T>.ValidateParents(
-            firstParent,
-            secondParent,
+            firstParent, // Supply firstParent as input 1 to ValidateParents.
+            secondParent, // Supply secondParent as input 2 to ValidateParents.
             random); // Pass the caller's random stream to ValidateParents.
 
         T[] firstChild = (T[])firstParent.Clone();
         T[] secondChild = (T[])secondParent.Clone();
 
-        for (int index = 0;
+        for (int index = 0; // Process the indexed range using index to select the current entry.
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.

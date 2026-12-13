@@ -14,7 +14,7 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check tha
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -60,7 +60,7 @@ foreach ($requiredText in @(
     if (-not $page.Contains($requiredText)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific page lacks required text '$requiredText'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $source = # Keep the current input text available for the checks or transformations below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.

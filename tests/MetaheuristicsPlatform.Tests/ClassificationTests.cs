@@ -9,7 +9,7 @@ public sealed class ClassificationTests // Group the scenarios that exercise thi
     { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
-            Id = "pso",
+            Id = "pso", // Set the id for later work on this path.
             Name = "Particle Swarm Optimization", // Set the constructed object's name before using it.
             Acronym = "PSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.

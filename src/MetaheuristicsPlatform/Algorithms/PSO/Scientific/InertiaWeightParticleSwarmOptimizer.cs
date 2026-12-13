@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Dynamics contracts into scope for this file.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Scientific namespace.
 
 /// <summary>Implements Inertia Weight Particle Swarm Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using the 1998 constant inertia-weight PSO mechanism</remarks>
@@ -16,7 +16,7 @@ public sealed class InertiaWeightParticleSwarmOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm,
+            Id = MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm, // Set the id for later work on this path.
             Name = "Inertia Weight Particle Swarm Optimization", // Set the constructed object's name before using it.
             Acronym = "IWPSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -53,15 +53,15 @@ public sealed class InertiaWeightParticleSwarmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         return ScientificCanonicalPsoRunner.Optimize( // Return the result of the operation configured by the following arguments.
-            Descriptor,
-            "Shi-Eberhart-1998-constant-inertia",
+            Descriptor, // Supply Descriptor as input 1 to Optimize.
+            "Shi-Eberhart-1998-constant-inertia", // Supply the literal text used by Optimize on this path.
             problem, // Supply the objective, search space, and optimization sense for this run.
             parameters.SwarmSize, // Use the configured swarm size for this operation.
             parameters.MaximumIterations, // Pass the configured iteration limit to Optimize.
             parameters.CognitiveCoefficient, // Use the configured cognitive coefficient for this operation.
             parameters.SocialCoefficient, // Use the configured social coefficient for this operation.
             parameters.InitialVelocityRangeFraction, // Use the configured initial velocity range fraction for this operation.
-            new ConstantInertiaDynamics(parameters.InertiaWeight),
+            new ConstantInertiaDynamics(parameters.InertiaWeight), // Construct the value consumed as input 9 to Optimize.
             solutionCloner, // Use the selected cloning policy when a solution snapshot must be retained.
             stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.
             options, // Forward the run-wide controls without rechoosing the seed.

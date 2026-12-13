@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.SineCosine;
+namespace MetaheuristicsPlatform.Algorithms.SineCosine; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SineCosine namespace.
 /// <summary>Defines the settings passed to the Sine Cosine Algorithm implementation.</summary>
 public sealed class SineCosineAlgorithmParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for SineCosineAlgorithmParameters within this type.

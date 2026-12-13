@@ -91,7 +91,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         var context = new TabuTenureContext(1, 3.0, 2.0, 2.0, 2, 0, 0);
         var random = new Xoshiro256StarStarRandomSource(123UL);
 
-        for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 100; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int tenure = policy.GetTenure(in context, random);
             Assert.InRange(tenure, 3, 6); // Verify that the observed value lies within the specified interval.
@@ -122,10 +122,10 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             memoryFactory: null); // Set the memory factory input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(target: 2),
-            new TabuSearchParameters { FixedTabuTenure = 2 },
+            new QuadraticProblem(target: 2), // Construct the value consumed as input 1 to Optimize.
+            new TabuSearchParameters { FixedTabuTenure = 2 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(1),
+            new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(1, moveOperator.ApplyCount); // Compare the observed result with the fixture's expectation.
@@ -143,10 +143,10 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             memoryFactory: null); // Set the memory factory input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(target: 2),
-            new TabuSearchParameters { FixedTabuTenure = 2 },
+            new QuadraticProblem(target: 2), // Construct the value consumed as input 1 to Optimize.
+            new TabuSearchParameters { FixedTabuTenure = 2 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(2),
+            new MaxEvaluationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal("MaxEvaluations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
@@ -165,10 +165,10 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             memoryFactory: null); // Set the memory factory input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(target: 2),
-            new TabuSearchParameters { FixedTabuTenure = 2 },
+            new QuadraticProblem(target: 2), // Construct the value consumed as input 1 to Optimize.
+            new TabuSearchParameters { FixedTabuTenure = 2 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(1),
+            new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(3, moveOperator.ApplyCount); // Compare the observed result with the fixture's expectation.
@@ -180,16 +180,16 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     public void BestAdmissibleSelectionCanMoveThroughWorseningSolution()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new CountingMoveOperator(),
+            new CountingMoveOperator(), // Construct the value consumed as input 1 to CreateOptimizer.
             deltaEvaluator: new LandscapeDeltaEvaluator(), // Set the delta evaluator input explicitly for CreateOptimizer.
             memoryFactory: null, // Set the memory factory input explicitly for CreateOptimizer.
             initialValue: 1); // Set the initial value input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new LandscapeProblem(),
-            new TabuSearchParameters { FixedTabuTenure = 2 },
+            new LandscapeProblem(), // Construct the value consumed as input 1 to Optimize.
+            new TabuSearchParameters { FixedTabuTenure = 2 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(2),
+            new MaxIterationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(-1.0, result.BestFitness, precision: 12); // Compare the observed result with the fixture's expectation.
@@ -200,19 +200,19 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     public void BestSoFarAspirationReleasesImprovingTabuCandidate()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new CountingMoveOperator(),
+            new CountingMoveOperator(), // Construct the value consumed as input 1 to CreateOptimizer.
             deltaEvaluator: new QuadraticDeltaEvaluator(), // Set the delta evaluator input explicitly for CreateOptimizer.
             memoryFactory: _ => new AlwaysTabuMemory<int>()); // Set the memory factory input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(target: 2),
-            new TabuSearchParameters
+            new QuadraticProblem(target: 2), // Construct the value consumed as input 1 to Optimize.
+            new TabuSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 FixedTabuTenure = 2, // Set the constructed object's fixed tabu tenure before using it.
                 AspirationCriterionKind = TabuAspirationCriterionKind.BestSoFar // Set the constructed object's aspiration criterion kind before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(1),
+            new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(result.BestFitness < 4.0); // Require the predicate for this scenario to hold.
@@ -223,19 +223,19 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     public void DisabledAspirationSkipsObjectiveEvaluationForTabuCandidate()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new CountingMoveOperator(),
+            new CountingMoveOperator(), // Construct the value consumed as input 1 to CreateOptimizer.
             deltaEvaluator: new QuadraticDeltaEvaluator(), // Set the delta evaluator input explicitly for CreateOptimizer.
             memoryFactory: _ => new AlwaysTabuMemory<int>()); // Set the memory factory input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(target: 2),
-            new TabuSearchParameters
+            new QuadraticProblem(target: 2), // Construct the value consumed as input 1 to Optimize.
+            new TabuSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 FixedTabuTenure = 2, // Set the constructed object's fixed tabu tenure before using it.
                 AspirationCriterionKind = TabuAspirationCriterionKind.None // Set the constructed object's aspiration criterion kind before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(10),
+            new MaxIterationsStoppingCriterion(10), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal("NoAdmissibleMove", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
@@ -246,15 +246,15 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     public void SearchReachesBestAlongSimpleLine()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new CountingMoveOperator(),
+            new CountingMoveOperator(), // Construct the value consumed as input 1 to CreateOptimizer.
             deltaEvaluator: new QuadraticDeltaEvaluator(target: 3), // Set the delta evaluator input explicitly for CreateOptimizer.
             memoryFactory: null); // Set the memory factory input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(target: 3),
-            new TabuSearchParameters { FixedTabuTenure = 2 },
+            new QuadraticProblem(target: 3), // Construct the value consumed as input 1 to Optimize.
+            new TabuSearchParameters { FixedTabuTenure = 2 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxIterationsStoppingCriterion(3),
+            new MaxIterationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(0.0, result.BestFitness, precision: 12); // Compare the observed result with the fixture's expectation.
@@ -265,7 +265,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     public void DescriptorClassifiesTabuSearchAsMemoryBasedTrajectoryMethod()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new CountingMoveOperator(),
+            new CountingMoveOperator(), // Construct the value consumed as input 1 to CreateOptimizer.
             deltaEvaluator: new QuadraticDeltaEvaluator(), // Set the delta evaluator input explicitly for CreateOptimizer.
             memoryFactory: null); // Set the memory factory input explicitly for CreateOptimizer.
 
@@ -289,11 +289,11 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             Func<int, ITabuMemory<int>>? memoryFactory, // Receive the memory factory through the Func<int, ITabuMemory<int>>? contract.
             int initialValue = 0) => // Receive the initial value through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            new DelegateTabuSearchInitialSolutionGenerator<int>((_, _) => initialValue),
-            new LineNeighborhood(),
-            moveOperator,
-            new LineAttributeProvider(),
-            deltaEvaluator,
+            new DelegateTabuSearchInitialSolutionGenerator<int>((_, _) => initialValue), // Construct the value consumed as input 1 to the enclosing constructor.
+            new LineNeighborhood(), // Construct the value consumed as input 2 to the enclosing constructor.
+            moveOperator, // Supply moveOperator as input 3 to the enclosing constructor.
+            new LineAttributeProvider(), // Construct the value consumed as input 4 to the enclosing constructor.
+            deltaEvaluator, // Supply deltaEvaluator as input 5 to the enclosing constructor.
             memoryFactory: memoryFactory); // Set the memory factory input explicitly for the target-typed constructor.
 
     private readonly struct StepMove
@@ -311,18 +311,18 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             _index++;
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                move = new StepMove(-1);
-                return true;
+                move = new StepMove(-1); // Set the move for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             if (_index == 2) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                move = new StepMove(1);
-                return true;
+                move = new StepMove(1); // Set the move for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            move = default;
-            return false;
+            move = default; // Set the move for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for LineEnumerator.
 
@@ -421,7 +421,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     } // End the fixture scope for LandscapeDeltaEvaluator.
 
     private sealed class AlwaysTabuMemory<T> : ITabuMemory<T>
-        where T : notnull
+        where T : notnull // Require T to satisfy the operations used by this generic implementation.
     { // Keep scenario setup and checks for AlwaysTabuMemory together.
         public int Count => 1;
         public void Advance(long iteration) { }

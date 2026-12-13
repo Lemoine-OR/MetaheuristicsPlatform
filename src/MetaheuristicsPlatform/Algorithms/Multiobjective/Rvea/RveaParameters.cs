@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea namespace.
 /// <summary>Defines the settings passed to the Rvea implementation.</summary>
 public sealed class RveaParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for RveaParameters within this type.

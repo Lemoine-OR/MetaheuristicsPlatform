@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
-namespace MetaheuristicsPlatform.Evaluation;
+namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the MetaheuristicsPlatform.Evaluation namespace.
 
 /// <summary>
 /// Evaluates a candidate through a problem-specific decode/repair/improve/evaluate pipeline.

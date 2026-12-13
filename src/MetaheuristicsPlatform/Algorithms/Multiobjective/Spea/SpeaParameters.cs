@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Spea namespace.
 
 /// <summary>Defines the settings passed to the Spea implementation.</summary>
 public sealed class SpeaParameters : IMetaheuristicParameters

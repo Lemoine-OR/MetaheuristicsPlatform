@@ -109,19 +109,19 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                 nameof(maximumDiversificationMoves)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        CurrentTenure = initialTenure;
-        _minimumTenure = minimumTenure;
-        _maximumTenure = maximumTenure;
-        _increaseFactor = increaseFactor;
-        _decreaseFactor = decreaseFactor;
-        _decreaseAfterIterationsWithoutRepetition =
+        CurrentTenure = initialTenure; // Set the current tenure for later work on this path.
+        _minimumTenure = minimumTenure; // Set the minimum tenure for later work on this path.
+        _maximumTenure = maximumTenure; // Set the maximum tenure for later work on this path.
+        _increaseFactor = increaseFactor; // Set the increase factor for later work on this path.
+        _decreaseFactor = decreaseFactor; // Set the decrease factor for later work on this path.
+        _decreaseAfterIterationsWithoutRepetition = // Set the decrease after iterations without repetition for later work on this path.
             decreaseAfterIterationsWithoutRepetition;
-        _cycleMovingAverageAlpha = cycleMovingAverageAlpha;
-        _diversificationRepetitionThreshold =
+        _cycleMovingAverageAlpha = cycleMovingAverageAlpha; // Set the cycle moving average alpha for later work on this path.
+        _diversificationRepetitionThreshold = // Set the diversification repetition threshold for later work on this path.
             diversificationRepetitionThreshold;
-        _diversificationCycleMultiplier =
+        _diversificationCycleMultiplier = // Set the diversification cycle multiplier for later work on this path.
             diversificationCycleMultiplier;
-        _maximumDiversificationMoves =
+        _maximumDiversificationMoves = // Set the maximum diversification moves for later work on this path.
             maximumDiversificationMoves;
     } // Complete ReactiveTabuTenurePolicy construction after its initialization steps.
 
@@ -146,11 +146,11 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         { // Keep the work that requires this condition separate from its alternative.
             RepetitionsObserved++;
             _repetitionsSinceDiversification++;
-            _lastRepetitionIteration = context.Iteration;
+            _lastRepetitionIteration = context.Iteration; // Set the last repetition iteration for later work on this path.
 
             double cycleLength = context.Repetition.CycleLength;
-            MovingAverageCycleLength =
-                MovingAverageCycleLength <= 0.0
+            MovingAverageCycleLength = // Set the moving average cycle length for later work on this path.
+                MovingAverageCycleLength <= 0.0 // Select the next moving average cycle length through the condition below.
                     ? cycleLength // Use this value when the preceding condition holds.
                     : (_cycleMovingAverageAlpha * cycleLength) + // Use this alternative when the preceding condition fails.
                       ((1.0 - _cycleMovingAverageAlpha) * // Include this value in the accumulated sum.
@@ -164,16 +164,16 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                     ? _maximumTenure // Use this value when the preceding condition holds.
                     : (int)Math.Ceiling(proposedIncrease); // Use this alternative when the preceding condition fails.
 
-            if (increased <= CurrentTenure &&
+            if (increased <= CurrentTenure && // Require all the stated predicates before taking this branch.
                 CurrentTenure < _maximumTenure)
             { // Keep the work that depends on this condition within the guarded path.
-                increased = CurrentTenure + 1;
+                increased = CurrentTenure + 1; // Set the increased for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             if (increased != CurrentTenure) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                CurrentTenure = increased;
-                tenureChanged = true;
+                CurrentTenure = increased; // Set the current tenure for later work on this path.
+                tenureChanged = true; // Set the tenure changed for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the selected case before the common continuation.
         else if (_lastRepetitionIteration >= 0 &&
@@ -183,21 +183,21 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                      _decreaseAfterIterationsWithoutRepetition) // Use the decrease after iterations without repetition on the right side of the range comparison.
         { // Keep the work that depends on this condition within the guarded path.
             int decreased = (int)Math.Floor(
-                CurrentTenure * _decreaseFactor);
+                CurrentTenure * _decreaseFactor); // Use the scaled result as input 1 to Floor.
 
-            if (decreased >= CurrentTenure &&
+            if (decreased >= CurrentTenure && // Require all the stated predicates before taking this branch.
                 CurrentTenure > _minimumTenure)
             { // Keep the work that depends on this condition within the guarded path.
-                decreased = CurrentTenure - 1;
+                decreased = CurrentTenure - 1; // Set the decreased for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             decreased = Math.Max(_minimumTenure, decreased); // Replace the decreased with the value returned by Max.
-            _lastDecreaseIteration = context.Iteration;
+            _lastDecreaseIteration = context.Iteration; // Set the last decrease iteration for later work on this path.
 
             if (decreased != CurrentTenure) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                CurrentTenure = decreased;
-                tenureChanged = true;
+                CurrentTenure = decreased; // Set the current tenure for later work on this path.
+                tenureChanged = true; // Set the tenure changed for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -207,7 +207,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
 
         int diversificationMoves = 0;
 
-        if (diversificationRequested)
+        if (diversificationRequested) // Use the diversification requested flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
             double basis = Math.Max(
                 1.0, // Use this as the first value in the max comparison.
@@ -216,8 +216,8 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
             double proposedMoves =
                 basis * _diversificationCycleMultiplier;
 
-            diversificationMoves =
-                proposedMoves >= _maximumDiversificationMoves
+            diversificationMoves = // Set the diversification moves for later work on this path.
+                proposedMoves >= _maximumDiversificationMoves // Select the next diversification moves through the condition below.
                     ? _maximumDiversificationMoves // Use this value when the preceding condition holds.
                     : Math.Max( // Use this alternative when the preceding condition fails.
                         1, // Use this as the first value in the max comparison.
@@ -225,15 +225,15 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         } // Rejoin the enclosing operation after handling this condition.
 
         return new ReactiveTabuReaction( // Package this path's result using ReactiveTabuReaction.
-            CurrentTenure,
-            tenureChanged,
-            diversificationRequested,
-            diversificationMoves);
+            CurrentTenure, // Supply CurrentTenure as input 1 to ReactiveTabuReaction.
+            tenureChanged, // Supply tenureChanged as input 2 to ReactiveTabuReaction.
+            diversificationRequested, // Supply diversificationRequested as input 3 to ReactiveTabuReaction.
+            diversificationMoves); // Supply diversificationMoves as input 4 to ReactiveTabuReaction.
     } // End Observe after resolving its result or failure path.
 
     /// <summary>Informs the tenure policy that diversification has been acknowledged.</summary>
     public void AcknowledgeDiversification() // Informs the tenure policy that diversification has been acknowledged.
     { // Limit intermediate state for AcknowledgeDiversification to the current operation.
-        _repetitionsSinceDiversification = 0;
+        _repetitionsSinceDiversification = 0; // Set the repetitions since diversification for later work on this path.
     } // Return control to the caller after AcknowledgeDiversification completes.
 } // End the scope of the members that make up ReactiveTabuTenurePolicy.

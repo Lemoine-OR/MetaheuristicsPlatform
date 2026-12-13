@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
+namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the following types in the MetaheuristicsPlatform.Algorithms.IteratedGreedy namespace.
 
 /// <summary>
 /// Partially destroys an owned complete solution and returns the information required
@@ -79,7 +79,7 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
     public DelegateIteratedGreedyDestruction( // Creates an adapter around a caller-supplied callback.
         IteratedGreedyDestructionDelegate<TSolution,TRemoved> destruction) // Procedure that removes selected components from a solution.
     { // Establish the initial state of DelegateIteratedGreedyDestruction.
-        _destruction = destruction ?? throw new ArgumentNullException(nameof(destruction));
+        _destruction = destruction ?? throw new ArgumentNullException(nameof(destruction)); // Set the destruction for later work on this path.
     } // Complete DelegateIteratedGreedyDestruction construction after its initialization steps.
 
     /// <summary>Removes selected components as part of the destruction phase.</summary>
@@ -108,7 +108,7 @@ public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
     public DelegateIteratedGreedyConstruction( // Creates an adapter around a caller-supplied callback.
         IteratedGreedyConstructionDelegate<TSolution,TRemoved> construction) // Construction method used to assemble a solution.
     { // Establish the initial state of DelegateIteratedGreedyConstruction.
-        _construction = construction ?? throw new ArgumentNullException(nameof(construction));
+        _construction = construction ?? throw new ArgumentNullException(nameof(construction)); // Set the construction for later work on this path.
     } // Complete DelegateIteratedGreedyConstruction construction after its initialization steps.
 
     /// <summary>Reconstructs a full solution after destruction.</summary>

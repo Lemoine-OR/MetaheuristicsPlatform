@@ -29,7 +29,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1016/j.cie.2009.11.003");
+                "10.1016/j.cie.2009.11.003"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -52,30 +52,30 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     public void PublicParametersExcludeHmcrParAndBandwidth()
     { // Set up the input and exercise the contract under test.
         string[] names =
-            typeof(NovelGlobalHarmonySearchParameters)
+            typeof(NovelGlobalHarmonySearchParameters) // Use the result of ToArray as the names for subsequent work.
                 .GetProperties()
-                .Select(static property => property.Name)
+                .Select(static property => property.Name) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
-            names,
+            names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
                 name.Contains(
-                    "HarmonyMemoryConsiderationRate",
+                    "HarmonyMemoryConsiderationRate", // Supply the fixture text expected by Contains.
                     StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
-            names,
+            names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
                 name.Contains(
-                    "PitchAdjustmentRate",
+                    "PitchAdjustmentRate", // Supply the fixture text expected by Contains.
                     StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
-            names,
+            names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
                 name.Contains(
-                    "Bandwidth",
+                    "Bandwidth", // Supply the fixture text expected by Contains.
                     StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
     } // End the scenario after all assertions have been evaluated.
 
@@ -88,7 +88,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
         _ = // Replace the  with the value returned by Optimize.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(2), // Use the value computed by CreateConstantProblem as an input to Optimize.
-                new NovelGlobalHarmonySearchParameters
+                new NovelGlobalHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
@@ -128,7 +128,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
         _ = // Replace the  with the value returned by Optimize.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                new NovelGlobalHarmonySearchParameters
+                new NovelGlobalHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
@@ -155,7 +155,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new NovelGlobalHarmonySearchParameters
+                new NovelGlobalHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 1 // Set the constructed object's maximum improvisations before using it.
@@ -185,13 +185,13 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
-                new NovelGlobalHarmonySearchParameters
+                new NovelGlobalHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(3),
+                new MaxEvaluationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -216,7 +216,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
                     OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
-                new NovelGlobalHarmonySearchParameters
+                new NovelGlobalHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 4 // Set the constructed object's maximum improvisations before using it.
@@ -312,7 +312,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new NovelGlobalHarmonySearchParameters
+            new NovelGlobalHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                 MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
@@ -342,7 +342,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
                 5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static _ => 0.0);
+            static _ => 0.0); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem CreateLinearProblem(
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
@@ -352,7 +352,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
             sense, // Initialize the constructed value using the objective direction.
-            static x => x[0]);
+            static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
@@ -379,7 +379,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
-                Name);
+                Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 
     private sealed class StateCaptureCallback :
@@ -395,10 +395,10 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
         public void OnEvent(
             in OptimizationEvent<double[]> optimizationEvent) // Receive the optimization event through the OptimizationEvent<double[]> contract.
         { // Limit intermediate state for OnEvent to the current operation.
-            if (optimizationEvent.AlgorithmData is
+            if (optimizationEvent.AlgorithmData is // Require all the stated predicates before taking this branch.
                 NovelGlobalHarmonySearchState state &&
                 state.Phase ==
-                    HarmonySearchPhase.CompletedImprovisation)
+                    HarmonySearchPhase.CompletedImprovisation) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
                 CompletedStates.Add(
                     state); // Pass the current algorithm state to Add.

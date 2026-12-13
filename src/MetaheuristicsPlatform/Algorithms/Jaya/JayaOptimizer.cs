@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Jaya;
+namespace MetaheuristicsPlatform.Algorithms.Jaya; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Jaya namespace.
 
 /// <summary>Implements Jaya Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free population optimization that moves every variable toward the current best and away from the current worst without algorithm-specific control parameters</remarks>
@@ -16,7 +16,7 @@ public sealed class JayaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.Jaya,
+            Id = MetaheuristicAlgorithmIds.Jaya, // Set the id for later work on this path.
             Name = "Jaya Algorithm", // Set the constructed object's name before using it.
             Acronym = "Jaya", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -71,7 +71,7 @@ public sealed class JayaOptimizer :
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         var context = new OptimizationContext<double[]>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new JayaState(0, JayaPhase.Initialization, n, null, null);
@@ -97,8 +97,8 @@ public sealed class JayaOptimizer :
             Array.Copy(population[worstIndex], worst, dimension);
 
             state = new JayaState( // Update the current algorithm state for the current search step.
-                iteration - 1,
-                JayaPhase.Search,
+                iteration - 1, // Pass the difference of these values to JayaState.
+                JayaPhase.Search, // Read the search value for JayaState.
                 n, // Carry the computed n into JayaState.
                 objectives[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
                 objectives[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
@@ -112,15 +112,15 @@ public sealed class JayaOptimizer :
                     double magnitude = Math.Abs(population[i][d]);
                     candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
                         population[i][d] + // Include the indexed entry from the indexed entry from the parent population as an additive contribution.
-                        r1 * (best[d] - magnitude) -
-                        r2 * (worst[d] - magnitude);
+                        r1 * (best[d] - magnitude) - // Add this contribution to the preceding terms.
+                        r2 * (worst[d] - magnitude); // Deduct this term from the preceding value.
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(candidate);
                 double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
                 RequireFinite(candidateObjective);
 
-                if (problem.Sense.IsBetter(candidateObjective, objectives[i]))
+                if (problem.Sense.IsBetter(candidateObjective, objectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     Array.Copy(candidate, population[i], dimension);
                     objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
@@ -135,7 +135,7 @@ public sealed class JayaOptimizer :
             worstIndex = WorstIndex(objectives, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
             state = new JayaState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                JayaPhase.CompletedIteration,
+                JayaPhase.CompletedIteration, // Read the completed iteration value for JayaState.
                 n, // Carry the computed n into JayaState.
                 objectives[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
                 objectives[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
@@ -148,31 +148,31 @@ public sealed class JayaOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumJayaIterations",
-                "The configured Jaya iteration limit was reached."),
+                "MaximumJayaIterations", // Supply the literal text used by Stop on this path.
+                "The configured Jaya iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] result = new double[count][];
-        for (int i = 0; i < count; i++) result[i] = new double[dimension];
+        for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int index = 0;
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], values[index])) index = i;
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], values[index])) index = i; // Use the predicate's outcome to decide whether to enter the guarded work.
         return index; // Pass the resulting index back to the caller.
     } // End BestIndex after resolving its result or failure path.
 
     private static int WorstIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of WorstIndex.
         int index = 0;
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[index], values[i])) index = i;
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[index], values[i])) index = i; // Use the predicate's outcome to decide whether to enter the guarded work.
         return index; // Pass the resulting index back to the caller.
     } // End WorstIndex after resolving its result or failure path.
 

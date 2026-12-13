@@ -50,7 +50,7 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
         var descriptor =
             new MetaheuristicDescriptor // Construct the value used for the implementation descriptor before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                Id = "test",
+                Id = "test", // Set the id for later work on this path.
                 Name = "Test", // Set the constructed object's name before using it.
                 SolutionModel = // Set the constructed object's solution model before using it.
                     MetaheuristicSolutionModel.Population
@@ -58,9 +58,9 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
 
         return new OptimizationContext<double[]>( // Package this path's result using OptimizationContext<double[]>.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double[]>.
-            new ArrayProblem(),
+            new ArrayProblem(), // Construct the value consumed as input 2 to OptimizationContext<double[]>.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            new MaxIterationsStoppingCriterion(1));
+            new MaxIterationsStoppingCriterion(1)); // Construct the value consumed as input 4 to OptimizationContext<double[]>.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
     private sealed class ArrayProblem :

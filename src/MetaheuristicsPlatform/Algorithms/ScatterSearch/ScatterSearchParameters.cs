@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
+namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ScatterSearch namespace.
 
 /// <summary>Parameters for the canonical Scatter Search foundation.</summary>
 public sealed class ScatterSearchParameters : IMetaheuristicParameters

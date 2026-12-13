@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe namespace.
 
 /// <summary>Implements Neighborhood-Mutation Differential Evolution for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class NeighborhoodMutationDeOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.NeighborhoodMutationDe,
+            Id = MetaheuristicAlgorithmIds.NeighborhoodMutationDe, // Set the id for later work on this path.
             Name = "Neighborhood-Mutation Differential Evolution", // Set the constructed object's name before using it.
             Acronym = "NMDE", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -66,12 +66,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             List<MultimodalCandidate> next =
                 new(population); // Construct the value used for next before invoking its consumers.
 
-            for (int i = 0; i < population.Count; i++)
+            for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 int[] neighborhood =
                     MultimodalToolkit.NearestIndices( // Compute neighborhood from the inputs supplied in the following call.
                         population, // Pass the parent population to NearestIndices.
-                        i,
+                        i, // Supply i as input 2 to NearestIndices.
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             3, // Use this as the first value in the max comparison.
                             parameters.NeighborhoodSize)); // Use the configured neighborhood size for this operation.
@@ -79,8 +79,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 double[] trialPosition =
                     NeighborhoodMutation( // Compute trial position from the inputs supplied in the following call.
                         population, // Pass the parent population to NeighborhoodMutation.
-                        i,
-                        neighborhood,
+                        i, // Supply i as input 2 to NeighborhoodMutation.
+                        neighborhood, // Supply neighborhood as input 3 to NeighborhoodMutation.
                         problem, // Pass the problem definition to NeighborhoodMutation.
                         random, // Pass the caller's random stream to NeighborhoodMutation.
                         parameters); // Pass the method-specific settings to NeighborhoodMutation.
@@ -88,12 +88,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 MultimodalCandidate trial = // Compute the proposed trial representation once for the operations that follow.
                     MultimodalToolkit.Evaluate( // Compute the proposed trial representation using the operation and inputs below.
                         problem, // Supply the problem definition to the evaluation operation.
-                        trialPosition,
+                        trialPosition, // Supply trialPosition as input 2 to Evaluate.
                         ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
-                if (MultimodalToolkit.Better(
+                if (MultimodalToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                         trial.Objective, // Use trial's objective as an input to Better.
-                        population[i].Objective,
+                        population[i].Objective, // Read the objective value for Better.
                         problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     next[i] = trial; // Store this step's value in the selected entry of next.
             } // Finish the current indexed update before advancing i.
@@ -123,7 +123,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         return MultimodalToolkit.DifferentialTrial( // Return the result of the operation configured by the following arguments.
             population, // Provide the population from which this generation reads or selects candidates.
             targetIndex, // Pass the target candidate index to DifferentialTrial.
-            neighborhood,
+            neighborhood, // Supply neighborhood as input 3 to DifferentialTrial.
             problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
             random, // Pass the caller's random stream to DifferentialTrial.
             parameters.DifferentialWeight, // Use the configured differential weight for this operation.

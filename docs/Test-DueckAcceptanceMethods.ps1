@@ -59,7 +59,7 @@ C $p @("## General description","## Technical specifications","## Complexity","#
 "## Parameters","## API example","## Stable factory ID","## Mathematical details","### Problem formulation",
 "### Update equations / iterations","### Assumptions","### Convergence conditions","### Scientific references",
 "@subpage acceptance_based_trajectory_methods","10.1006/jcph.1993.1010")
-}
+} # Finish the per-entry work before advancing the enumeration.
 C "README.md" @("great-deluge-dueck-1993","record-to-record-travel-dueck-1993","components/acceptance-based-trajectory-methods.html")
 
 Write-Host "Dueck acceptance validation passed: classical Great Deluge + Record-to-Record Travel executable; Extended GDA + Adaptive Flex-Deluge reviewed/deferred; visited-candidate accounting shared." -ForegroundColor Green # Emit the operation status to the runner log.

@@ -24,7 +24,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch,
+            Id = MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch, // Set the id for later work on this path.
             Name = "Novel Global Harmony Search", // Set the constructed object's name before using it.
             Acronym = "NGHS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -77,10 +77,10 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace =
-            continuousProblem.SearchSpace;
+            continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
         int dimension =
-            searchSpace.Dimension;
+            searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -89,7 +89,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         int harmonyMemorySize =
-            parameters.HarmonyMemorySize;
+            parameters.HarmonyMemorySize; // Read the current harmony memory size into the local harmony memory size.
 
         double[][] harmonyMemory =
             new double[harmonyMemorySize][]; // Reserve the ordered storage for harmony memory before its entries are used.
@@ -97,7 +97,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
             new double[harmonyMemorySize]; // Allocate the array that will hold the objective coordinates.
 
-        for (int i = 0; i < harmonyMemorySize; i++)
+        for (int i = 0; i < harmonyMemorySize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             harmonyMemory[i] = // Store this step's value in the selected entry of harmonyMemory.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
@@ -105,7 +105,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -131,7 +131,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
         context.Start(state); // Publish the initial state before advancing the search.
 
-        for (int i = 0; i < harmonyMemorySize; i++)
+        for (int i = 0; i < harmonyMemorySize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             searchSpace.Sample(
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
@@ -152,7 +152,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             if (initializationStop.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    initializationStop,
+                    initializationStop, // Supply initializationStop as input 1 to Complete.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing i.
@@ -160,7 +160,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         double[] improvisedHarmony =
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        for (int improvisation = 1;
+        for (int improvisation = 1; // Process the indexed range using improvisation to select the current entry.
              improvisation <= parameters.MaximumImprovisations; // Keep this pass within the range ending at parameters.MaximumImprovisations.
              improvisation++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the improvisation index.
@@ -199,14 +199,14 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 ImproviseHarmony( // Compute mutated coordinates from the inputs supplied in the following call.
                     harmonyMemory[bestIndex], // Pass the selected entry from harmonyMemory to ImproviseHarmony.
                     harmonyMemory[worstIndex], // Pass the selected entry from harmonyMemory to ImproviseHarmony.
-                    improvisedHarmony,
+                    improvisedHarmony, // Supply improvisedHarmony as input 3 to ImproviseHarmony.
                     parameters.MutationProbability, // Use the configured mutation probability for this operation.
                     searchSpace, // Pass the search-space representation and bounds to ImproviseHarmony.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                    improvisedHarmony,
+                    improvisedHarmony, // Supply improvisedHarmony as input 1 to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFiniteObjective(
@@ -218,7 +218,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             bool candidateWasStrictlyBetter =
                 problem.Sense.IsBetter( // Compute candidate was strictly better from the inputs supplied in the following call.
                     candidateObjective, // Pass the proposed candidate objective to IsBetter.
-                    replacedWorstObjective);
+                    replacedWorstObjective); // Supply replacedWorstObjective as input 2 to IsBetter.
 
             // Canonical NGHS replacement is unconditional: the new harmony
             // replaces the current worst harmony even when it is not better.
@@ -229,12 +229,12 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 candidateObjective;
 
             bestIndex = // Refresh the best index before downstream comparisons or updates.
-                FindBestIndex(
+                FindBestIndex( // Use the result of FindBestIndex to refresh the best index.
                     objectiveValues, // Pass the objective coordinates to FindBestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             worstIndex = // Refresh the worst index before downstream comparisons or updates.
-                FindWorstIndex(
+                FindWorstIndex( // Use the result of FindWorstIndex to refresh the worst index.
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
@@ -278,8 +278,8 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumNovelGlobalHarmonySearchImprovisations",
-                "The configured Novel Global Harmony Search improvisation limit was reached."),
+                "MaximumNovelGlobalHarmonySearchImprovisations", // Supply the literal text used by Stop on this path.
+                "The configured Novel Global Harmony Search improvisation limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -292,10 +292,10 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of ImproviseHarmony.
         ReadOnlySpan<double> lowerBounds =
-            searchSpace.LowerBounds;
+            searchSpace.LowerBounds; // Read the current lower bounds into the local lower bounds.
 
         ReadOnlySpan<double> upperBounds =
-            searchSpace.UpperBounds;
+            searchSpace.UpperBounds; // Read the current upper bounds into the local upper bounds.
 
         int mutatedCoordinates = 0;
 
@@ -315,12 +315,12 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
             if (reflectedBest > upper) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
-                reflectedBest =
+                reflectedBest = // Set the reflected best for later work on this path.
                     upper;
             } // Finish the selected case before the common continuation.
             else if (reflectedBest < lower)
             { // Keep the work that depends on this condition within the guarded path.
-                reflectedBest =
+                reflectedBest = // Set the reflected best for later work on this path.
                     lower;
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -333,7 +333,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             if (random.NextDouble() <= // Enter this case when the value reaches the lower side of the comparison boundary.
                 mutationProbability) // Use the mutation probability on the right side of the range comparison.
             { // Keep the work that depends on this condition within the guarded path.
-                value =
+                value = // Set the value for later work on this path.
                     lower + // Include the lower bound as an additive contribution.
                     (random.NextDouble() * // Include this value in the accumulated sum.
                      (upper - lower)); // Use this value as a factor in the product.
@@ -360,13 +360,13 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
 
-        for (int i = 1; i < objectiveValues.Length; i++)
+        for (int i = 1; i < objectiveValues.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                 objectiveValues[i], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
                 objectiveValues[bestIndex])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
-                bestIndex = i;
+                bestIndex = i; // Set the best index for later work on this path.
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
@@ -379,13 +379,13 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int worstIndex = 0; // Record the worst index for later lookup or update.
 
-        for (int i = 1; i < objectiveValues.Length; i++)
+        for (int i = 1; i < objectiveValues.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                 objectiveValues[worstIndex], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
                 objectiveValues[i])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
-                worstIndex = i;
+                worstIndex = i; // Set the worst index for later work on this path.
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 

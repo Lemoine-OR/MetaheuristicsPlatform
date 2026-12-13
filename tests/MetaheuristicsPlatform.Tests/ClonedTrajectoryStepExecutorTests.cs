@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -18,13 +18,13 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 IntSolution,
                 AddMove>(
                 new AddMoveOperator(),
-                (
+                ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                 { // Keep the callback's work scoped to the current invocation.
                     cloneCount++; // Advance the clone count before processing the next candidate.
                     return solution; // Return the solution representation to the caller.
                 },
-                static (
+                static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy(),
@@ -70,10 +70,10 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 IntSolution,
                 AddMove>(
                 new AddMoveOperator(),
-                static (
+                static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution,
-                static (
+                static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy());

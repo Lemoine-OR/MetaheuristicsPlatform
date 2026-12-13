@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
+namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning namespace.
 
 internal sealed record ComprehensiveLearningPsoState(
     int CompletedIterations, // Receive the completed iterations through the int contract.

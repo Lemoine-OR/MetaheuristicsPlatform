@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
+namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning namespace.
 
 /// <summary>Provides the learning schedule used to configure comprehensive-learning particle updates.</summary>
 public static class ComprehensiveLearningPsoSchedule // Provides the learning schedule used to configure comprehensive-learning particle updates.
@@ -15,7 +15,7 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
         double exponent =
             10.0 * particleIndex / (swarmSize - 1.0);
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             0.05 + // Include this value in the accumulated sum.
             0.45 * // Use this value as a factor in the product.
             (Math.Exp(exponent) - 1.0) / // Use this value as a factor in the product.
@@ -36,6 +36,6 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
     { // Prepare the local state needed to produce the result of InertiaWeight.
         if (maximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(maximumIterations)); // Handle the case where the iteration limit has no positive value.
         double progress = Math.Clamp((double)completedIterations / maximumIterations, 0.0, 1.0);
-        return initialWeight + (finalWeight - initialWeight) * progress;
+        return initialWeight + (finalWeight - initialWeight) * progress; // Return the computed value without retaining local intermediate state.
     } // End InertiaWeight after resolving its result or failure path.
 } // End the scope of the members that make up ComprehensiveLearningPsoSchedule.

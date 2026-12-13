@@ -22,7 +22,7 @@ public sealed class ConfigurationRepetitionMemory
             throw new ArgumentOutOfRangeException(nameof(initialCapacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _entries = new Dictionary<ulong, Entry>(initialCapacity);
+        _entries = new Dictionary<ulong, Entry>(initialCapacity); // Set the entries for later work on this path.
     } // Complete ConfigurationRepetitionMemory construction after its initialization steps.
 
     /// <summary>Number of entries currently represented by the component.</summary>
@@ -41,7 +41,7 @@ public sealed class ConfigurationRepetitionMemory
             throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (_entries.TryGetValue(signature, out Entry previous))
+        if (_entries.TryGetValue(signature, out Entry previous)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Use the lookup result only on the path that found a stored value.
             long cycleLength = iteration - previous.LastIteration;
             if (cycleLength <= 0) // Reject the invalid input or state before the remaining operation can use it.
@@ -56,7 +56,7 @@ public sealed class ConfigurationRepetitionMemory
             return new TabuSearchRepetitionObservation( // Package this path's result using TabuSearchRepetitionObservation.
                 isRepetition: true, // Set the is repetition input explicitly for TabuSearchRepetitionObservation.
                 previousIteration: previous.LastIteration, // Supply the iteration value explicitly at this interface boundary.
-                cycleLength,
+                cycleLength, // Supply cycleLength as input 3 to TabuSearchRepetitionObservation.
                 visitCount: visits); // Set the visit count input explicitly for TabuSearchRepetitionObservation.
         } // Finish handling the existing entry before leaving the lookup branch.
 
@@ -76,8 +76,8 @@ public sealed class ConfigurationRepetitionMemory
     { // Keep the implementation and owned state for Entry within this type.
         public Entry(long lastIteration, long visitCount)
         { // Establish the initial state of Entry.
-            LastIteration = lastIteration;
-            VisitCount = visitCount;
+            LastIteration = lastIteration; // Set the last iteration for later work on this path.
+            VisitCount = visitCount; // Set the visit count for later work on this path.
         } // Complete Entry construction after its initialization steps.
 
         public long LastIteration { get; }

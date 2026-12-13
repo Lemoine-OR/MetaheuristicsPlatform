@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.AntColony;
+namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>
 /// Representation-independent constant deposit policy.
@@ -21,7 +21,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
             throw new ArgumentOutOfRangeException(nameof(deposit)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        _deposit = deposit;
+        _deposit = deposit; // Set the deposit for later work on this path.
     } // Complete ConstantAntSystemDepositPolicy construction after its initialization steps.
 
     /// <summary>Stable component identifier.</summary>
@@ -56,7 +56,7 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
             throw new ArgumentOutOfRangeException(nameof(q)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        _q = q;
+        _q = q; // Set the q for later work on this path.
     } // Complete PositiveInverseObjectiveAntSystemDepositPolicy construction after its initialization steps.
 
     /// <summary>Stable component identifier.</summary>
@@ -84,6 +84,6 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
                 "The Q/L Ant System deposit requires a finite strictly-positive objective."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        return _q / objective;
+        return _q / objective; // Return the computed value without retaining local intermediate state.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up PositiveInverseObjectiveAntSystemDepositPolicy.

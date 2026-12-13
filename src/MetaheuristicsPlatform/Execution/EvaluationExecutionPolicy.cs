@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Execution;
+namespace MetaheuristicsPlatform.Execution; // Keep the following types in the MetaheuristicsPlatform.Execution namespace.
 
 /// <summary>
 /// Generic Auto decision policy for candidate evaluation.
@@ -21,11 +21,11 @@ public static class EvaluationExecutionPolicy
         EvaluationExecutionOptions options, // Requested mode and execution limits.
         int processorCount) // Number of processors available to the policy.
     { // Prepare the local state needed to produce the result of ShouldParallelize.
-        if (candidateCount <= 1 ||
+        if (candidateCount <= 1 || // Take this branch when any of the stated alternatives holds.
             processorCount <= 1 ||
             !characteristics.SupportsParallelEvaluation) // Allow this alternative condition to satisfy the check.
         { // Apply the case selected by the size of the inputs or current state.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Finish processing the size-dependent case.
 
         options.Validate();
@@ -37,8 +37,8 @@ public static class EvaluationExecutionPolicy
             EvaluationExecutionMode.Auto => // Resolve the result for this explicit selection case.
                 ShouldAutoParallelize(
                     candidateCount, // Use the current candidate count for ShouldAutoParallelize.
-                    representationDimension,
-                    characteristics,
+                    representationDimension, // Supply representationDimension as input 2 to ShouldAutoParallelize.
+                    characteristics, // Supply characteristics as input 3 to ShouldAutoParallelize.
                     processorCount), // Use the current processor count for ShouldAutoParallelize.
             _ => throw new ArgumentOutOfRangeException() // Use this fallback for modes that have no more specific branch.
         };
@@ -57,11 +57,11 @@ public static class EvaluationExecutionPolicy
         EvaluationCharacteristics characteristics, // Parallel capability and relative evaluation cost declared by the problem.
         int processorCount) // Number of processors available to the policy.
     { // Prepare the local state needed to produce the result of ShouldAutoParallelize.
-        if (candidateCount <= 1 ||
+        if (candidateCount <= 1 || // Take this branch when any of the stated alternatives holds.
             processorCount <= 1 ||
             !characteristics.SupportsParallelEvaluation) // Allow this alternative condition to satisfy the check.
         { // Apply the case selected by the size of the inputs or current state.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Finish processing the size-dependent case.
 
         // Widen before multiplication so the workload estimate survives large batches or dimensions.
@@ -90,7 +90,7 @@ public static class EvaluationExecutionPolicy
             EvaluationCostHint.Unknown => // Resolve the result for this explicit selection case.
                 PsoLikeCheapWorkRule(
                     candidateCount, // Use the current candidate count for PsoLikeCheapWorkRule.
-                    work,
+                    work, // Supply work as input 2 to PsoLikeCheapWorkRule.
                     processorCount), // Use the current processor count for PsoLikeCheapWorkRule.
 
             _ => false // Use this fallback for modes that have no more specific branch.
@@ -114,7 +114,7 @@ public static class EvaluationExecutionPolicy
                 160L * processorCount); // Compare against this second value before choosing the max.
 
         return
-            candidateCount >= minimumCandidates &&
+            candidateCount >= minimumCandidates && // Compute the value returned to the caller at this exit point.
             work >= minimumWork;
     } // End PsoLikeCheapWorkRule after resolving its result or failure path.
 } // End the scope of the members that make up EvaluationExecutionPolicy.

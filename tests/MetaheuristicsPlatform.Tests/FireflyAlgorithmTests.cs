@@ -23,7 +23,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1007/978-3-642-04944-6_14");
+                "10.1007/978-3-642-04944-6_14"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -33,7 +33,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
                     OptimizationSense.Minimize), // Use OptimizationSense's minimize as an input to CreateLinearProblem.
-                new FireflyParameters
+                new FireflyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
@@ -61,7 +61,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
                     OptimizationSense.Minimize), // Use OptimizationSense's minimize as an input to CreateLinearProblem.
-                new FireflyParameters
+                new FireflyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
                     MaximumIterations = 10, // Bound the number of search updates this fixture can run.
@@ -70,7 +70,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
                     RandomizationAmplitude = 0.0 // Set the constructed object's randomization amplitude before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(3),
+                new MaxEvaluationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -88,7 +88,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(3), // Use the value computed by CreateConstantProblem as an input to Optimize.
-                new FireflyParameters
+                new FireflyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
                     MaximumIterations = 1 // Bound the number of search updates this fixture can run.
@@ -110,7 +110,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
                     OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
-                new FireflyParameters
+                new FireflyParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
@@ -176,13 +176,13 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
                 MetaheuristicAlgorithmIds.Firefly); // Use MetaheuristicAlgorithmIds's firefly as an input to Create.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
-            optimizer);
+            optimizer); // Supply optimizer as input 1 to NotNull.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new FireflyParameters
+            new FireflyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 8, // Fix the initial population size for this scenario.
                 MaximumIterations = 5, // Bound the number of search updates this fixture can run.
@@ -204,7 +204,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
             sense, // Initialize the constructed value using the objective direction.
-            static x => x[0]);
+            static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem
         CreateConstantProblem(int dimension) =>
@@ -214,7 +214,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static _ => 1.0);
+            static _ => 1.0); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
@@ -251,6 +251,6 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
-                Name);
+                Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for FireflyAlgorithmTests.

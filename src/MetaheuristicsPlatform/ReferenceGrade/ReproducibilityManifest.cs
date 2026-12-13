@@ -1,8 +1,8 @@
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
+using System.Security.Cryptography; // Bring the System.Security.Cryptography contracts into scope for this file.
+using System.Text; // Bring the System.Text contracts into scope for this file.
+using System.Text.Json; // Bring the System.Text.Json contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.ReferenceGrade;
+namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in the MetaheuristicsPlatform.ReferenceGrade namespace.
 
 /// <summary>Records the settings and fingerprints needed to identify an optimization run.</summary>
 /// <param name="AlgorithmId">Stable identifier of the algorithm associated with the record.</param>
@@ -50,7 +50,7 @@ public sealed record ReproducibilityManifest(
         }; // Complete the initialized value before exposing it to subsequent work.
 
         byte[] payload =
-            JsonSerializer.SerializeToUtf8Bytes(canonical);
+            JsonSerializer.SerializeToUtf8Bytes(canonical); // Use the result of SerializeToUtf8Bytes as the payload for subsequent work.
 
         return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
                 SHA256.HashData(payload)) // Use the value computed by HashData as an input to ToHexString.
@@ -62,6 +62,6 @@ public sealed record ReproducibilityManifest(
         if (string.IsNullOrWhiteSpace(value)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reproducibility manifest fields must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
-                name);
+                name); // Supply name as input 2 to ArgumentException.
     } // Return control to the caller after Require completes.
 } // End the scope of the members that make up ReproducibilityManifest.

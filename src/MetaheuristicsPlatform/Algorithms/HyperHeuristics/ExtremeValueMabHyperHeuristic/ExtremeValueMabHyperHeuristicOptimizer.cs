@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.HyperHeuristics; // Use the common domain and low-level heuristic abstractions.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic namespace.
 
 /// <summary>Implements Extreme-Value Dynamic Multi-Armed Bandit AOS for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
@@ -15,12 +15,12 @@ public sealed class ExtremeValueMabHyperHeuristicOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.ExtremeValueMabHyperHeuristic,
+            Id = MetaheuristicAlgorithmIds.ExtremeValueMabHyperHeuristic, // Set the id for later work on this path.
             Name = "Extreme-Value Dynamic Multi-Armed Bandit AOS", // Set the constructed object's name before using it.
             Acronym = "ExDMAB", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
@@ -80,7 +80,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
             HyperHeuristicCandidate candidate = // Compute the candidate solution once for the operations that follow.
                 HyperHeuristicToolkit.CloneAndApply( // Compute the candidate solution using the operation and inputs below.
-                    domain, current, selected, random, ref evaluations);
+                    domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
             double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense);
             pulls[selected]++;
@@ -89,14 +89,14 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             rewards[selected] = ExtremeReward(rewardWindows[selected]); // Store this step's value in the selected entry of rewards.
             if (reward > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
 
-            if (HyperHeuristicToolkit.Better(
+            if (HyperHeuristicToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                     current.Objective, // Use current's objective as an input to Better.
                     best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
                         current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
-                        current.Objective);
+                        current.Objective); // Read the objective value for HyperHeuristicCandidate.
 
             trace.Add(domain.Heuristics[selected].Id);
         } // Finish the current indexed update before advancing iteration.
@@ -107,10 +107,10 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
     private static int ExtremeUcbSelect(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int iteration, double exploration, IRandomSource random)
     { // Prepare the local state needed to produce the result of ExtremeUcbSelect.
-        for (int i=0;i<pulls.Count;i++) if (pulls[i]==0) return i;
+        for (int i=0;i<pulls.Count;i++) if (pulls[i]==0) return i; // Process the indexed range using i to select the current entry.
         double[] score = new double[pulls.Count];
-        for (int i=0;i<score.Length;i++) score[i]=rewards[i]+exploration*Math.Sqrt(Math.Log(Math.Max(2,iteration+1))/pulls[i]);
-        return HyperHeuristicToolkit.BestScoreIndex(score, random);
+        for (int i=0;i<score.Length;i++) score[i]=rewards[i]+exploration*Math.Sqrt(Math.Log(Math.Max(2,iteration+1))/pulls[i]); // Process the indexed range using i to select the current entry.
+        return HyperHeuristicToolkit.BestScoreIndex(score, random); // Return the result produced by BestScoreIndex directly to the caller.
     } // End ExtremeUcbSelect after resolving its result or failure path.
     private static double ExtremeReward(IEnumerable<double> rewards) { return rewards.Any() ? rewards.Max() : 0.0; }
 } // End the scope of the members that make up ExtremeValueMabHyperHeuristicOptimizer.

@@ -28,7 +28,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             precision: 12); // Use this decimal precision when comparing the expected floating-point values.
 
         context = // Update the context carrying run state and services for the current search step.
-            CreateContext(
+            CreateContext( // Use the result of CreateContext to refresh the context.
                 completedLevels: 2, // Set the completed levels input explicitly for CreateContext.
                 currentTemperature: 1.0); // Set the current temperature input explicitly for CreateContext.
 
@@ -244,7 +244,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     { // Set up the input and exercise the contract under test.
         IReadOnlyList<
             SimulatedAnnealingCoolingScheduleDescriptor> catalog =
-            SimulatedAnnealingCoolingScheduleCatalog.All;
+            SimulatedAnnealingCoolingScheduleCatalog.All; // Read the current all into the local catalog.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10, // Supply the expected value from the fixture's contract.
@@ -253,7 +253,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10, // Supply the expected value from the fixture's contract.
             catalog.Select( // Read the observed result to compare against the expectation.
-                    entry => entry.Id)
+                    entry => entry.Id) // Provide the callback that supplies this argument's behavior when invoked.
                 .Distinct(
                     StringComparer.Ordinal) // Use StringComparer's ordinal as an input to Distinct.
                 .Count());
@@ -261,7 +261,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10, // Supply the expected value from the fixture's contract.
             catalog.Select( // Read the observed result to compare against the expectation.
-                    entry => entry.Kind)
+                    entry => entry.Kind) // Provide the callback that supplies this argument's behavior when invoked.
                 .Distinct()
                 .Count());
     } // End the scenario after all assertions have been evaluated.
@@ -346,8 +346,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
         _ = // Replace the  with the value returned by Optimize.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new QuadraticProblem(),
-                new SimulatedAnnealingParameters
+                new QuadraticProblem(), // Construct the value consumed as input 1 to Optimize.
+                new SimulatedAnnealingParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     InitialTemperature = 10.0, // Set the constructed object's initial temperature before using it.
                     MinimumTemperature = 1e-9, // Set the constructed object's minimum temperature before using it.
@@ -355,8 +355,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                     StopAtMinimumTemperature = false, // Set the constructed object's stop at minimum temperature before using it.
                     CustomCoolingSchedule = schedule // Set the constructed object's custom cooling schedule before using it.
                 }, // Keep the completed fixture settings together as one input.
-                new ImmutableSolutionCloner<IntSolution>(),
-                new MaxIterationsStoppingCriterion(2),
+                new ImmutableSolutionCloner<IntSolution>(), // Construct the value consumed as input 3 to Optimize.
+                new MaxIterationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 20260815UL // Fix the random stream for repeatable execution of this fixture.
@@ -382,7 +382,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             double.IsFinite( // Use the value computed by IsFinite as an input to True.
-                schedule.LastContext.LevelObjectiveVariance));
+                schedule.LastContext.LevelObjectiveVariance)); // Read the level objective variance value for IsFinite.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -414,8 +414,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic); // Use SimulatedAnnealingCoolingScheduleKind's hajek logarithmic as an input to Get.
 
         Assert.Same( // Verify that the operation preserves reference identity.
-            byId,
-            byKind);
+            byId, // Supply byId as input 1 to Same.
+            byKind); // Supply byKind as input 2 to Same.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -471,11 +471,11 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             out AddMove move) // Return the move through this output parameter.
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            ArgumentNullException.ThrowIfNull(
+            ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
                 random); // Pass the caller's random stream to ThrowIfNull.
 
-            move =
-                solution.Value > 0
+            move = // Set the move for later work on this path.
+                solution.Value > 0 // Select the next move through the condition below.
                     ? new AddMove(-1) // Use this value when the preceding condition holds.
                     : new AddMove(+1); // Use this alternative when the preceding condition fails.
 
@@ -511,7 +511,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         { // Limit intermediate state for Undo to the current operation.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
-                    undo);
+                    undo); // Supply undo as input 1 to IntSolution.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for AddMoveOperator.
 
@@ -552,9 +552,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             in SimulatedAnnealingCoolingContext context) // Use the context carrying run state and services supplied by the caller.
         { // Resolve the requested value from the available inputs and state.
             CallCount++; // Advance the call count before processing the next candidate.
-            LastContext = context;
+            LastContext = context; // Set the last context for later work on this path.
 
-            return
+            return // Return the computed value without retaining local intermediate state.
                 context.CurrentTemperature * // Use this value as a factor in the product.
                 0.5; // Use this value as a factor in the product.
         } // End the lookup after resolving the requested value or its failure path.

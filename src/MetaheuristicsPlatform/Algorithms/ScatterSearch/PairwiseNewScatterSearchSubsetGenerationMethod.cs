@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
+namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ScatterSearch namespace.
 
 /// <summary>
 /// Canonical simple subset generation: all unordered pairs containing at least
@@ -13,23 +13,23 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
     public IReadOnlyList<ScatterSearchSubset<TSolution>> Generate( // Generates subsets from the current reference set.
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet) // Reference set used or updated by the operation.
     { // Prepare the local state needed to produce the result of Generate.
-        ArgumentNullException.ThrowIfNull(referenceSet);
+        ArgumentNullException.ThrowIfNull(referenceSet); // Apply the ThrowIfNull guard before using the current inputs.
 
         var subsets =
             new List<ScatterSearchSubset<TSolution>>(); // Construct the value used for subsets before invoking its consumers.
 
-        for (int i = 0; i < referenceSet.Count; i++)
+        for (int i = 0; i < referenceSet.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            for (int j = i + 1; j < referenceSet.Count; j++)
+            for (int j = i + 1; j < referenceSet.Count; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
-                if (!referenceSet[i].IsNew &&
+                if (!referenceSet[i].IsNew && // Require all the stated predicates before taking this branch.
                     !referenceSet[j].IsNew) // Require this additional condition before taking the guarded path.
                 { // Exclude the current entry from the rest of this iteration.
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Process only entries that survive this filter.
 
                 subsets.Add(
-                    new ScatterSearchSubset<TSolution>(
+                    new ScatterSearchSubset<TSolution>( // Construct the value consumed as input 1 to Add.
                         new[] // Build the sequence from the typed elements supplied below.
                         { // List the values in the order expected by the receiving operation.
                             referenceSet[i],

@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.AntColony;
+namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>
 /// Shared constructive transition engine for Ant System descendants.
@@ -13,8 +13,8 @@ internal sealed class AntSystemConstructionEngine<
     TComponent,
     TPheromoneKey,
     TEnumerator>
-    where TPheromoneKey : notnull
-    where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent>
+    where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
+    where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntSystemConstructionEngine within this type.
     private readonly IAntColonyConstructionModel<
         TSolution,
@@ -29,7 +29,7 @@ internal sealed class AntSystemConstructionEngine<
             TPheromoneKey,
             TEnumerator> model)
     { // Establish the initial state of AntSystemConstructionEngine.
-        _model = model ?? throw new ArgumentNullException(nameof(model));
+        _model = model ?? throw new ArgumentNullException(nameof(model)); // Set the model for later work on this path.
     } // Complete AntSystemConstructionEngine construction after its initialization steps.
 
     public AntColonyConstructionResult<TSolution, TPheromoneKey> Construct(
@@ -70,7 +70,7 @@ internal sealed class AntSystemConstructionEngine<
             } // Continue into the operation only when the guard permits it.
 
             TEnumerator enumerator =
-                _model.GetCandidateEnumerator(in solution, problem);
+                _model.GetCandidateEnumerator(in solution, problem); // Use the result of GetCandidateEnumerator as the enumerator for subsequent work.
 
             var components = new List<TComponent>();
             var keys = new List<TPheromoneKey>();
@@ -87,7 +87,7 @@ internal sealed class AntSystemConstructionEngine<
                         problem); // Pass the problem definition to GetPheromoneKey.
 
                 double tau =
-                    pheromones.Get(key);
+                    pheromones.Get(key); // Use the result of Get as the tau for subsequent work.
 
                 if (!double.IsFinite(tau) || tau <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
                 { // Reject values that fail the numeric validity check before further arithmetic.
@@ -115,7 +115,7 @@ internal sealed class AntSystemConstructionEngine<
                     } // Keep the validation failure inside the guard condition.
 
                     logWeight += // Accumulate this contribution in the log weight.
-                        beta * Math.Log(eta);
+                        beta * Math.Log(eta); // Compute the next log weight from the following expression.
                 } // Rejoin the enclosing operation after handling this condition.
 
                 components.Add(component);
@@ -132,16 +132,16 @@ internal sealed class AntSystemConstructionEngine<
 
             int selectedIndex;
 
-            if (exploitationProbability > 0.0 &&
+            if (exploitationProbability > 0.0 && // Require all the stated predicates before taking this branch.
                 random.NextDouble() < exploitationProbability) // Draw the stochastic input from the current random source.
             { // Keep the work that requires this condition separate from its alternative.
-                selectedIndex = 0;
+                selectedIndex = 0; // Set the selected index for later work on this path.
 
-                for (int i = 1; i < logWeights.Count; i++)
+                for (int i = 1; i < logWeights.Count; i++) // Process the indexed range using i to select the current entry.
                 { // Process the current item selected by the i index.
                     if (logWeights[i] > logWeights[selectedIndex]) // Enter this case when the value reaches the upper side of the comparison boundary.
                     { // Keep the work that depends on this condition within the guarded path.
-                        selectedIndex = i;
+                        selectedIndex = i; // Set the selected index for later work on this path.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing i.
             } // Finish the selected case before the common continuation.
@@ -149,10 +149,10 @@ internal sealed class AntSystemConstructionEngine<
             { // Handle the complementary case after the preceding condition failed.
                 // Gumbel-max is exactly equivalent to proportional categorical
                 // sampling while remaining numerically stable in log space.
-                selectedIndex = 0;
+                selectedIndex = 0; // Set the selected index for later work on this path.
                 double selectedScore = double.NegativeInfinity;
 
-                for (int i = 0; i < logWeights.Count; i++)
+                for (int i = 0; i < logWeights.Count; i++) // Process the indexed range using i to select the current entry.
                 { // Process the current item selected by the i index.
                     double u = random.NextDouble();
 
@@ -165,15 +165,15 @@ internal sealed class AntSystemConstructionEngine<
                     u = Math.Max(double.Epsilon, u); // Replace the u with the value returned by Max.
 
                     double gumbel =
-                        -Math.Log(-Math.Log(u));
+                        -Math.Log(-Math.Log(u)); // Compute the initial gumbel with the indicated sign or logical test.
 
                     double score =
                         logWeights[i] + gumbel;
 
                     if (score > selectedScore) // Enter this case when the value reaches the upper side of the comparison boundary.
                     { // Keep the work that depends on this condition within the guarded path.
-                        selectedScore = score;
-                        selectedIndex = i;
+                        selectedScore = score; // Set the selected score for later work on this path.
+                        selectedIndex = i; // Set the selected index for later work on this path.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing i.
             } // Finish the alternative path before continuing.
@@ -184,7 +184,7 @@ internal sealed class AntSystemConstructionEngine<
             TPheromoneKey selectedKey =
                 keys[selectedIndex];
 
-            _model.ApplyComponent(
+            _model.ApplyComponent( // Apply the prepared operation through ApplyComponent at this point.
                 ref solution, // Pass the solution representation to the update or repair operation.
                 in selectedComponent, // Pass selectedComponent by read-only reference to ApplyComponent.
                 problem); // Pass the problem definition to the update or repair operation.
@@ -196,8 +196,8 @@ internal sealed class AntSystemConstructionEngine<
 
         return new AntColonyConstructionResult<TSolution, TPheromoneKey>( // Package this path's result using AntColonyConstructionResult<TSolution, TPheromoneKey>.
             solution, // Pass the solution representation to AntColonyConstructionResult<TSolution, TPheromoneKey>.
-            path,
-            steps,
-            transitionEvaluations);
+            path, // Supply path as input 2 to AntColonyConstructionResult<TSolution, TPheromoneKey>.
+            steps, // Supply steps as input 3 to AntColonyConstructionResult<TSolution, TPheromoneKey>.
+            transitionEvaluations); // Supply transitionEvaluations as input 4 to AntColonyConstructionResult<TSolution, TPheromoneKey>.
     } // End Construct after resolving its result or failure path.
 } // End the scope of the members that make up AntSystemConstructionEngine.

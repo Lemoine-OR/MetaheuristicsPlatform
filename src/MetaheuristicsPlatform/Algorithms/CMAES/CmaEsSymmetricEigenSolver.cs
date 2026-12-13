@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.CMAES;
+namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CMAES namespace.
 
 /// <summary>
 /// Small dependency-free Jacobi eigensolver for real symmetric matrices.
@@ -32,7 +32,7 @@ internal static class CmaEsSymmetricEigenSolver
         Span<double> a = useStack
             ? stackalloc double[matrix.Length] // Use this value when the preceding condition holds.
             : matrix.ToArray(); // Use this alternative when the preceding condition fails.
-        if (useStack)
+        if (useStack) // Use the use stack flag to select this path.
             matrix.CopyTo(a); // Transfer the values in source order into the selected destination.
 
         eigenvectors.Clear(); // Discard the previous contents before this storage is reused.
@@ -47,13 +47,13 @@ internal static class CmaEsSymmetricEigenSolver
                 32, // Use this as the first value in the max comparison.
                 8 * dimension * dimension); // Compare against this second value before choosing the max.
 
-        for (int sweep = 0;
+        for (int sweep = 0; // Process the indexed range using sweep to select the current entry.
              sweep < maximumSweeps; // Keep this pass within the range ending at maximumSweeps.
              sweep++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the sweep index.
             double offDiagonalMax = 0.0;
 
-            for (int p = 0; p < dimension - 1; p++)
+            for (int p = 0; p < dimension - 1; p++) // Process the indexed range using p to select the current entry.
             { // Process the current item selected by the p index.
                 int pOffset = p * dimension;
                 int pp = pOffset + p;
@@ -80,7 +80,7 @@ internal static class CmaEsSymmetricEigenSolver
                                 Math.Abs(app * aqq))); // Compare against this second value before choosing the max.
 
                     if (Math.Abs(apq) <= // Enter this case when the value reaches the lower side of the comparison boundary.
-                        1e-14 * Math.Max(1.0, scale))
+                        1e-14 * Math.Max(1.0, scale)) // Supply the other side of the range comparison.
                     { // Exclude the current entry from the rest of this iteration.
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Process only entries that survive this filter.
@@ -121,7 +121,7 @@ internal static class CmaEsSymmetricEigenSolver
                          r < dimension; // Keep this pass within the range ending at dimension.
                          r++, rowOffset += dimension) // Advance the traversal index only after processing the current entry.
                     {
-                        if (r == p || r == q)
+                        if (r == p || r == q) // Take this branch when any of the stated alternatives holds.
                         { // Exclude the current entry from the rest of this iteration.
                             continue; // Leave this entry out of the remaining work for the current pass.
                         } // Process only entries that survive this filter.
@@ -165,7 +165,7 @@ internal static class CmaEsSymmetricEigenSolver
         } // Finish the current indexed update before advancing sweep.
 
         double minEigenvalue =
-            double.PositiveInfinity;
+            double.PositiveInfinity; // Read the current positive infinity into the local min eigenvalue.
 
         double maxEigenvalue =
             0.0;
@@ -200,7 +200,7 @@ internal static class CmaEsSymmetricEigenSolver
                 Math.Sqrt(eigenvalue); // Take the square root after computing the supplied expression.
         } // Finish the current indexed update before advancing i.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             maxEigenvalue / // Use the max eigenvalue as the numerator.
             minEigenvalue; // Use this denominator to scale the numerator.
     } // End Decompose after resolving its result or failure path.
@@ -211,7 +211,7 @@ internal static class CmaEsSymmetricEigenSolver
         Span<double> matrix) // Receive the matrix through the Span<double> contract.
     { // Limit intermediate state for ReconstructPositiveDefinite to the current operation.
         int dimension =
-            axisScales.Length;
+            axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
             matrix.Length != dimension * dimension)
@@ -239,7 +239,7 @@ internal static class CmaEsSymmetricEigenSolver
                         (row * dimension) + // Include this value in the accumulated sum.
                         column]; // Include the column in the accumulated sum.
 
-                for (int other = 0;
+                for (int other = 0; // Process the indexed range using other to select the current entry.
                      other <= row; // Keep this pass within the range ending at row.
                      other++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the other index.
@@ -274,7 +274,7 @@ internal static class CmaEsSymmetricEigenSolver
         Span<double> destination) // Receive the destination through the Span<double> contract.
     { // Limit intermediate state for Transform to the current operation.
         int dimension =
-            axisScales.Length;
+            axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
             standardNormal.Length != dimension ||
@@ -314,7 +314,7 @@ internal static class CmaEsSymmetricEigenSolver
         Span<double> destination) // Receive the destination through the Span<double> contract.
     { // Apply the proposed operation to the supplied candidate or state.
         int dimension =
-            axisScales.Length;
+            axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
             vector.Length != dimension ||

@@ -18,11 +18,11 @@ public readonly struct TabuAspirationContext
         double bestObjective, // Best objective observed by the run at this checkpoint.
         double candidateObjective) // Objective of the proposal evaluated by the decision.
     { // Establish the initial state of TabuAspirationContext.
-        Iteration = iteration;
-        EvaluationIndex = evaluationIndex;
-        CurrentObjective = currentObjective;
-        BestObjective = bestObjective;
-        CandidateObjective = candidateObjective;
+        Iteration = iteration; // Set the iteration for later work on this path.
+        EvaluationIndex = evaluationIndex; // Set the evaluation index for later work on this path.
+        CurrentObjective = currentObjective; // Set the current objective for later work on this path.
+        BestObjective = bestObjective; // Set the best objective for later work on this path.
+        CandidateObjective = candidateObjective; // Set the candidate objective for later work on this path.
     } // Complete TabuAspirationContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.GreyWolf;
+namespace MetaheuristicsPlatform.Algorithms.GreyWolf; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GreyWolf namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum GreyWolfOptimizerPhase // Identifies the algorithm phase reported by a search checkpoint.

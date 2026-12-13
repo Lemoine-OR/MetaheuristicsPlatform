@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Core;
+namespace MetaheuristicsPlatform.Core; // Keep the following types in the MetaheuristicsPlatform.Core namespace.
 
 /// <summary>
 /// Specifies whether an optimization problem is minimized or maximized.

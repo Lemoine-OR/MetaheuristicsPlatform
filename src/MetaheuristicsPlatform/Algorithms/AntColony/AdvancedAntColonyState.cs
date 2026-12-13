@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.AntColony;
+namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>Runtime state shared by the advanced ACO algorithms.</summary>
 public readonly record struct AdvancedAntColonyState(

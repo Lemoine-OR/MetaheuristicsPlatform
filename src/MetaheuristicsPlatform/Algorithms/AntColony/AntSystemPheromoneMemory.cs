@@ -1,11 +1,11 @@
-namespace MetaheuristicsPlatform.Algorithms.AntColony;
+namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>
 /// Sparse lazy pheromone memory shared by Ant System descendants.
 /// Optional lower/upper bounds make the same storage usable by MMAS.
 /// </summary>
 internal sealed class AntSystemPheromoneMemory<TKey>
-    where TKey : notnull
+    where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntSystemPheromoneMemory within this type.
     private readonly Dictionary<TKey, Entry> _entries;
     private readonly double _initialPheromone;
@@ -48,10 +48,10 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         } // Continue into the operation only when the guard permits it.
 
         _initialPheromone = Clamp(initialPheromone, minimum, maximum); // Replace the initial pheromone with the value returned by Clamp.
-        _retention = 1.0 - evaporationRate;
-        _minimum = minimum;
-        _maximum = maximum;
-        _entries = new Dictionary<TKey, Entry>(comparer);
+        _retention = 1.0 - evaporationRate; // Set the retention for later work on this path.
+        _minimum = minimum; // Set the minimum for later work on this path.
+        _maximum = maximum; // Set the maximum for later work on this path.
+        _entries = new Dictionary<TKey, Entry>(comparer); // Set the entries for later work on this path.
     } // Complete AntSystemPheromoneMemory construction after its initialization steps.
 
     public int Count => _entries.Count;
@@ -60,19 +60,19 @@ internal sealed class AntSystemPheromoneMemory<TKey>
 
     public double Get(TKey key)
     { // Resolve the requested value from the available inputs and state.
-        if (_entries.TryGetValue(key, out Entry entry))
+        if (_entries.TryGetValue(key, out Entry entry)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Use the lookup result only on the path that found a stored value.
             entry = Materialize(entry); // Replace the entry with the value returned by Materialize.
             _entries[key] = entry; // Store this step's value in the selected entry of _entries.
-            return entry.Value;
+            return entry.Value; // Expose the resulting value to the caller.
         } // Finish handling the existing entry before leaving the lookup branch.
 
         double value =
-            Bound(Decay(_initialPheromone, _evaporationRounds));
+            Bound(Decay(_initialPheromone, _evaporationRounds)); // Use the result of Bound as the value for subsequent work.
 
         _entries.Add(
-            key,
-            new Entry(value, _evaporationRounds));
+            key, // Supply key as input 1 to Add.
+            new Entry(value, _evaporationRounds)); // Construct the value consumed as input 2 to Add.
 
         return value; // Pass the resulting value back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
@@ -102,13 +102,13 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         _entries[key] = // Store this step's value in the selected entry of _entries.
             new Entry(
                 Bound(value), // Use the value computed by Bound as an input to Entry.
-                _evaporationRounds);
+                _evaporationRounds); // Supply _evaporationRounds as input 2 to Entry.
     } // Return control to the caller after Set completes.
 
     public void Reset()
     { // Remove prior operation state before it can affect subsequent work.
         _entries.Clear(); // Discard the previous contents before this storage is reused.
-        _evaporationRounds = 0;
+        _evaporationRounds = 0; // Set the evaporation rounds for later work on this path.
     } // Complete the reset before another operation uses this state.
 
     private Entry Materialize(Entry entry)
@@ -124,7 +124,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
 
         return new Entry( // Package this path's result using Entry.
             Bound(Decay(entry.Value, rounds)), // Use the value computed by Bound as an input to Entry.
-            _evaporationRounds);
+            _evaporationRounds); // Supply _evaporationRounds as input 2 to Entry.
     } // End Materialize after resolving its result or failure path.
 
     private double Decay(double value, int rounds)
@@ -134,7 +134,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
             return value; // Pass the resulting value back to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return value *
+        return value * // Return the computed value without retaining local intermediate state.
             Math.Pow(_retention, rounds); // Use this value as a factor in the product.
     } // End Decay after resolving its result or failure path.
 

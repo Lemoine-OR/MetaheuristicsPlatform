@@ -1,9 +1,9 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.TA;
+namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TA namespace.
 
 /// <summary>
 /// Deterministic Dueck-Scheuer threshold-acceptance rule.
@@ -39,12 +39,12 @@ public sealed class ThresholdAcceptancePolicy :
                 nameof(threshold)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Threshold =
+        Threshold = // Set the threshold for later work on this path.
             threshold;
     } // Return control to the caller after SetThreshold completes.
 
     /// <inheritdoc />
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -52,9 +52,9 @@ public sealed class ThresholdAcceptancePolicy :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (context.Quality != // Handle the case where the compared values differ.
-            TrajectoryTransitionQuality.Worsening)
+            TrajectoryTransitionQuality.Worsening) // Compare the preceding value against this reference.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return true;
+            return true; // Report the affirmative outcome for this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         double degradation =
@@ -63,7 +63,7 @@ public sealed class ThresholdAcceptancePolicy :
                 context.CurrentObjective, // Use context's current objective as an input to ComputeDegradation.
                 context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.
 
-        return
+        return // Use the comparison outcome as the method's result.
             degradation <= // Use the degradation on the left side of the range comparison.
             Threshold; // Use the threshold on the right side of the range comparison.
     } // End ShouldAccept after resolving its result or failure path.

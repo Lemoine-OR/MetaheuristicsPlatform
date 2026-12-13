@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea namespace.
 /// <summary>Implements RVEA for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
@@ -12,7 +12,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.Rvea,
+        Id = MetaheuristicAlgorithmIds.Rvea, // Set the id for later work on this path.
         Name = "Reference Vector Guided Evolutionary Algorithm", // Set the constructed object's name before using it.
         Acronym = "RVEA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -61,7 +61,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             population = Select( // Update the parent population for the current search step.
                 population, parameters.PopulationSize, problem.ObjectiveSenses, // Use the parent population when determining the next selection.
                 references, parameters.Alpha, // Carry the computed references into Select.
-                (generation + 1.0) / parameters.MaximumGenerations);
+                (generation + 1.0) / parameters.MaximumGenerations); // Use the normalized result as input 6 to Select.
             if ((generation + 1) % parameters.AdaptationFrequency == 0) // Apply the case that requires these values to match.
                 references = Adapt(baseReferences, population, problem.ObjectiveSenses); // Replace the references with the value returned by Adapt.
         } // Finish the current indexed update before advancing generation.
@@ -79,7 +79,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         double[][] normalized = ReferenceDirectionUtilities.NormalizeObjectives(candidates, senses);
         Dictionary<int, (MoCandidate Candidate, double Apd)> best = new(); // Keep the best available while comparing subsequent candidates.
-        for (int i = 0; i < candidates.Count; i++)
+        for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             var association = ReferenceDirectionUtilities.Associate(normalized[i], references);
             double magnitude = Math.Sqrt(normalized[i].Sum(value => value * value));
@@ -92,21 +92,21 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
                 Math.Pow(progress, alpha) * // Use this value as a factor in the product.
                 angle / // Use the angle as a factor in the product.
                 Math.Max(gamma, 1e-12)); // Use this denominator to scale the numerator.
-            if (!best.TryGetValue(association.Reference, out var current) ||
+            if (!best.TryGetValue(association.Reference, out var current) || // Take this branch when any of the stated alternatives holds.
                 apd < current.Apd)
                 best[association.Reference] = (candidates[i], apd); // Write the indexed entry from the best solution retained so far into its indexed slot.
         } // Finish the current indexed update before advancing i.
         List<MoCandidate> selected = best.Values
-            .OrderBy(item => item.Apd)
-            .Select(item => item.Candidate)
-            .Take(size)
+            .OrderBy(item => item.Apd) // Apply the stated ordering key to the sequence.
+            .Select(item => item.Candidate) // Project each input entry to the form consumed by the next stage.
+            .Take(size) // Restrict the sequence to the requested number of leading entries.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
         if (selected.Count < size) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             foreach (MoCandidate candidate in // Process each candidate from the supplied sequence.
                 MultiobjectiveToolkit.NsgaEnvironmentalSelection(candidates, size, senses))
             { // Handle the current candidate from the input sequence.
-                if (!selected.Contains(candidate) && selected.Count < size)
+                if (!selected.Contains(candidate) && selected.Count < size) // Require all the stated predicates before taking this branch.
                     selected.Add(candidate);
             } // Finish the current candidate before advancing the sequence.
         } // Finish processing the size-dependent case.
@@ -142,7 +142,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         { // Process the current item selected by the objective index.
             double min = double.PositiveInfinity;
             double max = double.NegativeInfinity;
-            for (int i = 0; i < population.Count; i++)
+            for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 double value = MultiobjectiveToolkit.Normalize(
                     population[i].Objectives[objective], senses[objective]); // Pass the selected entry from population[i].Objectives to Normalize.
@@ -164,7 +164,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             norm = Math.Sqrt(norm); // Replace the norm with the value returned by Sqrt.
             if (norm > 0.0) // Enter this case when the value reaches the upper side of the comparison boundary.
                 for (int objective = 0; objective < objectives; objective++) // Index this pass using the objective coordinates as its boundary.
-                    adapted[i][objective] /= norm;
+                    adapted[i][objective] /= norm; // Normalize the selected buffer entry by this divisor.
         } // Finish the current indexed update before advancing i.
         return adapted; // Pass the resulting adapted back to the caller.
     } // End Adapt after resolving its result or failure path.

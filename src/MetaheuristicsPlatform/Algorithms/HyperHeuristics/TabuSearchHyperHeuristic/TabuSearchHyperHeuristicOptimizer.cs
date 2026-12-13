@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.HyperHeuristics; // Use the common domain and low-level heuristic abstractions.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic namespace.
 
 /// <summary>Implements Tabu-Search Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
@@ -15,12 +15,12 @@ public sealed class TabuSearchHyperHeuristicOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.TabuSearchHyperHeuristic,
+            Id = MetaheuristicAlgorithmIds.TabuSearchHyperHeuristic, // Set the id for later work on this path.
             Name = "Tabu-Search Hyper-Heuristic", // Set the constructed object's name before using it.
             Acronym = "TS-HH", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
@@ -79,21 +79,21 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
             HyperHeuristicCandidate candidate = // Compute the candidate solution once for the operations that follow.
                 HyperHeuristicToolkit.CloneAndApply( // Compute the candidate solution using the operation and inputs below.
-                    domain, current, selected, random, ref evaluations);
+                    domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
             double signed = HyperHeuristicToolkit.SignedImprovement(current.Objective, candidate.Objective, domain.Sense);
             scores[selected] = (1.0 - parameters.LearningRate) * scores[selected] + parameters.LearningRate * Math.Max(0.0, signed); // Store this step's value in the selected entry of scores.
             if (signed > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
             else tabuUntil[selected] = iteration + parameters.TabuTenure;
 
-            if (HyperHeuristicToolkit.Better(
+            if (HyperHeuristicToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                     current.Objective, // Use current's objective as an input to Better.
                     best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
                         current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
-                        current.Objective);
+                        current.Objective); // Read the objective value for HyperHeuristicCandidate.
 
             trace.Add(domain.Heuristics[selected].Id);
         } // Finish the current indexed update before advancing iteration.
@@ -105,7 +105,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     private static int SelectNonTabuHeuristic(IReadOnlyList<double> scores, IReadOnlyList<int> tabuUntil, int iteration, double exploration, IRandomSource random)
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int best = -1; double bestValue = double.NegativeInfinity; // Keep the best available while comparing subsequent candidates.
-        for (int i = 0; i < scores.Count; i++)
+        for (int i = 0; i < scores.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (tabuUntil[i] > iteration) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.

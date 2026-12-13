@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.CrossEntropy;
+namespace MetaheuristicsPlatform.Algorithms.CrossEntropy; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CrossEntropy namespace.
 
 /// <summary>Lifecycle phase of the continuous Cross-Entropy Method.</summary>
 public enum CrossEntropyPhase // Lifecycle phase of the continuous Cross-Entropy Method.

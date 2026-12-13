@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path =
+    $path = # Resolve the path for the file operation that follows.
         Join-Path $Root $Relative # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
@@ -126,6 +126,6 @@ if ($automaticPrerequisiteMatches.Count -ne 1) { # Check the number of matching 
         "found $($automaticPrerequisiteMatches.Count).")
 } # Continue only with the expected number of matches.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Release workflow topology passed: Build -> Documentation -> artifact-only Release; no release-stage rebuild/retest/Doxygen." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

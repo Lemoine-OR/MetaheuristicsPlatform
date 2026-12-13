@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII namespace.
 /// <summary>Implements NSGA-III for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameters>
@@ -11,7 +11,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.NsgaIII,
+        Id = MetaheuristicAlgorithmIds.NsgaIII, // Set the id for later work on this path.
         Name = "NSGA-III", // Set the constructed object's name before using it.
         Acronym = "NSGA-III", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -80,18 +80,18 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
                 selected.AddRange(front); // Append the supplied group of entries in one operation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                lastFront = front;
+                lastFront = front; // Set the last front for later work on this path.
                 break; // End the current traversal once this branch establishes its outcome.
             } // Finish the alternative path before continuing.
         } // Finish the current front before advancing the sequence.
-        if (lastFront is null || selected.Count == size)
-            return selected.Take(size).ToList();
+        if (lastFront is null || selected.Count == size) // Take this branch when any of the stated alternatives holds.
+            return selected.Take(size).ToList(); // Return the result produced by ToList directly to the caller.
         List<MoCandidate> pool = new(selected.Count + lastFront.Count);
         pool.AddRange(selected); // Append the supplied group of entries in one operation.
         pool.AddRange(lastFront); // Append the supplied group of entries in one operation.
         double[][] normalized = ReferenceDirectionUtilities.NormalizeObjectives(pool, senses);
         Dictionary<MoCandidate, (int Reference, double Distance)> association = new();
-        for (int i = 0; i < pool.Count; i++)
+        for (int i = 0; i < pool.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             var item = ReferenceDirectionUtilities.Associate(normalized[i], references);
             association[pool[i]] = item; // Store this step's value in the selected entry of association.
@@ -104,13 +104,13 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         { // Perform one pass while the loop condition still permits progress.
             int minimum = remaining.Min(candidate => nicheCount[association[candidate].Reference]);
             int[] eligibleReferences = remaining
-                .Select(candidate => association[candidate].Reference)
+                .Select(candidate => association[candidate].Reference) // Project each input entry to the form consumed by the next stage.
                 .Distinct()
-                .Where(reference => nicheCount[reference] == minimum)
+                .Where(reference => nicheCount[reference] == minimum) // Keep only entries that satisfy the specified predicate.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
             int reference = eligibleReferences[random.NextInt32(eligibleReferences.Length)];
             List<MoCandidate> niche = remaining
-                .Where(candidate => association[candidate].Reference == reference)
+                .Where(candidate => association[candidate].Reference == reference) // Keep only entries that satisfy the specified predicate.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
             MoCandidate chosen = nicheCount[reference] == 0
                 ? niche.OrderBy(candidate => association[candidate].Distance).First() // Use this value when the preceding condition holds.

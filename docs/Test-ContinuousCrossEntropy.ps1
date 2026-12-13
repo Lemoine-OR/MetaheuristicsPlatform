@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path =
+    $path = # Resolve the path for the file operation that follows.
         Join-Path $Root $Relative # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
@@ -39,7 +39,7 @@ foreach ($relative in @(
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Continuous Cross-Entropy validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $source = # Keep the current input text available for the checks or transformations below.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyOptimizer.cs"
@@ -70,7 +70,7 @@ foreach ($doi in @(
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Continuous Cross-Entropy validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ContinuousCrossEntropyTests.cs"
@@ -123,6 +123,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Continuous Cross-Entropy validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Continuous Cross-Entropy validation passed: elite normal updating + dynamic sigma smoothing + exact partial-iteration accounting." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

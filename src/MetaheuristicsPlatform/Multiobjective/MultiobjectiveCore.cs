@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Multiobjective;
+namespace MetaheuristicsPlatform.Multiobjective; // Keep the following types in the MetaheuristicsPlatform.Multiobjective namespace.
 
 /// <summary>Writes the objective vector of a continuous candidate.</summary>
 /// <param name="solution">Solution passed to the operation.</param>
@@ -44,8 +44,8 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
         IReadOnlyList<OptimizationSense> objectiveSenses, // Direction in which each objective is compared.
         ContinuousMultiobjectiveEvaluator evaluator) // Component that computes the problem objective.
     { // Establish the initial state of ContinuousMultiobjectiveOptimizationProblem.
-        ArgumentNullException.ThrowIfNull(searchSpace);
-        ArgumentNullException.ThrowIfNull(objectiveSenses);
+        ArgumentNullException.ThrowIfNull(searchSpace); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(objectiveSenses); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(evaluator); // Require the delegate that evaluates candidate quality.
 
         if (objectiveSenses.Count < 2) // Reject the invalid input or state before the remaining operation can use it.
@@ -53,9 +53,9 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
                 "A multiobjective problem requires at least two objectives.", // Supply this fixed value at argument 1 of ArgumentException.
                 nameof(objectiveSenses)); // Use the value computed by nameof as an input to ArgumentException.
 
-        SearchSpace = searchSpace;
+        SearchSpace = searchSpace; // Set the search space for later work on this path.
         _senses = objectiveSenses.ToArray(); // Update the directions for the objective coordinates for the current search step.
-        _evaluator = evaluator;
+        _evaluator = evaluator; // Set the evaluator for later work on this path.
     } // Complete ContinuousMultiobjectiveOptimizationProblem construction after its initialization steps.
 
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
@@ -98,10 +98,10 @@ public sealed class MultiobjectivePoint // Stores the decision coordinates and o
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MultiobjectivePoint(double[] solution, double[] objectives) // Initializes the component with the supplied settings.
     { // Establish the initial state of MultiobjectivePoint.
-        ArgumentNullException.ThrowIfNull(solution);
-        ArgumentNullException.ThrowIfNull(objectives);
-        Solution = (double[])solution.Clone();
-        Objectives = (double[])objectives.Clone();
+        ArgumentNullException.ThrowIfNull(solution); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(objectives); // Apply the ThrowIfNull guard before using the current inputs.
+        Solution = (double[])solution.Clone(); // Set the solution for later work on this path.
+        Objectives = (double[])objectives.Clone(); // Set the objectives for later work on this path.
     } // Complete MultiobjectivePoint construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
@@ -125,11 +125,11 @@ public sealed class MultiobjectiveOptimizationResult // Stores the reported Pare
         int iterations, // Number of completed iterations recorded by the run.
         ulong seed) // Random seed recorded for the run.
     { // Establish the initial state of MultiobjectiveOptimizationResult.
-        ArgumentNullException.ThrowIfNull(paretoFront);
-        ParetoFront = paretoFront;
-        Evaluations = evaluations;
-        Iterations = iterations;
-        Seed = seed;
+        ArgumentNullException.ThrowIfNull(paretoFront); // Apply the ThrowIfNull guard before using the current inputs.
+        ParetoFront = paretoFront; // Set the pareto front for later work on this path.
+        Evaluations = evaluations; // Set the evaluations for later work on this path.
+        Iterations = iterations; // Set the iterations for later work on this path.
+        Seed = seed; // Set the seed for later work on this path.
     } // Complete MultiobjectiveOptimizationResult construction after its initialization steps.
 
     /// <summary>Set of objective vectors or solutions reported on the resulting Pareto front.</summary>
@@ -145,7 +145,7 @@ public sealed class MultiobjectiveOptimizationResult // Stores the reported Pare
 /// <summary>Defines the execution contract for a multiobjective optimizer.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IMultiobjectiveOptimizer<in TParameters>
-    where TParameters : IMetaheuristicParameters
+    where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IMultiobjectiveOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="problem">Bounded problem and its objective directions used for multiobjective search.</param>
@@ -173,7 +173,7 @@ public static class ParetoDominance // Compares objective vectors using their co
         ReadOnlySpan<double> right, // The second objective vector in the comparison.
         IReadOnlyList<OptimizationSense> senses) // The optimization direction of each objective coordinate.
     { // Prepare the local state needed to produce the result of Compare.
-        ArgumentNullException.ThrowIfNull(senses);
+        ArgumentNullException.ThrowIfNull(senses); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (left.Length != right.Length || // Reject the invalid input or state before the remaining operation can use it.
             left.Length != senses.Count)
@@ -196,7 +196,7 @@ public static class ParetoDominance // Compares objective vectors using their co
                 else if (right[i] > left[i]) rightBetter = true;
             } // Finish the alternative path before continuing.
 
-            if (leftBetter && rightBetter)
+            if (leftBetter && rightBetter) // Require all the stated predicates before taking this branch.
                 return 0;
         } // Finish the current indexed update before advancing i.
 
@@ -209,8 +209,8 @@ internal sealed class MoCandidate
 { // Keep the implementation and owned state for MoCandidate within this type.
     public MoCandidate(double[] position, double[] objectives)
     { // Establish the initial state of MoCandidate.
-        Position = position;
-        Objectives = objectives;
+        Position = position; // Set the position for later work on this path.
+        Objectives = objectives; // Set the objectives for later work on this path.
     } // Complete MoCandidate construction after its initialization steps.
 
     public double[] Position { get; }
@@ -230,7 +230,7 @@ internal static class MultiobjectiveToolkit
         options ??= new OptimizationOptions();
         options.Validate();
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
-        return options.RandomSourceFactory.Create(seed);
+        return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     public static MoCandidate Evaluate(
@@ -253,7 +253,7 @@ internal static class MultiobjectiveToolkit
         List<MoCandidate> population = new(size);
         int dimension = problem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
 
-        for (int i = 0; i < size; i++)
+        for (int i = 0; i < size; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double[] x = new double[dimension];
             problem.SearchSpace.Sample(random, x);
@@ -276,11 +276,11 @@ internal static class MultiobjectiveToolkit
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            for (int j = i + 1; j < n; j++)
+            for (int j = i + 1; j < n; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 int comparison = ParetoDominance.Compare(
-                    population[i].Objectives,
-                    population[j].Objectives,
+                    population[i].Objectives, // Read the objectives value for Compare.
+                    population[j].Objectives, // Read the objectives value for Compare.
                     senses); // Interpret each objective coordinate in its own optimization direction.
 
                 if (comparison < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
@@ -337,7 +337,7 @@ internal static class MultiobjectiveToolkit
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignCrowding to the current operation.
         if (front.Count == 0) // Apply the case that requires these values to match.
-            return;
+            return; // Leave the operation without executing the remaining statements.
 
         foreach (MoCandidate candidate in front) // Process each candidate from the supplied sequence.
             candidate.Crowding = 0.0; // Update the crowding on the existing instance.
@@ -351,7 +351,7 @@ internal static class MultiobjectiveToolkit
 
         int objectiveCount = front[0].Objectives.Length; // Track the objective count separately from the candidate data.
 
-        for (int objective = 0; objective < objectiveCount; objective++)
+        for (int objective = 0; objective < objectiveCount; objective++) // Process the indexed range using objective to select the current entry.
         { // Process the current item selected by the objective index.
             int index = objective;
             List<MoCandidate> ordered =
@@ -376,9 +376,9 @@ internal static class MultiobjectiveToolkit
             if (span <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            for (int i = 1; i < ordered.Count - 1; i++)
+            for (int i = 1; i < ordered.Count - 1; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                if (double.IsPositiveInfinity(ordered[i].Crowding))
+                if (double.IsPositiveInfinity(ordered[i].Crowding)) // Use the predicate's outcome to decide whether to enter the guarded work.
                     continue; // Leave this entry out of the remaining work for the current pass.
 
                 double previous = Normalize(
@@ -411,7 +411,7 @@ internal static class MultiobjectiveToolkit
 
             selected.AddRange( // Append the supplied group of entries in one operation.
                 front.OrderByDescending(candidate => candidate.Crowding) // Use the value computed by Take as an input to AddRange.
-                    .Take(size - selected.Count));
+                    .Take(size - selected.Count)); // Restrict the sequence to the requested number of leading entries.
 
             break;
         } // Finish the current front before advancing the sequence.
@@ -459,7 +459,7 @@ internal static class MultiobjectiveToolkit
              coordinate < child.Length; // Keep this pass within the range ending at child.Length.
              coordinate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the coordinate index.
-            if (random.NextDouble() > 0.5 ||
+            if (random.NextDouble() > 0.5 || // Take this branch when any of the stated alternatives holds.
                 Math.Abs( // Use the magnitude so the sign does not affect this quantity.
                     firstParent[coordinate] - // Use this value as the starting value of the difference.
                     secondParent[coordinate]) <= 1e-14) // Subtract this value from the first term.
@@ -484,48 +484,48 @@ internal static class MultiobjectiveToolkit
             double alpha =
                 2.0 - // Use this value as the starting value of the difference.
                 Math.Pow( // Apply the specified exponent to the supplied base.
-                    beta,
-                    -(distributionIndex + 1.0));
+                    beta, // Supply beta as input 1 to Pow.
+                    -(distributionIndex + 1.0)); // Pass the negated value as input 2 to Pow.
 
             double betaQ =
                 draw <= 1.0 / alpha // Resolve beta q using the condition that selects the appropriate value.
                     ? Math.Pow( // Use this value when the preceding condition holds.
-                        draw * alpha,
-                        1.0 / (distributionIndex + 1.0))
+                        draw * alpha, // Use the scaled result as input 1 to Pow.
+                        1.0 / (distributionIndex + 1.0)) // Use the normalized result as input 2 to Pow.
                     : Math.Pow( // Use this alternative when the preceding condition fails.
-                        1.0 / (2.0 - draw * alpha),
-                        1.0 / (distributionIndex + 1.0));
+                        1.0 / (2.0 - draw * alpha), // Use the normalized result as input 1 to Pow.
+                        1.0 / (distributionIndex + 1.0)); // Use the normalized result as input 2 to Pow.
 
             double firstChild =
                 0.5 * // Use this value as a factor in the product.
                 ((y1 + y2) - // Use this value as a factor in the product.
-                 betaQ * (y2 - y1));
+                 betaQ * (y2 - y1)); // Deduct this term from the preceding value.
 
-            beta =
+            beta = // Set the beta for later work on this path.
                 1.0 + // Include this value in the accumulated sum.
                 2.0 * // Use this value as a factor in the product.
                 (upper[coordinate] - y2) / // Use this value as a factor in the product.
                 (y2 - y1); // Use this denominator to scale the numerator.
 
-            alpha =
+            alpha = // Set the alpha for later work on this path.
                 2.0 - // Use this value as the starting value of the difference.
                 Math.Pow( // Apply the specified exponent to the supplied base.
-                    beta,
-                    -(distributionIndex + 1.0));
+                    beta, // Supply beta as input 1 to Pow.
+                    -(distributionIndex + 1.0)); // Pass the negated value as input 2 to Pow.
 
-            betaQ =
-                draw <= 1.0 / alpha
+            betaQ = // Set the beta q for later work on this path.
+                draw <= 1.0 / alpha // Select the next beta q through the condition below.
                     ? Math.Pow( // Use this value when the preceding condition holds.
-                        draw * alpha,
-                        1.0 / (distributionIndex + 1.0))
+                        draw * alpha, // Use the scaled result as input 1 to Pow.
+                        1.0 / (distributionIndex + 1.0)) // Use the normalized result as input 2 to Pow.
                     : Math.Pow( // Use this alternative when the preceding condition fails.
-                        1.0 / (2.0 - draw * alpha),
-                        1.0 / (distributionIndex + 1.0));
+                        1.0 / (2.0 - draw * alpha), // Use the normalized result as input 1 to Pow.
+                        1.0 / (distributionIndex + 1.0)); // Use the normalized result as input 2 to Pow.
 
             double secondChild =
                 0.5 * // Use this value as a factor in the product.
                 ((y1 + y2) + // Use this value as a factor in the product.
-                 betaQ * (y2 - y1));
+                 betaQ * (y2 - y1)); // Add this contribution to the preceding terms.
 
             firstChild = // Replace the first child with the value returned by Clamp.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -596,13 +596,13 @@ internal static class MultiobjectiveToolkit
                     2.0 * draw +
                     (1.0 - 2.0 * draw) * // Use this value as a factor in the product.
                     Math.Pow( // Apply the specified exponent to the supplied base.
-                        xy,
-                        distributionIndex + 1.0);
+                        xy, // Supply xy as input 1 to Pow.
+                        distributionIndex + 1.0); // Pass the sum of these contributions to Pow.
 
-                delta =
+                delta = // Set the delta for later work on this path.
                     Math.Pow( // Apply the specified exponent to the supplied base.
-                        value,
-                        mutationPower) -
+                        value, // Supply value as input 1 to Pow.
+                        mutationPower) - // Supply mutationPower as input 2 to Pow.
                     1.0; // Subtract this value from the first term.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
@@ -610,22 +610,22 @@ internal static class MultiobjectiveToolkit
                 double xy = 1.0 - delta2;
                 double value =
                     2.0 * (1.0 - draw) +
-                    2.0 * (draw - 0.5) *
+                    2.0 * (draw - 0.5) * // Add this contribution to the preceding terms.
                     Math.Pow( // Apply the specified exponent to the supplied base.
-                        xy,
-                        distributionIndex + 1.0);
+                        xy, // Supply xy as input 1 to Pow.
+                        distributionIndex + 1.0); // Pass the sum of these contributions to Pow.
 
-                delta =
+                delta = // Set the delta for later work on this path.
                     1.0 - // Use this value as the starting value of the difference.
                     Math.Pow( // Apply the specified exponent to the supplied base.
-                        value,
-                        mutationPower);
+                        value, // Supply value as input 1 to Pow.
+                        mutationPower); // Supply mutationPower as input 2 to Pow.
             } // Finish the alternative path before continuing.
 
             position[coordinate] = // Store this step's value in the selected entry of position.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     position[coordinate] + // Project this proposed value into the permitted interval.
-                    delta * width,
+                    delta * width, // Add this contribution to the preceding terms.
                     lower[coordinate], // Supply the smallest value admitted by the projection.
                     upper[coordinate]); // Supply the largest value admitted by the projection.
         } // Finish the current indexed update before advancing coordinate.
@@ -637,23 +637,23 @@ internal static class MultiobjectiveToolkit
         int capacity, // Receive the capacity through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of InsertArchive.
-        for (int i = archive.Count - 1; i >= 0; i--)
+        for (int i = archive.Count - 1; i >= 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int comparison =
                 ParetoDominance.Compare( // Compute comparison from the inputs supplied in the following call.
                     candidate.Objectives, // Use candidate's objectives as an input to Compare.
-                    archive[i].Objectives,
+                    archive[i].Objectives, // Read the objectives value for Compare.
                     senses); // Interpret each objective coordinate in its own optimization direction.
 
             if (comparison > 0) // Enter this case when the value reaches the upper side of the comparison boundary.
-                return false;
+                return false; // Report the negative outcome for this path.
 
             if (comparison < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
                 archive.RemoveAt(i);
             else if (SameObjectives(
                          candidate.Objectives, // Use candidate's objectives as an input to SameObjectives.
-                         archive[i].Objectives))
-                return false;
+                         archive[i].Objectives)) // Read the objectives value for SameObjectives.
+                return false; // Report the negative outcome for this path.
         } // Finish the current indexed update before advancing i.
 
         archive.Add(Clone(candidate));
@@ -663,8 +663,8 @@ internal static class MultiobjectiveToolkit
             AssignCrowding(archive, senses);
 
             int removeIndex = // Record the remove index for later lookup or update.
-                Enumerable.Range(0, archive.Count)
-                    .OrderBy(
+                Enumerable.Range(0, archive.Count) // Use the result of First as the remove index for subsequent work.
+                    .OrderBy( // Apply the stated ordering key to the sequence.
                         index => // Supply a callback that the enclosing operation invokes with its current input.
                             archive[index].Crowding)
                     .First();
@@ -672,7 +672,7 @@ internal static class MultiobjectiveToolkit
             archive.RemoveAt(removeIndex);
         } // Finish processing the size-dependent case.
 
-        return true;
+        return true; // Report the affirmative outcome for this path.
     } // End InsertArchive after resolving its result or failure path.
 
     public static bool InsertGridArchive(
@@ -683,23 +683,23 @@ internal static class MultiobjectiveToolkit
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of InsertGridArchive.
-        for (int i = archive.Count - 1; i >= 0; i--)
+        for (int i = archive.Count - 1; i >= 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int comparison =
                 ParetoDominance.Compare( // Compute comparison from the inputs supplied in the following call.
                     candidate.Objectives, // Use candidate's objectives as an input to Compare.
-                    archive[i].Objectives,
+                    archive[i].Objectives, // Read the objectives value for Compare.
                     senses); // Interpret each objective coordinate in its own optimization direction.
 
             if (comparison > 0) // Enter this case when the value reaches the upper side of the comparison boundary.
-                return false;
+                return false; // Report the negative outcome for this path.
 
             if (comparison < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
                 archive.RemoveAt(i);
             else if (SameObjectives(
                          candidate.Objectives, // Use candidate's objectives as an input to SameObjectives.
-                         archive[i].Objectives))
-                return false;
+                         archive[i].Objectives)) // Read the objectives value for SameObjectives.
+                return false; // Report the negative outcome for this path.
         } // Finish the current indexed update before advancing i.
 
         archive.Add(Clone(candidate));
@@ -709,19 +709,19 @@ internal static class MultiobjectiveToolkit
             GridSnapshot grid =
                 BuildGrid( // Compute grid from the inputs supplied in the following call.
                     archive, // Pass the donor or solution archive to BuildGrid.
-                    divisions,
+                    divisions, // Supply divisions as input 2 to BuildGrid.
                     senses); // Pass the directions for the objective coordinates to BuildGrid.
 
             int maximumDensity =
-                grid.Densities.Values.Max();
+                grid.Densities.Values.Max(); // Use the result of Max as the maximum density for subsequent work.
 
             int[] crowdedCells =
-                grid.Densities
-                    .Where(
+                grid.Densities // Use the result of ToArray as the crowded cells for subsequent work.
+                    .Where( // Keep only entries that satisfy the specified predicate.
                         pair => // Supply a callback that the enclosing operation invokes with its current input.
                             pair.Value ==
-                            maximumDensity)
-                    .Select(pair => pair.Key)
+                            maximumDensity) // Compare the preceding value against this reference.
+                    .Select(pair => pair.Key) // Project each input entry to the form consumed by the next stage.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             int chosenCell =
@@ -733,10 +733,10 @@ internal static class MultiobjectiveToolkit
                 Enumerable.Range( // Compute occupants from the inputs supplied in the following call.
                         0, // Use this fixed numeric input at argument 1 of Range.
                         archive.Count) // Use archive's count as an input to Range.
-                    .Where(
+                    .Where( // Keep only entries that satisfy the specified predicate.
                         index => // Supply a callback that the enclosing operation invokes with its current input.
                             grid.CellIds[index] ==
-                            chosenCell)
+                            chosenCell) // Compare the preceding value against this reference.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             archive.RemoveAt(
@@ -745,7 +745,7 @@ internal static class MultiobjectiveToolkit
                         occupants.Length)]); // Set the exclusive upper endpoint of the integer draw.
         } // Return to the condition before attempting another pass.
 
-        return true;
+        return true; // Report the affirmative outcome for this path.
     } // End InsertGridArchive after resolving its result or failure path.
 
     public static MoCandidate SelectAdaptiveGridLeader(
@@ -761,12 +761,12 @@ internal static class MultiobjectiveToolkit
         GridSnapshot grid =
             BuildGrid( // Compute grid from the inputs supplied in the following call.
                 archive, // Pass the donor or solution archive to BuildGrid.
-                divisions,
+                divisions, // Supply divisions as input 2 to BuildGrid.
                 senses); // Pass the directions for the objective coordinates to BuildGrid.
 
         int[] occupiedCells =
-            grid.Densities.Keys
-                .OrderBy(value => value)
+            grid.Densities.Keys // Use the result of ToArray as the occupied cells for subsequent work.
+                .OrderBy(value => value) // Apply the stated ordering key to the sequence.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         double[] weights = // Allocate storage for the configured weight data before filling its entries.
@@ -774,7 +774,7 @@ internal static class MultiobjectiveToolkit
 
         double total = 0.0; // Initialize the running sum before accumulating contributions.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < occupiedCells.Length; // Keep this pass within the range ending at occupiedCells.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -793,7 +793,7 @@ internal static class MultiobjectiveToolkit
         int selectedCell =
             occupiedCells[^1];
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < occupiedCells.Length; // Keep this pass within the range ending at occupiedCells.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -802,7 +802,7 @@ internal static class MultiobjectiveToolkit
             if (draw <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
                 selectedCell = // Refresh the selected cell from the selected indexed value.
-                    occupiedCells[i];
+                    occupiedCells[i]; // Read the selected indexed value into the selected cell.
                 break; // End the current traversal once this branch establishes its outcome.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
@@ -811,10 +811,10 @@ internal static class MultiobjectiveToolkit
             Enumerable.Range( // Compute members from the inputs supplied in the following call.
                     0, // Use this fixed numeric input at argument 1 of Range.
                     archive.Count) // Use archive's count as an input to Range.
-                .Where(
+                .Where( // Keep only entries that satisfy the specified predicate.
                     index => // Supply a callback that the enclosing operation invokes with its current input.
                         grid.CellIds[index] ==
-                        selectedCell)
+                        selectedCell) // Compare the preceding value against this reference.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         return archive[ // Return the indexed entry from the donor or solution archive to the caller.
@@ -826,14 +826,14 @@ internal static class MultiobjectiveToolkit
     public static MoCandidate Clone(MoCandidate source)
     { // Prepare the local state needed to produce the result of Clone.
         return new MoCandidate( // Package this path's result using MoCandidate.
-            (double[])source.Position.Clone(),
-            (double[])source.Objectives.Clone())
+            (double[])source.Position.Clone(), // Pass the value using the double[] representation expected at this point.
+            (double[])source.Objectives.Clone()) // Pass the value using the double[] representation expected at this point.
         { // Supply the configuration values before the constructed object is used.
             Rank = source.Rank, // Set the constructed object's rank before using it.
             Crowding = source.Crowding, // Set the constructed object's crowding before using it.
             Fitness = source.Fitness, // Set the constructed object's fitness before using it.
             Velocity = // Set the constructed object's velocity before using it.
-                source.Velocity is null
+                source.Velocity is null // Select the next velocity through the condition below.
                     ? null // Use this value when the preceding condition holds.
                     : (double[])source.Velocity.Clone() // Use this alternative when the preceding condition fails.
         }; // Complete the initialized value before exposing it to subsequent work.
@@ -851,12 +851,12 @@ internal static class MultiobjectiveToolkit
         if (fronts.Count == 0) // Apply the case that requires these values to match.
             return new List<MultiobjectivePoint>(); // Package this path's result using List<MultiobjectivePoint>.
 
-        return fronts[0]
-            .Select(
+        return fronts[0] // Return the result produced by ToList directly to the caller.
+            .Select( // Project each input entry to the form consumed by the next stage.
                 candidate => // Use the candidate solution supplied by the caller.
                     new MultiobjectivePoint(
-                        candidate.Position,
-                        candidate.Objectives))
+                        candidate.Position, // Read the position value for MultiobjectivePoint.
+                        candidate.Objectives)) // Read the objectives value for MultiobjectivePoint.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // End ResultFront after resolving its result or failure path.
 
@@ -876,9 +876,9 @@ internal static class MultiobjectiveToolkit
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Tchebycheff.
         double worst =
-            double.NegativeInfinity;
+            double.NegativeInfinity; // Read the current negative infinity into the local worst.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < objectives.Length; // Keep this pass within the range ending at objectives.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -913,17 +913,17 @@ internal static class MultiobjectiveToolkit
         GridSnapshot grid =
             BuildGrid( // Compute grid from the inputs supplied in the following call.
                 archive, // Pass the donor or solution archive to BuildGrid.
-                divisions,
+                divisions, // Supply divisions as input 2 to BuildGrid.
                 senses); // Pass the directions for the objective coordinates to BuildGrid.
 
         int candidateIndex = -1; // Record the candidate index for later lookup or update.
 
-        for (int i = 0; i < archive.Count; i++)
-            if (ReferenceEquals(
+        for (int i = 0; i < archive.Count; i++) // Process the indexed range using i to select the current entry.
+            if (ReferenceEquals( // Use the predicate's outcome to decide whether to enter the guarded work.
                     archive[i], // Pass the selected entry from archive to ReferenceEquals.
                     candidate)) // Pass the candidate solution to ReferenceEquals.
             { // Keep the work that depends on this condition within the guarded path.
-                candidateIndex = i;
+                candidateIndex = i; // Set the candidate index for later work on this path.
                 break; // End the current traversal once this branch establishes its outcome.
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -963,7 +963,7 @@ internal static class MultiobjectiveToolkit
             double min = double.PositiveInfinity;
             double max = double.NegativeInfinity;
 
-            for (int i = 0;
+            for (int i = 0; // Process the indexed range using i to select the current entry.
                  i < archive.Count; // Keep this pass within the range ending at archive.Count.
                  i++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the i index.
@@ -983,10 +983,10 @@ internal static class MultiobjectiveToolkit
                     : 0.1 * span; // Use this alternative when the preceding condition fails.
 
             minimum[objective] = // Store this step's value in the selected entry of minimum.
-                min - margin;
+                min - margin; // Compute the next selected buffer entry from the following expression.
 
             maximum[objective] = // Store this step's value in the selected entry of maximum.
-                max + margin;
+                max + margin; // Compute the next selected buffer entry from the following expression.
         } // Finish the current indexed update before advancing objective.
 
         int[] ids =
@@ -995,7 +995,7 @@ internal static class MultiobjectiveToolkit
         Dictionary<int, int> densities =
             new(); // Construct the value used for densities before invoking its consumers.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < archive.Count; // Keep this pass within the range ending at archive.Count.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -1013,7 +1013,7 @@ internal static class MultiobjectiveToolkit
                             senses[objective]), // Pass the selected entry from senses to Normalize.
                         minimum[objective], // Pass the selected entry from minimum to Cell.
                         maximum[objective], // Pass the selected entry from maximum to Cell.
-                        divisions);
+                        divisions); // Supply divisions as input 4 to Cell.
 
                 id +=
                     multiplier * // Use the multiplier as a factor in the product.
@@ -1024,11 +1024,11 @@ internal static class MultiobjectiveToolkit
 
             ids[i] = id; // Store this step's value in the selected entry of ids.
 
-            if (densities.TryGetValue(
-                    id,
+            if (densities.TryGetValue( // Use the predicate's outcome to decide whether to enter the guarded work.
+                    id, // Supply id as input 1 to TryGetValue.
                     out int count)) // Receive the count produced by TryGetValue in this scope.
                 densities[id] = // Store this step's value in the selected entry of densities.
-                    count + 1;
+                    count + 1; // Compute the next selected buffer entry from the following expression.
             else // Select the alternative path when the preceding guard does not hold.
                 densities[id] = 1; // Store this step's value in the selected entry of densities.
         } // Finish the current indexed update before advancing i.
@@ -1055,7 +1055,7 @@ internal static class MultiobjectiveToolkit
 
         return Math.Clamp( // Return the result of the operation configured by the following arguments.
             (int)Math.Floor( // Project this proposed value into the permitted interval.
-                scaled * divisions),
+                scaled * divisions), // Use the scaled result as input 1 to Floor.
             0, // Supply the smallest value admitted by the projection.
             divisions - 1); // Supply the largest value admitted by the projection.
     } // End Cell after resolving its result or failure path.
@@ -1067,14 +1067,14 @@ internal static class MultiobjectiveToolkit
         if (first.Length != second.Length) // Handle the case where the compared values differ.
             return false; // Report that the tested input shape does not satisfy this predicate.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < first.Length; // Keep this pass within the range ending at first.Length.
              i++) // Advance the traversal index only after processing the current entry.
             if (Math.Abs( // Enter this case when the value reaches the upper side of the comparison boundary.
                     first[i] - // Use this value as the starting value of the difference.
                     second[i]) > 1e-12) // Subtract this value from the first term.
-                return false;
+                return false; // Report the negative outcome for this path.
 
-        return true;
+        return true; // Report the affirmative outcome for this path.
     } // End SameObjectives after resolving its result or failure path.
 } // End the scope of the members that make up MultiobjectiveToolkit.

@@ -156,16 +156,16 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     public IReactiveTabuTenurePolicy CreateReactiveTenurePolicy() => // Resolves the tenure policy used to react to repeated configurations.
         CustomReactiveTenurePolicy ??
         new ReactiveTabuTenurePolicy( // Supply the fallback when the preferred value is unavailable.
-            InitialTabuTenure,
-            MinimumTabuTenure,
-            MaximumTabuTenure,
-            TenureIncreaseFactor,
-            TenureDecreaseFactor,
-            TenureDecreaseAfterIterationsWithoutRepetition,
-            CycleLengthMovingAverageAlpha,
-            DiversificationRepetitionThreshold,
-            DiversificationCycleMultiplier,
-            MaximumDiversificationMoves);
+            InitialTabuTenure, // Supply InitialTabuTenure as input 1 to ReactiveTabuTenurePolicy.
+            MinimumTabuTenure, // Supply MinimumTabuTenure as input 2 to ReactiveTabuTenurePolicy.
+            MaximumTabuTenure, // Supply MaximumTabuTenure as input 3 to ReactiveTabuTenurePolicy.
+            TenureIncreaseFactor, // Supply TenureIncreaseFactor as input 4 to ReactiveTabuTenurePolicy.
+            TenureDecreaseFactor, // Supply TenureDecreaseFactor as input 5 to ReactiveTabuTenurePolicy.
+            TenureDecreaseAfterIterationsWithoutRepetition, // Supply TenureDecreaseAfterIterationsWithoutRepetition as input 6 to ReactiveTabuTenurePolicy.
+            CycleLengthMovingAverageAlpha, // Supply CycleLengthMovingAverageAlpha as input 7 to ReactiveTabuTenurePolicy.
+            DiversificationRepetitionThreshold, // Supply DiversificationRepetitionThreshold as input 8 to ReactiveTabuTenurePolicy.
+            DiversificationCycleMultiplier, // Supply DiversificationCycleMultiplier as input 9 to ReactiveTabuTenurePolicy.
+            MaximumDiversificationMoves); // Supply MaximumDiversificationMoves as input 10 to ReactiveTabuTenurePolicy.
 
     /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
     /// <returns>The aspiration criterion for the search.</returns>

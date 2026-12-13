@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.BanditAosHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.BanditAosHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.BanditAosHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Bandit Aos Hyper Heuristic implementation.</summary>
 public sealed class BanditAosHyperHeuristicParameters : IMetaheuristicParameters

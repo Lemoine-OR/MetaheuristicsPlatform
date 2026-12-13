@@ -26,16 +26,16 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
     private OptimizationOptions _runtime = null!;
     private IStoppingCriterion _stopping = null!;
 
-    [Params(64, 256)]
+    [Params(64, 256)] // Measure separate cases for the supplied parameter values.
     public int SwarmSize { get; set; }
 
-    [Params(32, 128)]
+    [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
     { // Prepare reusable inputs outside the timed benchmark iterations.
-        _optimizer = new ParticleSwarmOptimizer();
+        _optimizer = new ParticleSwarmOptimizer(); // Set the optimizer for later work on this path.
 
         IBoundedContinuousSearchSpace space =
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -43,8 +43,8 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
                 5.12); // Apply the same upper endpoint to every decision coordinate.
 
-        _cheapProblem = new ContinuousOptimizationProblem(
-            space,
+        _cheapProblem = new ContinuousOptimizationProblem( // Set the cheap problem for later work on this path.
+            space, // Supply space as input 1 to ContinuousOptimizationProblem.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
@@ -63,8 +63,8 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
                 EvaluationVariabilityHint.Uniform);
 
-        _mediumProblem = new ContinuousOptimizationProblem(
-            space,
+        _mediumProblem = new ContinuousOptimizationProblem( // Set the medium problem for later work on this path.
+            space, // Supply space as input 1 to ContinuousOptimizationProblem.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
@@ -95,13 +95,13 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
         _parallel = CreateParameters( // Replace the parallel with the value returned by CreateParameters.
             PsoExecutionMode.Parallel); // Use PsoExecutionMode's parallel as an input to CreateParameters.
 
-        _runtime = new OptimizationOptions
+        _runtime = new OptimizationOptions // Set the runtime for later work on this path.
         { // Supply the configuration values before the constructed object is used.
             Seed = 0x0BADF00DUL, // Set the constructed object's seed before using it.
             CallbackEvents = OptimizationCallbackEvents.None // Set the constructed object's callback events before using it.
         }; // Keep the completed fixture settings together as one input.
 
-        _stopping = new MaxIterationsStoppingCriterion(20);
+        _stopping = new MaxIterationsStoppingCriterion(20); // Set the stopping for later work on this path.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
@@ -147,6 +147,6 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
             problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            _stopping,
-            _runtime);
+            _stopping, // Supply _stopping as input 4 to Optimize.
+            _runtime); // Supply _runtime as input 5 to Optimize.
 } // End the fixture scope for PsoObjectiveCostCalibrationBenchmarks.

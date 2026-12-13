@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization;
+namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization namespace.
 
 /// <summary>Implements Teaching-Learning-Based Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using teacher-phase mean displacement and learner-to-learner interaction without algorithm-specific tuning parameters</remarks>
@@ -16,7 +16,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization,
+            Id = MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization, // Set the id for later work on this path.
             Name = "Teaching-Learning-Based Optimization", // Set the constructed object's name before using it.
             Acronym = "TLBO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -71,7 +71,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         var context = new OptimizationContext<double[]>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new TeachingLearningBasedOptimizationState(
@@ -97,8 +97,8 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             Array.Copy(learners[teacherIndex], teacher, dimension);
 
             state = new TeachingLearningBasedOptimizationState( // Update the current algorithm state for the current search step.
-                iteration - 1,
-                TeachingLearningBasedOptimizationPhase.Teacher,
+                iteration - 1, // Pass the difference of these values to TeachingLearningBasedOptimizationState.
+                TeachingLearningBasedOptimizationPhase.Teacher, // Read the teacher value for TeachingLearningBasedOptimizationState.
                 n, // Carry the computed n into TeachingLearningBasedOptimizationState.
                 objectives[teacherIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
@@ -113,7 +113,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                 double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
                 RequireFinite(candidateObjective);
 
-                if (problem.Sense.IsBetter(candidateObjective, objectives[i]))
+                if (problem.Sense.IsBetter(candidateObjective, objectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     Array.Copy(candidate, learners[i], dimension);
                     objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
@@ -145,7 +145,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                 double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
                 RequireFinite(candidateObjective);
 
-                if (problem.Sense.IsBetter(candidateObjective, objectives[i]))
+                if (problem.Sense.IsBetter(candidateObjective, objectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     Array.Copy(candidate, learners[i], dimension);
                     objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
@@ -159,7 +159,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             double best = BestObjective(objectives, problem.Sense); // Compute the best solution retained so far once for the operations that follow.
             state = new TeachingLearningBasedOptimizationState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                TeachingLearningBasedOptimizationPhase.CompletedIteration,
+                TeachingLearningBasedOptimizationPhase.CompletedIteration, // Read the completed iteration value for TeachingLearningBasedOptimizationState.
                 n, // Carry the computed n into TeachingLearningBasedOptimizationState.
                 best); // Capture the best solution retained so far in the state snapshot.
 
@@ -171,15 +171,15 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumTeachingLearningBasedOptimizationIterations",
-                "The configured TLBO iteration limit was reached."),
+                "MaximumTeachingLearningBasedOptimizationIterations", // Supply the literal text used by Stop on this path.
+                "The configured TLBO iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] result = new double[count][];
-        for (int i = 0; i < count; i++) result[i] = new double[dimension];
+        for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
@@ -189,14 +189,14 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         for (int i = 0; i < population.Length; i++) // Visit each element of population in index order.
             for (int d = 0; d < mean.Length; d++) // Visit each element of mean in index order.
                 mean[d] += population[i][d]; // Accumulate this contribution in the indexed entry from the current mean.
-        for (int d = 0; d < mean.Length; d++) mean[d] /= population.Length;
+        for (int d = 0; d < mean.Length; d++) mean[d] /= population.Length; // Process the indexed range using d to select the current entry.
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], values[best])) best = i;
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], values[best])) best = i; // Use the predicate's outcome to decide whether to enter the guarded work.
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 

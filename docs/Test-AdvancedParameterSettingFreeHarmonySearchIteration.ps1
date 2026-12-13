@@ -59,7 +59,7 @@ foreach ($forbidden in @(
         $parameters.Contains($forbidden)) {
         throw "Iteration APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 foreach ($testMarker in @(
     "PublishedHmcrEquationIsMatched",
@@ -76,7 +76,7 @@ foreach ($testMarker in @(
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Iteration APSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json
 $ids = @(
@@ -89,11 +89,11 @@ $ids = @(
     "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020"
 ) # Finish collecting the inputs for the next operation.
 
-foreach ($identity in $ids) {
+foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
     if (@($catalog.algorithms | Where-Object { [string]$_.id -eq $identity }).Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Iteration APSF-HS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $entry = # Select the catalog entry associated with this documentation target.
     @($catalog.algorithms | Where-Object {
@@ -125,6 +125,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Iteration APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (5),(6),(8) executable; object scheme excluded." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

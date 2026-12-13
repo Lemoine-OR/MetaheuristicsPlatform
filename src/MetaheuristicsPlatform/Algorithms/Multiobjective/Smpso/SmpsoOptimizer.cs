@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso namespace.
 /// <summary>Implements SMPSO for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
@@ -11,7 +11,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.Smpso,
+        Id = MetaheuristicAlgorithmIds.Smpso, // Set the id for later work on this path.
         Name = "Speed-Constrained Multiobjective PSO", // Set the constructed object's name before using it.
         Acronym = "SMPSO", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -51,13 +51,13 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.AssignCrowding(archive, problem.ObjectiveSenses);
-            for (int i = 0; i < swarm.Count; i++)
+            for (int i = 0; i < swarm.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 MoCandidate leader = SelectLeader(archive, random);
                 double c1 = parameters.MinAcceleration +
-                    (parameters.MaxAcceleration - parameters.MinAcceleration) * random.NextDouble();
+                    (parameters.MaxAcceleration - parameters.MinAcceleration) * random.NextDouble(); // Add this contribution to the preceding terms.
                 double c2 = parameters.MinAcceleration +
-                    (parameters.MaxAcceleration - parameters.MinAcceleration) * random.NextDouble();
+                    (parameters.MaxAcceleration - parameters.MinAcceleration) * random.NextDouble(); // Add this contribution to the preceding terms.
                 double phi = c1 + c2;
                 double chi = phi > 4.0
                     ? 2.0 / Math.Abs(2.0 - phi - Math.Sqrt(phi * phi - 4.0 * phi)) // Use this value when the preceding condition holds.
@@ -68,15 +68,15 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                     double delta = 0.5 * (upper[coordinate] - lower[coordinate]);
                     velocity[coordinate] = chi * ( // Write the indexed entry from the particle velocity data into its indexed slot.
                         parameters.InertiaWeight * velocity[coordinate] +
-                        c1 * random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) +
-                        c2 * random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]));
+                        c1 * random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) + // Add this contribution to the preceding terms.
+                        c2 * random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate])); // Add this contribution to the preceding terms.
                     velocity[coordinate] = Math.Clamp(velocity[coordinate], -delta, delta); // Write the indexed entry from the particle velocity data into its indexed slot.
                     swarm[i].Position[coordinate] += velocity[coordinate]; // Accumulate the contribution in the selected entry of swarm[i].Position.
                 } // Finish the current indexed update before advancing coordinate.
                 if (i % 3 == 0) // Apply the case that requires these values to match.
                     MultiobjectiveToolkit.PolynomialMutate(
-                        swarm[i].Position, problem.SearchSpace, random,
-                        1.0 / dimension, parameters.MutationDistributionIndex);
+                        swarm[i].Position, problem.SearchSpace, random, // Read the position value for PolynomialMutate.
+                        1.0 / dimension, parameters.MutationDistributionIndex); // Use the normalized result as input 4 to PolynomialMutate.
                 problem.SearchSpace.Clamp(swarm[i].Position);
                 MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(
                     problem, (double[])swarm[i].Position.Clone(), ref evaluations); // Supply the problem definition to the evaluation operation.
@@ -84,7 +84,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                 swarm[i] = evaluated; // Store this step's value in the selected entry of swarm.
                 int comparison = ParetoDominance.Compare(
                     evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses); // Use evaluated's objectives as an input to Compare.
-                if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5))
+                if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5)) // Take this branch when any of the stated alternatives holds.
                     personalBest[i] = MultiobjectiveToolkit.Clone(evaluated); // Write the indexed entry from the particle's historical best state into its indexed slot.
                 MultiobjectiveToolkit.InsertArchive(archive, evaluated, parameters.ArchiveSize, problem.ObjectiveSenses);
             } // Finish the current indexed update before advancing i.

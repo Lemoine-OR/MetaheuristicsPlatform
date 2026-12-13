@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm namespace.
 
 /// <summary>Partially mapped crossover (PMX) for permutation arrays.</summary>
 public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
-    where T : notnull
+    where T : notnull // Require T to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for PartiallyMappedGeneticCrossoverMethod within this type.
     private readonly IEqualityComparer<T> _comparer;
 
@@ -15,8 +15,8 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
     public PartiallyMappedGeneticCrossoverMethod( // Initializes the component with the supplied settings.
         IEqualityComparer<T>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of PartiallyMappedGeneticCrossoverMethod.
-        _comparer =
-            comparer ?? EqualityComparer<T>.Default;
+        _comparer = // Set the comparer for later work on this path.
+            comparer ?? EqualityComparer<T>.Default; // Compute the next comparer from the following expression.
     } // Complete PartiallyMappedGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>
@@ -32,16 +32,16 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
         PermutationGeneticCrossoverUtilities.ValidateParents(
-            firstParent,
-            secondParent,
+            firstParent, // Supply firstParent as input 1 to ValidateParents.
+            secondParent, // Supply secondParent as input 2 to ValidateParents.
             random, // Pass the caller's random stream to ValidateParents.
-            _comparer);
+            _comparer); // Supply _comparer as input 4 to ValidateParents.
 
         if (firstParent.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             return new( // Package the values below in the result type declared by this method.
-                (T[])firstParent.Clone(),
-                (T[])secondParent.Clone());
+                (T[])firstParent.Clone(), // Pass the value using the T[] representation expected at this point.
+                (T[])secondParent.Clone()); // Pass the value using the T[] representation expected at this point.
         } // Finish processing the size-dependent case.
 
         int left =
@@ -60,13 +60,13 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
 
         var firstSegment =
             new HashSet<T>( // Construct the value used for first segment before invoking its consumers.
-                firstParent[left..right],
-                _comparer);
+                firstParent[left..right], // Read the selected entry for input 1 to HashSet<T>.
+                _comparer); // Supply _comparer as input 2 to HashSet<T>.
 
         var secondSegment =
             new HashSet<T>( // Construct the value used for second segment before invoking its consumers.
-                secondParent[left..right],
-                _comparer);
+                secondParent[left..right], // Read the selected entry for input 1 to HashSet<T>.
+                _comparer); // Supply _comparer as input 2 to HashSet<T>.
 
         var firstToSecond =
             new Dictionary<T,T>(_comparer); // Construct the value used for first to second before invoking its consumers.
@@ -74,7 +74,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         var secondToFirst =
             new Dictionary<T,T>(_comparer); // Construct the value used for second to first before invoking its consumers.
 
-        for (int index = left;
+        for (int index = left; // Process the indexed range using index to select the current entry.
              index < right; // Keep this pass within the range ending at right.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
@@ -82,11 +82,11 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             secondToFirst[secondParent[index]] = firstParent[index]; // Store this step's value in the selected entry of secondToFirst.
         } // Finish the current indexed update before advancing index.
 
-        for (int index = 0;
+        for (int index = 0; // Process the indexed range using index to select the current entry.
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (index >= left && index < right)
+            if (index >= left && index < right) // Require all the stated predicates before taking this branch.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             T firstCandidate = secondParent[index];
@@ -129,7 +129,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
 /// <summary>Order crossover OX1 for permutation arrays.</summary>
 public sealed class OrderGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
-    where T : notnull
+    where T : notnull // Require T to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for OrderGeneticCrossoverMethod within this type.
     private readonly IEqualityComparer<T> _comparer;
 
@@ -138,8 +138,8 @@ public sealed class OrderGeneticCrossoverMethod<T> :
     public OrderGeneticCrossoverMethod( // Initializes the component with the supplied settings.
         IEqualityComparer<T>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of OrderGeneticCrossoverMethod.
-        _comparer =
-            comparer ?? EqualityComparer<T>.Default;
+        _comparer = // Set the comparer for later work on this path.
+            comparer ?? EqualityComparer<T>.Default; // Compute the next comparer from the following expression.
     } // Complete OrderGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>
@@ -155,16 +155,16 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
         PermutationGeneticCrossoverUtilities.ValidateParents(
-            firstParent,
-            secondParent,
+            firstParent, // Supply firstParent as input 1 to ValidateParents.
+            secondParent, // Supply secondParent as input 2 to ValidateParents.
             random, // Pass the caller's random stream to ValidateParents.
-            _comparer);
+            _comparer); // Supply _comparer as input 4 to ValidateParents.
 
         if (firstParent.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             return new( // Package the values below in the result type declared by this method.
-                (T[])firstParent.Clone(),
-                (T[])secondParent.Clone());
+                (T[])firstParent.Clone(), // Pass the value using the T[] representation expected at this point.
+                (T[])secondParent.Clone()); // Pass the value using the T[] representation expected at this point.
         } // Finish processing the size-dependent case.
 
         int left =
@@ -205,7 +205,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         var used =
             new HashSet<T>(_comparer); // Construct the value used for used before invoking its consumers.
 
-        for (int index = left;
+        for (int index = left; // Process the indexed range using index to select the current entry.
              index < right; // Keep this pass within the range ending at right.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
@@ -216,23 +216,23 @@ public sealed class OrderGeneticCrossoverMethod<T> :
 
         int write = right % length;
 
-        for (int offset = 0;
+        for (int offset = 0; // Process the indexed range using offset to select the current entry.
              offset < length; // Keep this pass within the range ending at length.
              offset++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the offset index.
             T candidate = // Read the candidate solution from the relevant indexed position.
                 orderParent[(right + offset) % length];
 
-            if (used.Contains(candidate))
+            if (used.Contains(candidate)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 continue; // Leave this item out when it fails the membership criterion above.
 
             while (assigned[write]) // Recheck the continuation condition before performing another pass.
-                write = (write + 1) % length;
+                write = (write + 1) % length; // Set the write for later work on this path.
 
             child[write] = candidate; // Store this step's value in the selected entry of child.
             assigned[write] = true; // Store this step's value in the selected entry of assigned.
             used.Add(candidate);
-            write = (write + 1) % length;
+            write = (write + 1) % length; // Set the write for later work on this path.
         } // Finish the current indexed update before advancing offset.
 
         return child; // Pass the resulting child back to the caller.
@@ -246,12 +246,12 @@ internal static class PermutationGeneticCrossoverUtilities
         T[] secondParent, // Receive the second parent through the T[] contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         IEqualityComparer<T> comparer) // Receive the comparer through the IEqualityComparer<T> contract.
-        where T : notnull
+        where T : notnull // Require T to satisfy the operations used by this generic implementation.
     { // Check the preconditions handled by ValidateParents.
-        ArgumentNullException.ThrowIfNull(firstParent);
-        ArgumentNullException.ThrowIfNull(secondParent);
+        ArgumentNullException.ThrowIfNull(firstParent); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(secondParent); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
-        ArgumentNullException.ThrowIfNull(comparer);
+        ArgumentNullException.ThrowIfNull(comparer); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (firstParent.Length != secondParent.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

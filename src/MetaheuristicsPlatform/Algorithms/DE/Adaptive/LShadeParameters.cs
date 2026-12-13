@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the MetaheuristicsPlatform.Algorithms.DE.Execution contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
@@ -85,7 +85,7 @@ public sealed class LShadeParameters :
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
-                InitialPopulationSizeMultiplier) ||
+                InitialPopulationSizeMultiplier) || // Supply InitialPopulationSizeMultiplier as input 1 to IsFinite.
             InitialPopulationSizeMultiplier <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -132,20 +132,20 @@ public sealed class LShadeParameters :
                 nameof(FunctionEvaluationsPerDimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ArgumentNullException.ThrowIfNull(
-            VariationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            VariationExecution); // Supply VariationExecution as input 1 to ThrowIfNull.
 
-        ArgumentNullException.ThrowIfNull(
-            EvaluationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
         VariationExecution.Validate();
         EvaluationExecution.Validate();
 
-        _ =
+        _ = // Set the  for later work on this path.
             new LShadeParameterAdaptationPolicy(
                 MemorySize, // Use the current memory size for LShadeParameterAdaptationPolicy.
-                InitialMemoryValue,
-                DistributionScale);
+                InitialMemoryValue, // Supply InitialMemoryValue as input 2 to LShadeParameterAdaptationPolicy.
+                DistributionScale); // Supply DistributionScale as input 3 to LShadeParameterAdaptationPolicy.
     } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Resolves the initial population size for the search dimension.</summary>

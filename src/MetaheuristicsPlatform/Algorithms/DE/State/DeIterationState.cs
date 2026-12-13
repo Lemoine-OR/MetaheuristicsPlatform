@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.State;
+namespace MetaheuristicsPlatform.Algorithms.DE.State; // Keep the following types in the MetaheuristicsPlatform.Algorithms.DE.State namespace.
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
 /// <param name="PopulationSize">Number of candidates recorded in the population.</param>

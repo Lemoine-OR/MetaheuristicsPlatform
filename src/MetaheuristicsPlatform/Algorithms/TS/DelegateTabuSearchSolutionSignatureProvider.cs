@@ -21,7 +21,7 @@ public sealed class DelegateTabuSearchSolutionSignatureProvider<TSolution> :
     public DelegateTabuSearchSolutionSignatureProvider( // Creates an adapter around a caller-supplied callback.
         TabuSearchSolutionSignatureFactory<TSolution> factory) // Callback or factory used to create the requested run component.
     { // Establish the initial state of DelegateTabuSearchSolutionSignatureProvider.
-        _factory = factory ?? throw new ArgumentNullException(nameof(factory));
+        _factory = factory ?? throw new ArgumentNullException(nameof(factory)); // Set the factory for later work on this path.
     } // Complete DelegateTabuSearchSolutionSignatureProvider construction after its initialization steps.
 
     /// <summary>Computes the domain-owned repetition key for a solution.</summary>

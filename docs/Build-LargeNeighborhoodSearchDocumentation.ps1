@@ -8,11 +8,11 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Html([string]$Value) { # Encode data before inserting it into HTML.
-    return [System.Net.WebUtility]::HtmlEncode($Value)
+    return [System.Net.WebUtility]::HtmlEncode($Value) # Return the stated value or end the helper on this control path.
 } # Keep the HTML encoding local to this helper.
 
 function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer shared by the generated artifacts.
-    $directory =
+    $directory = # Resolve the directory for the file operation that follows.
         Split-Path -Parent $Path # Separate the requested part of the path for the next file operation.
 
     if ($directory -and
@@ -42,15 +42,15 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-New-Item <# Prepare the requested file or directory before consumers access it. #> `
+New-Item <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> `
     -ItemType Directory `
-    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
     -Path $componentDirectory | # Use this path as the location for the file operation.
     Out-Null # Discard the success output so only the operation side effect remains.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "large-neighborhood-search-component-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "large-neighborhood-search-component-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -83,13 +83,13 @@ $model
 $referenceLines =
     New-Object System.Collections.Generic.List[string]
 
-foreach ($reference in @($catalog.references)) {
+foreach ($reference in @($catalog.references)) { # Handle each entry in the supplied collection before moving to the next one.
     $referenceLines.Add(
         (Html ([string]$reference.publication)) +
         " &middot; DOI: <code>" +
         (Html ([string]$reference.doi)) +
         "</code>")
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $page = @"
 <!doctype html>
@@ -134,7 +134,7 @@ $($cards -join "`n")
 </body></html>
 "@
 
-$componentPage =
+$componentPage = # Retain the component page for rendering or validation.
     Join-Path $componentDirectory "large-neighborhood-search-components.html" # Resolve the child location relative to the selected base path.
 
 Write-Utf8 $componentPage $page
@@ -191,7 +191,7 @@ else {
 
 Write-Utf8 $homePath $homeContent
 
-$algorithmPath =
+$algorithmPath = # Resolve the algorithm path for the file operation that follows.
     Join-Path $Site "algorithms\large-neighborhood-search-shaw-1998.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $algorithmPath)) { # Check that the required path exists before accessing it.

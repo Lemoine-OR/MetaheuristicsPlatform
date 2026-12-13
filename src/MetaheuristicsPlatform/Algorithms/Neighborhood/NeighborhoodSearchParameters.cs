@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>Parameters shared by first- and best-improvement local search.</summary>
 public sealed class LocalSearchParameters : IMetaheuristicParameters

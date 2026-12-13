@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
@@ -47,16 +47,16 @@ public static class DeRandomDistributions
 
         double radius =
             Math.Sqrt( // Take the square root of the expression assembled below.
-                -2.0 * Math.Log(u1));
+                -2.0 * Math.Log(u1)); // Use the scaled result as input 1 to Sqrt.
 
         double z =
             radius * // Use the radius as a factor in the product.
             Math.Cos( // Use this value as a factor in the product.
-                2.0 * Math.PI * u2);
+                2.0 * Math.PI * u2); // Use the scaled result as input 1 to Cos.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             mean + // Include the current mean as an additive contribution.
-            standardDeviation * z;
+            standardDeviation * z; // Add this contribution to the preceding terms.
     } // End the sampling operation with the resulting value or output slots.
 
     /// <summary>Samples the Cauchy distribution with the given location and scale.</summary>
@@ -88,10 +88,10 @@ public static class DeRandomDistributions
         double u =
             random.NextDouble(); // Draw the stochastic input from the current random source.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             location + // Include the location in the accumulated sum.
             scale * // Use the scale as a factor in the product.
             Math.Tan( // Use this value as a factor in the product.
-                Math.PI * (u - 0.5));
+                Math.PI * (u - 0.5)); // Use the scaled result as input 1 to Tan.
     } // End the sampling operation with the resulting value or output slots.
 } // End the scope of the members that make up DeRandomDistributions.

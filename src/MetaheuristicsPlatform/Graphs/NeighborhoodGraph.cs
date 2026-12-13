@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Graphs;
+namespace MetaheuristicsPlatform.Graphs; // Keep the following types in the MetaheuristicsPlatform.Graphs namespace.
 
 /// <summary>
 /// Immutable compact sparse row (CSR) neighborhood graph.
@@ -16,11 +16,11 @@ public sealed class NeighborhoodGraph
         int edgeCount, // Use the caller's edge count to scope this operation.
         int selfLoopCount) // Use the caller's self loop count to scope this operation.
     { // Establish the initial state of NeighborhoodGraph.
-        NodeCount = nodeCount;
-        _offsets = offsets;
-        _neighbors = neighbors;
-        EdgeCount = edgeCount;
-        SelfLoopCount = selfLoopCount;
+        NodeCount = nodeCount; // Set the node count for later work on this path.
+        _offsets = offsets; // Set the offsets for later work on this path.
+        _neighbors = neighbors; // Set the neighbors for later work on this path.
+        EdgeCount = edgeCount; // Set the edge count for later work on this path.
+        SelfLoopCount = selfLoopCount; // Set the self loop count for later work on this path.
     } // Complete NeighborhoodGraph construction after its initialization steps.
 
     /// <summary>Gets the number of vertices.</summary>
@@ -43,14 +43,14 @@ public sealed class NeighborhoodGraph
         ValidateNode(node);
         int start = _offsets[node];
         int length = _offsets[node + 1] - start;
-        return _neighbors.AsSpan(start, length);
+        return _neighbors.AsSpan(start, length); // Return the result produced by AsSpan directly to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Gets the stored neighbor count, including self when present.</summary>
     public int GetNeighborCount(int node) // Gets the stored neighbor count, including self when present.
     { // Resolve the requested value from the available inputs and state.
         ValidateNode(node);
-        return _offsets[node + 1] - _offsets[node];
+        return _offsets[node + 1] - _offsets[node]; // Return the computed value without retaining local intermediate state.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Returns whether an undirected edge exists.</summary>
@@ -70,20 +70,20 @@ public sealed class NeighborhoodGraph
 
             if (value == to) // Apply the case that requires these values to match.
             { // Resolve this case immediately instead of running the rest of the operation.
-                return true;
+                return true; // Report the affirmative outcome for this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
             if (value < to) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
-                low = mid + 1;
+                low = mid + 1; // Set the low for later work on this path.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                high = mid - 1;
+                high = mid - 1; // Set the high for later work on this path.
             } // Finish the alternative path before continuing.
         } // Return to the condition before attempting another pass.
 
-        return false;
+        return false; // Report the negative outcome for this path.
     } // End ContainsEdge after resolving its result or failure path.
 
     private void ValidateNode(int node)

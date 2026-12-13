@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Hype;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Hype; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Hype namespace.
 /// <summary>Defines the settings passed to the Hype implementation.</summary>
 public sealed class HypeParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for HypeParameters within this type.

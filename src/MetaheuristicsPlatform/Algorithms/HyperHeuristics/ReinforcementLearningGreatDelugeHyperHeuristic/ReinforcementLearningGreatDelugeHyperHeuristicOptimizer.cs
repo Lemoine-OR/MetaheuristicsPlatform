@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.HyperHeuristics; // Use the common domain and low-level heuristic abstractions.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic namespace.
 
 /// <summary>Implements Reinforcement Learning Great-Deluge Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
@@ -15,12 +15,12 @@ public sealed class ReinforcementLearningGreatDelugeHyperHeuristicOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.ReinforcementLearningGreatDelugeHyperHeuristic,
+            Id = MetaheuristicAlgorithmIds.ReinforcementLearningGreatDelugeHyperHeuristic, // Set the id for later work on this path.
             Name = "Reinforcement Learning Great-Deluge Hyper-Heuristic", // Set the constructed object's name before using it.
             Acronym = "RL-GD-HH", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
@@ -80,23 +80,23 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
             HyperHeuristicCandidate candidate = // Compute the candidate solution once for the operations that follow.
                 HyperHeuristicToolkit.CloneAndApply( // Compute the candidate solution using the operation and inputs below.
-                    domain, current, selected, random, ref evaluations);
+                    domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
             double signed = HyperHeuristicToolkit.SignedImprovement(current.Objective, candidate.Objective, domain.Sense);
             utility[selected] = (1.0 - parameters.LearningRate) * utility[selected] + parameters.LearningRate * signed; // Store this step's value in the selected entry of utility.
             double candidateKey = HyperHeuristicToolkit.Key(candidate.Objective, domain.Sense);
             double currentKey = HyperHeuristicToolkit.Key(current.Objective, domain.Sense);
-            if (GreatDelugeAccept(candidateKey, currentKey, waterLevel)) current = candidate;
+            if (GreatDelugeAccept(candidateKey, currentKey, waterLevel)) current = candidate; // Use the predicate's outcome to decide whether to enter the guarded work.
             waterLevel -= rain; // Remove this contribution from the water level.
 
-            if (HyperHeuristicToolkit.Better(
+            if (HyperHeuristicToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                     current.Objective, // Use current's objective as an input to Better.
                     best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
                         current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
-                        current.Objective);
+                        current.Objective); // Read the objective value for HyperHeuristicCandidate.
 
             trace.Add(domain.Heuristics[selected].Id);
         } // Finish the current indexed update before advancing iteration.
@@ -108,7 +108,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     private static int SelectReinforcementHeuristic(IReadOnlyList<double> utility, double exploration, IRandomSource random)
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         if (random.NextDouble() < Math.Min(1.0, exploration)) return random.NextInt32(utility.Count); // Enter this case when the value reaches the lower side of the comparison boundary.
-        return HyperHeuristicToolkit.BestScoreIndex(utility, random);
+        return HyperHeuristicToolkit.BestScoreIndex(utility, random); // Return the result produced by BestScoreIndex directly to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 
     private static bool GreatDelugeAccept(double candidate, double current, double level)

@@ -5,10 +5,10 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class DifferentialEvolutionParametersTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DifferentialEvolutionParametersTests together.
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(DeMutationStrategy.Rand1, 4)]
-    [InlineData(DeMutationStrategy.Best1, 4)]
-    [InlineData(DeMutationStrategy.CurrentToBest1, 4)]
-    [InlineData(DeMutationStrategy.Rand2, 6)]
+    [InlineData(DeMutationStrategy.Rand1, 4)] // Supply one fixed input case to the parameterized test.
+    [InlineData(DeMutationStrategy.Best1, 4)] // Supply one fixed input case to the parameterized test.
+    [InlineData(DeMutationStrategy.CurrentToBest1, 4)] // Supply one fixed input case to the parameterized test.
+    [InlineData(DeMutationStrategy.Rand2, 6)] // Supply one fixed input case to the parameterized test.
     public void MutationStrategy_HasExpectedMinimumPopulation(
         DeMutationStrategy strategy, // Receive the strategy through the DeMutationStrategy contract.
         int expected) // Receive the expected through the int contract.
@@ -17,7 +17,7 @@ public sealed class DifferentialEvolutionParametersTests // Group the scenarios 
             expected, // Supply the expected value from the fixture's contract.
             DifferentialEvolutionParameters // Read the observed result to compare against the expectation.
                 .MinimumPopulationSizeFor(
-                    strategy));
+                    strategy)); // Supply strategy as input 1 to MinimumPopulationSizeFor.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

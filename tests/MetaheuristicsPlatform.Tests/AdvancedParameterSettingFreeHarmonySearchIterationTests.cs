@@ -28,7 +28,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.3390/app10072586");
+                "10.3390/app10072586"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -48,14 +48,14 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
             (0.5 / // Include this value in the accumulated sum.
              (1.0 + // Use this denominator to scale the numerator.
               Math.Exp( // Include this value in the accumulated sum.
-                  -(
+                  -( // Pass the negated value as input 1 to Exp.
                       (10.0 * improvisation / 20_000.0) - // Use this value as the starting value of the difference.
                       (5.0 / Math.Log(dimension)))))); // Subtract this value from the first term.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
             parameters.GetHarmonyMemoryConsiderationRate( // Read the observed result to compare against the expectation.
-                improvisation,
+                improvisation, // Supply improvisation as input 1 to GetHarmonyMemoryConsiderationRate.
                 dimension), // Pass the number of decision coordinates to GetHarmonyMemoryConsiderationRate.
             12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
@@ -70,7 +70,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
             hmcr / // Use the hmcr as the numerator.
             (1.0 + // Use this denominator to scale the numerator.
              Math.Exp( // Include this value in the accumulated sum.
-                 -(
+                 -( // Pass the negated value as input 1 to Exp.
                      (4.0 / dimension) - // Use this value as the starting value of the difference.
                      2.0))); // Subtract this value from the first term.
 
@@ -78,7 +78,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
             expected, // Supply the expected value from the fixture's contract.
             AdvancedParameterSettingFreeHarmonySearchIterationParameters // Read the observed result to compare against the expectation.
                 .GetPitchAdjustmentRate(
-                    hmcr,
+                    hmcr, // Supply hmcr as input 1 to GetPitchAdjustmentRate.
                     dimension), // Pass the number of decision coordinates to GetPitchAdjustmentRate.
             12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
@@ -106,12 +106,12 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
             late > early);
 
         Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-            early,
+            early, // Supply early as input 1 to InRange.
             0.5, // Use this fixed numeric input at argument 2 of InRange.
             1.0); // Use this fixed numeric input at argument 3 of InRange.
 
         Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-            late,
+            late, // Supply late as input 1 to InRange.
             0.5, // Use this fixed numeric input at argument 2 of InRange.
             1.0); // Use this fixed numeric input at argument 3 of InRange.
     } // End the scenario after all assertions have been evaluated.
@@ -134,23 +134,23 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
     public void PublicParametersDoNotExposeHmcrParOrOperationTypeMemory()
     { // Set up the input and exercise the contract under test.
         string[] names =
-            typeof(AdvancedParameterSettingFreeHarmonySearchIterationParameters)
+            typeof(AdvancedParameterSettingFreeHarmonySearchIterationParameters) // Use the result of ToArray as the names for subsequent work.
                 .GetProperties()
-                .Select(static property => property.Name)
+                .Select(static property => property.Name) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
-            names,
+            names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
                 name.Equals(
-                    "HarmonyMemoryConsiderationRate",
+                    "HarmonyMemoryConsiderationRate", // Supply the fixture text expected by Equals.
                     StringComparison.Ordinal)); // Use StringComparison's ordinal as an input to Equals.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
-            names,
+            names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
                 name.Equals(
-                    "PitchAdjustmentRate",
+                    "PitchAdjustmentRate", // Supply the fixture text expected by Equals.
                     StringComparison.Ordinal)); // Use StringComparison's ordinal as an input to Equals.
     } // End the scenario after all assertions have been evaluated.
 
@@ -160,7 +160,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new AdvancedParameterSettingFreeHarmonySearchIterationParameters
+                new AdvancedParameterSettingFreeHarmonySearchIterationParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 1 // Set the constructed object's maximum improvisations before using it.
@@ -190,13 +190,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
-                new AdvancedParameterSettingFreeHarmonySearchIterationParameters
+                new AdvancedParameterSettingFreeHarmonySearchIterationParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(3),
+                new MaxEvaluationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -217,7 +217,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
             new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
                     OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
-                new AdvancedParameterSettingFreeHarmonySearchIterationParameters
+                new AdvancedParameterSettingFreeHarmonySearchIterationParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 4 // Set the constructed object's maximum improvisations before using it.
@@ -286,7 +286,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new AdvancedParameterSettingFreeHarmonySearchIterationParameters
+            new AdvancedParameterSettingFreeHarmonySearchIterationParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 10, // Fix the number of retained harmonies in the fixture.
                 MaximumImprovisations = 40, // Set the constructed object's maximum improvisations before using it.
@@ -316,14 +316,14 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
             sense, // Initialize the constructed value using the objective direction.
-            static x => x[0]);
+            static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
     { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < x.Length; // Keep this pass within the range ending at x.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -345,6 +345,6 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
-                Name);
+                Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for AdvancedParameterSettingFreeHarmonySearchIterationTests.

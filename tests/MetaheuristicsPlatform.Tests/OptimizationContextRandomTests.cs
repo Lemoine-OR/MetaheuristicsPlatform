@@ -12,7 +12,7 @@ public sealed class OptimizationContextRandomTests // Group the scenarios that e
         OptimizationContext<double> first = CreateContext(20260814UL);
         OptimizationContext<double> second = CreateContext(20260814UL);
 
-        for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 100; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             Assert.Equal(first.Random.NextUInt64(), second.Random.NextUInt64()); // Compare the observed result with the fixture's expectation.
         } // Finish the current indexed update before advancing i.
@@ -22,7 +22,7 @@ public sealed class OptimizationContextRandomTests // Group the scenarios that e
     { // Assemble the fixture supplied by CreateContext.
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
-            Id = "test",
+            Id = "test", // Set the id for later work on this path.
             Name = "Test Algorithm", // Set the constructed object's name before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
@@ -31,10 +31,10 @@ public sealed class OptimizationContextRandomTests // Group the scenarios that e
 
         return new OptimizationContext<double>( // Package this path's result using OptimizationContext<double>.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
-            new ScalarProblem(),
-            new ImmutableSolutionCloner<double>(),
-            new MaxIterationsStoppingCriterion(1),
-            new OptimizationOptions { Seed = seed });
+            new ScalarProblem(), // Construct the value consumed as input 2 to OptimizationContext<double>.
+            new ImmutableSolutionCloner<double>(), // Construct the value consumed as input 3 to OptimizationContext<double>.
+            new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to OptimizationContext<double>.
+            new OptimizationOptions { Seed = seed }); // Construct the value consumed as input 5 to OptimizationContext<double>.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
     private sealed class ScalarProblem : IOptimizationProblem<double>

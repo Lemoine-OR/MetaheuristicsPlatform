@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>
 /// Domain-owned distance used by Skewed Variable Neighborhood Search.

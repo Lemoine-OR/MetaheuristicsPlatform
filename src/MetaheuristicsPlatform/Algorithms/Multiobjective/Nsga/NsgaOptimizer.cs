@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga namespace.
 
 /// <summary>Implements Nondominated Sorting Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -16,7 +16,7 @@ public sealed class NsgaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.Nsga,
+            Id = MetaheuristicAlgorithmIds.Nsga, // Set the id for later work on this path.
             Name = "Nondominated Sorting Genetic Algorithm", // Set the constructed object's name before using it.
             Acronym = "NSGA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -82,13 +82,13 @@ public sealed class NsgaOptimizer :
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
                 MoCandidate second =
                     population[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
@@ -102,10 +102,10 @@ public sealed class NsgaOptimizer :
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
@@ -113,7 +113,7 @@ public sealed class NsgaOptimizer :
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
@@ -142,7 +142,7 @@ public sealed class NsgaOptimizer :
 
         double baseFitness = population.Count;
 
-        for (int rank = 0; rank < fronts.Count; rank++)
+        for (int rank = 0; rank < fronts.Count; rank++) // Process the indexed range using rank to select the current entry.
         { // Process the current item selected by the rank index.
             List<MoCandidate> front = fronts[rank];
 
@@ -155,7 +155,7 @@ public sealed class NsgaOptimizer :
                     double distance = // Compute the computed distance once for the operations that follow.
                         MultiobjectiveAdvancedToolkit.ObjectiveDistance( // Compute the computed distance using the operation and inputs below.
                             candidate, // Use the candidate solution as an input to the comparison.
-                            other,
+                            other, // Supply other as input 2 to ObjectiveDistance.
                             population, // Use the parent population as an input to the comparison.
                             senses); // Use the directions for the objective coordinates as an input to the comparison.
 
@@ -163,8 +163,8 @@ public sealed class NsgaOptimizer :
                         nicheCount += // Accumulate this contribution in the niche count.
                             1.0 - // Use this value as the starting value of the difference.
                             Math.Pow( // Apply the specified exponent to the supplied base.
-                                distance / radius,
-                                alpha);
+                                distance / radius, // Use the normalized result as input 1 to Pow.
+                                alpha); // Supply alpha as input 2 to Pow.
                 } // Finish the current other before advancing the sequence.
 
                 double raw =

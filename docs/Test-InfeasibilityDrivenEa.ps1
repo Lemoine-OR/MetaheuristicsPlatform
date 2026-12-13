@@ -24,7 +24,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "10.1007/978-3-642-00619-7_7"
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for infeasibility-driven-ea-ray-singh-isaacs-smith-2009: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
-$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "infeasibility-driven-ea-ray-singh-isaacs-smith-2009" })
+$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "infeasibility-driven-ea-ray-singh-isaacs-smith-2009" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for infeasibility-driven-ea-ray-singh-isaacs-smith-2009." }
 if ([string]$entries[0].doi -ne "10.1007/978-3-642-00619-7_7") { throw "Scientific catalog DOI mismatch for infeasibility-driven-ea-ray-singh-isaacs-smith-2009." }
 Write-Host "Scientific structured contract GREEN: infeasibility-driven-ea-ray-singh-isaacs-smith-2009" -ForegroundColor Green # Emit the operation status to the runner log.

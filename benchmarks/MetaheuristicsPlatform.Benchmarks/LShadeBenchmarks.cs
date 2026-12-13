@@ -11,7 +11,7 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
 { // Keep scenario setup and checks for LShadeBenchmarks together.
     private ContinuousOptimizationProblem _problem = null!;
 
-    [Params(32, 128)]
+    [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
@@ -28,7 +28,7 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0;
+                    for (int i = 0; // Process the indexed range using i to select the current entry.
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
@@ -46,18 +46,18 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
     public double ShadeFixedPopulation()
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result =
-            new ShadeOptimizer()
+            new ShadeOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
-                    new ShadeParameters
+                    new ShadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
-                            18 * Dimension,
+                            18 * Dimension, // Compute the next population size from the following expression.
                         MemorySize = 6, // Set the constructed object's memory size before using it.
                         PBestFraction = 0.11 // Set the constructed object's pbest fraction before using it.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxIterationsStoppingCriterion(20),
+                    new MaxIterationsStoppingCriterion(20), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
@@ -70,16 +70,16 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
     public double LShadeLinearPopulation()
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result =
-            new LShadeOptimizer()
+            new LShadeOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
-                    new LShadeParameters
+                    new LShadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         MaximumFunctionEvaluations = // Set the constructed object's maximum function evaluations before using it.
-                            10_000L * Dimension
+                            10_000L * Dimension // Compute the next maximum function evaluations from the following expression.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxIterationsStoppingCriterion(20),
+                    new MaxIterationsStoppingCriterion(20), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.

@@ -38,8 +38,8 @@ public sealed class ReactiveTabuSearchOptimizer<
     TAttribute,
     TEnumerator> :
     IMetaheuristic<TSolution, ReactiveTabuSearchParameters>
-    where TAttribute : notnull
-    where TEnumerator : struct, INeighborhoodEnumerator<TMove>
+    where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
+    where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ReactiveTabuSearchOptimizer within this type.
     private readonly ITabuSearchInitialSolutionGenerator<TSolution>
         _initialSolutionGenerator;
@@ -78,19 +78,19 @@ public sealed class ReactiveTabuSearchOptimizer<
         IMoveApplicability<TSolution, TMove>? moveApplicability = null, // Optional predicate that determines whether a move can be applied.
         Func<int, ITabuMemory<TAttribute>>? memoryFactory = null) // Factory used to obtain run-local tabu memory.
     { // Establish the initial state of ReactiveTabuSearchOptimizer.
-        _initialSolutionGenerator = initialSolutionGenerator ??
+        _initialSolutionGenerator = initialSolutionGenerator ?? // Set the initial solution generator for later work on this path.
             throw new ArgumentNullException(nameof(initialSolutionGenerator)); // Supply the fallback when the preferred value is unavailable.
-        _neighborhood = neighborhood ??
+        _neighborhood = neighborhood ?? // Set the neighborhood for later work on this path.
             throw new ArgumentNullException(nameof(neighborhood)); // Supply the fallback when the preferred value is unavailable.
-        _moveOperator = moveOperator ??
+        _moveOperator = moveOperator ?? // Set the move operator for later work on this path.
             throw new ArgumentNullException(nameof(moveOperator)); // Supply the fallback when the preferred value is unavailable.
-        _attributeProvider = attributeProvider ??
+        _attributeProvider = attributeProvider ?? // Set the attribute provider for later work on this path.
             throw new ArgumentNullException(nameof(attributeProvider)); // Supply the fallback when the preferred value is unavailable.
-        _signatureProvider = signatureProvider ??
+        _signatureProvider = signatureProvider ?? // Set the signature provider for later work on this path.
             throw new ArgumentNullException(nameof(signatureProvider)); // Supply the fallback when the preferred value is unavailable.
-        _deltaEvaluator = deltaEvaluator;
-        _moveApplicability = moveApplicability;
-        _memoryFactory = memoryFactory ??
+        _deltaEvaluator = deltaEvaluator; // Set the delta evaluator for later work on this path.
+        _moveApplicability = moveApplicability; // Set the move applicability for later work on this path.
+        _memoryFactory = memoryFactory ?? // Set the memory factory for later work on this path.
             (static capacity => new ExpirationTabuMemory<TAttribute>(capacity)); // Supply the fallback when the preferred value is unavailable.
     } // Complete ReactiveTabuSearchOptimizer construction after its initialization steps.
 
@@ -98,15 +98,15 @@ public sealed class ReactiveTabuSearchOptimizer<
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = "reactive-tabu-search-battiti-tecchiolli-1994",
+            Id = "reactive-tabu-search-battiti-tecchiolli-1994", // Set the id for later work on this path.
             Name = "Reactive Tabu Search", // Set the constructed object's name before using it.
             Acronym = "RTS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.TrajectoryBased |
+                MetaheuristicFamily.TrajectoryBased | // Compute the next families from the following expression.
                 MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.Neighborhood |
+                MetaheuristicMechanism.Neighborhood | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Trajectory | // Include this flag alongside the other capabilities described by the mask.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
@@ -159,7 +159,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -171,13 +171,13 @@ public sealed class ReactiveTabuSearchOptimizer<
             _initialSolutionGenerator.Create(problem, context.Random); // Compute the solution representation using the operation and inputs below.
 
         IReactiveTabuTenurePolicy reactivePolicy =
-            parameters.CreateReactiveTenurePolicy();
+            parameters.CreateReactiveTenurePolicy(); // Use the result of CreateReactiveTenurePolicy as the reactive policy for subsequent work.
 
         ITabuAspirationCriterion aspirationCriterion =
-            parameters.CreateAspirationCriterion();
+            parameters.CreateAspirationCriterion(); // Use the result of CreateAspirationCriterion as the aspiration criterion for subsequent work.
 
         ITabuMemory<TAttribute> tabuMemory =
-            CreateMemory(parameters.MemoryInitialCapacity);
+            CreateMemory(parameters.MemoryInitialCapacity); // Use the result of CreateMemory as the tabu memory for subsequent work.
 
         var repetitionMemory =
             new ConfigurationRepetitionMemory( // Construct the value used for repetition memory before invoking its consumers.
@@ -244,10 +244,10 @@ public sealed class ReactiveTabuSearchOptimizer<
                 ? solutionCloner.Clone(solution) // Use this value when the preceding condition holds.
                 : solution; // Use this alternative when the preceding condition fails.
         double eliteObjective =
-            currentObjective;
+            currentObjective; // Keep currentObjective as the initial elite objective for this operation.
 
         ulong initialSignature =
-            _signatureProvider.GetSignature(in solution);
+            _signatureProvider.GetSignature(in solution); // Use the result of GetSignature as the initial signature for subsequent work.
         repetitionMemory.Observe(initialSignature, iteration: 0);
 
         ReactiveTabuSearchState state = CreateState( // Compute the current algorithm state once for the operations that follow.
@@ -303,10 +303,10 @@ public sealed class ReactiveTabuSearchOptimizer<
                     solutionCloner, // Pass the solution snapshot policy to TryExecuteDiversificationMove.
                     ref eliteSolution, // Allow TryExecuteDiversificationMove to update eliteSolution in the caller's storage.
                     ref eliteObjective, // Allow TryExecuteDiversificationMove to update eliteObjective in the caller's storage.
-                    reactivePolicy,
-                    repetitionMemory,
-                    frequencyMemory,
-                    intensificationEnabled,
+                    reactivePolicy, // Supply reactivePolicy as input 9 to TryExecuteDiversificationMove.
+                    repetitionMemory, // Supply repetitionMemory as input 10 to TryExecuteDiversificationMove.
+                    frequencyMemory, // Supply frequencyMemory as input 11 to TryExecuteDiversificationMove.
+                    intensificationEnabled, // Supply intensificationEnabled as input 12 to TryExecuteDiversificationMove.
                     ref tabuMemory, // Allow TryExecuteDiversificationMove to update tabuMemory in the caller's storage.
                     ref movesExamined, // Allow TryExecuteDiversificationMove to update movesExamined in the caller's storage.
                     ref applicableMoves, // Allow TryExecuteDiversificationMove to update applicableMoves in the caller's storage.
@@ -323,7 +323,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                     cancellationToken, // Pass the caller's cancellation signal to TryExecuteDiversificationMove.
                     out currentObjective); // Pass the incumbent objective to TryExecuteDiversificationMove.
 
-                if (!moved)
+                if (!moved) // Handle the case rejected by the predicate.
                 { // Keep the work that depends on this condition within the guarded path.
                     state = CreateState( // Update the current algorithm state for the current search step.
                         currentObjective, // Record the current incumbent objective in the progress snapshot.
@@ -352,8 +352,8 @@ public sealed class ReactiveTabuSearchOptimizer<
 
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                            "NeighborhoodExhausted",
-                            "The diversification neighborhood contained no applicable move."),
+                            "NeighborhoodExhausted", // Supply the literal text used by Stop on this path.
+                            "The diversification neighborhood contained no applicable move."), // Supply the literal text used by Stop on this path.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 } // Rejoin the enclosing operation after handling this condition.
 
@@ -398,16 +398,16 @@ public sealed class ReactiveTabuSearchOptimizer<
             } // Rejoin the enclosing operation after handling this condition.
 
             TEnumerator enumerator =
-                _neighborhood.GetEnumerator(in solution);
+                _neighborhood.GetEnumerator(in solution); // Use the result of GetEnumerator as the enumerator for subsequent work.
 
             bool selected = false;
             TMove selectedMove = default!;
             TAttribute selectedCandidateAttribute = default!;
             TAttribute selectedAttributeToForbid = default!;
             double selectedObjective =
-                problem.Sense.WorstValue();
+                problem.Sense.WorstValue(); // Use the result of WorstValue as the selected objective for subsequent work.
             double selectedScore =
-                problem.Sense.WorstValue();
+                problem.Sense.WorstValue(); // Use the result of WorstValue as the selected score for subsequent work.
             long selectedEvaluationIndex = 0; // Record the selected evaluation index for later lookup or update.
             int applicableThisIteration = 0;
             int admissibleThisIteration = 0;
@@ -417,7 +417,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                 movesExamined++;
 
-                if (_moveApplicability is not null &&
+                if (_moveApplicability is not null && // Require all the stated predicates before taking this branch.
                     !_moveApplicability.IsApplicable( // Require this additional condition before taking the guarded path.
                         in solution, // Pass the solution representation to IsApplicable.
                         in move)) // Pass move by read-only reference to IsApplicable.
@@ -440,7 +440,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
                 bool aspirationGrantedBeforeEvaluation = false;
 
-                if (isTabu &&
+                if (isTabu && // Require all the stated predicates before taking this branch.
                     !aspirationCriterion.RequiresCandidateObjective) // Require this additional condition before taking the guarded path.
                 { // Keep the work that depends on this condition within the guarded path.
                     var preEvaluationAspirationContext =
@@ -451,7 +451,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                             context.State.BestFitness, // Pass the best recorded fitness to TabuAspirationContext.
                             candidateObjective: double.NaN); // Set the candidate objective input explicitly for TabuAspirationContext.
 
-                    if (!aspirationCriterion.IsAspirational(
+                    if (!aspirationCriterion.IsAspirational( // Handle the case rejected by the predicate.
                             in preEvaluationAspirationContext, // Pass preEvaluationAspirationContext by read-only reference to IsAspirational.
                             problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     { // Keep the work that depends on this condition within the guarded path.
@@ -459,7 +459,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Rejoin the enclosing operation after handling this condition.
 
-                    aspirationGrantedBeforeEvaluation = true;
+                    aspirationGrantedBeforeEvaluation = true; // Set the aspiration granted before evaluation for later work on this path.
                     aspirationOverrides++;
                 } // Rejoin the enclosing operation after handling this condition.
 
@@ -471,7 +471,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                         in move, // Pass the existing move by read-only reference without copying its representation.
                         out bool usedDelta); // Receive the used delta produced by EvaluateCandidateObjective in this scope.
 
-                if (usedDelta)
+                if (usedDelta) // Use the used delta flag to select this path.
                 { // Keep the work that requires this condition separate from its alternative.
                     deltaEvaluations++;
                 } // Finish the selected case before the common continuation.
@@ -519,7 +519,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 } // Keep the early return scoped to a positive stop decision.
 
-                if (isTabu &&
+                if (isTabu && // Require all the stated predicates before taking this branch.
                     !aspirationGrantedBeforeEvaluation) // Require this additional condition before taking the guarded path.
                 { // Keep the work that depends on this condition within the guarded path.
                     var aspirationContext =
@@ -530,7 +530,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                             context.State.BestFitness, // Pass the best recorded fitness to TabuAspirationContext.
                             candidateObjective); // Pass the proposed candidate objective to TabuAspirationContext.
 
-                    if (!aspirationCriterion.IsAspirational(
+                    if (!aspirationCriterion.IsAspirational( // Handle the case rejected by the predicate.
                             in aspirationContext, // Pass aspirationContext by read-only reference to IsAspirational.
                             problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     { // Keep the work that depends on this condition within the guarded path.
@@ -552,37 +552,37 @@ public sealed class ReactiveTabuSearchOptimizer<
                 double candidateScore =
                     ApplyFrequencyPenalty( // Compute candidate score from the inputs supplied in the following call.
                         candidateObjective, // Pass the proposed candidate objective to the update or repair operation.
-                        candidateFrequency,
+                        candidateFrequency, // Supply candidateFrequency as input 2 to ApplyFrequencyPenalty.
                         parameters.FrequencyPenaltyWeight, // Use the configured frequency penalty weight for this operation.
                         problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-                if (!selected ||
+                if (!selected || // Take this branch when any of the stated alternatives holds.
                     problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
-                        candidateScore,
-                        selectedScore) ||
+                        candidateScore, // Supply candidateScore as input 1 to IsBetter.
+                        selectedScore) || // Supply selectedScore as input 2 to IsBetter.
                     (candidateScore == selectedScore && // Allow this alternative condition to satisfy the check.
                      problem.Sense.IsBetter( // Require this additional condition before taking the guarded path.
                          candidateObjective, // Pass the proposed candidate objective to IsBetter.
-                         selectedObjective)))
+                         selectedObjective))) // Supply selectedObjective as input 2 to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    selected = true;
-                    selectedMove = move;
-                    selectedCandidateAttribute =
+                    selected = true; // Set the selected for later work on this path.
+                    selectedMove = move; // Set the selected move for later work on this path.
+                    selectedCandidateAttribute = // Set the selected candidate attribute for later work on this path.
                         candidateAttribute;
-                    selectedObjective =
+                    selectedObjective = // Set the selected objective for later work on this path.
                         candidateObjective;
-                    selectedScore =
+                    selectedScore = // Set the selected score for later work on this path.
                         candidateScore;
-                    selectedEvaluationIndex =
+                    selectedEvaluationIndex = // Set the selected evaluation index for later work on this path.
                         evaluationIndex;
                     selectedAttributeToForbid = // Replace the selected attribute to forbid with the value returned by GetAttributeToForbid.
-                        _attributeProvider.GetAttributeToForbid(
+                        _attributeProvider.GetAttributeToForbid( // Use the result of GetAttributeToForbid to refresh the selected attribute to forbid.
                             in solution, // Pass the solution representation to GetAttributeToForbid.
                             in move); // Pass move by read-only reference to GetAttributeToForbid.
                 } // Keep the improvement update within the successful comparison branch.
             } // Return to the condition before attempting another pass.
 
-            if (!selected)
+            if (!selected) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
                 state = CreateState( // Update the current algorithm state for the current search step.
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
@@ -621,8 +621,8 @@ public sealed class ReactiveTabuSearchOptimizer<
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                        code,
-                        message),
+                        code, // Supply code as input 1 to Stop.
+                        message), // Supply message as input 2 to Stop.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -632,7 +632,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                     "A selected Reactive Tabu Search move requires at least one admissible candidate."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            _moveOperator.Apply(
+            _moveOperator.Apply( // Apply the prepared operation through Apply at this point.
                 ref solution, // Pass the solution representation to the update or repair operation.
                 in selectedMove); // Pass selectedMove by read-only reference to Apply.
 
@@ -641,26 +641,26 @@ public sealed class ReactiveTabuSearchOptimizer<
             selectedMoves++;
 
             bool improvedGlobalBest =
-                context.WouldImprove(currentObjective);
+                context.WouldImprove(currentObjective); // Use the result of WouldImprove as the improved global best for subsequent work.
 
-            if (improvedGlobalBest)
+            if (improvedGlobalBest) // Use the improved global best flag to select this path.
             { // Keep the work that requires this condition separate from its alternative.
                 TSolution ownedSnapshot =
                     solutionCloner.Clone(solution); // Capture a copy for use independently of subsequent updates.
 
                 context.PromoteOwnedExternalProbeSnapshot(
-                    ownedSnapshot,
+                    ownedSnapshot, // Supply ownedSnapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                     currentObjective, // Pass the incumbent objective to PromoteOwnedExternalProbeSnapshot.
                     selectedEvaluationIndex); // Use the current selected evaluation index for PromoteOwnedExternalProbeSnapshot.
 
-                if (intensificationEnabled)
+                if (intensificationEnabled) // Use the intensification enabled flag to select this path.
                 { // Keep the work that depends on this condition within the guarded path.
                     eliteSolution = // Replace the elite solution with the value returned by Clone.
                         solutionCloner.Clone(solution); // Capture a copy for use independently of subsequent updates.
-                    eliteObjective =
+                    eliteObjective = // Set the elite objective for later work on this path.
                         currentObjective;
                 } // Rejoin the enclosing operation after handling this condition.
-                iterationsSinceBestImprovement = 0;
+                iterationsSinceBestImprovement = 0; // Set the iterations since best improvement for later work on this path.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
@@ -669,7 +669,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
             if (frequencyMemory is not null)
             { // Use the optional input only after verifying that it was supplied.
-                frequencyMemory.Record(
+                frequencyMemory.Record( // Run Record at this point so subsequent work observes the recorded state.
                     in selectedCandidateAttribute); // Pass selectedCandidateAttribute by read-only reference to Record.
             } // Rejoin the common path after processing the available optional input.
 
@@ -677,13 +677,13 @@ public sealed class ReactiveTabuSearchOptimizer<
                 ObserveConfiguration( // Compute repetition from the inputs supplied in the following call.
                     solution, // Pass the solution representation to ObserveConfiguration.
                     iteration, // Pass the current iteration index to ObserveConfiguration.
-                    repetitionMemory,
+                    repetitionMemory, // Supply repetitionMemory as input 3 to ObserveConfiguration.
                     ref repeatedConfigurations, // Allow ObserveConfiguration to update repeatedConfigurations in the caller's storage.
                     ref lastCycleLength); // Allow ObserveConfiguration to update lastCycleLength in the caller's storage.
 
             ReactiveTabuReaction reaction =
                 ObserveReactivePolicy( // Compute reaction from the inputs supplied in the following call.
-                    reactivePolicy,
+                    reactivePolicy, // Supply reactivePolicy as input 1 to ObserveReactivePolicy.
                     iteration, // Pass the current iteration index to ObserveReactivePolicy.
                     in repetition, // Pass repetition by read-only reference to ObserveReactivePolicy.
                     currentObjective, // Pass the incumbent objective to ObserveReactivePolicy.
@@ -691,7 +691,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                     ref tenureChanges); // Allow ObserveReactivePolicy to update tenureChanges in the caller's storage.
 
             RegisterTabuAttribute(
-                tabuMemory,
+                tabuMemory, // Supply tabuMemory as input 1 to RegisterTabuAttribute.
                 in selectedAttributeToForbid, // Pass selectedAttributeToForbid by read-only reference to RegisterTabuAttribute.
                 iteration, // Pass the current iteration index to RegisterTabuAttribute.
                 reaction.TabuTenure); // Use reaction's tabu tenure as an input to RegisterTabuAttribute.
@@ -707,7 +707,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 reactivePolicy.AcknowledgeDiversification();
             } // Rejoin the enclosing operation after handling this condition.
 
-            if (intensificationEnabled &&
+            if (intensificationEnabled && // Require all the stated predicates before taking this branch.
                 diversificationMovesRemaining == 0 &&
                 iterationsSinceBestImprovement >= // Use the iterations since best improvement on the left side of the range comparison.
                     parameters.IntensificationAfterIterationsWithoutImprovement) // Use this value on the right side of the range comparison.
@@ -717,9 +717,9 @@ public sealed class ReactiveTabuSearchOptimizer<
                 currentObjective = // Update the incumbent objective for the current search step.
                     eliteObjective;
                 tabuMemory = // Replace the tabu memory with the value returned by CreateMemory.
-                    CreateMemory(parameters.MemoryInitialCapacity);
+                    CreateMemory(parameters.MemoryInitialCapacity); // Use the result of CreateMemory to refresh the tabu memory.
                 intensificationRestarts++;
-                iterationsSinceBestImprovement = 0;
+                iterationsSinceBestImprovement = 0; // Set the iterations since best improvement for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             state = CreateState( // Update the current algorithm state for the current search step.
@@ -793,7 +793,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         out double resultingObjective) // Return the resulting objective through this output parameter.
     { // Attempt the operation while keeping an explicit outcome for the caller.
         TEnumerator enumerator =
-            _neighborhood.GetEnumerator(in solution);
+            _neighborhood.GetEnumerator(in solution); // Use the result of GetEnumerator as the enumerator for subsequent work.
 
         bool selected = false;
         int applicableCount = 0; // Track the applicable count separately from the candidate data.
@@ -806,7 +806,7 @@ public sealed class ReactiveTabuSearchOptimizer<
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             movesExamined++;
 
-            if (_moveApplicability is not null &&
+            if (_moveApplicability is not null && // Require all the stated predicates before taking this branch.
                 !_moveApplicability.IsApplicable( // Require this additional condition before taking the guarded path.
                     in solution, // Pass the solution representation to IsApplicable.
                     in move)) // Pass move by read-only reference to IsApplicable.
@@ -823,27 +823,27 @@ public sealed class ReactiveTabuSearchOptimizer<
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Finish processing the size-dependent case.
 
-            selected = true;
-            selectedMove = move;
+            selected = true; // Set the selected for later work on this path.
+            selectedMove = move; // Set the selected move for later work on this path.
             selectedCandidateAttribute = // Replace the selected candidate attribute with the value returned by GetCandidateAttribute.
-                _attributeProvider.GetCandidateAttribute(
+                _attributeProvider.GetCandidateAttribute( // Use the result of GetCandidateAttribute to refresh the selected candidate attribute.
                     in solution, // Pass the solution representation to GetCandidateAttribute.
                     in move); // Pass move by read-only reference to GetCandidateAttribute.
             selectedAttributeToForbid = // Replace the selected attribute to forbid with the value returned by GetAttributeToForbid.
-                _attributeProvider.GetAttributeToForbid(
+                _attributeProvider.GetAttributeToForbid( // Use the result of GetAttributeToForbid to refresh the selected attribute to forbid.
                     in solution, // Pass the solution representation to GetAttributeToForbid.
                     in move); // Pass move by read-only reference to GetAttributeToForbid.
         } // Return to the condition before attempting another pass.
 
-        if (!selected)
+        if (!selected) // Handle the case rejected by the predicate.
         { // Keep the work that depends on this condition within the guarded path.
-            resultingObjective = currentObjective;
+            resultingObjective = currentObjective; // Set the resulting objective for later work on this path.
             return false; // Report that this attempt could not produce a usable result.
         } // Rejoin the enclosing operation after handling this condition.
 
         double candidateObjective;
 
-        if (_deltaEvaluator is not null &&
+        if (_deltaEvaluator is not null && // Require all the stated predicates before taking this branch.
             _deltaEvaluator.TryEvaluateCandidateObjective( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
@@ -851,17 +851,17 @@ public sealed class ReactiveTabuSearchOptimizer<
                 out candidateObjective)) // Pass the proposed candidate objective to TryEvaluateCandidateObjective.
         { // Keep the work that requires this condition separate from its alternative.
             deltaEvaluations++;
-            _moveOperator.Apply(
+            _moveOperator.Apply( // Apply the prepared operation through Apply at this point.
                 ref solution, // Pass the solution representation to the update or repair operation.
                 in selectedMove); // Pass selectedMove by read-only reference to Apply.
         } // Finish the selected case before the common continuation.
         else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
-            _moveOperator.Apply(
+            _moveOperator.Apply( // Apply the prepared operation through Apply at this point.
                 ref solution, // Pass the solution representation to the update or repair operation.
                 in selectedMove); // Pass selectedMove by read-only reference to Apply.
             candidateObjective = // Update the proposed candidate objective for the current search step.
-                problem.Evaluate(solution);
+                problem.Evaluate(solution); // Use the result of Evaluate to refresh the candidate objective.
             fullEvaluations++;
         } // Finish the alternative path before continuing.
 
@@ -871,22 +871,22 @@ public sealed class ReactiveTabuSearchOptimizer<
         diversificationMovesRemaining--;
 
         bool improvedGlobalBest =
-            context.WouldImprove(candidateObjective);
+            context.WouldImprove(candidateObjective); // Use the result of WouldImprove as the improved global best for subsequent work.
 
         context.RegisterExternalEvaluation(
             solution, // Pass the solution representation to RegisterExternalEvaluation.
             candidateObjective); // Pass the proposed candidate objective to RegisterExternalEvaluation.
 
-        if (improvedGlobalBest)
+        if (improvedGlobalBest) // Use the improved global best flag to select this path.
         { // Keep the work that requires this condition separate from its alternative.
-            if (intensificationEnabled)
+            if (intensificationEnabled) // Use the intensification enabled flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
                 eliteSolution = // Replace the elite solution with the value returned by Clone.
                     solutionCloner.Clone(solution); // Capture a copy for use independently of subsequent updates.
-                eliteObjective =
+                eliteObjective = // Set the elite objective for later work on this path.
                     candidateObjective;
             } // Rejoin the enclosing operation after handling this condition.
-            iterationsSinceBestImprovement = 0;
+            iterationsSinceBestImprovement = 0; // Set the iterations since best improvement for later work on this path.
         } // Finish the selected case before the common continuation.
         else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
@@ -895,7 +895,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
         if (frequencyMemory is not null)
         { // Use the optional input only after verifying that it was supplied.
-            frequencyMemory.Record(
+            frequencyMemory.Record( // Run Record at this point so subsequent work observes the recorded state.
                 in selectedCandidateAttribute); // Pass selectedCandidateAttribute by read-only reference to Record.
         } // Rejoin the common path after processing the available optional input.
 
@@ -903,13 +903,13 @@ public sealed class ReactiveTabuSearchOptimizer<
             ObserveConfiguration( // Compute repetition from the inputs supplied in the following call.
                 solution, // Pass the solution representation to ObserveConfiguration.
                 iteration, // Pass the current iteration index to ObserveConfiguration.
-                repetitionMemory,
+                repetitionMemory, // Supply repetitionMemory as input 3 to ObserveConfiguration.
                 ref repeatedConfigurations, // Allow ObserveConfiguration to update repeatedConfigurations in the caller's storage.
                 ref lastCycleLength); // Allow ObserveConfiguration to update lastCycleLength in the caller's storage.
 
         ReactiveTabuReaction reaction =
             ObserveReactivePolicy( // Compute reaction from the inputs supplied in the following call.
-                reactivePolicy,
+                reactivePolicy, // Supply reactivePolicy as input 1 to ObserveReactivePolicy.
                 iteration, // Pass the current iteration index to ObserveReactivePolicy.
                 in repetition, // Pass repetition by read-only reference to ObserveReactivePolicy.
                 candidateObjective, // Pass the proposed candidate objective to ObserveReactivePolicy.
@@ -917,7 +917,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 ref tenureChanges); // Allow ObserveReactivePolicy to update tenureChanges in the caller's storage.
 
         RegisterTabuAttribute(
-            tabuMemory,
+            tabuMemory, // Supply tabuMemory as input 1 to RegisterTabuAttribute.
             in selectedAttributeToForbid, // Pass selectedAttributeToForbid by read-only reference to RegisterTabuAttribute.
             iteration, // Pass the current iteration index to RegisterTabuAttribute.
             reaction.TabuTenure); // Use reaction's tabu tenure as an input to RegisterTabuAttribute.
@@ -931,7 +931,7 @@ public sealed class ReactiveTabuSearchOptimizer<
             reactivePolicy.AcknowledgeDiversification();
         } // Rejoin the enclosing operation after handling this condition.
 
-        resultingObjective =
+        resultingObjective = // Set the resulting objective for later work on this path.
             candidateObjective;
 
         return true; // Report that the attempted operation succeeded.
@@ -950,13 +950,13 @@ public sealed class ReactiveTabuSearchOptimizer<
 
         TabuSearchRepetitionObservation observation =
             repetitionMemory.Observe( // Compute observation from the inputs supplied in the following call.
-                signature,
+                signature, // Supply signature as input 1 to Observe.
                 iteration); // Pass the current iteration index to Observe.
 
         if (observation.IsRepetition)
         { // Keep the work that depends on this condition within the guarded path.
             repeatedConfigurations++;
-            lastCycleLength =
+            lastCycleLength = // Set the last cycle length for later work on this path.
                 observation.CycleLength;
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -1014,7 +1014,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
         tabuMemory.Register(
             in attribute, // Pass attribute by read-only reference to Register.
-            tabuUntilIteration);
+            tabuUntilIteration); // Supply tabuUntilIteration as input 2 to Register.
     } // Return control to the caller after RegisterTabuAttribute completes.
 
     private double EvaluateCandidateObjective(
@@ -1024,31 +1024,31 @@ public sealed class ReactiveTabuSearchOptimizer<
         in TMove move, // Receive the move through the TMove contract.
         out bool usedDelta) // Return the used delta through this output parameter.
     { // Keep the evaluation state and temporary results scoped to this call.
-        if (_deltaEvaluator is not null &&
+        if (_deltaEvaluator is not null && // Require all the stated predicates before taking this branch.
             _deltaEvaluator.TryEvaluateCandidateObjective( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 out double candidateObjective)) // Receive the candidate objective produced by TryEvaluateCandidateObjective in this scope.
         { // Keep the work that depends on this condition within the guarded path.
-            usedDelta = true;
+            usedDelta = true; // Set the used delta for later work on this path.
             return candidateObjective; // Return the proposed candidate objective to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
-        usedDelta = false;
+        usedDelta = false; // Set the used delta for later work on this path.
 
         TUndo undo =
             _moveOperator.CaptureUndo( // Compute undo from the inputs supplied in the following call.
                 in solution, // Pass the solution representation to CaptureUndo.
                 in move); // Pass move by read-only reference to CaptureUndo.
 
-        _moveOperator.Apply(
+        _moveOperator.Apply( // Apply the prepared operation through Apply at this point.
             ref solution, // Pass the solution representation to the update or repair operation.
             in move); // Pass move by read-only reference to Apply.
 
         try
         { // Protect this work with the cleanup that follows.
-            return problem.Evaluate(solution);
+            return problem.Evaluate(solution); // Return the result produced by Evaluate directly to the caller.
         } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
@@ -1071,7 +1071,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         double penaltyWeight, // Receive the penalty weight through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Apply the proposed operation to the supplied candidate or state.
-        if (penaltyWeight <= 0.0 ||
+        if (penaltyWeight <= 0.0 || // Take this branch when any of the stated alternatives holds.
             frequency <= 0)
         { // Resolve this case immediately instead of running the rest of the operation.
             return candidateObjective; // Return the proposed candidate objective to the caller.
@@ -1121,25 +1121,25 @@ public sealed class ReactiveTabuSearchOptimizer<
         new( // Assemble the target-typed result using the ordered inputs below.
             currentObjective, // Initialize the constructed value using the incumbent objective.
             bestObjective, // Initialize the constructed value using the best objective recorded so far.
-            movesExamined,
-            applicableMoves,
+            movesExamined, // Supply movesExamined as input 3 to the enclosing constructor.
+            applicableMoves, // Supply applicableMoves as input 4 to the enclosing constructor.
             candidateEvaluations, // Initialize the constructed value using the number of candidate objective calls.
-            deltaEvaluations,
-            fullEvaluations,
-            tabuRejections,
-            aspirationOverrides,
-            selectedMoves,
-            activeTabuAttributes,
-            currentTabuTenure,
-            trackedConfigurations,
-            repeatedConfigurations,
-            lastCycleLength,
-            movingAverageCycleLength,
-            tenureChanges,
-            frequencyTrackedAttributes,
-            intensificationRestarts,
-            diversificationPhases,
-            diversificationMoves,
-            diversificationMovesRemaining,
-            iterationsSinceBestImprovement);
+            deltaEvaluations, // Supply deltaEvaluations as input 6 to the enclosing constructor.
+            fullEvaluations, // Supply fullEvaluations as input 7 to the enclosing constructor.
+            tabuRejections, // Supply tabuRejections as input 8 to the enclosing constructor.
+            aspirationOverrides, // Supply aspirationOverrides as input 9 to the enclosing constructor.
+            selectedMoves, // Supply selectedMoves as input 10 to the enclosing constructor.
+            activeTabuAttributes, // Supply activeTabuAttributes as input 11 to the enclosing constructor.
+            currentTabuTenure, // Supply currentTabuTenure as input 12 to the enclosing constructor.
+            trackedConfigurations, // Supply trackedConfigurations as input 13 to the enclosing constructor.
+            repeatedConfigurations, // Supply repeatedConfigurations as input 14 to the enclosing constructor.
+            lastCycleLength, // Supply lastCycleLength as input 15 to the enclosing constructor.
+            movingAverageCycleLength, // Supply movingAverageCycleLength as input 16 to the enclosing constructor.
+            tenureChanges, // Supply tenureChanges as input 17 to the enclosing constructor.
+            frequencyTrackedAttributes, // Supply frequencyTrackedAttributes as input 18 to the enclosing constructor.
+            intensificationRestarts, // Supply intensificationRestarts as input 19 to the enclosing constructor.
+            diversificationPhases, // Supply diversificationPhases as input 20 to the enclosing constructor.
+            diversificationMoves, // Supply diversificationMoves as input 21 to the enclosing constructor.
+            diversificationMovesRemaining, // Supply diversificationMovesRemaining as input 22 to the enclosing constructor.
+            iterationsSinceBestImprovement); // Supply iterationsSinceBestImprovement as input 23 to the enclosing constructor.
 } // End the scope of the members that make up ReactiveTabuSearchOptimizer.

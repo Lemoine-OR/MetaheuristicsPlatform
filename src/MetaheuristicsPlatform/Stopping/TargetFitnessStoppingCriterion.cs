@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Stopping;
+namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops when the target fitness has been reached.</summary>
 public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
@@ -15,7 +15,7 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
             throw new ArgumentOutOfRangeException(nameof(targetFitness)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        TargetFitness = targetFitness;
+        TargetFitness = targetFitness; // Set the target fitness for later work on this path.
     } // Complete TargetFitnessStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive target objective.</summary>

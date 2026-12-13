@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
+using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Bring the MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
+namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch namespace.
 
 /// <summary>Applies temperature-dependent acceptance to large-neighborhood proposals with geometric cooling.</summary>
 public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy :
@@ -21,8 +21,8 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
         if (!double.IsFinite(coolingRate) || coolingRate <= 0.0 || coolingRate > 1.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(coolingRate)); // Stop this path and report the exception instead of returning a partial result.
 
-        InitialTemperature = initialTemperature;
-        CoolingRate = coolingRate;
+        InitialTemperature = initialTemperature; // Set the initial temperature for later work on this path.
+        CoolingRate = coolingRate; // Set the cooling rate for later work on this path.
     } // Complete GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The temperature before applying geometric decay.</summary>
@@ -38,7 +38,7 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
         if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
             throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
-        return InitialTemperature * Math.Pow(CoolingRate, iteration - 1);
+        return InitialTemperature * Math.Pow(CoolingRate, iteration - 1); // Return the computed value without retaining local intermediate state.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
@@ -58,13 +58,13 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
                 context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.
 
         if (degradation <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
-            return true;
+            return true; // Report the affirmative outcome for this path.
 
         double temperature = GetTemperature(context.Iteration); // Compute the current temperature once for the operations that follow.
 
-        if (!double.IsFinite(temperature) || temperature <= 0.0)
-            return false;
+        if (!double.IsFinite(temperature) || temperature <= 0.0) // Take this branch when any of the stated alternatives holds.
+            return false; // Report the negative outcome for this path.
 
-        return random.NextDouble() < Math.Exp(-degradation / temperature);
+        return random.NextDouble() < Math.Exp(-degradation / temperature); // Use the comparison outcome as the method's result.
     } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy.

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa namespace.
 internal static class HypervolumeUtilities
 { // Keep the implementation and owned state for HypervolumeUtilities within this type.
     public static double Contribution(
@@ -10,9 +10,9 @@ internal static class HypervolumeUtilities
     { // Prepare the local state needed to produce the result of Contribution.
         double total = Hypervolume(front, senses); // Compute the running sum once for the operations that follow.
         List<MoCandidate> reduced = new(front.Count - 1);
-        for (int i = 0; i < front.Count; i++)
+        for (int i = 0; i < front.Count; i++) // Process the indexed range using i to select the current entry.
             if (i != index) reduced.Add(front[i]); // Handle the case where the compared values differ.
-        return Math.Max(0.0, total - Hypervolume(reduced, senses));
+        return Math.Max(0.0, total - Hypervolume(reduced, senses)); // Return the result produced by Max directly to the caller.
     } // End Contribution after resolving its result or failure path.
     private static double Hypervolume(
         IReadOnlyList<MoCandidate> points, // Receive the points through the IReadOnlyList<MoCandidate> contract.
@@ -22,12 +22,12 @@ internal static class HypervolumeUtilities
         int dimensions = senses.Count;
         double[][] normalized = new double[points.Count][];
         double[] reference = new double[dimensions];
-        for (int i = 0; i < points.Count; i++)
+        for (int i = 0; i < points.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             normalized[i] = new double[dimensions]; // Store this step's value in the selected entry of normalized.
             for (int objective = 0; objective < dimensions; objective++) // Index this pass using the number of decision coordinates as its boundary.
                 normalized[i][objective] = // Store this step's value in the selected entry of normalized[i].
-                    MultiobjectiveToolkit.Normalize(points[i].Objectives[objective], senses[objective]);
+                    MultiobjectiveToolkit.Normalize(points[i].Objectives[objective], senses[objective]); // Use the result of Normalize to refresh the selected buffer entry.
         } // Finish the current indexed update before advancing i.
         for (int objective = 0; objective < dimensions; objective++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the objective index.
@@ -40,7 +40,7 @@ internal static class HypervolumeUtilities
             } // Finish the current indexed update before advancing i.
             reference[objective] = max + Math.Max(1e-9, 0.1 * Math.Max(max - min, 1e-9)); // Store this step's value in the selected entry of reference.
         } // Finish the current indexed update before advancing objective.
-        return Recursive(normalized, reference, dimensions);
+        return Recursive(normalized, reference, dimensions); // Return the result produced by Recursive directly to the caller.
     } // End Hypervolume after resolving its result or failure path.
     private static double Recursive(double[][] points, double[] reference, int dimensions)
     { // Prepare the local state needed to produce the result of Recursive.
@@ -48,19 +48,19 @@ internal static class HypervolumeUtilities
         if (dimensions == 1) // Apply the case that requires these values to match.
         { // Keep the work that depends on this condition within the guarded path.
             double best = points.Min(point => point[0]); // Compute the best solution retained so far once for the operations that follow.
-            return Math.Max(0.0, reference[0] - best);
+            return Math.Max(0.0, reference[0] - best); // Return the result produced by Max directly to the caller.
         } // Rejoin the enclosing operation after handling this condition.
         double volume = 0.0;
         double bound = reference[dimensions - 1];
         double[][] ordered = points.OrderBy(point => point[dimensions - 1]).ToArray();
-        for (int i = ordered.Length - 1; i >= 0; i--)
+        for (int i = ordered.Length - 1; i >= 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double value = ordered[i][dimensions - 1];
             double height = bound - value;
             if (height > 0.0) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
                 double[][] slice = new double[i + 1][];
-                for (int row = 0; row <= i; row++)
+                for (int row = 0; row <= i; row++) // Process the indexed range using row to select the current entry.
                 { // Process the current item selected by the row index.
                     slice[row] = new double[dimensions - 1]; // Store this step's value in the selected entry of slice.
                     Array.Copy(ordered[row], slice[row], dimensions - 1);
@@ -68,7 +68,7 @@ internal static class HypervolumeUtilities
                 double[] subReference = new double[dimensions - 1];
                 Array.Copy(reference, subReference, dimensions - 1);
                 volume += Recursive(slice, subReference, dimensions - 1) * height; // Accumulate this contribution in the volume.
-                bound = value;
+                bound = value; // Set the bound for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
         return volume; // Pass the resulting volume back to the caller.

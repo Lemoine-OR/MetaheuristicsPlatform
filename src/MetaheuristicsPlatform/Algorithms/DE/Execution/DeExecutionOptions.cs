@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
+namespace MetaheuristicsPlatform.Algorithms.DE.Execution; // Keep the following types in the MetaheuristicsPlatform.Algorithms.DE.Execution namespace.
 
 /// <summary>
 /// Execution policy for homogeneous DE variation/selection kernels.
@@ -60,11 +60,11 @@ public sealed class DeExecutionOptions
     { // Prepare the local state needed to produce the result of ShouldParallelize.
         Validate();
 
-        if (populationSize <= 1 ||
+        if (populationSize <= 1 || // Take this branch when any of the stated alternatives holds.
             dimension <= 0 ||
             Environment.ProcessorCount <= 1)
         { // Apply the case selected by the size of the inputs or current state.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Finish processing the size-dependent case.
 
         return Mode switch

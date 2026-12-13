@@ -37,7 +37,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                MaximumImprovisations,
+                MaximumImprovisations, // Supply MaximumImprovisations as input 2 to ArgumentOutOfRangeException.
                 "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
@@ -46,7 +46,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidthFractionOfRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                PitchAdjustmentBandwidthFractionOfRange,
+                PitchAdjustmentBandwidthFractionOfRange, // Supply PitchAdjustmentBandwidthFractionOfRange as input 2 to ArgumentOutOfRangeException.
                 "Bandwidth fraction must be finite and nonnegative."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
@@ -59,7 +59,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Resolve the requested value from the available inputs and state.
         ValidateScheduleArguments(
-            improvisation,
+            improvisation, // Supply improvisation as input 1 to ValidateScheduleArguments.
             dimension); // Pass the number of decision coordinates to ValidateScheduleArguments.
 
         if (dimension == 1) // Apply the case that requires these values to match.
@@ -74,7 +74,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
              MaximumImprovisations) - // Use this denominator to scale the numerator.
             (5.0 / Math.Log(dimension)); // Subtract this value from the first term.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             0.5 + // Include this value in the accumulated sum.
             (0.5 * Sigmoid(argument)); // Include this value in the accumulated sum.
     } // End the lookup after resolving the requested value or its failure path.
@@ -98,7 +98,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
                 nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             harmonyMemoryConsiderationRate * // Use the harmony memory consideration rate as a factor in the product.
             Sigmoid( // Use this value as a factor in the product.
                 (4.0 / dimension) - // Use this value as the starting value of the difference.

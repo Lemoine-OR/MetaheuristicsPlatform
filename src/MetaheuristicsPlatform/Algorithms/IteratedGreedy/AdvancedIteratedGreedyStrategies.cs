@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
+namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the following types in the MetaheuristicsPlatform.Algorithms.IteratedGreedy namespace.
 
 /// <summary>
 /// State exposed to an Iterated Greedy destruction-size controller.
@@ -50,7 +50,7 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
         if (context.BaseDestructionSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException("The base destruction size must be positive."); // Stop this path and report the exception instead of returning a partial result.
 
-        return context.BaseDestructionSize;
+        return context.BaseDestructionSize; // Expose the resulting base destruction size to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up FixedIteratedGreedyDestructionSizePolicy.
 
@@ -86,10 +86,10 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
         if (increment <= 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(increment)); // Stop this path and report the exception instead of returning a partial result.
 
-        MinimumDestructionSize = minimumDestructionSize;
-        MaximumDestructionSize = maximumDestructionSize;
-        StagnationWindow = stagnationWindow;
-        Increment = increment;
+        MinimumDestructionSize = minimumDestructionSize; // Set the minimum destruction size for later work on this path.
+        MaximumDestructionSize = maximumDestructionSize; // Set the maximum destruction size for later work on this path.
+        StagnationWindow = stagnationWindow; // Set the stagnation window for later work on this path.
+        Increment = increment; // Set the increment for later work on this path.
     } // Complete StagnationEscalatingIteratedGreedyDestructionSizePolicy construction after its initialization steps.
 
     /// <summary>Lower bound on the number of components selected for destruction.</summary>
@@ -118,7 +118,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
 
         long requested =
             MinimumDestructionSize + // Include the minimum destruction size in the accumulated sum.
-            levels * Increment;
+            levels * Increment; // Add this contribution to the preceding terms.
 
         return (int)Math.Min(
             MaximumDestructionSize, // Use this as the first value in the min comparison.
@@ -176,8 +176,8 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
     public DelegateIteratedGreedyPartialSolutionImprovement( // Creates an adapter around a caller-supplied callback.
         IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> improvement) // Improvement method or callback applied to the candidate.
     { // Establish the initial state of DelegateIteratedGreedyPartialSolutionImprovement.
-        _improvement =
-            improvement ??
+        _improvement = // Set the improvement for later work on this path.
+            improvement ?? // Compute the next improvement from the following expression.
             throw new ArgumentNullException(nameof(improvement)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateIteratedGreedyPartialSolutionImprovement construction after its initialization steps.
 

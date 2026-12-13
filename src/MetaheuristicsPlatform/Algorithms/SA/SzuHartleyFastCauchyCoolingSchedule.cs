@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Inverse-linear cooling law used by Szu-Hartley fast simulated annealing.

@@ -1,7 +1,7 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Trajectory;
+namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the MetaheuristicsPlatform.Trajectory namespace.
 
 /// <summary>Compares trajectory objective values and classifies proposed transitions.</summary>
 public static class TrajectoryObjectiveComparison // Compares trajectory objective values and classifies proposed transitions.
@@ -43,7 +43,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
     /// Returns the non-negative objective degradation of a candidate relative to
     /// the current solution. Improving and equal candidates have zero degradation.
     /// </summary>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     public static double ComputeDegradation(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
@@ -81,24 +81,24 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         double candidate, // Candidate considered by the operation.
         double current) // The incumbent objective in the comparison.
     { // Prepare the local state needed to produce the result of Classify.
-        if (IsBetter(
+        if (IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                 sense, // Pass the objective direction to IsBetter.
                 candidate, // Pass the candidate solution to IsBetter.
                 current)) // Pass the incumbent solution to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return
-                TrajectoryTransitionQuality.Improving;
+            return // Expose the resulting improving to the caller.
+                TrajectoryTransitionQuality.Improving; // Compute the value returned to the caller at this exit point.
         } // Keep the improvement update within the successful comparison branch.
 
-        if (IsEqual(
+        if (IsEqual( // Use the predicate's outcome to decide whether to enter the guarded work.
                 candidate, // Pass the candidate solution to IsEqual.
                 current)) // Pass the incumbent solution to IsEqual.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return
-                TrajectoryTransitionQuality.Equal;
+            return // Expose the resulting equal to the caller.
+                TrajectoryTransitionQuality.Equal; // Compute the value returned to the caller at this exit point.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return
-            TrajectoryTransitionQuality.Worsening;
+        return // Expose the resulting worsening to the caller.
+            TrajectoryTransitionQuality.Worsening; // Compute the value returned to the caller at this exit point.
     } // End Classify after resolving its result or failure path.
 } // End the scope of the members that make up TrajectoryObjectiveComparison.

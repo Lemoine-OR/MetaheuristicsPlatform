@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Core;
+namespace MetaheuristicsPlatform.Core; // Keep the following types in the MetaheuristicsPlatform.Core namespace.
 
 /// <summary>
 /// Provides comparison helpers consistent across all metaheuristics.
@@ -16,12 +16,12 @@ public static class OptimizationSenseExtensions
     /// <exception cref="ArgumentOutOfRangeException">Both objectives are comparable and the sense is unsupported.</exception>
     public static bool IsBetter(this OptimizationSense sense, double candidate, double incumbent)
     { // Prepare the local state needed to produce the result of IsBetter.
-        if (double.IsNaN(candidate))
+        if (double.IsNaN(candidate)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that the tested condition fails on this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (double.IsNaN(incumbent))
+        if (double.IsNaN(incumbent)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Resolve this case immediately instead of running the rest of the operation.
             return true; // Report that the tested condition holds on this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
@@ -44,7 +44,7 @@ public static class OptimizationSenseExtensions
     /// <exception cref="ArgumentOutOfRangeException">Neither value is NaN and the sense is unsupported.</exception>
     public static bool IsTargetReached(this OptimizationSense sense, double bestFitness, double targetFitness) // Returns whether a target objective value has been reached.
     { // Prepare the local state needed to produce the result of IsTargetReached.
-        if (double.IsNaN(bestFitness) || double.IsNaN(targetFitness))
+        if (double.IsNaN(bestFitness) || double.IsNaN(targetFitness)) // Take this branch when any of the stated alternatives holds.
         { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that the tested condition fails on this path.
         } // Continue into the remaining work only when this early-return condition does not hold.

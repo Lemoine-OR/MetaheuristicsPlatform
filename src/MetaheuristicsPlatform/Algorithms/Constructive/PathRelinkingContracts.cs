@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>
 /// Domain distance used by path relinking.
@@ -26,7 +26,7 @@ public interface IPathRelinkingNeighborhood<
     TSolution,
     TMove,
     TEnumerator>
-    where TEnumerator : struct, INeighborhoodEnumerator<TMove>
+    where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IPathRelinkingNeighborhood within this type.
     /// <summary>Creates an allocation-free cursor over target-directed path moves.</summary>
     TEnumerator GetEnumerator( // Creates an allocation-free cursor over target-directed path moves.

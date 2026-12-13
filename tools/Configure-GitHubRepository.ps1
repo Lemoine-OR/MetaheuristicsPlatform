@@ -15,7 +15,7 @@ if ($null -eq $gh) { # Check the stated validation precondition.
 if ($LASTEXITCODE -ne 0) { throw "GitHub CLI authentication is not ready." }
 
 $description = "High-performance scientific C#/.NET metaheuristics with a common generic architecture, stable IDs and literature-backed documentation."
-$homepage = "https://lemoine-or.github.io/MetaheuristicsPlatform/"
+$homepage = "https://lemoine-or.github.io/MetaheuristicsPlatform/" # Retain the homepage for rendering or validation.
 
 & gh api --method PATCH "repos/$Repository" -f "description=$description" -f "homepage=$homepage" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Unable to update repository description/homepage." }

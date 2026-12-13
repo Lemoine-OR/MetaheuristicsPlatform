@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Evaluation.Instrumentation;
+using MetaheuristicsPlatform.Evaluation.Instrumentation; // Bring the MetaheuristicsPlatform.Evaluation.Instrumentation contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
-namespace MetaheuristicsPlatform.Evaluation;
+namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the MetaheuristicsPlatform.Evaluation namespace.
 
 /// <summary>
 /// Generic composable candidate evaluation pipeline.
@@ -37,20 +37,20 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         ILamarckianFeedback<TCandidate, TSolution>? feedback = null, // Operator used to project improvements into the candidate representation.
         IEvaluationPipelineMetricsSink? metricsSink = null) // Optional receiver of evaluation measurements.
     { // Establish the initial state of EvaluationPipeline.
-        _decoder =
-            decoder ??
+        _decoder = // Set the decoder for later work on this path.
+            decoder ?? // Compute the next decoder from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(decoder)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _evaluator =
-            evaluator ??
+        _evaluator = // Set the evaluator for later work on this path.
+            evaluator ?? // Compute the next evaluator from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(evaluator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _repair = repair;
-        _improver = improver;
-        _feedback = feedback;
-        _metricsSink = metricsSink;
+        _repair = repair; // Set the repair for later work on this path.
+        _improver = improver; // Set the improver for later work on this path.
+        _feedback = feedback; // Set the feedback for later work on this path.
+        _metricsSink = metricsSink; // Set the metrics sink for later work on this path.
 
         if (feedbackMode != ImprovementFeedbackMode.None && // Reject the invalid input or state before the remaining operation can use it.
             improver is null) // Require this additional condition before taking the guarded path.
@@ -68,8 +68,8 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        FeedbackMode = feedbackMode;
-        EvaluationCharacteristics = evaluationCharacteristics;
+        FeedbackMode = feedbackMode; // Set the feedback mode for later work on this path.
+        EvaluationCharacteristics = evaluationCharacteristics; // Set the evaluation characteristics for later work on this path.
     } // Complete EvaluationPipeline construction after its initialization steps.
 
     /// <summary>Gets whether and how the pipeline propagates improvements back to the search representation.</summary>
@@ -121,7 +121,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         if (_repair is not null)
         { // Use the optional input only after verifying that it was supplied.
             repaired = // Replace the repaired with the value returned by Repair.
-                _repair.Repair(
+                _repair.Repair( // Use the result of Repair to refresh the repaired.
                     ref solution, // Pass the solution representation to the update or repair operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         } // Rejoin the common path after processing the available optional input.
@@ -129,10 +129,10 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         bool improved = false;
 
         if (FeedbackMode != // Handle the case where the compared values differ.
-            ImprovementFeedbackMode.None)
+            ImprovementFeedbackMode.None) // Compare the preceding value against this reference.
         { // Keep the work that depends on this condition within the guarded path.
             improved = // Replace the improved with the value returned by Improve.
-                _improver!.Improve(
+                _improver!.Improve( // Use the result of Improve to refresh the improved.
                     ref solution, // Pass the solution representation to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         } // Rejoin the enclosing operation after handling this condition.
@@ -145,22 +145,22 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         bool feedbackApplied = false;
 
         if (FeedbackMode == // Apply the case that requires these values to match.
-            ImprovementFeedbackMode.Lamarckian)
+            ImprovementFeedbackMode.Lamarckian) // Compare the preceding value against this reference.
         { // Keep the work that depends on this condition within the guarded path.
-            _feedback!.Apply(
+            _feedback!.Apply( // Apply the prepared operation through Apply at this point.
                 solution, // Pass the solution representation to the update or repair operation.
                 ref candidate, // Pass the candidate solution to the update or repair operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            feedbackApplied = true;
+            feedbackApplied = true; // Set the feedback applied for later work on this path.
         } // Rejoin the enclosing operation after handling this condition.
 
         return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
             fitness, // Pass the fitness data to EvaluationPipelineResult<TSolution>.
             solution, // Pass the solution representation to EvaluationPipelineResult<TSolution>.
-            repaired,
-            improved,
-            feedbackApplied);
+            repaired, // Supply repaired as input 3 to EvaluationPipelineResult<TSolution>.
+            improved, // Supply improved as input 4 to EvaluationPipelineResult<TSolution>.
+            feedbackApplied); // Supply feedbackApplied as input 5 to EvaluationPipelineResult<TSolution>.
     } // Finish this evaluation path before returning control to the caller.
 
     private EvaluationPipelineResult<TSolution>
@@ -171,10 +171,10 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         long totalStart =
-            System.Diagnostics.Stopwatch.GetTimestamp();
+            System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp as the total start for subsequent work.
 
         long stageStart =
-            System.Diagnostics.Stopwatch.GetTimestamp();
+            System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp as the stage start for subsequent work.
 
         TSolution solution = // Compute the solution representation once for the operations that follow.
             _decoder.Decode( // Compute the solution representation using the operation and inputs below.
@@ -191,14 +191,14 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         if (_repair is not null)
         { // Use the optional input only after verifying that it was supplied.
             stageStart = // Replace the stage start with the value returned by GetTimestamp.
-                System.Diagnostics.Stopwatch.GetTimestamp();
+                System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp to refresh the stage start.
 
             repaired = // Replace the repaired with the value returned by Repair.
-                _repair.Repair(
+                _repair.Repair( // Use the result of Repair to refresh the repaired.
                     ref solution, // Pass the solution representation to the update or repair operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            repairTicks =
+            repairTicks = // Set the repair ticks for later work on this path.
                 System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
                 stageStart; // Subtract the stage start from the first term.
         } // Rejoin the common path after processing the available optional input.
@@ -207,23 +207,23 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         long improveTicks = 0;
 
         if (FeedbackMode != // Handle the case where the compared values differ.
-            ImprovementFeedbackMode.None)
+            ImprovementFeedbackMode.None) // Compare the preceding value against this reference.
         { // Keep the work that depends on this condition within the guarded path.
             stageStart = // Replace the stage start with the value returned by GetTimestamp.
-                System.Diagnostics.Stopwatch.GetTimestamp();
+                System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp to refresh the stage start.
 
             improved = // Replace the improved with the value returned by Improve.
-                _improver!.Improve(
+                _improver!.Improve( // Use the result of Improve to refresh the improved.
                     ref solution, // Pass the solution representation to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            improveTicks =
+            improveTicks = // Set the improve ticks for later work on this path.
                 System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
                 stageStart; // Subtract the stage start from the first term.
         } // Rejoin the enclosing operation after handling this condition.
 
         stageStart = // Replace the stage start with the value returned by GetTimestamp.
-            System.Diagnostics.Stopwatch.GetTimestamp();
+            System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp to refresh the stage start.
 
         double fitness = // Compute the fitness data once for the operations that follow.
             _evaluator.Evaluate( // Compute the fitness data using the operation and inputs below.
@@ -238,21 +238,21 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         long feedbackTicks = 0;
 
         if (FeedbackMode == // Apply the case that requires these values to match.
-            ImprovementFeedbackMode.Lamarckian)
+            ImprovementFeedbackMode.Lamarckian) // Compare the preceding value against this reference.
         { // Keep the work that depends on this condition within the guarded path.
             stageStart = // Replace the stage start with the value returned by GetTimestamp.
-                System.Diagnostics.Stopwatch.GetTimestamp();
+                System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp to refresh the stage start.
 
-            _feedback!.Apply(
+            _feedback!.Apply( // Apply the prepared operation through Apply at this point.
                 solution, // Pass the solution representation to the update or repair operation.
                 ref candidate, // Pass the candidate solution to the update or repair operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            feedbackTicks =
+            feedbackTicks = // Set the feedback ticks for later work on this path.
                 System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
                 stageStart; // Subtract the stage start from the first term.
 
-            feedbackApplied = true;
+            feedbackApplied = true; // Set the feedback applied for later work on this path.
         } // Rejoin the enclosing operation after handling this condition.
 
         long totalTicks =
@@ -261,24 +261,24 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
         var measurement =
             new EvaluationPipelineMeasurement( // Construct the value used for measurement before invoking its consumers.
-                decodeTicks,
-                repairTicks,
-                improveTicks,
-                evaluateTicks,
-                feedbackTicks,
-                totalTicks,
-                repaired,
-                improved,
-                feedbackApplied);
+                decodeTicks, // Supply decodeTicks as input 1 to EvaluationPipelineMeasurement.
+                repairTicks, // Supply repairTicks as input 2 to EvaluationPipelineMeasurement.
+                improveTicks, // Supply improveTicks as input 3 to EvaluationPipelineMeasurement.
+                evaluateTicks, // Supply evaluateTicks as input 4 to EvaluationPipelineMeasurement.
+                feedbackTicks, // Supply feedbackTicks as input 5 to EvaluationPipelineMeasurement.
+                totalTicks, // Supply totalTicks as input 6 to EvaluationPipelineMeasurement.
+                repaired, // Supply repaired as input 7 to EvaluationPipelineMeasurement.
+                improved, // Supply improved as input 8 to EvaluationPipelineMeasurement.
+                feedbackApplied); // Supply feedbackApplied as input 9 to EvaluationPipelineMeasurement.
 
-        _metricsSink!.RecordEvaluation(
+        _metricsSink!.RecordEvaluation( // Run RecordEvaluation at this point so subsequent work observes the recorded state.
             in measurement); // Pass measurement by read-only reference to RecordEvaluation.
 
         return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
             fitness, // Pass the fitness data to EvaluationPipelineResult<TSolution>.
             solution, // Pass the solution representation to EvaluationPipelineResult<TSolution>.
-            repaired,
-            improved,
-            feedbackApplied);
+            repaired, // Supply repaired as input 3 to EvaluationPipelineResult<TSolution>.
+            improved, // Supply improved as input 4 to EvaluationPipelineResult<TSolution>.
+            feedbackApplied); // Supply feedbackApplied as input 5 to EvaluationPipelineResult<TSolution>.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up EvaluationPipeline.

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moead;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moead; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Moead namespace.
 /// <summary>Implements MOEA/D for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
@@ -11,7 +11,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.Moead,
+        Id = MetaheuristicAlgorithmIds.Moead, // Set the id for later work on this path.
         Name = "MOEA/D", // Set the constructed object's name before using it.
         Acronym = "MOEA/D", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -45,7 +45,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         double[][] weights = CreateWeights(n, m, random); // Compute the configured weight data once for the operations that follow.
         int[][] neighborhoods = CreateNeighborhoods(weights, parameters.NeighborhoodSize);
         double[] ideal = Enumerable.Repeat(double.PositiveInfinity, m).ToArray();
-        UpdateIdeal(population, ideal, problem.ObjectiveSenses);
+        UpdateIdeal(population, ideal, problem.ObjectiveSenses); // Apply the change through UpdateIdeal before the following search work.
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -60,14 +60,14 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
                 double[] child = (double[])population[r1].Position.Clone();
                 int forced = random.NextInt32(d);
                 for (int coordinate = 0; coordinate < d; coordinate++) // Walk the decision coordinates in representation order.
-                    if (coordinate == forced || random.NextDouble() < parameters.CrossoverProbability)
+                    if (coordinate == forced || random.NextDouble() < parameters.CrossoverProbability) // Take this branch when any of the stated alternatives holds.
                         child[coordinate] = // Store this step's value in the selected entry of child.
                             population[r1].Position[coordinate] + // Include this value in the accumulated sum.
                             parameters.DifferentialWeight * // Use this value as a factor in the product.
                             (population[r2].Position[coordinate] - population[r3].Position[coordinate]); // Use this value as a factor in the product.
                 problem.SearchSpace.Clamp(child);
                 MoCandidate candidate = MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations); // Compute the candidate solution once for the operations that follow.
-                UpdateIdeal(new[] { candidate }, ideal, problem.ObjectiveSenses);
+                UpdateIdeal(new[] { candidate }, ideal, problem.ObjectiveSenses); // Apply the change through UpdateIdeal before the following search work.
                 foreach (int neighbor in neighbors) // Process each neighbor from the supplied sequence.
                     if (MultiobjectiveToolkit.Tchebycheff(candidate.Objectives, weights[neighbor], ideal, problem.ObjectiveSenses) <= // Enter this case when the value reaches the lower side of the comparison boundary.
                         MultiobjectiveToolkit.Tchebycheff(population[neighbor].Objectives, weights[neighbor], ideal, problem.ObjectiveSenses)) // Use this value on the right side of the range comparison.
@@ -92,12 +92,12 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
-                for (int j = 0; j < m; j++)
+                for (int j = 0; j < m; j++) // Process the indexed range using j to select the current entry.
                 { // Process the current item selected by the j index.
                     weights[i][j] = -Math.Log(Math.Max(random.NextDouble(), double.Epsilon)); // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
                     sum += weights[i][j]; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing j.
-                for (int j = 0; j < m; j++) weights[i][j] /= sum;
+                for (int j = 0; j < m; j++) weights[i][j] /= sum; // Process the indexed range using j to select the current entry.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing i.
         return weights; // Return the configured weight data to the caller.
@@ -110,8 +110,8 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         { // Process the current item selected by the i index.
             int index = i;
             result[i] = Enumerable.Range(0, n) // Store this step's value in the selected entry of result.
-                .OrderBy(j => SquaredDistance(weights[index], weights[j]))
-                .Take(size)
+                .OrderBy(j => SquaredDistance(weights[index], weights[j])) // Apply the stated ordering key to the sequence.
+                .Take(size) // Restrict the sequence to the requested number of leading entries.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
         } // Finish the current indexed update before advancing i.
         return result; // Pass the resulting result back to the caller.

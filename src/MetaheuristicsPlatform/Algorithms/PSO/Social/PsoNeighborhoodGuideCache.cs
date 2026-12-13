@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Execution contracts into scope for this file.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Topologies contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Precomputes the best informer used by canonical PSO.
@@ -27,7 +27,7 @@ internal static class PsoNeighborhoodGuideCache
         { // Keep the work that depends on this condition within the guarded path.
             int globalBest = 0; // Initialize the global best solution before accumulating contributions.
             double globalBestFitness =
-                context.GetPersonalBestFitness(0);
+                context.GetPersonalBestFitness(0); // Use the result of GetPersonalBestFitness as the global best fitness for subsequent work.
 
             for (int particle = 1; // Process the particle at the current swarm index.
                  particle < context.SwarmSize; // Keep this pass within the range ending at context.SwarmSize.
@@ -37,17 +37,17 @@ internal static class PsoNeighborhoodGuideCache
                     context.GetPersonalBestFitness( // Compute the fitness data using the operation and inputs below.
                         particle); // Supply the index of the particle being processed to the evaluation operation.
 
-                if (context.Sense.IsBetter(
+                if (context.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                     fitness, // Pass the fitness data to IsBetter.
-                    globalBestFitness))
+                    globalBestFitness)) // Supply globalBestFitness as input 2 to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     globalBest = particle; // Update the global best solution for the current search step.
-                    globalBestFitness = fitness;
+                    globalBestFitness = fitness; // Set the global best fitness for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
             } // Finish the current indexed update before advancing particle.
 
             Array.Fill( // Initialize the selected region with a uniform value.
-                guides,
+                guides, // Supply guides as input 1 to Fill.
                 globalBest); // Pass the global best solution to Fill.
 
             return; // Exit this path before performing the remaining work of the operation.
@@ -56,7 +56,7 @@ internal static class PsoNeighborhoodGuideCache
         PsoRangeExecutor.ForParticles(
             context.SwarmSize, // Use context's swarm size as an input to ForParticles.
             context.Dimension, // Pass the number of decision coordinates to ForParticles.
-            execution,
+            execution, // Supply execution as input 3 to ForParticles.
             (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
@@ -64,7 +64,7 @@ internal static class PsoNeighborhoodGuideCache
                      particle++) // Advance the index of the particle being processed after accounting for the current item.
                 { // Process the current item selected by the particle index.
                     guides[particle] = // Store this step's value in the selected entry of guides.
-                        BestNeighborhoodGuideSelector.Select(
+                        BestNeighborhoodGuideSelector.Select( // Use the result of Select to refresh the selected buffer entry.
                             particle, // Use the index of the particle being processed when determining the next selection.
                             context); // Use the context carrying run state and services when determining the next selection.
                 } // Finish the current indexed update before advancing particle.

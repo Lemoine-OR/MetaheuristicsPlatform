@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood defin
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>
 /// Canonical Guided Local Search (GLS) of Voudouris and Tsang.
@@ -21,9 +21,9 @@ public sealed class GuidedLocalSearchOptimizer<
     TFeature,
     TFeatureEnumerator> :
     IMetaheuristic<TSolution, GuidedLocalSearchParameters>
-    where TMoveEnumerator : struct, INeighborhoodEnumerator<TMove>
-    where TFeature : notnull
-    where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature>
+    where TMoveEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TMoveEnumerator to satisfy the operations used by this generic implementation.
+    where TFeature : notnull // Require TFeature to satisfy the operations used by this generic implementation.
+    where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature> // Require TFeatureEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for GuidedLocalSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TMoveEnumerator> _neighborhood;
@@ -57,24 +57,24 @@ public sealed class GuidedLocalSearchOptimizer<
         IMoveApplicability<TSolution, TMove>? moveApplicability = null, // Receive the move applicability through the IMoveApplicability<TSolution, TMove>? contract.
         IEqualityComparer<TFeature>? featureComparer = null) // Receive the feature comparer through the IEqualityComparer<TFeature>? contract.
     { // Establish the initial state of GuidedLocalSearchOptimizer.
-        _initialGenerator =
-            initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
-        _neighborhood =
-            neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
-        _moveOperator =
-            moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
-        _featureModel =
-            featureModel ?? throw new ArgumentNullException(nameof(featureModel));
-        _objectiveDeltaEvaluator = objectiveDeltaEvaluator;
-        _penaltyDeltaEvaluator = penaltyDeltaEvaluator;
-        _moveApplicability = moveApplicability;
-        _featureComparer = featureComparer;
+        _initialGenerator = // Set the initial generator for later work on this path.
+            initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator)); // Compute the next initial generator from the following expression.
+        _neighborhood = // Set the neighborhood for later work on this path.
+            neighborhood ?? throw new ArgumentNullException(nameof(neighborhood)); // Compute the next neighborhood from the following expression.
+        _moveOperator = // Set the move operator for later work on this path.
+            moveOperator ?? throw new ArgumentNullException(nameof(moveOperator)); // Compute the next move operator from the following expression.
+        _featureModel = // Set the feature model for later work on this path.
+            featureModel ?? throw new ArgumentNullException(nameof(featureModel)); // Compute the next feature model from the following expression.
+        _objectiveDeltaEvaluator = objectiveDeltaEvaluator; // Set the objective delta evaluator for later work on this path.
+        _penaltyDeltaEvaluator = penaltyDeltaEvaluator; // Set the penalty delta evaluator for later work on this path.
+        _moveApplicability = moveApplicability; // Set the move applicability for later work on this path.
+        _featureComparer = featureComparer; // Set the feature comparer for later work on this path.
     } // Complete GuidedLocalSearchOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "guided-local-search-voudouris-tsang-1999",
+        Id = "guided-local-search-voudouris-tsang-1999", // Set the id for later work on this path.
         Name = "Guided Local Search - Voudouris-Tsang", // Set the constructed object's name before using it.
         Acronym = "GLS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -116,7 +116,7 @@ public sealed class GuidedLocalSearchOptimizer<
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -158,10 +158,10 @@ public sealed class GuidedLocalSearchOptimizer<
         GuidedDescentResult initialDescent = Descend(
             ref current, // Pass the incumbent solution to Descend.
             currentObjective, // Pass the incumbent objective to Descend.
-            currentPenaltySum,
+            currentPenaltySum, // Supply currentPenaltySum as input 3 to Descend.
             penaltyUpdates: 0, // Set the penalty updates input explicitly for Descend.
             acceptedMoves, // Pass the accepted-move count to Descend.
-            totalPenaltyIncrements,
+            totalPenaltyIncrements, // Supply totalPenaltyIncrements as input 6 to Descend.
             penalties, // Pass the penalties tracked by the search to Descend.
             parameters, // Pass the method-specific settings to Descend.
             context, // Pass the context carrying run state and services to Descend.
@@ -169,7 +169,7 @@ public sealed class GuidedLocalSearchOptimizer<
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         currentObjective = initialDescent.Objective; // Update the incumbent objective for the current search step.
-        currentPenaltySum = initialDescent.PenaltySum;
+        currentPenaltySum = initialDescent.PenaltySum; // Set the current penalty sum for later work on this path.
         acceptedMoves = initialDescent.AcceptedMoves; // Update the accepted-move count for the current search step.
 
         if (initialDescent.StoppingDecision.ShouldStop)
@@ -177,7 +177,7 @@ public sealed class GuidedLocalSearchOptimizer<
             return context.Complete(initialDescent.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the termination handling within the positive stop branch.
 
-        for (int penaltyUpdate = 1;
+        for (int penaltyUpdate = 1; // Process the indexed range using penaltyUpdate to select the current entry.
              penaltyUpdate <= parameters.MaximumPenaltyUpdates; // Keep this pass within the range ending at parameters.MaximumPenaltyUpdates.
              penaltyUpdate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the penaltyUpdate index.
@@ -187,12 +187,12 @@ public sealed class GuidedLocalSearchOptimizer<
             double maximumUtility = FindMaximumUtilityFeatures(
                 in current, // Pass the incumbent solution to FindMaximumUtilityFeatures.
                 penalties, // Pass the penalties tracked by the search to FindMaximumUtilityFeatures.
-                maximumUtilityFeatures);
+                maximumUtilityFeatures); // Supply maximumUtilityFeatures as input 3 to FindMaximumUtilityFeatures.
 
-            if (maximumUtilityFeatures.Count == 0 || maximumUtility <= 0.0)
+            if (maximumUtilityFeatures.Count == 0 || maximumUtility <= 0.0) // Take this branch when any of the stated alternatives holds.
             { // Apply the case selected by the size of the inputs or current state.
                 var state = CreateState( // Compute the current algorithm state once for the operations that follow.
-                    penaltyUpdate - 1,
+                    penaltyUpdate - 1, // Pass the difference of these values to CreateState.
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
                     penalties, // Capture the penalties tracked by the search in the state snapshot.
                     totalPenaltyIncrements, // Carry the computed total penalty increments into CreateState.
@@ -203,8 +203,8 @@ public sealed class GuidedLocalSearchOptimizer<
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                        "NoPenalizableFeatures",
-                        "No active feature with strictly positive GLS utility remains."),
+                        "NoPenalizableFeatures", // Supply the literal text used by Stop on this path.
+                        "No active feature with strictly positive GLS utility remains."), // Supply the literal text used by Stop on this path.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Finish processing the size-dependent case.
 
@@ -214,9 +214,9 @@ public sealed class GuidedLocalSearchOptimizer<
                 penalties[feature] = checked(existingPenalty + 1); // Write the indexed entry from the penalties tracked by the search into its indexed slot.
             } // Finish the current feature before advancing the sequence.
 
-            currentPenaltySum = checked(
+            currentPenaltySum = checked( // Set the current penalty sum for later work on this path.
                 currentPenaltySum + maximumUtilityFeatures.Count);
-            totalPenaltyIncrements = checked(
+            totalPenaltyIncrements = checked( // Set the total penalty increments for later work on this path.
                 totalPenaltyIncrements + maximumUtilityFeatures.Count);
 
             var penaltyState = CreateState(
@@ -231,7 +231,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
-                penaltyState);
+                penaltyState); // Supply penaltyState as input 2 to CompleteIteration.
 
             stop = context.EvaluateStopping(penaltyState); // Update the checkpoint decision for the current search step.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -242,10 +242,10 @@ public sealed class GuidedLocalSearchOptimizer<
             GuidedDescentResult descent = Descend(
                 ref current, // Pass the incumbent solution to Descend.
                 currentObjective, // Pass the incumbent objective to Descend.
-                currentPenaltySum,
-                penaltyUpdate,
+                currentPenaltySum, // Supply currentPenaltySum as input 3 to Descend.
+                penaltyUpdate, // Supply penaltyUpdate as input 4 to Descend.
                 acceptedMoves, // Pass the accepted-move count to Descend.
-                totalPenaltyIncrements,
+                totalPenaltyIncrements, // Supply totalPenaltyIncrements as input 6 to Descend.
                 penalties, // Pass the penalties tracked by the search to Descend.
                 parameters, // Pass the method-specific settings to Descend.
                 context, // Pass the context carrying run state and services to Descend.
@@ -253,7 +253,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             currentObjective = descent.Objective; // Update the incumbent objective for the current search step.
-            currentPenaltySum = descent.PenaltySum;
+            currentPenaltySum = descent.PenaltySum; // Set the current penalty sum for later work on this path.
             acceptedMoves = descent.AcceptedMoves; // Update the accepted-move count for the current search step.
 
             if (descent.StoppingDecision.ShouldStop)
@@ -274,9 +274,9 @@ public sealed class GuidedLocalSearchOptimizer<
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumGuidedPenaltyUpdates",
-                "The configured Guided Local Search penalty-update limit was reached."),
-            finalState);
+                "MaximumGuidedPenaltyUpdates", // Supply the literal text used by Stop on this path.
+                "The configured Guided Local Search penalty-update limit was reached."), // Supply the literal text used by Stop on this path.
+            finalState); // Supply finalState as input 2 to Complete.
     } // End the run after its result or stopping path has been resolved.
 
     private GuidedDescentResult Descend(
@@ -300,7 +300,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
             double currentAugmented = Augment(
                 currentObjective, // Pass the incumbent objective to Augment.
-                currentPenaltySum,
+                currentPenaltySum, // Supply currentPenaltySum as input 2 to Augment.
                 context.Problem.Sense, // Pass the configured optimization direction to Augment.
                 parameters.PenaltyWeight); // Use the configured penalty weight for this operation.
 
@@ -316,7 +316,7 @@ public sealed class GuidedLocalSearchOptimizer<
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                if (_moveApplicability is not null &&
+                if (_moveApplicability is not null && // Require all the stated predicates before taking this branch.
                     !_moveApplicability.IsApplicable(in solution, in move)) // Require this additional condition before taking the guarded path.
                 { // Exclude the current entry from the rest of this iteration.
                     continue; // Leave this entry out of the remaining work for the current pass.
@@ -326,7 +326,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     EvaluateCandidate(
                         ref solution, // Supply the solution representation to the evaluation operation.
                         currentObjective, // Supply the incumbent objective to the evaluation operation.
-                        currentPenaltySum,
+                        currentPenaltySum, // Supply currentPenaltySum as input 3 to EvaluateCandidate.
                         in move, // Pass the existing move by read-only reference without copying its representation.
                         penalties, // Supply the penalties tracked by the search to the evaluation operation.
                         context.Problem); // Use context's problem as an input to EvaluateCandidate.
@@ -350,13 +350,13 @@ public sealed class GuidedLocalSearchOptimizer<
                 long evaluationIndex = // Record the evaluation index for later lookup or update.
                     context.RegisterExternalProbeEvaluation( // Compute evaluation index from the inputs supplied in the following call.
                         candidateObjective, // Pass the proposed candidate objective to RegisterExternalProbeEvaluation.
-                        probeState);
+                        probeState); // Supply probeState as input 2 to RegisterExternalProbeEvaluation.
 
-                if (context.WouldImprove(candidateObjective))
+                if (context.WouldImprove(candidateObjective)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Keep the work that depends on this condition within the guarded path.
                     TUndo snapshotUndo =
-                        _moveOperator.CaptureUndo(in solution, in move);
-                    _moveOperator.Apply(ref solution, in move);
+                        _moveOperator.CaptureUndo(in solution, in move); // Use the result of CaptureUndo as the snapshot undo for subsequent work.
+                    _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
                     TSolution snapshot;
                     try
@@ -372,79 +372,79 @@ public sealed class GuidedLocalSearchOptimizer<
                     } // Complete cleanup before control leaves the protected operation.
 
                     context.PromoteOwnedExternalProbeSnapshot(
-                        snapshot,
+                        snapshot, // Supply snapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                         candidateObjective, // Pass the proposed candidate objective to PromoteOwnedExternalProbeSnapshot.
                         evaluationIndex, // Use the current evaluation index for PromoteOwnedExternalProbeSnapshot.
-                        probeState);
+                        probeState); // Supply probeState as input 4 to PromoteOwnedExternalProbeSnapshot.
                 } // Rejoin the enclosing operation after handling this condition.
 
                 StoppingDecision probeStop =
-                    context.EvaluateStopping(probeState);
+                    context.EvaluateStopping(probeState); // Use the result of EvaluateStopping as the probe stop for subsequent work.
                 if (probeStop.ShouldStop)
                 { // Honor the current stop decision before attempting more search work.
                     return new GuidedDescentResult( // Package this path's result using GuidedDescentResult.
                         currentObjective, // Pass the incumbent objective to GuidedDescentResult.
-                        currentPenaltySum,
+                        currentPenaltySum, // Supply currentPenaltySum as input 2 to GuidedDescentResult.
                         acceptedMoves, // Pass the accepted-move count to GuidedDescentResult.
                         localOptimum: false, // Set the local optimum input explicitly for GuidedDescentResult.
-                        probeStop);
+                        probeStop); // Supply probeStop as input 5 to GuidedDescentResult.
                 } // Keep the termination handling within the positive stop branch.
 
-                if (double.IsNaN(candidateObjective))
+                if (double.IsNaN(candidateObjective)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Exclude the current entry from the rest of this iteration.
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Process only entries that survive this filter.
 
                 double candidateAugmented = Augment(
                     candidateObjective, // Pass the proposed candidate objective to Augment.
-                    candidatePenaltySum,
+                    candidatePenaltySum, // Supply candidatePenaltySum as input 2 to Augment.
                     context.Problem.Sense, // Pass the configured optimization direction to Augment.
                     parameters.PenaltyWeight); // Use the configured penalty weight for this operation.
 
-                if (!context.Problem.Sense.IsBetter(
-                        candidateAugmented,
-                        currentAugmented))
+                if (!context.Problem.Sense.IsBetter( // Handle the case rejected by the predicate.
+                        candidateAugmented, // Supply candidateAugmented as input 1 to IsBetter.
+                        currentAugmented)) // Supply currentAugmented as input 2 to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Keep the improvement update within the successful comparison branch.
 
                 if (parameters.SelectionPolicy == // Apply the case that requires these values to match.
-                    LocalSearchSelectionPolicy.FirstImprovement)
+                    LocalSearchSelectionPolicy.FirstImprovement) // Compare the preceding value against this reference.
                 { // Keep the work that depends on this condition within the guarded path.
-                    selected = true;
-                    selectedMove = move;
-                    selectedObjective = candidateObjective;
-                    selectedPenaltySum = candidatePenaltySum;
-                    selectedAugmented = candidateAugmented;
+                    selected = true; // Set the selected for later work on this path.
+                    selectedMove = move; // Set the selected move for later work on this path.
+                    selectedObjective = candidateObjective; // Set the selected objective for later work on this path.
+                    selectedPenaltySum = candidatePenaltySum; // Set the selected penalty sum for later work on this path.
+                    selectedAugmented = candidateAugmented; // Set the selected augmented for later work on this path.
                     break; // End the current traversal once this branch establishes its outcome.
                 } // Rejoin the enclosing operation after handling this condition.
 
-                if (!selected ||
+                if (!selected || // Take this branch when any of the stated alternatives holds.
                     context.Problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
-                        candidateAugmented,
-                        selectedAugmented))
+                        candidateAugmented, // Supply candidateAugmented as input 1 to IsBetter.
+                        selectedAugmented)) // Supply selectedAugmented as input 2 to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    selected = true;
-                    selectedMove = move;
-                    selectedObjective = candidateObjective;
-                    selectedPenaltySum = candidatePenaltySum;
-                    selectedAugmented = candidateAugmented;
+                    selected = true; // Set the selected for later work on this path.
+                    selectedMove = move; // Set the selected move for later work on this path.
+                    selectedObjective = candidateObjective; // Set the selected objective for later work on this path.
+                    selectedPenaltySum = candidatePenaltySum; // Set the selected penalty sum for later work on this path.
+                    selectedAugmented = candidateAugmented; // Set the selected augmented for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
             } // Return to the condition before attempting another pass.
 
-            if (!selected)
+            if (!selected) // Handle the case rejected by the predicate.
             { // Resolve this case immediately instead of running the rest of the operation.
                 return new GuidedDescentResult( // Package this path's result using GuidedDescentResult.
                     currentObjective, // Pass the incumbent objective to GuidedDescentResult.
-                    currentPenaltySum,
+                    currentPenaltySum, // Supply currentPenaltySum as input 2 to GuidedDescentResult.
                     acceptedMoves, // Pass the accepted-move count to GuidedDescentResult.
                     localOptimum: true, // Set the local optimum input explicitly for GuidedDescentResult.
                     StoppingDecision.Continue("GuidedLocalOptimum")); // Use the value computed by Continue as an input to GuidedDescentResult.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
-            _moveOperator.Apply(ref solution, in selectedMove);
+            _moveOperator.Apply(ref solution, in selectedMove); // Apply the prepared operation through Apply at this point.
             currentObjective = selectedObjective; // Update the incumbent objective for the current search step.
-            currentPenaltySum = selectedPenaltySum;
+            currentPenaltySum = selectedPenaltySum; // Set the current penalty sum for later work on this path.
             acceptedMoves++; // Advance the accepted-move count after accounting for the current item.
             acceptedInPhase++;
 
@@ -468,20 +468,20 @@ public sealed class GuidedLocalSearchOptimizer<
             { // Honor the current stop decision before attempting more search work.
                 return new GuidedDescentResult( // Package this path's result using GuidedDescentResult.
                     currentObjective, // Pass the incumbent objective to GuidedDescentResult.
-                    currentPenaltySum,
+                    currentPenaltySum, // Supply currentPenaltySum as input 2 to GuidedDescentResult.
                     acceptedMoves, // Pass the accepted-move count to GuidedDescentResult.
                     localOptimum: false, // Set the local optimum input explicitly for GuidedDescentResult.
-                    stepStop);
+                    stepStop); // Supply stepStop as input 5 to GuidedDescentResult.
             } // Keep the termination handling within the positive stop branch.
         } // Return to the condition before attempting another pass.
 
         return new GuidedDescentResult( // Package this path's result using GuidedDescentResult.
             currentObjective, // Pass the incumbent objective to GuidedDescentResult.
-            currentPenaltySum,
+            currentPenaltySum, // Supply currentPenaltySum as input 2 to GuidedDescentResult.
             acceptedMoves, // Pass the accepted-move count to GuidedDescentResult.
             localOptimum: false, // Set the local optimum input explicitly for GuidedDescentResult.
             StoppingDecision.Continue( // Use the value computed by Continue as an input to GuidedDescentResult.
-                "MaximumAcceptedMovesPerPenaltyPhase"));
+                "MaximumAcceptedMovesPerPenaltyPhase")); // Supply the literal text used by Continue on this path.
     } // End Descend after resolving its result or failure path.
 
     private (double Objective, long PenaltySum) EvaluateCandidate(
@@ -506,31 +506,31 @@ public sealed class GuidedLocalSearchOptimizer<
             _penaltyDeltaEvaluator is not null &&
             _penaltyDeltaEvaluator.TryEvaluateCandidatePenaltySum( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidatePenaltySum.
-                currentPenaltySum,
+                currentPenaltySum, // Supply currentPenaltySum as input 2 to TryEvaluateCandidatePenaltySum.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 penalties, // Pass the penalties tracked by the search to TryEvaluateCandidatePenaltySum.
                 out candidatePenaltySum); // Receive candidatePenaltySum as an output of TryEvaluateCandidatePenaltySum.
 
-        if (hasObjective && hasPenaltySum)
+        if (hasObjective && hasPenaltySum) // Require all the stated predicates before taking this branch.
         { // Resolve this case immediately instead of running the rest of the operation.
             return (candidateObjective, candidatePenaltySum);
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         TUndo undo =
-            _moveOperator.CaptureUndo(in solution, in move);
-        _moveOperator.Apply(ref solution, in move);
+            _moveOperator.CaptureUndo(in solution, in move); // Use the result of CaptureUndo as the undo for subsequent work.
+        _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
         try
         { // Protect this work with the cleanup that follows.
-            if (!hasObjective)
+            if (!hasObjective) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
                 candidateObjective = problem.Evaluate(solution); // Update the proposed candidate objective for the current search step.
             } // Rejoin the enclosing operation after handling this condition.
 
-            if (!hasPenaltySum)
+            if (!hasPenaltySum) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
                 candidatePenaltySum = // Replace the candidate penalty sum with the value returned by ComputePenaltySum.
-                    ComputePenaltySum(in solution, penalties);
+                    ComputePenaltySum(in solution, penalties); // Use the result of ComputePenaltySum to refresh the candidate penalty sum.
             } // Rejoin the enclosing operation after handling this condition.
 
             return (candidateObjective, candidatePenaltySum);
@@ -550,11 +550,11 @@ public sealed class GuidedLocalSearchOptimizer<
     { // Perform this calculation using local intermediate values.
         long sum = 0; // Initialize the running sum before accumulating contributions.
         TFeatureEnumerator enumerator =
-            _featureModel.GetEnumerator(in solution);
+            _featureModel.GetEnumerator(in solution); // Use the result of GetEnumerator as the enumerator for subsequent work.
 
         while (enumerator.MoveNext(out TFeature feature)) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            if (penalties.TryGetValue(feature, out int penalty))
+            if (penalties.TryGetValue(feature, out int penalty)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Use the lookup result only on the path that found a stored value.
                 sum = checked(sum + penalty); // Update the running sum for the current search step.
             } // Finish handling the existing entry before leaving the lookup branch.
@@ -570,12 +570,12 @@ public sealed class GuidedLocalSearchOptimizer<
     { // Prepare the local state needed to produce the result of FindMaximumUtilityFeatures.
         double maximumUtility = double.NegativeInfinity;
         TFeatureEnumerator enumerator =
-            _featureModel.GetEnumerator(in solution);
+            _featureModel.GetEnumerator(in solution); // Use the result of GetEnumerator as the enumerator for subsequent work.
 
         while (enumerator.MoveNext(out TFeature feature)) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             double cost =
-                _featureModel.GetFeatureCost(in solution, in feature);
+                _featureModel.GetFeatureCost(in solution, in feature); // Use the result of GetFeatureCost as the cost for subsequent work.
 
             if (!double.IsFinite(cost) || cost < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
@@ -588,7 +588,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
             if (utility > maximumUtility) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
-                maximumUtility = utility;
+                maximumUtility = utility; // Set the maximum utility for later work on this path.
                 maximumUtilityFeatures.Clear(); // Discard the previous contents before this storage is reused.
                 maximumUtilityFeatures.Add(feature);
             } // Finish the selected case before the common continuation.
@@ -624,16 +624,16 @@ public sealed class GuidedLocalSearchOptimizer<
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double penaltyWeight) => // Receive the penalty weight through the double contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            penaltyUpdates,
+            penaltyUpdates, // Supply penaltyUpdates as input 1 to the enclosing constructor.
             acceptedMoves, // Initialize the constructed value using the accepted-move count.
-            penalties.Count,
-            totalPenaltyIncrements,
+            penalties.Count, // Read the count value for the enclosing constructor.
+            totalPenaltyIncrements, // Supply totalPenaltyIncrements as input 4 to the enclosing constructor.
             currentObjective, // Initialize the constructed value using the incumbent objective.
-            Augment(
+            Augment( // Use the value computed by Augment as argument 6.
                 currentObjective, // Pass the incumbent objective to Augment.
-                currentPenaltySum,
+                currentPenaltySum, // Supply currentPenaltySum as input 2 to Augment.
                 sense, // Pass the objective direction to Augment.
-                penaltyWeight));
+                penaltyWeight)); // Supply penaltyWeight as input 4 to Augment.
 
     private readonly struct GuidedDescentResult
     { // Keep the implementation and owned state for GuidedDescentResult within this type.
@@ -644,11 +644,11 @@ public sealed class GuidedLocalSearchOptimizer<
             bool localOptimum, // Receive the local optimum through the bool contract.
             StoppingDecision stoppingDecision) // Receive the stopping decision through the StoppingDecision contract.
         { // Establish the initial state of GuidedDescentResult.
-            Objective = objective;
-            PenaltySum = penaltySum;
-            AcceptedMoves = acceptedMoves;
-            IsLocalOptimum = localOptimum;
-            StoppingDecision = stoppingDecision;
+            Objective = objective; // Set the objective for later work on this path.
+            PenaltySum = penaltySum; // Set the penalty sum for later work on this path.
+            AcceptedMoves = acceptedMoves; // Set the accepted moves for later work on this path.
+            IsLocalOptimum = localOptimum; // Set the is local optimum for later work on this path.
+            StoppingDecision = stoppingDecision; // Set the stopping decision for later work on this path.
         } // Complete GuidedDescentResult construction after its initialization steps.
 
         public double Objective { get; }

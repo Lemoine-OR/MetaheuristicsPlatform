@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TA;
+namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TA namespace.
 
 /// <summary>Built-in monotone Threshold Accepting threshold schedules.</summary>
 public enum ThresholdAcceptingScheduleKind // Built-in monotone Threshold Accepting threshold schedules.
@@ -48,7 +48,7 @@ public sealed class LinearThresholdSchedule :
                 nameof(decrement)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Decrement =
+        Decrement = // Set the decrement for later work on this path.
             decrement;
     } // Complete LinearThresholdSchedule construction after its initialization steps.
 
@@ -86,7 +86,7 @@ public sealed class GeometricThresholdSchedule :
                 nameof(alpha)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Alpha =
+        Alpha = // Set the alpha for later work on this path.
             alpha;
     } // Complete GeometricThresholdSchedule construction after its initialization steps.
 
@@ -122,7 +122,7 @@ public sealed class ExplicitThresholdSchedule :
     public ExplicitThresholdSchedule( // Initializes the component with the supplied settings.
         IEnumerable<double> thresholds) // Sequence of threshold values supplied by the caller.
     { // Establish the initial state of ExplicitThresholdSchedule.
-        ArgumentNullException.ThrowIfNull(thresholds);
+        ArgumentNullException.ThrowIfNull(thresholds); // Apply the ThrowIfNull guard before using the current inputs.
 
         _thresholds = // Replace the thresholds with the value returned by ToArray.
             thresholds.ToArray(); // Materialize the current sequence as an array for subsequent use.
@@ -135,9 +135,9 @@ public sealed class ExplicitThresholdSchedule :
         } // Continue into the operation only when the guard permits it.
 
         double previous =
-            double.PositiveInfinity;
+            double.PositiveInfinity; // Read the current positive infinity into the local previous.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < _thresholds.Length; // Keep this pass within the range ending at _thresholds.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -159,7 +159,7 @@ public sealed class ExplicitThresholdSchedule :
                     nameof(thresholds)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            previous =
+            previous = // Set the previous for later work on this path.
                 threshold;
         } // Finish the current indexed update before advancing i.
     } // Complete ExplicitThresholdSchedule construction after its initialization steps.
@@ -181,6 +181,6 @@ public sealed class ExplicitThresholdSchedule :
                 _thresholds.Length - 1L); // Compare against this second value before choosing the min.
 
         return
-            _thresholds[index];
+            _thresholds[index]; // Compute the value returned to the caller at this exit point.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up ExplicitThresholdSchedule.

@@ -10,14 +10,14 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
         var characteristics =
             new EvaluationCharacteristics( // Construct the value used for characteristics before invoking its consumers.
                 SupportsParallelEvaluation: false, // Set the supports parallel evaluation input explicitly for EvaluationCharacteristics.
-                EvaluationCostHint.Heavy,
-                EvaluationVariabilityHint.High);
+                EvaluationCostHint.Heavy, // Read the heavy value for EvaluationCharacteristics.
+                EvaluationVariabilityHint.High); // Read the high value for EvaluationCharacteristics.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             EvaluationExecutionPolicy.ShouldAutoParallelize( // Use the value computed by ShouldAutoParallelize as an input to False.
                 256, // Use this fixed numeric input at argument 1 of ShouldAutoParallelize.
                 128, // Use this fixed numeric input at argument 2 of ShouldAutoParallelize.
-                characteristics,
+                characteristics, // Supply characteristics as input 3 to ShouldAutoParallelize.
                 16)); // Use this fixed numeric input at argument 4 of ShouldAutoParallelize.
     } // End the scenario after all assertions have been evaluated.
 
@@ -27,27 +27,27 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
         var cheap =
             new EvaluationCharacteristics( // Construct the value used for cheap before invoking its consumers.
                 true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
-                EvaluationCostHint.Trivial,
-                EvaluationVariabilityHint.Uniform);
+                EvaluationCostHint.Trivial, // Read the trivial value for EvaluationCharacteristics.
+                EvaluationVariabilityHint.Uniform); // Read the uniform value for EvaluationCharacteristics.
 
         var medium =
             new EvaluationCharacteristics( // Construct the value used for medium before invoking its consumers.
                 true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
-                EvaluationCostHint.Medium,
-                EvaluationVariabilityHint.Uniform);
+                EvaluationCostHint.Medium, // Read the medium value for EvaluationCharacteristics.
+                EvaluationVariabilityHint.Uniform); // Read the uniform value for EvaluationCharacteristics.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             EvaluationExecutionPolicy.ShouldAutoParallelize( // Use the value computed by ShouldAutoParallelize as an input to False.
                 64, // Use this fixed numeric input at argument 1 of ShouldAutoParallelize.
                 32, // Use this fixed numeric input at argument 2 of ShouldAutoParallelize.
-                cheap,
+                cheap, // Supply cheap as input 3 to ShouldAutoParallelize.
                 16)); // Use this fixed numeric input at argument 4 of ShouldAutoParallelize.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             EvaluationExecutionPolicy.ShouldAutoParallelize( // Use the value computed by ShouldAutoParallelize as an input to True.
                 64, // Use this fixed numeric input at argument 1 of ShouldAutoParallelize.
                 32, // Use this fixed numeric input at argument 2 of ShouldAutoParallelize.
-                medium,
+                medium, // Supply medium as input 3 to ShouldAutoParallelize.
                 16)); // Use this fixed numeric input at argument 4 of ShouldAutoParallelize.
     } // End the scenario after all assertions have been evaluated.
 
@@ -57,14 +57,14 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
         var heavy =
             new EvaluationCharacteristics( // Construct the value used for heavy before invoking its consumers.
                 true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
-                EvaluationCostHint.Heavy,
-                EvaluationVariabilityHint.High);
+                EvaluationCostHint.Heavy, // Read the heavy value for EvaluationCharacteristics.
+                EvaluationVariabilityHint.High); // Read the high value for EvaluationCharacteristics.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             EvaluationExecutionPolicy.ShouldAutoParallelize( // Use the value computed by ShouldAutoParallelize as an input to True.
                 4, // Use this fixed numeric input at argument 1 of ShouldAutoParallelize.
                 1, // Use this fixed numeric input at argument 2 of ShouldAutoParallelize.
-                heavy,
+                heavy, // Supply heavy as input 3 to ShouldAutoParallelize.
                 16)); // Use this fixed numeric input at argument 4 of ShouldAutoParallelize.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for EvaluationExecutionPolicyTests.

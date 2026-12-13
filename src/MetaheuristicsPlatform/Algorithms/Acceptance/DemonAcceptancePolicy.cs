@@ -1,10 +1,10 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.Acceptance;
+namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>
 /// Deterministic one-point Demon credit/energy acceptance controller.
@@ -25,8 +25,8 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         if (!double.IsFinite(initialCredit) || initialCredit < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(initialCredit)); // Stop this path and report the exception instead of returning a partial result.
 
-        InitialCredit = initialCredit;
-        Credit = initialCredit;
+        InitialCredit = initialCredit; // Set the initial credit for later work on this path.
+        Credit = initialCredit; // Set the credit for later work on this path.
     } // Complete DemonAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The credit available to the demon at the start of the search.</summary>
@@ -50,20 +50,20 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
             context.CurrentObjective, // Use context's current objective as an input to ComputeEnergyChange.
             context.CandidateObjective); // Use context's candidate objective as an input to ComputeEnergyChange.
 
-        return energyChange <= Credit;
+        return energyChange <= Credit; // Use the comparison outcome as the method's result.
     } // End ShouldAccept after resolving its result or failure path.
 
     /// <summary>
     /// Applies the Demon energy balance after a completed attempted transition.
     /// Rejected candidates leave the credit unchanged.
     /// </summary>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     public void CompleteTransition(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         in TrajectoryStepResult step) // Use the size of the proposed update supplied by the caller.
     { // Resolve the final state and accounting for this operation.
-        if (!step.Accepted)
-            return;
+        if (!step.Accepted) // Handle the case rejected by the predicate.
+            return; // Leave the operation without executing the remaining statements.
 
         double energyChange = ComputeEnergyChange(
             sense, // Pass the objective direction to ComputeEnergyChange.
@@ -79,7 +79,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         Credit = Math.Max(0.0, next); // Replace the credit with the value returned by Max.
     } // Finish publication of this operation's outcome.
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     internal static double ComputeEnergyChange(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective, // Receive the objective already associated with the incumbent solution.

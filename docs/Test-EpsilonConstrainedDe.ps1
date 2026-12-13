@@ -24,7 +24,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "10.1109/ICSMC.2006.385209"
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for epsilon-constrained-de-takahama-sakai-iwane-2006: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
-$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "epsilon-constrained-de-takahama-sakai-iwane-2006" })
+$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "epsilon-constrained-de-takahama-sakai-iwane-2006" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for epsilon-constrained-de-takahama-sakai-iwane-2006." }
 if ([string]$entries[0].doi -ne "10.1109/ICSMC.2006.385209") { throw "Scientific catalog DOI mismatch for epsilon-constrained-de-takahama-sakai-iwane-2006." }
 Write-Host "Scientific structured contract GREEN: epsilon-constrained-de-takahama-sakai-iwane-2006" -ForegroundColor Green # Emit the operation status to the runner log.

@@ -22,7 +22,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1145/1830761.1830788");
+                "10.1145/1830761.1830788"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -38,12 +38,12 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1007/978-3-540-87700-4_30");
+                "10.1007/978-3-540-87700-4_30"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(true)]
-    [InlineData(false)]
+    [InlineData(true)] // Supply one fixed input case to the parameterized test.
+    [InlineData(false)] // Supply one fixed input case to the parameterized test.
     public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot(
         bool active) // Receive the active through the bool contract.
     { // Set up the input and exercise the contract under test.
@@ -62,7 +62,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                     CreateSphere(4), // Use the sphere objective over four decision coordinates.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxEvaluationsStoppingCriterion(7),
+                    new MaxEvaluationsStoppingCriterion(7), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken)
@@ -70,7 +70,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                     CreateSphere(4), // Use the sphere objective over four decision coordinates.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxEvaluationsStoppingCriterion(7),
+                    new MaxEvaluationsStoppingCriterion(7), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -88,7 +88,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new CmaEsParameters
+                new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
                     InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
@@ -111,10 +111,10 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     public void ActiveSameSeedProducesSameResult()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
-            RunActive();
+            RunActive(); // Use the result of RunActive as the first for subsequent work.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
-            RunActive();
+            RunActive(); // Use the result of RunActive as the second for subsequent work.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
@@ -124,10 +124,10 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     public void SeparableSameSeedProducesSameResult()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
-            RunSeparable();
+            RunSeparable(); // Use the result of RunSeparable as the first for subsequent work.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
-            RunSeparable();
+            RunSeparable(); // Use the result of RunSeparable as the second for subsequent work.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
@@ -154,7 +154,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ActiveCmaEsOptimizer().Optimize( // Defer the invalid call until the assertion can observe its exception.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new CmaEsParameters
+                new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
                     ParentCount = 4, // Set the constructed object's parent count before using it.
@@ -171,7 +171,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     private static OptimizationResult<double[]> RunActive() =>
         new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateRotatedLikeQuadratic(5), // Use the value computed by CreateRotatedLikeQuadratic as an input to Optimize.
-            new CmaEsParameters
+            new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
                 ParentCount = 5, // Set the constructed object's parent count before using it.
@@ -187,7 +187,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     private static OptimizationResult<double[]> RunSeparable() =>
         new SeparableCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new CmaEsParameters
+            new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
                 ParentCount = 5, // Set the constructed object's parent count before using it.
@@ -218,7 +218,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            RotatedLikeQuadratic);
+            RotatedLikeQuadratic); // Supply RotatedLikeQuadratic as input 3 to the enclosing constructor.
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.

@@ -8,11 +8,11 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Html([string]$value) { # Encode data before inserting it into HTML.
-    return [System.Net.WebUtility]::HtmlEncode($value)
+    return [System.Net.WebUtility]::HtmlEncode($value) # Return the stated value or end the helper on this control path.
 } # Keep the HTML encoding local to this helper.
 
 function Write-Utf8([string]$path, [string]$content) { # Define the text writer shared by the generated artifacts.
-    $directory = Split-Path -Parent $path
+    $directory = Split-Path -Parent $path # Resolve the directory for the file operation that follows.
 
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
@@ -31,10 +31,10 @@ function Get-OptionalPropertyString(
     $property = $Object.PSObject.Properties[$Name]
 
     if ($null -eq $property) { # Choose this path based on whether the optional input is available.
-        return ""
+        return "" # Return the stated value or end the helper on this control path.
     } # Complete the actions selected by whether the optional input is available.
 
-    return [string]$property.Value
+    return [string]$property.Value # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Get-OptionalPropertyString completes.
 
 $catalogPath = # Resolve the catalog path before reading its records.
@@ -44,7 +44,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entries = @($catalog.entries)
+$entries = @($catalog.entries) # Collect the entries for the next processing step.
 
 $implementedCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -63,9 +63,9 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -170,7 +170,7 @@ $($cards -join "`n")
 </body></html>
 "@
 
-$componentPage =
+$componentPage = # Retain the component page for rendering or validation.
     Join-Path $componentDirectory "tabu-search-memory-control-strategies.html" # Resolve the child location relative to the selected base path.
 
 Write-Utf8 $componentPage $page
@@ -238,14 +238,14 @@ foreach ($algorithmPageName in @(
     "tabu-search-glover.html",
     "reactive-tabu-search-battiti-tecchiolli-1994.html"
 )) { # Finish collecting the input list before processing its entries.
-    $algorithmPath =
+    $algorithmPath = # Resolve the algorithm path for the file operation that follows.
         Join-Path $Site ("algorithms\" + $algorithmPageName) # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $algorithmPath)) { # Check that the required path exists before accessing it.
         throw "Tabu Search advanced documentation: generated algorithm page '$algorithmPageName' is missing." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
-    $algorithmContent =
+    $algorithmContent = # Retain the algorithm content for rendering or validation.
         [System.IO.File]::ReadAllText($algorithmPath)
 
     $section = @"
@@ -260,13 +260,13 @@ foreach ($algorithmPageName in @(
         throw "Tabu Search advanced documentation: unable to inject component link into '$algorithmPageName'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $algorithmContent =
+    $algorithmContent = # Retain the algorithm content for rendering or validation.
         $algorithmContent.Replace(
             "</main>",
             $section + "`n</main>")
 
     Write-Utf8 $algorithmPath $algorithmContent
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 Write-Host ( # Emit the operation status to the runner log.
     "Tabu Search advanced documentation generated: {0} executable components, {1} reviewed strategies." -f

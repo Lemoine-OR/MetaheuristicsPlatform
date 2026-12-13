@@ -1,9 +1,9 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
-namespace MetaheuristicsPlatform.Trajectory;
+namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the MetaheuristicsPlatform.Trajectory namespace.
 
 /// <summary>
 /// Executes one trajectory move using a reversible move operator.
@@ -56,22 +56,22 @@ public sealed class ReversibleTrajectoryStepExecutor<
             TSolution, // Optional evaluator for objective changes attributable to a move.
             TMove>? deltaEvaluator = null)
     { // Establish the initial state of ReversibleTrajectoryStepExecutor.
-        _moveOperator =
-            moveOperator ??
+        _moveOperator = // Set the move operator for later work on this path.
+            moveOperator ?? // Compute the next move operator from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(moveOperator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _objectiveEvaluator =
-            objectiveEvaluator ??
+        _objectiveEvaluator = // Set the objective evaluator for later work on this path.
+            objectiveEvaluator ?? // Compute the next objective evaluator from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(objectiveEvaluator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _acceptancePolicy =
-            acceptancePolicy ??
+        _acceptancePolicy = // Set the acceptance policy for later work on this path.
+            acceptancePolicy ?? // Compute the next acceptance policy from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(acceptancePolicy)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _deltaEvaluator =
+        _deltaEvaluator = // Set the delta evaluator for later work on this path.
             deltaEvaluator;
     } // Complete ReversibleTrajectoryStepExecutor construction after its initialization steps.
 
@@ -99,7 +99,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
 
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-        if (_deltaEvaluator is not null &&
+        if (_deltaEvaluator is not null && // Require all the stated predicates before taking this branch.
             _deltaEvaluator.TryEvaluateCandidateObjective( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
@@ -111,7 +111,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     sense, // Pass the objective direction to TrajectoryAcceptanceContext.
                     iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
                     currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
-                    deltaCandidateObjective,
+                    deltaCandidateObjective, // Supply deltaCandidateObjective as input 4 to TrajectoryAcceptanceContext.
                     bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
             bool accepted =
@@ -119,15 +119,15 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     in deltaContext, // Pass deltaContext by read-only reference to ShouldAccept.
                     random); // Pass the caller's random stream to ShouldAccept.
 
-            if (accepted)
+            if (accepted) // Use the accepted flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                _moveOperator.Apply(
+                _moveOperator.Apply( // Apply the prepared operation through Apply at this point.
                     ref solution, // Pass the solution representation to the update or repair operation.
                     in move); // Pass move by read-only reference to Apply.
             } // Rejoin the enclosing operation after handling this condition.
 
             return // Package this path's result using TrajectoryStepResult.
-                new TrajectoryStepResult(
+                new TrajectoryStepResult( // Compute the value returned to the caller at this exit point.
                     Accepted: accepted, // Set the accepted input explicitly for TrajectoryStepResult.
                     UsedDeltaEvaluation: true, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
                     MoveApplied: accepted, // Set the move applied input explicitly for TrajectoryStepResult.
@@ -149,7 +149,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                 in solution, // Pass the solution representation to CaptureUndo.
                 in move); // Pass move by read-only reference to CaptureUndo.
 
-        _moveOperator.Apply(
+        _moveOperator.Apply( // Apply the prepared operation through Apply at this point.
             ref solution, // Pass the solution representation to the update or repair operation.
             in move); // Pass move by read-only reference to Apply.
 
@@ -177,23 +177,23 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     in fullContext, // Pass fullContext by read-only reference to ShouldAccept.
                     random); // Pass the caller's random stream to ShouldAccept.
 
-            if (accepted)
+            if (accepted) // Use the accepted flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                keepAppliedMove = true;
+                keepAppliedMove = true; // Set the keep applied move for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            if (!accepted)
+            if (!accepted) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
                 _moveOperator.Undo(
                     ref solution, // Pass the solution representation to Undo.
                     in move, // Pass the existing move by read-only reference without copying its representation.
                     in undo); // Pass undo by read-only reference to Undo.
 
-                undoAttempted = true;
+                undoAttempted = true; // Set the undo attempted for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             return // Package this path's result using TrajectoryStepResult.
-                new TrajectoryStepResult(
+                new TrajectoryStepResult( // Compute the value returned to the caller at this exit point.
                     Accepted: accepted, // Set the accepted input explicitly for TrajectoryStepResult.
                     UsedDeltaEvaluation: false, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
                     MoveApplied: true, // Set the move applied input explicitly for TrajectoryStepResult.
@@ -211,7 +211,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
         } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
-            if (!keepAppliedMove &&
+            if (!keepAppliedMove && // Require all the stated predicates before taking this branch.
                 !undoAttempted) // Require this additional condition before taking the guarded path.
             { // Keep the work that depends on this condition within the guarded path.
                 _moveOperator.Undo(

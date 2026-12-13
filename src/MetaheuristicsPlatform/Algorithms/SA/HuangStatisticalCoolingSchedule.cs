@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Statistical temperature decrement introduced by Huang, Romeo and
@@ -26,7 +26,7 @@ public sealed class HuangStatisticalCoolingSchedule :
                 nameof(lambda)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Lambda = lambda;
+        Lambda = lambda; // Set the lambda for later work on this path.
     } // Complete HuangStatisticalCoolingSchedule construction after its initialization steps.
 
     /// <summary>The cooling parameter scaling the effect of observed objective variation.</summary>
@@ -51,7 +51,7 @@ public sealed class HuangStatisticalCoolingSchedule :
             return 0.0;
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             context.CurrentTemperature * // Use this value as a factor in the product.
             Math.Exp( // Use this value as a factor in the product.
                 -Lambda * // Use this value as a factor in the product.
@@ -69,7 +69,7 @@ public sealed class HuangStatisticalCoolingSchedule :
         } // Continue into the operation only when the guard permits it.
 
         double variance =
-            context.LevelObjectiveVariance;
+            context.LevelObjectiveVariance; // Read the current level objective variance into the local variance.
 
         if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.
             variance < 0.0)
@@ -78,7 +78,7 @@ public sealed class HuangStatisticalCoolingSchedule :
                 "Huang cooling requires a finite non-negative level objective variance."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        return
+        return // Return the result produced by Sqrt directly to the caller.
             Math.Sqrt( // Take the square root of the expression assembled below.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     0.0, // Use this as the first value in the max comparison.

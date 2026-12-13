@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>Direction policy used to connect two elite solutions.</summary>
 public enum PathRelinkingDirectionStrategy // Direction policy used to connect two elite solutions.
@@ -42,8 +42,8 @@ public readonly record struct PathRelinkingExecutionOptions(
     /// <summary>Canonical v0.30.x behavior.</summary>
     public static PathRelinkingExecutionOptions CanonicalForward { get; } =
         new( // Assemble the target-typed result using the ordered inputs below.
-            PathRelinkingDirectionStrategy.Forward,
-            PathRelinkingMoveSelectionStrategy.Greedy,
+            PathRelinkingDirectionStrategy.Forward, // Read the forward value for the enclosing constructor.
+            PathRelinkingMoveSelectionStrategy.Greedy, // Read the greedy value for the enclosing constructor.
             PathFraction: 1.0, // Set the path fraction input explicitly for the target-typed constructor.
             GreedyRandomizedAlpha: 0.2); // Set the greedy randomized alpha input explicitly for the target-typed constructor.
 

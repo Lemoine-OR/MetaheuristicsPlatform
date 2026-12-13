@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump namespace.
 
 /// <summary>Defines the settings passed to the Improved Feasibility Pump implementation.</summary>
 public sealed class ImprovedFeasibilityPumpParameters : IMetaheuristicParameters

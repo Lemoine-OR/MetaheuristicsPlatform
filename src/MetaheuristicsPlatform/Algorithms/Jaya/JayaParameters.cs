@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Jaya;
+namespace MetaheuristicsPlatform.Algorithms.Jaya; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Jaya namespace.
 
 /// <summary>Defines the settings passed to the Jaya implementation.</summary>
 public sealed class JayaParameters : IMetaheuristicParameters

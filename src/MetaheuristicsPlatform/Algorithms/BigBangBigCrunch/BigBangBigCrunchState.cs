@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch;
+namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BigBangBigCrunch namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum BigBangBigCrunchPhase { // Identifies the algorithm phase reported by a search checkpoint.

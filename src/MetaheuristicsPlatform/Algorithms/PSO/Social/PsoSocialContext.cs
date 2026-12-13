@@ -1,8 +1,8 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Borrowed read-only PSO state required by guide selection and influence policies.
@@ -29,17 +29,17 @@ public sealed class PsoSocialContext
         _positions = positions ?? // Update the particle coordinates for the current search step.
             throw new ArgumentNullException(nameof(positions)); // Supply the fallback when the preferred value is unavailable.
 
-        _personalBestPositions =
-            personalBestPositions ??
+        _personalBestPositions = // Set the personal best positions for later work on this path.
+            personalBestPositions ?? // Compute the next personal best positions from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(personalBestPositions)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _personalBestFitness =
-            personalBestFitness ??
+        _personalBestFitness = // Set the personal best fitness for later work on this path.
+            personalBestFitness ?? // Compute the next personal best fitness from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(personalBestFitness)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _graph = graph ??
+        _graph = graph ?? // Set the graph for later work on this path.
             throw new ArgumentNullException(nameof(graph)); // Supply the fallback when the preferred value is unavailable.
 
         if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
@@ -59,7 +59,7 @@ public sealed class PsoSocialContext
 
         if (_positions.Length != expectedVectorLength || // Reject the invalid input or state before the remaining operation can use it.
             _personalBestPositions.Length !=
-                expectedVectorLength ||
+                expectedVectorLength || // Compare the preceding value against this reference.
             _personalBestFitness.Length != swarmSize ||
             graph.NodeCount != swarmSize)
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -67,9 +67,9 @@ public sealed class PsoSocialContext
                 "Flat particle buffers, fitness buffer and graph dimensions must agree."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        SwarmSize = swarmSize;
-        Dimension = dimension;
-        Sense = sense;
+        SwarmSize = swarmSize; // Set the swarm size for later work on this path.
+        Dimension = dimension; // Set the dimension for later work on this path.
+        Sense = sense; // Set the sense for later work on this path.
     } // Complete PsoSocialContext construction after its initialization steps.
 
     /// <summary>
@@ -87,13 +87,13 @@ public sealed class PsoSocialContext
         _positions = positions ?? // Update the particle coordinates for the current search step.
             throw new ArgumentNullException(nameof(positions)); // Supply the fallback when the preferred value is unavailable.
 
-        _personalBestPositions =
-            personalBestPositions ??
+        _personalBestPositions = // Set the personal best positions for later work on this path.
+            personalBestPositions ?? // Compute the next personal best positions from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(personalBestPositions)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _personalBestFitness =
-            personalBestFitness ??
+        _personalBestFitness = // Set the personal best fitness for later work on this path.
+            personalBestFitness ?? // Compute the next personal best fitness from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(personalBestFitness)); // Use the value computed by nameof as an input to ArgumentNullException.
 
@@ -120,10 +120,10 @@ public sealed class PsoSocialContext
                 "Flat particle buffers and fitness buffer dimensions must agree."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        SwarmSize = swarmSize;
-        Dimension = dimension;
-        Sense = sense;
-        _graph = null;
+        SwarmSize = swarmSize; // Set the swarm size for later work on this path.
+        Dimension = dimension; // Set the dimension for later work on this path.
+        Sense = sense; // Set the sense for later work on this path.
+        _graph = null; // Set the graph for later work on this path.
     } // Complete PsoSocialContext construction after its initialization steps.
     /// <summary>
     /// Compatibility constructor for tests and callers using jagged arrays.
@@ -136,12 +136,12 @@ public sealed class PsoSocialContext
         NeighborhoodGraph graph, // Receive the graph through the NeighborhoodGraph contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PsoSocialContext.
-        ArgumentNullException.ThrowIfNull(positions);
-        ArgumentNullException.ThrowIfNull(
-            personalBestPositions);
-        ArgumentNullException.ThrowIfNull(
-            personalBestFitness);
-        ArgumentNullException.ThrowIfNull(graph);
+        ArgumentNullException.ThrowIfNull(positions); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            personalBestPositions); // Supply personalBestPositions as input 1 to ThrowIfNull.
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            personalBestFitness); // Supply personalBestFitness as input 1 to ThrowIfNull.
+        ArgumentNullException.ThrowIfNull(graph); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (positions.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -151,9 +151,9 @@ public sealed class PsoSocialContext
         } // Continue into the operation only when the guard permits it.
 
         if (positions.Count != // Reject the invalid input or state before the remaining operation can use it.
-                personalBestPositions.Count ||
+                personalBestPositions.Count || // Compare the preceding value against this reference.
             positions.Count !=
-                personalBestFitness.Length ||
+                personalBestFitness.Length || // Compare the preceding value against this reference.
             positions.Count != graph.NodeCount)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -175,23 +175,23 @@ public sealed class PsoSocialContext
                 nameof(positions)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        SwarmSize = positions.Count;
-        Dimension = dimension;
-        Sense = sense;
-        _graph = graph;
+        SwarmSize = positions.Count; // Set the swarm size for later work on this path.
+        Dimension = dimension; // Set the dimension for later work on this path.
+        Sense = sense; // Set the sense for later work on this path.
+        _graph = graph; // Set the graph for later work on this path.
 
         int vectorLength =
             checked(SwarmSize * Dimension);
 
         _positions = // Update the particle coordinates for the current search step.
-            GC.AllocateUninitializedArray<double>(
-                vectorLength);
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the positions.
+                vectorLength); // Supply vectorLength as input 1 to AllocateUninitializedArray.
 
         _personalBestPositions = // Replace the personal best positions with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
-                vectorLength);
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the personal best positions.
+                vectorLength); // Supply vectorLength as input 1 to AllocateUninitializedArray.
 
-        _personalBestFitness =
+        _personalBestFitness = // Set the personal best fitness for later work on this path.
             (double[])personalBestFitness.Clone();
 
         for (int particle = 0; // Process the particle at the current swarm index.
@@ -219,11 +219,11 @@ public sealed class PsoSocialContext
 
             position.CopyTo( // Transfer the values in source order into the selected destination.
                 _positions, // Pass the particle coordinates to CopyTo.
-                particle * Dimension);
+                particle * Dimension); // Use the scaled result as input 2 to CopyTo.
 
             personalBest.CopyTo( // Transfer the values in source order into the selected destination.
                 _personalBestPositions, // Write the copied values into this destination while preserving source order.
-                particle * Dimension);
+                particle * Dimension); // Use the scaled result as input 2 to CopyTo.
         } // Finish the current indexed update before advancing particle.
     } // Complete PsoSocialContext construction after its initialization steps.
 
@@ -258,7 +258,7 @@ public sealed class PsoSocialContext
         int particle) => // Index of the particle being processed.
         _positions.AsSpan(
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
-            Dimension);
+            Dimension); // Supply Dimension as input 2 to AsSpan.
 
     /// <summary>Obtains the personal-best position recorded for a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
@@ -269,7 +269,7 @@ public sealed class PsoSocialContext
             int particle) => // Index of the particle being processed.
         _personalBestPositions.AsSpan(
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
-            Dimension);
+            Dimension); // Supply Dimension as input 2 to AsSpan.
 
     /// <summary>Obtains the personal-best fitness recorded for a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
@@ -282,14 +282,14 @@ public sealed class PsoSocialContext
         return _personalBestFitness[particle];
     } // End the lookup after resolving the requested value or its failure path.
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     private int Offset(int particle)
     { // Prepare the local state needed to produce the result of Offset.
         ValidateParticle(particle);
-        return particle * Dimension;
+        return particle * Dimension; // Return the computed value without retaining local intermediate state.
     } // End Offset after resolving its result or failure path.
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     private void ValidateParticle(int particle)
     { // Check the preconditions handled by ValidateParticle.
         if ((uint)particle >= (uint)SwarmSize) // Reject the invalid input or state before the remaining operation can use it.

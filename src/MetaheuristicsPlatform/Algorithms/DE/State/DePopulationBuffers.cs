@@ -1,6 +1,6 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.DE.State;
+namespace MetaheuristicsPlatform.Algorithms.DE.State; // Keep the following types in the MetaheuristicsPlatform.Algorithms.DE.State namespace.
 
 /// <summary>
 /// Flat target-major DE buffers.
@@ -32,8 +32,8 @@ public sealed class DePopulationBuffers
                 nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        PopulationSize = populationSize;
-        Dimension = dimension;
+        PopulationSize = populationSize; // Set the population size for later work on this path.
+        Dimension = dimension; // Set the dimension for later work on this path.
 
         int vectorCount = // Track the vector count separately from the candidate data.
             checked(
@@ -41,19 +41,19 @@ public sealed class DePopulationBuffers
                 dimension); // Use the number of decision coordinates in the multiplicative term.
 
         _population = // Update the parent population for the current search step.
-            GC.AllocateUninitializedArray<double>(
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the population.
                 vectorCount); // Use the current vector count for AllocateUninitializedArray.
 
         _trialPopulation = // Replace the trial population with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the trial population.
                 vectorCount); // Use the current vector count for AllocateUninitializedArray.
 
         _fitness = // Update the fitness data for the current search step.
-            GC.AllocateUninitializedArray<double>(
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the fitness.
                 populationSize); // Pass the active population size to AllocateUninitializedArray.
 
         _trialFitness = // Update the proposed fitness for the current search step.
-            GC.AllocateUninitializedArray<double>(
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the trial fitness.
                 populationSize); // Pass the active population size to AllocateUninitializedArray.
     } // Complete DePopulationBuffers construction after its initialization steps.
 
@@ -131,7 +131,7 @@ public sealed class DePopulationBuffers
 
         return _population.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
-            Dimension);
+            Dimension); // Supply Dimension as input 2 to AsSpan.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Exposes the parent coordinates without granting writes.</summary>
@@ -144,7 +144,7 @@ public sealed class DePopulationBuffers
 
         return _population.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
-            Dimension);
+            Dimension); // Supply Dimension as input 2 to AsSpan.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Exposes the trial coordinates stored at a target index.</summary>
@@ -157,7 +157,7 @@ public sealed class DePopulationBuffers
 
         return _trialPopulation.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
-            Dimension);
+            Dimension); // Supply Dimension as input 2 to AsSpan.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Exposes the trial coordinates without granting writes.</summary>
@@ -170,10 +170,10 @@ public sealed class DePopulationBuffers
 
         return _trialPopulation.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
-            Dimension);
+            Dimension); // Supply Dimension as input 2 to AsSpan.
     } // End the lookup after resolving the requested value or its failure path.
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     private void ValidateTarget(int target)
     { // Check the preconditions handled by ValidateTarget.
         if ((uint)target >= // Reject the invalid input or state before the remaining operation can use it.

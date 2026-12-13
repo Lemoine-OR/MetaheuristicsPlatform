@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path =
+    $path = # Resolve the path for the file operation that follows.
         Join-Path $Root $Relative # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
@@ -27,7 +27,7 @@ if ([version][string]$version.version -lt [version]"0.59.0") { # Check the repos
     throw "NGHS validation requires repository version 0.59.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$requiredFiles =
+$requiredFiles = # Collect the required files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\NovelGlobalHarmonySearchOptimizer.cs",
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\NovelGlobalHarmonySearchParameters.cs",
@@ -37,11 +37,11 @@ $requiredFiles =
         "docs\pages\algorithms\novel-global-harmony-search-zou-gao-wu-li-2010.md"
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($relative in $requiredFiles) {
+foreach ($relative in $requiredFiles) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) { # Check that the required path exists before accessing it.
         throw "NGHS validation: required file missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\NovelGlobalHarmonySearchOptimizer.cs"
@@ -91,7 +91,7 @@ foreach ($parameterMarker in @(
     if (-not $parameters.Contains($parameterMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "NGHS validation: canonical parameter marker '$parameterMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 foreach ($testMarker in @(
     "DefaultsMatchCanonicalContinuousNghsSettings",
@@ -108,7 +108,7 @@ foreach ($testMarker in @(
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "NGHS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 if (-not $references.Contains("10.1016/j.cie.2009.11.003") -or
     -not $references.Contains("10.1016/j.neucom.2010.07.010")) {
@@ -138,7 +138,7 @@ foreach ($identity in @(
     if ($matches.Count -ne 1) { # Check the number of matching entries before using the result.
         throw "NGHS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $nghs =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -194,6 +194,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "NGHS validation passed: Zou-Gao-Wu-Li 2010 bounded reflected-best position update, low-probability mutation and unconditional worst-harmony replacement executable." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

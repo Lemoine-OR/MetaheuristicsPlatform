@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Adaptive decrement proposed by Triki, Collette and Siarry.
@@ -22,14 +22,14 @@ public sealed class TrikiAdaptiveCoolingSchedule :
         double targetMeanObjectiveDecrease) // Target mean objective decrease used by the adaptive cooling law.
     { // Establish the initial state of TrikiAdaptiveCoolingSchedule.
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
-                targetMeanObjectiveDecrease) ||
+                targetMeanObjectiveDecrease) || // Supply targetMeanObjectiveDecrease as input 1 to IsFinite.
             targetMeanObjectiveDecrease <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(targetMeanObjectiveDecrease)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        TargetMeanObjectiveDecrease =
+        TargetMeanObjectiveDecrease = // Set the target mean objective decrease for later work on this path.
             targetMeanObjectiveDecrease;
     } // Complete TrikiAdaptiveCoolingSchedule construction after its initialization steps.
 
@@ -53,7 +53,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
         } // Continue into the operation only when the guard permits it.
 
         double variance =
-            context.LevelObjectiveVariance;
+            context.LevelObjectiveVariance; // Read the current level objective variance into the local variance.
 
         if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.
             variance < 0.0)
@@ -78,7 +78,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
             return 0.0;
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             context.CurrentTemperature * // Use this value as a factor in the product.
             factor; // Use the factor as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.

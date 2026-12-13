@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Dynamics contracts into scope for this file.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Scientific namespace.
 
 /// <summary>Implements Fully Informed Particle Swarm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous optimization where every particle is influenced by all informers rather than a single neighborhood best</remarks>
@@ -17,7 +17,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.FullyInformedParticleSwarm,
+            Id = MetaheuristicAlgorithmIds.FullyInformedParticleSwarm, // Set the id for later work on this path.
             Name = "Fully Informed Particle Swarm", // Set the constructed object's name before using it.
             Acronym = "FIPS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -71,7 +71,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         double[] personalBestFitness = new double[n];
 
         var context = new OptimizationContext<double[]>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new FullyInformedPsoState(0, n, null);
@@ -85,7 +85,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
                 double maxVelocity =
                     (upper[d] - lower[d]) * parameters.InitialVelocityRangeFraction;
                 velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
-                    (2.0 * context.Random.NextDouble() - 1.0) * maxVelocity;
+                    (2.0 * context.Random.NextDouble() - 1.0) * maxVelocity; // Compute the next selected buffer entry from the following expression.
             } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
@@ -106,16 +106,16 @@ public sealed class FullyInformedParticleSwarmOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             PsoVelocityCoefficients coefficients =
-                dynamics.GetCoefficients(iteration - 1L);
+                dynamics.GetCoefficients(iteration - 1L); // Use the result of GetCoefficients as the coefficients for subsequent work.
 
             double coefficientPerInformer =
                 FullyInformedPsoKernel.CoefficientPerInformer( // Compute coefficient per informer from the inputs supplied in the following call.
                     parameters.TotalAccelerationCoefficient, // Use the configured total acceleration coefficient for this operation.
-                    n);
+                    n); // Supply n as input 2 to CoefficientPerInformer.
 
             int bestIndex = BestIndex(personalBestFitness, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             state = new FullyInformedPsoState( // Update the current algorithm state for the current search step.
-                iteration - 1, n, personalBestFitness[bestIndex]);
+                iteration - 1, n, personalBestFitness[bestIndex]); // Pass the difference of these values to FullyInformedPsoState.
 
             for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
             { // Process the current item selected by the particle index.
@@ -124,7 +124,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
                     double attraction = 0.0;
                     double current = positions[particle][d]; // Read the incumbent solution from the relevant indexed position.
 
-                    for (int informer = 0; informer < n; informer++)
+                    for (int informer = 0; informer < n; informer++) // Process the indexed range using informer to select the current entry.
                     { // Process the current item selected by the informer index.
                         attraction += // Accumulate this contribution in the attraction.
                             coefficientPerInformer * // Use the coefficient per informer as a factor in the product.
@@ -145,7 +145,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
                 double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
                 RequireFinite(fitness);
 
-                if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
+                if (problem.Sense.IsBetter(fitness, personalBestFitness[particle])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
                     Array.Copy(positions[particle], personalBest[particle], dimension);
@@ -171,15 +171,15 @@ public sealed class FullyInformedParticleSwarmOptimizer :
     private static double[][] CreateMatrix(int rows, int columns)
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
-        for (int row = 0; row < rows; row++) result[row] = new double[columns];
+        for (int row = 0; row < rows; row++) result[row] = new double[columns]; // Process the indexed range using row to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], values[best])) best = i;
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], values[best])) best = i; // Use the predicate's outcome to decide whether to enter the guarded work.
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 

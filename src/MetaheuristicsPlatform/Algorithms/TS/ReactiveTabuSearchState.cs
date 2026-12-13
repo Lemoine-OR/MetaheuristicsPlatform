@@ -54,29 +54,29 @@ public readonly struct ReactiveTabuSearchState
         int diversificationMovesRemaining, // Number of diversification moves still scheduled.
         long iterationsSinceBestImprovement) // Number of steps elapsed since the last best-so-far improvement.
     { // Establish the initial state of ReactiveTabuSearchState.
-        CurrentObjective = currentObjective;
-        BestObjective = bestObjective;
-        MovesExamined = movesExamined;
-        ApplicableMoves = applicableMoves;
-        CandidateEvaluations = candidateEvaluations;
-        DeltaEvaluations = deltaEvaluations;
-        FullEvaluations = fullEvaluations;
-        TabuRejections = tabuRejections;
-        AspirationOverrides = aspirationOverrides;
-        SelectedMoves = selectedMoves;
-        ActiveTabuAttributes = activeTabuAttributes;
-        CurrentTabuTenure = currentTabuTenure;
-        TrackedConfigurations = trackedConfigurations;
-        RepeatedConfigurations = repeatedConfigurations;
-        LastCycleLength = lastCycleLength;
-        MovingAverageCycleLength = movingAverageCycleLength;
-        TenureChanges = tenureChanges;
-        FrequencyTrackedAttributes = frequencyTrackedAttributes;
-        IntensificationRestarts = intensificationRestarts;
-        DiversificationPhases = diversificationPhases;
-        DiversificationMoves = diversificationMoves;
-        DiversificationMovesRemaining = diversificationMovesRemaining;
-        IterationsSinceBestImprovement = iterationsSinceBestImprovement;
+        CurrentObjective = currentObjective; // Set the current objective for later work on this path.
+        BestObjective = bestObjective; // Set the best objective for later work on this path.
+        MovesExamined = movesExamined; // Set the moves examined for later work on this path.
+        ApplicableMoves = applicableMoves; // Set the applicable moves for later work on this path.
+        CandidateEvaluations = candidateEvaluations; // Set the candidate evaluations for later work on this path.
+        DeltaEvaluations = deltaEvaluations; // Set the delta evaluations for later work on this path.
+        FullEvaluations = fullEvaluations; // Set the full evaluations for later work on this path.
+        TabuRejections = tabuRejections; // Set the tabu rejections for later work on this path.
+        AspirationOverrides = aspirationOverrides; // Set the aspiration overrides for later work on this path.
+        SelectedMoves = selectedMoves; // Set the selected moves for later work on this path.
+        ActiveTabuAttributes = activeTabuAttributes; // Set the active tabu attributes for later work on this path.
+        CurrentTabuTenure = currentTabuTenure; // Set the current tabu tenure for later work on this path.
+        TrackedConfigurations = trackedConfigurations; // Set the tracked configurations for later work on this path.
+        RepeatedConfigurations = repeatedConfigurations; // Set the repeated configurations for later work on this path.
+        LastCycleLength = lastCycleLength; // Set the last cycle length for later work on this path.
+        MovingAverageCycleLength = movingAverageCycleLength; // Set the moving average cycle length for later work on this path.
+        TenureChanges = tenureChanges; // Set the tenure changes for later work on this path.
+        FrequencyTrackedAttributes = frequencyTrackedAttributes; // Set the frequency tracked attributes for later work on this path.
+        IntensificationRestarts = intensificationRestarts; // Set the intensification restarts for later work on this path.
+        DiversificationPhases = diversificationPhases; // Set the diversification phases for later work on this path.
+        DiversificationMoves = diversificationMoves; // Set the diversification moves for later work on this path.
+        DiversificationMovesRemaining = diversificationMovesRemaining; // Set the diversification moves remaining for later work on this path.
+        IterationsSinceBestImprovement = iterationsSinceBestImprovement; // Set the iterations since best improvement for later work on this path.
     } // Complete ReactiveTabuSearchState construction after its initialization steps.
 
     /// <summary>Objective of the current search state.</summary>

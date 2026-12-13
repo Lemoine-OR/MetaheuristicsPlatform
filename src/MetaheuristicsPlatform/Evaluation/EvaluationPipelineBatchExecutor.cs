@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
-namespace MetaheuristicsPlatform.Evaluation;
+namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the MetaheuristicsPlatform.Evaluation namespace.
 
 /// <summary>
 /// Batch execution helper for independent candidates.
@@ -24,10 +24,10 @@ public static class EvaluationPipelineBatchExecutor
         EvaluationExecutionOptions executionOptions, // The settings that govern evaluation dispatch.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Keep the evaluation state and temporary results scoped to this call.
-        ArgumentNullException.ThrowIfNull(candidates);
-        ArgumentNullException.ThrowIfNull(fitness);
-        ArgumentNullException.ThrowIfNull(pipeline);
-        ArgumentNullException.ThrowIfNull(executionOptions);
+        ArgumentNullException.ThrowIfNull(candidates); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(fitness); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(pipeline); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(executionOptions); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (candidates.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -45,12 +45,12 @@ public static class EvaluationPipelineBatchExecutor
 
         EvaluationExecutor.ForCandidates(
             candidates.Length, // Use candidates's length as an input to ForCandidates.
-            representationDimension,
+            representationDimension, // Supply representationDimension as input 2 to ForCandidates.
             pipeline.EvaluationCharacteristics, // Use pipeline's evaluation characteristics as an input to ForCandidates.
             executionOptions, // Pass the configured execution controls to ForCandidates.
             (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
-                for (int candidateIndex = start;
+                for (int candidateIndex = start; // Process the indexed range using candidateIndex to select the current entry.
                      candidateIndex < end; // Keep this pass within the range ending at end.
                      candidateIndex++) // Advance the candidate index before processing the next candidate.
                 { // Process the current item selected by the candidateIndex index.

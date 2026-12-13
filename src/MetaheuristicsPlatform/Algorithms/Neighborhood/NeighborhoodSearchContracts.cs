@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>Creates a starting solution for neighborhood-based metaheuristics.</summary>
 public interface INeighborhoodSearchInitialSolutionGenerator<TSolution>
@@ -21,7 +21,7 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
     public DelegateNeighborhoodSearchInitialSolutionGenerator( // Creates a delegate-backed generator.
         Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> factory) // Receive the factory through the Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> contract.
     { // Establish the initial state of DelegateNeighborhoodSearchInitialSolutionGenerator.
-        _factory = factory ?? throw new ArgumentNullException(nameof(factory));
+        _factory = factory ?? throw new ArgumentNullException(nameof(factory)); // Set the factory for later work on this path.
     } // Complete DelegateNeighborhoodSearchInitialSolutionGenerator construction after its initialization steps.
 
     /// <inheritdoc />
@@ -82,7 +82,7 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
     /// <summary>Creates a delegate-backed perturbation.</summary>
     public DelegateSolutionPerturbation(SolutionPerturbationDelegate<TSolution> perturbation) // Creates a delegate-backed perturbation.
     { // Establish the initial state of DelegateSolutionPerturbation.
-        _perturbation = perturbation ?? throw new ArgumentNullException(nameof(perturbation));
+        _perturbation = perturbation ?? throw new ArgumentNullException(nameof(perturbation)); // Set the perturbation for later work on this path.
     } // Complete DelegateSolutionPerturbation construction after its initialization steps.
 
     /// <inheritdoc />
@@ -103,10 +103,10 @@ public readonly struct LocalSearchProcedureResult // Result returned by a reusab
         bool localOptimum, // Receive the local optimum through the bool contract.
         StoppingDecision stoppingDecision) // Receive the stopping decision through the StoppingDecision contract.
     { // Establish the initial state of LocalSearchProcedureResult.
-        Fitness = fitness;
-        AcceptedMoves = acceptedMoves;
-        IsLocalOptimum = localOptimum;
-        StoppingDecision = stoppingDecision;
+        Fitness = fitness; // Set the fitness for later work on this path.
+        AcceptedMoves = acceptedMoves; // Set the accepted moves for later work on this path.
+        IsLocalOptimum = localOptimum; // Set the is local optimum for later work on this path.
+        StoppingDecision = stoppingDecision; // Set the stopping decision for later work on this path.
     } // Complete LocalSearchProcedureResult construction after its initialization steps.
 
     /// <summary>Objective value of the returned solution.</summary>

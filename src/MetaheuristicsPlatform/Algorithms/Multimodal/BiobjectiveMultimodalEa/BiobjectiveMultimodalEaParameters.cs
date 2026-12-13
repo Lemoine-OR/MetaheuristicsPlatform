@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa namespace.
 
 /// <summary>Defines the settings passed to the Biobjective Multimodal Ea implementation.</summary>
 public sealed class BiobjectiveMultimodalEaParameters : IMetaheuristicParameters

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Constraints;
+namespace MetaheuristicsPlatform.Constraints; // Keep the following types in the MetaheuristicsPlatform.Constraints namespace.
 
 /// <summary>Evaluates the scalar objective of a constrained continuous candidate.</summary>
 /// <param name="solution">Solution passed to the operation.</param>
@@ -64,20 +64,20 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
         ContinuousConstraintEvaluator constraints, // Callback that writes inequality and equality values.
         double equalityTolerance = 1e-6) // Tolerance used to decide equality-constraint feasibility.
     { // Establish the initial state of ContinuousConstrainedOptimizationProblem.
-        ArgumentNullException.ThrowIfNull(searchSpace);
+        ArgumentNullException.ThrowIfNull(searchSpace); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(objective); // Require the delegate that evaluates candidate quality.
-        ArgumentNullException.ThrowIfNull(constraints);
+        ArgumentNullException.ThrowIfNull(constraints); // Apply the ThrowIfNull guard before using the current inputs.
         if (inequalityCount < 0) throw new ArgumentOutOfRangeException(nameof(inequalityCount)); // Reject the invalid input or state before the remaining operation can use it.
         if (equalityCount < 0) throw new ArgumentOutOfRangeException(nameof(equalityCount)); // Reject the invalid input or state before the remaining operation can use it.
         if (inequalityCount + equalityCount == 0) throw new ArgumentException("At least one constraint is required."); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(equalityTolerance) || equalityTolerance < 0.0) throw new ArgumentOutOfRangeException(nameof(equalityTolerance)); // Reject the invalid input or state before the remaining operation can use it.
-        SearchSpace = searchSpace;
-        Sense = sense;
-        InequalityCount = inequalityCount;
-        EqualityCount = equalityCount;
-        EqualityTolerance = equalityTolerance;
+        SearchSpace = searchSpace; // Set the search space for later work on this path.
+        Sense = sense; // Set the sense for later work on this path.
+        InequalityCount = inequalityCount; // Set the inequality count for later work on this path.
+        EqualityCount = equalityCount; // Set the equality count for later work on this path.
+        EqualityTolerance = equalityTolerance; // Set the equality tolerance for later work on this path.
         _objective = objective; // Update the objective value for the current search step.
-        _constraints = constraints;
+        _constraints = constraints; // Set the constraints for later work on this path.
     } // Complete ContinuousConstrainedOptimizationProblem construction after its initialization steps.
 
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
@@ -112,8 +112,8 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
         if (inequalities.Length != InequalityCount || equalities.Length != EqualityCount) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException("Constraint vector dimensions do not match the problem."); // Stop this path and report the exception instead of returning a partial result.
         _constraints(solution, inequalities, equalities);
-        for (int i = 0; i < inequalities.Length; i++) if (!double.IsFinite(inequalities[i])) throw new InvalidOperationException("Inequality evaluation must be finite.");
-        for (int i = 0; i < equalities.Length; i++) if (!double.IsFinite(equalities[i])) throw new InvalidOperationException("Equality evaluation must be finite.");
+        for (int i = 0; i < inequalities.Length; i++) if (!double.IsFinite(inequalities[i])) throw new InvalidOperationException("Inequality evaluation must be finite."); // Process the indexed range using i to select the current entry.
+        for (int i = 0; i < equalities.Length; i++) if (!double.IsFinite(equalities[i])) throw new InvalidOperationException("Equality evaluation must be finite."); // Process the indexed range using i to select the current entry.
     } // Finish this evaluation path before returning control to the caller.
 
     private void RequireDimension(ReadOnlySpan<double> solution)
@@ -132,16 +132,16 @@ public sealed class ConstraintEvaluation // Stores evaluated constraints and the
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstraintEvaluation(double[] inequalities, double[] equalities, double equalityTolerance) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstraintEvaluation.
-        ArgumentNullException.ThrowIfNull(inequalities);
-        ArgumentNullException.ThrowIfNull(equalities);
-        Inequalities = (double[])inequalities.Clone();
-        Equalities = (double[])equalities.Clone();
-        EqualityTolerance = equalityTolerance;
+        ArgumentNullException.ThrowIfNull(inequalities); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(equalities); // Apply the ThrowIfNull guard before using the current inputs.
+        Inequalities = (double[])inequalities.Clone(); // Set the inequalities for later work on this path.
+        Equalities = (double[])equalities.Clone(); // Set the equalities for later work on this path.
+        EqualityTolerance = equalityTolerance; // Set the equality tolerance for later work on this path.
         double total = 0.0; // Initialize the running sum before accumulating contributions.
-        for (int i = 0; i < inequalities.Length; i++) total += Math.Max(0.0, inequalities[i]);
-        for (int i = 0; i < equalities.Length; i++) total += Math.Max(0.0, Math.Abs(equalities[i]) - equalityTolerance);
-        TotalViolation = total;
-        IsFeasible = total <= 0.0;
+        for (int i = 0; i < inequalities.Length; i++) total += Math.Max(0.0, inequalities[i]); // Process the indexed range using i to select the current entry.
+        for (int i = 0; i < equalities.Length; i++) total += Math.Max(0.0, Math.Abs(equalities[i]) - equalityTolerance); // Process the indexed range using i to select the current entry.
+        TotalViolation = total; // Set the total violation for later work on this path.
+        IsFeasible = total <= 0.0; // Set the is feasible for later work on this path.
     } // Complete ConstraintEvaluation construction after its initialization steps.
     /// <summary>The residuals for inequality constraints.</summary>
     public double[] Inequalities { get; } // The residuals for inequality constraints.
@@ -158,8 +158,8 @@ public sealed class ConstraintEvaluation // Stores evaluated constraints and the
     public double[] ViolationVector() // Projects the constraint residuals into their violation components.
     { // Prepare the local state needed to produce the result of ViolationVector.
         double[] values = new double[Inequalities.Length + Equalities.Length]; // Allocate storage for the coordinate values before filling its entries.
-        for (int i = 0; i < Inequalities.Length; i++) values[i] = Math.Max(0.0, Inequalities[i]);
-        for (int i = 0; i < Equalities.Length; i++) values[Inequalities.Length + i] = Math.Max(0.0, Math.Abs(Equalities[i]) - EqualityTolerance);
+        for (int i = 0; i < Inequalities.Length; i++) values[i] = Math.Max(0.0, Inequalities[i]); // Process the indexed range using i to select the current entry.
+        for (int i = 0; i < Equalities.Length; i++) values[Inequalities.Length + i] = Math.Max(0.0, Math.Abs(Equalities[i]) - EqualityTolerance); // Process the indexed range using i to select the current entry.
         return values; // Return the coordinate values to the caller.
     } // End ViolationVector after resolving its result or failure path.
 } // End the scope of the members that make up ConstraintEvaluation.
@@ -174,9 +174,9 @@ public sealed class ConstrainedPoint // Pairs a continuous candidate with its ob
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstrainedPoint(double[] solution, double objective, ConstraintEvaluation constraints) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstrainedPoint.
-        ArgumentNullException.ThrowIfNull(solution);
-        ArgumentNullException.ThrowIfNull(constraints);
-        Solution = (double[])solution.Clone(); Objective = objective; Constraints = constraints;
+        ArgumentNullException.ThrowIfNull(solution); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(constraints); // Apply the ThrowIfNull guard before using the current inputs.
+        Solution = (double[])solution.Clone(); Objective = objective; Constraints = constraints; // Set the solution for later work on this path.
     } // Complete ConstrainedPoint construction after its initialization steps.
     /// <summary>Solution represented by this entry.</summary>
     public double[] Solution { get; } // Solution represented by this entry.
@@ -197,7 +197,7 @@ public sealed class ConstrainedOptimizationResult // Stores the selected point a
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstrainedOptimizationResult(ConstrainedPoint best, int evaluations, int iterations, ulong seed) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstrainedOptimizationResult.
-        ArgumentNullException.ThrowIfNull(best); Best = best; Evaluations = evaluations; Iterations = iterations; Seed = seed;
+        ArgumentNullException.ThrowIfNull(best); Best = best; Evaluations = evaluations; Iterations = iterations; Seed = seed; // Apply the ThrowIfNull guard before using the current inputs.
     } // Complete ConstrainedOptimizationResult construction after its initialization steps.
     /// <summary>Best point recorded for the run.</summary>
     public ConstrainedPoint Best { get; } // Best point recorded for the run.
@@ -250,15 +250,15 @@ internal static class ConstraintToolkit
     public static List<ConstrainedCandidate> Initialize(IContinuousConstrainedOptimizationProblem problem, int size, IRandomSource random, ref int evaluations)
     { // Prepare the state consumed by the first search update.
         List<ConstrainedCandidate> population = new(size);
-        for (int i = 0; i < size; i++) { double[] position = new double[problem.SearchSpace.Dimension]; problem.SearchSpace.Sample(random, position); population.Add(Evaluate(problem, position, ref evaluations)); }
+        for (int i = 0; i < size; i++) { double[] position = new double[problem.SearchSpace.Dimension]; problem.SearchSpace.Sample(random, position); population.Add(Evaluate(problem, position, ref evaluations)); } // Process the indexed range using i to select the current entry.
         return population; // Return the parent population to the caller.
     } // End initialization after setting up the initial search state.
     public static int DebCompare(ConstrainedCandidate left, ConstrainedCandidate right, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of DebCompare.
-        if (left.Constraints.IsFeasible && !right.Constraints.IsFeasible) return -1;
-        if (!left.Constraints.IsFeasible && right.Constraints.IsFeasible) return 1;
+        if (left.Constraints.IsFeasible && !right.Constraints.IsFeasible) return -1; // Require all the stated predicates before taking this branch.
+        if (!left.Constraints.IsFeasible && right.Constraints.IsFeasible) return 1; // Require all the stated predicates before taking this branch.
         if (left.Constraints.IsFeasible) return ObjectiveKey(left.Objective, sense).CompareTo(ObjectiveKey(right.Objective, sense));
-        return left.Constraints.TotalViolation.CompareTo(right.Constraints.TotalViolation);
+        return left.Constraints.TotalViolation.CompareTo(right.Constraints.TotalViolation); // Return the result produced by CompareTo directly to the caller.
     } // End DebCompare after resolving its result or failure path.
     public static ConstrainedCandidate BestByDeb(IReadOnlyList<ConstrainedCandidate> population, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestByDeb.
@@ -275,13 +275,13 @@ internal static class ConstraintToolkit
     public static double[] SbxChild(ReadOnlySpan<double> first, ReadOnlySpan<double> second, IBoundedContinuousSearchSpace space, IRandomSource random, double crossoverProbability, double distributionIndex)
     { // Prepare the local state needed to produce the result of SbxChild.
         double[] child = first.ToArray(); if (random.NextDouble() > crossoverProbability) return child; ReadOnlySpan<double> lower = space.LowerBounds; ReadOnlySpan<double> upper = space.UpperBounds;
-        for (int i=0;i<child.Length;i++) { if (random.NextDouble()>0.5) continue; double u=random.NextDouble(); double beta=u<=0.5?Math.Pow(2.0*u,1.0/(distributionIndex+1.0)):Math.Pow(1.0/(2.0*(1.0-u)),1.0/(distributionIndex+1.0)); child[i]=0.5*((1.0+beta)*first[i]+(1.0-beta)*second[i]); child[i]=Math.Clamp(child[i],lower[i],upper[i]); }
+        for (int i=0;i<child.Length;i++) { if (random.NextDouble()>0.5) continue; double u=random.NextDouble(); double beta=u<=0.5?Math.Pow(2.0*u,1.0/(distributionIndex+1.0)):Math.Pow(1.0/(2.0*(1.0-u)),1.0/(distributionIndex+1.0)); child[i]=0.5*((1.0+beta)*first[i]+(1.0-beta)*second[i]); child[i]=Math.Clamp(child[i],lower[i],upper[i]); } // Process the indexed range using i to select the current entry.
         return child; // Pass the resulting child back to the caller.
     } // End SbxChild after resolving its result or failure path.
     public static void PolynomialMutate(Span<double> position, IBoundedContinuousSearchSpace space, IRandomSource random, double probability, double distributionIndex)
     { // Limit intermediate state for PolynomialMutate to the current operation.
         ReadOnlySpan<double> lower=space.LowerBounds; ReadOnlySpan<double> upper=space.UpperBounds;
-        for(int i=0;i<position.Length;i++){ if(random.NextDouble()>probability) continue; double width=upper[i]-lower[i]; if(width<=0.0) continue; double u=random.NextDouble(); double delta=u<0.5?Math.Pow(2.0*u,1.0/(distributionIndex+1.0))-1.0:1.0-Math.Pow(2.0*(1.0-u),1.0/(distributionIndex+1.0)); position[i]=Math.Clamp(position[i]+delta*width,lower[i],upper[i]); }
+        for(int i=0;i<position.Length;i++){ if(random.NextDouble()>probability) continue; double width=upper[i]-lower[i]; if(width<=0.0) continue; double u=random.NextDouble(); double delta=u<0.5?Math.Pow(2.0*u,1.0/(distributionIndex+1.0))-1.0:1.0-Math.Pow(2.0*(1.0-u),1.0/(distributionIndex+1.0)); position[i]=Math.Clamp(position[i]+delta*width,lower[i],upper[i]); } // Process the indexed range using i to select the current entry.
     } // Return control to the caller after PolynomialMutate completes.
     public static double NextGaussian(IRandomSource random) { double u1=Math.Max(random.NextDouble(),1e-12); double u2=random.NextDouble(); return Math.Sqrt(-2.0*Math.Log(u1))*Math.Cos(2.0*Math.PI*u2); }
     public static double[] GaussianChild(ReadOnlySpan<double> parent, IBoundedContinuousSearchSpace space, IRandomSource random, double sigma)
@@ -291,7 +291,7 @@ internal static class ConstraintToolkit
     public static double[] DifferentialTrial(IReadOnlyList<ConstrainedCandidate> population, int targetIndex, IBoundedContinuousSearchSpace space, IRandomSource random, double differentialWeight, double crossoverProbability)
     { // Prepare the local state needed to produce the result of DifferentialTrial.
         int n=population.Count; int a,b,c; do{a=random.NextInt32(n);}while(a==targetIndex); do{b=random.NextInt32(n);}while(b==targetIndex||b==a); do{c=random.NextInt32(n);}while(c==targetIndex||c==a||c==b); double[] target=population[targetIndex].Position; double[] trial=(double[])target.Clone(); int forced=random.NextInt32(trial.Length); ReadOnlySpan<double> lower=space.LowerBounds; ReadOnlySpan<double> upper=space.UpperBounds;
-        for(int i=0;i<trial.Length;i++){if(i!=forced&&random.NextDouble()>crossoverProbability)continue; trial[i]=population[a].Position[i]+differentialWeight*(population[b].Position[i]-population[c].Position[i]); trial[i]=Math.Clamp(trial[i],lower[i],upper[i]);} return trial;
+        for(int i=0;i<trial.Length;i++){if(i!=forced&&random.NextDouble()>crossoverProbability)continue; trial[i]=population[a].Position[i]+differentialWeight*(population[b].Position[i]-population[c].Position[i]); trial[i]=Math.Clamp(trial[i],lower[i],upper[i]);} return trial; // Process the indexed range using i to select the current entry.
     } // End DifferentialTrial after resolving its result or failure path.
     public static ConstrainedPoint ToPoint(ConstrainedCandidate candidate)=>new(candidate.Position,candidate.Objective,candidate.Constraints);
     public static double ViolationPower(ConstrainedCandidate candidate,double power){double total=0.0;foreach(double v in candidate.Constraints.ViolationVector())total+=Math.Pow(v,power);return total;}

@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Evaluation; // Use shared objective evaluation and result-handling services.
-using MetaheuristicsPlatform.Evaluation.Delegates;
+using MetaheuristicsPlatform.Evaluation.Delegates; // Bring the MetaheuristicsPlatform.Evaluation.Delegates contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -11,36 +11,36 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
     { // Set up the input and exercise the contract under test.
         var pipeline =
             new EvaluationPipeline<int, ValueSolution>( // Construct the value used for pipeline before invoking its consumers.
-                new DelegateSolutionDecoder<int, ValueSolution>(
+                new DelegateSolutionDecoder<int, ValueSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, ValueSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new ValueSolution(candidate)),
-                new DelegateSolutionEvaluator<ValueSolution>(
+                new DelegateSolutionEvaluator<ValueSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, ValueSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
-                new EvaluationCharacteristics(false),
+                new EvaluationCharacteristics(false), // Construct the value consumed as input 3 to EvaluationPipeline<int, ValueSolution>.
                 repair: // Set the repair input explicitly for EvaluationPipeline<int, ValueSolution>.
                     new DelegateSolutionRepair<ValueSolution>(
-                        static (
+                        static ( // Provide the callback that supplies this argument's behavior when invoked.
                             ref ValueSolution solution, // Allow this operation to update the solution representation in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
                                 new ValueSolution(
-                                    solution.Value + 2);
+                                    solution.Value + 2); // Pass the sum of these contributions to ValueSolution.
 
-                            return true;
+                            return true; // Report the affirmative outcome for this path.
                         }),
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, ValueSolution>.
                     new DelegateSolutionImprover<ValueSolution>(
-                        static (
+                        static ( // Provide the callback that supplies this argument's behavior when invoked.
                             ref ValueSolution solution, // Allow this operation to update the solution representation in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
                                 new ValueSolution(
-                                    solution.Value * 3);
+                                    solution.Value * 3); // Use the scaled result as input 1 to ValueSolution.
 
-                            return true;
+                            return true; // Report the affirmative outcome for this path.
                         }),
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, ValueSolution>.
                     ImprovementFeedbackMode.Baldwinian);
@@ -67,15 +67,15 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
             { // Keep the callback's work scoped to the current invocation.
                 solution = // Update the solution representation for the current search step.
                     new ValueSolution(
-                        solution.Value + 1);
+                        solution.Value + 1); // Pass the sum of these contributions to ValueSolution.
 
-                return true;
+                return true; // Report the affirmative outcome for this path.
             };
 
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new DelegateSolutionRepair<ValueSolution>(
-                    repair));
+                    repair)); // Supply repair as input 1 to DelegateSolutionRepair<ValueSolution>.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -83,24 +83,24 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
     { // Set up the input and exercise the contract under test.
         var pipeline =
             new EvaluationPipeline<int, ReferenceSolution>( // Construct the value used for pipeline before invoking its consumers.
-                new DelegateSolutionDecoder<int, ReferenceSolution>(
+                new DelegateSolutionDecoder<int, ReferenceSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, ReferenceSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new ReferenceSolution(candidate)),
-                new DelegateSolutionEvaluator<ReferenceSolution>(
+                new DelegateSolutionEvaluator<ReferenceSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, ReferenceSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
-                new EvaluationCharacteristics(false),
+                new EvaluationCharacteristics(false), // Construct the value consumed as input 3 to EvaluationPipeline<int, ReferenceSolution>.
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, ReferenceSolution>.
                     new DelegateSolutionImprover<ReferenceSolution>(
-                        static (
+                        static ( // Provide the callback that supplies this argument's behavior when invoked.
                             ref ReferenceSolution solution, // Allow this operation to update the solution representation in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
                                 new ReferenceSolution(
-                                    solution.Value + 10);
+                                    solution.Value + 10); // Pass the sum of these contributions to ReferenceSolution.
 
-                            return true;
+                            return true; // Report the affirmative outcome for this path.
                         }),
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, ReferenceSolution>.
                     ImprovementFeedbackMode.Baldwinian);

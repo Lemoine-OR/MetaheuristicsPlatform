@@ -11,13 +11,13 @@ if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether t
         throw "Repository root is required." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $Root =
-        Split-Path <# Separate the requested part of the path for the next file operation. #> `
+    $Root = # Resolve the root for the file operation that follows.
+        Split-Path <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> `
             -Parent `
             $PSScriptRoot
 } # Complete the actions selected by whether the required text is present.
 
-$Root =
+$Root = # Resolve the root for the file operation that follows.
     [System.IO.Path]::GetFullPath(
         $Root)
 
@@ -53,7 +53,7 @@ function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and te
         $sha256.Dispose()
     } # Finish cleanup before control returns to the caller.
 
-    return (
+    return ( # Return the stated value or end the helper on this control path.
         [System.BitConverter]::ToString(
             $hashBytes
         ).Replace(
@@ -68,7 +68,7 @@ function Get-CanonicalTextSha256([string]$Path) { # Keep the work and temporary 
             $Path,
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-    return Get-CanonicalTextSha256FromText `
+    return Get-CanonicalTextSha256FromText <# Return the stated value or end the helper on this control path. #> `
         -Text $text
 } # Return control to the caller after Get-CanonicalTextSha256 completes.
 
@@ -81,15 +81,15 @@ $canonicalCrlfProbe =
 $canonicalCrProbe =
     "alpha`rbeta`r"
 
-$canonicalLfHash =
+$canonicalLfHash = # Retain the canonical lf hash for the later comparison.
     Get-CanonicalTextSha256FromText `
         -Text $canonicalLfProbe
 
-$canonicalCrlfHash =
+$canonicalCrlfHash = # Retain the canonical crlf hash for the later comparison.
     Get-CanonicalTextSha256FromText `
         -Text $canonicalCrlfProbe
 
-$canonicalCrHash =
+$canonicalCrHash = # Retain the canonical cr hash for the later comparison.
     Get-CanonicalTextSha256FromText `
         -Text $canonicalCrProbe
 
@@ -104,7 +104,7 @@ function Read-Json([string]$Path) { # Keep the work and temporary values for Rea
         throw "Required v1 freeze file is missing: '$Path'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
-    return (
+    return ( # Return the stated value or end the helper on this control path.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $Path,
             [System.Text.Encoding]::UTF8) |
@@ -113,22 +113,22 @@ function Read-Json([string]$Path) { # Keep the work and temporary values for Rea
 } # Return control to the caller after Read-Json completes.
 
 $manifestPath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\v1-compatibility-freeze-manifest.json"
 
-$catalogBaselinePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+$catalogBaselinePath = # Resolve the catalog baseline path for the file operation that follows.
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\v1-scientific-catalog-baseline.json"
 
-$apiBaselinePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+$apiBaselinePath = # Resolve the api baseline path for the file operation that follows.
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\v1-public-api-baseline.json"
 
-$currentCatalogPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+$currentCatalogPath = # Resolve the current catalog path for the file operation that follows.
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
@@ -236,7 +236,7 @@ if (@($duplicateCurrentIds).Length -ne 0) { # Check the stated validation precon
     throw "Current scientific catalog contains duplicate stable IDs." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($baseline in $baselineAlgorithms) {
+foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied collection before moving to the next one.
     $matches =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $currentAlgorithms |
@@ -278,10 +278,10 @@ foreach ($baseline in $baselineAlgorithms) {
                 $baselineValue,
                 $currentValue)
         } # Continue only if this validation guard passes.
-    }
-}
+    } # Finish the per-entry work before advancing the enumeration.
+} # Finish the per-entry work before advancing the enumeration.
 
-foreach ($baselineFamily in $baselineFamilies) {
+foreach ($baselineFamily in $baselineFamilies) { # Handle each entry in the supplied collection before moving to the next one.
     $matches =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $currentFamilies |
@@ -304,7 +304,7 @@ foreach ($baselineFamily in $baselineFamilies) {
             "Frozen v1 family name changed for '{0}'." -f
             [string]$baselineFamily.id)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $apiSignatures =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -344,7 +344,7 @@ foreach ($markerText in @(
             "API-STABILITY v1 marker missing: '{0}'." -f
             $markerText)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 if ($readme.IndexOf(
         "## v1.0 stability contract",

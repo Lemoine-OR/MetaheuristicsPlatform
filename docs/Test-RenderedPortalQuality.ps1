@@ -18,8 +18,8 @@ function Read-Utf8Path([string]$Path) { # Keep the work and temporary values for
 } # Return control to the caller after Read-Utf8Path completes.
 
 function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and temporary values for Get-MarkdownApiExample local to this helper.
-    $path = Join-Path $Root $RelativePage
-    $text = Read-Utf8Path $path
+    $path = Join-Path $Root $RelativePage # Resolve the path for the file operation that follows.
+    $text = Read-Utf8Path $path # Retain the text for rendering or validation.
 
     $section = [regex]::Match(
         $text,
@@ -37,12 +37,12 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
         throw "Rendered portal quality: '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    return $code.Groups["code"].Value.Trim()
+    return $code.Groups["code"].Value.Trim() # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Get-MarkdownApiExample completes.
 
 function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and temporary values for Get-DoxygenPageFile local to this helper.
-    $path = Join-Path $Root $RelativePage
-    $text = Read-Utf8Path $path
+    $path = Join-Path $Root $RelativePage # Resolve the path for the file operation that follows.
+    $text = Read-Utf8Path $path # Retain the text for rendering or validation.
 
     $explicit =
         [regex]::Match(
@@ -50,7 +50,7 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
             '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b')
 
     if ($explicit.Success) { # Apply this part of the workflow only when its input or state condition holds.
-        return $explicit.Groups["id"].Value + ".html"
+        return $explicit.Groups["id"].Value + ".html" # Return the stated value or end the helper on this control path.
     } # Return to the common path after the condition-dependent work.
 
     $relative =
@@ -64,7 +64,7 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
         $relative = $relative.Substring(0, $relative.Length - 3)
     } # Return to the common path after the condition-dependent work.
 
-    return 'md_' + $relative.Replace('/', '_2') + '.html'
+    return 'md_' + $relative.Replace('/', '_2') + '.html' # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Get-DoxygenPageFile completes.
 
 $catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
@@ -80,7 +80,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
     $pagePath = # Resolve the documentation page in the configured checkout.
         Join-Path $Site ("algorithms\" + [string]$algorithm.id + ".html") # Resolve the child location relative to the selected base path.
 
-    $html = Read-Utf8Path $pagePath
+    $html = Read-Utf8Path $pagePath # Retain the html for rendering or validation.
 
     if (-not $html.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Check that this source or generated artifact contains the required marker.
         throw "Rendered portal quality: '$($algorithm.id)' is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
@@ -113,7 +113,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
         throw "Rendered portal quality: '$($algorithm.id)' must contain exactly two primary math blocks." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 
-    foreach ($block in $blocks) {
+    foreach ($block in $blocks) { # Handle each entry in the supplied collection before moving to the next one.
         $inner = $block.Groups["math"].Value
 
         if ($inner -match '<(?!/?(?:span|mjx))') { # Check the stated validation precondition.
@@ -121,7 +121,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
         } # Continue only if this validation guard passes.
 
         $checkedFormulaBlocks++
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 
     if ($html.Contains('MetaheuristicFactory.Create&lt;...&gt;')) { # Check that this source or generated artifact contains the required marker.
         throw "Rendered portal quality: '$($algorithm.id)' still exposes the invalid generic API placeholder." # Report the missing marker so the affected input can be identified.
@@ -133,7 +133,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
     $encodedApi =
         [System.Net.WebUtility]::HtmlEncode($canonicalApi)
 
-    $normalizedHtml = $html.Replace("`r`n", "`n")
+    $normalizedHtml = $html.Replace("`r`n", "`n") # Retain the normalized html for rendering or validation.
     $normalizedApi = $encodedApi.Replace("`r`n", "`n")
 
     if (-not $normalizedHtml.Contains("<pre><code>$normalizedApi</code></pre>")) { # Check that this source or generated artifact contains the required marker.
@@ -207,12 +207,12 @@ $componentChecks = @(
 $componentMathBlocks = 0
 $componentProseModels = 0
 
-foreach ($check in $componentChecks) {
+foreach ($check in $componentChecks) { # Handle each entry in the supplied collection before moving to the next one.
     $componentCatalog =
         (Read-Utf8Path (Join-Path $Root $check.catalog)) |
         ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-    $componentHtml =
+    $componentHtml = # Retain the component html for rendering or validation.
         Read-Utf8Path (Join-Path $Site $check.page)
 
     if (-not $componentHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Check that this source or generated artifact contains the required marker.
@@ -260,7 +260,7 @@ foreach ($check in $componentChecks) {
             }
         }
     } # Complete the work for the current catalog entry before moving to the next item.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $thresholdAcceptingPortal =
     Read-Utf8Path (Join-Path $Site "algorithms\threshold-accepting-dueck-scheuer-1990.html")
@@ -289,7 +289,7 @@ foreach ($dueckAlgorithm in @(
         '../components/acceptance-based-trajectory-methods.html')) {
         throw "Rendered portal quality: '$dueckAlgorithm' is missing its acceptance-family link." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $acceptanceDoxygen =
     Join-Path $Site "api\acceptance_based_trajectory_methods.html" # Resolve the child location relative to the selected base path.
@@ -301,7 +301,7 @@ $pathRelinkingCatalog =
     (Read-Utf8Path (Join-Path $Root "docs\path-relinking-strategy-catalog.json")) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$pathRelinkingHtml =
+$pathRelinkingHtml = # Retain the path relinking html for rendering or validation.
     Read-Utf8Path (Join-Path $Site "components\path-relinking-strategies.html")
 
 if (-not $pathRelinkingHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Check that this source or generated artifact contains the required marker.
@@ -388,19 +388,19 @@ $pathRelinkingDoxygen =
 if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical Path Relinking Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
-$apiHtmlFiles =
+$apiHtmlFiles = # Collect the api html files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
-            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
             -Filter "*.html" # Limit the enumerated inputs to files matching this filter.
     ) # Finish collecting the inputs for the next operation.
 
 $mathJaxApiPages = 0
 
-foreach ($apiPage in $apiHtmlFiles) {
-    $apiHtml =
+foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collection before moving to the next one.
+    $apiHtml = # Retain the api html for rendering or validation.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $apiPage.FullName,
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -418,7 +418,7 @@ foreach ($apiPage in $apiHtmlFiles) {
         $observedSources =
             New-Object System.Collections.Generic.List[string]
 
-        foreach ($scriptMatch in $mathJaxScriptMatches) {
+        foreach ($scriptMatch in $mathJaxScriptMatches) { # Handle each entry in the supplied collection before moving to the next one.
             $src =
                 [System.Net.WebUtility]::HtmlDecode(
                     $scriptMatch.Groups["src"].Value)
@@ -436,7 +436,7 @@ foreach ($apiPage in $apiHtmlFiles) {
                 $validPinnedScript = $true
                 break
             } # Return to the common path after the condition-dependent work.
-        }
+        } # Finish the per-entry work before advancing the enumeration.
 
         if (-not $validPinnedScript) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -445,7 +445,7 @@ foreach ($apiPage in $apiHtmlFiles) {
                 ($observedSources -join ', '))
         } # Continue only if this validation guard passes.
     } # Complete the actions selected by the number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 if ($mathJaxApiPages -eq 0) { # Check the stated validation precondition.
     throw "Rendered portal quality: no MathJax-enabled Doxygen pages were found." # Stop before proceeding with invalid or incomplete inputs.

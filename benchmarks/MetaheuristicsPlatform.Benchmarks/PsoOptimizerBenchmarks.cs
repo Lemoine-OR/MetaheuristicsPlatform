@@ -16,10 +16,10 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
     private ContinuousOptimizationProblem _problem = null!;
     private ParticleSwarmOptimizer _optimizer = null!;
 
-    [Params(32, 128)]
+    [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; }
 
-    [Params(40, 256)]
+    [Params(40, 256)] // Measure separate cases for the supplied parameter values.
     public int SwarmSize { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
@@ -36,7 +36,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0;
+                    for (int i = 0; // Process the indexed range using i to select the current entry.
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
@@ -49,7 +49,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                 },
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
-        _optimizer =
+        _optimizer = // Set the optimizer for later work on this path.
             new ParticleSwarmOptimizer();
     } // Leave the timed benchmark with its prepared inputs.
 
@@ -89,7 +89,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
             _problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            new MaxIterationsStoppingCriterion(50),
+            new MaxIterationsStoppingCriterion(50), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = 123UL, // Fix the random stream for repeatable execution of this fixture.

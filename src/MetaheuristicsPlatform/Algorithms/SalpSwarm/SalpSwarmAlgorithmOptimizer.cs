@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.SalpSwarm;
+namespace MetaheuristicsPlatform.Algorithms.SalpSwarm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SalpSwarm namespace.
 
 /// <summary>Implements Salp Swarm Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with food-directed leaders and chain-following salps</remarks>
@@ -16,7 +16,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.SalpSwarmAlgorithm,
+            Id = MetaheuristicAlgorithmIds.SalpSwarmAlgorithm, // Set the id for later work on this path.
             Name = "Salp Swarm Algorithm", // Set the constructed object's name before using it.
             Acronym = "SSA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -71,7 +71,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
         double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
 
         var context = new OptimizationContext<double[]>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             problem, // Pass the problem definition to OptimizationContext<double[]>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -81,7 +81,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
 
         var state = new SalpSwarmAlgorithmState(
             0, // Supply this fixed value at argument 1 of SalpSwarmAlgorithmState.
-            SalpSwarmAlgorithmPhase.Initialization,
+            SalpSwarmAlgorithmPhase.Initialization, // Read the initialization value for SalpSwarmAlgorithmState.
             n, // Carry the computed n into SalpSwarmAlgorithmState.
             2.0, // Supply this fixed value at argument 4 of SalpSwarmAlgorithmState.
             null); // Supply this fixed value at argument 5 of SalpSwarmAlgorithmState.
@@ -116,16 +116,16 @@ public sealed class SalpSwarmAlgorithmOptimizer :
             double c1 =
                 2.0 * // Use this value as a factor in the product.
                 Math.Exp( // Use this value as a factor in the product.
-                    -Math.Pow(
-                        4.0 * sourceIteration /
+                    -Math.Pow( // Pass the negated value as input 1 to Exp.
+                        4.0 * sourceIteration / // Use the normalized result as input 1 to Pow.
                         sourceMaximumIterations, // Use this denominator to scale the numerator.
                         2.0)); // Use this fixed numeric input at argument 2 of Pow.
 
             state = new SalpSwarmAlgorithmState( // Update the current algorithm state for the current search step.
-                iteration - 1,
-                SalpSwarmAlgorithmPhase.Search,
+                iteration - 1, // Pass the difference of these values to SalpSwarmAlgorithmState.
+                SalpSwarmAlgorithmPhase.Search, // Read the search value for SalpSwarmAlgorithmState.
                 n, // Carry the computed n into SalpSwarmAlgorithmState.
-                c1,
+                c1, // Supply c1 as input 4 to SalpSwarmAlgorithmState.
                 foodFitness); // Carry the computed food fitness into SalpSwarmAlgorithmState.
 
             int leaderCount = n / 2; // Track the leader count separately from the candidate data.
@@ -148,7 +148,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                             );
 
                         salps[i][d] = // Store this step's value in the selected entry of salps[i].
-                            c3 < 0.5
+                            c3 < 0.5 // Select the next selected buffer entry through the condition below.
                                 ? food[d] + displacement // Use this value when the preceding condition holds.
                                 : food[d] - displacement; // Use this alternative when the preceding condition fails.
                     } // Finish the current indexed update before advancing d.
@@ -175,7 +175,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                 objectives[i] = context.Evaluate(salps[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
                 RequireFinite(objectives[i]);
 
-                if (problem.Sense.IsBetter(objectives[i], foodFitness))
+                if (problem.Sense.IsBetter(objectives[i], foodFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     foodFitness = objectives[i]; // Refresh the food fitness from the selected indexed value.
                     Array.Copy(salps[i], food, dimension);
@@ -188,9 +188,9 @@ public sealed class SalpSwarmAlgorithmOptimizer :
 
             state = new SalpSwarmAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                SalpSwarmAlgorithmPhase.CompletedIteration,
+                SalpSwarmAlgorithmPhase.CompletedIteration, // Read the completed iteration value for SalpSwarmAlgorithmState.
                 n, // Carry the computed n into SalpSwarmAlgorithmState.
-                c1,
+                c1, // Supply c1 as input 4 to SalpSwarmAlgorithmState.
                 foodFitness); // Carry the computed food fitness into SalpSwarmAlgorithmState.
 
             context.CompleteIteration(state.FoodFitness, state);
@@ -202,15 +202,15 @@ public sealed class SalpSwarmAlgorithmOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumSalpSwarmIterations",
-                "The configured SSA iteration limit was reached."),
+                "MaximumSalpSwarmIterations", // Supply the literal text used by Stop on this path.
+                "The configured SSA iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] population = new double[count][]; // Allocate storage for the parent population before filling its entries.
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < count; i++) // Process the indexed range using i to select the current entry.
             population[i] = new double[dimension]; // Write the indexed entry from the parent population into its indexed slot.
         return population; // Return the parent population to the caller.
     } // Finish construction before returning the requested component or value.
@@ -218,9 +218,9 @@ public sealed class SalpSwarmAlgorithmOptimizer :
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        for (int i = 1; i < values.Length; i++)
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (sense.IsBetter(values[i], values[best]))
+            if (sense.IsBetter(values[i], values[best])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 best = i; // Update the best solution retained so far for the current search step.
         } // Finish the current indexed update before advancing i.
         return best; // Return the best solution retained so far to the caller.

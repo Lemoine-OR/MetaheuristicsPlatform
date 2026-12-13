@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Evaluation.Instrumentation;
+using MetaheuristicsPlatform.Evaluation.Instrumentation; // Bring the MetaheuristicsPlatform.Evaluation.Instrumentation contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
-namespace MetaheuristicsPlatform.Evaluation.Caching;
+namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Caching namespace.
 
 /// <summary>
 /// Complete-outcome caching decorator for an evaluation pipeline.
@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 /// <typeparam name="TKey">Non-null identity used to compare candidates for reuse.</typeparam>
 public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     IEvaluationPipeline<TCandidate, TSolution>
-    where TKey : notnull
+    where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for CachedEvaluationPipeline within this type.
     private readonly IEvaluationPipeline<TCandidate, TSolution> _inner;
     private readonly IEvaluationCacheKeySelector<TCandidate, TKey> _keySelector;
@@ -42,31 +42,31 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         IEvaluationSnapshotCloner<TCandidate>? candidateCloner = null, // Cloner required when Lamarckian feedback updates the candidate.
         IEvaluationPipelineMetricsSink? metricsSink = null) // Optional observer of cache hits and misses.
     { // Establish the initial state of CachedEvaluationPipeline.
-        _inner =
-            inner ??
+        _inner = // Set the inner for later work on this path.
+            inner ?? // Compute the next inner from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(inner)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _keySelector =
-            keySelector ??
+        _keySelector = // Set the key selector for later work on this path.
+            keySelector ?? // Compute the next key selector from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(keySelector)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _cache =
-            cache ??
+        _cache = // Set the cache for later work on this path.
+            cache ?? // Compute the next cache from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(cache)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _solutionCloner = // Update the solution snapshot policy for the current search step.
-            solutionCloner ??
+            solutionCloner ?? // Compute the next solution cloner from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(solutionCloner)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        _candidateCloner = candidateCloner;
-        _metricsSink = metricsSink;
+        _candidateCloner = candidateCloner; // Set the candidate cloner for later work on this path.
+        _metricsSink = metricsSink; // Set the metrics sink for later work on this path.
 
         if (inner.FeedbackMode == // Reject the invalid input or state before the remaining operation can use it.
-                ImprovementFeedbackMode.Lamarckian &&
+                ImprovementFeedbackMode.Lamarckian && // Compare the preceding value against this reference.
             candidateCloner is null) // Require this additional condition before taking the guarded path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -105,15 +105,15 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
                 candidate); // Pass the candidate solution to GetKey.
 
         TCandidate inputCandidate =
-            candidate;
+            candidate; // Keep candidate as the initial input candidate for this operation.
 
         EvaluationCacheLookup<
             EvaluationCacheEntry<TCandidate, TSolution>> lookup =
             _cache.GetOrAdd( // Compute lookup from the inputs supplied in the following call.
-                key,
+                key, // Supply key as input 1 to GetOrAdd.
                 _ => // Supply a callback that the enclosing operation invokes with its current input.
                     EvaluateAndSnapshot(
-                        inputCandidate,
+                        inputCandidate, // Supply inputCandidate as input 1 to EvaluateAndSnapshot.
                         cancellationToken)); // Supply the caller's cancellation signal to the evaluation operation.
 
         if (lookup.IsHit)
@@ -126,7 +126,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         } // Finish the alternative path before continuing.
 
         EvaluationCacheEntry<TCandidate, TSolution> entry =
-            lookup.Value;
+            lookup.Value; // Read the current value into the local entry.
 
         // Replay feedback using a fresh clone so caller edits cannot mutate the stored candidate.
         if (entry.HasCandidateSnapshot)
@@ -142,11 +142,11 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
                 entry.SolutionSnapshot); // Use entry's solution snapshot as an input to Clone.
 
         return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
-            entry.Fitness,
-            returnedSolution,
-            entry.WasRepaired,
-            entry.WasImproved,
-            entry.FeedbackApplied);
+            entry.Fitness, // Read the fitness value for EvaluationPipelineResult<TSolution>.
+            returnedSolution, // Supply returnedSolution as input 2 to EvaluationPipelineResult<TSolution>.
+            entry.WasRepaired, // Read the was repaired value for EvaluationPipelineResult<TSolution>.
+            entry.WasImproved, // Read the was improved value for EvaluationPipelineResult<TSolution>.
+            entry.FeedbackApplied); // Read the feedback applied value for EvaluationPipelineResult<TSolution>.
     } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>Invokes the configured cache's clear operation.</summary>
@@ -160,9 +160,9 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     { // Keep the evaluation state and temporary results scoped to this call.
         TCandidate workingCandidate =
             FeedbackMode == // Resolve working candidate using the condition that selects the appropriate value.
-                ImprovementFeedbackMode.Lamarckian
+                ImprovementFeedbackMode.Lamarckian // Compare the preceding value against this reference.
                 ? _candidateCloner!.Clone( // Use this value when the preceding condition holds.
-                    inputCandidate)
+                    inputCandidate) // Supply inputCandidate as input 1 to Clone.
                 : inputCandidate; // Use this alternative when the preceding condition fails.
 
         EvaluationPipelineResult<TSolution> result =
@@ -176,21 +176,21 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
 
         bool hasCandidateSnapshot =
             FeedbackMode ==
-            ImprovementFeedbackMode.Lamarckian;
+            ImprovementFeedbackMode.Lamarckian; // Compare the preceding value against this reference.
 
         TCandidate candidateSnapshot =
             hasCandidateSnapshot // Resolve candidate snapshot using the condition that selects the appropriate value.
                 ? _candidateCloner!.Clone( // Use this value when the preceding condition holds.
-                    workingCandidate)
+                    workingCandidate) // Supply workingCandidate as input 1 to Clone.
                 : default!; // Use this alternative when the preceding condition fails.
 
         return new EvaluationCacheEntry<TCandidate, TSolution>( // Package this path's result using EvaluationCacheEntry<TCandidate, TSolution>.
-            result.Fitness,
-            solutionSnapshot,
-            candidateSnapshot,
-            hasCandidateSnapshot,
-            result.WasRepaired,
-            result.WasImproved,
-            result.FeedbackApplied);
+            result.Fitness, // Read the fitness value for EvaluationCacheEntry<TCandidate, TSolution>.
+            solutionSnapshot, // Supply solutionSnapshot as input 2 to EvaluationCacheEntry<TCandidate, TSolution>.
+            candidateSnapshot, // Supply candidateSnapshot as input 3 to EvaluationCacheEntry<TCandidate, TSolution>.
+            hasCandidateSnapshot, // Supply hasCandidateSnapshot as input 4 to EvaluationCacheEntry<TCandidate, TSolution>.
+            result.WasRepaired, // Read the was repaired value for EvaluationCacheEntry<TCandidate, TSolution>.
+            result.WasImproved, // Read the was improved value for EvaluationCacheEntry<TCandidate, TSolution>.
+            result.FeedbackApplied); // Read the feedback applied value for EvaluationCacheEntry<TCandidate, TSolution>.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up CachedEvaluationPipeline.

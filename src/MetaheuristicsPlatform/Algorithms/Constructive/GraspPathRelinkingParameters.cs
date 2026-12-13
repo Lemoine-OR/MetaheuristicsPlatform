@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>Parameters for GRASP with elite-memory path relinking.</summary>
 public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
@@ -89,19 +89,19 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// <returns>The execution options for that phase.</returns>
     public PathRelinkingExecutionOptions CreatePathRelinkingExecutionOptions() => // Projects the settings onto the ordinary path-relinking phase.
         new( // Assemble the target-typed result using the ordered inputs below.
-            PathDirection,
-            PathMoveSelection,
-            PathFraction,
-            PathRelinkingAlpha);
+            PathDirection, // Supply PathDirection as input 1 to the enclosing constructor.
+            PathMoveSelection, // Supply PathMoveSelection as input 2 to the enclosing constructor.
+            PathFraction, // Supply PathFraction as input 3 to the enclosing constructor.
+            PathRelinkingAlpha); // Supply PathRelinkingAlpha as input 4 to the enclosing constructor.
 
     /// <summary>Projects the settings onto the evolutionary path-relinking phase.</summary>
     /// <returns>The execution options for that phase.</returns>
     public PathRelinkingExecutionOptions CreateEvolutionaryPathRelinkingExecutionOptions() => // Projects the settings onto the evolutionary path-relinking phase.
         new( // Assemble the target-typed result using the ordered inputs below.
-            EvolutionaryPathDirection,
-            EvolutionaryPathMoveSelection,
-            EvolutionaryPathFraction,
-            EvolutionaryPathRelinkingAlpha);
+            EvolutionaryPathDirection, // Supply EvolutionaryPathDirection as input 1 to the enclosing constructor.
+            EvolutionaryPathMoveSelection, // Supply EvolutionaryPathMoveSelection as input 2 to the enclosing constructor.
+            EvolutionaryPathFraction, // Supply EvolutionaryPathFraction as input 3 to the enclosing constructor.
+            EvolutionaryPathRelinkingAlpha); // Supply EvolutionaryPathRelinkingAlpha as input 4 to the enclosing constructor.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

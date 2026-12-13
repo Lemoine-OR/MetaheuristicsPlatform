@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Random;
+namespace MetaheuristicsPlatform.Random; // Keep the following types in the MetaheuristicsPlatform.Random namespace.
 
 /// <summary>
 /// High-performance deterministic pseudo-random source consumed by metaheuristics.

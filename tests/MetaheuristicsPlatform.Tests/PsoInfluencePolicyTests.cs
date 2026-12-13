@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -23,14 +23,14 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         policy.ComputeAttraction(
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
-            new Xoshiro256StarStarRandomSource(123UL),
-            first);
+            new Xoshiro256StarStarRandomSource(123UL), // Construct the value consumed as input 3 to ComputeAttraction.
+            first); // Supply first as input 4 to ComputeAttraction.
 
         policy.ComputeAttraction(
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
-            new Xoshiro256StarStarRandomSource(123UL),
-            second);
+            new Xoshiro256StarStarRandomSource(123UL), // Construct the value consumed as input 3 to ComputeAttraction.
+            second); // Supply second as input 4 to ComputeAttraction.
 
         Assert.Equal(first, second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
@@ -60,19 +60,19 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
-                new PsoTopologyContext(
+                new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     3, // Supply this fixed value at argument 1 of PsoTopologyContext.
                     0, // Supply this fixed value at argument 2 of PsoTopologyContext.
-                    OptimizationSense.Minimize),
-                new Xoshiro256StarStarRandomSource(1UL));
+                    OptimizationSense.Minimize), // Read the minimize value for PsoTopologyContext.
+                new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 positions, // Pass the particle coordinates to PsoSocialContext.
                 personalBest, // Pass the particle's historical best state to PsoSocialContext.
                 fitness, // Pass the fitness data to PsoSocialContext.
-                graph,
-                OptimizationSense.Minimize);
+                graph, // Supply graph as input 4 to PsoSocialContext.
+                OptimizationSense.Minimize); // Read the minimize value for PsoSocialContext.
 
         var fips =
             new FullyInformedInfluencePolicy( // Construct the value used for fips before invoking its consumers.
@@ -83,8 +83,8 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         fips.ComputeAttraction(
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
-            new ConstantHalfRandomSource(),
-            attraction);
+            new ConstantHalfRandomSource(), // Construct the value consumed as input 3 to ComputeAttraction.
+            attraction); // Supply attraction as input 4 to ComputeAttraction.
 
         // 4.1 / 3 * 0.5 * (1 + 2 + 3) = 4.1
         Assert.Equal(4.1, attraction[0], 12); // Compare the observed result with the fixture's expectation.
@@ -120,19 +120,19 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
         NeighborhoodGraph graph =
             ring.CreateGraph( // Compute graph from the inputs supplied in the following call.
-                new PsoTopologyContext(
+                new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     5, // Supply this fixed value at argument 1 of PsoTopologyContext.
                     0, // Supply this fixed value at argument 2 of PsoTopologyContext.
-                    OptimizationSense.Minimize),
-                new Xoshiro256StarStarRandomSource(1UL));
+                    OptimizationSense.Minimize), // Read the minimize value for PsoTopologyContext.
+                new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 positions, // Pass the particle coordinates to PsoSocialContext.
                 personalBest, // Pass the particle's historical best state to PsoSocialContext.
                 fitness, // Pass the fitness data to PsoSocialContext.
-                graph,
-                OptimizationSense.Minimize);
+                graph, // Supply graph as input 4 to PsoSocialContext.
+                OptimizationSense.Minimize); // Read the minimize value for PsoSocialContext.
 
         var fips =
             new FullyInformedInfluencePolicy(3.0); // Construct the value used for fips before invoking its consumers.
@@ -142,8 +142,8 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         fips.ComputeAttraction(
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
-            new ConstantHalfRandomSource(),
-            attraction);
+            new ConstantHalfRandomSource(), // Construct the value consumed as input 3 to ComputeAttraction.
+            attraction); // Supply attraction as input 4 to ComputeAttraction.
 
         // Particle 0 informers are 0,1,4 only.
         // coefficient = 3/3 = 1; random=.5; deltas 1,2,5 => 4.
@@ -162,7 +162,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         var weighted =
             new WeightedFullyInformedInfluencePolicy( // Construct the value used for weighted before invoking its consumers.
                 4.1, // Supply this fixed value at argument 1 of WeightedFullyInformedInfluencePolicy.
-                EqualInformerWeightProvider.Instance);
+                EqualInformerWeightProvider.Instance); // Read the instance value for WeightedFullyInformedInfluencePolicy.
 
         double[] first = new double[2];
         double[] second = new double[2];
@@ -170,14 +170,14 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         fips.ComputeAttraction(
             1, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
-            new Xoshiro256StarStarRandomSource(99UL),
-            first);
+            new Xoshiro256StarStarRandomSource(99UL), // Construct the value consumed as input 3 to ComputeAttraction.
+            first); // Supply first as input 4 to ComputeAttraction.
 
         weighted.ComputeAttraction(
             1, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
-            new Xoshiro256StarStarRandomSource(99UL),
-            second);
+            new Xoshiro256StarStarRandomSource(99UL), // Construct the value consumed as input 3 to ComputeAttraction.
+            second); // Supply second as input 4 to ComputeAttraction.
 
         Assert.Equal(first, second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
@@ -211,18 +211,18 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
-                new PsoTopologyContext(
+                new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     3, // Supply this fixed value at argument 1 of PsoTopologyContext.
                     0, // Supply this fixed value at argument 2 of PsoTopologyContext.
-                    OptimizationSense.Minimize),
-                new Xoshiro256StarStarRandomSource(1UL));
+                    OptimizationSense.Minimize), // Read the minimize value for PsoTopologyContext.
+                new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         return new PsoSocialContext( // Package this path's result using PsoSocialContext.
             positions, // Pass the particle coordinates to PsoSocialContext.
             personalBest, // Pass the particle's historical best state to PsoSocialContext.
             fitness, // Pass the fitness data to PsoSocialContext.
-            graph,
-            OptimizationSense.Minimize);
+            graph, // Supply graph as input 4 to PsoSocialContext.
+            OptimizationSense.Minimize); // Read the minimize value for PsoSocialContext.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
     private sealed class ConstantHalfRandomSource : IRandomSource
@@ -248,7 +248,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
             } // Continue into the operation only when the guard permits it.
 
-            return inclusiveMin +
+            return inclusiveMin + // Return the computed value without retaining local intermediate state.
                 ((exclusiveMax - inclusiveMin) / 2); // Include this value in the accumulated sum.
         } // End NextInt32 after resolving its result or failure path.
 

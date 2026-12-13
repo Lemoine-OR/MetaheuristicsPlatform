@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso namespace.
 
 /// <summary>Defines the settings passed to the Locally Informed Pso implementation.</summary>
 public sealed class LocallyInformedPsoParameters : IMetaheuristicParameters

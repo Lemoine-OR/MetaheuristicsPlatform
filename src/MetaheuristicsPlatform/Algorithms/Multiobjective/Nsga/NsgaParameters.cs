@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga namespace.
 /// <summary>Defines the settings passed to the Nsga implementation.</summary>
 public sealed class NsgaParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for NsgaParameters within this type.

@@ -13,10 +13,10 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
 { // Keep scenario setup and checks for JadeBenchmarks together.
     private ContinuousOptimizationProblem _problem = null!;
 
-    [Params(64, 256)]
+    [Params(64, 256)] // Measure separate cases for the supplied parameter values.
     public int PopulationSize { get; set; }
 
-    [Params(32, 128)]
+    [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
@@ -33,7 +33,7 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0;
+                    for (int i = 0; // Process the indexed range using i to select the current entry.
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
@@ -62,10 +62,10 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
     private double Run(bool useArchive)
     { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result =
-            new JadeOptimizer()
+            new JadeOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
-                    new JadeParameters
+                    new JadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
                             PopulationSize,
@@ -73,7 +73,7 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
                             useArchive
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxIterationsStoppingCriterion(30),
+                    new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.

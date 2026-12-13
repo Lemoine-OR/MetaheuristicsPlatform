@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Evaluation; // Use shared objective evaluation and result-handling services.
-using MetaheuristicsPlatform.Evaluation.Delegates;
+using MetaheuristicsPlatform.Evaluation.Delegates; // Bring the MetaheuristicsPlatform.Evaluation.Delegates contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -11,27 +11,27 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
-                new DelegateSolutionDecoder<int, MutableSolution>(
+                new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(candidate)),
-                new DelegateSolutionEvaluator<MutableSolution>(
+                new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
-                new EvaluationCharacteristics(
+                new EvaluationCharacteristics( // Construct the value consumed as input 3 to EvaluationPipeline<int, MutableSolution>.
                     false, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
-                    EvaluationCostHint.Light,
-                    EvaluationVariabilityHint.Uniform),
+                    EvaluationCostHint.Light, // Read the light value for EvaluationCharacteristics.
+                    EvaluationVariabilityHint.Uniform), // Read the uniform value for EvaluationCharacteristics.
                 repair: // Set the repair input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionRepair<MutableSolution>(
                         static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
                             if (solution.Value >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
                             { // Resolve this case immediately instead of running the rest of the operation.
-                                return false;
+                                return false; // Report the negative outcome for this path.
                             } // Continue into the remaining work only when this early-return condition does not hold.
 
                             solution.Value = 0; // Update the value on the existing instance.
-                            return true;
+                            return true; // Report the affirmative outcome for this path.
                         }));
 
         int candidate = -5;
@@ -94,16 +94,16 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new EvaluationPipeline<int, MutableSolution>(
-                    new DelegateSolutionDecoder<int, MutableSolution>(
+                    new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                         static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                             new MutableSolution(candidate)),
-                    new DelegateSolutionEvaluator<MutableSolution>(
+                    new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                         static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                             solution.Value),
-                    new EvaluationCharacteristics(false),
+                    new EvaluationCharacteristics(false), // Construct the value consumed as input 3 to EvaluationPipeline<int, MutableSolution>.
                     improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                         new DelegateSolutionImprover<MutableSolution>(
-                            static (_, _) => false),
+                            static (_, _) => false), // Provide the callback that supplies this argument's behavior when invoked.
                     feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
                         ImprovementFeedbackMode.Lamarckian));
     } // End the scenario after all assertions have been evaluated.
@@ -112,30 +112,30 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
         CreateImprovingPipeline(
             ImprovementFeedbackMode mode) => // Receive the mode through the ImprovementFeedbackMode contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            new DelegateSolutionDecoder<int, MutableSolution>(
+            new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to the enclosing constructor.
                 static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     new MutableSolution(candidate)),
-            new DelegateSolutionEvaluator<MutableSolution>(
+            new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to the enclosing constructor.
                 static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     solution.Value),
-            new EvaluationCharacteristics(
+            new EvaluationCharacteristics( // Construct the value consumed as input 3 to the enclosing constructor.
                 true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
-                EvaluationCostHint.Medium,
-                EvaluationVariabilityHint.Uniform),
+                EvaluationCostHint.Medium, // Read the medium value for EvaluationCharacteristics.
+                EvaluationVariabilityHint.Uniform), // Read the uniform value for EvaluationCharacteristics.
             improver: // Set the improver input explicitly for the target-typed constructor.
                 new DelegateSolutionImprover<MutableSolution>(
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     { // Keep the callback's work scoped to the current invocation.
-                        solution.Value /= 2;
-                        return true;
+                        solution.Value /= 2; // Normalize the value by this divisor.
+                        return true; // Report the affirmative outcome for this path.
                     }),
             feedbackMode: // Set the feedback mode input explicitly for the target-typed constructor.
                 mode,
             feedback: // Set the feedback input explicitly for the target-typed constructor.
                 mode ==
-                    ImprovementFeedbackMode.Lamarckian
+                    ImprovementFeedbackMode.Lamarckian // Compare the preceding value against this reference.
                     ? new DelegateLamarckianFeedback<int, MutableSolution>( // Use this value when the preceding condition holds.
-                        static (
+                        static ( // Provide the callback that supplies this argument's behavior when invoked.
                             MutableSolution solution, // Use the solution representation supplied by the caller.
                             ref int candidate, // Allow this operation to update the candidate solution in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
@@ -149,7 +149,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     { // Keep scenario setup and checks for MutableSolution together.
         internal MutableSolution(int value)
         { // Establish the initial state of MutableSolution.
-            Value = value;
+            Value = value; // Set the value for later work on this path.
         } // Complete MutableSolution construction after its initialization steps.
 
         internal int Value { get; set; }

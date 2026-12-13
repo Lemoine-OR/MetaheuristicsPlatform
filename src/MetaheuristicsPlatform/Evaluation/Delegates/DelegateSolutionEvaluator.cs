@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Delegates;
+namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Delegates namespace.
 
 /// <summary>Adapts a caller&apos;s objective function to the evaluation pipeline.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -13,8 +13,8 @@ public sealed class DelegateSolutionEvaluator<TSolution> :
     public DelegateSolutionEvaluator( // Creates an adapter around a caller-supplied callback.
         SolutionEvaluatorDelegate<TSolution> evaluate) // Delegate that supplies the candidate objective.
     { // Establish the initial state of DelegateSolutionEvaluator.
-        _evaluate =
-            evaluate ??
+        _evaluate = // Set the evaluate for later work on this path.
+            evaluate ?? // Compute the next evaluate from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(evaluate)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateSolutionEvaluator construction after its initialization steps.

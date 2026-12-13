@@ -17,7 +17,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.5, 0.9 },
                 probabilityUpdatePeriod: 10, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
-                OptimizationSense.Minimize);
+                OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
         Assert.Equal(1.0 / 3.0, controller.GetProbability(0), 12); // Compare the observed result with the fixture's expectation.
         Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12); // Compare the observed result with the fixture's expectation.
@@ -32,7 +32,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
                 probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
-                OptimizationSense.Minimize);
+                OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
         controller.Observe(0, 10.0);
         controller.Observe(1, 20.0);
@@ -49,7 +49,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
                 probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
-                OptimizationSense.Maximize);
+                OptimizationSense.Maximize); // Read the maximize value for PraisRibeiroReactiveAlphaController.
 
         controller.Observe(0, 20.0);
         controller.Observe(1, 10.0);
@@ -66,7 +66,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
                 probabilityUpdatePeriod: 1, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
-                OptimizationSense.Minimize);
+                OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
         controller.Observe(0, 10.0);
 
@@ -86,7 +86,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
                 probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
-                OptimizationSense.Minimize);
+                OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
         controller.Observe(0, 10.0);
 
@@ -96,7 +96,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             exception.Message.Contains( // Use the value computed by Contains as an input to True.
-                "strictly positive",
+                "strictly positive", // Supply the fixture text expected by Contains.
                 StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
     } // End the scenario after all assertions have been evaluated.
 
@@ -107,14 +107,14 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
                 probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
-                OptimizationSense.Minimize);
+                OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
         controller.Observe(0, 10.0);
         controller.Observe(1, 20.0);
 
         int selected =
             controller.SelectAlphaIndex( // Compute selected from the inputs supplied in the following call.
-                new FixedDoubleRandomSource(0.80));
+                new FixedDoubleRandomSource(0.80)); // Construct the value consumed as input 1 to SelectAlphaIndex.
 
         Assert.Equal(1, selected); // Compare the observed result with the fixture's expectation.
         Assert.Equal(0.9, controller.GetAlpha(selected), 12); // Compare the observed result with the fixture's expectation.
@@ -153,20 +153,20 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ReactiveGraspOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new PositiveFixedConstructionProcedure(),
-                new NoOpLocalSearchProcedure());
+                new PositiveFixedConstructionProcedure(), // Construct the value consumed as input 1 to ReactiveGraspOptimizer<int>.
+                new NoOpLocalSearchProcedure()); // Construct the value consumed as input 2 to ReactiveGraspOptimizer<int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new PositiveMinimizationProblem(),
-                new ReactiveGraspParameters
+                new PositiveMinimizationProblem(), // Construct the value consumed as input 1 to Optimize.
+                new ReactiveGraspParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 20, // Bound the number of search updates this fixture can run.
                     AlphaValues = new[] { 0.2 }, // Set the constructed object's alpha values before using it.
                     ProbabilityUpdatePeriod = 1 // Set the constructed object's probability update period before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxIterationsStoppingCriterion(3),
+                new MaxIterationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal("MaxIterations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
@@ -178,19 +178,19 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GraspOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new PositiveFixedConstructionProcedure(),
-                new NoOpLocalSearchProcedure());
+                new PositiveFixedConstructionProcedure(), // Construct the value consumed as input 1 to GraspOptimizer<int>.
+                new NoOpLocalSearchProcedure()); // Construct the value consumed as input 2 to GraspOptimizer<int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new PositiveMinimizationProblem(),
-                new GraspParameters
+                new PositiveMinimizationProblem(), // Construct the value consumed as input 1 to Optimize.
+                new GraspParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 20, // Bound the number of search updates this fixture can run.
                     Alpha = 0.2 // Set the constructed object's alpha before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxIterationsStoppingCriterion(2),
+                new MaxIterationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal("MaxIterations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
@@ -216,8 +216,8 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ReactiveGraspOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new PositiveFixedConstructionProcedure(),
-                new NoOpLocalSearchProcedure());
+                new PositiveFixedConstructionProcedure(), // Construct the value consumed as input 1 to ReactiveGraspOptimizer<int>.
+                new NoOpLocalSearchProcedure()); // Construct the value consumed as input 2 to ReactiveGraspOptimizer<int>.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -281,7 +281,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
 
         public FixedDoubleRandomSource(double value)
         { // Establish the initial state of FixedDoubleRandomSource.
-            _value = value;
+            _value = value; // Set the value for later work on this path.
         } // Complete FixedDoubleRandomSource construction after its initialization steps.
 
         public ulong Seed => 1UL;

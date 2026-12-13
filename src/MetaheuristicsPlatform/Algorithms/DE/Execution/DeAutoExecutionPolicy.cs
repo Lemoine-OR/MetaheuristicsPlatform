@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
+namespace MetaheuristicsPlatform.Algorithms.DE.Execution; // Keep the following types in the MetaheuristicsPlatform.Algorithms.DE.Execution namespace.
 
 /// <summary>
 /// Calibrated shape-aware Auto policy for Differential Evolution variation.
@@ -25,11 +25,11 @@ public static class DeAutoExecutionPolicy
         int dimension, // The number of coordinates in each candidate.
         int processorCount) // The processor count considered by the scheduling heuristic.
     { // Prepare the local state needed to produce the result of ShouldParallelize.
-        if (populationSize <= 1 ||
+        if (populationSize <= 1 || // Take this branch when any of the stated alternatives holds.
             dimension <= 0 ||
             processorCount <= 1)
         { // Apply the case selected by the size of the inputs or current state.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Finish processing the size-dependent case.
 
         int minimumPopulation =
@@ -48,7 +48,7 @@ public static class DeAutoExecutionPolicy
             dimension; // Use the number of decision coordinates in the multiplicative term.
 
         return
-            populationSize >= minimumPopulation &&
+            populationSize >= minimumPopulation && // Compute the value returned to the caller at this exit point.
             work >= minimumWork;
     } // End ShouldParallelize after resolving its result or failure path.
 

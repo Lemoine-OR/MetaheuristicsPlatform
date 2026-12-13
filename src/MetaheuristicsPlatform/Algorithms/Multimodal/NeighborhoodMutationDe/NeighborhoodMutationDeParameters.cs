@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe namespace.
 
 /// <summary>Defines the settings passed to the Neighborhood Mutation De implementation.</summary>
 public sealed class NeighborhoodMutationDeParameters : IMetaheuristicParameters

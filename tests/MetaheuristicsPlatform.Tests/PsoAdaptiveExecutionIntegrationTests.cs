@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm famil
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
-using EvaluationParallelMode = MetaheuristicsPlatform.Execution.EvaluationExecutionMode;
+using EvaluationParallelMode = MetaheuristicsPlatform.Execution.EvaluationExecutionMode; // Bring the MetaheuristicsPlatform.Execution.EvaluationExecutionMode contracts into scope for this file.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
@@ -50,14 +50,14 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0;
+                    for (int i = 0; // Process the indexed range using i to select the current entry.
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         double x = position[i];
 
                         sum += // Accumulate this contribution in the running sum.
-                            x * x +
+                            x * x + // Compute the next sum from the following expression.
                             10.0 * // Use this value as a factor in the product.
                             (1.0 - // Use this value as a factor in the product.
                              Math.Cos( // Compute the problem definition using the operation and inputs below.
@@ -76,7 +76,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
 
         return new ParticleSwarmOptimizer().Optimize( // Return the result of the operation configured by the following arguments.
             problem, // Supply the objective, search space, and optimization sense for this run.
-            new PsoParameters
+            new PsoParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 80, // Set the constructed object's swarm size before using it.
                 Topology = // Set the constructed object's topology before using it.
@@ -100,7 +100,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
                     } // Finish setting the selected fields before passing the constructed object onward.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            new MaxIterationsStoppingCriterion(10),
+            new MaxIterationsStoppingCriterion(10), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.

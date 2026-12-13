@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.DINS namespace.
 
 /// <summary>Defines the settings passed to the Dins Matheuristic implementation.</summary>
 public sealed class DinsMatheuristicParameters : IMetaheuristicParameters

@@ -27,7 +27,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id =
+            Id = // Set the id for later work on this path.
                 MetaheuristicAlgorithmIds
                     .AdvancedParameterSettingFreeHarmonySearchIteration,
             Name = // Set the constructed object's name before using it.
@@ -85,10 +85,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace =
-            continuousProblem.SearchSpace;
+            continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
         int dimension =
-            searchSpace.Dimension;
+            searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -100,7 +100,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
             searchSpace); // Pass the search-space representation and bounds to ValidateFinitePositiveSpans.
 
         int harmonyMemorySize =
-            parameters.HarmonyMemorySize;
+            parameters.HarmonyMemorySize; // Read the current harmony memory size into the local harmony memory size.
 
         double[][] harmonyMemory =
             new double[harmonyMemorySize][]; // Reserve the ordered storage for harmony memory before its entries are used.
@@ -108,7 +108,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
             new double[harmonyMemorySize]; // Allocate the array that will hold the objective coordinates.
 
-        for (int row = 0;
+        for (int row = 0; // Process the indexed range using row to select the current entry.
              row < harmonyMemorySize; // Keep this pass within the range ending at harmonyMemorySize.
              row++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the row index.
@@ -118,7 +118,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -149,7 +149,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         context.Start(
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-        for (int row = 0;
+        for (int row = 0; // Process the indexed range using row to select the current entry.
              row < harmonyMemorySize; // Keep this pass within the range ending at harmonyMemorySize.
              row++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the row index.
@@ -172,7 +172,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
             if (initializationStop.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    initializationStop,
+                    initializationStop, // Supply initializationStop as input 1 to Complete.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing row.
@@ -180,7 +180,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        for (int improvisation = 1;
+        for (int improvisation = 1; // Process the indexed range using improvisation to select the current entry.
              improvisation <= parameters.MaximumImprovisations; // Keep this pass within the range ending at parameters.MaximumImprovisations.
              improvisation++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the improvisation index.
@@ -188,13 +188,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
 
             double hmcr =
                 parameters.GetHarmonyMemoryConsiderationRate( // Compute hmcr from the inputs supplied in the following call.
-                    improvisation,
+                    improvisation, // Supply improvisation as input 1 to GetHarmonyMemoryConsiderationRate.
                     dimension); // Pass the number of decision coordinates to GetHarmonyMemoryConsiderationRate.
 
             double par =
-                AdvancedParameterSettingFreeHarmonySearchIterationParameters
+                AdvancedParameterSettingFreeHarmonySearchIterationParameters // Use the result of GetPitchAdjustmentRate as the par for subsequent work.
                     .GetPitchAdjustmentRate(
-                        hmcr,
+                        hmcr, // Supply hmcr as input 1 to GetPitchAdjustmentRate.
                         dimension); // Pass the number of decision coordinates to GetPitchAdjustmentRate.
 
             int bestIndex = // Keep the best index available while comparing subsequent candidates.
@@ -222,10 +222,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
                     MemoryWorstFitness: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             ImproviseHarmony(
-                harmonyMemory,
+                harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
                 candidate, // Pass the candidate solution to ImproviseHarmony.
-                hmcr,
-                par,
+                hmcr, // Supply hmcr as input 3 to ImproviseHarmony.
+                par, // Supply par as input 4 to ImproviseHarmony.
                 parameters.PitchAdjustmentBandwidthFractionOfRange, // Use the configured pitch adjustment bandwidth fraction of range for this operation.
                 searchSpace, // Pass the search-space representation and bounds to ImproviseHarmony.
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
@@ -239,7 +239,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
                 candidateObjective); // Pass the proposed candidate objective to RequireFiniteObjective.
 
             worstIndex = // Refresh the worst index before downstream comparisons or updates.
-                FindWorstIndex(
+                FindWorstIndex( // Use the result of FindWorstIndex to refresh the worst index.
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
@@ -248,7 +248,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
                     candidateObjective, // Pass the proposed candidate objective to IsBetter.
                     objectiveValues[worstIndex]); // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
 
-            if (replacedWorst)
+            if (replacedWorst) // Use the replaced worst flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
                 candidate.AsSpan().CopyTo(
                     harmonyMemory[worstIndex]); // Write the copied values into this destination while preserving source order.
@@ -258,12 +258,12 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
             } // Rejoin the enclosing operation after handling this condition.
 
             bestIndex = // Refresh the best index before downstream comparisons or updates.
-                FindBestIndex(
+                FindBestIndex( // Use the result of FindBestIndex to refresh the best index.
                     objectiveValues, // Pass the objective coordinates to FindBestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             worstIndex = // Refresh the worst index before downstream comparisons or updates.
-                FindWorstIndex(
+                FindWorstIndex( // Use the result of FindWorstIndex to refresh the worst index.
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
@@ -299,8 +299,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations",
-                "The configured iteration Advanced PSF-HS improvisation limit was reached."),
+                "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations", // Supply the literal text used by Stop on this path.
+                "The configured iteration Advanced PSF-HS improvisation limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -314,10 +314,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for ImproviseHarmony to the current operation.
         ReadOnlySpan<double> lowerBounds =
-            searchSpace.LowerBounds;
+            searchSpace.LowerBounds; // Read the current lower bounds into the local lower bounds.
 
         ReadOnlySpan<double> upperBounds =
-            searchSpace.UpperBounds;
+            searchSpace.UpperBounds; // Read the current upper bounds into the local upper bounds.
 
         for (int coordinate = 0; // Walk the decision coordinates in representation order.
              coordinate < destination.Length; // Keep this pass within the range ending at destination.Length.
@@ -339,7 +339,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
                         harmonyMemory.Length); // Set the exclusive upper endpoint of the integer draw.
 
                 value = // Refresh the value from the selected indexed value.
-                    harmonyMemory[sourceHarmony][coordinate];
+                    harmonyMemory[sourceHarmony][coordinate]; // Read the selected indexed value into the value.
 
                 if (random.NextDouble() < // Enter this case when the value reaches the lower side of the comparison boundary.
                     par) // Use the par on the right side of the range comparison.
@@ -355,7 +355,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                value =
+                value = // Set the value for later work on this path.
                     lower + // Include the lower bound as an additive contribution.
                     (random.NextDouble() * // Include this value in the accumulated sum.
                      (upper - lower)); // Use this value as a factor in the product.
@@ -379,12 +379,12 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         IBoundedContinuousSearchSpace searchSpace) // Use the bounds and dimension from the supplied continuous representation.
     { // Check the preconditions handled by ValidateFinitePositiveSpans.
         ReadOnlySpan<double> lower =
-            searchSpace.LowerBounds;
+            searchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
         ReadOnlySpan<double> upper =
-            searchSpace.UpperBounds;
+            searchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < lower.Length; // Keep this pass within the range ending at lower.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -408,18 +408,18 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         out double maximum) // Return the maximum through this output parameter.
     { // Resolve the requested value from the available inputs and state.
         ReadOnlySpan<double> lower =
-            searchSpace.LowerBounds;
+            searchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
         ReadOnlySpan<double> upper =
-            searchSpace.UpperBounds;
+            searchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
-        minimum =
+        minimum = // Set the minimum for later work on this path.
             double.PositiveInfinity;
 
-        maximum =
+        maximum = // Set the maximum for later work on this path.
             double.NegativeInfinity;
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < lower.Length; // Keep this pass within the range ending at lower.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -445,7 +445,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
 
-        for (int i = 1;
+        for (int i = 1; // Process the indexed range using i to select the current entry.
              i < objectiveValues.Length; // Keep this pass within the range ending at objectiveValues.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -453,7 +453,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
                 objectiveValues[i], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
                 objectiveValues[bestIndex])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
-                bestIndex = i;
+                bestIndex = i; // Set the best index for later work on this path.
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
@@ -466,7 +466,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int worstIndex = 0; // Record the worst index for later lookup or update.
 
-        for (int i = 1;
+        for (int i = 1; // Process the indexed range using i to select the current entry.
              i < objectiveValues.Length; // Keep this pass within the range ending at objectiveValues.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -474,7 +474,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
                 objectiveValues[worstIndex], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
                 objectiveValues[i])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
-                worstIndex = i;
+                worstIndex = i; // Set the worst index for later work on this path.
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 

@@ -18,8 +18,8 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             new ILocalSearchProcedure<int>[] { first, second });
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(10),
-            new VariableNeighborhoodDescentParameters
+            new QuadraticProblem(10), // Construct the value consumed as input 1 to Optimize.
+            new VariableNeighborhoodDescentParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 MaximumNeighborhoodRestarts = 10 // Set the constructed object's maximum neighborhood restarts before using it.
             }, // Keep the completed fixture settings together as one input.
@@ -50,11 +50,11 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 6)
             }, // Complete the ordered fixture data before the next operation.
-            vnd);
+            vnd); // Supply vnd as input 3 to VariableNeighborhoodSearchOptimizer<int>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(10),
-            new VariableNeighborhoodSearchParameters { MaximumCycles = 1 },
+            new QuadraticProblem(10), // Construct the value consumed as input 1 to Optimize.
+            new VariableNeighborhoodSearchParameters { MaximumCycles = 1 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -72,11 +72,11 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
             Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] { first, second },
-            new TwoBasinLocalSearch());
+            new TwoBasinLocalSearch()); // Construct the value consumed as input 3 to VariableNeighborhoodSearchOptimizer<int>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(10),
-            new VariableNeighborhoodSearchParameters { MaximumCycles = 1 },
+            new QuadraticProblem(10), // Construct the value consumed as input 1 to Optimize.
+            new VariableNeighborhoodSearchParameters { MaximumCycles = 1 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -97,11 +97,11 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 0)
             }, // Complete the ordered fixture data before the next operation.
-            new IdentityLocalSearch());
+            new IdentityLocalSearch()); // Construct the value consumed as input 3 to VariableNeighborhoodSearchOptimizer<int>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(10),
-            new VariableNeighborhoodSearchParameters { MaximumCycles = 2 },
+            new QuadraticProblem(10), // Construct the value consumed as input 1 to Optimize.
+            new VariableNeighborhoodSearchParameters { MaximumCycles = 2 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -138,7 +138,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             new VariableNeighborhoodSearchOptimizer<int>(
                 Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
                 Array.Empty<ISolutionPerturbation<int>>(), // Use the value computed by Empty as an input to VariableNeighborhoodSearchOptimizer<int>.
-                new IdentityLocalSearch()));
+                new IdentityLocalSearch())); // Construct the value consumed as input 3 to VariableNeighborhoodSearchOptimizer<int>.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -177,15 +177,15 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int _) => { })
             }, // Complete the ordered fixture data before the next operation.
-            new IdentityLocalSearch());
+            new IdentityLocalSearch()); // Construct the value consumed as input 3 to VariableNeighborhoodSearchOptimizer<int>.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference => reference.Doi == "10.1016/S0305-0548(97)00031-2");
+            reference => reference.Doi == "10.1016/S0305-0548(97)00031-2"); // Provide the callback that supplies this argument's behavior when invoked.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference => reference.Doi == "10.1016/S0377-2217(00)00100-4");
+            reference => reference.Doi == "10.1016/S0377-2217(00)00100-4"); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
@@ -223,8 +223,8 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
 
         public ConditionalLocalSearch(int from, int to)
         { // Establish the initial state of ConditionalLocalSearch.
-            _from = from;
-            _to = to;
+            _from = from; // Set the from for later work on this path.
+            _to = to; // Set the to for later work on this path.
         } // Complete ConditionalLocalSearch construction after its initialization steps.
 
         public int Calls { get; private set; }
@@ -248,7 +248,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             } // Continue into the remaining work only when this early-return condition does not hold.
 
             double candidateFitness = context.Evaluate(_to); // Compute the proposed fitness once for the operations that follow.
-            if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness))
+            if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness)) // Handle the case rejected by the predicate.
             { // Enter the replacement path only for a better objective under the configured sense.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
@@ -279,7 +279,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
                 currentFitness, // Initialize the constructed value using the current fitness.
                 acceptedMoves: 0, // Set the accepted moves input explicitly for the target-typed constructor.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                StoppingDecision.Continue("LocalOptimum"));
+                StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as argument 4.
     } // End the fixture scope for IdentityLocalSearch.
 
     private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int>

@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the MetaheuristicsPlatform.Algorithms.DE.Execution contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.DE;
+namespace MetaheuristicsPlatform.Algorithms.DE; // Keep the following types in the MetaheuristicsPlatform.Algorithms.DE namespace.
 
 /// <summary>
 /// Fixed-parameter classical Differential Evolution configuration.
@@ -73,7 +73,7 @@ public sealed class DifferentialEvolutionParameters :
 
         int minimum =
             MinimumPopulationSizeFor( // Compute minimum from the inputs supplied in the following call.
-                MutationStrategy);
+                MutationStrategy); // Supply MutationStrategy as input 1 to MinimumPopulationSizeFor.
 
         if (PopulationSize < minimum) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -82,11 +82,11 @@ public sealed class DifferentialEvolutionParameters :
                 $"Mutation strategy {MutationStrategy} requires at least {minimum} individuals.");
         } // Continue into the operation only when the guard permits it.
 
-        ArgumentNullException.ThrowIfNull(
-            VariationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            VariationExecution); // Supply VariationExecution as input 1 to ThrowIfNull.
 
-        ArgumentNullException.ThrowIfNull(
-            EvaluationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
         VariationExecution.Validate();
         EvaluationExecution.Validate();

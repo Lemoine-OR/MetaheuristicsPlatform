@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 49,461 |
-| Test C# | 224 | 30,341 | 23,549 |
-| Benchmark C# | 145 | 10,418 | 9,033 |
+| Library C# | 809 | 66,672 | 56,314 |
+| Test C# | 224 | 30,341 | 25,416 |
+| Benchmark C# | 145 | 10,418 | 9,430 |
 | Tool C# | 2 | 149 | 149 |
-| PowerShell | 196 | 19,470 | 10,484 |
-| **Total** | **1,376** | **127,050** | **92,676**** |
+| PowerShell | 196 | 19,470 | 11,106 |
+| **Total** | **1,376** | **127,050** | **102,415**** |
 
 ### Cross-cutting contracts
 
@@ -105,6 +105,10 @@ This batch adds 9,185 qualifying English inline annotations across 683 files. It
 ### Expression inputs and guarded updates
 
 This batch adds 13,480 qualifying same-line English annotations across 912 C# and PowerShell files. It documents fixture assertions, call inputs, range checks, conditional paths, coordinate arithmetic, and script reads and transformations. Per-insertion Roslyn comparisons allowed safe edits to proceed even in files where a proposed annotation affected the parse. The audit reports 92,676 of 127,050 code lines with a same-line comment and 34,374 remaining.
+
+### Call continuations and script operations
+
+This batch adds 9,739 qualifying same-line English annotations across 1,014 C# and PowerShell files. It covers call arguments, assignment and return paths, generic contracts, sequence transformations, and script output and validation operations. The audit reports 102,415 of 127,050 lines with an inline comment and 24,635 remaining. Proposed insertions that changed the Roslyn parse or PowerShell tokens were excluded.
 
 ## Source equivalence
 

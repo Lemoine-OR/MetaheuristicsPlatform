@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>
 /// Allocation-free cursor over the active Guided Local Search features of one solution.
@@ -18,8 +18,8 @@ public interface IGuidedLocalSearchFeatureModel<
     TSolution,
     TFeature,
     TFeatureEnumerator>
-    where TFeature : notnull
-    where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature>
+    where TFeature : notnull // Require TFeature to satisfy the operations used by this generic implementation.
+    where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature> // Require TFeatureEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IGuidedLocalSearchFeatureModel within this type.
     /// <summary>Returns an allocation-free cursor over the unique active features.</summary>
     TFeatureEnumerator GetEnumerator(in TSolution solution); // Returns an allocation-free cursor over the unique active features.
@@ -38,7 +38,7 @@ public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
     TSolution,
     TMove,
     TFeature>
-    where TFeature : notnull
+    where TFeature : notnull // Require TFeature to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IGuidedLocalSearchPenaltyDeltaEvaluator within this type.
     /// <summary>
     /// Attempts to compute the candidate value of

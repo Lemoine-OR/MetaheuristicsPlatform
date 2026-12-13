@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.HyperHeuristics; // Use the common domain and low-level heuristic abstractions.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic namespace.
 
 /// <summary>Implements Graph-Based Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
@@ -15,12 +15,12 @@ public sealed class GraphBasedHyperHeuristicOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.GraphBasedHyperHeuristic,
+            Id = MetaheuristicAlgorithmIds.GraphBasedHyperHeuristic, // Set the id for later work on this path.
             Name = "Graph-Based Hyper-Heuristic", // Set the constructed object's name before using it.
             Acronym = "GB-HH", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Other |
+                MetaheuristicFamily.Other | // Compute the next families from the following expression.
                 MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
@@ -77,7 +77,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             SequenceEvaluation? chosen = null;
             string? chosenMove = null;
 
-            for (int trial=0; trial<Math.Max(4,count); trial++)
+            for (int trial=0; trial<Math.Max(4,count); trial++) // Process the indexed range using trial to select the current entry.
             { // Process the current item selected by the trial index.
                 int i=random.NextInt32(count);
                 int j;
@@ -88,21 +88,21 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                 SequenceEvaluation candidate=EvaluateHeuristicPermutation(domain,candidatePermutation,random,ref evaluations); // Compute the candidate solution once for the operations that follow.
                 bool tabu=tabuUntil.TryGetValue(move,out int until) && until>iteration;
                 bool aspiration=HyperHeuristicToolkit.Better(candidate.Objective,best.Objective,domain.Sense);
-                if(tabu && !aspiration) continue;
-                if(chosen is null || HyperHeuristicToolkit.Better(candidate.Objective,chosen.Objective,domain.Sense))
+                if(tabu && !aspiration) continue; // Require all the stated predicates before taking this branch.
+                if(chosen is null || HyperHeuristicToolkit.Better(candidate.Objective,chosen.Objective,domain.Sense)) // Take this branch when any of the stated alternatives holds.
                 { chosen=candidate; chosenMove=move; }
             } // Finish the current indexed update before advancing trial.
 
-            if(chosen is null || chosenMove is null) continue;
+            if(chosen is null || chosenMove is null) continue; // Take this branch when any of the stated alternatives holds.
             current=chosen; // Update the incumbent solution for the current search step.
-            permutation=(int[])chosen.Permutation.Clone();
+            permutation=(int[])chosen.Permutation.Clone(); // Set the permutation for later work on this path.
             tabuUntil[chosenMove]=iteration+parameters.TabuTenure; // Store this step's value in the selected entry of tabuUntil.
-            if(HyperHeuristicToolkit.Better(current.Objective,best.Objective,domain.Sense)) best=current;
+            if(HyperHeuristicToolkit.Better(current.Objective,best.Objective,domain.Sense)) best=current; // Use the predicate's outcome to decide whether to enter the guarded work.
             foreach(int index in permutation) trace.Add(domain.Heuristics[index].Id); // Process each index from the supplied sequence.
         } // Finish the current indexed update before advancing iteration.
 
         return new HyperHeuristicOptimizationResult( // Package this path's result using HyperHeuristicOptimizationResult.
-            best.Solution,best.Objective,trace,evaluations,parameters.MaximumIterations,seed);
+            best.Solution,best.Objective,trace,evaluations,parameters.MaximumIterations,seed); // Read the solution value for HyperHeuristicOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static SequenceEvaluation EvaluateHeuristicPermutation(
@@ -121,7 +121,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
     private static void Shuffle(Span<int> values, IRandomSource random)
     { // Limit intermediate state for Shuffle to the current operation.
-        for(int i=values.Length-1;i>0;i--)
+        for(int i=values.Length-1;i>0;i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int j=random.NextInt32(i+1);
             (values[i],values[j])=(values[j],values[i]);
@@ -132,14 +132,14 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     { // Prepare the local state needed to produce the result of MoveKey.
         int low=Math.Min(first,second);
         int high=Math.Max(first,second);
-        return low.ToString(System.Globalization.CultureInfo.InvariantCulture)+":"+high.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return low.ToString(System.Globalization.CultureInfo.InvariantCulture)+":"+high.ToString(System.Globalization.CultureInfo.InvariantCulture); // Return the computed value without retaining local intermediate state.
     } // End MoveKey after resolving its result or failure path.
 
     private sealed class SequenceEvaluation
     { // Keep the implementation and owned state for SequenceEvaluation within this type.
         public SequenceEvaluation(int[] permutation,IHyperHeuristicSolution solution,double objective)
         { // Establish the initial state of SequenceEvaluation.
-            Permutation=permutation; Solution=solution.Clone(); Objective=objective;
+            Permutation=permutation; Solution=solution.Clone(); Objective=objective; // Set the permutation for later work on this path.
         } // Complete SequenceEvaluation construction after its initialization steps.
         public int[] Permutation { get; }
         public IHyperHeuristicSolution Solution { get; }

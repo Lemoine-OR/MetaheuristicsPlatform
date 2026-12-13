@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Standard2007 namespace.
 
 internal sealed record StandardPso2007State(
     int CompletedIterations, // Receive the completed iterations through the int contract.

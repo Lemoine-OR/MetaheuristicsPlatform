@@ -8,10 +8,10 @@ public sealed class PsoTopologyCatalogTests // Group the scenarios that exercise
     public void DefaultCatalog_UsesUniqueIds()
     { // Set up the input and exercise the contract under test.
         IReadOnlyList<IPsoTopology> topologies =
-            PsoTopologyCatalog.CreateDefaults();
+            PsoTopologyCatalog.CreateDefaults(); // Use the result of CreateDefaults as the topologies for subsequent work.
 
         string[] ids = topologies
-            .Select(static topology => topology.Descriptor.Id)
+            .Select(static topology => topology.Descriptor.Id) // Project each input entry to the form consumed by the next stage.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.Equal(ids.Length, ids.Distinct().Count()); // Compare the observed result with the fixture's expectation.

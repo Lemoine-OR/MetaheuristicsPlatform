@@ -36,11 +36,11 @@ public sealed class DeExternalArchive :
                 nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        Capacity = capacity;
-        Dimension = dimension;
+        Capacity = capacity; // Set the capacity for later work on this path.
+        Dimension = dimension; // Set the dimension for later work on this path.
 
         _storage = // Replace the storage with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the storage.
                 checked(
                     capacity * // Use the capacity as a factor in the product.
                     dimension)); // Use the number of decision coordinates in the multiplicative term.
@@ -58,7 +58,7 @@ public sealed class DeExternalArchive :
 
     /// <summary>Removes the vectors retained by the archive.</summary>
     public void Clear() => // Removes the vectors retained by the archive.
-        _count = 0;
+        _count = 0; // Set the count for later work on this path.
 
     /// <summary>Registers a vector with the bounded archive.</summary>
     /// <param name="vector">Coordinates to retain for future mutation.</param>
@@ -111,7 +111,7 @@ public sealed class DeExternalArchive :
                 nameof(index)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        return GetSlotReadOnly(index);
+        return GetSlotReadOnly(index); // Return the result produced by GetSlotReadOnly directly to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>
@@ -183,11 +183,11 @@ public sealed class DeExternalArchive :
 
     private Span<double> GetSlot(int index) =>
         _storage.AsSpan(
-            index * Dimension,
-            Dimension);
+            index * Dimension, // Use the scaled result as input 1 to AsSpan.
+            Dimension); // Supply Dimension as input 2 to AsSpan.
 
     private ReadOnlySpan<double> GetSlotReadOnly(int index) =>
         _storage.AsSpan(
-            index * Dimension,
-            Dimension);
+            index * Dimension, // Use the scaled result as input 1 to AsSpan.
+            Dimension); // Supply Dimension as input 2 to AsSpan.
 } // End the scope of the members that make up DeExternalArchive.

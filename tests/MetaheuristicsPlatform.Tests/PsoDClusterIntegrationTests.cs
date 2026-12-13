@@ -25,7 +25,7 @@ public sealed class PsoDClusterIntegrationTests // Group the scenarios that exer
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0;
+                    for (int i = 0; // Process the indexed range using i to select the current entry.
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
@@ -66,7 +66,7 @@ public sealed class PsoDClusterIntegrationTests // Group the scenarios that exer
                 problem, // Supply the objective, search space, and optimization sense for this run.
                 parameters, // Apply the method-specific configuration selected by the caller.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxIterationsStoppingCriterion(5),
+                new MaxIterationsStoppingCriterion(5), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 42UL // Fix the random stream for repeatable execution of this fixture.

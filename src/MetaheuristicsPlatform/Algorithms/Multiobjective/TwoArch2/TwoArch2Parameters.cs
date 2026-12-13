@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.TwoArch2;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.TwoArch2; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.TwoArch2 namespace.
 /// <summary>Defines the settings passed to the Two Arch2 implementation.</summary>
 public sealed class TwoArch2Parameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for TwoArch2Parameters within this type.

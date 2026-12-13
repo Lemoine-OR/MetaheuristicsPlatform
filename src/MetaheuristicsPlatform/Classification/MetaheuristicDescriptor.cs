@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Classification;
+namespace MetaheuristicsPlatform.Classification; // Keep the following types in the MetaheuristicsPlatform.Classification namespace.
 
 /// <summary>
 /// Multidimensional metadata describing a metaheuristic without imposing an inheritance hierarchy.

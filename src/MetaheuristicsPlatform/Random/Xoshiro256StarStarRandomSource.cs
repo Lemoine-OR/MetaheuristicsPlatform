@@ -1,7 +1,7 @@
-using System.Buffers.Binary;
-using System.Numerics;
+using System.Buffers.Binary; // Bring the System.Buffers.Binary contracts into scope for this file.
+using System.Numerics; // Bring the System.Numerics contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Random;
+namespace MetaheuristicsPlatform.Random; // Keep the following types in the MetaheuristicsPlatform.Random namespace.
 
 /// <summary>
 /// Xoshiro256** pseudo-random number generator by David Blackman and Sebastiano Vigna.
@@ -22,7 +22,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     /// <summary>Initializes the generator from a deterministic 64-bit seed.</summary>
     public Xoshiro256StarStarRandomSource(ulong seed) // Initializes the generator from a deterministic 64-bit seed.
     { // Establish the initial state of Xoshiro256StarStarRandomSource.
-        Seed = seed;
+        Seed = seed; // Set the seed for later work on this path.
 
         ulong splitMixState = seed;
         _s0 = NextSplitMix64(ref splitMixState); // Replace the s0 with the value returned by NextSplitMix64.
@@ -34,7 +34,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
         // four zero outputs here in practice, but keep the invariant explicit.
         if ((_s0 | _s1 | _s2 | _s3) == 0) // Apply the case that requires these values to match.
         { // Keep the work that depends on this condition within the guarded path.
-            _s0 = 0x9E3779B97F4A7C15UL;
+            _s0 = 0x9E3779B97F4A7C15UL; // Set the s0 for later work on this path.
         } // Rejoin the enclosing operation after handling this condition.
     } // Complete Xoshiro256StarStarRandomSource construction after its initialization steps.
 
@@ -132,8 +132,8 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     { // Prepare the local state needed to produce the result of NextSplitMix64.
         state += 0x9E3779B97F4A7C15UL; // Accumulate this contribution in the current algorithm state.
         ulong z = state;
-        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL;
-        z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
+        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL; // Set the z for later work on this path.
+        z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL; // Set the z for later work on this path.
         return z ^ (z >> 31);
     } // End NextSplitMix64 after resolving its result or failure path.
 } // End the scope of the members that make up Xoshiro256StarStarRandomSource.

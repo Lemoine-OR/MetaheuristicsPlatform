@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Spea namespace.
 
 /// <summary>Implements Strength Pareto Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -16,7 +16,7 @@ public sealed class SpeaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.Spea,
+            Id = MetaheuristicAlgorithmIds.Spea, // Set the id for later work on this path.
             Name = "Strength Pareto Evolutionary Algorithm", // Set the constructed object's name before using it.
             Acronym = "SPEA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -83,13 +83,13 @@ public sealed class SpeaOptimizer :
             union.AddRange(archive); // Append the supplied group of entries in one operation.
 
             archive = // Update the donor or solution archive for the current search step.
-                EnvironmentalSelection(
-                    union,
+                EnvironmentalSelection( // Use the result of EnvironmentalSelection to refresh the archive.
+                    union, // Supply union as input 1 to EnvironmentalSelection.
                     parameters.ArchiveSize, // Use the configured archive size for this operation.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             AssignStrengthFitness(
-                union,
+                union, // Supply union as input 1 to AssignStrengthFitness.
                 archive, // Supply the donor or solution archive to the evaluation operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -106,14 +106,14 @@ public sealed class SpeaOptimizer :
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     mating[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
-                            mating,
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
+                            mating, // Supply mating as input 1 to TournamentByFitness.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
                 MoCandidate second =
                     mating[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
-                            mating,
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
+                            mating, // Supply mating as input 1 to TournamentByFitness.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
                 double[] child =
@@ -126,10 +126,10 @@ public sealed class SpeaOptimizer :
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
@@ -137,7 +137,7 @@ public sealed class SpeaOptimizer :
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
@@ -154,7 +154,7 @@ public sealed class SpeaOptimizer :
 
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront( // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
-                finalUnion,
+                finalUnion, // Supply finalUnion as input 1 to ResultFront.
                 problem.ObjectiveSenses), // Use problem's objective senses as an input to ResultFront.
             evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
@@ -173,7 +173,7 @@ public sealed class SpeaOptimizer :
             int dominated = 0;
 
             foreach (MoCandidate candidate in union) // Process each candidate from the supplied sequence.
-                if (!ReferenceEquals(elite, candidate) &&
+                if (!ReferenceEquals(elite, candidate) && // Require all the stated predicates before taking this branch.
                     ParetoDominance.Compare( // Use this value on the left side of the range comparison.
                         elite.Objectives, // Use elite's objectives as an input to Compare.
                         candidate.Objectives, // Use candidate's objectives as an input to Compare.
@@ -204,7 +204,7 @@ public sealed class SpeaOptimizer :
         foreach (MoCandidate elite in archive) // Process each elite from the supplied sequence.
             elite.Fitness = // Update the fitness on the existing instance.
                 strength.TryGetValue( // Look up the requested key and use the success flag before reading its value.
-                    elite,
+                    elite, // Supply elite as input 1 to TryGetValue.
                     out double value) // Receive the value produced by TryGetValue in this scope.
                     ? value // Use this value when the preceding condition holds.
                     : 0.0; // Use this alternative when the preceding condition fails.
@@ -217,16 +217,16 @@ public sealed class SpeaOptimizer :
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<MoCandidate> nondominated =
             MultiobjectiveAdvancedToolkit.Nondominated( // Compute nondominated from the inputs supplied in the following call.
-                union,
+                union, // Supply union as input 1 to Nondominated.
                 senses); // Pass the directions for the objective coordinates to Nondominated.
 
         if (nondominated.Count <= archiveSize) // Enter this case when the value reaches the lower side of the comparison boundary.
-            return nondominated
-                .Select(MultiobjectiveToolkit.Clone)
+            return nondominated // Return the result produced by ToList directly to the caller.
+                .Select(MultiobjectiveToolkit.Clone) // Project each input entry to the form consumed by the next stage.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         return MultiobjectiveAdvancedToolkit.TruncateByClustering( // Return the result of the operation configured by the following arguments.
-            nondominated,
+            nondominated, // Supply nondominated as input 1 to TruncateByClustering.
             archiveSize, // Use the current archive size for TruncateByClustering.
             senses); // Pass the directions for the objective coordinates to TruncateByClustering.
     } // End EnvironmentalSelection after resolving its result or failure path.

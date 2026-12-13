@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Trajectory.Acceptance;
+namespace MetaheuristicsPlatform.Trajectory.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Trajectory.Acceptance namespace.
 
 /// <summary>
 /// Accepts improving moves and, optionally, equal-objective moves.
@@ -13,7 +13,7 @@ public sealed class GreedyAcceptancePolicy :
     public GreedyAcceptancePolicy( // Creates the policy with the supplied configuration.
         bool acceptEqual = false) // Whether objective ties are accepted by the greedy policy.
     { // Establish the initial state of GreedyAcceptancePolicy.
-        AcceptEqual = acceptEqual;
+        AcceptEqual = acceptEqual; // Set the accept equal for later work on this path.
     } // Complete GreedyAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Whether greedy acceptance admits candidates with an equal objective.</summary>

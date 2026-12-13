@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.CrowSearch;
+namespace MetaheuristicsPlatform.Algorithms.CrowSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CrowSearch namespace.
 
 /// <summary>Defines the settings passed to the Crow Search implementation.</summary>
 public sealed class CrowSearchParameters : IMetaheuristicParameters

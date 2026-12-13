@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.CMAES;
+namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CMAES namespace.
 
 /// <summary>Restart regime exposed through the common algorithm state.</summary>
 public enum RestartCmaEsRegime // Restart regime exposed through the common algorithm state.

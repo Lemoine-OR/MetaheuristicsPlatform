@@ -11,7 +11,7 @@ public class MFOScientificBenchmarks // Keep the benchmark operation with the re
 { // Keep scenario setup and checks for MFOScientificBenchmarks together.
     private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new( // Construct the value that holds the problem definition.
-            BoundedContinuousSearchSpace.Uniform(30, -5.0, 5.0),
+            BoundedContinuousSearchSpace.Uniform(30, -5.0, 5.0), // Use the value computed by Uniform as argument 1.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
@@ -25,7 +25,7 @@ public class MFOScientificBenchmarks // Keep the benchmark operation with the re
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(5000),
+            new MaxEvaluationsStoppingCriterion(5000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.

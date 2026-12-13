@@ -36,8 +36,8 @@ public class RestartCmaEsBenchmarks // Keep the benchmark operation with the reu
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(350),
-            new OptimizationOptions { Seed = 123UL }).BestFitness;
+            new MaxEvaluationsStoppingCriterion(350), // Construct the value consumed as input 4 to Optimize.
+            new OptimizationOptions { Seed = 123UL }).BestFitness; // Construct the value consumed as input 5 to Optimize.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double BipopCmaEs() =>
@@ -45,8 +45,8 @@ public class RestartCmaEsBenchmarks // Keep the benchmark operation with the reu
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(350),
-            new OptimizationOptions { Seed = 123UL }).BestFitness;
+            new MaxEvaluationsStoppingCriterion(350), // Construct the value consumed as input 4 to Optimize.
+            new OptimizationOptions { Seed = 123UL }).BestFitness; // Construct the value consumed as input 5 to Optimize.
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.

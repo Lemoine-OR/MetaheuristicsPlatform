@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.BlackHole;
+namespace MetaheuristicsPlatform.Algorithms.BlackHole; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BlackHole namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum BlackHolePhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

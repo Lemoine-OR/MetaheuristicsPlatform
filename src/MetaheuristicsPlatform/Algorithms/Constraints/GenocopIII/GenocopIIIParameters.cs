@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII namespace.
 /// <summary>Defines the settings passed to the Genocop III implementation.</summary>
 public sealed class GenocopIIIParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for GenocopIIIParameters within this type.

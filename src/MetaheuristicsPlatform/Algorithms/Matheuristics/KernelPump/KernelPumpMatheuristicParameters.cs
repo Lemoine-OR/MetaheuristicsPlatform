@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump namespace.
 
 /// <summary>Defines the settings passed to the Kernel Pump Matheuristic implementation.</summary>
 public sealed class KernelPumpMatheuristicParameters : IMetaheuristicParameters

@@ -1,7 +1,7 @@
 using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
 using MetaheuristicsPlatform.Evaluation; // Use shared objective evaluation and result-handling services.
-using MetaheuristicsPlatform.Evaluation.Delegates;
-using MetaheuristicsPlatform.Evaluation.Instrumentation;
+using MetaheuristicsPlatform.Evaluation.Delegates; // Bring the MetaheuristicsPlatform.Evaluation.Delegates contracts into scope for this file.
+using MetaheuristicsPlatform.Evaluation.Instrumentation; // Bring the MetaheuristicsPlatform.Evaluation.Instrumentation contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
@@ -20,25 +20,25 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
                 CostHint: EvaluationCostHint.Trivial, // Set the cost hint input explicitly for EvaluationCharacteristics.
                 VariabilityHint: EvaluationVariabilityHint.Uniform); // Set the variability hint input explicitly for EvaluationCharacteristics.
 
-        _plain =
+        _plain = // Set the plain for later work on this path.
             new EvaluationPipeline<int, Box>(
-                new DelegateSolutionDecoder<int, Box>(
+                new DelegateSolutionDecoder<int, Box>( // Construct the value consumed as input 1 to EvaluationPipeline<int, Box>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new Box(candidate)),
-                new DelegateSolutionEvaluator<Box>(
+                new DelegateSolutionEvaluator<Box>( // Construct the value consumed as input 2 to EvaluationPipeline<int, Box>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value * solution.Value),
-                characteristics);
+                characteristics); // Supply characteristics as input 3 to EvaluationPipeline<int, Box>.
 
-        _instrumented =
+        _instrumented = // Set the instrumented for later work on this path.
             new EvaluationPipeline<int, Box>(
-                new DelegateSolutionDecoder<int, Box>(
+                new DelegateSolutionDecoder<int, Box>( // Construct the value consumed as input 1 to EvaluationPipeline<int, Box>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new Box(candidate)),
-                new DelegateSolutionEvaluator<Box>(
+                new DelegateSolutionEvaluator<Box>( // Construct the value consumed as input 2 to EvaluationPipeline<int, Box>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value * solution.Value),
-                characteristics,
+                characteristics, // Supply characteristics as input 3 to EvaluationPipeline<int, Box>.
                 metricsSink: // Set the metrics sink input explicitly for EvaluationPipeline<int, Box>.
                     new EvaluationPipelineMetrics());
     } // Complete EvaluationPipelineOverheadBenchmarks construction after its initialization steps.
@@ -48,7 +48,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
     { // Enter the measured operation after fixture setup.
         int candidate = 17;
 
-        return _plain
+        return _plain // Expose the resulting fitness to the caller.
             .Evaluate(
                 ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;
@@ -59,7 +59,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
     { // Enter the measured operation after fixture setup.
         int candidate = 17;
 
-        return _instrumented
+        return _instrumented // Expose the resulting fitness to the caller.
             .Evaluate(
                 ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;
@@ -69,7 +69,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
     { // Keep scenario setup and checks for Box together.
         internal Box(int value)
         { // Establish the initial state of Box.
-            Value = value;
+            Value = value; // Set the value for later work on this path.
         } // Complete Box construction after its initialization steps.
 
         internal int Value { get; }

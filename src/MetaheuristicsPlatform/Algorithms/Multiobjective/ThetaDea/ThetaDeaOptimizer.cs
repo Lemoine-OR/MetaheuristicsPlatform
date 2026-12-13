@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
-using MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced contracts into scope for this file.
+using MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea namespace.
 
 /// <summary>Implements Theta-Dominance Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -17,7 +17,7 @@ public sealed class ThetaDeaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.ThetaDea,
+            Id = MetaheuristicAlgorithmIds.ThetaDea, // Set the id for later work on this path.
             Name = "Theta-Dominance Evolutionary Algorithm", // Set the constructed object's name before using it.
             Acronym = "theta-DEA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -76,7 +76,7 @@ public sealed class ThetaDeaOptimizer :
 
             AssignThetaFitness(
                 population, // Supply the parent population to the evaluation operation.
-                references,
+                references, // Supply references as input 2 to AssignThetaFitness.
                 parameters.Theta, // Use the configured theta for this operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -88,13 +88,13 @@ public sealed class ThetaDeaOptimizer :
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
                 MoCandidate second =
                     population[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
@@ -108,10 +108,10 @@ public sealed class ThetaDeaOptimizer :
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
@@ -119,7 +119,7 @@ public sealed class ThetaDeaOptimizer :
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
@@ -130,16 +130,16 @@ public sealed class ThetaDeaOptimizer :
             union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             AssignThetaFitness(
-                union,
-                references,
+                union, // Supply union as input 1 to AssignThetaFitness.
+                references, // Supply references as input 2 to AssignThetaFitness.
                 parameters.Theta, // Use the configured theta for this operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             population = // Update the parent population for the current search step.
-                union
-                    .OrderBy(candidate => candidate.Fitness)
-                    .Take(parameters.PopulationSize)
-                    .Select(MultiobjectiveToolkit.Clone)
+                union // Use the result of ToList to refresh the population.
+                    .OrderBy(candidate => candidate.Fitness) // Apply the stated ordering key to the sequence.
+                    .Take(parameters.PopulationSize) // Restrict the sequence to the requested number of leading entries.
+                    .Select(MultiobjectiveToolkit.Clone) // Project each input entry to the form consumed by the next stage.
                     .ToList(); // Materialize the sequence for stable indexed access or local changes.
         } // Finish the current indexed update before advancing generation.
 
@@ -159,32 +159,32 @@ public sealed class ThetaDeaOptimizer :
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignThetaFitness to the current operation.
         double[][] normalized =
-            candidates
-                .Select(
+            candidates // Use the result of ToArray as the normalized for subsequent work.
+                .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
                         MultiobjectiveAdvancedToolkit.NormalizeObjectives(
                             candidate, // Pass the candidate solution to NormalizeObjectives.
-                            candidates,
+                            candidates, // Supply candidates as input 2 to NormalizeObjectives.
                             senses)) // Pass the directions for the objective coordinates to NormalizeObjectives.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Dictionary<int, List<int>> clusters = new();
         double[] pbi = new double[candidates.Count];
 
-        for (int i = 0; i < candidates.Count; i++)
+        for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             var association =
                 ReferenceDirectionUtilities.Associate( // Compute association from the inputs supplied in the following call.
                     normalized[i], // Pass the selected entry from normalized to Associate.
-                    references);
+                    references); // Supply references as input 2 to Associate.
 
             pbi[i] = // Store this step's value in the selected entry of pbi.
-                MultiobjectiveAdvancedToolkit.Pbi(
+                MultiobjectiveAdvancedToolkit.Pbi( // Use the result of Pbi to refresh the selected buffer entry.
                     normalized[i], // Pass the selected entry from normalized to Pbi.
                     references[association.Reference], // Pass the selected entry from references to Pbi.
-                    theta);
+                    theta); // Supply theta as input 3 to Pbi.
 
-            if (!clusters.TryGetValue(
+            if (!clusters.TryGetValue( // Handle the case rejected by the predicate.
                     association.Reference, // Use association's reference as an input to TryGetValue.
                     out List<int>? indices)) // Receive the indices produced by TryGetValue in this scope.
             { // Keep the work that depends on this condition within the guarded path.
@@ -201,7 +201,7 @@ public sealed class ThetaDeaOptimizer :
 
             foreach (int index in // Process each index from the supplied sequence.
                 cluster.OrderBy(
-                    value => pbi[value]))
+                    value => pbi[value])) // Provide the callback that supplies this argument's behavior when invoked.
             { // Handle the current index from the input sequence.
                 candidates[index].Fitness = // Update the fitness on the existing instance.
                     rank + // Include the rank in the accumulated sum.

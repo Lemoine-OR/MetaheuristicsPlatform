@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea namespace.
 /// <summary>Defines the settings passed to the Vaea implementation.</summary>
 public sealed class VaeaParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for VaeaParameters within this type.

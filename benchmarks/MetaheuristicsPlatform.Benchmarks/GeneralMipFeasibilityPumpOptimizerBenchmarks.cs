@@ -1,7 +1,7 @@
 using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
 using MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Matheuristics;
+using MetaheuristicsPlatform.Matheuristics; // Bring the MetaheuristicsPlatform.Matheuristics contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
@@ -16,8 +16,8 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks // Keep the benchmark 
     { // Enter the measured operation after fixture setup.
         return new GeneralMipFeasibilityPumpOptimizer() // Return the best recorded objective to the caller.
             .Optimize( // Measure or verify the production search with the configured fixture.
-                _domain,
-                new GeneralMipFeasibilityPumpParameters(),
+                _domain, // Supply _domain as input 1 to Optimize.
+                new GeneralMipFeasibilityPumpParameters(), // Construct the value consumed as input 2 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.

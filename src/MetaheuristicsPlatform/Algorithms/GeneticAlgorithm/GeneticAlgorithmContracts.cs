@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm namespace.
 
 /// <summary>
 /// Owned complete solution and its objective value inside one GA population.
@@ -15,8 +15,8 @@ public sealed class GeneticPopulationMember<TSolution>
         TSolution solution, // Solution represented by this entry.
         double objective) // Objective value associated with the solution.
     { // Establish the initial state of GeneticPopulationMember.
-        Solution = solution;
-        Objective = objective;
+        Solution = solution; // Set the solution for later work on this path.
+        Objective = objective; // Set the objective for later work on this path.
     } // Complete GeneticPopulationMember construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
@@ -155,8 +155,8 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
     public DelegateGeneticPopulationInitializer( // Creates an adapter around a caller-supplied callback.
         GeneticPopulationInitializerDelegate<TSolution> initializer) // Component or callback that supplies the initial population.
     { // Establish the initial state of DelegateGeneticPopulationInitializer.
-        _initializer =
-            initializer ??
+        _initializer = // Set the initializer for later work on this path.
+            initializer ?? // Compute the next initializer from the following expression.
             throw new ArgumentNullException(nameof(initializer)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateGeneticPopulationInitializer construction after its initialization steps.
 
@@ -183,8 +183,8 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
     public DelegateGeneticParentSelectionMethod( // Creates an adapter around a caller-supplied callback.
         GeneticParentSelectionDelegate<TSolution> selection) // Callback used to select a parent.
     { // Establish the initial state of DelegateGeneticParentSelectionMethod.
-        _selection =
-            selection ??
+        _selection = // Set the selection for later work on this path.
+            selection ?? // Compute the next selection from the following expression.
             throw new ArgumentNullException(nameof(selection)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateGeneticParentSelectionMethod construction after its initialization steps.
 
@@ -213,8 +213,8 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
     public DelegateGeneticCrossoverMethod( // Creates an adapter around a caller-supplied callback.
         GeneticCrossoverDelegate<TSolution> crossover) // Component or callback that combines parent solutions.
     { // Establish the initial state of DelegateGeneticCrossoverMethod.
-        _crossover =
-            crossover ??
+        _crossover = // Set the crossover for later work on this path.
+            crossover ?? // Compute the next crossover from the following expression.
             throw new ArgumentNullException(nameof(crossover)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateGeneticCrossoverMethod construction after its initialization steps.
 
@@ -230,8 +230,8 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
         _crossover(
-            firstParent,
-            secondParent,
+            firstParent, // Supply firstParent as input 1 to _crossover.
+            secondParent, // Supply secondParent as input 2 to _crossover.
             problem, // Pass the problem definition to _crossover.
             random); // Pass the caller's random stream to _crossover.
 } // End the scope of the members that make up DelegateGeneticCrossoverMethod.
@@ -249,8 +249,8 @@ public sealed class DelegateGeneticMutationMethod<TSolution> :
     public DelegateGeneticMutationMethod( // Creates an adapter around a caller-supplied callback.
         GeneticMutationDelegate<TSolution> mutation) // Component or callback that generates a variation of a solution.
     { // Establish the initial state of DelegateGeneticMutationMethod.
-        _mutation =
-            mutation ??
+        _mutation = // Set the mutation for later work on this path.
+            mutation ?? // Compute the next mutation from the following expression.
             throw new ArgumentNullException(nameof(mutation)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateGeneticMutationMethod construction after its initialization steps.
 

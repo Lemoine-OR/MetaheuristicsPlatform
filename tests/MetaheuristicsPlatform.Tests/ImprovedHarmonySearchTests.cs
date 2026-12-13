@@ -28,7 +28,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1016/j.amc.2006.11.033");
+                "10.1016/j.amc.2006.11.033"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -80,7 +80,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new ImprovedHarmonySearchParameters
+                new ImprovedHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
@@ -115,13 +115,13 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
-                new ImprovedHarmonySearchParameters
+                new ImprovedHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(3),
+                new MaxEvaluationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -146,7 +146,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
                     OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
-                new ImprovedHarmonySearchParameters
+                new ImprovedHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 4, // Set the constructed object's maximum improvisations before using it.
@@ -228,20 +228,20 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
                 MetaheuristicAlgorithmIds.HarmonySearch); // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
-            improved);
+            improved); // Supply improved as input 1 to NotNull.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
-            canonical);
+            canonical); // Supply canonical as input 1 to NotNull.
 
         Assert.NotEqual( // Check that the result differs from the excluded value.
-            improved.Descriptor.Id,
-            canonical.Descriptor.Id);
+            improved.Descriptor.Id, // Read the id value for NotEqual.
+            canonical.Descriptor.Id); // Read the id value for NotEqual.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new ImprovedHarmonySearchParameters
+            new ImprovedHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 8, // Fix the number of retained harmonies in the fixture.
                 MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
@@ -265,7 +265,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
             sense, // Initialize the constructed value using the objective direction.
-            static x => x[0]);
+            static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
@@ -302,6 +302,6 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
-                Name);
+                Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for ImprovedHarmonySearchTests.

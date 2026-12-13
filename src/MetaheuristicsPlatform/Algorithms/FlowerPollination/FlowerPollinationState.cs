@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.FlowerPollination;
+namespace MetaheuristicsPlatform.Algorithms.FlowerPollination; // Keep the following types in the MetaheuristicsPlatform.Algorithms.FlowerPollination namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum FlowerPollinationPhase // Identifies the algorithm phase reported by a search checkpoint.

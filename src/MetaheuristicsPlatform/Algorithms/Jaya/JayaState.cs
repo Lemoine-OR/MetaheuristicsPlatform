@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.Jaya;
+namespace MetaheuristicsPlatform.Algorithms.Jaya; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Jaya namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum JayaPhase { // Identifies the algorithm phase reported by a search checkpoint.

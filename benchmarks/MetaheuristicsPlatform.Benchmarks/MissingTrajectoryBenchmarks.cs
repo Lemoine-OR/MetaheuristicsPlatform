@@ -47,7 +47,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
     private readonly ReactiveTabuSearchParameters _reactive = new() { MaximumTabuTenure = 12 };
     private MaxEvaluationsStoppingCriterion _stopping = null!;
 
-    [Params(1024, 8192)]
+    [Params(1024, 8192)] // Measure separate cases for the supplied parameter values.
     public int EvaluationBudget { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
@@ -56,59 +56,59 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
     [Benchmark(Description = "simulated-annealing-metropolis")]
     public OptimizationResult<int> SimulatedAnnealing() =>
         Run(new SimulatedAnnealingOptimizer<int, int, int>(
-            new DelegateSimulatedAnnealingInitialSolutionGenerator<int>(Initial),
-            _neighborhood, _moves, _moves), _annealing);
+            new DelegateSimulatedAnnealingInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to SimulatedAnnealingOptimizer<int, int, int>.
+            _neighborhood, _moves, _moves), _annealing); // Supply _neighborhood as input 2 to SimulatedAnnealingOptimizer<int, int, int>.
 
     [Benchmark(Description = "threshold-accepting-dueck-scheuer-1990")]
     public OptimizationResult<int> ThresholdAccepting() =>
         Run(new ThresholdAcceptingOptimizer<int, int, int>(
-            new DelegateThresholdAcceptingInitialSolutionGenerator<int>(Initial),
-            _neighborhood, _moves, _moves), _threshold);
+            new DelegateThresholdAcceptingInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to ThresholdAcceptingOptimizer<int, int, int>.
+            _neighborhood, _moves, _moves), _threshold); // Supply _neighborhood as input 2 to ThresholdAcceptingOptimizer<int, int, int>.
 
     [Benchmark(Description = "great-deluge-dueck-1993")]
     public OptimizationResult<int> GreatDeluge() =>
         Run(new GreatDelugeOptimizer<int, int, int>(
-            new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial),
-            _neighborhood, _moves, _moves), _deluge);
+            new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to GreatDelugeOptimizer<int, int, int>.
+            _neighborhood, _moves, _moves), _deluge); // Supply _neighborhood as input 2 to GreatDelugeOptimizer<int, int, int>.
 
     [Benchmark(Description = "record-to-record-travel-dueck-1993")]
     public OptimizationResult<int> RecordToRecordTravel() =>
         Run(new RecordToRecordTravelOptimizer<int, int, int>(
-            new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial),
-            _neighborhood, _moves, _moves), _record);
+            new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to RecordToRecordTravelOptimizer<int, int, int>.
+            _neighborhood, _moves, _moves), _record); // Supply _neighborhood as input 2 to RecordToRecordTravelOptimizer<int, int, int>.
 
     [Benchmark(Description = "late-acceptance-hill-climbing-burke-bykov-2017")]
     public OptimizationResult<int> LateAcceptanceHillClimbing() =>
         Run(new LateAcceptanceHillClimbingOptimizer<int, int, int>(
-            new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial),
-            _neighborhood, _moves, _moves), _late);
+            new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to LateAcceptanceHillClimbingOptimizer<int, int, int>.
+            _neighborhood, _moves, _moves), _late); // Supply _neighborhood as input 2 to LateAcceptanceHillClimbingOptimizer<int, int, int>.
 
     [Benchmark(Description = "demon-based-acceptance-talbi-2009")]
     public OptimizationResult<int> DemonBasedAcceptance() =>
         Run(new DemonBasedAcceptanceOptimizer<int, int, int>(
-            new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial),
-            _neighborhood, _moves, _moves), _demon);
+            new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to DemonBasedAcceptanceOptimizer<int, int, int>.
+            _neighborhood, _moves, _moves), _demon); // Supply _neighborhood as input 2 to DemonBasedAcceptanceOptimizer<int, int, int>.
 
     [Benchmark(Description = "tabu-search-glover")]
     public OptimizationResult<int> TabuSearch() =>
         Run(new TabuSearchOptimizer<int, int, int, int, RingEnumerator>(
-            new DelegateTabuSearchInitialSolutionGenerator<int>(Initial),
-            _neighborhood, _moves, _attributes, _moves), _tabu);
+            new DelegateTabuSearchInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to TabuSearchOptimizer<int, int, int, int, RingEnumerator>.
+            _neighborhood, _moves, _attributes, _moves), _tabu); // Supply _neighborhood as input 2 to TabuSearchOptimizer<int, int, int, int, RingEnumerator>.
 
     [Benchmark(Description = "reactive-tabu-search-battiti-tecchiolli-1994")]
     public OptimizationResult<int> ReactiveTabuSearch() =>
         Run(new ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>(
-            new DelegateTabuSearchInitialSolutionGenerator<int>(Initial),
-            _neighborhood, _moves, _attributes,
-            new DelegateTabuSearchSolutionSignatureProvider<int>(static (in int position) => (ulong)position),
-            _moves), _reactive);
+            new DelegateTabuSearchInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
+            _neighborhood, _moves, _attributes, // Supply _neighborhood as input 2 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
+            new DelegateTabuSearchSolutionSignatureProvider<int>(static (in int position) => (ulong)position), // Construct the value consumed as input 5 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
+            _moves), _reactive); // Supply _moves as input 6 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
 
     private OptimizationResult<int> Run<TParameters>(
         IMetaheuristic<int, TParameters> optimizer, // Receive the optimizer through the IMetaheuristic<int, TParameters> contract.
         TParameters parameters) // Use the method-specific settings supplied by the caller.
-        where TParameters : IMetaheuristicParameters
+        where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
     { // Prepare the local state needed to produce the result of Run.
-        return optimizer.Optimize(_problem, parameters, _cloner, _stopping, _options);
+        return optimizer.Optimize(_problem, parameters, _cloner, _stopping, _options); // Return the result produced by Optimize directly to the caller.
     } // End Run after resolving its result or failure path.
 
     private static int Initial(IOptimizationProblem<int> problem, IRandomSource random) => InitialSolution;
@@ -129,7 +129,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
             int distance = Math.Abs(solution - 777); // Compute the computed distance once for the operations that follow.
             distance = Math.Min(distance, DomainSize - distance); // Update the computed distance for the current search step.
             int ripple = ((1031 * solution) % 257) * 32;
-            return (distance * distance) + ripple;
+            return (distance * distance) + ripple; // Return the computed value without retaining local intermediate state.
         } // End Objective after resolving its result or failure path.
     } // End the fixture scope for RuggedRingProblem.
 
@@ -154,12 +154,12 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         { // Prepare the local state needed to produce the result of MoveNext.
             if (_index == MoveCount) // Apply the case that requires these values to match.
             { // Apply the case selected by the size of the inputs or current state.
-                move = default;
-                return false;
+                move = default; // Set the move for later work on this path.
+                return false; // Report the negative outcome for this path.
             } // Finish processing the size-dependent case.
 
             move = Step(_index++); // Replace the move with the value returned by Step.
-            return true;
+            return true; // Report the affirmative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for RingEnumerator.
 

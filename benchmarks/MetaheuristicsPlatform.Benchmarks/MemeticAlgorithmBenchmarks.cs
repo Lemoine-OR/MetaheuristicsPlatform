@@ -48,16 +48,16 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                _initializer,
-                _selection,
-                _crossover,
-                _mutation);
+                _initializer, // Supply _initializer as input 1 to GenerationalGeneticAlgorithmOptimizer<int>.
+                _selection, // Supply _selection as input 2 to GenerationalGeneticAlgorithmOptimizer<int>.
+                _crossover, // Supply _crossover as input 3 to GenerationalGeneticAlgorithmOptimizer<int>.
+                _mutation); // Supply _mutation as input 4 to GenerationalGeneticAlgorithmOptimizer<int>.
 
         return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
-            _gaParameters,
+            _gaParameters, // Supply _gaParameters as input 2 to Optimize.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(10000),
+            new MaxEvaluationsStoppingCriterion(10000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 
@@ -66,19 +66,19 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                _initializer,
-                _selection,
-                _crossover,
-                _mutation,
-                _localSearch,
-                new ProbabilisticMemeticLocalSearchPolicy(0.0),
-                new LamarckianMemeticLearningPolicy());
+                _initializer, // Supply _initializer as input 1 to MemeticAlgorithmOptimizer<int>.
+                _selection, // Supply _selection as input 2 to MemeticAlgorithmOptimizer<int>.
+                _crossover, // Supply _crossover as input 3 to MemeticAlgorithmOptimizer<int>.
+                _mutation, // Supply _mutation as input 4 to MemeticAlgorithmOptimizer<int>.
+                _localSearch, // Supply _localSearch as input 5 to MemeticAlgorithmOptimizer<int>.
+                new ProbabilisticMemeticLocalSearchPolicy(0.0), // Construct the value consumed as input 6 to MemeticAlgorithmOptimizer<int>.
+                new LamarckianMemeticLearningPolicy()); // Construct the value consumed as input 7 to MemeticAlgorithmOptimizer<int>.
 
         return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
-            _memeticParameters,
+            _memeticParameters, // Supply _memeticParameters as input 2 to Optimize.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(10000),
+            new MaxEvaluationsStoppingCriterion(10000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 
@@ -87,19 +87,19 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                _initializer,
-                _selection,
-                _crossover,
-                _mutation,
-                _localSearch,
-                new EveryOffspringMemeticLocalSearchPolicy(),
-                new LamarckianMemeticLearningPolicy());
+                _initializer, // Supply _initializer as input 1 to MemeticAlgorithmOptimizer<int>.
+                _selection, // Supply _selection as input 2 to MemeticAlgorithmOptimizer<int>.
+                _crossover, // Supply _crossover as input 3 to MemeticAlgorithmOptimizer<int>.
+                _mutation, // Supply _mutation as input 4 to MemeticAlgorithmOptimizer<int>.
+                _localSearch, // Supply _localSearch as input 5 to MemeticAlgorithmOptimizer<int>.
+                new EveryOffspringMemeticLocalSearchPolicy(), // Construct the value consumed as input 6 to MemeticAlgorithmOptimizer<int>.
+                new LamarckianMemeticLearningPolicy()); // Construct the value consumed as input 7 to MemeticAlgorithmOptimizer<int>.
 
         return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
-            _memeticParameters,
+            _memeticParameters, // Supply _memeticParameters as input 2 to Optimize.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(10000),
+            new MaxEvaluationsStoppingCriterion(10000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 

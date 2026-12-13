@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -18,7 +18,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
             Context(6), // Use the value computed by Context as an input to CreateGraph.
             Random); // Carry the computed random into CreateGraph.
 
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < 6; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             Assert.Equal(6, graph.GetNeighborCount(i)); // Compare the observed result with the fixture's expectation.
         } // Finish the current indexed update before advancing i.
@@ -65,7 +65,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
             Context(20), // Use the value computed by Context as an input to CreateGraph.
             Random); // Carry the computed random into CreateGraph.
 
-        for (int i = 0; i < 20; i++)
+        for (int i = 0; i < 20; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             Assert.Equal(5, graph.GetNeighborCount(i)); // Compare the observed result with the fixture's expectation.
         } // Finish the current indexed update before advancing i.
@@ -80,7 +80,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
 
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(30), // Use the value computed by Context as an input to CreateGraph.
-            new Xoshiro256StarStarRandomSource(42UL));
+            new Xoshiro256StarStarRandomSource(42UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         GraphMetrics metrics = GraphMetricsCalculator.Compute(graph);
 
@@ -98,7 +98,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
 
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(50), // Use the value computed by Context as an input to CreateGraph.
-            new Xoshiro256StarStarRandomSource(42UL));
+            new Xoshiro256StarStarRandomSource(42UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         GraphMetrics metrics = GraphMetricsCalculator.Compute(graph);
 
@@ -115,11 +115,11 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
 
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(30), // Use the value computed by Context as an input to CreateGraph.
-            new Xoshiro256StarStarRandomSource(42UL));
+            new Xoshiro256StarStarRandomSource(42UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         Assert.Equal(30, graph.NodeCount); // Compare the observed result with the fixture's expectation.
 
-        for (int i = 0; i < 30; i++)
+        for (int i = 0; i < 30; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             Assert.True(graph.ContainsEdge(i, i)); // Require the predicate for this scenario to hold.
         } // Finish the current indexed update before advancing i.
@@ -129,5 +129,5 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
         new( // Assemble the target-typed result using the ordered inputs below.
             swarmSize, // Initialize the constructed value using the number of particles in the swarm.
             iteration: 0, // Supply the iteration value explicitly at this interface boundary.
-            OptimizationSense.Minimize);
+            OptimizationSense.Minimize); // Read the minimize value for the enclosing constructor.
 } // End the fixture scope for PsoStaticTopologyTests.

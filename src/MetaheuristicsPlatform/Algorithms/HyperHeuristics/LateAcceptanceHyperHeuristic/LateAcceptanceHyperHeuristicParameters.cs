@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Late Acceptance Hyper Heuristic implementation.</summary>
 public sealed class LateAcceptanceHyperHeuristicParameters : IMetaheuristicParameters

@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>
 /// Canonical threshold-RCL GRASP construction with allocation-free two-pass candidate scans.
@@ -12,7 +12,7 @@ public sealed class CanonicalGraspConstructionProcedure<
     TSolution,
     TCandidate,
     TEnumerator> : IGraspConstructionProcedure<TSolution>
-    where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate>
+    where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for CanonicalGraspConstructionProcedure within this type.
     private readonly IGraspConstructionModel<TSolution, TCandidate, TEnumerator> _model;
 
@@ -20,7 +20,7 @@ public sealed class CanonicalGraspConstructionProcedure<
     public CanonicalGraspConstructionProcedure( // Creates the canonical construction engine.
         IGraspConstructionModel<TSolution, TCandidate, TEnumerator> model) // Receive the model through the IGraspConstructionModel<TSolution, TCandidate, TEnumerator> contract.
     { // Establish the initial state of CanonicalGraspConstructionProcedure.
-        _model = model ?? throw new ArgumentNullException(nameof(model));
+        _model = model ?? throw new ArgumentNullException(nameof(model)); // Set the model for later work on this path.
 
         if (!Enum.IsDefined(_model.GreedyScoreSense)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -68,7 +68,7 @@ public sealed class CanonicalGraspConstructionProcedure<
             } // Continue into the operation only when the guard permits it.
 
             TEnumerator rangeEnumerator =
-                _model.GetCandidateEnumerator(in solution, problem);
+                _model.GetCandidateEnumerator(in solution, problem); // Use the result of GetCandidateEnumerator as the range enumerator for subsequent work.
 
             bool found = false;
             double best = 0.0; // Initialize the best solution retained so far before accumulating contributions.
@@ -92,22 +92,22 @@ public sealed class CanonicalGraspConstructionProcedure<
                         "GRASP greedy scores must be finite."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Keep the validation failure inside the guard condition.
 
-                if (!found)
+                if (!found) // Handle the case rejected by the predicate.
                 { // Keep the work that depends on this condition within the guarded path.
-                    found = true;
+                    found = true; // Set the found for later work on this path.
                     best = score; // Update the best solution retained so far for the current search step.
-                    worst = score;
+                    worst = score; // Set the worst for later work on this path.
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Rejoin the enclosing operation after handling this condition.
 
-                if (IsBetter(score, best, _model.GreedyScoreSense))
+                if (IsBetter(score, best, _model.GreedyScoreSense)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     best = score; // Update the best solution retained so far for the current search step.
                 } // Keep the improvement update within the successful comparison branch.
 
-                if (IsBetter(worst, score, _model.GreedyScoreSense))
+                if (IsBetter(worst, score, _model.GreedyScoreSense)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    worst = score;
+                    worst = score; // Set the worst for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
             } // Return to the condition before attempting another pass.
 
@@ -120,12 +120,12 @@ public sealed class CanonicalGraspConstructionProcedure<
             double threshold = // Compute the decision threshold once for the operations that follow.
                 ComputeThreshold( // Compute the decision threshold using the operation and inputs below.
                     best, // Pass the best solution retained so far to ComputeThreshold.
-                    worst,
-                    alpha,
+                    worst, // Supply worst as input 2 to ComputeThreshold.
+                    alpha, // Supply alpha as input 3 to ComputeThreshold.
                     _model.GreedyScoreSense); // Use _model's greedy score sense as an input to ComputeThreshold.
 
             TEnumerator selectionEnumerator =
-                _model.GetCandidateEnumerator(in solution, problem);
+                _model.GetCandidateEnumerator(in solution, problem); // Use the result of GetCandidateEnumerator as the selection enumerator for subsequent work.
 
             bool selected = false;
             TCandidate selectedCandidate = default!;
@@ -149,8 +149,8 @@ public sealed class CanonicalGraspConstructionProcedure<
                         "GRASP greedy scores must be finite."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Keep the validation failure inside the guard condition.
 
-                if (!Qualifies(
-                    score,
+                if (!Qualifies( // Handle the case rejected by the predicate.
+                    score, // Supply score as input 1 to Qualifies.
                     threshold, // Pass the decision threshold to Qualifies.
                     _model.GreedyScoreSense)) // Use _model's greedy score sense as an input to Qualifies.
                 { // Exclude the current entry from the rest of this iteration.
@@ -161,8 +161,8 @@ public sealed class CanonicalGraspConstructionProcedure<
 
                 if (random.NextInt32(restrictedCandidateCount) == 0) // Apply the case that requires these values to match.
                 { // Apply the case selected by the size of the inputs or current state.
-                    selected = true;
-                    selectedCandidate = candidate;
+                    selected = true; // Set the selected for later work on this path.
+                    selectedCandidate = candidate; // Set the selected candidate for later work on this path.
                 } // Finish processing the size-dependent case.
             } // Return to the condition before attempting another pass.
 
@@ -172,7 +172,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                     "GRASP restricted candidate list is unexpectedly empty."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            _model.ApplyCandidate(
+            _model.ApplyCandidate( // Apply the prepared operation through ApplyCandidate at this point.
                 ref solution, // Pass the solution representation to the update or repair operation.
                 in selectedCandidate, // Pass selectedCandidate by read-only reference to ApplyCandidate.
                 problem); // Pass the problem definition to the update or repair operation.
@@ -182,8 +182,8 @@ public sealed class CanonicalGraspConstructionProcedure<
 
         return new GraspConstructionResult<TSolution>( // Package this path's result using GraspConstructionResult<TSolution>.
             solution, // Pass the solution representation to GraspConstructionResult<TSolution>.
-            constructionSteps,
-            scoreEvaluations);
+            constructionSteps, // Supply constructionSteps as input 2 to GraspConstructionResult<TSolution>.
+            scoreEvaluations); // Supply scoreEvaluations as input 3 to GraspConstructionResult<TSolution>.
     } // End Construct after resolving its result or failure path.
 
     private static bool IsBetter(

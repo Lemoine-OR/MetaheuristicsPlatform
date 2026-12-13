@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.CMAES;
+namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CMAES namespace.
 
 /// <summary>
 /// BIPOP-CMA-ES of Hansen (2009): interlaces the IPOP large-population
@@ -18,13 +18,13 @@ public sealed class BipopCmaEsOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.BipopCmaEs,
+            Id = MetaheuristicAlgorithmIds.BipopCmaEs, // Set the id for later work on this path.
             Name = "BIPOP-CMA-ES", // Set the constructed object's name before using it.
             Acronym = "BIPOP-CMA-ES", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.EvolutionaryOperators |
+                MetaheuristicMechanism.EvolutionaryOperators | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.MemoryBased, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
@@ -60,7 +60,7 @@ public sealed class BipopCmaEsOptimizer :
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) => // Token the run can observe when cancellation is requested.
         RestartCmaEsKernel.Optimize(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to Optimize.
             RestartCmaEsStrategy.Bipop, // Use RestartCmaEsStrategy's bipop as an input to Optimize.
             problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.

@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Knea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Knea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Knea namespace.
 /// <summary>Defines the settings passed to the Knea implementation.</summary>
 public sealed class KneaParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for KneaParameters within this type.

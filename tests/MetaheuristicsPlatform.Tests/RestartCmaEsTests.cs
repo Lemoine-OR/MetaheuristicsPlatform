@@ -22,7 +22,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1109/CEC.2005.1554902");
+                "10.1109/CEC.2005.1554902"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -38,7 +38,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1145/1570256.1570333");
+                "10.1145/1570256.1570333"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -47,7 +47,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new IpopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new RestartCmaEsParameters
+                new RestartCmaEsParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     InitialPopulationSize = 4, // Set the constructed object's initial population size before using it.
                     MaximumRestarts = 2, // Set the constructed object's maximum restarts before using it.
@@ -75,7 +75,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new RestartCmaEsParameters
+                new RestartCmaEsParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     InitialPopulationSize = 4, // Set the constructed object's initial population size before using it.
                     MaximumRestarts = 3, // Set the constructed object's maximum restarts before using it.
@@ -100,8 +100,8 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(true)]
-    [InlineData(false)]
+    [InlineData(true)] // Supply one fixed input case to the parameterized test.
+    [InlineData(false)] // Supply one fixed input case to the parameterized test.
     public void GlobalEvaluationBudgetNeverOvershootsAcrossRestarts(
         bool bipop) // Receive the bipop through the bool contract.
     { // Set up the input and exercise the contract under test.
@@ -120,7 +120,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
                     CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxEvaluationsStoppingCriterion(7),
+                    new MaxEvaluationsStoppingCriterion(7), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken)
@@ -128,7 +128,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
                     CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxEvaluationsStoppingCriterion(7),
+                    new MaxEvaluationsStoppingCriterion(7), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -143,10 +143,10 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     public void BipopIsDeterministicForSameSeed()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
-            RunBipop();
+            RunBipop(); // Use the result of RunBipop as the first for subsequent work.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
-            RunBipop();
+            RunBipop(); // Use the result of RunBipop as the second for subsequent work.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
@@ -171,7 +171,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     private static OptimizationResult<double[]> RunBipop() =>
         new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new RestartCmaEsParameters
+            new RestartCmaEsParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 InitialPopulationSize = 6, // Set the constructed object's initial population size before using it.
                 MaximumRestarts = 3, // Set the constructed object's maximum restarts before using it.

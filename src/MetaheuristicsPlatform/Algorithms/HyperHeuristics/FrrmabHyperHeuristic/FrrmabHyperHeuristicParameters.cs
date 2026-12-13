@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Frrmab Hyper Heuristic implementation.</summary>
 public sealed class FrrmabHyperHeuristicParameters : IMetaheuristicParameters

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.DynamicMabHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.DynamicMabHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.DynamicMabHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Dynamic Mab Hyper Heuristic implementation.</summary>
 public sealed class DynamicMabHyperHeuristicParameters : IMetaheuristicParameters

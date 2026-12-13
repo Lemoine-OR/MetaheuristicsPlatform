@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Caching;
+namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Caching namespace.
 
 /// <summary>
 /// Complete cache-owned outcome of one problem evaluation.

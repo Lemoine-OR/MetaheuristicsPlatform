@@ -7,16 +7,16 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    return [System.IO.File]::ReadAllText((Join-Path $Root $Relative))
+    return [System.IO.File]::ReadAllText((Join-Path $Root $Relative)) # Return the stated value or end the helper on this control path.
 } # Return to the caller after decoding the requested file.
 
 function Get-PropertyValue([object]$Object, [string]$Name) { # Keep the work and temporary values for Get-PropertyValue local to this helper.
     $property = $Object.PSObject.Properties[$Name]
-    if ($null -eq $property) { return $null }
-    return $property.Value
+    if ($null -eq $property) { return $null } # Return the stated value or end the helper on this control path.
+    return $property.Value # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Get-PropertyValue completes.
 
-$requiredFiles = @(
+$requiredFiles = @( # Collect the required files for the next processing step.
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchContracts.cs",
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchParameters.cs",
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchReferences.cs",
@@ -25,11 +25,11 @@ $requiredFiles = @(
     "tests\MetaheuristicsPlatform.Tests\LocalSearchFoundationTests.cs",
     "docs\local-search-foundation-catalog.json"
 ) # Finish collecting the inputs for the next operation.
-foreach ($relative in $requiredFiles) {
+foreach ($relative in $requiredFiles) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Local Search core: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $version = Get-Content (Join-Path $Root "version.json") -Raw | ConvertFrom-Json
 $match = [System.Text.RegularExpressions.Regex]::Match([string]$version.version, '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
@@ -74,7 +74,7 @@ foreach ($id in $ids) { # Process the current stable identifier before advancing
 } # Complete the work for the current stable identifier before moving to the next item.
 
 $catalog = Get-Content (Join-Path $Root "docs\local-search-foundation-catalog.json") -Raw -Encoding UTF8 | ConvertFrom-Json
-$catalogEntries = @($catalog.algorithms)
+$catalogEntries = @($catalog.algorithms) # Collect the catalog entries for the next processing step.
 if ($catalogEntries.Count -ne 2) { throw "Local Search core: catalog must contain exactly 2 algorithms." }
 $catalogIds = @{}
 foreach ($entry in $catalogEntries) { # Process the current catalog entry before advancing the input collection.
@@ -82,12 +82,12 @@ foreach ($entry in $catalogEntries) { # Process the current catalog entry before
     if ([string]::IsNullOrWhiteSpace($id)) { throw "Local Search core: catalog entry has no id." }
     if ($catalogIds.ContainsKey($id)) { throw "Local Search core: duplicate id '$id'." }
     $catalogIds[$id] = $true
-    foreach ($field in @("name","doi","sourcePath","page","class","publication")) {
+    foreach ($field in @("name","doi","sourcePath","page","class","publication")) { # Handle each entry in the supplied collection before moving to the next one.
         $value = Get-PropertyValue $entry $field
         if ($null -eq $value -or [string]::IsNullOrWhiteSpace([string]$value)) { # Check the stated validation precondition.
             throw "Local Search core: '$id' missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
     if (-not (Test-Path -LiteralPath (Join-Path $Root ([string]$entry.sourcePath)))) { # Check that the required path exists before accessing it.
         throw "Local Search core: source path missing for '$id'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -113,14 +113,14 @@ foreach ($id in $ids) { # Process the current stable identifier before advancing
 } # Complete the work for the current stable identifier before moving to the next item.
 
 
-$pageMarkers = @(
+$pageMarkers = @( # Collect the page markers for the next processing step.
     "## General description", "## Technical specifications", "## Complexity", "## Applicability",
     "## Detailed operation", "## Parameters", "## API example", "## Stable factory ID",
     "## Mathematical details", "### Problem formulation", "### Update equations / iterations",
     "### Assumptions", "### Convergence conditions", "### Scientific references"
 ) # Finish collecting the inputs for the next operation.
 foreach ($entry in $catalogEntries) { # Process the current catalog entry before advancing the input collection.
-    $page = Read-Utf8 ([string]$entry.page)
+    $page = Read-Utf8 ([string]$entry.page) # Retain the page for rendering or validation.
     foreach ($marker in $pageMarkers) { # Visit each required marker and report it precisely if absent.
         if (-not $page.Contains($marker)) { throw "Local Search core: '$($entry.id)' page missing '$marker'." }
     } # Finish checking this marker before advancing the required list.
@@ -133,9 +133,9 @@ foreach ($entry in $catalogEntries) { # Process the current catalog entry before
 } # Complete the work for the current catalog entry before moving to the next item.
 
 $tests = Read-Utf8 "tests\MetaheuristicsPlatform.Tests\LocalSearchFoundationTests.cs"
-$factCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\[Fact\]').Count
+$factCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\[Fact\]').Count # Record the fact count for later validation or reporting.
 if ($factCount -lt 13) { throw "Local Search core: expected at least 13 focused tests; found $factCount." }
-$optimizeCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\.Optimize\(').Count
+$optimizeCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\.Optimize\(').Count # Record the optimize count for later validation or reporting.
 $tokenCount = [System.Text.RegularExpressions.Regex]::Matches( # Keep the count for the later report or validation condition.
     $tests,
     'cancellationToken:\s*TestContext\.Current\.CancellationToken').Count

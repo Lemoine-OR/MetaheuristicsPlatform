@@ -24,13 +24,13 @@ if ($readme.Contains("## Documentation contract")) { # Check that this source or
 
 function Test-HasTrailingWhitespace([string]$Line) { # Keep the work and temporary values for Test-HasTrailingWhitespace local to this helper.
     if ($null -eq $Line -or $Line.Length -eq 0) { # Choose this path based on whether the optional input is available.
-        return $false
+        return $false # Return the stated value or end the helper on this control path.
     } # Complete the actions selected by whether the optional input is available.
 
     $last =
         $Line[$Line.Length - 1]
 
-    return (
+    return ( # Return the stated value or end the helper on this control path.
         $last -eq ' ' -or
         $last -eq [char]9)
 } # Return control to the caller after Test-HasTrailingWhitespace completes.
@@ -89,7 +89,7 @@ foreach ($cell in [regex]::Matches(
     if (-not $cell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
         throw "README quality: every algorithm card must have a clickable title." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $componentSection =
     [regex]::Match(
@@ -107,7 +107,7 @@ foreach ($cell in [regex]::Matches(
     if (-not $cell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
         throw "README quality: every scientific component card must be clickable." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 foreach ($linkedTitle in @(
     "GRASP with Path Relinking",
@@ -126,7 +126,7 @@ foreach ($linkedTitle in @(
         $pattern)) {
         throw "README quality: '$linkedTitle' is not presented as a clickable card." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "artificial-bee-colony-karaboga-basturk-2007"
@@ -223,6 +223,6 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

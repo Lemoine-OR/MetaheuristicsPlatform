@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Neighborhoods;
+namespace MetaheuristicsPlatform.Neighborhoods; // Keep the following types in the MetaheuristicsPlatform.Neighborhoods namespace.
 
 /// <summary>
 /// Optional applicability predicate for neighborhoods that can cheaply reject a move

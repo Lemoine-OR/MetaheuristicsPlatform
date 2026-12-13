@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.Random;
+using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the MetaheuristicsPlatform.Algorithms.DE.Random contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
@@ -32,11 +32,11 @@ public sealed class JadeParameterAdaptationPolicy :
         double distributionScale = 0.1) // Scale of the sampling distribution used by the policy.
     { // Establish the initial state of JadeParameterAdaptationPolicy.
         ValidateUnitInterval(
-            initialMeanDifferentialWeight,
+            initialMeanDifferentialWeight, // Supply initialMeanDifferentialWeight as input 1 to ValidateUnitInterval.
             nameof(initialMeanDifferentialWeight)); // Use the value computed by nameof as an input to ValidateUnitInterval.
 
         ValidateUnitInterval(
-            initialMeanCrossoverProbability,
+            initialMeanCrossoverProbability, // Supply initialMeanCrossoverProbability as input 1 to ValidateUnitInterval.
             nameof(initialMeanCrossoverProbability)); // Use the value computed by nameof as an input to ValidateUnitInterval.
 
         if (initialMeanDifferentialWeight <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
@@ -60,16 +60,16 @@ public sealed class JadeParameterAdaptationPolicy :
                 nameof(distributionScale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        MeanDifferentialWeight =
+        MeanDifferentialWeight = // Set the mean differential weight for later work on this path.
             initialMeanDifferentialWeight;
 
-        MeanCrossoverProbability =
+        MeanCrossoverProbability = // Set the mean crossover probability for later work on this path.
             initialMeanCrossoverProbability;
 
-        AdaptationRate =
+        AdaptationRate = // Set the adaptation rate for later work on this path.
             adaptationRate;
 
-        DistributionScale =
+        DistributionScale = // Set the distribution scale for later work on this path.
             distributionScale;
     } // Complete JadeParameterAdaptationPolicy construction after its initialization steps.
 
@@ -100,7 +100,7 @@ public sealed class JadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Workspace for target-specific control parameters.
         int activePopulationSize) // Number of active targets when the run starts.
     { // Prepare the state consumed by the first search update.
-        ArgumentNullException.ThrowIfNull(buffers);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -108,8 +108,8 @@ public sealed class JadeParameterAdaptationPolicy :
 
         var initial =
             new DeControlParameters( // Construct the value used for initial before invoking its consumers.
-                MeanDifferentialWeight,
-                MeanCrossoverProbability);
+                MeanDifferentialWeight, // Supply MeanDifferentialWeight as input 1 to DeControlParameters.
+                MeanCrossoverProbability); // Supply MeanCrossoverProbability as input 2 to DeControlParameters.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
@@ -134,8 +134,8 @@ public sealed class JadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Workspace receiving the control parameters.
         DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
     { // Limit intermediate state for PrepareGeneration to the current operation.
-        ArgumentNullException.ThrowIfNull(buffers);
-        ArgumentNullException.ThrowIfNull(randomStreams);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(randomStreams); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
@@ -152,8 +152,8 @@ public sealed class JadeParameterAdaptationPolicy :
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     DeRandomDistributions.SampleNormal( // Project this proposed value into the permitted interval.
                         random, // Continue sampling from the stream supplied by the caller.
-                        MeanCrossoverProbability,
-                        DistributionScale),
+                        MeanCrossoverProbability, // Supply MeanCrossoverProbability as input 2 to SampleNormal.
+                        DistributionScale), // Supply DistributionScale as input 3 to SampleNormal.
                     0.0, // Supply the smallest value admitted by the projection.
                     1.0); // Supply the largest value admitted by the projection.
 
@@ -162,24 +162,24 @@ public sealed class JadeParameterAdaptationPolicy :
             do
             { // Attempt the work before checking whether another pass is needed.
                 f = // Replace the f with the value returned by SampleCauchy.
-                    DeRandomDistributions.SampleCauchy(
+                    DeRandomDistributions.SampleCauchy( // Use the result of SampleCauchy to refresh the f.
                         random, // Continue sampling from the stream supplied by the caller.
-                        MeanDifferentialWeight,
-                        DistributionScale);
+                        MeanDifferentialWeight, // Supply MeanDifferentialWeight as input 2 to SampleCauchy.
+                        DistributionScale); // Supply DistributionScale as input 3 to SampleCauchy.
             } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
                    double.IsNaN(f)); // Allow this alternative condition to satisfy the check.
 
-            if (f > 1.0 ||
+            if (f > 1.0 || // Take this branch when any of the stated alternatives holds.
                 double.IsPositiveInfinity(f)) // Allow this alternative condition to satisfy the check.
             { // Keep the work that depends on this condition within the guarded path.
-                f = 1.0;
+                f = 1.0; // Set the f for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             var trial =
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
-                    f,
-                    cr);
+                    f, // Supply f as input 1 to DeControlParameters.
+                    cr); // Supply cr as input 2 to DeControlParameters.
 
             buffers.SetTrial(
                 target, // Pass the target candidate index to SetTrial.
@@ -196,14 +196,14 @@ public sealed class JadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
     { // Resolve the final state and accounting for this operation.
-        ArgumentNullException.ThrowIfNull(buffers);
+        ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
         if (feedback.Length != // Reject the invalid input or state before the remaining operation can use it.
-            context.ActivePopulationSize)
+            context.ActivePopulationSize) // Compare the preceding value against this reference.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.", // Supply this fixed value at argument 1 of ArgumentException.
@@ -229,7 +229,7 @@ public sealed class JadeParameterAdaptationPolicy :
                     nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            if (!item.Accepted)
+            if (!item.Accepted) // Handle the case rejected by the predicate.
             { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
@@ -262,13 +262,13 @@ public sealed class JadeParameterAdaptationPolicy :
         double lehmerMeanF =
             sumFSquared / sumF;
 
-        MeanCrossoverProbability =
+        MeanCrossoverProbability = // Set the mean crossover probability for later work on this path.
             (1.0 - AdaptationRate) * // Use this value as a factor in the product.
                 MeanCrossoverProbability + // Use the mean crossover probability as a factor in the product.
             AdaptationRate * // Use the adaptation rate as a factor in the product.
                 arithmeticMeanCr; // Use the arithmetic mean cr as a factor in the product.
 
-        MeanDifferentialWeight =
+        MeanDifferentialWeight = // Set the mean differential weight for later work on this path.
             (1.0 - AdaptationRate) * // Use this value as a factor in the product.
                 MeanDifferentialWeight + // Use the mean differential weight as a factor in the product.
             AdaptationRate * // Use the adaptation rate as a factor in the product.
@@ -284,7 +284,7 @@ public sealed class JadeParameterAdaptationPolicy :
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                parameterName);
+                parameterName); // Supply parameterName as input 1 to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 

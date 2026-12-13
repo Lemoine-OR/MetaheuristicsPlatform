@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.IlsBanditHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.IlsBanditHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.IlsBanditHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Ils Bandit Hyper Heuristic implementation.</summary>
 public sealed class IlsBanditHyperHeuristicParameters : IMetaheuristicParameters

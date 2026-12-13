@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Delegates;
+namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Delegates namespace.
 
 /// <summary>Adapts a caller&apos;s decoding function to the evaluation pipeline.</summary>
 /// <typeparam name="TCandidate">Candidate or encoding supplied to the operation.</typeparam>
@@ -14,8 +14,8 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
     public DelegateSolutionDecoder( // Creates an adapter around a caller-supplied callback.
         SolutionDecoderDelegate<TCandidate, TSolution> decode) // Delegate that maps a candidate into a solution.
     { // Establish the initial state of DelegateSolutionDecoder.
-        _decode =
-            decode ??
+        _decode = // Set the decode for later work on this path.
+            decode ?? // Compute the next decode from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(decode)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateSolutionDecoder construction after its initialization steps.

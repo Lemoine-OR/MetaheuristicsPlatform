@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization;
+namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum BiogeographyBasedOptimizationPhase // Identifies the algorithm phase reported by a search checkpoint.

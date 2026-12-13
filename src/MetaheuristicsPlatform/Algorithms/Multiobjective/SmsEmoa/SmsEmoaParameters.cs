@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa namespace.
 /// <summary>Defines the settings passed to the Sms Emoa implementation.</summary>
 public sealed class SmsEmoaParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for SmsEmoaParameters within this type.

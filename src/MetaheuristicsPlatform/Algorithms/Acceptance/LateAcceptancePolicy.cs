@@ -1,10 +1,10 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.Acceptance;
+namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>
 /// Final Burke-Bykov Late Acceptance Hill-Climbing acceptance controller.
@@ -32,7 +32,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
         if (!double.IsFinite(initialObjective)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(initialObjective)); // Stop this path and report the exception instead of returning a partial result.
 
-        _history = new double[historyLength];
+        _history = new double[historyLength]; // Set the history for later work on this path.
         Array.Fill(_history, initialObjective); // Initialize the selected region with a uniform value.
     } // Complete LateAcceptancePolicy construction after its initialization steps.
 
@@ -57,10 +57,10 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
         double historyReference = _history[_index];
 
         return
-            TrajectoryObjectiveComparison.IsBetter(
+            TrajectoryObjectiveComparison.IsBetter( // Compute the value returned to the caller at this exit point.
                 context.Sense, // Pass the configured optimization direction to IsBetter.
                 context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
-                historyReference) ||
+                historyReference) || // Supply historyReference as input 3 to IsBetter.
             IsNoWorse( // Allow this alternative condition to satisfy the check.
                 context.Sense, // Pass the configured optimization direction to IsNoWorse.
                 context.CandidateObjective, // Use context's candidate objective as an input to IsNoWorse.
@@ -71,14 +71,14 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// Completes one sampled-candidate iteration using the objective of the resulting
     /// current state, whether the candidate was accepted or rejected.
     /// </summary>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     public void CompleteTransition(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double resultingObjective) // Receive the resulting objective through the double contract.
     { // Resolve the final state and accounting for this operation.
-        if (TrajectoryObjectiveComparison.IsBetter(
+        if (TrajectoryObjectiveComparison.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                 sense, // Pass the objective direction to IsBetter.
-                resultingObjective,
+                resultingObjective, // Supply resultingObjective as input 2 to IsBetter.
                 _history[_index])) // Pass the selected entry from _history to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
             _history[_index] = resultingObjective; // Store this step's value in the selected entry of _history.
@@ -86,10 +86,10 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
 
         _index++;
         if (_index == _history.Length) // Apply the case that requires these values to match.
-            _index = 0;
+            _index = 0; // Set the index for later work on this path.
     } // Finish publication of this operation's outcome.
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     private static bool IsNoWorse(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidate, // Use the candidate solution supplied by the caller.

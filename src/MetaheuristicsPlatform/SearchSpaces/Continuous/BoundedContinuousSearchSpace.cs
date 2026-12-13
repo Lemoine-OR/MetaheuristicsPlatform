@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
+namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following types in the MetaheuristicsPlatform.SearchSpaces.Continuous namespace.
 
 /// <summary>
 /// Immutable box-constrained continuous search space.
@@ -18,8 +18,8 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         IReadOnlyList<double> lowerBounds, // Receive the lower bounds through the IReadOnlyList<double> contract.
         IReadOnlyList<double> upperBounds) // Receive the upper bounds through the IReadOnlyList<double> contract.
     { // Establish the initial state of BoundedContinuousSearchSpace.
-        ArgumentNullException.ThrowIfNull(lowerBounds);
-        ArgumentNullException.ThrowIfNull(upperBounds);
+        ArgumentNullException.ThrowIfNull(lowerBounds); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(upperBounds); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (lowerBounds.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -31,10 +31,10 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             throw new ArgumentException("Lower and upper bounds must have the same dimension."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _lowerBounds = new double[lowerBounds.Count];
-        _upperBounds = new double[upperBounds.Count];
+        _lowerBounds = new double[lowerBounds.Count]; // Set the lower bounds for later work on this path.
+        _upperBounds = new double[upperBounds.Count]; // Set the upper bounds for later work on this path.
 
-        for (int i = 0; i < lowerBounds.Count; i++)
+        for (int i = 0; i < lowerBounds.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double lower = lowerBounds[i]; // Read the lower bound from the relevant indexed position.
             double upper = upperBounds[i]; // Read the upper bound from the relevant indexed position.
@@ -124,15 +124,15 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         { // Process the current item selected by the i index.
             double value = position[i];
-            if (double.IsNaN(value) ||
+            if (double.IsNaN(value) || // Take this branch when any of the stated alternatives holds.
                 value < _lowerBounds[i] ||
                 value > _upperBounds[i])
             { // Resolve this case immediately instead of running the rest of the operation.
-                return false;
+                return false; // Report the negative outcome for this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
-        return true;
+        return true; // Report the affirmative outcome for this path.
     } // End Contains after resolving its result or failure path.
 
     /// <inheritdoc />
@@ -161,7 +161,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected dimension {_lowerBounds.Length}, received {dimension}.",
-                parameterName);
+                parameterName); // Supply parameterName as input 2 to ArgumentException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BoundedContinuousSearchSpace.

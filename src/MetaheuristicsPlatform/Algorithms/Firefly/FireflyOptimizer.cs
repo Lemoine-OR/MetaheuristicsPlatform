@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Firefly;
+namespace MetaheuristicsPlatform.Algorithms.Firefly; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Firefly namespace.
 
 /// <summary>
 /// Canonical bounded-continuous Firefly Algorithm of Yang with distance-decaying
@@ -19,7 +19,7 @@ public sealed class FireflyOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.Firefly,
+            Id = MetaheuristicAlgorithmIds.Firefly, // Set the id for later work on this path.
             Name = "Firefly Algorithm", // Set the constructed object's name before using it.
             Acronym = "FA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -71,10 +71,10 @@ public sealed class FireflyOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace =
-            continuousProblem.SearchSpace;
+            continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
         int dimension =
-            searchSpace.Dimension;
+            searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -83,7 +83,7 @@ public sealed class FireflyOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         int populationSize =
-            parameters.PopulationSize;
+            parameters.PopulationSize; // Read the current population size into the local population size.
 
         double[][] fireflies =
             new double[populationSize][]; // Reserve the ordered storage for fireflies before its entries are used.
@@ -99,7 +99,7 @@ public sealed class FireflyOptimizer :
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -139,7 +139,7 @@ public sealed class FireflyOptimizer :
                 objectiveValues[i]); // Pass the selected entry from objectiveValues to RequireFiniteObjective.
 
             initializationBest = // Replace the initialization best with the value returned by UpdateBest.
-                UpdateBest(
+                UpdateBest( // Use the result of UpdateBest to refresh the initialization best.
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     initializationBest, // Carry the computed initialization best into UpdateBest.
                     objectiveValues[i]); // Pass the selected entry from objectiveValues to UpdateBest.
@@ -187,7 +187,7 @@ public sealed class FireflyOptimizer :
             { // Process the current item selected by the i index.
                 for (int j = 0; j < populationSize; j++) // Index this pass using the active population size as its boundary.
                 { // Process the current item selected by the j index.
-                    if (i == j ||
+                    if (i == j || // Take this branch when any of the stated alternatives holds.
                         !problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                             objectiveValues[j], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
                             objectiveValues[i])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
@@ -208,7 +208,7 @@ public sealed class FireflyOptimizer :
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                     RequireFiniteObjective(
-                        movedObjective);
+                        movedObjective); // Supply movedObjective as input 1 to RequireFiniteObjective.
 
                     objectiveValues[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                         movedObjective;
@@ -217,7 +217,7 @@ public sealed class FireflyOptimizer :
                     iterationMoves++;
 
                     iterationBest = // Replace the iteration best with the value returned by UpdateBest.
-                        UpdateBest(
+                        UpdateBest( // Use the result of UpdateBest to refresh the iteration best.
                             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                             iterationBest, // Carry the computed iteration best into UpdateBest.
                             movedObjective); // Carry the computed moved objective into UpdateBest.
@@ -258,7 +258,7 @@ public sealed class FireflyOptimizer :
                     IterationBestFitness: iterationBest); // Supply the iteration value explicitly at this interface boundary.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                iterationBest,
+                iterationBest, // Supply iterationBest as input 1 to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
@@ -268,15 +268,15 @@ public sealed class FireflyOptimizer :
             if (iterationStop.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    iterationStop,
+                    iterationStop, // Supply iterationStop as input 1 to Complete.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumFireflyIterations",
-                "The configured Firefly Algorithm iteration limit was reached."),
+                "MaximumFireflyIterations", // Supply the literal text used by Stop on this path.
+                "The configured Firefly Algorithm iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -290,7 +290,7 @@ public sealed class FireflyOptimizer :
         double distanceSquared =
             SquaredDistance( // Compute distance squared from the inputs supplied in the following call.
                 current, // Use the incumbent solution as an input to the comparison.
-                brighter);
+                brighter); // Supply brighter as input 2 to SquaredDistance.
 
         if (!double.IsFinite(distanceSquared)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -373,7 +373,7 @@ public sealed class FireflyOptimizer :
         for (int i = 0; i < objectiveValues.Length; i++) // Visit each element of objectiveValues in index order.
         { // Process the current item selected by the i index.
             best = // Update the best solution retained so far for the current search step.
-                UpdateBest(
+                UpdateBest( // Use the result of UpdateBest to refresh the best.
                     sense, // Pass the objective direction to UpdateBest.
                     best, // Pass the best solution retained so far to UpdateBest.
                     objectiveValues[i]); // Pass the selected entry from objectiveValues to UpdateBest.
@@ -387,7 +387,7 @@ public sealed class FireflyOptimizer :
         double? current, // Use the incumbent solution supplied by the caller.
         double candidate) // Use the candidate solution supplied by the caller.
     { // Keep the intermediate state for UpdateBest local to this update.
-        if (!current.HasValue ||
+        if (!current.HasValue || // Take this branch when any of the stated alternatives holds.
             sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 candidate, // Pass the candidate solution to IsBetter.
                 current.Value)) // Use current's value as an input to IsBetter.

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Visiting-temperature cooling law from Tsallis-Stariolo generalized
@@ -34,7 +34,7 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
                 "The implemented Tsallis-Stariolo visiting-q range is 1 <= q < 3."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        VisitingQ =
+        VisitingQ = // Set the visiting q for later work on this path.
             visitingQ;
     } // Complete TsallisStarioloGeneralizedCoolingSchedule construction after its initialization steps.
 
@@ -62,7 +62,7 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
         if (Math.Abs(qMinusOne) <= // Enter this case when the value reaches the lower side of the comparison boundary.
             LogarithmicLimitTolerance) // Use the logarithmic limit tolerance on the right side of the range comparison.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return
+            return // Return the computed value without retaining local intermediate state.
                 context.InitialTemperature * // Use this value as a factor in the product.
                 Math.Log(2.0) / // Use this value as a factor in the product.
                 Math.Log( // Use this denominator to scale the numerator.
@@ -73,17 +73,17 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
         double numerator =
             Math.Pow( // Apply the specified exponent to the supplied base.
                 2.0, // Use this fixed numeric input at argument 1 of Pow.
-                qMinusOne) -
+                qMinusOne) - // Supply qMinusOne as input 2 to Pow.
             1.0; // Subtract this value from the first term.
 
         double denominator =
             Math.Pow( // Apply the specified exponent to the supplied base.
                 1.0 + // Include this value in the accumulated sum.
                 artificialTime, // Include the artificial time in the accumulated sum.
-                qMinusOne) -
+                qMinusOne) - // Supply qMinusOne as input 2 to Pow.
             1.0; // Subtract this value from the first term.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             context.InitialTemperature * // Use this value as a factor in the product.
             numerator / // Use the numerator as a factor in the product.
             denominator; // Use this denominator to scale the numerator.

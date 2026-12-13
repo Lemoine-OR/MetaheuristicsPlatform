@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation;
+namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the MetaheuristicsPlatform.Evaluation namespace.
 
 /// <summary>
 /// Repairs a decoded solution and may replace the solution value itself.

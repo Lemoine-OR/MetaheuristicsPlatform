@@ -34,7 +34,7 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0;
+                    for (int i = 0; // Process the indexed range using i to select the current entry.
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
@@ -52,7 +52,7 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
 
         return optimizer.Optimize( // Return the result of the operation configured by the following arguments.
             problem, // Supply the objective, search space, and optimization sense for this run.
-            new PsoParameters
+            new PsoParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 32, // Set the constructed object's swarm size before using it.
                 Topology = // Set the constructed object's topology before using it.
@@ -74,7 +74,7 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
                     } // Finish setting the selected fields before passing the constructed object onward.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            new MaxIterationsStoppingCriterion(10),
+            new MaxIterationsStoppingCriterion(10), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = 987654321UL // Fix the random stream for repeatable execution of this fixture.

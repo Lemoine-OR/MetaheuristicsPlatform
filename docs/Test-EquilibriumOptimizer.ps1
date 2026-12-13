@@ -12,7 +12,7 @@ if($entry.Count -ne 1){throw "Scientific contract expected exactly one structure
 if([string]$entry[0].doi -ne "10.1016/j.knosys.2019.105190"){throw "Scientific contract DOI mismatch for equilibrium-optimizer-faramarzi-heidarinejad-stephens-mirjalili-2020."}
 if([string]$entry[0].class -ne "EquilibriumOptimizer"){throw "Scientific contract runtime class mismatch for equilibrium-optimizer-faramarzi-heidarinejad-stephens-mirjalili-2020."}
 if([string]$entry[0].factoryMode -ne "direct"){throw "Scientific contract requires direct factory mode for equilibrium-optimizer-faramarzi-heidarinejad-stephens-mirjalili-2020."}
-$page=[System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
+$page=[System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Retain the page for rendering or validation.
 if(-not $page.Contains("10.1016/j.knosys.2019.105190") -or -not $page.Contains("equilibrium-optimizer-faramarzi-heidarinejad-stephens-mirjalili-2020") -or -not $page.Contains("### Update equations / iterations")){throw "Scientific contract page lacks structured identity/equation sections."}
 $source=[System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
 if(-not $source.Contains("MetaheuristicAlgorithmIds.EquilibriumOptimizer") -or -not $source.Contains("EquilibriumOptimizerReferences")){throw "Scientific contract source is not bound to the canonical ID/reference object."}

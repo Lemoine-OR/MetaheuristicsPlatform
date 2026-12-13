@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.AntColony;
+namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>Observable Ant System state for callbacks and custom stopping criteria.</summary>
 public readonly record struct AntSystemState(

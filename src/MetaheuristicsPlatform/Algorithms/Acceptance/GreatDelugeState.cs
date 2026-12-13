@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.Acceptance;
+namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
 /// <param name="CurrentObjective">Objective of the current search state.</param>

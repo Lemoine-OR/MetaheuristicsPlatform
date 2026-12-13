@@ -36,7 +36,7 @@ public class ParameterSettingFreeHarmonySearchBenchmarks // Keep the benchmark o
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(1000),
+            new MaxEvaluationsStoppingCriterion(1000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
@@ -44,7 +44,7 @@ public class ParameterSettingFreeHarmonySearchBenchmarks // Keep the benchmark o
     { // Compute a sum of squares without changing the decision vector.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < x.Length; // Keep this pass within the range ending at x.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.

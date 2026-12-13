@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.ReferenceGrade;
+using MetaheuristicsPlatform.ReferenceGrade; // Bring the MetaheuristicsPlatform.ReferenceGrade contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -12,7 +12,7 @@ public sealed class BenchmarkProtocolTests // Group the scenarios that exercise 
         protocol.Validate();
 
         var result = new BenchmarkResultEnvelope(
-            protocol.ProtocolId,
+            protocol.ProtocolId, // Read the protocol id value for BenchmarkResultEnvelope.
             "algorithm-id", // Supply this fixed value at argument 2 of BenchmarkResultEnvelope.
             "0.169.0", // Supply this fixed value at argument 3 of BenchmarkResultEnvelope.
             1UL, // Supply this fixed value at argument 4 of BenchmarkResultEnvelope.

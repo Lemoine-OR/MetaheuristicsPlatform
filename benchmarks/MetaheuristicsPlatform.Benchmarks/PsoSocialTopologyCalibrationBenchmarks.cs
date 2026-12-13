@@ -27,7 +27,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
     { // Prepare reusable inputs outside the timed benchmark iterations.
         const int dimension = 64;
 
-        _optimizer = new ParticleSwarmOptimizer();
+        _optimizer = new ParticleSwarmOptimizer(); // Set the optimizer for later work on this path.
 
         _problem = new ContinuousOptimizationProblem( // Update the problem definition for the current search step.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -48,21 +48,21 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
             },
             supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
-        _runtime = new OptimizationOptions
+        _runtime = new OptimizationOptions // Set the runtime for later work on this path.
         { // Supply the configuration values before the constructed object is used.
             Seed = 0xC0FFEEUL, // Set the constructed object's seed before using it.
             CallbackEvents = OptimizationCallbackEvents.None // Set the constructed object's callback events before using it.
         }; // Keep the completed fixture settings together as one input.
 
-        _stopping = new MaxIterationsStoppingCriterion(25);
+        _stopping = new MaxIterationsStoppingCriterion(25); // Set the stopping for later work on this path.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> CanonicalFullyConnected() =>
         Run(
             128, // Seed this independent run with the chosen repeatable starting state.
-            new FullyConnectedTopology(),
-            new CanonicalBestInfluencePolicy(
+            new FullyConnectedTopology(), // Construct the value consumed as input 2 to Run.
+            new CanonicalBestInfluencePolicy( // Construct the value consumed as input 3 to Run.
                 2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                 2.05)); // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
 
@@ -70,8 +70,8 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
     public OptimizationResult<double[]> CanonicalRing() =>
         Run(
             128, // Seed this independent run with the chosen repeatable starting state.
-            new RingTopology(),
-            new CanonicalBestInfluencePolicy(
+            new RingTopology(), // Construct the value consumed as input 2 to Run.
+            new CanonicalBestInfluencePolicy( // Construct the value consumed as input 3 to Run.
                 2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                 2.05)); // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
 
@@ -79,22 +79,22 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
     public OptimizationResult<double[]> FipsFullyConnected() =>
         Run(
             128, // Seed this independent run with the chosen repeatable starting state.
-            new FullyConnectedTopology(),
-            new FullyInformedInfluencePolicy(4.10));
+            new FullyConnectedTopology(), // Construct the value consumed as input 2 to Run.
+            new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> FipsRing() =>
         Run(
             128, // Seed this independent run with the chosen repeatable starting state.
-            new RingTopology(),
-            new FullyInformedInfluencePolicy(4.10));
+            new RingTopology(), // Construct the value consumed as input 2 to Run.
+            new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> DClusterFips() =>
         Run(
             110, // Seed this independent run with the chosen repeatable starting state.
-            new DClusterTopology(clusterSize: 10),
-            new FullyInformedInfluencePolicy(4.10));
+            new DClusterTopology(clusterSize: 10), // Construct the value consumed as input 2 to Run.
+            new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
 
     private OptimizationResult<double[]> Run(
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
@@ -120,7 +120,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
             _problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-            _stopping,
-            _runtime);
+            _stopping, // Supply _stopping as input 4 to Optimize.
+            _runtime); // Supply _runtime as input 5 to Optimize.
     } // End Run after resolving its result or failure path.
 } // End the fixture scope for PsoSocialTopologyCalibrationBenchmarks.

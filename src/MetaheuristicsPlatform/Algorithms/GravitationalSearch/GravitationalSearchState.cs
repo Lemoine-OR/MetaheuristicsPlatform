@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch;
+namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GravitationalSearch namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum GravitationalSearchPhase { // Identifies the algorithm phase reported by a search checkpoint.

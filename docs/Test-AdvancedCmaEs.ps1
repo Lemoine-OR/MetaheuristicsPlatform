@@ -38,7 +38,7 @@ foreach ($relative in @(
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Advanced CMA-ES validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $kernel =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\AdvancedCmaEsKernel.cs"
@@ -75,7 +75,7 @@ foreach ($doi in @(
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced CMA-ES validation: reference DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\cma-es-component-catalog.json") |
@@ -116,7 +116,7 @@ foreach ($pageRelative in @(
     "docs\pages\algorithms\active-cma-es-hansen-ros-2010.md",
     "docs\pages\algorithms\separable-cma-es-ros-hansen-2008.md"
 )) { # Finish collecting the input list before processing its entries.
-    $page = Read-Utf8 $pageRelative
+    $page = Read-Utf8 $pageRelative # Retain the page for rendering or validation.
 
     if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
         throw "Advanced CMA-ES validation: '$pageRelative' contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
@@ -125,8 +125,8 @@ foreach ($pageRelative in @(
     if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stated validation precondition.
         throw "Advanced CMA-ES validation: '$pageRelative' contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Advanced CMA-ES validation passed: weighted Active CMA-ES + linear-memory sep-CMA-ES executable with stable v0.47 identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

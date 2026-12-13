@@ -11,7 +11,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Late Acceptance validation: missing '$Relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-    return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8)
+    return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8) # Return the stated value or end the helper on this control path.
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
@@ -70,6 +70,6 @@ foreach($demonId in @(
     if($d.Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Late Acceptance validation: distinct Demon entry '$demonId' must remain cataloged." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 Write-Host "Late Acceptance validation passed: final Burke-Bykov LAHC executable; distinct Demon identities remain separately cataloged." -ForegroundColor Green # Emit the operation status to the runner log.

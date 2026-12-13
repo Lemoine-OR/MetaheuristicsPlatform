@@ -1,9 +1,9 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
+namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the following types in the MetaheuristicsPlatform.Algorithms.IteratedGreedy namespace.
 
 /// <summary>Acceptance data for one complete reconstructed Iterated Greedy candidate.</summary>
 public readonly record struct IteratedGreedyAcceptanceContext(
@@ -16,9 +16,9 @@ public readonly record struct IteratedGreedyAcceptanceContext(
     /// <summary>The signed change in objective expressed as deterioration in the optimization direction.</summary>
     public double Degradation =>
         TrajectoryObjectiveComparison.ComputeDegradation(
-            Sense,
-            CurrentObjective,
-            CandidateObjective);
+            Sense, // Supply Sense as input 1 to ComputeDegradation.
+            CurrentObjective, // Supply CurrentObjective as input 2 to ComputeDegradation.
+            CandidateObjective); // Supply CandidateObjective as input 3 to ComputeDegradation.
 } // End the scope of the members that make up IteratedGreedyAcceptanceContext.
 
 /// <summary>Acceptance policy for a complete Iterated Greedy candidate.</summary>
@@ -56,7 +56,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return
-            double.IsFinite(context.CandidateObjective) &&
+            double.IsFinite(context.CandidateObjective) && // Compute the value returned to the caller at this exit point.
             TrajectoryObjectiveComparison.IsBetter( // Require this additional condition before taking the guarded path.
                 context.Sense, // Pass the configured optimization direction to IsBetter.
                 context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
@@ -79,7 +79,7 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
         if (!double.IsFinite(temperature) || temperature <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(temperature)); // Stop this path and report the exception instead of returning a partial result.
 
-        Temperature = temperature;
+        Temperature = temperature; // Set the temperature for later work on this path.
     } // Complete ConstantTemperatureIteratedGreedyAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Effective temperature used by the acceptance policy.</summary>
@@ -96,13 +96,13 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (!double.IsFinite(context.CandidateObjective) ||
+        if (!double.IsFinite(context.CandidateObjective) || // Take this branch when any of the stated alternatives holds.
             !double.IsFinite(context.CurrentObjective)) // Allow this alternative condition to satisfy the check.
         { // Handle the relevant numerical validity case before proceeding.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Finish handling numerical validity before rejoining the common path.
 
-        if (TrajectoryObjectiveComparison.IsBetter(
+        if (TrajectoryObjectiveComparison.IsBetter( // Take this branch when any of the stated alternatives holds.
                 context.Sense, // Pass the configured optimization direction to IsBetter.
                 context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
                 context.CurrentObjective) || // Use context's current objective as an input to IsBetter.
@@ -110,12 +110,12 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
                 context.CandidateObjective, // Use context's candidate objective as an input to IsEqual.
                 context.CurrentObjective)) // Use context's current objective as an input to IsEqual.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return true;
+            return true; // Report the affirmative outcome for this path.
         } // Keep the improvement update within the successful comparison branch.
 
         double probability =
-            Math.Exp(-context.Degradation / Temperature);
+            Math.Exp(-context.Degradation / Temperature); // Use the result of Exp as the probability for subsequent work.
 
-        return random.NextDouble() < probability;
+        return random.NextDouble() < probability; // Use the comparison outcome as the method's result.
     } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up ConstantTemperatureIteratedGreedyAcceptancePolicy.

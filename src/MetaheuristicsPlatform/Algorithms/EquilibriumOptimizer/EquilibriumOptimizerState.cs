@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer;
+namespace MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer; // Keep the following types in the MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum EquilibriumOptimizerPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

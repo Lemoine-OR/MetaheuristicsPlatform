@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa namespace.
 /// <summary>Implements SMS-EMOA for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameters>
@@ -11,7 +11,7 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.SmsEmoa,
+        Id = MetaheuristicAlgorithmIds.SmsEmoa, // Set the id for later work on this path.
         Name = "SMS-EMOA", // Set the constructed object's name before using it.
         Acronym = "SMS-EMOA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -58,7 +58,7 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 int local = Enumerable.Range(0, worstFront.Count)
-                    .OrderBy(index => HypervolumeUtilities.Contribution(worstFront, index, problem.ObjectiveSenses))
+                    .OrderBy(index => HypervolumeUtilities.Contribution(worstFront, index, problem.ObjectiveSenses)) // Apply the stated ordering key to the sequence.
                     .First();
                 removeIndex = population.IndexOf(worstFront[local]); // Refresh the remove index before downstream comparisons or updates.
             } // Finish the alternative path before continuing.

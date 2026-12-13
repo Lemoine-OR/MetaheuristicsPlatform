@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.AntColony;
+namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>
 /// Generic canonical Ant System foundation of Dorigo, Maniezzo and Colorni.
@@ -18,8 +18,8 @@ public sealed class AntSystemOptimizer<
     TPheromoneKey,
     TEnumerator> :
     IMetaheuristic<TSolution, AntSystemParameters>
-    where TPheromoneKey : notnull
-    where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent>
+    where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
+    where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntSystemOptimizer within this type.
     private readonly AntSystemConstructionEngine<
         TSolution,
@@ -44,7 +44,7 @@ public sealed class AntSystemOptimizer<
         IAntSystemDepositPolicy<TSolution> depositPolicy, // Policy that computes pheromone deposits.
         IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null) // Optional equality comparer for pheromone keys.
     { // Establish the initial state of AntSystemOptimizer.
-        _construction =
+        _construction = // Set the construction for later work on this path.
             new AntSystemConstructionEngine<
                 TSolution,
                 TComponent,
@@ -53,25 +53,25 @@ public sealed class AntSystemOptimizer<
                 constructionModel ??
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
-        _depositPolicy =
-            depositPolicy ??
+        _depositPolicy = // Set the deposit policy for later work on this path.
+            depositPolicy ?? // Compute the next deposit policy from the following expression.
             throw new ArgumentNullException(nameof(depositPolicy)); // Supply the fallback when the preferred value is unavailable.
 
-        _pheromoneKeyComparer = pheromoneKeyComparer;
+        _pheromoneKeyComparer = pheromoneKeyComparer; // Set the pheromone key comparer for later work on this path.
     } // Complete AntSystemOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.AntSystem,
+        Id = MetaheuristicAlgorithmIds.AntSystem, // Set the id for later work on this path.
         Name = "Ant System - Dorigo-Maniezzo-Colorni", // Set the constructed object's name before using it.
         Acronym = "AS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = // Group the implementation under the scientific families listed below.
-            MetaheuristicFamily.SwarmIntelligence |
+            MetaheuristicFamily.SwarmIntelligence | // Compute the next families from the following expression.
             MetaheuristicFamily.Constructive, // Include this flag alongside the other capabilities described by the mask.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-            MetaheuristicMechanism.Swarm |
+            MetaheuristicMechanism.Swarm | // Compute the next mechanisms from the following expression.
             MetaheuristicMechanism.Constructive | // Include this flag alongside the other capabilities described by the mask.
             MetaheuristicMechanism.MemoryBased, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -118,7 +118,7 @@ public sealed class AntSystemOptimizer<
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>( // Construct the value used for the context carrying run state and services before invoking its consumers.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
                 problem, // Pass the problem definition to OptimizationContext<TSolution>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -130,7 +130,7 @@ public sealed class AntSystemOptimizer<
             new AntSystemPheromoneMemory<TPheromoneKey>( // Construct the value used for pheromones before invoking its consumers.
                 parameters.InitialPheromone, // Use the configured initial pheromone for this operation.
                 parameters.EvaporationRate, // Use the configured evaporation rate for this operation.
-                _pheromoneKeyComparer);
+                _pheromoneKeyComparer); // Supply _pheromoneKeyComparer as input 3 to AntSystemPheromoneMemory<TPheromoneKey>.
 
         var state =
             new AntSystemState( // Construct the value used for the current algorithm state before invoking its consumers.
@@ -162,7 +162,7 @@ public sealed class AntSystemOptimizer<
 
             double? iterationBest = null;
 
-            for (int ant = 0;
+            for (int ant = 0; // Process the indexed range using ant to select the current entry.
                  ant < parameters.AntCount; // Keep this pass within the range ending at parameters.AntCount.
                  ant++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the ant index.
@@ -172,7 +172,7 @@ public sealed class AntSystemOptimizer<
                     _construction.Construct( // Compute construction from the inputs supplied in the following call.
                         problem, // Pass the problem definition to Construct.
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                        pheromones,
+                        pheromones, // Supply pheromones as input 3 to Construct.
                         parameters.Alpha, // Use the configured alpha for this operation.
                         parameters.Beta, // Use the configured beta for this operation.
                         parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
@@ -184,12 +184,12 @@ public sealed class AntSystemOptimizer<
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new AntSystemState(
-                        iteration - 1,
+                        iteration - 1, // Pass the difference of these values to AntSystemState.
                         antsConstructed, // Carry the computed ants constructed into AntSystemState.
                         constructionSteps, // Carry the computed construction steps into AntSystemState.
                         transitionEvaluations, // Carry the computed transition evaluations into AntSystemState.
-                        pheromones.Count,
-                        pheromones.EvaporationRounds,
+                        pheromones.Count, // Read the count value for AntSystemState.
+                        pheromones.EvaporationRounds, // Read the evaporation rounds value for AntSystemState.
                         depositApplications, // Carry the computed deposit applications into AntSystemState.
                         iterationBest); // Carry the computed iteration best into AntSystemState.
 
@@ -198,29 +198,29 @@ public sealed class AntSystemOptimizer<
                         construction.Solution, // Use construction's solution as an input to Evaluate.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                if (!iterationBest.HasValue ||
+                if (!iterationBest.HasValue || // Take this branch when any of the stated alternatives holds.
                     problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                         objective, // Pass the objective value to IsBetter.
                         iterationBest.Value)) // Use iterationBest's value as an input to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    iterationBest = objective;
+                    iterationBest = objective; // Set the iteration best for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new AntSystemState(
-                        iteration - 1,
+                        iteration - 1, // Pass the difference of these values to AntSystemState.
                         antsConstructed, // Carry the computed ants constructed into AntSystemState.
                         constructionSteps, // Carry the computed construction steps into AntSystemState.
                         transitionEvaluations, // Carry the computed transition evaluations into AntSystemState.
-                        pheromones.Count,
-                        pheromones.EvaporationRounds,
+                        pheromones.Count, // Read the count value for AntSystemState.
+                        pheromones.EvaporationRounds, // Read the evaporation rounds value for AntSystemState.
                         depositApplications, // Carry the computed deposit applications into AntSystemState.
                         iterationBest); // Carry the computed iteration best into AntSystemState.
 
                 colony.Add(
-                    new CompletedAnt(
-                        construction.Solution,
-                        construction.PheromoneKeys,
+                    new CompletedAnt( // Construct the value consumed as input 1 to Add.
+                        construction.Solution, // Read the solution value for CompletedAnt.
+                        construction.PheromoneKeys, // Read the pheromone keys value for CompletedAnt.
                         objective)); // Pass the objective value to CompletedAnt.
 
                 StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
@@ -234,7 +234,7 @@ public sealed class AntSystemOptimizer<
 
             pheromones.Evaporate();
 
-            for (int ant = 0;
+            for (int ant = 0; // Process the indexed range using ant to select the current entry.
                  ant < colony.Count; // Keep this pass within the range ending at colony.Count.
                  ant++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the ant index.
@@ -245,7 +245,7 @@ public sealed class AntSystemOptimizer<
                     _depositPolicy.GetDeposit( // Compute deposit from the inputs supplied in the following call.
                         completed.Solution, // Use completed's solution as an input to GetDeposit.
                         completed.Objective, // Use completed's objective as an input to GetDeposit.
-                        ant,
+                        ant, // Supply ant as input 3 to GetDeposit.
                         parameters.AntCount, // Use the configured ant count for this operation.
                         problem); // Pass the problem definition to GetDeposit.
 
@@ -269,13 +269,13 @@ public sealed class AntSystemOptimizer<
                     antsConstructed, // Carry the computed ants constructed into AntSystemState.
                     constructionSteps, // Carry the computed construction steps into AntSystemState.
                     transitionEvaluations, // Carry the computed transition evaluations into AntSystemState.
-                    pheromones.Count,
-                    pheromones.EvaporationRounds,
+                    pheromones.Count, // Read the count value for AntSystemState.
+                    pheromones.EvaporationRounds, // Read the evaporation rounds value for AntSystemState.
                     depositApplications, // Carry the computed deposit applications into AntSystemState.
                     iterationBest); // Carry the computed iteration best into AntSystemState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                iterationBest,
+                iterationBest, // Supply iterationBest as input 1 to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
@@ -289,8 +289,8 @@ public sealed class AntSystemOptimizer<
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumAntSystemIterations",
-                "The configured Ant System iteration limit was reached."),
+                "MaximumAntSystemIterations", // Supply the literal text used by Stop on this path.
+                "The configured Ant System iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 

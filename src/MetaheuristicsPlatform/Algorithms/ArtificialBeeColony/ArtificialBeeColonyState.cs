@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
+namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ArtificialBeeColony namespace.
 
 /// <summary>Canonical ABC lifecycle phase.</summary>
 public enum ArtificialBeeColonyPhase // Canonical ABC lifecycle phase.

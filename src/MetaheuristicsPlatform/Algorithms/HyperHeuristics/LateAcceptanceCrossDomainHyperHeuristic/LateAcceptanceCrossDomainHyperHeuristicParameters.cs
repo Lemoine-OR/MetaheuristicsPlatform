@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Late Acceptance Cross Domain Hyper Heuristic implementation.</summary>
 public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheuristicParameters

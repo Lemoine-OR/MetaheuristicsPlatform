@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Core;
+namespace MetaheuristicsPlatform.Core; // Keep the following types in the MetaheuristicsPlatform.Core namespace.
 
 /// <summary>
 /// Creates a stable snapshot of a candidate when it becomes the best-so-far solution.
@@ -31,7 +31,7 @@ public sealed class DelegateSolutionCloner<TSolution> : ISolutionCloner<TSolutio
     /// <summary>Initializes the cloner.</summary>
     public DelegateSolutionCloner(Func<TSolution, TSolution> clone) // Initializes the cloner.
     { // Establish the initial state of DelegateSolutionCloner.
-        _clone = clone ?? throw new ArgumentNullException(nameof(clone));
+        _clone = clone ?? throw new ArgumentNullException(nameof(clone)); // Set the clone for later work on this path.
     } // Complete DelegateSolutionCloner construction after its initialization steps.
 
     /// <inheritdoc />

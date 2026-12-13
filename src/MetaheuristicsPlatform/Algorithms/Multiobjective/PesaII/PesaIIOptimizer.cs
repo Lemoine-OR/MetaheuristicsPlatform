@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII namespace.
 /// <summary>Implements PESA-II for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
@@ -11,7 +11,7 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.PesaII,
+        Id = MetaheuristicAlgorithmIds.PesaII, // Set the id for later work on this path.
         Name = "PESA-II", // Set the constructed object's name before using it.
         Acronym = "PESA-II", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.

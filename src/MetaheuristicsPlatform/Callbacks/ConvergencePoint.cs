@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Callbacks;
+namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the MetaheuristicsPlatform.Callbacks namespace.
 
 /// <summary>
 /// One lightweight point in an optional convergence trace.

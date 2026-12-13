@@ -8,7 +8,7 @@ public sealed class PsoDynamicsTests // Group the scenarios that exercise this f
     public void ClercKennedy_DefaultPhi_HasExpectedConstriction()
     { // Set up the input and exercise the contract under test.
         double chi =
-            PsoConstrictionFactor.Compute(4.10);
+            PsoConstrictionFactor.Compute(4.10); // Use the result of Compute as the chi for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.7298437881283576, // Supply the expected value from the fixture's contract.
@@ -23,7 +23,7 @@ public sealed class PsoDynamicsTests // Group the scenarios that exercise this f
             new ConstantInertiaDynamics(0.7); // Construct the value used for dynamics before invoking its consumers.
 
         PsoVelocityCoefficients coefficients =
-            dynamics.GetCoefficients(100);
+            dynamics.GetCoefficients(100); // Use the result of GetCoefficients as the coefficients for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.7, // Supply the expected value from the fixture's contract.

@@ -4,7 +4,7 @@ param()
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot # Resolve the root for the file operation that follows.
 Push-Location $root # Use the selected checkout as the base for relative paths in this operation.
 try { # Keep this operation under the cleanup that follows.
     $project = Join-Path $PSScriptRoot 'VerifySourceSyntax/VerifySourceSyntax.csproj'
@@ -15,7 +15,7 @@ try { # Keep this operation under the cleanup that follows.
     $csharp = & dotnet $assembly --line-comments
     if ($LASTEXITCODE -ne 0) { throw 'Could not measure C# line coverage.' }
 
-    $files = & git -c core.quotepath=false ls-files '*.ps1' '.github/workflows/*.yml' '.github/workflows/*.yaml'
+    $files = & git -c core.quotepath=false ls-files '*.ps1' '.github/workflows/*.yml' '.github/workflows/*.yaml' # Collect the files for the next processing step.
     if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate tracked scripts and workflows.' }
 
     $scripts = foreach ($path in $files | Where-Object { $_ -like '*.ps1' }) { # Process the current source or artifact path before advancing the input collection.
@@ -30,7 +30,7 @@ try { # Keep this operation under the cleanup that follows.
 
         $code = [Collections.Generic.HashSet[int]]::new()
         $comments = [Collections.Generic.HashSet[int]]::new()
-        foreach ($token in $tokens) {
+        foreach ($token in $tokens) { # Handle each entry in the supplied collection before moving to the next one.
             if ($token.Kind -in 'NewLine', 'EndOfInput') { continue }
 
             $startingLine = $token.Extent.StartLineNumber
@@ -49,7 +49,7 @@ try { # Keep this operation under the cleanup that follows.
                     [void]$code.Add($line)
                 }
             }
-        }
+        } # Finish the per-entry work before advancing the enumeration.
 
         $comments.IntersectWith($code)
         [pscustomobject]@{

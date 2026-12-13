@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Random connected graph: a random spanning tree guarantees connectivity,
@@ -22,8 +22,8 @@ public sealed class RandomConnectedTopology : IPsoTopology
             throw new ArgumentOutOfRangeException(nameof(extraEdgeProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        ExtraEdgeProbability = extraEdgeProbability;
-        IncludeSelf = includeSelf;
+        ExtraEdgeProbability = extraEdgeProbability; // Set the extra edge probability for later work on this path.
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete RandomConnectedTopology construction after its initialization steps.
 
     /// <summary>The probability of adding a supplementary edge to the connected graph.</summary>
@@ -34,7 +34,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "random-connected",
+        Id = "random-connected", // Set the id for later work on this path.
         Name = "Random Connected", // Set the constructed object's name before using it.
         Dynamics = PsoTopologyDynamics.RandomStatic, // Set the constructed object's dynamics before using it.
         IsPublishedExactVariant = false, // Set the constructed object's is published exact variant before using it.
@@ -56,7 +56,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
         int[] order = Enumerable.Range(0, n).ToArray();
         Shuffle(order, random);
 
-        for (int i = 1; i < n; i++)
+        for (int i = 1; i < n; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int parent = order[random.NextInt32(i)];
             builder.AddEdge(order[i], parent);
@@ -64,7 +64,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            for (int j = i + 1; j < n; j++)
+            for (int j = i + 1; j < n; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 if (random.NextDouble() < ExtraEdgeProbability) // Enter this case when the value reaches the lower side of the comparison boundary.
                 { // Keep the work that depends on this condition within the guarded path.
@@ -74,12 +74,12 @@ public sealed class RandomConnectedTopology : IPsoTopology
         } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static void Shuffle(int[] values, IRandomSource random)
     { // Limit intermediate state for Shuffle to the current operation.
-        for (int i = values.Length - 1; i > 0; i--)
+        for (int i = values.Length - 1; i > 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int j = random.NextInt32(i + 1);
             (values[i], values[j]) = (values[j], values[i]);

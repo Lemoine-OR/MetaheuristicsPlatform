@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII namespace.
 /// <summary>Defines the settings passed to the Pesa II implementation.</summary>
 public sealed class PesaIIParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for PesaIIParameters within this type.

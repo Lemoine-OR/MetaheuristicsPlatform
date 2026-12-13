@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa namespace.
 
 /// <summary>Defines the settings passed to the Tessema Yen Penalty Ga implementation.</summary>
 public sealed class TessemaYenPenaltyGaParameters : IMetaheuristicParameters

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Delegates;
+namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Delegates namespace.
 
 /// <summary>Adapts a caller&apos;s repair operation to the evaluation pipeline.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -14,7 +14,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
     public DelegateSolutionRepair( // Compatibility constructor for mutable reference-type solutions.
         SolutionMutationDelegate<TSolution> repair) // Receive the repair through the SolutionMutationDelegate<TSolution> contract.
     { // Establish the initial state of DelegateSolutionRepair.
-        ArgumentNullException.ThrowIfNull(repair);
+        ArgumentNullException.ThrowIfNull(repair); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (typeof(TSolution).IsValueType) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -24,7 +24,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
                 nameof(repair)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        _byValueRepair = repair;
+        _byValueRepair = repair; // Set the by value repair for later work on this path.
     } // Complete DelegateSolutionRepair construction after its initialization steps.
 
     /// <summary>
@@ -33,8 +33,8 @@ public sealed class DelegateSolutionRepair<TSolution> :
     public DelegateSolutionRepair( // Preferred constructor. Correct for both reference and value types.
         RefSolutionMutationDelegate<TSolution> repair) // Receive the repair through the RefSolutionMutationDelegate<TSolution> contract.
     { // Establish the initial state of DelegateSolutionRepair.
-        _byRefRepair =
-            repair ??
+        _byRefRepair = // Set the by ref repair for later work on this path.
+            repair ?? // Compute the next by ref repair from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(repair)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateSolutionRepair construction after its initialization steps.

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
+namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ScatterSearch namespace.
 
 /// <summary>Algorithm-specific state exposed through the common OptimizationContext.</summary>
 public sealed record ScatterSearchState(

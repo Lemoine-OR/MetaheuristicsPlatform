@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the MetaheuristicsPlatform.Algorithms.DE.Execution contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
@@ -65,25 +65,25 @@ public sealed class JdeParameters :
                 "Canonical jDE uses DE/rand/1/bin and therefore requires at least four individuals."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ArgumentNullException.ThrowIfNull(
-            VariationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            VariationExecution); // Supply VariationExecution as input 1 to ThrowIfNull.
 
-        ArgumentNullException.ThrowIfNull(
-            EvaluationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
         VariationExecution.Validate();
         EvaluationExecution.Validate();
 
         _ = // Replace the  with the value returned by CreateAdaptationPolicy.
-            CreateAdaptationPolicy();
+            CreateAdaptationPolicy(); // Use the result of CreateAdaptationPolicy to refresh the .
     } // Return normally once the applicable validation checks have passed.
 
     internal JdeParameterAdaptationPolicy CreateAdaptationPolicy() =>
         new( // Assemble the target-typed result using the ordered inputs below.
-            InitialDifferentialWeight,
-            InitialCrossoverProbability,
-            DifferentialWeightLowerBound,
-            DifferentialWeightRange,
-            DifferentialWeightAdaptationProbability,
-            CrossoverAdaptationProbability);
+            InitialDifferentialWeight, // Supply InitialDifferentialWeight as input 1 to the enclosing constructor.
+            InitialCrossoverProbability, // Supply InitialCrossoverProbability as input 2 to the enclosing constructor.
+            DifferentialWeightLowerBound, // Supply DifferentialWeightLowerBound as input 3 to the enclosing constructor.
+            DifferentialWeightRange, // Supply DifferentialWeightRange as input 4 to the enclosing constructor.
+            DifferentialWeightAdaptationProbability, // Supply DifferentialWeightAdaptationProbability as input 5 to the enclosing constructor.
+            CrossoverAdaptationProbability); // Supply CrossoverAdaptationProbability as input 6 to the enclosing constructor.
 } // End the scope of the members that make up JdeParameters.

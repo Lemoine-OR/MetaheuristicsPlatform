@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Complete communication graph. This is the graph underlying classical global-best (gbest) PSO.
@@ -12,7 +12,7 @@ public sealed class FullyConnectedTopology : IPsoTopology
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     public FullyConnectedTopology(bool includeSelf = true) // Creates the communication topology with the supplied structure.
     { // Establish the initial state of FullyConnectedTopology.
-        IncludeSelf = includeSelf;
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete FullyConnectedTopology construction after its initialization steps.
 
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
@@ -21,7 +21,7 @@ public sealed class FullyConnectedTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "fully-connected",
+        Id = "fully-connected", // Set the id for later work on this path.
         Name = "Fully Connected", // Set the constructed object's name before using it.
         Aliases = new[] { "gbest communication graph", "all" }, // Set the constructed object's aliases before using it.
         Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
@@ -44,15 +44,15 @@ public sealed class FullyConnectedTopology : IPsoTopology
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 
-        for (int i = 0; i < context.SwarmSize; i++)
+        for (int i = 0; i < context.SwarmSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            for (int j = i + 1; j < context.SwarmSize; j++)
+            for (int j = i + 1; j < context.SwarmSize; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 builder.AddEdge(i, j);
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up FullyConnectedTopology.

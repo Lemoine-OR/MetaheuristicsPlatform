@@ -13,13 +13,13 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     public void GlsPenalizationEscapesOriginalLocalOptimum()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new SingleFeatureModel(),
+            new SingleFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
             objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new PiecewiseMinProblem(),
-            new GuidedLocalSearchParameters
+            new PiecewiseMinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new GuidedLocalSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0, // Set the constructed object's penalty weight before using it.
                 MaximumPenaltyUpdates = 1, // Set the constructed object's maximum penalty updates before using it.
@@ -40,13 +40,13 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     public void GlsPenalizesAllMaximumUtilityTies()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new TiedFeatureModel(),
+            new TiedFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
             objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new PiecewiseMinProblem(),
-            new GuidedLocalSearchParameters
+            new PiecewiseMinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new GuidedLocalSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 1.0, // Set the constructed object's penalty weight before using it.
                 MaximumPenaltyUpdates = 1 // Set the constructed object's maximum penalty updates before using it.
@@ -66,13 +66,13 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     public void GlsGeneralizesPenaltyDirectionToMaximization()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new SingleFeatureModel(),
+            new SingleFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
             objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new PiecewiseMaxProblem(),
-            new GuidedLocalSearchParameters
+            new PiecewiseMaxProblem(), // Construct the value consumed as input 1 to Optimize.
+            new GuidedLocalSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0, // Set the constructed object's penalty weight before using it.
                 MaximumPenaltyUpdates = 1 // Set the constructed object's maximum penalty updates before using it.
@@ -90,13 +90,13 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         var problem = new CountingPiecewiseMinProblem();
         var optimizer = CreateOptimizer(
-            new SingleFeatureModel(),
-            new SingleFeaturePenaltyDeltaEvaluator(),
-            new PiecewiseObjectiveDeltaEvaluator());
+            new SingleFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
+            new SingleFeaturePenaltyDeltaEvaluator(), // Construct the value consumed as input 2 to CreateOptimizer.
+            new PiecewiseObjectiveDeltaEvaluator()); // Construct the value consumed as input 3 to CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             problem, // Supply the objective, search space, and optimization sense for this run.
-            new GuidedLocalSearchParameters
+            new GuidedLocalSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0, // Set the constructed object's penalty weight before using it.
                 MaximumPenaltyUpdates = 1 // Set the constructed object's maximum penalty updates before using it.
@@ -143,7 +143,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
-                "guided-local-search-voudouris-tsang-1999");
+                "guided-local-search-voudouris-tsang-1999"); // Supply the fixture text expected by GetRequired.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "guided-local-search-voudouris-tsang-1999", // Supply the expected value from the fixture's contract.
@@ -163,7 +163,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     public void DescriptorCarriesCanonicalGuidedLocalSearchReferences()
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
-            new SingleFeatureModel(),
+            new SingleFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
             objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
 
@@ -195,14 +195,14 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
                 int>? penaltyDeltaEvaluator,
             IMoveObjectiveDeltaEvaluator<int, int>? objectiveDeltaEvaluator) => // Receive the objective delta evaluator through the IMoveObjectiveDeltaEvaluator<int, int>? contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(
-                static (_, _) => 0),
-            new StepNeighborhood(),
-            new IntMoveOperator(),
-            featureModel,
-            objectiveDeltaEvaluator,
-            penaltyDeltaEvaluator,
-            new BoundsApplicability());
+            new DelegateNeighborhoodSearchInitialSolutionGenerator<int>( // Construct the value consumed as input 1 to the enclosing constructor.
+                static (_, _) => 0), // Provide the callback that supplies this argument's behavior when invoked.
+            new StepNeighborhood(), // Construct the value consumed as input 2 to the enclosing constructor.
+            new IntMoveOperator(), // Construct the value consumed as input 3 to the enclosing constructor.
+            featureModel, // Supply featureModel as input 4 to the enclosing constructor.
+            objectiveDeltaEvaluator, // Supply objectiveDeltaEvaluator as input 5 to the enclosing constructor.
+            penaltyDeltaEvaluator, // Supply penaltyDeltaEvaluator as input 6 to the enclosing constructor.
+            new BoundsApplicability()); // Construct the value consumed as input 7 to the enclosing constructor.
 
     private sealed class StepNeighborhood :
         IEnumeratedNeighborhood<int, int, StepEnumerator>
@@ -219,19 +219,19 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             if (_index == 0) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
                 _index++;
-                move = -1;
-                return true;
+                move = -1; // Set the move for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
                 _index++;
-                move = 1;
-                return true;
+                move = 1; // Set the move for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            move = default;
-            return false;
+            move = default; // Set the move for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for StepEnumerator.
 
@@ -311,33 +311,33 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
 
         public SingleFeatureEnumerator(int first)
         { // Establish the initial state of SingleFeatureEnumerator.
-            _first = first;
-            _second = default;
-            _count = 1;
-            _index = 0;
+            _first = first; // Set the first for later work on this path.
+            _second = default; // Set the second for later work on this path.
+            _count = 1; // Set the count for later work on this path.
+            _index = 0; // Set the index for later work on this path.
         } // Complete SingleFeatureEnumerator construction after its initialization steps.
 
         public SingleFeatureEnumerator(
             int first, // Receive the first through the int contract.
             int second) // Receive the second through the int contract.
         { // Establish the initial state of SingleFeatureEnumerator.
-            _first = first;
-            _second = second;
-            _count = 2;
-            _index = 0;
+            _first = first; // Set the first for later work on this path.
+            _second = second; // Set the second for later work on this path.
+            _count = 2; // Set the count for later work on this path.
+            _index = 0; // Set the index for later work on this path.
         } // Complete SingleFeatureEnumerator construction after its initialization steps.
 
         public bool MoveNext(out int feature)
         { // Prepare the local state needed to produce the result of MoveNext.
             if (_index >= _count) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                feature = default;
-                return false;
+                feature = default; // Set the feature for later work on this path.
+                return false; // Report the negative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            feature = _index == 0 ? _first : _second;
+            feature = _index == 0 ? _first : _second; // Set the feature for later work on this path.
             _index++;
-            return true;
+            return true; // Report the affirmative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for SingleFeatureEnumerator.
 
@@ -351,7 +351,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
-                PiecewiseMinProblem.Value(solution + move);
+                PiecewiseMinProblem.Value(solution + move); // Use the result of Value to refresh the candidate objective.
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for PiecewiseObjectiveDeltaEvaluator.
@@ -372,7 +372,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             int candidate = solution + move;
             int feature = FeatureFor(candidate);
             penalties.TryGetValue(feature, out int penalty); // Look up the requested key and use the success flag before reading its value.
-            candidatePenaltySum = penalty;
+            candidatePenaltySum = penalty; // Set the candidate penalty sum for later work on this path.
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for SingleFeaturePenaltyDeltaEvaluator.
@@ -407,7 +407,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public double Evaluate(int solution)
         { // Prepare the local state needed to produce the result of Evaluate.
             FullEvaluations++;
-            return PiecewiseMinProblem.Value(solution);
+            return PiecewiseMinProblem.Value(solution); // Return the result produced by Value directly to the caller.
         } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for CountingPiecewiseMinProblem.
 

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Callbacks;
+namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the MetaheuristicsPlatform.Callbacks namespace.
 
 /// <summary>
 /// Strongly typed zero-boxing callback delegate for optimization events.

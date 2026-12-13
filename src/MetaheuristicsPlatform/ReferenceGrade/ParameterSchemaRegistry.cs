@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.ReferenceGrade;
+namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in the MetaheuristicsPlatform.ReferenceGrade namespace.
 
 /// <summary>Records the type, default, and optional numeric bounds of a parameter.</summary>
 /// <param name="Name">Name used to identify the entry.</param>
@@ -53,7 +53,7 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
                 "Algorithm ID must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
                 nameof(algorithmId)); // Use the value computed by nameof as an input to ArgumentException.
 
-        ArgumentNullException.ThrowIfNull(descriptors);
+        ArgumentNullException.ThrowIfNull(descriptors); // Apply the ThrowIfNull guard before using the current inputs.
 
         ReferenceParameterDescriptor[] items = descriptors.ToArray();
         foreach (ReferenceParameterDescriptor item in items) // Process each item from the supplied sequence.

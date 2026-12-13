@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Toroidal two-dimensional Von Neumann neighborhood:
@@ -29,9 +29,9 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
             throw new ArgumentOutOfRangeException(nameof(columns)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        Rows = rows;
-        Columns = columns;
-        IncludeSelf = includeSelf;
+        Rows = rows; // Set the rows for later work on this path.
+        Columns = columns; // Set the columns for later work on this path.
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete ToroidalVonNeumannTopology construction after its initialization steps.
 
     /// <summary>The explicit row count for arranging particles on a toroidal grid, if supplied.</summary>
@@ -44,7 +44,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "toroidal-von-neumann",
+        Id = "toroidal-von-neumann", // Set the id for later work on this path.
         Name = "Toroidal Von Neumann", // Set the constructed object's name before using it.
         Aliases = new[] { "von Neumann", "square (Mendes et al. 2004)" }, // Set the constructed object's aliases before using it.
         Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
@@ -68,37 +68,37 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 
-        for (int row = 0; row < rows; row++)
+        for (int row = 0; row < rows; row++) // Process the indexed range using row to select the current entry.
         { // Process the current item selected by the row index.
-            for (int column = 0; column < columns; column++)
+            for (int column = 0; column < columns; column++) // Process the indexed range using column to select the current entry.
             { // Process the current item selected by the column index.
                 int node = Index(row, column, columns);
 
                 builder.AddEdge(
-                    node,
+                    node, // Supply node as input 1 to AddEdge.
                     Index(Mod(row - 1, rows), column, columns)); // Use the value computed by Index as an input to AddEdge.
 
                 builder.AddEdge(
-                    node,
+                    node, // Supply node as input 1 to AddEdge.
                     Index(Mod(row + 1, rows), column, columns)); // Use the value computed by Index as an input to AddEdge.
 
                 builder.AddEdge(
-                    node,
+                    node, // Supply node as input 1 to AddEdge.
                     Index(row, Mod(column - 1, columns), columns)); // Use the value computed by Index as an input to AddEdge.
 
                 builder.AddEdge(
-                    node,
+                    node, // Supply node as input 1 to AddEdge.
                     Index(row, Mod(column + 1, columns), columns)); // Use the value computed by Index as an input to AddEdge.
             } // Finish the current indexed update before advancing column.
         } // Finish the current indexed update before advancing row.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     private (int Rows, int Columns) ResolveDimensions(int swarmSize)
     { // Resolve the requested value from the available inputs and state.
-        if (Rows.HasValue && Columns.HasValue)
+        if (Rows.HasValue && Columns.HasValue) // Require all the stated predicates before taking this branch.
         { // Keep the work that depends on this condition within the guarded path.
             if (Rows.Value * Columns.Value != swarmSize) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.

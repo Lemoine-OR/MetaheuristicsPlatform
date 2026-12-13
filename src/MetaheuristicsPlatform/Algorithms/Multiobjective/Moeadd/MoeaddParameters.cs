@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd namespace.
 /// <summary>Defines the settings passed to the Moeadd implementation.</summary>
 public sealed class MoeaddParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for MoeaddParameters within this type.

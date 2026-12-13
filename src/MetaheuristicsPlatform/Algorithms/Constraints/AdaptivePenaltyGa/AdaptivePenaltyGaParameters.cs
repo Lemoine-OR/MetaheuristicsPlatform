@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa namespace.
 
 /// <summary>Defines the settings passed to the Adaptive Penalty Ga implementation.</summary>
 public sealed class AdaptivePenaltyGaParameters : IMetaheuristicParameters

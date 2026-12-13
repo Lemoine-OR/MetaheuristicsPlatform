@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa namespace.
 
 /// <summary>Implements Fuzzy-Clustering Niching Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class FuzzyClusteringNichingGaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.FuzzyClusteringNichingGa,
+            Id = MetaheuristicAlgorithmIds.FuzzyClusteringNichingGa, // Set the id for later work on this path.
             Name = "Fuzzy-Clustering Niching Genetic Algorithm", // Set the constructed object's name before using it.
             Acronym = "FCN-GA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -96,16 +96,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             MultimodalToolkit.PolynomialMutate(
-                child,
+                child, // Supply child as input 1 to PolynomialMutate.
                 problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                 random, // Pass the caller's random stream to PolynomialMutate.
-                mutationProbability,
+                mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                 parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             offspring.Add(
                 MultimodalToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                     problem, // Supply the problem definition to the evaluation operation.
-                    child,
+                    child, // Supply child as input 2 to Evaluate.
                     ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
         } // Return to the condition before attempting another pass.
 
@@ -116,7 +116,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
         population = // Update the parent population for the current search step.
-            SelectByFuzzyClusters(union, parameters.PopulationSize, parameters.ClusterCount, parameters.Fuzziness, problem.Sense);
+            SelectByFuzzyClusters(union, parameters.PopulationSize, parameters.ClusterCount, parameters.Fuzziness, problem.Sense); // Use the result of SelectByFuzzyClusters to refresh the population.
     } // Finish the current indexed update before advancing generation.
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
@@ -145,8 +145,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         int[] assignment =
             FuzzyClusterAssignment( // Compute assignment from the inputs supplied in the following call.
                 population, // Pass the parent population to FuzzyClusterAssignment.
-                k,
-                fuzziness);
+                k, // Supply k as input 2 to FuzzyClusterAssignment.
+                fuzziness); // Supply fuzziness as input 3 to FuzzyClusterAssignment.
 
         List<MultimodalCandidate> selected =
             new(populationSize); // Construct the value used for selected before invoking its consumers.
@@ -156,16 +156,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 1, // Use this as the first value in the max comparison.
                 populationSize / k); // Compare against this second value before choosing the max.
 
-        for (int cluster = 0; cluster < k; cluster++)
+        for (int cluster = 0; cluster < k; cluster++) // Process the indexed range using cluster to select the current entry.
             selected.AddRange( // Append the supplied group of entries in one operation.
                 population // Use the value computed by Take as an input to AddRange.
-                    .Where((candidate, index) =>
+                    .Where((candidate, index) => // Keep only entries that satisfy the specified predicate.
                         assignment[index] == cluster)
-                    .OrderBy(candidate =>
+                    .OrderBy(candidate => // Apply the stated ordering key to the sequence.
                         MultimodalToolkit.Key(
                             candidate.Objective, // Use candidate's objective as an input to Key.
                             sense)) // Pass the objective direction to Key.
-                    .Take(perCluster));
+                    .Take(perCluster)); // Restrict the sequence to the requested number of leading entries.
 
         foreach (MultimodalCandidate candidate in // Process each candidate from the supplied sequence.
             population.OrderBy(item =>
@@ -176,12 +176,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             if (selected.Count >= populationSize) // Enter this case when the value reaches the upper side of the comparison boundary.
                 break; // End the current traversal once this branch establishes its outcome.
 
-            if (!selected.Contains(candidate))
+            if (!selected.Contains(candidate)) // Handle the case rejected by the predicate.
                 selected.Add(candidate);
         } // Finish the current candidate before advancing the sequence.
 
-        return selected
-            .Take(populationSize)
+        return selected // Return the result produced by ToList directly to the caller.
+            .Take(populationSize) // Restrict the sequence to the requested number of leading entries.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // Return the selected item or outcome before the caller applies the next update.
 
@@ -191,46 +191,46 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         double fuzziness) // Receive the fuzziness through the double contract.
     { // Prepare the local state needed to produce the result of FuzzyClusterAssignment.
         double[][] centers =
-            population
-                .Take(clusterCount)
-                .Select(candidate =>
+            population // Use the result of ToArray as the centers for subsequent work.
+                .Take(clusterCount) // Restrict the sequence to the requested number of leading entries.
+                .Select(candidate => // Project each input entry to the form consumed by the next stage.
                     (double[])candidate.Position.Clone())
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         int[] assignment =
             new int[population.Count]; // Reserve the ordered storage for assignment before its entries are used.
 
-        for (int iteration = 0; iteration < 5; iteration++)
+        for (int iteration = 0; iteration < 5; iteration++) // Process the indexed range using iteration to select the current entry.
         { // Process the current item selected by the iteration index.
             double[][] weighted =
-                centers
-                    .Select(center =>
+                centers // Use the result of ToArray as the weighted for subsequent work.
+                    .Select(center => // Project each input entry to the form consumed by the next stage.
                         new double[center.Length])
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             double[] weights = // Allocate storage for the configured weight data before filling its entries.
                 new double[clusterCount]; // Allocate the array that will hold the configured weight data.
 
-            for (int i = 0; i < population.Count; i++)
+            for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 double[] memberships =
                     new double[clusterCount]; // Reserve the ordered storage for memberships before its entries are used.
 
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                for (int c = 0; c < clusterCount; c++)
+                for (int c = 0; c < clusterCount; c++) // Process the indexed range using c to select the current entry.
                 { // Process the current item selected by the c index.
                     double distance = // Compute the computed distance once for the operations that follow.
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             MultimodalToolkit.Distance( // Compute the computed distance using the operation and inputs below.
-                                population[i].Position,
+                                population[i].Position, // Read the position value for Distance.
                                 centers[c]), // Pass the selected entry from centers to Distance.
                             1e-12); // Compare against this second value before choosing the max.
 
                     memberships[c] = // Store this step's value in the selected entry of memberships.
                         Math.Pow( // Apply the specified exponent to the supplied base.
-                            1.0 / distance,
-                            2.0 / (fuzziness - 1.0));
+                            1.0 / distance, // Use the normalized result as input 1 to Pow.
+                            2.0 / (fuzziness - 1.0)); // Use the normalized result as input 2 to Pow.
 
                     sum += memberships[c]; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing c.
@@ -238,25 +238,25 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 int best = 0; // Initialize the best solution retained so far before accumulating contributions.
                 double bestMembership = -1.0; // Keep the best membership available while comparing subsequent candidates.
 
-                for (int c = 0; c < clusterCount; c++)
+                for (int c = 0; c < clusterCount; c++) // Process the indexed range using c to select the current entry.
                 { // Process the current item selected by the c index.
                     double membership =
                         memberships[c] / sum;
 
                     if (membership > bestMembership) // Enter this case when the value reaches the upper side of the comparison boundary.
                     { // Keep the work that depends on this condition within the guarded path.
-                        bestMembership = membership;
+                        bestMembership = membership; // Set the best membership for later work on this path.
                         best = c; // Update the best solution retained so far for the current search step.
                     } // Rejoin the enclosing operation after handling this condition.
 
                     double weight = // Compute the configured weight data once for the operations that follow.
                         Math.Pow( // Compute the configured weight data using the operation and inputs below.
-                            membership,
-                            fuzziness);
+                            membership, // Supply membership as input 1 to Pow.
+                            fuzziness); // Supply fuzziness as input 2 to Pow.
 
                     weights[c] += weight; // Accumulate this contribution in the indexed entry from the configured weight data.
 
-                    for (int d = 0;
+                    for (int d = 0; // Process the indexed range using d to select the current entry.
                          d < weighted[c].Length; // Keep this pass within the range ending at weighted[c].Length.
                          d++) // Advance the traversal index only after processing the current entry.
                         weighted[c][d] += // Accumulate the contribution in the selected entry of weighted[c].
@@ -267,9 +267,9 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 assignment[i] = best; // Store this step's value in the selected entry of assignment.
             } // Finish the current indexed update before advancing i.
 
-            for (int c = 0; c < clusterCount; c++)
+            for (int c = 0; c < clusterCount; c++) // Process the indexed range using c to select the current entry.
                 if (weights[c] > 0.0) // Proceed on this path only with a positive value for the indexed entry from the configured weight data.
-                    for (int d = 0;
+                    for (int d = 0; // Process the indexed range using d to select the current entry.
                          d < centers[c].Length; // Keep this pass within the range ending at centers[c].Length.
                          d++) // Advance the traversal index only after processing the current entry.
                         centers[c][d] = // Store this step's value in the selected entry of centers[c].

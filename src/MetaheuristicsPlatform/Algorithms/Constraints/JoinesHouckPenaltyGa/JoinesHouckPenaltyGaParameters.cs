@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.JoinesHouckPenaltyGa;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.JoinesHouckPenaltyGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.JoinesHouckPenaltyGa namespace.
 
 /// <summary>Defines the settings passed to the Joines Houck Penalty Ga implementation.</summary>
 public sealed class JoinesHouckPenaltyGaParameters : IMetaheuristicParameters

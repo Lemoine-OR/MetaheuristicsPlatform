@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Matheuristics;
+namespace MetaheuristicsPlatform.Matheuristics; // Keep the following types in the MetaheuristicsPlatform.Matheuristics namespace.
 
 /// <summary>Specifies the domain category of a subproblem variable.</summary>
 public enum MatheuristicVariableKind // Specifies the domain category of a subproblem variable.
@@ -55,10 +55,10 @@ public sealed class MatheuristicPoint // Stores coordinates and solver informati
             throw new ArgumentOutOfRangeException(nameof(objective)); // Stop this path and report the exception instead of returning a partial result.
 
         Values = values.ToArray(); // Replace the values with the value returned by ToArray.
-        Objective = objective;
-        IsIntegerFeasible = isIntegerFeasible;
-        ReducedCosts =
-            reducedCosts is null
+        Objective = objective; // Set the objective for later work on this path.
+        IsIntegerFeasible = isIntegerFeasible; // Set the is integer feasible for later work on this path.
+        ReducedCosts = // Set the reduced costs for later work on this path.
+            reducedCosts is null // Select the next reduced costs through the condition below.
                 ? Array.Empty<double>() // Use this value when the preceding condition holds.
                 : reducedCosts.ToArray(); // Use this alternative when the preceding condition fails.
     } // Complete MatheuristicPoint construction after its initialization steps.
@@ -105,9 +105,9 @@ public sealed class MatheuristicSolveResult // Records the outcome of an exact o
 { // Keep the implementation and owned state for MatheuristicSolveResult within this type.
     private MatheuristicSolveResult(bool hasSolution, MatheuristicPoint? point, int exploredNodes)
     { // Establish the initial state of MatheuristicSolveResult.
-        HasSolution = hasSolution;
-        Point = point;
-        ExploredNodes = exploredNodes;
+        HasSolution = hasSolution; // Set the has solution for later work on this path.
+        Point = point; // Set the point for later work on this path.
+        ExploredNodes = exploredNodes; // Set the explored nodes for later work on this path.
     } // Complete MatheuristicSolveResult construction after its initialization steps.
 
     /// <summary>Whether the solve returned a feasible point.</summary>
@@ -129,7 +129,7 @@ public sealed class MatheuristicSolveResult // Records the outcome of an exact o
     /// <returns>The successful solve result with its search effort.</returns>
     public static MatheuristicSolveResult FromPoint(MatheuristicPoint point, int exploredNodes = 0) // Builds an exact-repair outcome with a feasible point.
     { // Prepare the local state needed to produce the result of FromPoint.
-        ArgumentNullException.ThrowIfNull(point);
+        ArgumentNullException.ThrowIfNull(point); // Apply the ThrowIfNull guard before using the current inputs.
         return new MatheuristicSolveResult(true, point, exploredNodes); // Package this path's result using MatheuristicSolveResult.
     } // End FromPoint after resolving its result or failure path.
 } // End the scope of the members that make up MatheuristicSolveResult.
@@ -193,21 +193,21 @@ public sealed class MatheuristicOptimizationResult // Stores the selected soluti
         int iterations, // Number of completed iterations recorded by the run.
         ulong seed) // Random seed recorded for the run.
     { // Establish the initial state of MatheuristicOptimizationResult.
-        ArgumentNullException.ThrowIfNull(best);
-        ArgumentNullException.ThrowIfNull(exactRepairTrace);
+        ArgumentNullException.ThrowIfNull(best); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(exactRepairTrace); // Apply the ThrowIfNull guard before using the current inputs.
 
-        Best =
+        Best = // Set the best for later work on this path.
             new MatheuristicPoint(
-                best.Values,
-                best.Objective,
-                best.IsIntegerFeasible,
-                best.ReducedCosts);
+                best.Values, // Read the values value for MatheuristicPoint.
+                best.Objective, // Read the objective value for MatheuristicPoint.
+                best.IsIntegerFeasible, // Read the is integer feasible value for MatheuristicPoint.
+                best.ReducedCosts); // Read the reduced costs value for MatheuristicPoint.
 
         ExactRepairTrace = exactRepairTrace.ToArray(); // Replace the exact repair trace with the value returned by ToArray.
-        ExactSolves = exactSolves;
-        RelaxationSolves = relaxationSolves;
-        Iterations = iterations;
-        Seed = seed;
+        ExactSolves = exactSolves; // Set the exact solves for later work on this path.
+        RelaxationSolves = relaxationSolves; // Set the relaxation solves for later work on this path.
+        Iterations = iterations; // Set the iterations for later work on this path.
+        Seed = seed; // Set the seed for later work on this path.
     } // Complete MatheuristicOptimizationResult construction after its initialization steps.
 
     /// <summary>Best point recorded for the run.</summary>
@@ -229,7 +229,7 @@ public sealed class MatheuristicOptimizationResult // Stores the selected soluti
 /// <summary>Defines the execution contract for an optimizer that uses exact repair.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IExactRepairMatheuristicOptimizer<in TParameters>
-    where TParameters : IMetaheuristicParameters
+    where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IExactRepairMatheuristicOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -251,13 +251,13 @@ internal static class ExactRepairToolkit
         options ??= new OptimizationOptions();
         options.Validate();
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
-        return options.RandomSourceFactory.Create(seed);
+        return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     public static void ValidateDomain(IExactRepairMatheuristicDomain domain)
     { // Check the preconditions handled by ValidateDomain.
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
-        ArgumentNullException.ThrowIfNull(domain.VariableKinds);
+        ArgumentNullException.ThrowIfNull(domain.VariableKinds); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (domain.VariableKinds.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -284,7 +284,7 @@ internal static class ExactRepairToolkit
         ValidateRequest(domain, request);
 
         MatheuristicSolveResult result =
-            domain.SolveRelaxation(request, cancellationToken);
+            domain.SolveRelaxation(request, cancellationToken); // Use the result of SolveRelaxation as the result for subsequent work.
 
         relaxationSolves++;
 
@@ -315,7 +315,7 @@ internal static class ExactRepairToolkit
         ValidateRequest(domain, request);
 
         MatheuristicSolveResult result =
-            domain.SolveExact(request, cancellationToken);
+            domain.SolveExact(request, cancellationToken); // Use the result of SolveExact as the result for subsequent work.
 
         exactSolves++;
 
@@ -343,12 +343,12 @@ internal static class ExactRepairToolkit
             { // Dispatch the work using the requested mode or representation.
                 case MatheuristicVariableKind.Binary:
                     values[index] = values[index] >= 0.5 ? 1.0 : 0.0; // Write the indexed entry from the coordinate values into its indexed slot.
-                    break;
+                    break; // Leave this selector case before resuming the surrounding operation.
 
                 case MatheuristicVariableKind.Integer:
                     values[index] = // Write the indexed entry from the coordinate values into its indexed slot.
-                        Math.Round(values[index], MidpointRounding.AwayFromZero);
-                    break;
+                        Math.Round(values[index], MidpointRounding.AwayFromZero); // Use the result of Round to refresh the selected buffer entry.
+                    break; // Leave this selector case before resuming the surrounding operation.
             } // Rejoin the common path after the selected case finishes.
         } // Finish the current indexed update before advancing index.
 
@@ -422,14 +422,14 @@ internal static class ExactRepairToolkit
 
     public static int[] BinaryIndices(IExactRepairMatheuristicDomain domain) =>
         Enumerable.Range(0, domain.VariableKinds.Count)
-            .Where(index => domain.VariableKinds[index] == MatheuristicVariableKind.Binary)
+            .Where(index => domain.VariableKinds[index] == MatheuristicVariableKind.Binary) // Keep only entries that satisfy the specified predicate.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     public static int[] ActiveBinaryIndices(
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint point) => // Receive the point through the MatheuristicPoint contract.
         BinaryIndices(domain)
-            .Where(index => point.Values[index] >= 0.5)
+            .Where(index => point.Values[index] >= 0.5) // Keep only entries that satisfy the specified predicate.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     public static MatheuristicOptimizationResult Result(
@@ -441,9 +441,9 @@ internal static class ExactRepairToolkit
         ulong seed) => // Use the seed controlling the stochastic sequence supplied by the caller.
         new( // Assemble the target-typed result using the ordered inputs below.
             best, // Initialize the constructed value using the best solution retained so far.
-            trace,
-            exactSolves,
-            relaxationSolves,
+            trace, // Supply trace as input 2 to the enclosing constructor.
+            exactSolves, // Supply exactSolves as input 3 to the enclosing constructor.
+            relaxationSolves, // Supply relaxationSolves as input 4 to the enclosing constructor.
             iterations, // Initialize the constructed value using the iteration count.
             seed); // Initialize the constructed value using the seed controlling the stochastic sequence.
 
@@ -452,7 +452,7 @@ internal static class ExactRepairToolkit
         MatheuristicPoint point, // Receive the point through the MatheuristicPoint contract.
         bool requireIntegerFeasible) // Receive the require integer feasible through the bool contract.
     { // Check the preconditions handled by ValidatePoint.
-        ArgumentNullException.ThrowIfNull(point);
+        ArgumentNullException.ThrowIfNull(point); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (point.Values.Count != domain.VariableKinds.Count) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -473,7 +473,7 @@ internal static class ExactRepairToolkit
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         ExactRepairRequest request) // Receive the subproblem objective and restrictions imposed by the caller.
     { // Check the preconditions handled by ValidateRequest.
-        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(request); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (request.NodeLimit <= 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(request.NodeLimit)); // Stop this path and report the exception instead of returning a partial result.

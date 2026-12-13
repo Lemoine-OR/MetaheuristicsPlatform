@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa namespace.
 
 /// <summary>Defines the settings passed to the Adaptive Restricted Tournament Ga implementation.</summary>
 public sealed class AdaptiveRestrictedTournamentGaParameters : IMetaheuristicParameters

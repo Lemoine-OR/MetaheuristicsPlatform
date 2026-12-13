@@ -16,7 +16,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new SingleStepImprover());
+                new SingleStepImprover()); // Construct the value consumed as input 1 to CreateOptimizer.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             MetaheuristicAlgorithmIds.MemeticAlgorithm, // Supply the expected value from the fixture's contract.
@@ -38,7 +38,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1109/TEVC.2005.850260");
+                "10.1109/TEVC.2005.850260"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -74,11 +74,11 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 localSearch, // Carry the computed local search into CreateOptimizer.
-                new ProbabilisticMemeticLocalSearchPolicy(0.0));
+                new ProbabilisticMemeticLocalSearchPolicy(0.0)); // Construct the value consumed as input 2 to CreateOptimizer.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             Run( // Compute result from the inputs supplied in the following call.
-                optimizer,
+                optimizer, // Supply optimizer as input 1 to Run.
                 generations: 1, // Set the generations input explicitly for Run.
                 populationSize: 4); // Set the population size input explicitly for Run.
 
@@ -95,11 +95,11 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 localSearch, // Carry the computed local search into CreateOptimizer.
-                new EveryOffspringMemeticLocalSearchPolicy());
+                new EveryOffspringMemeticLocalSearchPolicy()); // Construct the value consumed as input 2 to CreateOptimizer.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             Run( // Compute result from the inputs supplied in the following call.
-                optimizer,
+                optimizer, // Supply optimizer as input 1 to Run.
                 generations: 1, // Set the generations input explicitly for Run.
                 populationSize: 4); // Set the population size input explicitly for Run.
 
@@ -116,10 +116,10 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 localSearch, // Carry the computed local search into CreateOptimizer.
-                new PeriodicMemeticLocalSearchPolicy(2));
+                new PeriodicMemeticLocalSearchPolicy(2)); // Construct the value consumed as input 2 to CreateOptimizer.
 
         _ = Run( // Replace the  with the value returned by Run.
-            optimizer,
+            optimizer, // Supply optimizer as input 1 to Run.
             generations: 2, // Set the generations input explicitly for Run.
             populationSize: 4); // Set the population size input explicitly for Run.
 
@@ -135,10 +135,10 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 localSearch, // Carry the computed local search into CreateOptimizer.
-                new TopFractionMemeticLocalSearchPolicy(0.5));
+                new TopFractionMemeticLocalSearchPolicy(0.5)); // Construct the value consumed as input 2 to CreateOptimizer.
 
         _ = Run( // Replace the  with the value returned by Run.
-            optimizer,
+            optimizer, // Supply optimizer as input 1 to Run.
             generations: 1, // Set the generations input explicitly for Run.
             populationSize: 4); // Set the population size input explicitly for Run.
 
@@ -157,12 +157,12 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new LinearProblem(),
+                new LinearProblem(), // Construct the value consumed as input 1 to Optimize.
                 Parameters( // Use the value computed by Parameters as an input to Optimize.
                     populationSize: 2, // Set the population size input explicitly for Parameters.
                     generations: 10), // Set the generations input explicitly for Parameters.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(5),
+                new MaxEvaluationsStoppingCriterion(5), // Construct the value consumed as input 4 to Optimize.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -178,13 +178,13 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
 
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new SingleStepImprover(step: 5),
+                new SingleStepImprover(step: 5), // Construct the value consumed as input 1 to CreateOptimizer.
                 crossover: crossover, // Set the crossover input explicitly for CreateOptimizer.
                 learningPolicy: // Set the learning policy input explicitly for CreateOptimizer.
                     new LamarckianMemeticLearningPolicy());
 
         _ = Run( // Replace the  with the value returned by Run.
-            optimizer,
+            optimizer, // Supply optimizer as input 1 to Run.
             generations: 2, // Set the generations input explicitly for Run.
             populationSize: 2); // Set the population size input explicitly for Run.
 
@@ -201,13 +201,13 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
 
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new SingleStepImprover(step: 5),
+                new SingleStepImprover(step: 5), // Construct the value consumed as input 1 to CreateOptimizer.
                 crossover: crossover, // Set the crossover input explicitly for CreateOptimizer.
                 learningPolicy: // Set the learning policy input explicitly for CreateOptimizer.
                     new BaldwinianMemeticLearningPolicy());
 
         _ = Run( // Replace the  with the value returned by Run.
-            optimizer,
+            optimizer, // Supply optimizer as input 1 to Run.
             generations: 2, // Set the generations input explicitly for Run.
             populationSize: 2); // Set the population size input explicitly for Run.
 
@@ -221,11 +221,11 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new WorseningLocalSearch());
+                new WorseningLocalSearch()); // Construct the value consumed as input 1 to CreateOptimizer.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
             Run(
-                optimizer,
+                optimizer, // Supply optimizer as input 1 to Run.
                 generations: 1, // Set the generations input explicitly for Run.
                 populationSize: 2)); // Set the population size input explicitly for Run.
     } // End the scenario after all assertions have been evaluated.
@@ -234,10 +234,10 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
     public void SameSeedProducesSameMemeticResult()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<int> first =
-            RunSeeded(123456789UL);
+            RunSeeded(123456789UL); // Use the result of RunSeeded as the first for subsequent work.
 
         OptimizationResult<int> second =
-            RunSeeded(123456789UL);
+            RunSeeded(123456789UL); // Use the result of RunSeeded as the second for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -257,11 +257,11 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new SingleStepImprover());
+                new SingleStepImprover()); // Construct the value consumed as input 1 to CreateOptimizer.
 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.MemeticAlgorithm, // Use MetaheuristicAlgorithmIds's memetic algorithm as an input to Register.
-            () => optimizer,
+            () => optimizer, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
 
         MemeticAlgorithmOptimizer<int> created =
@@ -280,17 +280,17 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int[]>( // Construct the value used for optimizer before invoking its consumers.
-                new ArrayInitializer(),
-                new FixedArrayParentSelection(),
-                crossover,
-                new NoOpArrayMutation(),
-                new ArrayImprover(),
-                new EveryOffspringMemeticLocalSearchPolicy(),
-                new BaldwinianMemeticLearningPolicy());
+                new ArrayInitializer(), // Construct the value consumed as input 1 to MemeticAlgorithmOptimizer<int[]>.
+                new FixedArrayParentSelection(), // Construct the value consumed as input 2 to MemeticAlgorithmOptimizer<int[]>.
+                crossover, // Supply crossover as input 3 to MemeticAlgorithmOptimizer<int[]>.
+                new NoOpArrayMutation(), // Construct the value consumed as input 4 to MemeticAlgorithmOptimizer<int[]>.
+                new ArrayImprover(), // Construct the value consumed as input 5 to MemeticAlgorithmOptimizer<int[]>.
+                new EveryOffspringMemeticLocalSearchPolicy(), // Construct the value consumed as input 6 to MemeticAlgorithmOptimizer<int[]>.
+                new BaldwinianMemeticLearningPolicy()); // Construct the value consumed as input 7 to MemeticAlgorithmOptimizer<int[]>.
 
         _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
-            new ArrayProblem(),
-            new MemeticAlgorithmParameters
+            new ArrayProblem(), // Construct the value consumed as input 1 to Optimize.
+            new MemeticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 GeneticAlgorithm = // Set the constructed object's genetic algorithm before using it.
                     new GeneticAlgorithmParameters
@@ -301,7 +301,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
                         MutationProbability = 0.0 // Set the constructed object's mutation probability before using it.
                     } // Finish setting the selected fields before passing the constructed object onward.
             }, // Keep the completed fixture settings together as one input.
-            new ArraySolutionCloner<int>(),
+            new ArraySolutionCloner<int>(), // Construct the value consumed as input 3 to Optimize.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -316,13 +316,13 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         IGeneticCrossoverMethod<int>? crossover = null, // Receive the crossover through the IGeneticCrossoverMethod<int>? contract.
         IMemeticLearningPolicy? learningPolicy = null) => // Receive the learning policy through the IMemeticLearningPolicy? contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            new FixedInitializer(),
-            new FirstParentSelection(),
+            new FixedInitializer(), // Construct the value consumed as input 1 to the enclosing constructor.
+            new FirstParentSelection(), // Construct the value consumed as input 2 to the enclosing constructor.
             crossover ?? new RecordingCrossover(),
-            new NoOpMutation(),
-            localSearch,
-            localSearchPolicy,
-            learningPolicy);
+            new NoOpMutation(), // Construct the value consumed as input 4 to the enclosing constructor.
+            localSearch, // Supply localSearch as input 5 to the enclosing constructor.
+            localSearchPolicy, // Supply localSearchPolicy as input 6 to the enclosing constructor.
+            learningPolicy); // Supply learningPolicy as input 7 to the enclosing constructor.
 
     private static MemeticAlgorithmParameters Parameters(
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
@@ -345,12 +345,12 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         int generations, // Receive the generations through the int contract.
         int populationSize) => // Use the number of active candidates rather than the allocated population capacity.
         optimizer.Optimize( // Exercise the configured search through its usual entry point.
-            new LinearProblem(),
+            new LinearProblem(), // Construct the value consumed as input 1 to Optimize.
             Parameters( // Use the value computed by Parameters as an input to Optimize.
                 populationSize, // Pass the active population size to Parameters.
-                generations),
+                generations), // Supply generations as input 2 to Parameters.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(1000),
+            new MaxEvaluationsStoppingCriterion(1000), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -359,24 +359,24 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
     { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new RandomInitializer(),
-                new TournamentGeneticParentSelectionMethod<int>(2),
-                new RecordingCrossover(),
-                new RandomStepMutation(),
-                new SingleStepImprover(),
-                new StagnationAdaptiveMemeticLocalSearchPolicy(
+                new RandomInitializer(), // Construct the value consumed as input 1 to MemeticAlgorithmOptimizer<int>.
+                new TournamentGeneticParentSelectionMethod<int>(2), // Construct the value consumed as input 2 to MemeticAlgorithmOptimizer<int>.
+                new RecordingCrossover(), // Construct the value consumed as input 3 to MemeticAlgorithmOptimizer<int>.
+                new RandomStepMutation(), // Construct the value consumed as input 4 to MemeticAlgorithmOptimizer<int>.
+                new SingleStepImprover(), // Construct the value consumed as input 5 to MemeticAlgorithmOptimizer<int>.
+                new StagnationAdaptiveMemeticLocalSearchPolicy( // Construct the value consumed as input 6 to MemeticAlgorithmOptimizer<int>.
                     minimumProbability: 0.25, // Set the minimum probability input explicitly for StagnationAdaptiveMemeticLocalSearchPolicy.
                     maximumProbability: 1.0, // Set the maximum probability input explicitly for StagnationAdaptiveMemeticLocalSearchPolicy.
                     stagnationWindow: 2), // Set the stagnation window input explicitly for StagnationAdaptiveMemeticLocalSearchPolicy.
-                new LamarckianMemeticLearningPolicy());
+                new LamarckianMemeticLearningPolicy()); // Construct the value consumed as input 7 to MemeticAlgorithmOptimizer<int>.
 
         return optimizer.Optimize( // Return the result of the operation configured by the following arguments.
-            new LinearProblem(),
+            new LinearProblem(), // Construct the value consumed as input 1 to Optimize.
             Parameters( // Use the value computed by Parameters as an input to Optimize.
                 populationSize: 6, // Set the population size input explicitly for Parameters.
                 generations: 3), // Set the generations input explicitly for Parameters.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(1000),
+            new MaxEvaluationsStoppingCriterion(1000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = seed // Fix the random stream for repeatable execution of this fixture.
@@ -449,8 +449,8 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             FirstParents.Add(firstParent);
 
             return new( // Package the values below in the result type declared by this method.
-                firstParent,
-                firstParent);
+                firstParent, // Supply firstParent as input 1 to the enclosing constructor.
+                firstParent); // Supply firstParent as input 2 to the enclosing constructor.
         } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for RecordingCrossover.
 
@@ -587,11 +587,11 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Crossover.
             FirstParents.Add(
-                (int[])firstParent.Clone());
+                (int[])firstParent.Clone()); // Pass the value using the int[] representation expected at this point.
 
             return new( // Package the values below in the result type declared by this method.
-                (int[])firstParent.Clone(),
-                (int[])firstParent.Clone());
+                (int[])firstParent.Clone(), // Pass the value using the int[] representation expected at this point.
+                (int[])firstParent.Clone()); // Pass the value using the int[] representation expected at this point.
         } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for RecordingArrayCrossover.
 

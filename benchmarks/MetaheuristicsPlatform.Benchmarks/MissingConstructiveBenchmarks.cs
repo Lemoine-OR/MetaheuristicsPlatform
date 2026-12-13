@@ -1,4 +1,4 @@
-using System.Numerics;
+using System.Numerics; // Bring the System.Numerics contracts into scope for this file.
 using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
 using MetaheuristicsPlatform.Algorithms.Constructive; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Bring the algorithm family under evaluation into scope.
@@ -33,23 +33,23 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     private readonly GraspOptimizer<int> _grasp = new(Construction, LocalSearch);
     private readonly ReactiveGraspOptimizer<int> _reactive = new(Construction, LocalSearch);
     private readonly GraspPathRelinkingOptimizer<int> _relinking = new(
-        Construction,
-        LocalSearch,
-        new GreedyForwardPathRelinkingProcedure<int, int, int, ExchangeEnumerator>(
-            Neighborhood, Neighborhood, MoveOperator),
-        Neighborhood);
+        Construction, // Supply Construction as input 1 to the enclosing constructor.
+        LocalSearch, // Supply LocalSearch as input 2 to the enclosing constructor.
+        new GreedyForwardPathRelinkingProcedure<int, int, int, ExchangeEnumerator>( // Construct the value consumed as input 3 to the enclosing constructor.
+            Neighborhood, Neighborhood, MoveOperator), // Supply Neighborhood as input 1 to GreedyForwardPathRelinkingProcedure<int, int, int, ExchangeEnumerator>.
+        Neighborhood); // Supply Neighborhood as input 4 to the enclosing constructor.
     private readonly ScatterSearchOptimizer<int> _scatter = new(
-        new DelegateScatterSearchDiversificationGenerationMethod<int>(static (_, random) => RandomSubset(random)),
-        new DelegateScatterSearchSolutionCombinationMethod<int>(static (subset, _, random) =>
+        new DelegateScatterSearchDiversificationGenerationMethod<int>(static (_, random) => RandomSubset(random)), // Construct the value consumed as input 1 to the enclosing constructor.
+        new DelegateScatterSearchSolutionCombinationMethod<int>(static (subset, _, random) => // Construct the value consumed as input 2 to the enclosing constructor.
             [GreedyComplete(subset.Members[0].Solution & subset.Members[1].Solution),
                 CompleteFromMask(subset.Members[0].Solution | subset.Members[1].Solution, random)]),
-        new DelegateScatterSearchDistance<int>(static (in int left, in int right) => Hamming(left, right)));
+        new DelegateScatterSearchDistance<int>(static (in int left, in int right) => Hamming(left, right))); // Construct the value consumed as input 3 to the enclosing constructor.
     private readonly IteratedGreedyOptimizer<int, int> _iterated = new(
-        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(static (_, random) => RandomSubset(random)),
-        new DelegateIteratedGreedyDestruction<int, int>(DestroySubset),
-        new DelegateIteratedGreedyConstruction<int, int>(ReconstructSubset),
-        new ConstantTemperatureIteratedGreedyAcceptancePolicy(2.0),
-        LocalSearch);
+        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(static (_, random) => RandomSubset(random)), // Construct the value consumed as input 1 to the enclosing constructor.
+        new DelegateIteratedGreedyDestruction<int, int>(DestroySubset), // Construct the value consumed as input 2 to the enclosing constructor.
+        new DelegateIteratedGreedyConstruction<int, int>(ReconstructSubset), // Construct the value consumed as input 3 to the enclosing constructor.
+        new ConstantTemperatureIteratedGreedyAcceptancePolicy(2.0), // Construct the value consumed as input 4 to the enclosing constructor.
+        LocalSearch); // Supply LocalSearch as input 5 to the enclosing constructor.
 
     private readonly GraspParameters _graspParameters = new()
     { // Supply the configuration values before the constructed object is used.
@@ -130,7 +130,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     private static int PickBit(int mask, IRandomSource random)
     { // Prepare the local state needed to produce the result of PickBit.
         int index = random.NextInt32(BitOperations.PopCount((uint)mask));
-        for (int i = 0; i < index; i++)
+        for (int i = 0; i < index; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             mask &= mask - 1;
         } // Finish the current indexed update before advancing i.
@@ -150,8 +150,8 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
                 int cost = SubsetProblem.Cost(partial | bit);
                 if (cost < bestCost) // Enter this case when the value reaches the lower side of the comparison boundary.
                 { // Keep the work that depends on this condition within the guarded path.
-                    bestCost = cost;
-                    bestBit = bit;
+                    bestCost = cost; // Set the best cost for later work on this path.
+                    bestBit = bit; // Set the best bit for later work on this path.
                 } // Rejoin the enclosing operation after handling this condition.
             } // Return to the condition before attempting another pass.
 
@@ -164,7 +164,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     private static int DestroySubset(
         ref int subset, int destructionSize, IOptimizationProblem<int> problem, IRandomSource random) // Receive the subset through the int contract.
     { // Prepare the local state needed to produce the result of DestroySubset.
-        for (int i = 0; i < destructionSize; i++)
+        for (int i = 0; i < destructionSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             subset ^= PickBit(subset, random);
         } // Finish the current indexed update before advancing i.
@@ -187,7 +187,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
                 throw new ArgumentException("Only complete subsets can be evaluated.", nameof(subset)); // Stop this path and report the exception instead of returning a partial result.
             } // Continue into the operation only when the guard permits it.
 
-            return Cost(subset);
+            return Cost(subset); // Return the result produced by Cost directly to the caller.
         } // End Evaluate after resolving its result or failure path.
 
         public static int Cost(int subset)
@@ -230,9 +230,9 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
 
         public bool MoveNext(out int bit)
         { // Prepare the local state needed to produce the result of MoveNext.
-            bit = _available & -_available;
+            bit = _available & -_available; // Set the bit for later work on this path.
             _available ^= bit;
-            return bit != 0;
+            return bit != 0; // Use the comparison outcome as the method's result.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for BitEnumerator.
 
@@ -247,17 +247,17 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
             int added;
             while (!_additions.MoveNext(out added)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
-                if (!_removals.MoveNext(out _removed))
+                if (!_removals.MoveNext(out _removed)) // Handle the case rejected by the predicate.
                 { // Keep the work that depends on this condition within the guarded path.
-                    move = 0;
-                    return false;
+                    move = 0; // Set the move for later work on this path.
+                    return false; // Report the negative outcome for this path.
                 } // Rejoin the enclosing operation after handling this condition.
 
-                _additions = new BitEnumerator(additions);
+                _additions = new BitEnumerator(additions); // Set the additions for later work on this path.
             } // Return to the condition before attempting another pass.
 
-            move = _removed | added;
-            return true;
+            move = _removed | added; // Set the move for later work on this path.
+            return true; // Report the affirmative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ExchangeEnumerator.
 

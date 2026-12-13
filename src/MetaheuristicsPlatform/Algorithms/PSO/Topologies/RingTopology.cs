@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
 /// <summary>
 /// Circular local-best topology with a configurable radius.
@@ -20,8 +20,8 @@ public sealed class RingTopology : IPsoTopology
             throw new ArgumentOutOfRangeException(nameof(radius)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        Radius = radius;
-        IncludeSelf = includeSelf;
+        Radius = radius; // Set the radius for later work on this path.
+        IncludeSelf = includeSelf; // Set the include self for later work on this path.
     } // Complete RingTopology construction after its initialization steps.
 
     /// <summary>The number of neighbors reached in each direction along the ring.</summary>
@@ -32,7 +32,7 @@ public sealed class RingTopology : IPsoTopology
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "ring",
+        Id = "ring", // Set the id for later work on this path.
         Name = "Ring", // Set the constructed object's name before using it.
         Aliases = new[] { "lbest ring", "circle" }, // Set the constructed object's aliases before using it.
         Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
@@ -57,7 +57,7 @@ public sealed class RingTopology : IPsoTopology
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            for (int d = 1; d <= Radius; d++)
+            for (int d = 1; d <= Radius; d++) // Process the indexed range using d to select the current entry.
             { // Process the current item selected by the d index.
                 builder.AddEdge(i, Mod(i - d, n));
                 builder.AddEdge(i, Mod(i + d, n));
@@ -65,7 +65,7 @@ public sealed class RingTopology : IPsoTopology
         } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
-        return builder.Build();
+        return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int Mod(int value, int modulus)

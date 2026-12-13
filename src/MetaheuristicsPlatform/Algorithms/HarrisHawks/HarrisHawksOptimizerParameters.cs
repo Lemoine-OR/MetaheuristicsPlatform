@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
-namespace MetaheuristicsPlatform.Algorithms.HarrisHawks;
+namespace MetaheuristicsPlatform.Algorithms.HarrisHawks; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HarrisHawks namespace.
 /// <summary>Defines the settings passed to the Harris Hawks Optimizer implementation.</summary>
 public sealed class HarrisHawksOptimizerParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for HarrisHawksOptimizerParameters within this type.

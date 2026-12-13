@@ -23,7 +23,7 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1109/NABIC.2009.5393690");
+                "10.1109/NABIC.2009.5393690"); // Compare the preceding value against this reference.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             MetaheuristicFactory.Create<CuckooSearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
@@ -34,10 +34,10 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
-            Run(12345UL);
+            Run(12345UL); // Use the result of Run as the first for subsequent work.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
-            Run(12345UL);
+            Run(12345UL); // Use the result of Run as the second for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -62,7 +62,7 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new CuckooSearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                new CuckooSearchParameters
+                new CuckooSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     NestCount = 6, // Set the constructed object's nest count before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
@@ -90,7 +90,7 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new CuckooSearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearMaximizationProblem(4), // Use the value computed by CreateLinearMaximizationProblem as an input to Optimize.
-                new CuckooSearchParameters
+                new CuckooSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     NestCount = 6, // Set the constructed object's nest count before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
@@ -118,7 +118,7 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
     private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new CuckooSearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new CuckooSearchParameters
+            new CuckooSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     NestCount = 6, // Set the constructed object's nest count before using it.
                     MaximumIterations = 2, // Bound the number of search updates this fixture can run.
@@ -139,7 +139,7 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
                 5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
-            static x => x[0]);
+            static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem CreateSphere(
         int dimension) => // Size the constructed representation for this many coordinates.

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Classical stochastic cognitive + best-neighborhood attraction.
@@ -29,8 +29,8 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
                 nameof(socialCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        CognitiveCoefficient = cognitiveCoefficient;
-        SocialCoefficient = socialCoefficient;
+        CognitiveCoefficient = cognitiveCoefficient; // Set the cognitive coefficient for later work on this path.
+        SocialCoefficient = socialCoefficient; // Set the social coefficient for later work on this path.
     } // Complete CanonicalBestInfluencePolicy construction after its initialization steps.
 
     /// <summary>The weight of a particle&apos;s attraction to its own best position.</summary>
@@ -41,7 +41,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     public PsoInfluenceDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "canonical-best-neighborhood",
+        Id = "canonical-best-neighborhood", // Set the id for later work on this path.
         Name = "Canonical Cognitive + Best-Neighborhood Influence", // Set the constructed object's name before using it.
         UsesOwnPersonalBest = true, // Set the constructed object's uses own personal best before using it.
         UsesSingleNeighborhoodGuide = true, // Set the constructed object's uses single neighborhood guide before using it.
@@ -88,7 +88,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
                 context); // Use the context carrying run state and services when determining the next selection.
 
         ReadOnlySpan<double> guideBest =
-            context.GetPersonalBestPosition(guide);
+            context.GetPersonalBestPosition(guide); // Use the result of GetPersonalBestPosition as the guide best for subsequent work.
 
         for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
         { // Process the current item selected by the d index.

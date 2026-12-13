@@ -44,7 +44,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 0.7, // Supply this fixed value at argument 1 of FixedDeParameterAdaptationPolicy.
                 0.9); // Supply this fixed value at argument 2 of FixedDeParameterAdaptationPolicy.
 
-        policy.Initialize(
+        policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 8); // Set the active population size input explicitly for Initialize.
 
@@ -73,7 +73,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 0.6, // Supply this fixed value at argument 1 of FixedDeParameterAdaptationPolicy.
                 0.4); // Supply this fixed value at argument 2 of FixedDeParameterAdaptationPolicy.
 
-        policy.Initialize(
+        policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 4); // Set the active population size input explicitly for Initialize.
 
@@ -88,7 +88,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 4, // Supply this fixed value at argument 1 of DeTargetRandomStreams.
                 123UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
-                Xoshiro256StarStarRandomSourceFactory.Instance);
+                Xoshiro256StarStarRandomSourceFactory.Instance); // Read the instance value for DeTargetRandomStreams.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
@@ -100,7 +100,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
         policy.PrepareGeneration(
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
-            streams);
+            streams); // Supply streams as input 3 to PrepareGeneration.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new DeControlParameters(0.6, 0.4), // Supply the expected value from the fixture's contract.
@@ -166,7 +166,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
             new[] { 1.0, 2.0 }; // Reserve the ordered storage for source before its entries are used.
 
         archive.Add(
-            source,
+            source, // Supply source as input 1 to Add.
             random); // Pass the caller's random stream to Add.
 
         source[0] = 999.0; // Store this step's value in the selected entry of source.
@@ -176,7 +176,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
 
         archive.CopyRandomTo(
             random, // Pass the caller's random stream to CopyRandomTo.
-            sampled);
+            sampled); // Supply sampled as input 2 to CopyRandomTo.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] { 1.0, 2.0 }, // Supply the expected value from the fixture's contract.
@@ -196,7 +196,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 .Instance
                 .Create(1234UL);
 
-        for (int i = 0;
+        for (int i = 0; // Process the indexed range using i to select the current entry.
              i < 100; // Keep this pass within the range ending at 100.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
@@ -209,7 +209,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 }; // Complete the ordered fixture data before the next operation.
 
             archive.Add(
-                vector,
+                vector, // Supply vector as input 1 to Add.
                 random); // Pass the caller's random stream to Add.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.

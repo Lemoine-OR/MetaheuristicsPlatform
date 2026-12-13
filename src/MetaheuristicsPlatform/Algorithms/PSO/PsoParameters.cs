@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Dynamics contracts into scope for this file.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Execution contracts into scope for this file.
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Social contracts into scope for this file.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the MetaheuristicsPlatform.Algorithms.PSO.Topologies contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO;
+namespace MetaheuristicsPlatform.Algorithms.PSO; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO namespace.
 
 /// <summary>
 /// Strongly typed parameters for continuous Particle Swarm Optimization.
@@ -54,8 +54,8 @@ public sealed class PsoParameters :
     { // Keep the property's read and write policies with its declaration.
         get => _movementExecution;
         init =>
-            _movementExecution =
-                value ??
+            _movementExecution = // Set the movement execution for later work on this path.
+                value ?? // Compute the next movement execution from the following expression.
                 throw new ArgumentNullException( // Report the missing input before using it in this operation.
                     nameof(value)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Close the access contract before the next type member.
@@ -67,8 +67,8 @@ public sealed class PsoParameters :
     { // Keep the property's read and write policies with its declaration.
         get => _movementExecution;
         init =>
-            _movementExecution =
-                value ??
+            _movementExecution = // Set the movement execution for later work on this path.
+                value ?? // Compute the next movement execution from the following expression.
                 throw new ArgumentNullException( // Report the missing input before using it in this operation.
                     nameof(value)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Close the access contract before the next type member.
@@ -94,14 +94,14 @@ public sealed class PsoParameters :
                 nameof(SwarmSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ArgumentNullException.ThrowIfNull(Topology);
-        ArgumentNullException.ThrowIfNull(InfluencePolicy);
-        ArgumentNullException.ThrowIfNull(VelocityDynamics);
-        ArgumentNullException.ThrowIfNull(MovementExecution);
-        ArgumentNullException.ThrowIfNull(EvaluationExecution);
+        ArgumentNullException.ThrowIfNull(Topology); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(InfluencePolicy); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(VelocityDynamics); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(MovementExecution); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(EvaluationExecution); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
-                InitialVelocityRangeFraction) ||
+                InitialVelocityRangeFraction) || // Supply InitialVelocityRangeFraction as input 1 to IsFinite.
             InitialVelocityRangeFraction < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Execution;
+namespace MetaheuristicsPlatform.Execution; // Keep the following types in the MetaheuristicsPlatform.Execution namespace.
 
 /// <summary>
 /// Generic execution controls for independent candidate evaluations.

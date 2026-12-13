@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
+namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Instrumentation namespace.
 
 /// <summary>
 /// Power-of-two histogram of complete pipeline latency in raw Stopwatch ticks.
@@ -8,7 +8,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
 { // Keep the implementation and owned state for EvaluationLatencyHistogramSnapshot within this type.
     internal EvaluationLatencyHistogramSnapshot(long[] buckets)
     { // Establish the initial state of EvaluationLatencyHistogramSnapshot.
-        Buckets = buckets;
+        Buckets = buckets; // Set the buckets for later work on this path.
     } // Complete EvaluationLatencyHistogramSnapshot construction after its initialization steps.
 
     /// <summary>The observation counts indexed by latency bucket.</summary>
@@ -21,7 +21,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
         { // Resolve the value exposed by this property.
             long total = 0; // Initialize the running sum before accumulating contributions.
 
-            for (int i = 0; i < Buckets.Count; i++)
+            for (int i = 0; i < Buckets.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 total += Buckets[i]; // Accumulate this contribution in the running sum.
             } // Finish the current indexed update before advancing i.
@@ -44,7 +44,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
         double upperTicks =
             Math.Pow( // Apply the specified exponent to the supplied base.
                 2.0, // Use this fixed numeric input at argument 1 of Pow.
-                bucketIndex + 1);
+                bucketIndex + 1); // Pass the sum of these contributions to Pow.
 
         return TimeSpan.FromSeconds( // Return the result of the operation configured by the following arguments.
             upperTicks / // Use the upper ticks as the numerator.

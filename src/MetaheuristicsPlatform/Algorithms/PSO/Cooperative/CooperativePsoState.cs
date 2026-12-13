@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Cooperative namespace.
 
 internal sealed record CooperativePsoState(
     int CompletedIterations, // Receive the completed iterations through the int contract.

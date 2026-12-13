@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.DynamicNicheSharingGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.DynamicNicheSharingGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.DynamicNicheSharingGa namespace.
 
 /// <summary>Implements Dynamic Niche Sharing Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
@@ -15,7 +15,7 @@ public sealed class DynamicNicheSharingGaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.DynamicNicheSharingGa,
+            Id = MetaheuristicAlgorithmIds.DynamicNicheSharingGa, // Set the id for later work on this path.
             Name = "Dynamic Niche Sharing Genetic Algorithm", // Set the constructed object's name before using it.
             Acronym = "DNS-GA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -96,16 +96,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             MultimodalToolkit.PolynomialMutate(
-                child,
+                child, // Supply child as input 1 to PolynomialMutate.
                 problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                 random, // Pass the caller's random stream to PolynomialMutate.
-                mutationProbability,
+                mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                 parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             offspring.Add(
                 MultimodalToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                     problem, // Supply the problem definition to the evaluation operation.
-                    child,
+                    child, // Supply child as input 2 to Evaluate.
                     ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
         } // Return to the condition before attempting another pass.
 
@@ -116,7 +116,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
         population = // Update the parent population for the current search step.
-            SelectBySharedFitness(union, parameters.PopulationSize, parameters.SharingAlpha, problem.Sense);
+            SelectBySharedFitness(union, parameters.PopulationSize, parameters.SharingAlpha, problem.Sense); // Use the result of SelectBySharedFitness to refresh the population.
     } // Finish the current indexed update before advancing generation.
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
@@ -137,24 +137,24 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         double radius =
-            DynamicSharingRadius(population);
+            DynamicSharingRadius(population); // Use the result of DynamicSharingRadius as the radius for subsequent work.
 
         double minimumKey =
-            population.Min(candidate =>
+            population.Min(candidate => // Use the result of Min as the minimum key for subsequent work.
                 MultimodalToolkit.Key(
                     candidate.Objective, // Use candidate's objective as an input to Key.
                     sense)); // Pass the objective direction to Key.
 
-        for (int i = 0; i < population.Count; i++)
+        for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double sharing = 0.0;
 
-            for (int j = 0; j < population.Count; j++)
+            for (int j = 0; j < population.Count; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 double distance = // Compute the computed distance once for the operations that follow.
                     MultimodalToolkit.Distance( // Compute the computed distance using the operation and inputs below.
-                        population[i].Position,
-                        population[j].Position);
+                        population[i].Position, // Read the position value for Distance.
+                        population[j].Position); // Read the position value for Distance.
 
                 if (distance >= radius) // Enter this case when the value reaches the upper side of the comparison boundary.
                     continue; // Leave this entry out of the remaining work for the current pass.
@@ -162,13 +162,13 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 sharing += // Accumulate this contribution in the sharing.
                     1.0 - // Use this value as the starting value of the difference.
                     Math.Pow( // Apply the specified exponent to the supplied base.
-                        distance / radius,
-                        alpha);
+                        distance / radius, // Use the normalized result as input 1 to Pow.
+                        alpha); // Supply alpha as input 2 to Pow.
             } // Finish the current indexed update before advancing j.
 
             double shiftedFitness =
                 MultimodalToolkit.Key( // Use this value as the starting value of the difference.
-                    population[i].Objective,
+                    population[i].Objective, // Read the objective value for Key.
                     sense) - // Pass the objective direction to Key.
                 minimumKey + // Subtract the minimum key from the first term.
                 1.0; // Include this value in the accumulated sum.
@@ -178,9 +178,9 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 Math.Max(sharing, 1.0); // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
-        return population
-            .OrderBy(candidate => candidate.Score)
-            .Take(populationSize)
+        return population // Return the result produced by ToList directly to the caller.
+            .OrderBy(candidate => candidate.Score) // Apply the stated ordering key to the sequence.
+            .Take(populationSize) // Restrict the sequence to the requested number of leading entries.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // Return the selected item or outcome before the caller applies the next update.
 

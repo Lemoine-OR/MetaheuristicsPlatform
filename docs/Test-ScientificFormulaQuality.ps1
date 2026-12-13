@@ -24,7 +24,7 @@ function Assert-BalancedBraces(
 
     $depth = 0
 
-    foreach ($character in $Formula.ToCharArray()) {
+    foreach ($character in $Formula.ToCharArray()) { # Handle each entry in the supplied collection before moving to the next one.
         if ($character -eq '{') { # Apply this part of the workflow only when its input or state condition holds.
             $depth++
         } # Return to the common path after the condition-dependent work.
@@ -34,7 +34,7 @@ function Assert-BalancedBraces(
                 throw "Scientific formula quality: '$Id/$Field' has an unmatched closing brace." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
         } # Return to the common path after the condition-dependent work.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 
     if ($depth -ne 0) { # Check the stated validation precondition.
         throw "Scientific formula quality: '$Id/$Field' has unbalanced braces." # Stop before proceeding with invalid or incomplete inputs.
@@ -83,11 +83,11 @@ function Assert-TeXContent(
         if ([regex]::IsMatch($Formula, $rule)) { # Check the stated validation precondition.
             throw "Scientific formula quality: '$Id/$Field' contains pseudo-mathematics: $Formula" # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 } # Return control to the caller after Assert-TeXContent completes.
 
 function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and temporary values for Get-MarkdownApiExample local to this helper.
-    $text = Read-Utf8 $RelativePage
+    $text = Read-Utf8 $RelativePage # Retain the text for rendering or validation.
 
     $section = [regex]::Match(
         $text,
@@ -105,7 +105,7 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
         throw "Scientific formula quality: '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    return $code.Groups["code"].Value.Trim()
+    return $code.Groups["code"].Value.Trim() # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Get-MarkdownApiExample completes.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -140,8 +140,8 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     } # Continue only after the expected content has been found.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-$componentMathCount = 0
-$componentProseCount = 0
+$componentMathCount = 0 # Record the component math count for later validation or reporting.
+$componentProseCount = 0 # Record the component prose count for later validation or reporting.
 
 foreach ($catalogRelative in @(
     "docs\sa-cooling-catalog.json",
@@ -201,13 +201,13 @@ foreach ($catalogRelative in @(
             }
         }
     } # Complete the work for the current catalog entry before moving to the next item.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $pathRelinkingCatalog =
     (Read-Utf8 "docs\path-relinking-strategy-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$pathRelinkingEntries =
+$pathRelinkingEntries = # Collect the path relinking entries for the next processing step.
     @($pathRelinkingCatalog.implemented) +
     @($pathRelinkingCatalog.reviewedDeferred)
 
@@ -294,7 +294,7 @@ foreach ($specialBuilder in @(
             throw "Scientific formula quality: '$specialBuilder' is missing '$marker'." # Report the missing marker so the affected input can be identified.
         } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $doxyfile = Read-Utf8 "docs\Doxyfile"
 

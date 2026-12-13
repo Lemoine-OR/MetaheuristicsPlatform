@@ -18,7 +18,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-$requiredFiles = @(
+$requiredFiles = @( # Collect the required files for the next processing step.
     "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonyContracts.cs",
     "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs",
     "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs",
@@ -34,11 +34,11 @@ $requiredFiles = @(
     "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md"
 ) # Finish collecting the inputs for the next operation.
 
-foreach ($relative in $requiredFiles) {
+foreach ($relative in $requiredFiles) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Ant System validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemOptimizer.cs"
@@ -121,7 +121,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\ant-colony-optimization-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entries = @($catalog.entries)
+$entries = @($catalog.entries) # Collect the entries for the next processing step.
 
 # Historical validators validate their own foundation identities only.
 # They must not freeze future family-wide entry counts or statuses.
@@ -138,7 +138,7 @@ foreach ($foundationId in @(
         [string]$foundation[0].status -ne "implemented") {
         throw "Ant System validation: foundation identity '$foundationId' is missing, duplicated or not implemented." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 foreach ($id in @(
     "aco.transition.ant-system-proportional",
@@ -198,6 +198,6 @@ if ([regex]::IsMatch(
     throw "Ant System validation: scientific page contains legacy display Doxygen math delimiters." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Ant System validation passed: generic proportional construction + lazy exact evaporation + all-ant reinforcement + stable v0.44 foundation identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

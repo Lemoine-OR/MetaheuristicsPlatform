@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
@@ -25,23 +25,23 @@ public sealed class DeParameterBuffers
                 nameof(capacity)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        Capacity = capacity;
+        Capacity = capacity; // Set the capacity for later work on this path.
 
         _parentF = // Replace the parent f with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
-                capacity);
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the parent f.
+                capacity); // Supply capacity as input 1 to AllocateUninitializedArray.
 
         _parentCr = // Replace the parent cr with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
-                capacity);
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the parent cr.
+                capacity); // Supply capacity as input 1 to AllocateUninitializedArray.
 
         _trialF = // Replace the trial f with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
-                capacity);
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the trial f.
+                capacity); // Supply capacity as input 1 to AllocateUninitializedArray.
 
         _trialCr = // Replace the trial cr with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
-                capacity);
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the trial cr.
+                capacity); // Supply capacity as input 1 to AllocateUninitializedArray.
     } // Complete DeParameterBuffers construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
@@ -72,8 +72,8 @@ public sealed class DeParameterBuffers
         ValidateTarget(target);
 
         return new DeControlParameters( // Package this path's result using DeControlParameters.
-            _parentF[target],
-            _parentCr[target]);
+            _parentF[target], // Read the selected entry for input 1 to DeControlParameters.
+            _parentCr[target]); // Read the selected entry for input 2 to DeControlParameters.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Reads the control parameters currently associated with a trial.</summary>
@@ -85,8 +85,8 @@ public sealed class DeParameterBuffers
         ValidateTarget(target);
 
         return new DeControlParameters( // Package this path's result using DeControlParameters.
-            _trialF[target],
-            _trialCr[target]);
+            _trialF[target], // Read the selected entry for input 1 to DeControlParameters.
+            _trialCr[target]); // Read the selected entry for input 2 to DeControlParameters.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Writes the control parameters associated with a parent.</summary>
@@ -131,10 +131,10 @@ public sealed class DeParameterBuffers
         ValidateTarget(target);
 
         _parentF[target] = // Store this step's value in the selected entry of _parentF.
-            _trialF[target];
+            _trialF[target]; // Read the selected indexed value into the selected buffer entry.
 
         _parentCr[target] = // Store this step's value in the selected entry of _parentCr.
-            _trialCr[target];
+            _trialCr[target]; // Read the selected indexed value into the selected buffer entry.
     } // Return control to the caller after AcceptTrial completes.
 
     private void ValidateTarget(int target)

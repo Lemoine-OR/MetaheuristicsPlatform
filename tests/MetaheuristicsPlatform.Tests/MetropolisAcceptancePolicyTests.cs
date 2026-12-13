@@ -22,22 +22,22 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
 
     // Mirrored comparisons verify sign reversal and zero loss for improving moves.
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
         10.0,
         13.0,
         3.0)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
         10.0,
         7.0,
         3.0)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
         10.0,
         7.0,
         0.0)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
         10.0,
         13.0,
@@ -67,7 +67,7 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
                     targetAcceptanceProbability: 0.8); // Set the target acceptance probability input explicitly for FromWorseningAcceptanceProbability.
 
         double recovered =
-            MetropolisAcceptancePolicy
+            MetropolisAcceptancePolicy // Use the result of AcceptanceProbability as the recovered for subsequent work.
                 .AcceptanceProbability(
                     degradation: 5.0, // Set the degradation input explicitly for AcceptanceProbability.
                     temperature); // Pass the current temperature to AcceptanceProbability.

@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Grea;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Grea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Grea namespace.
 
 /// <summary>Implements Grid-Based Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -16,7 +16,7 @@ public sealed class GreaOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.Grea,
+            Id = MetaheuristicAlgorithmIds.Grea, // Set the id for later work on this path.
             Name = "Grid-Based Evolutionary Algorithm", // Set the constructed object's name before using it.
             Acronym = "GrEA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -81,13 +81,13 @@ public sealed class GreaOptimizer :
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
                 MoCandidate second =
                     population[
-                        MultiobjectiveAdvancedToolkit.TournamentByFitness(
+                        MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
@@ -101,10 +101,10 @@ public sealed class GreaOptimizer :
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
@@ -112,7 +112,7 @@ public sealed class GreaOptimizer :
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
@@ -123,8 +123,8 @@ public sealed class GreaOptimizer :
             union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             population = // Update the parent population for the current search step.
-                EnvironmentalSelection(
-                    union,
+                EnvironmentalSelection( // Use the result of EnvironmentalSelection to refresh the population.
+                    union, // Supply union as input 1 to EnvironmentalSelection.
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     parameters.GridDivisions, // Use the configured grid divisions for this operation.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
@@ -148,7 +148,7 @@ public sealed class GreaOptimizer :
         string[] cells = new string[population.Count];
         int[] gridRanks = new int[population.Count];
 
-        for (int i = 0; i < population.Count; i++)
+        for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double[] normalized =
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Compute normalized from the inputs supplied in the following call.
@@ -159,7 +159,7 @@ public sealed class GreaOptimizer :
             int[] coordinates = new int[normalized.Length]; // Allocate storage for the coordinate values before filling its entries.
             int rank = 0;
 
-            for (int objective = 0;
+            for (int objective = 0; // Process the indexed range using objective to select the current entry.
                  objective < normalized.Length; // Keep this pass within the range ending at normalized.Length.
                  objective++) // Advance the objective value after accounting for the current item.
             { // Process the current item selected by the objective index.
@@ -176,7 +176,7 @@ public sealed class GreaOptimizer :
 
             string cell =
                 string.Join( // Compute cell from the inputs supplied in the following call.
-                    ":",
+                    ":", // Supply the literal text used by Join on this path.
                     coordinates); // Pass the coordinate values to Join.
 
             cells[i] = cell; // Store this step's value in the selected entry of cells.
@@ -184,13 +184,13 @@ public sealed class GreaOptimizer :
 
             density[cell] = // Store this step's value in the selected entry of density.
                 density.TryGetValue( // Look up the requested key and use the success flag before reading its value.
-                    cell,
+                    cell, // Supply cell as input 1 to TryGetValue.
                     out int count) // Receive the count produced by TryGetValue in this scope.
                     ? count + 1 // Use this value when the preceding condition holds.
                     : 1; // Use this alternative when the preceding condition fails.
         } // Finish the current indexed update before advancing i.
 
-        for (int i = 0; i < population.Count; i++)
+        for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double convergence =
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Compute convergence from the inputs supplied in the following call.
@@ -205,7 +205,7 @@ public sealed class GreaOptimizer :
                     (double)Math.Max( // Use this denominator to scale the numerator.
                         population.Count, // Use this as the first value in the max comparison.
                         1) + // Compare against this second value before choosing the max.
-                1e-6 * convergence;
+                1e-6 * convergence; // Add this contribution to the preceding terms.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AssignGridFitness completes.
 
@@ -216,23 +216,23 @@ public sealed class GreaOptimizer :
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<MoCandidate> working =
-            union
-                .Select(MultiobjectiveToolkit.Clone)
+            union // Use the result of ToList as the working for subsequent work.
+                .Select(MultiobjectiveToolkit.Clone) // Project each input entry to the form consumed by the next stage.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         MultiobjectiveToolkit.SortFronts(
-            working,
+            working, // Supply working as input 1 to SortFronts.
             senses); // Pass the directions for the objective coordinates to SortFronts.
 
         AssignGridFitness(
-            working,
-            divisions,
+            working, // Supply working as input 1 to AssignGridFitness.
+            divisions, // Supply divisions as input 2 to AssignGridFitness.
             senses); // Supply the directions for the objective coordinates to the evaluation operation.
 
-        return working
-            .OrderBy(candidate => candidate.Rank)
-            .ThenBy(candidate => candidate.Fitness)
-            .Take(size)
+        return working // Return the result produced by ToList directly to the caller.
+            .OrderBy(candidate => candidate.Rank) // Apply the stated ordering key to the sequence.
+            .ThenBy(candidate => candidate.Fitness) // Apply the stated ordering key to the sequence.
+            .Take(size) // Restrict the sequence to the requested number of leading entries.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // End EnvironmentalSelection after resolving its result or failure path.
 } // End the scope of the members that make up GreaOptimizer.

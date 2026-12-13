@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
+namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ScatterSearch namespace.
 
 /// <summary>Owned solution plus objective value used by Scatter Search.</summary>
 public sealed class ScatterSearchReferencePoint<TSolution>
@@ -15,9 +15,9 @@ public sealed class ScatterSearchReferencePoint<TSolution>
         double objective, // Objective value associated with the solution.
         bool isNew) // Whether the point is marked as new for subset generation.
     { // Establish the initial state of ScatterSearchReferencePoint.
-        Solution = solution;
-        Objective = objective;
-        IsNew = isNew;
+        Solution = solution; // Set the solution for later work on this path.
+        Objective = objective; // Set the objective for later work on this path.
+        IsNew = isNew; // Set the is new for later work on this path.
     } // Complete ScatterSearchReferencePoint construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
@@ -37,14 +37,14 @@ public sealed class ScatterSearchSubset<TSolution>
     public ScatterSearchSubset( // Initializes the component with the supplied settings.
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> members) // Reference points grouped into the subset.
     { // Establish the initial state of ScatterSearchSubset.
-        ArgumentNullException.ThrowIfNull(members);
+        ArgumentNullException.ThrowIfNull(members); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (members.Count < 2) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "A Scatter Search combination subset must contain at least two reference points.", // Supply this fixed value at argument 1 of ArgumentException.
                 nameof(members)); // Use the value computed by nameof as an input to ArgumentException.
 
-        Members = members;
+        Members = members; // Set the members for later work on this path.
     } // Complete ScatterSearchSubset construction after its initialization steps.
 
     /// <summary>Entries represented by this set.</summary>
@@ -218,8 +218,8 @@ public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSoluti
     public DelegateScatterSearchDiversificationGenerationMethod( // Creates an adapter around a caller-supplied callback.
         ScatterSearchDiversificationDelegate<TSolution> generator) // Delegate that produces diversified starting solutions.
     { // Establish the initial state of DelegateScatterSearchDiversificationGenerationMethod.
-        _generator =
-            generator ??
+        _generator = // Set the generator for later work on this path.
+            generator ?? // Compute the next generator from the following expression.
             throw new ArgumentNullException(nameof(generator)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateScatterSearchDiversificationGenerationMethod construction after its initialization steps.
 
@@ -246,8 +246,8 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
     public DelegateScatterSearchImprovementMethod( // Creates an adapter around a caller-supplied callback.
         ScatterSearchImprovementDelegate<TSolution> improvement) // Improvement method or callback applied to the candidate.
     { // Establish the initial state of DelegateScatterSearchImprovementMethod.
-        _improvement =
-            improvement ??
+        _improvement = // Set the improvement for later work on this path.
+            improvement ?? // Compute the next improvement from the following expression.
             throw new ArgumentNullException(nameof(improvement)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateScatterSearchImprovementMethod construction after its initialization steps.
 
@@ -282,7 +282,7 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
         ScatterSearchDistanceDelegate<TSolution> distance) // Distance function or component used to compare solutions.
     { // Establish the initial state of DelegateScatterSearchDistance.
         _distance = // Update the computed distance for the current search step.
-            distance ??
+            distance ?? // Compute the next distance from the following expression.
             throw new ArgumentNullException(nameof(distance)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateScatterSearchDistance construction after its initialization steps.
 
@@ -309,8 +309,8 @@ public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
     public DelegateScatterSearchSolutionCombinationMethod( // Creates an adapter around a caller-supplied callback.
         ScatterSearchCombinationDelegate<TSolution> combination) // Procedure used to combine selected reference points.
     { // Establish the initial state of DelegateScatterSearchSolutionCombinationMethod.
-        _combination =
-            combination ??
+        _combination = // Set the combination for later work on this path.
+            combination ?? // Compute the next combination from the following expression.
             throw new ArgumentNullException(nameof(combination)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateScatterSearchSolutionCombinationMethod construction after its initialization steps.
 

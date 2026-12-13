@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa namespace.
 
 /// <summary>Defines the settings passed to the Fuzzy Clustering Niching Ga implementation.</summary>
 public sealed class FuzzyClusteringNichingGaParameters : IMetaheuristicParameters

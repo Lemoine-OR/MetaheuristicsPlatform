@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Graphs;
+namespace MetaheuristicsPlatform.Graphs; // Keep the following types in the MetaheuristicsPlatform.Graphs namespace.
 
 /// <summary>
 /// Mutable builder for an immutable undirected neighborhood graph.
@@ -16,7 +16,7 @@ public sealed class UndirectedGraphBuilder
             throw new ArgumentOutOfRangeException(nameof(nodeCount)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        NodeCount = nodeCount;
+        NodeCount = nodeCount; // Set the node count for later work on this path.
     } // Complete UndirectedGraphBuilder construction after its initialization steps.
 
     /// <summary>Gets the number of vertices.</summary>
@@ -33,7 +33,7 @@ public sealed class UndirectedGraphBuilder
     /// <summary>Adds a self-loop to each node.</summary>
     public void AddSelfLoops() // Adds a self-loop to each node.
     { // Limit intermediate state for AddSelfLoops to the current operation.
-        for (int i = 0; i < NodeCount; i++)
+        for (int i = 0; i < NodeCount; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             AddEdge(i, i);
         } // Finish the current indexed update before advancing i.
@@ -46,12 +46,12 @@ public sealed class UndirectedGraphBuilder
         { // Process the current item selected by the i index.
             ValidateNode(nodes[i]);
 
-            if (includeSelf)
+            if (includeSelf) // Use the include self flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
                 AddEdge(nodes[i], nodes[i]);
             } // Rejoin the enclosing operation after handling this condition.
 
-            for (int j = i + 1; j < nodes.Length; j++)
+            for (int j = i + 1; j < nodes.Length; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 AddEdge(nodes[i], nodes[j]);
             } // Finish the current indexed update before advancing j.
@@ -88,7 +88,7 @@ public sealed class UndirectedGraphBuilder
         int[] offsets = new int[NodeCount + 1];
         int totalArcs = 0;
 
-        for (int i = 0; i < NodeCount; i++)
+        for (int i = 0; i < NodeCount; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             adjacency[i].Sort(); // Order the supplied entries before the next selection or lookup.
             offsets[i] = totalArcs; // Store this step's value in the selected entry of offsets.
@@ -100,7 +100,7 @@ public sealed class UndirectedGraphBuilder
         int[] neighbors = new int[totalArcs];
         int write = 0;
 
-        for (int i = 0; i < NodeCount; i++)
+        for (int i = 0; i < NodeCount; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             adjacency[i].CopyTo(neighbors, write); // Transfer the values in source order into the selected destination.
             write += adjacency[i].Count; // Accumulate this contribution in the write.
@@ -108,9 +108,9 @@ public sealed class UndirectedGraphBuilder
 
         return new NeighborhoodGraph( // Package this path's result using NeighborhoodGraph.
             NodeCount, // Use the current node count for NeighborhoodGraph.
-            offsets,
-            neighbors,
-            _edges.Count,
+            offsets, // Supply offsets as input 2 to NeighborhoodGraph.
+            neighbors, // Supply neighbors as input 3 to NeighborhoodGraph.
+            _edges.Count, // Read the count value for NeighborhoodGraph.
             selfLoopCount); // Use the current self loop count for NeighborhoodGraph.
     } // End Build after resolving its result or failure path.
 
@@ -123,8 +123,8 @@ public sealed class UndirectedGraphBuilder
 
     internal static void Decode(ulong encoded, out int first, out int second)
     { // Limit intermediate state for Decode to the current operation.
-        first = (int)(encoded >> 32);
-        second = (int)(encoded & uint.MaxValue);
+        first = (int)(encoded >> 32); // Set the first for later work on this path.
+        second = (int)(encoded & uint.MaxValue); // Set the second for later work on this path.
     } // Return control to the caller after Decode completes.
 
     private void ValidateNode(int node)

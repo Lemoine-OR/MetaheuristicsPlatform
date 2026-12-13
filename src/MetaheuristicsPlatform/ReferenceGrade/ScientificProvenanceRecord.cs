@@ -1,7 +1,7 @@
-using System.Security.Cryptography;
-using System.Text;
+using System.Security.Cryptography; // Bring the System.Security.Cryptography contracts into scope for this file.
+using System.Text; // Bring the System.Text contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.ReferenceGrade;
+namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in the MetaheuristicsPlatform.ReferenceGrade namespace.
 
 /// <summary>Describes the scientific source and adaptation boundary of an algorithm.</summary>
 /// <param name="StableId">Stable catalog identifier associated with the entry.</param>
@@ -39,7 +39,7 @@ public sealed record ScientificProvenanceRecord(
 
         string canonical =
             string.Join( // Compute canonical from the inputs supplied in the following call.
-                "\n",
+                "\n", // Supply the literal text used by Join on this path.
                 StableId.Trim(), // Use the value computed by Trim as an input to Join.
                 LibraryVersion.Trim(), // Use the value computed by Trim as an input to Join.
                 PrimaryIdentifier.Trim(), // Use the value computed by Trim as an input to Join.
@@ -59,6 +59,6 @@ public sealed record ScientificProvenanceRecord(
         if (string.IsNullOrWhiteSpace(value)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reference-grade provenance fields must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
-                parameterName);
+                parameterName); // Supply parameterName as input 2 to ArgumentException.
     } // Return control to the caller after Require completes.
 } // End the scope of the members that make up ScientificProvenanceRecord.

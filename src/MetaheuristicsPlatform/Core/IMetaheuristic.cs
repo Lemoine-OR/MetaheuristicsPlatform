@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Core;
+namespace MetaheuristicsPlatform.Core; // Keep the following types in the MetaheuristicsPlatform.Core namespace.
 
 /// <summary>
 /// Common metadata contract for every metaheuristic.
@@ -21,7 +21,7 @@ public interface IMetaheuristic<TSolution>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 /// <typeparam name="TParameters">Algorithm-specific parameter type.</typeparam>
 public interface IMetaheuristic<TSolution, TParameters> : IMetaheuristic<TSolution>
-    where TParameters : IMetaheuristicParameters
+    where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IMetaheuristic within this type.
     /// <summary>Creates the recommended default algorithm-specific parameters.</summary>
     TParameters CreateDefaultParameters(); // Creates the recommended default algorithm-specific parameters.

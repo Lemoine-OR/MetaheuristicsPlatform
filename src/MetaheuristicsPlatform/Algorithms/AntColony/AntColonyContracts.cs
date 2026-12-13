@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.AntColony;
+namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>Allocation-free cursor over feasible construction components for one ant.</summary>
 public interface IAntColonyCandidateEnumerator<TComponent>
@@ -20,8 +20,8 @@ public interface IAntColonyConstructionModel<
     TComponent,
     TPheromoneKey,
     TEnumerator>
-    where TPheromoneKey : notnull
-    where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent>
+    where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
+    where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IAntColonyConstructionModel within this type.
     /// <summary>Creates a fresh empty/partial solution for one ant.</summary>
     TSolution CreateInitialSolution( // Creates a fresh empty/partial solution for one ant.
@@ -69,7 +69,7 @@ public readonly record struct AntColonyConstructionResult<TSolution, TPheromoneK
     IReadOnlyList<TPheromoneKey> PheromoneKeys, // Receive the pheromone keys through the IReadOnlyList<TPheromoneKey> contract.
     int ConstructionSteps, // Receive the construction steps through the int contract.
     long TransitionEvaluations) // Receive the transition evaluations through the long contract.
-    where TPheromoneKey : notnull;
+    where TPheromoneKey : notnull; // Require TPheromoneKey to satisfy the operations used by this generic implementation.
 
 /// <summary>Computes the non-negative pheromone deposit assigned to one completed ant.</summary>
 public interface IAntSystemDepositPolicy<TSolution>

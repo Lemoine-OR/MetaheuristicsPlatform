@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
+namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Instrumentation namespace.
 
 /// <summary>
 /// Raw Stopwatch-tick timings for one completed pipeline evaluation.

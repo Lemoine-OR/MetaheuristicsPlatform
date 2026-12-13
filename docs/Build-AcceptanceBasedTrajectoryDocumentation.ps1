@@ -20,8 +20,8 @@ $componentDirectory=Join-Path $Site "components" # Resolve the destination for g
 New-Item -ItemType Directory -Force -Path $componentDirectory|Out-Null # Prepare the requested file or directory before consumers access it.
 Copy-Item $catalogPath (Join-Path $Site "acceptance-based-trajectory-catalog.json") -Force # Stage a copy of the input artifact for the next build or validation step.
 
-$implementedCount=@($catalog.entries|Where-Object { [string]$_.status -eq "implemented" }).Count
-$deferredCount=@($catalog.entries|Where-Object { [string]$_.status -ne "implemented" }).Count
+$implementedCount=@($catalog.entries|Where-Object { [string]$_.status -eq "implemented" }).Count # Record the implemented count for later validation or reporting.
+$deferredCount=@($catalog.entries|Where-Object { [string]$_.status -ne "implemented" }).Count # Record the deferred count for later validation or reporting.
 
 $cards=New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 foreach($entry in @($catalog.entries)){ # Process the current catalog entry before advancing the input collection.
@@ -52,7 +52,7 @@ $page=@"
 Write-Utf8File (Join-Path $componentDirectory "acceptance-based-trajectory-methods.html") $page
 
 $homePath=Join-Path $Site "index.html" # Locate the generated home page before inspecting or updating its links.
-$homeContent=[System.IO.File]::ReadAllText($homePath,[System.Text.Encoding]::UTF8)
+$homeContent=[System.IO.File]::ReadAllText($homePath,[System.Text.Encoding]::UTF8) # Retain the home content for rendering or validation.
 if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.html")){ # Choose this path based on the expected content check.
     $marker='<h2 id="components">Scientific components</h2>'
     if($homeContent.Contains($marker)){ # Choose this path based on the expected content check.
@@ -60,7 +60,7 @@ if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.ht
         if($g-lt 0){throw "Scientific-components grid missing."}
         $at=$g+'<div class="grid">'.Length
         $card='<div class="card"><h3><a href="components/acceptance-based-trajectory-methods.html">Acceptance-Based Trajectory Methods</a></h3><div class="meta">GDA + RRT + LAHC + Demon executable &middot; Extended/Flex Deluge + distinct Demon variants reviewed/deferred</div><span class="id">acceptance.*</span></div>'
-        $homeContent=$homeContent.Insert($at,"`n"+$card)
+        $homeContent=$homeContent.Insert($at,"`n"+$card) # Retain the home content for rendering or validation.
     }else{throw "Scientific components marker missing."}
     Write-Utf8File $homePath $homeContent
 } # Complete the actions selected by the expected content check.
@@ -71,11 +71,11 @@ foreach($id in @(
     "late-acceptance-hill-climbing-burke-bykov-2017",
     "demon-based-acceptance-talbi-2009"
 )){ # Finish collecting the input list before processing its entries.
-    $algorithmPath=Join-Path $Site ("algorithms\"+$id+".html")
-    $algorithmContent=[System.IO.File]::ReadAllText($algorithmPath,[System.Text.Encoding]::UTF8)
+    $algorithmPath=Join-Path $Site ("algorithms\"+$id+".html") # Resolve the algorithm path for the file operation that follows.
+    $algorithmContent=[System.IO.File]::ReadAllText($algorithmPath,[System.Text.Encoding]::UTF8) # Retain the algorithm content for rendering or validation.
     if(-not $algorithmContent.Contains("components/acceptance-based-trajectory-methods.html")){ # Choose this path based on the expected content check.
         $section='<div class="section"><h2>Acceptance-family catalog</h2><p><a href="../components/acceptance-based-trajectory-methods.html"><strong>Open the acceptance-based trajectory method catalog</strong></a></p></div>'
-        $algorithmContent=$algorithmContent.Replace("</main>",$section+"`n</main>")
+        $algorithmContent=$algorithmContent.Replace("</main>",$section+"`n</main>") # Retain the algorithm content for rendering or validation.
         Write-Utf8File $algorithmPath $algorithmContent
     } # Complete the actions selected by the expected content check.
 } # Complete the work for the current stable identifier before moving to the next item.

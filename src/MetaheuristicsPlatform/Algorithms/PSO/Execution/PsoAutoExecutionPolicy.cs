@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Execution; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Execution namespace.
 
 /// <summary>
 /// CPU-scaled Auto policy for homogeneous PSO particle movement.
@@ -16,11 +16,11 @@ public static class PsoAutoExecutionPolicy
         int dimension, // The number of coordinates in each candidate.
         int processorCount) // The processor count considered by the scheduling heuristic.
     { // Prepare the local state needed to produce the result of ShouldParallelize.
-        if (particleCount <= 1 ||
+        if (particleCount <= 1 || // Take this branch when any of the stated alternatives holds.
             dimension <= 0 ||
             processorCount <= 1)
         { // Apply the case selected by the size of the inputs or current state.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Finish processing the size-dependent case.
 
         long work =
@@ -38,7 +38,7 @@ public static class PsoAutoExecutionPolicy
                 160L * processorCount); // Compare against this second value before choosing the max.
 
         return
-            particleCount >= minimumParticles &&
+            particleCount >= minimumParticles && // Compute the value returned to the caller at this exit point.
             work >= minimumWork;
     } // End ShouldParallelize after resolving its result or failure path.
 } // End the scope of the members that make up PsoAutoExecutionPolicy.

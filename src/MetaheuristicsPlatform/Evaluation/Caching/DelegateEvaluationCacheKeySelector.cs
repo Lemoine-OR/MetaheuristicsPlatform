@@ -1,11 +1,11 @@
-namespace MetaheuristicsPlatform.Evaluation.Caching;
+namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types in the MetaheuristicsPlatform.Evaluation.Caching namespace.
 
 /// <summary>Adapts a caller-supplied key function to the evaluation cache.</summary>
 /// <typeparam name="TCandidate">Candidate type accepted by the function.</typeparam>
 /// <typeparam name="TKey">Non-null cache key returned by the function.</typeparam>
 public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     IEvaluationCacheKeySelector<TCandidate, TKey>
-    where TKey : notnull
+    where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for DelegateEvaluationCacheKeySelector within this type.
     private readonly Func<TCandidate, TKey> _selector;
 
@@ -15,8 +15,8 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     public DelegateEvaluationCacheKeySelector( // Stores the function used for candidate lookup keys.
         Func<TCandidate, TKey> selector) // Function that maps each candidate to its cache identity.
     { // Establish the initial state of DelegateEvaluationCacheKeySelector.
-        _selector =
-            selector ??
+        _selector = // Set the selector for later work on this path.
+            selector ?? // Compute the next selector from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(selector)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateEvaluationCacheKeySelector construction after its initialization steps.

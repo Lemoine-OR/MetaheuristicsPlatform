@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Dynamics namespace.
 
 /// <summary>
 /// Constant inertia-weight dynamics.
@@ -18,7 +18,7 @@ public sealed class ConstantInertiaDynamics :
                 nameof(inertiaWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        InertiaWeight = inertiaWeight;
+        InertiaWeight = inertiaWeight; // Set the inertia weight for later work on this path.
     } // Complete ConstantInertiaDynamics construction after its initialization steps.
 
     /// <summary>The fixed multiplier on the previous velocity.</summary>
@@ -33,6 +33,6 @@ public sealed class ConstantInertiaDynamics :
     public PsoVelocityCoefficients GetCoefficients( // Obtains the velocity-update coefficients for a search iteration.
         long iteration) => // Search iteration at which this operation is invoked.
         new( // Assemble the target-typed result using the ordered inputs below.
-            InertiaWeight,
+            InertiaWeight, // Supply InertiaWeight as input 1 to the enclosing constructor.
             1.0); // Use this fixed value in constructor argument 2.
 } // End the scope of the members that make up ConstantInertiaDynamics.

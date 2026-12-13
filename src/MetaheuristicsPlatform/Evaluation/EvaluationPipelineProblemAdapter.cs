@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
-namespace MetaheuristicsPlatform.Evaluation;
+namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the MetaheuristicsPlatform.Evaluation namespace.
 
 /// <summary>
 /// Adapts a non-Lamarckian evaluation pipeline to the standard optimization-problem API.
@@ -20,13 +20,13 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
         OptimizationSense sense, // Direction in which objective values are compared.
         IEvaluationPipeline<TCandidate, TSolution> pipeline) // Pipeline used to evaluate a candidate.
     { // Establish the initial state of EvaluationPipelineProblemAdapter.
-        _pipeline =
-            pipeline ??
+        _pipeline = // Set the pipeline for later work on this path.
+            pipeline ?? // Compute the next pipeline from the following expression.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(pipeline)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         if (pipeline.FeedbackMode == // Reject the invalid input or state before the remaining operation can use it.
-            ImprovementFeedbackMode.Lamarckian)
+            ImprovementFeedbackMode.Lamarckian) // Compare the preceding value against this reference.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The standard IOptimizationProblem<T> API cannot expose Lamarckian " + // Include this value in the accumulated sum.
@@ -35,7 +35,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
                 nameof(pipeline)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        Sense = sense;
+        Sense = sense; // Set the sense for later work on this path.
     } // Complete EvaluationPipelineProblemAdapter construction after its initialization steps.
 
     /// <summary>Gets the optimization sense.</summary>
@@ -54,7 +54,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
     { // Keep the evaluation state and temporary results scoped to this call.
         TCandidate candidate = solution;
 
-        return _pipeline
+        return _pipeline // Expose the resulting fitness to the caller.
             .Evaluate(
                 ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;

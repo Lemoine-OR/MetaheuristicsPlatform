@@ -40,26 +40,26 @@ public sealed class LShadeSuccessHistoryMemory
                 nameof(initialValue)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        Capacity = capacity;
+        Capacity = capacity; // Set the capacity for later work on this path.
 
         _differentialWeights = // Replace the differential weights with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
-                capacity);
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the differential weights.
+                capacity); // Supply capacity as input 1 to AllocateUninitializedArray.
 
         _crossoverProbabilities = // Replace the crossover probabilities with the value returned by AllocateUninitializedArray.
-            GC.AllocateUninitializedArray<double>(
-                capacity);
+            GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the crossover probabilities.
+                capacity); // Supply capacity as input 1 to AllocateUninitializedArray.
 
-        _terminalCrossover =
+        _terminalCrossover = // Set the terminal crossover for later work on this path.
             new bool[capacity];
 
         Array.Fill( // Initialize the selected region with a uniform value.
-            _differentialWeights,
-            initialValue);
+            _differentialWeights, // Supply _differentialWeights as input 1 to Fill.
+            initialValue); // Supply initialValue as input 2 to Fill.
 
         Array.Fill( // Initialize the selected region with a uniform value.
-            _crossoverProbabilities,
-            initialValue);
+            _crossoverProbabilities, // Supply _crossoverProbabilities as input 1 to Fill.
+            initialValue); // Supply initialValue as input 2 to Fill.
     } // Complete LShadeSuccessHistoryMemory construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
@@ -160,7 +160,7 @@ public sealed class LShadeSuccessHistoryMemory
 
         if (Position == Capacity) // Apply the case that requires these values to match.
         { // Keep the work that depends on this condition within the guarded path.
-            Position = 0;
+            Position = 0; // Set the position for later work on this path.
         } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after Advance completes.
 

@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch;
+namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BigBangBigCrunch namespace.
 
 /// <summary>Implements Big Bang-Big Crunch for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using alternating random expansion and a shrinking Big-Crunch representative</remarks>
@@ -16,7 +16,7 @@ public sealed class BigBangBigCrunchOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.BigBangBigCrunch,
+            Id = MetaheuristicAlgorithmIds.BigBangBigCrunch, // Set the id for later work on this path.
             Name = "Big Bang-Big Crunch", // Set the constructed object's name before using it.
             Acronym = "BB-BC", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -71,7 +71,7 @@ public sealed class BigBangBigCrunchOptimizer :
         double[] representative = new double[dimension];
 
         var context = new OptimizationContext<double[]>(
-            Descriptor, problem, solutionCloner, stoppingCriterion,
+            Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new BigBangBigCrunchState(
@@ -97,8 +97,8 @@ public sealed class BigBangBigCrunchOptimizer :
             double radiusFactor = parameters.Alpha / iteration;
 
             state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
-                iteration - 1,
-                BigBangBigCrunchPhase.BigBang,
+                iteration - 1, // Pass the difference of these values to BigBangBigCrunchState.
+                BigBangBigCrunchPhase.BigBang, // Read the big bang value for BigBangBigCrunchState.
                 n, // Carry the computed n into BigBangBigCrunchState.
                 radiusFactor, // Carry the computed radius factor into BigBangBigCrunchState.
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
@@ -113,7 +113,7 @@ public sealed class BigBangBigCrunchOptimizer :
                     double z = NextStandardNormal(context.Random.NextDouble(), context.Random.NextDouble());
                     nextPopulation[i][d] = // Store this step's value in the selected entry of nextPopulation[i].
                         representative[d] + // Include this value in the accumulated sum.
-                        z * radiusFactor * (upper[d] - lower[d]);
+                        z * radiusFactor * (upper[d] - lower[d]); // Add this contribution to the preceding terms.
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(nextPopulation[i]);
@@ -131,7 +131,7 @@ public sealed class BigBangBigCrunchOptimizer :
             int currentBest = BestIndex(objectives, problem.Sense);
             state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                BigBangBigCrunchPhase.CompletedIteration,
+                BigBangBigCrunchPhase.CompletedIteration, // Read the completed iteration value for BigBangBigCrunchState.
                 n, // Carry the computed n into BigBangBigCrunchState.
                 radiusFactor, // Carry the computed radius factor into BigBangBigCrunchState.
                 objectives[currentBest]); // Capture the indexed entry from the objective coordinates in the state snapshot.
@@ -144,30 +144,30 @@ public sealed class BigBangBigCrunchOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumBigBangBigCrunchIterations",
-                "The configured BB-BC iteration limit was reached."),
+                "MaximumBigBangBigCrunchIterations", // Supply the literal text used by Stop on this path.
+                "The configured BB-BC iteration limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] result = new double[count][];
-        for (int i = 0; i < count; i++) result[i] = new double[dimension];
+        for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        for (int i = 1; i < values.Length; i++)
-            if (sense.IsBetter(values[i], values[best])) best = i;
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+            if (sense.IsBetter(values[i], values[best])) best = i; // Use the predicate's outcome to decide whether to enter the guarded work.
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
     private static double NextStandardNormal(double u1Raw, double u2)
     { // Prepare the local state needed to produce the result of NextStandardNormal.
         double u1 = 1.0 - u1Raw;
-        return Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2);
+        return Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2); // Return the computed value without retaining local intermediate state.
     } // End NextStandardNormal after resolving its result or failure path.
 
     private static void RequireFinite(double value)

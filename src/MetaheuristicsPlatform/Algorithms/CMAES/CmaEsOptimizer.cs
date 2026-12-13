@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.CMAES;
+namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CMAES namespace.
 
 /// <summary>
 /// Canonical full-covariance CMA-ES with positive logarithmic recombination,
@@ -18,7 +18,7 @@ public sealed class CmaEsOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.CmaEs,
+            Id = MetaheuristicAlgorithmIds.CmaEs, // Set the id for later work on this path.
             Name = "Covariance Matrix Adaptation Evolution Strategy", // Set the constructed object's name before using it.
             Acronym = "CMA-ES", // Set the constructed object's acronym before using it.
             SolutionModel = // Set the constructed object's solution model before using it.
@@ -26,7 +26,7 @@ public sealed class CmaEsOptimizer :
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Evolutionary,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.EvolutionaryOperators |
+                MetaheuristicMechanism.EvolutionaryOperators | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.MemoryBased, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
@@ -77,7 +77,7 @@ public sealed class CmaEsOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         int dimension =
-            continuousProblem.SearchSpace.Dimension;
+            continuousProblem.SearchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -94,7 +94,7 @@ public sealed class CmaEsOptimizer :
                       Math.Log(dimension)); // Use this value as a factor in the product.
 
         lambda = // Replace the lambda with the value returned by Max.
-            Math.Max(2, lambda);
+            Math.Max(2, lambda); // Use the result of Max to refresh the lambda.
 
         int mu =
             parameters.ParentCount > 0
@@ -125,7 +125,7 @@ public sealed class CmaEsOptimizer :
             squaredWeightSum; // Use this denominator to scale the numerator.
 
         double n =
-            dimension;
+            dimension; // Keep dimension as the initial n for this operation.
 
         double cSigma =
             (muEffective + 2.0) / // Use this value as the numerator.
@@ -214,7 +214,7 @@ public sealed class CmaEsOptimizer :
         int[] order =
             new int[lambda]; // Reserve the ordered storage for order before its entries are used.
 
-        for (int k = 0; k < lambda; k++)
+        for (int k = 0; k < lambda; k++) // Process the indexed range using k to select the current entry.
         { // Process the current item selected by the k index.
             population[k] = // Write the indexed entry from the parent population into its indexed slot.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
@@ -242,7 +242,7 @@ public sealed class CmaEsOptimizer :
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -273,17 +273,17 @@ public sealed class CmaEsOptimizer :
             double? generationBest =
                 null;
 
-            for (int k = 0; k < lambda; k++)
+            for (int k = 0; k < lambda; k++) // Process the indexed range using k to select the current entry.
             { // Process the current item selected by the k index.
                 gaussian.Fill( // Initialize the selected region with a uniform value.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                    z);
+                    z); // Supply z as input 2 to Fill.
 
                 CmaEsSymmetricEigenSolver.Transform(
-                    eigenvectors,
-                    axisScales,
-                    z,
-                    transformed);
+                    eigenvectors, // Supply eigenvectors as input 1 to Transform.
+                    axisScales, // Supply axisScales as input 2 to Transform.
+                    z, // Supply z as input 3 to Transform.
+                    transformed); // Supply transformed as input 4 to Transform.
 
                 double[] candidate = // Read the candidate solution from the relevant indexed position.
                     population[k];
@@ -332,12 +332,12 @@ public sealed class CmaEsOptimizer :
                 fitness[k] = // Write the indexed entry from the fitness data into its indexed slot.
                     objective;
 
-                if (!generationBest.HasValue ||
+                if (!generationBest.HasValue || // Take this branch when any of the stated alternatives holds.
                     problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                         objective, // Pass the objective value to IsBetter.
                         generationBest.Value)) // Use generationBest's value as an input to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    generationBest =
+                    generationBest = // Set the generation best for later work on this path.
                         objective;
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -348,13 +348,13 @@ public sealed class CmaEsOptimizer :
                 { // Honor the current stop decision before attempting more search work.
                     // No covariance/mean update from a partial generation.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        partialStop,
+                        partialStop, // Supply partialStop as input 1 to Complete.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 } // Keep the termination handling within the positive stop branch.
             } // Finish the current indexed update before advancing k.
 
             Array.Sort( // Order the supplied entries before the next selection or lookup.
-                order,
+                order, // Supply order as input 1 to Sort.
                 (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
                     CompareFitness(
                         problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
@@ -366,7 +366,7 @@ public sealed class CmaEsOptimizer :
                 0, // Use this fixed numeric input at argument 2 of Clear.
                 mean.Length); // Use mean's length as an input to Clear.
 
-            for (int rank = 0; rank < mu; rank++)
+            for (int rank = 0; rank < mu; rank++) // Process the indexed range using rank to select the current entry.
             { // Process the current item selected by the rank index.
                 int index =
                     order[rank];
@@ -393,11 +393,11 @@ public sealed class CmaEsOptimizer :
                     sigma; // Use this denominator to scale the numerator.
             } // Finish the current indexed update before advancing i.
 
-            CmaEsSymmetricEigenSolver.ApplyInverseSquareRoot(
-                eigenvectors,
-                axisScales,
-                deltaMean,
-                whitenedDelta);
+            CmaEsSymmetricEigenSolver.ApplyInverseSquareRoot( // Apply the prepared operation through ApplyInverseSquareRoot at this point.
+                eigenvectors, // Supply eigenvectors as input 1 to ApplyInverseSquareRoot.
+                axisScales, // Supply axisScales as input 2 to ApplyInverseSquareRoot.
+                deltaMean, // Supply deltaMean as input 3 to ApplyInverseSquareRoot.
+                whitenedDelta); // Supply whitenedDelta as input 4 to ApplyInverseSquareRoot.
 
             double sigmaPathScale =
                 Math.Sqrt( // Take the square root of the expression assembled below.
@@ -415,14 +415,14 @@ public sealed class CmaEsOptimizer :
             } // Finish the current indexed update before advancing i.
 
             double pSigmaNorm =
-                EuclideanNorm(pSigma);
+                EuclideanNorm(pSigma); // Use the result of EuclideanNorm as the p sigma norm for subsequent work.
 
             double decayCorrection =
                 Math.Sqrt( // Take the square root of the expression assembled below.
                     1.0 - // Use this value as the starting value of the difference.
                     Math.Pow( // Apply the specified exponent to the supplied base.
-                        1.0 - cSigma,
-                        2.0 * generation));
+                        1.0 - cSigma, // Pass the difference of these values to Pow.
+                        2.0 * generation)); // Use the scaled result as input 2 to Pow.
 
             double normalizedPath =
                 pSigmaNorm / // Use the p sigma norm as the numerator.
@@ -464,7 +464,7 @@ public sealed class CmaEsOptimizer :
                  row < dimension; // Keep this pass within the range ending at dimension.
                  row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
-                for (int column = 0;
+                for (int column = 0; // Process the indexed range using column to select the current entry.
                      column <= row; // Keep this pass within the range ending at row.
                      column++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the column index.
@@ -483,7 +483,7 @@ public sealed class CmaEsOptimizer :
 
                     double rankMu = 0.0;
 
-                    for (int rank = 0;
+                    for (int rank = 0; // Process the indexed range using rank to select the current entry.
                          rank < mu; // Keep this pass within the range ending at mu.
                          rank++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the rank index.
@@ -520,7 +520,7 @@ public sealed class CmaEsOptimizer :
             } // Finish the current indexed update before advancing row.
 
             sigma *= // Scale the sigma before using it again.
-                Math.Exp(
+                Math.Exp( // Use the result of Exp to refresh the sigma.
                     (cSigma / dSigma) * // Use this value as a factor in the product.
                     ((pSigmaNorm / chiN) - // Use this value as a factor in the product.
                      1.0)); // Subtract this value from the first term.
@@ -533,17 +533,17 @@ public sealed class CmaEsOptimizer :
             } // Keep the validation failure inside the guard condition.
 
             conditionNumber = // Replace the condition number with the value returned by Decompose.
-                CmaEsSymmetricEigenSolver.Decompose(
-                    covariance,
+                CmaEsSymmetricEigenSolver.Decompose( // Use the result of Decompose to refresh the condition number.
+                    covariance, // Supply covariance as input 1 to Decompose.
                     dimension, // Pass the number of decision coordinates to Decompose.
                     parameters.MinimumCovarianceEigenvalue, // Use the configured minimum covariance eigenvalue for this operation.
-                    eigenvectors,
-                    axisScales);
+                    eigenvectors, // Supply eigenvectors as input 4 to Decompose.
+                    axisScales); // Supply axisScales as input 5 to Decompose.
 
             CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite(
-                eigenvectors,
-                axisScales,
-                covariance);
+                eigenvectors, // Supply eigenvectors as input 1 to ReconstructPositiveDefinite.
+                axisScales, // Supply axisScales as input 2 to ReconstructPositiveDefinite.
+                covariance); // Supply covariance as input 3 to ReconstructPositiveDefinite.
 
             if (!double.IsFinite(conditionNumber) || // Reject the invalid input or state before the remaining operation can use it.
                 conditionNumber <= 0.0)
@@ -562,7 +562,7 @@ public sealed class CmaEsOptimizer :
                     GenerationBestFitness: generationBest); // Set the generation best fitness input explicitly for CmaEsState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                generationBest,
+                generationBest, // Supply generationBest as input 1 to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision generationStop =
@@ -571,15 +571,15 @@ public sealed class CmaEsOptimizer :
             if (generationStop.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    generationStop,
+                    generationStop, // Supply generationStop as input 1 to Complete.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing generation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumCmaEsGenerations",
-                "The configured CMA-ES generation limit was reached."),
+                "MaximumCmaEsGenerations", // Supply the literal text used by Stop on this path.
+                "The configured CMA-ES generation limit was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -591,13 +591,13 @@ public sealed class CmaEsOptimizer :
 
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-        for (int rank = 0;
+        for (int rank = 0; // Process the indexed range using rank to select the current entry.
              rank < parentCount; // Keep this pass within the range ending at parentCount.
              rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             double weight =
                 Math.Log( // Compute the configured weight data using the operation and inputs below.
-                    parentCount + 0.5) -
+                    parentCount + 0.5) - // Pass the sum of these contributions to Log.
                 Math.Log(rank + 1.0); // Compute the configured weight data using the operation and inputs below.
 
             weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
@@ -607,7 +607,7 @@ public sealed class CmaEsOptimizer :
                 weight;
         } // Finish the current indexed update before advancing rank.
 
-        for (int rank = 0;
+        for (int rank = 0; // Process the indexed range using rank to select the current entry.
              rank < parentCount; // Keep this pass within the range ending at parentCount.
              rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
@@ -623,7 +623,7 @@ public sealed class CmaEsOptimizer :
         CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         int dimension =
-            searchSpace.Dimension;
+            searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (parameters.InitialMean is not null)
         { // Use the optional input only after verifying that it was supplied.
@@ -651,10 +651,10 @@ public sealed class CmaEsOptimizer :
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         ReadOnlySpan<double> lower =
-            searchSpace.LowerBounds;
+            searchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
         ReadOnlySpan<double> upper =
-            searchSpace.UpperBounds;
+            searchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
@@ -672,14 +672,14 @@ public sealed class CmaEsOptimizer :
     { // Resolve the requested value from the available inputs and state.
         if (parameters.InitialStepSize.HasValue)
         { // Resolve this case immediately instead of running the rest of the operation.
-            return parameters.InitialStepSize.Value;
+            return parameters.InitialStepSize.Value; // Expose the resulting value to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         ReadOnlySpan<double> lower =
-            searchSpace.LowerBounds;
+            searchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
         ReadOnlySpan<double> upper =
-            searchSpace.UpperBounds;
+            searchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
         double squaredWidthSum = 0.0;
 
@@ -690,7 +690,7 @@ public sealed class CmaEsOptimizer :
                 lower[i]; // Use the indexed entry from the lower bound as the reference being subtracted.
 
             squaredWidthSum += // Accumulate this contribution in the squared width sum.
-                width * width;
+                width * width; // Compute the next squared width sum from the following expression.
         } // Finish the current indexed update before advancing i.
 
         double rmsWidth =
@@ -724,7 +724,7 @@ public sealed class CmaEsOptimizer :
                 vector[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
-        return Math.Sqrt(squared);
+        return Math.Sqrt(squared); // Return the result produced by Sqrt directly to the caller.
     } // End EuclideanNorm after resolving its result or failure path.
 
     private static int CompareFitness(
@@ -732,12 +732,12 @@ public sealed class CmaEsOptimizer :
         double left, // Receive the left through the double contract.
         double right) // Receive the right through the double contract.
     { // Prepare the local state needed to produce the result of CompareFitness.
-        if (sense.IsBetter(left, right))
+        if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
             return -1;
         } // Keep the improvement update within the successful comparison branch.
 
-        if (sense.IsBetter(right, left))
+        if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
             return 1;
         } // Keep the improvement update within the successful comparison branch.

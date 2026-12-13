@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Generic rank-based experimental informer weighting.
@@ -49,16 +49,16 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
 
         // Stable insertion sort avoids capturing ReadOnlySpan<int> in a lambda
         // and keeps the usual PSO neighborhood sizes allocation-free.
-        for (int i = 1; i < order.Length; i++)
+        for (int i = 1; i < order.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int key = order[i];
             int j = i - 1;
 
             while (j >= 0 && // Recheck the continuation condition before performing another pass.
                    ComesBefore( // Require this additional condition before taking the guarded path.
-                       key,
+                       key, // Supply key as input 1 to ComesBefore.
                        order[j], // Pass the selected entry from order to ComesBefore.
-                       informers,
+                       informers, // Supply informers as input 3 to ComesBefore.
                        context)) // Pass the context carrying run state and services to ComesBefore.
             { // Perform one pass while the loop condition still permits progress.
                 order[j + 1] = order[j]; // Store this step's value in the selected entry of order.
@@ -73,7 +73,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         for (int rank = 0; rank < order.Length; rank++) // Visit each element of order in index order.
         { // Process the current item selected by the rank index.
             weights[order[rank]] = // Write the indexed entry from the configured weight data into its indexed slot.
-                order.Length - rank;
+                order.Length - rank; // Compute the next selected buffer entry from the following expression.
         } // Finish the current indexed update before advancing rank.
     } // End the lookup after resolving the requested value or its failure path.
 
@@ -87,25 +87,25 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         int rightInformer = informers[rightOrderIndex];
 
         double leftFitness =
-            context.GetPersonalBestFitness(leftInformer);
+            context.GetPersonalBestFitness(leftInformer); // Use the result of GetPersonalBestFitness as the left fitness for subsequent work.
 
         double rightFitness =
-            context.GetPersonalBestFitness(rightInformer);
+            context.GetPersonalBestFitness(rightInformer); // Use the result of GetPersonalBestFitness as the right fitness for subsequent work.
 
-        if (context.Sense.IsBetter(
-            leftFitness,
-            rightFitness))
+        if (context.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
+            leftFitness, // Supply leftFitness as input 1 to IsBetter.
+            rightFitness)) // Supply rightFitness as input 2 to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return true;
+            return true; // Report the affirmative outcome for this path.
         } // Keep the improvement update within the successful comparison branch.
 
-        if (context.Sense.IsBetter(
-            rightFitness,
-            leftFitness))
+        if (context.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
+            rightFitness, // Supply rightFitness as input 1 to IsBetter.
+            leftFitness)) // Supply leftFitness as input 2 to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Keep the improvement update within the successful comparison branch.
 
-        return leftInformer < rightInformer;
+        return leftInformer < rightInformer; // Use the comparison outcome as the method's result.
     } // End ComesBefore after resolving its result or failure path.
 } // End the scope of the members that make up FitnessRankInformerWeightProvider.

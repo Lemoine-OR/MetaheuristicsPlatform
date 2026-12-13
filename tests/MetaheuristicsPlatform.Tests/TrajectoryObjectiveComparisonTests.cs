@@ -1,37 +1,37 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Trajectory;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class TrajectoryObjectiveComparisonTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for TrajectoryObjectiveComparisonTests together.
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
         1.0,
         2.0,
         TrajectoryTransitionQuality.Improving)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
         2.0,
         1.0,
         TrajectoryTransitionQuality.Worsening)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
         2.0,
         1.0,
         TrajectoryTransitionQuality.Improving)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
         1.0,
         2.0,
         TrajectoryTransitionQuality.Worsening)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
         2.0,
         2.0,
         TrajectoryTransitionQuality.Equal)]
-    [InlineData(
+    [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
         2.0,
         2.0,

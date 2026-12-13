@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso namespace.
 /// <summary>Implements Multiobjective Particle Swarm Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
@@ -12,7 +12,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
-        Id = MetaheuristicAlgorithmIds.Mopso,
+        Id = MetaheuristicAlgorithmIds.Mopso, // Set the id for later work on this path.
         Name = "Multiobjective Particle Swarm Optimizer", // Set the constructed object's name before using it.
         Acronym = "MOPSO", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -49,7 +49,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            for (int i = 0; i < swarm.Count; i++)
+            for (int i = 0; i < swarm.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 MoCandidate leader = MultiobjectiveToolkit.SelectAdaptiveGridLeader(
                     archive, parameters.GridDivisions, problem.ObjectiveSenses, random); // Use the donor or solution archive when determining the next selection.
@@ -57,7 +57,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                 for (int coordinate = 0; coordinate < dimension; coordinate++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the coordinate index.
                     velocity[coordinate] = // Write the indexed entry from the particle velocity data into its indexed slot.
-                        parameters.InertiaWeight * velocity[coordinate] +
+                        parameters.InertiaWeight * velocity[coordinate] + // Compute the next selected buffer entry from the following expression.
                         random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) + // Draw the stochastic input from the current random source.
                         random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]); // Draw the stochastic input from the current random source.
                     swarm[i].Position[coordinate] += velocity[coordinate]; // Accumulate the contribution in the selected entry of swarm[i].Position.
@@ -70,7 +70,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                 swarm[i] = evaluated; // Store this step's value in the selected entry of swarm.
                 int comparison = ParetoDominance.Compare(
                     evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses); // Use evaluated's objectives as an input to Compare.
-                if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5))
+                if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5)) // Take this branch when any of the stated alternatives holds.
                     personalBest[i] = MultiobjectiveToolkit.Clone(evaluated); // Write the indexed entry from the particle's historical best state into its indexed slot.
                 MultiobjectiveToolkit.InsertGridArchive(
                     archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random); // Pass the donor or solution archive to InsertGridArchive.

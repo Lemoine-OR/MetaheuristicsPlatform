@@ -132,8 +132,8 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new MinProblem(),
-                new AdaptiveLargeNeighborhoodSearchParameters
+                new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+                new AdaptiveLargeNeighborhoodSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2, // Set the constructed object's destruction size before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
@@ -159,18 +159,18 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
-                new CountingDestroy(),
-                new ImprovingRepair());
+                new CountingDestroy(), // Construct the value consumed as input 1 to CreateOptimizer.
+                new ImprovingRepair()); // Construct the value consumed as input 2 to CreateOptimizer.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new MinProblem(),
-                new AdaptiveLargeNeighborhoodSearchParameters
+                new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+                new AdaptiveLargeNeighborhoodSearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 10 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(2),
+                new MaxEvaluationsStoppingCriterion(2), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 456UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -185,10 +185,10 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
     public void SameSeedProducesSameAdaptiveTrajectory()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<int> first =
-            RunSeeded();
+            RunSeeded(); // Use the result of RunSeeded as the first for subsequent work.
 
         OptimizationResult<int> second =
-            RunSeeded();
+            RunSeeded(); // Use the result of RunSeeded as the second for subsequent work.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
@@ -207,23 +207,23 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>(
-                    new ConstantInitial(10),
+                    new ConstantInitial(10), // Construct the value consumed as input 1 to AdaptiveLargeNeighborhoodSearchOptimizer<int,int>.
                     new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
                         new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                             "same", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
-                            destroy),
+                            destroy), // Supply destroy as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                         new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                             "same", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
-                            destroy)
+                            destroy) // Supply destroy as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                     }, // Complete the ordered fixture data before the next operation.
                     new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
                         new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                             "repair", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
-                            repair)
+                            repair) // Supply repair as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                     }, // Complete the ordered fixture data before the next operation.
-                    EqualityComparer<int>.Default));
+                    EqualityComparer<int>.Default)); // Read the default value for AdaptiveLargeNeighborhoodSearchOptimizer<int,int>.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -242,12 +242,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         var configured =
             CreateOptimizer( // Compute configured from the inputs supplied in the following call.
-                new CountingDestroy(),
-                new ImprovingRepair());
+                new CountingDestroy(), // Construct the value consumed as input 1 to CreateOptimizer.
+                new ImprovingRepair()); // Construct the value consumed as input 2 to CreateOptimizer.
 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.AdaptiveLargeNeighborhoodSearch, // Use MetaheuristicAlgorithmIds's adaptive large neighborhood search as an input to Register.
-            () => configured,
+            () => configured, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
 
         AdaptiveLargeNeighborhoodSearchOptimizer<int,int> created =
@@ -262,49 +262,49 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             CountingDestroy destroy, // Receive the destroy through the CountingDestroy contract.
             ImprovingRepair repair) => // Receive the repair through the ImprovingRepair contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            new ConstantInitial(10),
+            new ConstantInitial(10), // Construct the value consumed as input 1 to the enclosing constructor.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                     "destroy", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
-                    destroy)
+                    destroy) // Supply destroy as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
             }, // Complete the ordered fixture data before the next operation.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                     "repair", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
-                    repair)
+                    repair) // Supply repair as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
             }, // Complete the ordered fixture data before the next operation.
-            EqualityComparer<int>.Default);
+            EqualityComparer<int>.Default); // Read the default value for the enclosing constructor.
 
     private static OptimizationResult<int> RunSeeded()
     { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>( // Construct the value used for optimizer before invoking its consumers.
-                new ConstantInitial(20),
+                new ConstantInitial(20), // Construct the value consumed as input 1 to AdaptiveLargeNeighborhoodSearchOptimizer<int,int>.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                         "d1", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
-                        new RandomDestroy(0)),
+                        new RandomDestroy(0)), // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                     new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                         "d2", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
-                        new RandomDestroy(1))
+                        new RandomDestroy(1)) // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                 }, // Complete the ordered fixture data before the next operation.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                         "r1", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
-                        new RandomRepair(0)),
+                        new RandomRepair(0)), // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                     new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                         "r2", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
-                        new RandomRepair(1))
+                        new RandomRepair(1)) // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                 }, // Complete the ordered fixture data before the next operation.
-                EqualityComparer<int>.Default);
+                EqualityComparer<int>.Default); // Read the default value for AdaptiveLargeNeighborhoodSearchOptimizer<int,int>.
 
         return optimizer.Optimize( // Return the result of the operation configured by the following arguments.
-            new MinProblem(),
-            new AdaptiveLargeNeighborhoodSearchParameters
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new AdaptiveLargeNeighborhoodSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 12, // Bound the number of search updates this fixture can run.
@@ -335,7 +335,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         public ConstantInitial(int value)
         { // Establish the initial state of ConstantInitial.
-            _value = value;
+            _value = value; // Set the value for later work on this path.
         } // Complete ConstantInitial construction after its initialization steps.
 
         public int Create(
@@ -384,7 +384,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         public RandomDestroy(int bias)
         { // Establish the initial state of RandomDestroy.
-            _bias = bias;
+            _bias = bias; // Set the bias for later work on this path.
         } // Complete RandomDestroy construction after its initialization steps.
 
         public int Destroy(
@@ -410,7 +410,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         public RandomRepair(int bias)
         { // Establish the initial state of RandomRepair.
-            _bias = bias;
+            _bias = bias; // Set the bias for later work on this path.
         } // Complete RandomRepair construction after its initialization steps.
 
         public void Repair(
@@ -439,7 +439,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
                 throw new ArgumentOutOfRangeException(nameof(nextDouble)); // Stop this path and report the exception instead of returning a partial result.
             } // Keep the validation failure inside the guard condition.
 
-            _nextDouble = nextDouble;
+            _nextDouble = nextDouble; // Set the next double for later work on this path.
         } // Complete CountingRandomSource construction after its initialization steps.
 
         public ulong Seed => 0UL;

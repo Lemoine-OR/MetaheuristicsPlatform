@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Reinforcement Learning Great Deluge Hyper Heuristic implementation.</summary>
 public sealed class ReinforcementLearningGreatDelugeHyperHeuristicParameters : IMetaheuristicParameters

@@ -1,7 +1,7 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Execution; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Execution namespace.
 
 /// <summary>
 /// Deterministic particle-owned random streams.
@@ -28,12 +28,12 @@ public sealed class PsoParticleRandomStreams
                 nameof(swarmSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ArgumentNullException.ThrowIfNull(factory);
+        ArgumentNullException.ThrowIfNull(factory); // Apply the ThrowIfNull guard before using the current inputs.
 
-        RootSeed = rootSeed;
-        FactoryId = factory.Id;
+        RootSeed = rootSeed; // Set the root seed for later work on this path.
+        FactoryId = factory.Id; // Set the factory id for later work on this path.
 
-        _streams =
+        _streams = // Set the streams for later work on this path.
             new IRandomSource[swarmSize];
 
         for (int particle = 0; // Index this pass using the number of particles in the swarm as its boundary.
@@ -42,11 +42,11 @@ public sealed class PsoParticleRandomStreams
         { // Process the current item selected by the particle index.
             ulong streamSeed =
                 RandomStreamSeed.Derive( // Compute stream seed from the inputs supplied in the following call.
-                    rootSeed,
-                    (ulong)particle);
+                    rootSeed, // Supply rootSeed as input 1 to Derive.
+                    (ulong)particle); // Pass the value using the ulong representation expected at this point.
 
             _streams[particle] = // Store this step's value in the selected entry of _streams.
-                factory.Create(streamSeed) ??
+                factory.Create(streamSeed) ?? // Compute the next selected buffer entry from the following expression.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Random-source factory returned null."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Finish the current indexed update before advancing particle.

@@ -28,7 +28,7 @@ public sealed class LShadePopulationSchedule
                 currentPopulationSize, // Use the current current population size for DePopulationSizeContext.
                 minimumPopulationSize, // Use the current minimum population size for DePopulationSizeContext.
                 functionEvaluations, // Pass the objective-evaluation count to DePopulationSizeContext.
-                maximumFunctionEvaluations);
+                maximumFunctionEvaluations); // Supply maximumFunctionEvaluations as input 5 to DePopulationSizeContext.
 
         int target = // Compute the target candidate index once for the operations that follow.
             _policy.GetTargetPopulationSize( // Compute the target candidate index using the operation and inputs below.

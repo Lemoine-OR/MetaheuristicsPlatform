@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm famil
 using MetaheuristicsPlatform.Algorithms.PSO.State; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -30,21 +30,21 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
 
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
-                new PsoTopologyContext(
+                new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     3, // Supply this fixed value at argument 1 of PsoTopologyContext.
                     0, // Supply this fixed value at argument 2 of PsoTopologyContext.
-                    OptimizationSense.Minimize),
-                new Xoshiro256StarStarRandomSource(1UL));
+                    OptimizationSense.Minimize), // Read the minimize value for PsoTopologyContext.
+                new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
-                buffers.Positions,
-                buffers.PersonalBestPositions,
-                buffers.PersonalBestFitness,
-                buffers.SwarmSize,
+                buffers.Positions, // Read the positions value for PsoSocialContext.
+                buffers.PersonalBestPositions, // Read the personal best positions value for PsoSocialContext.
+                buffers.PersonalBestFitness, // Read the personal best fitness value for PsoSocialContext.
+                buffers.SwarmSize, // Read the swarm size value for PsoSocialContext.
                 buffers.Dimension, // Pass the number of decision coordinates to PsoSocialContext.
-                graph,
-                OptimizationSense.Minimize);
+                graph, // Supply graph as input 6 to PsoSocialContext.
+                OptimizationSense.Minimize); // Read the minimize value for PsoSocialContext.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] { 4.0, 5.0 }, // Supply the expected value from the fixture's contract.

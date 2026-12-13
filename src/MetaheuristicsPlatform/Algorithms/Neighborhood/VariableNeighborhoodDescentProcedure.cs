@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>
 /// Reusable Variable Neighborhood Descent (VND) procedure.
@@ -19,7 +19,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods, // Receive the neighborhoods through the IReadOnlyList<ILocalSearchProcedure<TSolution>> contract.
         int maximumNeighborhoodRestarts = 10_000) // Receive the maximum neighborhood restarts through the int contract.
     { // Establish the initial state of VariableNeighborhoodDescentProcedure.
-        ArgumentNullException.ThrowIfNull(neighborhoods);
+        ArgumentNullException.ThrowIfNull(neighborhoods); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (neighborhoods.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -33,8 +33,8 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             throw new ArgumentOutOfRangeException(nameof(maximumNeighborhoodRestarts)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count];
-        for (int i = 0; i < neighborhoods.Count; i++)
+        _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count]; // Set the neighborhoods for later work on this path.
+        for (int i = 0; i < neighborhoods.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             _neighborhoods[i] = neighborhoods[i] ?? // Store this step's value in the selected entry of _neighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -42,7 +42,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                     nameof(neighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Finish the current indexed update before advancing i.
 
-        _maximumNeighborhoodRestarts = maximumNeighborhoodRestarts;
+        _maximumNeighborhoodRestarts = maximumNeighborhoodRestarts; // Set the maximum neighborhood restarts for later work on this path.
     } // Complete VariableNeighborhoodDescentProcedure construction after its initialization steps.
 
     /// <summary>Number of ordered local-search neighborhoods.</summary>
@@ -86,10 +86,10 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: false, // Set the local optimum input explicitly for LocalSearchProcedureResult.
-                    result.StoppingDecision);
+                    result.StoppingDecision); // Read the stopping decision value for LocalSearchProcedureResult.
             } // Keep the termination handling within the positive stop branch.
 
-            if (context.Problem.Sense.IsBetter(currentFitness, beforeFitness))
+            if (context.Problem.Sense.IsBetter(currentFitness, beforeFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Enter the replacement path only for a better objective under the configured sense.
                 restarts++;
 
@@ -102,7 +102,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                         StoppingDecision.Continue("MaximumNeighborhoodRestarts")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
                 } // Continue into the remaining work only when this early-return condition does not hold.
 
-                neighborhoodIndex = 0;
+                neighborhoodIndex = 0; // Set the neighborhood index for later work on this path.
             } // Keep the improvement update within the successful comparison branch.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.

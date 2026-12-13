@@ -1,7 +1,7 @@
-using System.Linq;
+using System.Linq; // Bring the System.Linq contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Speciation namespace.
 
 /// <summary>Groups particles into species using a distance rule and representative fitness.</summary>
 public static class SpeciesPartitioner // Groups particles into species using a distance rule and representative fitness.
@@ -18,7 +18,7 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         OptimizationSense sense, // Direction in which objective values are compared.
         double speciesRadius) // The distance limit used to assign a particle to a species seed.
     { // Prepare the local state needed to produce the result of AssignSpeciesSeeds.
-        ArgumentNullException.ThrowIfNull(personalBestPositions);
+        ArgumentNullException.ThrowIfNull(personalBestPositions); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (personalBestPositions.Count != personalBestFitness.Length || // Reject the invalid input or state before the remaining operation can use it.
             personalBestPositions.Count == 0)
@@ -32,15 +32,15 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         double[] sortableFitness = personalBestFitness.ToArray();
 
         Array.Sort( // Order the supplied entries before the next selection or lookup.
-            order,
+            order, // Supply order as input 1 to Sort.
             (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double a = sortableFitness[left];
                 double b = sortableFitness[right];
 
-                if (sense.IsBetter(a, b)) return -1;
-                if (sense.IsBetter(b, a)) return 1;
-                return left.CompareTo(right);
+                if (sense.IsBetter(a, b)) return -1; // Use the predicate's outcome to decide whether to enter the guarded work.
+                if (sense.IsBetter(b, a)) return 1; // Use the predicate's outcome to decide whether to enter the guarded work.
+                return left.CompareTo(right); // Return the result produced by CompareTo directly to the caller.
             }); // Finish supplying the callback before returning from the enclosing call.
 
         int[] seedForParticle = Enumerable.Repeat(-1, count).ToArray();

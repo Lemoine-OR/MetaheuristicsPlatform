@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.CrossEntropy;
+namespace MetaheuristicsPlatform.Algorithms.CrossEntropy; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CrossEntropy namespace.
 
 /// <summary>
 /// Parameters of the diagonal-normal continuous Cross-Entropy Method.

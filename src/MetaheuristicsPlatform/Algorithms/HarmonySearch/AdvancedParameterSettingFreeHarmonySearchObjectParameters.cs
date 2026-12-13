@@ -122,7 +122,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
               denominator)) - // Use this denominator to scale the numerator.
             (5.0 / Math.Log(dimension)); // Subtract this value from the first term.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             0.5 + // Include this value in the accumulated sum.
             (0.5 * Sigmoid(argument)); // Include this value in the accumulated sum.
     } // End the lookup after resolving the requested value or its failure path.
@@ -149,7 +149,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
                 nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             harmonyMemoryConsiderationRate * // Use the harmony memory consideration rate as a factor in the product.
             Sigmoid( // Use this value as a factor in the product.
                 (4.0 / dimension) - // Use this value as the starting value of the difference.
@@ -193,7 +193,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             return candidate; // Return the candidate solution to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             (1.0 - // Use this value as a factor in the product.
              ((lossStart - // Subtract this value from the first term.
                currentBlockMean) / // Subtract the current block mean from the first term.
@@ -210,7 +210,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                parameterName);
+                parameterName); // Supply parameterName as input 1 to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 

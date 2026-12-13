@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Parameters;
+namespace MetaheuristicsPlatform.Parameters; // Keep the following types in the MetaheuristicsPlatform.Parameters namespace.
 
 /// <summary>
 /// Contract implemented by every strongly typed algorithm-specific parameter object.

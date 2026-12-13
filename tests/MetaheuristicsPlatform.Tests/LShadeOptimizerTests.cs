@@ -61,10 +61,10 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
     public void LShadeImprovesSphereInDeterministicRun()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            new LShadeOptimizer()
+            new LShadeOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
-                    new LShadeParameters
+                    new LShadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         InitialPopulationSize = 64, // Set the constructed object's initial population size before using it.
                         MaximumFunctionEvaluations = 10_000, // Set the constructed object's maximum function evaluations before using it.
@@ -82,7 +82,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                             } // Finish setting the selected fields before passing the constructed object onward.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                    new MaxIterationsStoppingCriterion(50),
+                    new MaxIterationsStoppingCriterion(50), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
@@ -100,7 +100,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
     public void DescriptorContainsCanonicalReferenceAndVariablePopulationModel()
     { // Set up the input and exercise the contract under test.
         var descriptor =
-            new LShadeOptimizer()
+            new LShadeOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -115,7 +115,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
             descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1109/CEC.2014.6900380");
+                "10.1109/CEC.2014.6900380"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
@@ -126,7 +126,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
         return new LShadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
-                new LShadeParameters
+                new LShadeParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     InitialPopulationSize = 64, // Set the constructed object's initial population size before using it.
                     MaximumFunctionEvaluations = 10_000, // Set the constructed object's maximum function evaluations before using it.
@@ -144,7 +144,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxIterationsStoppingCriterion(30),
+                new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
@@ -165,7 +165,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                for (int i = 0;
+                for (int i = 0; // Process the indexed range using i to select the current entry.
                      i < position.Length; // Keep this pass within the range ending at position.Length.
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.

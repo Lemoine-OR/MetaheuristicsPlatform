@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// </remarks>
 public sealed class ExpirationTabuMemory<TAttribute> :
     ITabuMemory<TAttribute>
-    where TAttribute : notnull
+    where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ExpirationTabuMemory within this type.
     private readonly Dictionary<TAttribute, long> _tabuUntil;
     private readonly PriorityQueue<ExpirationEntry, long> _expirations;
@@ -30,8 +30,8 @@ public sealed class ExpirationTabuMemory<TAttribute> :
             throw new ArgumentOutOfRangeException(nameof(initialCapacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _tabuUntil = new Dictionary<TAttribute, long>(initialCapacity, comparer);
-        _expirations = new PriorityQueue<ExpirationEntry, long>(initialCapacity);
+        _tabuUntil = new Dictionary<TAttribute, long>(initialCapacity, comparer); // Set the tabu until for later work on this path.
+        _expirations = new PriorityQueue<ExpirationEntry, long>(initialCapacity); // Set the expirations for later work on this path.
     } // Complete ExpirationTabuMemory construction after its initialization steps.
 
     /// <summary>Gets the number of attributes currently retained in memory.</summary>
@@ -48,7 +48,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         { // Perform one pass while the loop condition still permits progress.
             _expirations.Dequeue();
 
-            if (_tabuUntil.TryGetValue(entry.Attribute, out long current) &&
+            if (_tabuUntil.TryGetValue(entry.Attribute, out long current) && // Require all the stated predicates before taking this branch.
                 current == entry.TabuUntilIteration)
             { // Keep the work that depends on this condition within the guarded path.
                 _tabuUntil.Remove(entry.Attribute);
@@ -64,7 +64,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         in TAttribute attribute, // Domain attribute to look up.
         long iteration) // Search iteration at which to test the restriction.
     { // Prepare the local state needed to produce the result of IsTabu.
-        if (!_tabuUntil.TryGetValue(attribute, out long tabuUntilIteration))
+        if (!_tabuUntil.TryGetValue(attribute, out long tabuUntilIteration)) // Handle the case rejected by the predicate.
         { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that the tested condition fails on this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
@@ -92,8 +92,8 @@ public sealed class ExpirationTabuMemory<TAttribute> :
 
         _tabuUntil[attribute] = tabuUntilIteration; // Store this step's value in the selected entry of _tabuUntil.
         _expirations.Enqueue(
-            new ExpirationEntry(attribute, tabuUntilIteration),
-            tabuUntilIteration);
+            new ExpirationEntry(attribute, tabuUntilIteration), // Construct the value consumed as input 1 to Enqueue.
+            tabuUntilIteration); // Supply tabuUntilIteration as input 2 to Enqueue.
     } // Return control to the caller after Register completes.
 
     private readonly struct ExpirationEntry
@@ -102,8 +102,8 @@ public sealed class ExpirationTabuMemory<TAttribute> :
             TAttribute attribute, // Receive the attribute through the TAttribute contract.
             long tabuUntilIteration) // Receive the tabu until iteration through the long contract.
         { // Establish the initial state of ExpirationEntry.
-            Attribute = attribute;
-            TabuUntilIteration = tabuUntilIteration;
+            Attribute = attribute; // Set the attribute for later work on this path.
+            TabuUntilIteration = tabuUntilIteration; // Set the tabu until iteration for later work on this path.
         } // Complete ExpirationEntry construction after its initialization steps.
 
         public TAttribute Attribute { get; }

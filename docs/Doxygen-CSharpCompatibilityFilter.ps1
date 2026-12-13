@@ -55,7 +55,7 @@ if ($InputFile.EndsWith(
         throw "Doxygen C# filter could not isolate private GuidedDescentResult helper." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $text = $filtered
+    $text = $filtered # Retain the text for rendering or validation.
 } # Return to the common path after the condition-dependent work.
 
 [Console]::OutputEncoding =

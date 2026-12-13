@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SineCosine;
+namespace MetaheuristicsPlatform.Algorithms.SineCosine; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SineCosine namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum SineCosineAlgorithmPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

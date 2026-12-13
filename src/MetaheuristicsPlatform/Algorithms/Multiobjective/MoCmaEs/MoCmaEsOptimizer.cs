@@ -1,11 +1,11 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs namespace.
 
 /// <summary>Implements Multi-objective CMA-ES for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -20,10 +20,10 @@ public sealed class MoCmaEsOptimizer :
             double sigma, // Receive the sigma through the double contract.
             double successProbability) // Receive the success probability through the double contract.
         { // Establish the initial state of StrategyState.
-            Candidate = candidate;
-            Covariance = covariance;
-            Sigma = sigma;
-            SuccessProbability = successProbability;
+            Candidate = candidate; // Set the candidate for later work on this path.
+            Covariance = covariance; // Set the covariance for later work on this path.
+            Sigma = sigma; // Set the sigma for later work on this path.
+            SuccessProbability = successProbability; // Set the success probability for later work on this path.
         } // Complete StrategyState construction after its initialization steps.
 
         public MoCandidate Candidate { get; }
@@ -36,7 +36,7 @@ public sealed class MoCmaEsOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.MoCmaEs,
+            Id = MetaheuristicAlgorithmIds.MoCmaEs, // Set the id for later work on this path.
             Name = "Multi-objective CMA-ES", // Set the constructed object's name before using it.
             Acronym = "MO-CMA-ES", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -85,7 +85,7 @@ public sealed class MoCmaEsOptimizer :
                 problem.SearchSpace.UpperBounds[coordinate] - // Use this value as the starting value of the difference.
                 problem.SearchSpace.LowerBounds[coordinate]; // Subtract this value from the first term.
 
-        averageRange /=
+        averageRange /= // Normalize the average range by this divisor.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 dimension, // Pass the number of decision coordinates to Max.
                 1); // Compare against this second value before choosing the max.
@@ -97,8 +97,8 @@ public sealed class MoCmaEsOptimizer :
                 1e-12); // Compare against this second value before choosing the max.
 
         List<StrategyState> states =
-            initial
-                .Select(
+            initial // Use the result of ToList as the states for subsequent work.
+                .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
                         new StrategyState(
                             candidate, // Capture the candidate solution in the state snapshot.
@@ -129,7 +129,7 @@ public sealed class MoCmaEsOptimizer :
                      coordinate < dimension; // Keep this pass within the range ending at dimension.
                      coordinate++) // Advance the traversal index only after processing the current entry.
                     normal[coordinate] = // Store this step's value in the selected entry of normal.
-                        MultiobjectiveAdvancedToolkit.NextGaussian(
+                        MultiobjectiveAdvancedToolkit.NextGaussian( // Use the result of NextGaussian to refresh the selected buffer entry.
                             random); // Pass the caller's random stream to NextGaussian.
 
                 double[] step = // Allocate storage for the size of the proposed update before filling its entries.
@@ -142,7 +142,7 @@ public sealed class MoCmaEsOptimizer :
                 { // Process the current item selected by the row index.
                     double value = 0.0;
 
-                    for (int column = 0; column <= row; column++)
+                    for (int column = 0; column <= row; column++) // Process the indexed range using column to select the current entry.
                         value += // Accumulate this contribution in the value.
                             factor[row, column] * // Use this value as a factor in the product.
                             normal[column]; // Use this value as a factor in the product.
@@ -159,13 +159,13 @@ public sealed class MoCmaEsOptimizer :
                 MoCandidate evaluated =
                     MultiobjectiveToolkit.Evaluate( // Compute evaluated from the inputs supplied in the following call.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
                 bool success =
                     ParetoDominance.Compare( // Use this value on the left side of the range comparison.
                         evaluated.Objectives, // Use evaluated's objectives as an input to Compare.
-                        parent.Candidate.Objectives,
+                        parent.Candidate.Objectives, // Read the objectives value for Compare.
                         problem.ObjectiveSenses) < 0; // Use problem's objective senses as an input to Compare.
 
                 double successProbability =
@@ -197,7 +197,7 @@ public sealed class MoCmaEsOptimizer :
                         parameters.CovarianceLearningRate); // Use the configured covariance learning rate for this operation.
 
                 offspring.Add(
-                    new StrategyState(
+                    new StrategyState( // Construct the value consumed as input 1 to Add.
                         evaluated, // Carry the computed evaluated into StrategyState.
                         covariance, // Carry the computed covariance into StrategyState.
                         sigma, // Carry the computed sigma into StrategyState.
@@ -213,8 +213,8 @@ public sealed class MoCmaEsOptimizer :
             List<MoCandidate> selected =
                 MultiobjectiveToolkit.NsgaEnvironmentalSelection( // Compute selected from the inputs supplied in the following call.
                     union // Use the value computed by ToList as an input to NsgaEnvironmentalSelection.
-                        .Select(state => state.Candidate)
-                        .ToList(),
+                        .Select(state => state.Candidate) // Project each input entry to the form consumed by the next stage.
+                        .ToList(), // Materialize the sequence for subsequent use as a list.
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -224,8 +224,8 @@ public sealed class MoCmaEsOptimizer :
                     state => state); // Use the current algorithm state supplied by the caller.
 
             states = // Replace the states with the value returned by ToList.
-                selected
-                    .Select(candidate => map[candidate])
+                selected // Use the result of ToList to refresh the states.
+                    .Select(candidate => map[candidate]) // Project each input entry to the form consumed by the next stage.
                     .ToList(); // Materialize the sequence for stable indexed access or local changes.
         } // Finish the current indexed update before advancing generation.
 

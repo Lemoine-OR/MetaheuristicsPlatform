@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.HyperHeuristics;
+namespace MetaheuristicsPlatform.HyperHeuristics; // Keep the following types in the MetaheuristicsPlatform.HyperHeuristics namespace.
 
 /// <summary>Represents a domain-owned solution used by the hyper-heuristic.</summary>
 public interface IHyperHeuristicSolution // Represents a domain-owned solution used by the hyper-heuristic.
@@ -73,15 +73,15 @@ public sealed class HyperHeuristicOptimizationResult // Stores the selected solu
         int iterations, // Number of completed iterations recorded by the run.
         ulong seed) // Random seed recorded for the run.
     { // Establish the initial state of HyperHeuristicOptimizationResult.
-        ArgumentNullException.ThrowIfNull(bestSolution);
-        ArgumentNullException.ThrowIfNull(heuristicTrace);
+        ArgumentNullException.ThrowIfNull(bestSolution); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(heuristicTrace); // Apply the ThrowIfNull guard before using the current inputs.
 
         BestSolution = bestSolution.Clone(); // Replace the best solution with the value returned by Clone.
-        BestObjective = bestObjective;
+        BestObjective = bestObjective; // Set the best objective for later work on this path.
         HeuristicTrace = heuristicTrace.ToArray(); // Replace the heuristic trace with the value returned by ToArray.
-        Evaluations = evaluations;
-        Iterations = iterations;
-        Seed = seed;
+        Evaluations = evaluations; // Set the evaluations for later work on this path.
+        Iterations = iterations; // Set the iterations for later work on this path.
+        Seed = seed; // Set the seed for later work on this path.
     } // Complete HyperHeuristicOptimizationResult construction after its initialization steps.
 
     /// <summary>The best solution retained by the hyper-heuristic.</summary>
@@ -101,7 +101,7 @@ public sealed class HyperHeuristicOptimizationResult // Stores the selected solu
 /// <summary>Defines the execution contract for a hyper-heuristic.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IHyperHeuristicOptimizer<in TParameters>
-    where TParameters : IMetaheuristicParameters
+    where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IHyperHeuristicOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies objective evaluation and low-level heuristics.</param>
@@ -122,8 +122,8 @@ internal sealed class HyperHeuristicCandidate
         IHyperHeuristicSolution solution, // Use the solution representation supplied by the caller.
         double objective) // Use the objective value supplied by the caller.
     { // Establish the initial state of HyperHeuristicCandidate.
-        Solution = solution;
-        Objective = objective;
+        Solution = solution; // Set the solution for later work on this path.
+        Objective = objective; // Set the objective for later work on this path.
     } // Complete HyperHeuristicCandidate construction after its initialization steps.
 
     public IHyperHeuristicSolution Solution { get; }
@@ -139,14 +139,14 @@ internal static class HyperHeuristicToolkit
         options ??= new OptimizationOptions();
         options.Validate();
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
-        return options.RandomSourceFactory.Create(seed);
+        return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
 
     public static void ValidateDomain(
         IHyperHeuristicDomain domain) // Receive the domain through the IHyperHeuristicDomain contract.
     { // Check the preconditions handled by ValidateDomain.
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
-        ArgumentNullException.ThrowIfNull(domain.Heuristics);
+        ArgumentNullException.ThrowIfNull(domain.Heuristics); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (domain.Heuristics.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -158,7 +158,7 @@ internal static class HyperHeuristicToolkit
 
         foreach (ILowLevelHeuristic heuristic in domain.Heuristics) // Process each heuristic from the supplied sequence.
         { // Handle the current heuristic from the input sequence.
-            ArgumentNullException.ThrowIfNull(heuristic);
+            ArgumentNullException.ThrowIfNull(heuristic); // Apply the ThrowIfNull guard before using the current inputs.
 
             if (string.IsNullOrWhiteSpace(heuristic.Id)) // Reject the invalid input or state before the remaining operation can use it.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -181,7 +181,7 @@ internal static class HyperHeuristicToolkit
             domain.CreateInitial(random); // Compute the solution representation using the operation and inputs below.
 
         return Evaluate( // Return the result of the operation configured by the following arguments.
-            domain,
+            domain, // Supply domain as input 1 to Evaluate.
             solution, // Supply the solution representation to the evaluation operation.
             ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
     } // End initialization after setting up the initial search state.
@@ -196,12 +196,12 @@ internal static class HyperHeuristicToolkit
         IHyperHeuristicSolution solution = // Compute the solution representation once for the operations that follow.
             current.Solution.Clone(); // Compute the solution representation using the operation and inputs below.
 
-        domain.Heuristics[heuristicIndex].Apply(
+        domain.Heuristics[heuristicIndex].Apply( // Apply the prepared operation through Apply at this point.
             solution, // Pass the solution representation to the update or repair operation.
             random); // Pass the caller's random stream to the update or repair operation.
 
         return Evaluate( // Return the result of the operation configured by the following arguments.
-            domain,
+            domain, // Supply domain as input 1 to Evaluate.
             solution, // Supply the solution representation to the evaluation operation.
             ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
     } // End CloneAndApply after resolving its result or failure path.
@@ -248,7 +248,7 @@ internal static class HyperHeuristicToolkit
         double after, // Receive the after through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of SignedImprovement.
-        return
+        return // Return the computed value without retaining local intermediate state.
             Key(before, sense) - // Use this value as the starting value of the difference.
             Key(after, sense); // Subtract this value from the first term.
     } // End SignedImprovement after resolving its result or failure path.
@@ -261,8 +261,8 @@ internal static class HyperHeuristicToolkit
         return Math.Max( // Return the result of the operation configured by the following arguments.
             0.0, // Use this as the first value in the max comparison.
             SignedImprovement( // Compare against this second value before choosing the max.
-                before,
-                after,
+                before, // Supply before as input 1 to SignedImprovement.
+                after, // Supply after as input 2 to SignedImprovement.
                 sense)); // Pass the objective direction to SignedImprovement.
     } // End Improvement after resolving its result or failure path.
 
@@ -282,8 +282,8 @@ internal static class HyperHeuristicToolkit
             scores.Max(); // Compute the best solution retained so far using the operation and inputs below.
 
         int[] ties =
-            Enumerable.Range(0, scores.Count)
-                .Where(index => scores[index] == best)
+            Enumerable.Range(0, scores.Count) // Use the result of ToArray as the ties for subsequent work.
+                .Where(index => scores[index] == best) // Keep only entries that satisfy the specified predicate.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         return ties[
@@ -296,20 +296,20 @@ internal static class HyperHeuristicToolkit
         IReadOnlyList<double> second) // Receive the second through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of FeatureDistance.
         if (first.Count != second.Count) // Handle the case where the compared values differ.
-            return double.PositiveInfinity;
+            return double.PositiveInfinity; // Expose the resulting positive infinity to the caller.
 
         double total = 0.0; // Initialize the running sum before accumulating contributions.
 
-        for (int i = 0; i < first.Count; i++)
+        for (int i = 0; i < first.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double delta =
                 first[i] - second[i];
 
             total += // Accumulate this contribution in the running sum.
-                delta * delta;
+                delta * delta; // Compute the next total from the following expression.
         } // Finish the current indexed update before advancing i.
 
-        return Math.Sqrt(total);
+        return Math.Sqrt(total); // Return the result produced by Sqrt directly to the caller.
     } // End FeatureDistance after resolving its result or failure path.
 
     public static HyperHeuristicOptimizationResult Result(
@@ -320,9 +320,9 @@ internal static class HyperHeuristicToolkit
         ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Prepare the local state needed to produce the result of Result.
         return new HyperHeuristicOptimizationResult( // Package this path's result using HyperHeuristicOptimizationResult.
-            best.Solution,
-            best.Objective,
-            trace,
+            best.Solution, // Read the solution value for HyperHeuristicOptimizationResult.
+            best.Objective, // Read the objective value for HyperHeuristicOptimizationResult.
+            trace, // Supply trace as input 3 to HyperHeuristicOptimizationResult.
             evaluations, // Pass the objective-evaluation count to HyperHeuristicOptimizationResult.
             iterations, // Pass the iteration count to HyperHeuristicOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to HyperHeuristicOptimizationResult.

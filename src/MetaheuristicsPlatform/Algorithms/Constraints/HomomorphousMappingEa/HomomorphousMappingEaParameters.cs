@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.HomomorphousMappingEa;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.HomomorphousMappingEa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.HomomorphousMappingEa namespace.
 
 /// <summary>Defines the settings passed to the Homomorphous Mapping Ea implementation.</summary>
 public sealed class HomomorphousMappingEaParameters : IMetaheuristicParameters

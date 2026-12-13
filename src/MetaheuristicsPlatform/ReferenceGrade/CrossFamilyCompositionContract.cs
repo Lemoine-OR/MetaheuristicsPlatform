@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.ReferenceGrade;
+namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in the MetaheuristicsPlatform.ReferenceGrade namespace.
 
 /// <summary>Identifies the responsibility of an algorithm component in a composition.</summary>
 public enum ReferenceCompositionRole // Identifies the responsibility of an algorithm component in a composition.
@@ -46,8 +46,8 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
         IEnumerable<ReferenceCompositionNode> nodes, // Nodes of the composition graph.
         IEnumerable<ReferenceCompositionEdge> edges) // Directed connections between the composition nodes.
     { // Establish the initial state of CrossFamilyCompositionContract.
-        ArgumentNullException.ThrowIfNull(nodes);
-        ArgumentNullException.ThrowIfNull(edges);
+        ArgumentNullException.ThrowIfNull(nodes); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(edges); // Apply the ThrowIfNull guard before using the current inputs.
 
         Nodes = nodes.ToArray(); // Replace the nodes with the value returned by ToArray.
         Edges = edges.ToArray(); // Replace the edges with the value returned by ToArray.
@@ -82,7 +82,7 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
                 "Composition edges must reference declared nodes."); // Supply this fixed value at argument 1 of ArgumentException.
 
         Dictionary<string, List<string>> graph =
-            ids.ToDictionary(x => x, _ => new List<string>(), StringComparer.Ordinal);
+            ids.ToDictionary(x => x, _ => new List<string>(), StringComparer.Ordinal); // Use the result of ToDictionary as the graph for subsequent work.
         foreach (ReferenceCompositionEdge edge in Edges) // Process each edge from the supplied sequence.
             graph[edge.FromNodeId].Add(edge.ToNodeId);
 
@@ -99,8 +99,8 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
         HashSet<string> visiting, // Receive the visiting through the HashSet<string> contract.
         HashSet<string> visited) // Receive the visited through the HashSet<string> contract.
     { // Limit intermediate state for Visit to the current operation.
-        if (visited.Contains(id))
-            return;
+        if (visited.Contains(id)) // Use the predicate's outcome to decide whether to enter the guarded work.
+            return; // Leave the operation without executing the remaining statements.
         if (!visiting.Add(id)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Cross-family composition must be acyclic."); // Supply this fixed value at argument 1 of ArgumentException.

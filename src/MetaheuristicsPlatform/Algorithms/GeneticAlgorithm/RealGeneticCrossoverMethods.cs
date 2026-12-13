@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
+namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm namespace.
 
 /// <summary>
 /// Bounded Simulated Binary Crossover (SBX) for real-valued arrays.
@@ -26,8 +26,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         double distributionIndex = 20.0, // Distribution index controlling the spread of the variation operator.
         double perVariableCrossoverProbability = 0.5) // Probability of attempting crossover at each coordinate.
     { // Establish the initial state of BoundedSimulatedBinaryGeneticCrossoverMethod.
-        ArgumentNullException.ThrowIfNull(lowerBounds);
-        ArgumentNullException.ThrowIfNull(upperBounds);
+        ArgumentNullException.ThrowIfNull(lowerBounds); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(upperBounds); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (lowerBounds.Count != upperBounds.Count) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -49,7 +49,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         _lowerBounds = lowerBounds.ToArray(); // Replace the lower bounds with the value returned by ToArray.
         _upperBounds = upperBounds.ToArray(); // Replace the upper bounds with the value returned by ToArray.
 
-        for (int index = 0;
+        for (int index = 0; // Process the indexed range using index to select the current entry.
              index < _lowerBounds.Length; // Keep this pass within the range ending at _lowerBounds.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
@@ -62,8 +62,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing index.
 
-        DistributionIndex = distributionIndex;
-        PerVariableCrossoverProbability =
+        DistributionIndex = distributionIndex; // Set the distribution index for later work on this path.
+        PerVariableCrossoverProbability = // Set the per variable crossover probability for later work on this path.
             perVariableCrossoverProbability;
     } // Complete BoundedSimulatedBinaryGeneticCrossoverMethod construction after its initialization steps.
 
@@ -84,8 +84,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
-        ArgumentNullException.ThrowIfNull(firstParent);
-        ArgumentNullException.ThrowIfNull(secondParent);
+        ArgumentNullException.ThrowIfNull(firstParent); // Apply the ThrowIfNull guard before using the current inputs.
+        ArgumentNullException.ThrowIfNull(secondParent); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (firstParent.Length != secondParent.Length || // Reject the invalid input or state before the remaining operation can use it.
@@ -104,7 +104,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         double exponent =
             1.0 / (DistributionIndex + 1.0);
 
-        for (int index = 0;
+        for (int index = 0; // Process the indexed range using index to select the current entry.
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
@@ -116,7 +116,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             double lower = _lowerBounds[index]; // Read the lower bound from the relevant indexed position.
             double upper = _upperBounds[index]; // Read the upper bound from the relevant indexed position.
 
-            if (lower == upper ||
+            if (lower == upper || // Take this branch when any of the stated alternatives holds.
                 Math.Abs(parentA - parentB) <= 1e-14) // Use the magnitude so the sign does not affect this quantity.
             { // Keep the work that depends on this condition within the guarded path.
                 firstChild[index] = lower == upper ? lower : parentA; // Store this step's value in the selected entry of firstChild.
@@ -130,7 +130,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
 
             double beta =
                 1.0 + // Include this value in the accumulated sum.
-                2.0 * (y1 - lower) / (y2 - y1);
+                2.0 * (y1 - lower) / (y2 - y1); // Add this contribution to the preceding terms.
 
             double alpha =
                 2.0 - // Use this value as the starting value of the difference.
@@ -145,16 +145,16 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
                 0.5 * // Use this value as a factor in the product.
                 ((y1 + y2) - betaQ * (y2 - y1)); // Use this value as a factor in the product.
 
-            beta =
+            beta = // Set the beta for later work on this path.
                 1.0 + // Include this value in the accumulated sum.
-                2.0 * (upper - y2) / (y2 - y1);
+                2.0 * (upper - y2) / (y2 - y1); // Add this contribution to the preceding terms.
 
-            alpha =
+            alpha = // Set the alpha for later work on this path.
                 2.0 - // Use this value as the starting value of the difference.
                 Math.Pow(beta, -(DistributionIndex + 1.0)); // Subtract this value from the first term.
 
-            betaQ =
-                randomValue <= 1.0 / alpha
+            betaQ = // Set the beta q for later work on this path.
+                randomValue <= 1.0 / alpha // Select the next beta q through the condition below.
                     ? Math.Pow(randomValue * alpha, exponent) // Use this value when the preceding condition holds.
                     : Math.Pow(1.0 / (2.0 - randomValue * alpha), exponent); // Use this alternative when the preceding condition fails.
 
@@ -183,7 +183,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     private void ValidateInsideBounds(
         IReadOnlyList<double> values) // Use the coordinate values supplied by the caller.
     { // Check the preconditions handled by ValidateInsideBounds.
-        for (int index = 0;
+        for (int index = 0; // Process the indexed range using index to select the current entry.
              index < values.Count; // Keep this pass within the range ending at values.Count.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.

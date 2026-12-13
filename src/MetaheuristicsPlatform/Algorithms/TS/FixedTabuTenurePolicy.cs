@@ -15,7 +15,7 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
             throw new ArgumentOutOfRangeException(nameof(tenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        Tenure = tenure;
+        Tenure = tenure; // Set the tenure for later work on this path.
     } // Complete FixedTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Duration of the tabu restriction in iterations.</summary>

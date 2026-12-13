@@ -10,12 +10,12 @@ function Require-Contains(
     [string]$Path,
     [string[]]$Markers) {
 
-    $fullPath = Join-Path $Root $Path
+    $fullPath = Join-Path $Root $Path # Resolve the full path for the file operation that follows.
     if (-not (Test-Path $fullPath)) { # Check that the required path exists before accessing it.
         throw "v0.24 validation: missing '$Path'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
-    $text = Get-Content $fullPath -Raw
+    $text = Get-Content $fullPath -Raw # Retain the text for rendering or validation.
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
             throw "v0.24 validation: '$Path' is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -24,7 +24,7 @@ function Require-Contains(
 } # Return successfully once every required marker has been checked.
 
 $version = Get-Content (Join-Path $Root "version.json") -Raw | ConvertFrom-Json
-$versionText = [version]([string]$version.version)
+$versionText = [version]([string]$version.version) # Retain the version text for rendering or validation.
 if ($versionText -lt [version]"0.24.0") { # Check the repository version against the guard used by this validator.
     throw "v0.24 validation: expected repository version 0.24.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
@@ -100,14 +100,14 @@ $futureTokens = @(
 
 
 ) # Finish collecting the inputs for the next operation.
-$neighborhoodFiles = Get-ChildItem (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") -Filter "*.cs" -File
+$neighborhoodFiles = Get-ChildItem (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") -Filter "*.cs" -File # Collect the neighborhood files for the next processing step.
 foreach ($file in $neighborhoodFiles) { # Process the current file before advancing the input collection.
-    $text = Get-Content $file.FullName -Raw
-    foreach ($token in $futureTokens) {
+    $text = Get-Content $file.FullName -Raw # Retain the text for rendering or validation.
+    foreach ($token in $futureTokens) { # Handle each entry in the supplied collection before moving to the next one.
         if ($text.Contains($token)) { # Check that this source or generated artifact contains the required marker.
             throw "v0.24 validation: future algorithm '$token' must not be preintroduced in this release." # Report the missing marker so the affected input can be identified.
         } # Continue only after the expected content has been found.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 } # Complete the work for the current file before moving to the next item.
 
 Write-Host "v0.24 restart / ILS validation passed." -ForegroundColor Green # Emit the operation status to the runner log.

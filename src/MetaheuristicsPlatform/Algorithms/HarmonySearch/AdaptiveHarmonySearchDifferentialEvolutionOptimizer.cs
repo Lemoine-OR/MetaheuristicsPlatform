@@ -17,7 +17,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.AdaptiveHarmonySearchDifferentialEvolution,
+            Id = MetaheuristicAlgorithmIds.AdaptiveHarmonySearchDifferentialEvolution, // Set the id for later work on this path.
             Name = "Adaptive Harmony Search with Differential Evolution", // Set the constructed object's name before using it.
             Acronym = "aHSDE", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -81,14 +81,14 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         int initialHms = Math.Max(parameters.HarmonyMemorySize, maximumHms);
         double[][] memory = new double[initialHms][];
         double[] fitness = new double[initialHms]; // Allocate storage for the fitness data before filling its entries.
-        for (int i = 0; i < initialHms; i++)
+        for (int i = 0; i < initialHms; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             memory[i] = new double[dimension]; // Store this step's value in the selected entry of memory.
         } // Finish the current indexed update before advancing i.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
-                Descriptor,
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
                 stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
@@ -111,7 +111,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         context.Start(state); // Publish the initial state before advancing the search.
 
         int nfe = 0;
-        for (int i = 0; i < initialHms; i++)
+        for (int i = 0; i < initialHms; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, memory[i]);
             fitness[i] = context.Evaluate(memory[i], state); // Write the indexed entry from the fitness data into its indexed slot.
@@ -136,7 +136,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         var successfulDelta = new List<double>();
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
-        for (int improvisation = 1;
+        for (int improvisation = 1; // Process the indexed range using improvisation to select the current entry.
              improvisation <= parameters.MaximumImprovisations && // Keep this pass within the range ending at nfe < maxNfe.
              nfe < maxNfe;
              improvisation++) // Advance the traversal index only after processing the current entry.
@@ -165,13 +165,13 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     MemoryWorstFitness: fitness[worst]); // Capture the indexed entry from the fitness data in the state snapshot.
 
             Improvise(
-                memory,
-                activeHms,
+                memory, // Supply memory as input 1 to Improvise.
+                activeHms, // Supply activeHms as input 2 to Improvise.
                 candidate, // Pass the candidate solution to Improvise.
                 best, // Pass the best solution retained so far to Improvise.
                 parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
-                par,
-                scale,
+                par, // Supply par as input 6 to Improvise.
+                scale, // Supply scale as input 7 to Improvise.
                 parameters.PitchAdjustmentBandwidth, // Use the configured pitch adjustment bandwidth for this operation.
                 searchSpace, // Pass the search-space representation and bounds to Improvise.
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
@@ -183,7 +183,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             worst = FindWorstIndex(fitness, activeHms); // Replace the worst with the value returned by FindWorstIndex.
             double oldWorst = fitness[worst];
             bool replaced = candidateFitness < oldWorst;
-            if (replaced)
+            if (replaced) // Use the replaced flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
                 candidate.AsSpan().CopyTo(memory[worst]);
                 fitness[worst] = candidateFitness; // Write the indexed entry from the fitness data into its indexed slot.
@@ -192,7 +192,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 successfulDelta.Add(oldWorst - candidateFitness);
             } // Rejoin the enclosing operation after handling this condition.
 
-            if (improvisation % parameters.LearningPeriod == 0 &&
+            if (improvisation % parameters.LearningPeriod == 0 && // Require all the stated predicates before taking this branch.
                 successfulDelta.Count > 0)
             { // Apply the case selected by the size of the inputs or current state.
                 parMean = WeightedLehmerMean(successfulPar, successfulDelta); // Replace the par mean with the value returned by WeightedLehmerMean.
@@ -253,8 +253,8 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumAdaptiveHarmonySearchDifferentialEvolutionBudget",
-                "The configured aHSDE scientific NFE/improvisation budget was reached."),
+                "MaximumAdaptiveHarmonySearchDifferentialEvolutionBudget", // Supply the literal text used by Stop on this path.
+                "The configured aHSDE scientific NFE/improvisation budget was reached."), // Supply the literal text used by Stop on this path.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -280,7 +280,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             if (random.NextDouble() < hmcr) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 candidate[i] = // Load the indexed entry from the candidate solution from the selected buffer position.
-                    memory[random.NextInt32(activeHms)][i];
+                    memory[random.NextInt32(activeHms)][i]; // Read the selected indexed value into the selected buffer entry.
 
                 if (random.NextDouble() < par) // Enter this case when the value reaches the lower side of the comparison boundary.
                 { // Keep the work that depends on this condition within the guarded path.
@@ -322,12 +322,12 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             do
             { // Attempt the work before checking whether another pass is needed.
                 value = random.NextInt32(count); // Replace the value with the value returned by NextInt32.
-                duplicate = false;
-                for (int j = 0; j < i; j++)
+                duplicate = false; // Set the duplicate for later work on this path.
+                for (int j = 0; j < i; j++) // Process the indexed range using j to select the current entry.
                 { // Process the current item selected by the j index.
                     if (result[j] == value) // Apply the case that requires these values to match.
                     { // Keep the work that depends on this condition within the guarded path.
-                        duplicate = true;
+                        duplicate = true; // Set the duplicate for later work on this path.
                         break; // End the current traversal once this branch establishes its outcome.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing j.
@@ -348,7 +348,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         double z =
             Math.Sqrt(-2.0 * Math.Log(u1)) * // Take the square root after computing the supplied expression.
             Math.Cos(2.0 * Math.PI * u2); // Use this value as a factor in the product.
-        return mean + (standardDeviation * z);
+        return mean + (standardDeviation * z); // Return the computed value without retaining local intermediate state.
     } // End NextGaussian after resolving its result or failure path.
 
     private static double ClampAdaptiveSample(double value)
@@ -369,14 +369,14 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         IReadOnlyList<double> improvements) // Receive the improvements through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of WeightedLehmerMean.
         double improvementTotal = improvements.Sum();
-        if (!(improvementTotal > 0.0))
+        if (!(improvementTotal > 0.0)) // Handle the case rejected by the predicate.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return samples.Average();
+            return samples.Average(); // Return the result produced by Average directly to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         double numerator = 0.0;
         double denominator = 0.0;
-        for (int i = 0; i < samples.Count; i++)
+        for (int i = 0; i < samples.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double weight = improvements[i] / improvementTotal;
             numerator += weight * samples[i] * samples[i]; // Accumulate this contribution in the numerator.
@@ -391,11 +391,11 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     private static int FindBestIndex(double[] values, int count)
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int index = 0;
-        for (int i = 1; i < count; i++)
+        for (int i = 1; i < count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (values[i] < values[index]) // Take the update path when the indexed entry from the coordinate values is below the indexed entry from the coordinate values.
             { // Take the update path when the indexed entry from the coordinate values is below the indexed entry from the coordinate values.
-                index = i;
+                index = i; // Set the index for later work on this path.
             } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing i.
         return index; // Pass the resulting index back to the caller.
@@ -404,11 +404,11 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     private static int FindWorstIndex(double[] values, int count)
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int index = 0;
-        for (int i = 1; i < count; i++)
+        for (int i = 1; i < count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (values[i] > values[index]) // Take the update path when the indexed entry from the coordinate values exceeds the indexed entry from the coordinate values.
             { // Take the update path when the indexed entry from the coordinate values exceeds the indexed entry from the coordinate values.
-                index = i;
+                index = i; // Set the index for later work on this path.
             } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing i.
         return index; // Pass the resulting index back to the caller.

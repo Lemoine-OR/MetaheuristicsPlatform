@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the MetaheuristicsPlatform.Algorithms.DE.Execution contracts into scope for this file.
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
@@ -84,23 +84,23 @@ public sealed class ShadeParameters :
                 nameof(MemorySize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ArgumentNullException.ThrowIfNull(
-            VariationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            VariationExecution); // Supply VariationExecution as input 1 to ThrowIfNull.
 
-        ArgumentNullException.ThrowIfNull(
-            EvaluationExecution);
+        ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
+            EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
         VariationExecution.Validate();
         EvaluationExecution.Validate();
 
         _ = // Replace the  with the value returned by CreateAdaptationPolicy.
-            CreateAdaptationPolicy();
+            CreateAdaptationPolicy(); // Use the result of CreateAdaptationPolicy to refresh the .
     } // Return normally once the applicable validation checks have passed.
 
     internal ShadeParameterAdaptationPolicy
         CreateAdaptationPolicy() =>
         new( // Assemble the target-typed result using the ordered inputs below.
             MemorySize, // Use the current memory size for the target-typed constructor.
-            InitialMemoryValue,
-            DistributionScale);
+            InitialMemoryValue, // Supply InitialMemoryValue as input 2 to the enclosing constructor.
+            DistributionScale); // Supply DistributionScale as input 3 to the enclosing constructor.
 } // End the scope of the members that make up ShadeParameters.

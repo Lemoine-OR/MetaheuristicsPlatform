@@ -5,15 +5,15 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DeAutoExecutionPolicyTests together.
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(16, 128, false)]
-    [InlineData(32, 32, false)]
-    [InlineData(40, 32, false)]
-    [InlineData(48, 32, true)]
-    [InlineData(56, 32, true)]
-    [InlineData(64, 32, true)]
-    [InlineData(80, 32, true)]
-    [InlineData(32, 64, true)]
-    [InlineData(128, 16, true)]
+    [InlineData(16, 128, false)] // Supply one fixed input case to the parameterized test.
+    [InlineData(32, 32, false)] // Supply one fixed input case to the parameterized test.
+    [InlineData(40, 32, false)] // Supply one fixed input case to the parameterized test.
+    [InlineData(48, 32, true)] // Supply one fixed input case to the parameterized test.
+    [InlineData(56, 32, true)] // Supply one fixed input case to the parameterized test.
+    [InlineData(64, 32, true)] // Supply one fixed input case to the parameterized test.
+    [InlineData(80, 32, true)] // Supply one fixed input case to the parameterized test.
+    [InlineData(32, 64, true)] // Supply one fixed input case to the parameterized test.
+    [InlineData(128, 16, true)] // Supply one fixed input case to the parameterized test.
     public void ReferenceSixteenThreadPolicy_MatchesCalibration(
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int dimension, // Use the coordinate count of the representation processed by this operation.
@@ -45,9 +45,9 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Theory] // Run the scenario for each supplied input case.
-    [InlineData(1)]
-    [InlineData(0)]
-    [InlineData(-1)]
+    [InlineData(1)] // Supply one fixed input case to the parameterized test.
+    [InlineData(0)] // Supply one fixed input case to the parameterized test.
+    [InlineData(-1)] // Supply one fixed input case to the parameterized test.
     public void OneOrInvalidProcessorCount_DoesNotParallelize(
         int processorCount) // Use the caller's processor count to scope this operation.
     { // Set up the input and exercise the contract under test.

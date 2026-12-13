@@ -30,7 +30,7 @@ public class CSScientificBenchmarks // Keep the benchmark operation with the reu
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(2000),
+            new MaxEvaluationsStoppingCriterion(2000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.

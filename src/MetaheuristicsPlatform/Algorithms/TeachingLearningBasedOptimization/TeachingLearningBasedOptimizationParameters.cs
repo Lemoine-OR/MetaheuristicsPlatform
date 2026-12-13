@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization;
+namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization namespace.
 
 /// <summary>Defines the settings passed to the Teaching Learning Based Optimization implementation.</summary>
 public sealed class TeachingLearningBasedOptimizationParameters : IMetaheuristicParameters

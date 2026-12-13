@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.Memetic;
+namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Memetic namespace.
 
 /// <summary>Observable state of the GA-backed memetic execution.</summary>
 public readonly record struct MemeticAlgorithmState(

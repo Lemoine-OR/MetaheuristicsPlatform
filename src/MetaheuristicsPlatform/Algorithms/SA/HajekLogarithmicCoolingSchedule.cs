@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SA;
+namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SA namespace.
 
 /// <summary>
 /// Normalized logarithmic cooling law in the Hajek/Geman-Geman family.
@@ -30,7 +30,7 @@ public sealed class HajekLogarithmicCoolingSchedule :
                 context.CompletedTemperatureLevels + // Include this value in the accumulated sum.
                 2.0); // Include this value in the accumulated sum.
 
-        return
+        return // Return the computed value without retaining local intermediate state.
             context.InitialTemperature * // Use this value as a factor in the product.
             Math.Log(2.0) / // Use this value as a factor in the product.
             denominator; // Use this denominator to scale the numerator.

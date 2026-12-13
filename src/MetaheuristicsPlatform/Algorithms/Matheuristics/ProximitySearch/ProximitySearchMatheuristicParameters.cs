@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch;
+namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch namespace.
 
 /// <summary>Defines the settings passed to the Proximity Search Matheuristic implementation.</summary>
 public sealed class ProximitySearchMatheuristicParameters : IMetaheuristicParameters

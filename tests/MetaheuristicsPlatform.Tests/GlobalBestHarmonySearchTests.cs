@@ -28,7 +28,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1016/j.amc.2007.09.004");
+                "10.1016/j.amc.2007.09.004"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -61,16 +61,16 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
     public void PublicParametersContainNoBandwidth()
     { // Set up the input and exercise the contract under test.
         string[] names =
-            typeof(GlobalBestHarmonySearchParameters)
+            typeof(GlobalBestHarmonySearchParameters) // Use the result of ToArray as the names for subsequent work.
                 .GetProperties()
-                .Select(static property => property.Name)
+                .Select(static property => property.Name) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
-            names,
+            names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
                 name.Contains(
-                    "Bandwidth",
+                    "Bandwidth", // Supply the fixture text expected by Contains.
                     StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
     } // End the scenario after all assertions have been evaluated.
 
@@ -80,7 +80,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new GlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new GlobalBestHarmonySearchParameters
+                new GlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
@@ -113,13 +113,13 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new GlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
-                new GlobalBestHarmonySearchParameters
+                new GlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(3),
+                new MaxEvaluationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -144,7 +144,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
             new GlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
                     OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
-                new GlobalBestHarmonySearchParameters
+                new GlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 4, // Set the constructed object's maximum improvisations before using it.
@@ -222,22 +222,22 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
                 MetaheuristicAlgorithmIds.GlobalBestHarmonySearch); // Use MetaheuristicAlgorithmIds's global best harmony search as an input to Create.
 
         Assert.NotEqual( // Check that the result differs from the excluded value.
-            canonical.Descriptor.Id,
-            improved.Descriptor.Id);
+            canonical.Descriptor.Id, // Read the id value for NotEqual.
+            improved.Descriptor.Id); // Read the id value for NotEqual.
 
         Assert.NotEqual( // Check that the result differs from the excluded value.
-            canonical.Descriptor.Id,
-            globalBest.Descriptor.Id);
+            canonical.Descriptor.Id, // Read the id value for NotEqual.
+            globalBest.Descriptor.Id); // Read the id value for NotEqual.
 
         Assert.NotEqual( // Check that the result differs from the excluded value.
-            improved.Descriptor.Id,
-            globalBest.Descriptor.Id);
+            improved.Descriptor.Id, // Read the id value for NotEqual.
+            globalBest.Descriptor.Id); // Read the id value for NotEqual.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new GlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new GlobalBestHarmonySearchParameters
+            new GlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                 MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
@@ -259,7 +259,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
             sense, // Initialize the constructed value using the objective direction.
-            static x => x[0]);
+            static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
@@ -296,6 +296,6 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
-                Name);
+                Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for GlobalBestHarmonySearchTests.

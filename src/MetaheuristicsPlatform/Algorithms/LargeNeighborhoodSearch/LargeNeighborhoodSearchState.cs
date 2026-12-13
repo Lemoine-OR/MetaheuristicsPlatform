@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
+namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch namespace.
 
 /// <summary>Observable state of one Large Neighborhood Search run.</summary>
 public readonly record struct LargeNeighborhoodSearchState(

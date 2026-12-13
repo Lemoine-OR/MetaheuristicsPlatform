@@ -37,7 +37,7 @@ public sealed class NovelGlobalHarmonySearchParameters :
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                MaximumImprovisations,
+                MaximumImprovisations, // Supply MaximumImprovisations as input 2 to ArgumentOutOfRangeException.
                 "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
@@ -47,7 +47,7 @@ public sealed class NovelGlobalHarmonySearchParameters :
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MutationProbability), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                MutationProbability,
+                MutationProbability, // Supply MutationProbability as input 2 to ArgumentOutOfRangeException.
                 "Mutation probability must be finite and in [0,1]."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.

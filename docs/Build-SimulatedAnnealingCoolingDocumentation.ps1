@@ -8,11 +8,11 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Html([string]$value) { # Encode data before inserting it into HTML.
-    return [System.Net.WebUtility]::HtmlEncode($value)
+    return [System.Net.WebUtility]::HtmlEncode($value) # Return the stated value or end the helper on this control path.
 } # Keep the HTML encoding local to this helper.
 
 function Write-Utf8([string]$path, [string]$content) { # Define the text writer shared by the generated artifacts.
-    $directory = Split-Path -Parent $path
+    $directory = Split-Path -Parent $path # Resolve the directory for the file operation that follows.
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
@@ -30,7 +30,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entries = @($catalog.entries)
+$entries = @($catalog.entries) # Collect the entries for the next processing step.
 $implementedCount = @( # Keep the count for the later report or validation condition.
     $entries |
     Where-Object availability -eq "implemented" # Keep only the entries matching the following predicate.
@@ -44,9 +44,9 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "sa-cooling-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "sa-cooling-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
@@ -146,7 +146,7 @@ $($cards -join "`n")
 </body></html>
 "@
 
-$componentPage =
+$componentPage = # Retain the component page for rendering or validation.
     Join-Path $componentDirectory "simulated-annealing-cooling-schedules.html" # Resolve the child location relative to the selected base path.
 Write-Utf8 $componentPage $page
 
@@ -181,14 +181,14 @@ $homeContent = # Hold the home page text while updating its navigation.
         $homeSection + "`n</main>")
 Write-Utf8 $homePath $homeContent
 
-$saPath =
+$saPath = # Resolve the sa path for the file operation that follows.
     Join-Path $Site "algorithms\simulated-annealing-metropolis.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $saPath)) { # Check that the required path exists before accessing it.
     throw "SA cooling documentation: generated Simulated Annealing page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
-$saPage =
+$saPage = # Retain the sa page for rendering or validation.
     [System.IO.File]::ReadAllText($saPath)
 
 $saSection = @"
@@ -203,7 +203,7 @@ if (-not $saPage.Contains("</main>")) { # Check that this source or generated ar
     throw "SA cooling documentation: unable to inject the cooling link into generated SA page." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$saPage =
+$saPage = # Retain the sa page for rendering or validation.
     $saPage.Replace(
         "</main>",
         $saSection + "`n</main>")

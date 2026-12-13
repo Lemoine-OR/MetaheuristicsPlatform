@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Trajectory;
+namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the MetaheuristicsPlatform.Trajectory namespace.
 
 /// <summary>
 /// Allocation-free-friendly objective delegate for trajectory algorithms.

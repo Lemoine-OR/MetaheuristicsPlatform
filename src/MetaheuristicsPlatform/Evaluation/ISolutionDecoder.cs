@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Evaluation;
+namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the MetaheuristicsPlatform.Evaluation namespace.
 
 /// <summary>Decodes a metaheuristic candidate/encoding into a problem solution.</summary>
 /// <typeparam name="TCandidate">Search representation accepted by the decoder.</typeparam>

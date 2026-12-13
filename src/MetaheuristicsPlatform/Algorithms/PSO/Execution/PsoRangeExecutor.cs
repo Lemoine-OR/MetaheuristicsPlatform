@@ -1,6 +1,6 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Execution; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Execution namespace.
 
 /// <summary>
 /// Executes independent particle work sequentially or in coarse contiguous ranges.
@@ -33,9 +33,9 @@ public static class PsoRangeExecutor
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
-        ArgumentNullException.ThrowIfNull(action);
+        ArgumentNullException.ThrowIfNull(action); // Apply the ThrowIfNull guard before using the current inputs.
 
-        if (!options.ShouldParallelize(
+        if (!options.ShouldParallelize( // Handle the case rejected by the predicate.
                 particleCount, // Pass the number of particles in the swarm to ShouldParallelize.
                 dimension)) // Pass the number of decision coordinates to ShouldParallelize.
         { // Apply the case selected by the size of the inputs or current state.
@@ -95,7 +95,7 @@ public static class PsoRangeExecutor
         Parallel.For(
             0, // Use this fixed numeric input at argument 1 of For.
             actualRangeCount, // Use the current actual range count for For.
-            parallelOptions,
+            parallelOptions, // Supply parallelOptions as input 3 to For.
             rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
                 int start =

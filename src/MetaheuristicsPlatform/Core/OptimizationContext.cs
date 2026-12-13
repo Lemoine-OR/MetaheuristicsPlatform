@@ -1,10 +1,10 @@
-using System.Diagnostics;
+using System.Diagnostics; // Bring the System.Diagnostics contracts into scope for this file.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Core;
+namespace MetaheuristicsPlatform.Core; // Keep the following types in the MetaheuristicsPlatform.Core namespace.
 
 /// <summary>
 /// Implements the common runtime lifecycle used by every metaheuristic.
@@ -58,7 +58,7 @@ public sealed class OptimizationContext<TSolution>
         _callback = callback; // Update the progress observer for the current search step.
         _cancellationToken = cancellationToken; // Update the caller's cancellation signal for the current search step.
         _bestFitness = _problem.Sense.WorstValue(); // Update the best objective recorded so far for the current search step.
-        Random = _options.RandomSourceFactory.Create(_options.Seed)
+        Random = _options.RandomSourceFactory.Create(_options.Seed) // Set the random for later work on this path.
             ?? throw new InvalidOperationException("The random-source factory returned null.");
     } // Complete OptimizationContext construction after its initialization steps.
 
@@ -75,14 +75,14 @@ public sealed class OptimizationContext<TSolution>
     public OptimizationState State => new(
         _iteration, // Initialize the constructed value using the current iteration index.
         _evaluations, // Initialize the constructed value using the objective-evaluation count.
-        Elapsed,
-        _hasBestSolution,
+        Elapsed, // Supply Elapsed as input 3 to the enclosing constructor.
+        _hasBestSolution, // Supply _hasBestSolution as input 4 to the enclosing constructor.
         _bestFitness, // Initialize the constructed value using the best objective recorded so far.
-        _lastImprovementIteration,
-        _lastImprovementEvaluation,
+        _lastImprovementIteration, // Supply _lastImprovementIteration as input 6 to the enclosing constructor.
+        _lastImprovementEvaluation, // Supply _lastImprovementEvaluation as input 7 to the enclosing constructor.
         _improvementCount, // Use the current improvement count for the target-typed constructor.
-        _algorithmState,
-        _lastImprovementElapsed);
+        _algorithmState, // Supply _algorithmState as input 9 to the enclosing constructor.
+        _lastImprovementElapsed); // Supply _lastImprovementElapsed as input 10 to the enclosing constructor.
 
     /// <summary>Starts the common lifecycle.</summary>
     public void Start(object? algorithmState = null) // Starts the common lifecycle.
@@ -92,10 +92,10 @@ public sealed class OptimizationContext<TSolution>
             throw new InvalidOperationException("Optimization context has already been started."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _started = true;
-        _algorithmState = algorithmState;
+        _started = true; // Set the started for later work on this path.
+        _algorithmState = algorithmState; // Set the algorithm state for later work on this path.
         _clockTicks = Stopwatch.GetTimestamp(); // Replace the clock ticks with the value returned by GetTimestamp.
-        _clockRunning = true;
+        _clockRunning = true; // Set the clock running for later work on this path.
 
         Emit(
             OptimizationCallbackEvents.Started, // Use OptimizationCallbackEvents's started as an input to Emit.
@@ -119,23 +119,23 @@ public sealed class OptimizationContext<TSolution>
             OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
             OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
-            algorithmData);
+            algorithmData); // Supply algorithmData as input 4 to Emit.
 
-        if (!_hasBestSolution || _problem.Sense.IsBetter(fitness, _bestFitness))
+        if (!_hasBestSolution || _problem.Sense.IsBetter(fitness, _bestFitness)) // Take this branch when any of the stated alternatives holds.
         { // Enter the replacement path only for a better objective under the configured sense.
             _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
             _bestSolution = _solutionCloner.Clone(solution); // Update the best solution retained so far for the current search step.
-            _hasBestSolution = true;
-            _lastImprovementIteration = _iteration;
-            _lastImprovementEvaluation = _evaluations;
-            _lastImprovementElapsed = Elapsed;
+            _hasBestSolution = true; // Set the has best solution for later work on this path.
+            _lastImprovementIteration = _iteration; // Set the last improvement iteration for later work on this path.
+            _lastImprovementEvaluation = _evaluations; // Set the last improvement evaluation for later work on this path.
+            _lastImprovementElapsed = Elapsed; // Set the last improvement elapsed for later work on this path.
             _improvementCount++; // Advance the improvement count before processing the next candidate.
 
             Emit(
                 OptimizationCallbackEvents.BestImproved, // Use OptimizationCallbackEvents's best improved as an input to Emit.
                 OptimizationEventKind.BestImproved, // Use OptimizationEventKind's best improved as an input to Emit.
                 fitness, // Pass the fitness data to Emit.
-                algorithmData);
+                algorithmData); // Supply algorithmData as input 4 to Emit.
         } // Keep the improvement update within the successful comparison branch.
 
         return fitness; // Return the fitness data to the caller.
@@ -179,7 +179,7 @@ public sealed class OptimizationContext<TSolution>
             OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
             OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
-            algorithmData);
+            algorithmData); // Supply algorithmData as input 4 to Emit.
     } // Return control to the caller after RegisterExternalEvaluation completes.
 
     /// <summary>
@@ -199,9 +199,9 @@ public sealed class OptimizationContext<TSolution>
             OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
             OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
-            algorithmData);
+            algorithmData); // Supply algorithmData as input 4 to Emit.
 
-        if (!_hasBestSolution ||
+        if (!_hasBestSolution || // Take this branch when any of the stated alternatives holds.
             _problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 fitness, // Pass the fitness data to IsBetter.
                 _bestFitness)) // Pass the best objective recorded so far to IsBetter.
@@ -209,12 +209,12 @@ public sealed class OptimizationContext<TSolution>
             _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
             _bestSolution = // Update the best solution retained so far for the current search step.
                 _solutionCloner.Clone(solution); // Capture a copy for use independently of subsequent updates.
-            _hasBestSolution = true;
-            _lastImprovementIteration =
+            _hasBestSolution = true; // Set the has best solution for later work on this path.
+            _lastImprovementIteration = // Set the last improvement iteration for later work on this path.
                 _iteration;
-            _lastImprovementEvaluation =
+            _lastImprovementEvaluation = // Set the last improvement evaluation for later work on this path.
                 _evaluations;
-            _lastImprovementElapsed =
+            _lastImprovementElapsed = // Set the last improvement elapsed for later work on this path.
                 Elapsed;
             _improvementCount++; // Advance the improvement count before processing the next candidate.
 
@@ -222,7 +222,7 @@ public sealed class OptimizationContext<TSolution>
                 OptimizationCallbackEvents.BestImproved, // Use OptimizationCallbackEvents's best improved as an input to Emit.
                 OptimizationEventKind.BestImproved, // Use OptimizationEventKind's best improved as an input to Emit.
                 fitness, // Pass the fitness data to Emit.
-                algorithmData);
+                algorithmData); // Supply algorithmData as input 4 to Emit.
         } // Keep the improvement update within the successful comparison branch.
     } // Return control to the caller after RegisterExternalEvaluation completes.
     /// <summary>
@@ -243,21 +243,21 @@ public sealed class OptimizationContext<TSolution>
             OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
             OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
-            algorithmData);
+            algorithmData); // Supply algorithmData as input 4 to Emit.
 
-        if (!_hasBestSolution ||
+        if (!_hasBestSolution || // Take this branch when any of the stated alternatives holds.
             _problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 fitness, // Pass the fitness data to IsBetter.
                 _bestFitness)) // Pass the best objective recorded so far to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
             _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
             _bestSolution = ownedSnapshot; // Update the best solution retained so far for the current search step.
-            _hasBestSolution = true;
-            _lastImprovementIteration =
+            _hasBestSolution = true; // Set the has best solution for later work on this path.
+            _lastImprovementIteration = // Set the last improvement iteration for later work on this path.
                 _iteration;
-            _lastImprovementEvaluation =
+            _lastImprovementEvaluation = // Set the last improvement evaluation for later work on this path.
                 _evaluations;
-            _lastImprovementElapsed =
+            _lastImprovementElapsed = // Set the last improvement elapsed for later work on this path.
                 Elapsed;
             _improvementCount++; // Advance the improvement count before processing the next candidate.
 
@@ -265,7 +265,7 @@ public sealed class OptimizationContext<TSolution>
                 OptimizationCallbackEvents.BestImproved, // Use OptimizationCallbackEvents's best improved as an input to Emit.
                 OptimizationEventKind.BestImproved, // Use OptimizationEventKind's best improved as an input to Emit.
                 fitness, // Pass the fitness data to Emit.
-                algorithmData);
+                algorithmData); // Supply algorithmData as input 4 to Emit.
         } // Keep the improvement update within the successful comparison branch.
     } // Return control to the caller after RegisterOwnedExternalEvaluationSnapshot completes.
     /// <summary>
@@ -286,7 +286,7 @@ public sealed class OptimizationContext<TSolution>
             OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
             OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
-            algorithmData);
+            algorithmData); // Supply algorithmData as input 4 to Emit.
 
         return _evaluations; // Return the objective-evaluation count to the caller.
     } // End RegisterExternalProbeEvaluation after resolving its result or failure path.
@@ -308,7 +308,7 @@ public sealed class OptimizationContext<TSolution>
             throw new ArgumentOutOfRangeException(nameof(evaluationIndex)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (_hasBestSolution &&
+        if (_hasBestSolution && // Require all the stated predicates before taking this branch.
             !_problem.Sense.IsBetter(fitness, _bestFitness)) // Require this additional condition before taking the guarded path.
         { // Enter the replacement path only for a better objective under the configured sense.
             return; // Exit this path before performing the remaining work of the operation.
@@ -316,17 +316,17 @@ public sealed class OptimizationContext<TSolution>
 
         _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
         _bestSolution = ownedSnapshot; // Update the best solution retained so far for the current search step.
-        _hasBestSolution = true;
-        _lastImprovementIteration = _iteration;
-        _lastImprovementEvaluation = evaluationIndex;
-        _lastImprovementElapsed = Elapsed;
+        _hasBestSolution = true; // Set the has best solution for later work on this path.
+        _lastImprovementIteration = _iteration; // Set the last improvement iteration for later work on this path.
+        _lastImprovementEvaluation = evaluationIndex; // Set the last improvement evaluation for later work on this path.
+        _lastImprovementElapsed = Elapsed; // Set the last improvement elapsed for later work on this path.
         _improvementCount++; // Advance the improvement count before processing the next candidate.
 
         Emit(
             OptimizationCallbackEvents.BestImproved, // Use OptimizationCallbackEvents's best improved as an input to Emit.
             OptimizationEventKind.BestImproved, // Use OptimizationEventKind's best improved as an input to Emit.
             fitness, // Pass the fitness data to Emit.
-            algorithmData);
+            algorithmData); // Supply algorithmData as input 4 to Emit.
     } // Return control to the caller after PromoteOwnedExternalProbeSnapshot completes.
     /// <summary>Marks one algorithm iteration as completed.</summary>
     public void CompleteIteration(double? currentFitness = null, object? algorithmState = null) // Marks one algorithm iteration as completed.
@@ -334,15 +334,15 @@ public sealed class OptimizationContext<TSolution>
         EnsureRunning();
 
         _iteration++;
-        _algorithmState = algorithmState;
+        _algorithmState = algorithmState; // Set the algorithm state for later work on this path.
 
-        if (_callback is not null && (_iteration % _options.IterationCallbackFrequency) == 0)
+        if (_callback is not null && (_iteration % _options.IterationCallbackFrequency) == 0) // Require all the stated predicates before taking this branch.
         { // Keep the work that depends on this condition within the guarded path.
             Emit(
                 OptimizationCallbackEvents.IterationCompleted, // Use OptimizationCallbackEvents's iteration completed as an input to Emit.
                 OptimizationEventKind.IterationCompleted, // Use OptimizationEventKind's iteration completed as an input to Emit.
                 currentFitness, // Pass the current fitness to Emit.
-                algorithmState);
+                algorithmState); // Supply algorithmState as input 4 to Emit.
         } // Rejoin the enclosing operation after handling this condition.
     } // Finish publication of this operation's outcome.
 
@@ -353,11 +353,11 @@ public sealed class OptimizationContext<TSolution>
     public StoppingDecision EvaluateStopping(object? algorithmState = null)
     { // Keep the evaluation state and temporary results scoped to this call.
         EnsureRunning();
-        _algorithmState = algorithmState;
+        _algorithmState = algorithmState; // Set the algorithm state for later work on this path.
 
         if (_cancellationToken.IsCancellationRequested)
         { // Resolve this case immediately instead of running the rest of the operation.
-            return StoppingDecision.Stop("Cancellation", "Cancellation was requested.");
+            return StoppingDecision.Stop("Cancellation", "Cancellation was requested."); // Return the result produced by Stop directly to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         if (_stoppingCriterion is MaxEvaluationsStoppingCriterion evaluationLimit) // Use the specialized MaxEvaluationsStoppingCriterion path when the value supports that contract.
@@ -365,12 +365,12 @@ public sealed class OptimizationContext<TSolution>
             // Capture the count before invoking the user-supplied Sense getter,
             // as the full state snapshot does for all other criteria.
             long evaluations = _evaluations;
-            _ = _problem.Sense;
-            return evaluationLimit.EvaluateEvaluations(evaluations);
+            _ = _problem.Sense; // Set the  for later work on this path.
+            return evaluationLimit.EvaluateEvaluations(evaluations); // Return the result produced by EvaluateEvaluations directly to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
         OptimizationState state = State;
-        return _stoppingCriterion.Evaluate(in state, _problem.Sense);
+        return _stoppingCriterion.Evaluate(in state, _problem.Sense); // Return the result produced by Evaluate directly to the caller.
     } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>Completes the lifecycle and creates the common result.</summary>
@@ -388,15 +388,15 @@ public sealed class OptimizationContext<TSolution>
             throw new InvalidOperationException("The optimization completed without evaluating a valid best solution."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _completed = true;
-        _clockTicks = Stopwatch.GetTimestamp() - _clockTicks;
-        _clockRunning = false;
+        _completed = true; // Set the completed for later work on this path.
+        _clockTicks = Stopwatch.GetTimestamp() - _clockTicks; // Set the clock ticks for later work on this path.
+        _clockRunning = false; // Set the clock running for later work on this path.
 
         Emit(
             OptimizationCallbackEvents.Completed, // Use OptimizationCallbackEvents's completed as an input to Emit.
             OptimizationEventKind.Completed, // Use OptimizationEventKind's completed as an input to Emit.
             _bestFitness, // Pass the best objective recorded so far to Emit.
-            algorithmData);
+            algorithmData); // Supply algorithmData as input 4 to Emit.
 
         return new OptimizationResult<TSolution> // Package this path's result using OptimizationResult<TSolution>.
         { // Supply the configuration values before the constructed object is used.
@@ -410,10 +410,10 @@ public sealed class OptimizationContext<TSolution>
                 _iteration, // Pass the current iteration index to OptimizationRunStatistics.
                 _evaluations, // Pass the objective-evaluation count to OptimizationRunStatistics.
                 _improvementCount, // Use the current improvement count for OptimizationRunStatistics.
-                Elapsed,
-                _lastImprovementIteration,
-                _lastImprovementEvaluation,
-                _lastImprovementElapsed)
+                Elapsed, // Supply Elapsed as input 4 to OptimizationRunStatistics.
+                _lastImprovementIteration, // Supply _lastImprovementIteration as input 5 to OptimizationRunStatistics.
+                _lastImprovementEvaluation, // Supply _lastImprovementEvaluation as input 6 to OptimizationRunStatistics.
+                _lastImprovementElapsed) // Supply _lastImprovementElapsed as input 7 to OptimizationRunStatistics.
         }; // Complete the initialized value before exposing it to subsequent work.
     } // Finish publication of this operation's outcome.
 
@@ -423,7 +423,7 @@ public sealed class OptimizationContext<TSolution>
         double? currentFitness, // Use the current fitness supplied by the caller.
         object? algorithmData) // Receive the algorithm data through the object? contract.
     { // Limit intermediate state for Emit to the current operation.
-        if (_callback is null ||
+        if (_callback is null || // Take this branch when any of the stated alternatives holds.
             (_options.CallbackEvents & requiredFlag) == 0 ||
             (_callback.Events & requiredFlag) == 0)
         { // Resolve this case immediately instead of running the rest of the operation.
@@ -431,11 +431,11 @@ public sealed class OptimizationContext<TSolution>
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         OptimizationEvent<TSolution> optimizationEvent = new(
-            kind,
-            State,
-            _hasBestSolution ? _bestSolution : default,
+            kind, // Supply kind as input 1 to the enclosing constructor.
+            State, // Supply State as input 2 to the enclosing constructor.
+            _hasBestSolution ? _bestSolution : default, // Select the argument value according to the condition of this call path.
             currentFitness, // Initialize the constructed value using the current fitness.
-            algorithmData);
+            algorithmData); // Supply algorithmData as input 5 to the enclosing constructor.
 
         _callback.OnEvent(in optimizationEvent);
     } // Return control to the caller after Emit completes.

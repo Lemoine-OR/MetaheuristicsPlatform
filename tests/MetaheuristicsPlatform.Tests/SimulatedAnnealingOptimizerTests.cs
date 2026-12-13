@@ -13,20 +13,20 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
     public void GenericValueTypeSaFindsZeroOnSimpleQuadratic()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            CreateOptimizer();
+            CreateOptimizer(); // Use the result of CreateOptimizer as the optimizer for subsequent work.
 
         OptimizationResult<IntSolution> result =
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                new QuadraticProblem(),
-                new SimulatedAnnealingParameters
+                new QuadraticProblem(), // Construct the value consumed as input 1 to Optimize.
+                new SimulatedAnnealingParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     InitialTemperature = 10.0, // Set the constructed object's initial temperature before using it.
                     MinimumTemperature = 1e-12, // Set the constructed object's minimum temperature before using it.
                     TransitionsPerTemperatureLevel = 100, // Set the constructed object's transitions per temperature level before using it.
                     StopAtMinimumTemperature = false // Set the constructed object's stop at minimum temperature before using it.
                 }, // Keep the completed fixture settings together as one input.
-                new ImmutableSolutionCloner<IntSolution>(),
-                new MaxIterationsStoppingCriterion(20),
+                new ImmutableSolutionCloner<IntSolution>(), // Construct the value consumed as input 3 to Optimize.
+                new MaxIterationsStoppingCriterion(20), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
@@ -47,10 +47,10 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<IntSolution> first =
-            Run(123456UL);
+            Run(123456UL); // Use the result of Run as the first for subsequent work.
 
         OptimizationResult<IntSolution> second =
-            Run(123456UL);
+            Run(123456UL); // Use the result of Run as the second for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -86,33 +86,33 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
-                MetaheuristicsPlatform.Classification.MetaheuristicFamily.TrajectoryBased));
+                MetaheuristicsPlatform.Classification.MetaheuristicFamily.TrajectoryBased)); // Read the trajectory based value for HasFlag.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
-                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Neighborhood));
+                MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Neighborhood)); // Read the neighborhood value for HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1126/science.220.4598.671");
+                "10.1126/science.220.4598.671"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<IntSolution>
         Run(ulong seed) =>
         CreateOptimizer()
             .Optimize( // Measure or verify the production search with the configured fixture.
-                new QuadraticProblem(),
-                new SimulatedAnnealingParameters
+                new QuadraticProblem(), // Construct the value consumed as input 1 to Optimize.
+                new SimulatedAnnealingParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     InitialTemperature = 5.0, // Set the constructed object's initial temperature before using it.
                     MinimumTemperature = 1e-12, // Set the constructed object's minimum temperature before using it.
                     TransitionsPerTemperatureLevel = 10, // Set the constructed object's transitions per temperature level before using it.
                     StopAtMinimumTemperature = false // Set the constructed object's stop at minimum temperature before using it.
                 }, // Keep the completed fixture settings together as one input.
-                new ImmutableSolutionCloner<IntSolution>(),
-                new MaxIterationsStoppingCriterion(30),
+                new ImmutableSolutionCloner<IntSolution>(), // Construct the value consumed as input 3 to Optimize.
+                new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
@@ -125,12 +125,12 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         AddMove,
         int> CreateOptimizer() =>
         new( // Assemble the target-typed result using the ordered inputs below.
-            new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>(
+            new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>( // Construct the value consumed as input 1 to the enclosing constructor.
                 static (_, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     new IntSolution(10)),
-            new TowardZeroNeighborhood(),
-            new AddMoveOperator(),
-            new QuadraticDeltaEvaluator());
+            new TowardZeroNeighborhood(), // Construct the value consumed as input 2 to the enclosing constructor.
+            new AddMoveOperator(), // Construct the value consumed as input 3 to the enclosing constructor.
+            new QuadraticDeltaEvaluator()); // Construct the value consumed as input 4 to the enclosing constructor.
 
     private readonly record struct IntSolution(
         int Value); // Receive the value through the int contract.
@@ -162,8 +162,8 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         { // Attempt the operation while keeping an explicit outcome for the caller.
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-            move =
-                solution.Value > 0
+            move = // Set the move for later work on this path.
+                solution.Value > 0 // Select the next move through the condition below.
                     ? new AddMove(-1) // Use this value when the preceding condition holds.
                     : new AddMove(+1); // Use this alternative when the preceding condition fails.
 
@@ -199,7 +199,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         { // Limit intermediate state for Undo to the current operation.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
-                    undo);
+                    undo); // Supply undo as input 1 to IntSolution.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for AddMoveOperator.
 

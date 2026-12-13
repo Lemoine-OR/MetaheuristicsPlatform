@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>
 /// Generic weighted fully-informed attraction.
@@ -30,10 +30,10 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
                 nameof(totalAccelerationCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        TotalAccelerationCoefficient =
+        TotalAccelerationCoefficient = // Set the total acceleration coefficient for later work on this path.
             totalAccelerationCoefficient;
 
-        _weightProvider = weightProvider ??
+        _weightProvider = weightProvider ?? // Set the weight provider for later work on this path.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(weightProvider)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete WeightedFullyInformedInfluencePolicy construction after its initialization steps.
@@ -44,7 +44,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     public PsoInfluenceDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "weighted-fully-informed-generic",
+        Id = "weighted-fully-informed-generic", // Set the id for later work on this path.
         Name = "Weighted Fully Informed (Generic)", // Set the constructed object's name before using it.
         UsesOwnPersonalBest = false, // Set the constructed object's uses own personal best before using it.
         UsesSingleNeighborhoodGuide = false, // Set the constructed object's uses single neighborhood guide before using it.
@@ -81,7 +81,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         } // Continue into the operation only when the guard permits it.
 
         ReadOnlySpan<int> informers =
-            context.Graph.GetNeighbors(particle);
+            context.Graph.GetNeighbors(particle); // Use the result of GetNeighbors as the informers for subsequent work.
 
         if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -97,7 +97,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         _weightProvider.GetWeights(
             particle, // Pass the index of the particle being processed to GetWeights.
             context, // Pass the context carrying run state and services to GetWeights.
-            informers,
+            informers, // Supply informers as input 3 to GetWeights.
             weights); // Pass the configured weight data to GetWeights.
 
         double totalWeight = 0.0;
@@ -128,7 +128,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         ReadOnlySpan<double> current = // Compute the incumbent solution once for the operations that follow.
             context.GetPosition(particle); // Compute the incumbent solution using the operation and inputs below.
 
-        for (int informerIndex = 0;
+        for (int informerIndex = 0; // Process the indexed range using informerIndex to select the current entry.
              informerIndex < informers.Length; // Keep this pass within the range ending at informers.Length.
              informerIndex++) // Advance the informer index before processing the next candidate.
         { // Process the current item selected by the informerIndex index.
@@ -145,7 +145,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
                 context.GetPersonalBestPosition( // Compute informer best from the inputs supplied in the following call.
                     informers[informerIndex]); // Pass the selected entry from informers to GetPersonalBestPosition.
 
-            for (int d = 0;
+            for (int d = 0; // Process the indexed range using d to select the current entry.
                  d < destination.Length; // Keep this pass within the range ending at destination.Length.
                  d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.

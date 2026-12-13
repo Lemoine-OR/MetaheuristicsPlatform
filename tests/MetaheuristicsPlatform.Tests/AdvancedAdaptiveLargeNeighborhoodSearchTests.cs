@@ -19,7 +19,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             }; // Keep the completed fixture settings together as one input.
 
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
-            new PairCoupledSegmentedRouletteOperatorSelectionStrategy()
+            new PairCoupledSegmentedRouletteOperatorSelectionStrategy() // Use the result of CreateSession as the session for subsequent work.
                 .CreateSession(
                     2, // Use this fixed numeric input at argument 1 of CreateSession.
                     2, // Use this fixed numeric input at argument 2 of CreateSession.
@@ -37,7 +37,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         Assert.Equal(0, first.DestroyIndex); // Compare the observed result with the fixture's expectation.
         Assert.Equal(0, first.RepairIndex); // Compare the observed result with the fixture's expectation.
 
-        session.RecordOutcome(
+        session.RecordOutcome( // Run RecordOutcome at this point so subsequent work observes the recorded state.
             in first, // Pass first by read-only reference to RecordOutcome.
             20.0); // Use this fixed numeric input at argument 2 of RecordOutcome.
 
@@ -69,7 +69,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             strategy.CreateSession( // Compute session from the inputs supplied in the following call.
                 2, // Use this fixed numeric input at argument 1 of CreateSession.
                 2, // Use this fixed numeric input at argument 2 of CreateSession.
-                new AdaptiveLargeNeighborhoodSearchParameters());
+                new AdaptiveLargeNeighborhoodSearchParameters()); // Construct the value consumed as input 3 to CreateSession.
 
         var random =
             new SequenceRandomSource( // Construct the value used for the caller's random stream before invoking its consumers.
@@ -78,7 +78,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         var seen =
             new HashSet<(int Destroy,int Repair)>(); // Construct the value used for seen before invoking its consumers.
 
-        for (int iteration = 1; iteration <= 4; iteration++)
+        for (int iteration = 1; iteration <= 4; iteration++) // Process the indexed range using iteration to select the current entry.
         { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select( // Compute selection from the inputs supplied in the following call.
@@ -94,9 +94,9 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
                     ? 20.0 // Use this value when the preceding condition holds.
                     : 0.0; // Use this alternative when the preceding condition fails.
 
-            session.RecordOutcome(
+            session.RecordOutcome( // Run RecordOutcome at this point so subsequent work observes the recorded state.
                 in selection, // Pass selection by read-only reference to RecordOutcome.
-                reward);
+                reward); // Supply reward as input 2 to RecordOutcome.
 
             session.CompleteIteration(
                 iteration); // Carry the current iteration index across the search step boundary.
@@ -215,11 +215,11 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             IEnumerable<double>? doubles = null, // Receive the doubles through the IEnumerable<double>? contract.
             IEnumerable<int>? ints = null) // Receive the ints through the IEnumerable<int>? contract.
         { // Establish the initial state of SequenceRandomSource.
-            _doubles =
+            _doubles = // Set the doubles for later work on this path.
                 new Queue<double>(
                     doubles ?? Array.Empty<double>());
 
-            _ints =
+            _ints = // Set the ints for later work on this path.
                 new Queue<int>(
                     ints ?? Array.Empty<int>());
         } // Complete SequenceRandomSource construction after its initialization steps.
@@ -237,7 +237,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             NextDoubleCalls++;
 
             return // Choose the caller-visible result according to the condition below.
-                _doubles.Count > 0
+                _doubles.Count > 0 // Compute the value returned to the caller at this exit point.
                     ? _doubles.Dequeue() // Use this value when the preceding condition holds.
                     : 0.0; // Use this alternative when the preceding condition fails.
         } // End NextDouble after resolving its result or failure path.
@@ -265,7 +265,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             if (inclusiveMin >= exclusiveMax) // Reject the invalid input or state before the remaining operation can use it.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
-            return
+            return // Return the computed value without retaining local intermediate state.
                 inclusiveMin + // Include the inclusive min in the accumulated sum.
                 NextInt32( // Draw an integer from the current random source.
                     exclusiveMax - inclusiveMin); // Set the exclusive upper endpoint of the integer draw.

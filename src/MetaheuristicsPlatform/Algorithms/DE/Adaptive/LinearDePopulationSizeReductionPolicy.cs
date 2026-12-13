@@ -40,7 +40,7 @@ public sealed class LinearDePopulationSizeReductionPolicy :
 
         int target =
             (int)Math.Round(
-                interpolated,
+                interpolated, // Supply interpolated as input 1 to Round.
                 MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
         return Math.Clamp( // Return the result of the operation configured by the following arguments.

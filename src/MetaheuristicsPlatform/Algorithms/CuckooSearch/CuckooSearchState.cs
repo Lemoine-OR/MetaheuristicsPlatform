@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.CuckooSearch;
+namespace MetaheuristicsPlatform.Algorithms.CuckooSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CuckooSearch namespace.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum CuckooSearchPhase // Identifies the algorithm phase reported by a search checkpoint.

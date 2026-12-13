@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch;
+namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum SymbioticOrganismsSearchPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

@@ -11,27 +11,27 @@ if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether t
         throw "Repository root is required." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $Root =
-        Split-Path <# Separate the requested part of the path for the next file operation. #> `
+    $Root = # Resolve the root for the file operation that follows.
+        Split-Path <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> `
             -Parent `
             $PSScriptRoot
 } # Complete the actions selected by whether the required text is present.
 
-$Root =
+$Root = # Resolve the root for the file operation that follows.
     [System.IO.Path]::GetFullPath(
         $Root)
 
 function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the work and temporary values for Get-HistoricalReadmeRequirements local to this helper.
-    $docsRoot =
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+    $docsRoot = # Resolve the docs root for the file operation that follows.
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
             $RepositoryRoot `
             "docs"
 
     $testScripts =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
-                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
+            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
+                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
                 -File | # Consider only regular files in this enumeration.
             Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
         ) # Finish collecting the inputs for the next operation.
@@ -42,7 +42,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
     $requirements = @()
 
-    foreach ($testScript in $testScripts) {
+    foreach ($testScript in $testScripts) { # Handle each entry in the supplied collection before moving to the next one.
         $tokens = $null
         $parseErrors = $null
 
@@ -75,21 +75,21 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     {
                         param($node)
 
-                        return (
+                        return ( # Return the stated value or end the helper on this control path.
                             $node -is
                             [System.Management.Automation.Language.CommandAst])
                     },
                     $true)
             ) # Finish collecting the inputs for the next operation.
 
-        foreach ($command in $commands) {
+        foreach ($command in $commands) { # Handle each entry in the supplied collection before moving to the next one.
             $stringNodes =
                 @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                     $command.FindAll(
                         {
                             param($node)
 
-                            return (
+                            return ( # Return the stated value or end the helper on this control path.
                                 $node -is
                                 [System.Management.Automation.Language.StringConstantExpressionAst] -or
                                 $node -is
@@ -122,7 +122,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
             $readmeOffset =
                 [int]$readmeNode.Extent.StartOffset
 
-            foreach ($stringNode in $stringNodes) {
+            foreach ($stringNode in $stringNodes) { # Handle each entry in the supplied collection before moving to the next one.
                 if ([int]$stringNode.Extent.StartOffset -le
                     $readmeOffset) {
 
@@ -140,8 +140,8 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
                 $requirements +=
                     $value
-            }
-        }
+            } # Finish the per-entry work before advancing the enumeration.
+        } # Finish the per-entry work before advancing the enumeration.
 
         # Secondary compatibility form retained deliberately. It was the v4
         # assumption and may still be useful if a validator later stores
@@ -152,15 +152,15 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     {
                         param($node)
 
-                        return (
+                        return ( # Return the stated value or end the helper on this control path.
                             $node -is
                             [System.Management.Automation.Language.HashtableAst])
                     },
                     $true)
             ) # Finish collecting the inputs for the next operation.
 
-        foreach ($hashtable in $hashtables) {
-            foreach ($pair in $hashtable.KeyValuePairs) {
+        foreach ($hashtable in $hashtables) { # Handle each entry in the supplied collection before moving to the next one.
+            foreach ($pair in $hashtable.KeyValuePairs) { # Handle each entry in the supplied collection before moving to the next one.
                 $keyAst =
                     $pair.Item1
 
@@ -193,7 +193,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                             {
                                 param($node)
 
-                                return (
+                                return ( # Return the stated value or end the helper on this control path.
                                     $node -is
                                     [System.Management.Automation.Language.StringConstantExpressionAst] -or
                                     $node -is
@@ -205,7 +205,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                         }
                     ) # Finish collecting the inputs for the next operation.
 
-                foreach ($stringNode in $stringNodes) {
+                foreach ($stringNode in $stringNodes) { # Handle each entry in the supplied collection before moving to the next one.
                     $value =
                         [string]$stringNode.Value
 
@@ -217,17 +217,17 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
                     $requirements +=
                         $value
-                }
-            }
-        }
-    }
+                } # Finish the per-entry work before advancing the enumeration.
+            } # Finish the per-entry work before advancing the enumeration.
+        } # Finish the per-entry work before advancing the enumeration.
+    } # Finish the per-entry work before advancing the enumeration.
 
     $requirements |
         Sort-Object -Unique # Make the result order deterministic for display or downstream comparison.
 } # Return control to the caller after Get-HistoricalReadmeRequirements completes.
 
-$builderPath =$builderPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+$builderPath =$builderPath = # Resolve the builder path for the file operation that follows.
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\Build-ProfessionalReadme.ps1"
 
@@ -293,7 +293,7 @@ foreach ($forbidden in @(
             "Professional README parity: non-uniform table layout token is forbidden: {0}" -f
             $forbidden)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $requiredSections =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -312,7 +312,7 @@ $requiredSections =
         "## Keywords and discoverability"
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($section in $requiredSections) {
+foreach ($section in $requiredSections) { # Handle each entry in the supplied collection before moving to the next one.
     if ($normalized.IndexOf(
             $section,
             [System.StringComparison]::Ordinal) -lt 0) {
@@ -321,9 +321,9 @@ foreach ($section in $requiredSections) {
             "Professional README parity: missing section '{0}'." -f
             $section)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
-$requiredDynamicQualityMarkers =
+$requiredDynamicQualityMarkers = # Collect the required dynamic quality markers for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         ("{0} public algorithms" -f @($algorithms).Length),
         ("{0} swarm methods" -f @(
@@ -349,7 +349,7 @@ $requiredDynamicQualityMarkers =
         ).Length)
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($dynamicQualityMarker in $requiredDynamicQualityMarkers) {
+foreach ($dynamicQualityMarker in $requiredDynamicQualityMarkers) { # Handle each entry in the supplied collection before moving to the next one.
     if ($normalized.IndexOf(
             $dynamicQualityMarker,
             [System.StringComparison]::Ordinal) -lt 0) {
@@ -358,7 +358,7 @@ foreach ($dynamicQualityMarker in $requiredDynamicQualityMarkers) {
             "Professional README parity: historical README-quality marker missing: '{0}'." -f
             $dynamicQualityMarker)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $requiredScientificTerms =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -403,7 +403,7 @@ $requiredScientificTerms =
         "reproducible optimization"
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($term in $requiredScientificTerms) {
+foreach ($term in $requiredScientificTerms) { # Handle each entry in the supplied collection before moving to the next one.
     if ($normalized.IndexOf(
             $term,
             [System.StringComparison]::OrdinalIgnoreCase) -lt 0) {
@@ -412,7 +412,7 @@ foreach ($term in $requiredScientificTerms) {
             "Professional README parity: missing scientific/discoverability term '{0}'." -f
             $term)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $beginMarker =
     "<!-- PROFESSIONAL-ALGORITHM-CATALOG-BEGIN -->"
@@ -493,7 +493,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-$expectedRows =
+$expectedRows = # Collect the expected rows for the next processing step.
     0
 
 foreach ($family in $families) { # Process the current scientific family before advancing the input collection.
@@ -525,13 +525,13 @@ foreach ($family in $families) { # Process the current scientific family before 
             $heading)
     } # Continue only if this validation guard passes.
 
-    $rows =
+    $rows = # Collect the rows for the next processing step.
         [int](
             [Math]::Ceiling(
                 $count /
                 2.0))
 
-    $expectedRows +=
+    $expectedRows += # Collect the expected rows for the next processing step.
         $rows
 } # Complete the work for the current scientific family before moving to the next item.
 
@@ -663,7 +663,7 @@ if (@($componentCells).Length -ne 16) { # Check the stated validation preconditi
         @($componentCells).Length)
 } # Continue only if this validation guard passes.
 
-$componentRows =
+$componentRows = # Collect the component rows for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         [regex]::Matches(
             $componentRegion,
@@ -676,7 +676,7 @@ if (@($componentRows).Length -ne 8) { # Check the stated validation precondition
         @($componentRows).Length)
 } # Continue only if this validation guard passes.
 
-foreach ($componentUrl in $requiredComponentUrls) {
+foreach ($componentUrl in $requiredComponentUrls) { # Handle each entry in the supplied collection before moving to the next one.
     $urlMatches =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             [regex]::Matches(
@@ -691,7 +691,7 @@ foreach ($componentUrl in $requiredComponentUrls) {
             $componentUrl,
             @($urlMatches).Length)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $historicalReadmeRequirements =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -709,7 +709,7 @@ $knownThresholdRequirements =
         "components/threshold-accepting-schedules.html"
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
+foreach ($knownThresholdRequirement in $knownThresholdRequirements) { # Handle each entry in the supplied collection before moving to the next one.
     $knownThresholdMatches =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $historicalReadmeRequirements |
@@ -726,11 +726,11 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
             "Professional README parity: CommandAst extractor did not recover the known Threshold Accepting README contract '{0}'." -f
             $knownThresholdRequirement)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $missingHistoricalRequirements = @()
 
-foreach ($requirement in $historicalReadmeRequirements) {
+foreach ($requirement in $historicalReadmeRequirements) { # Handle each entry in the supplied collection before moving to the next one.
     if ($normalized.IndexOf(
             [string]$requirement,
             [System.StringComparison]::Ordinal) -lt 0) {
@@ -738,7 +738,7 @@ foreach ($requirement in $historicalReadmeRequirements) {
         $missingHistoricalRequirements +=
             [string]$requirement
     } # Return to the common path after the condition-dependent work.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 if (@($missingHistoricalRequirements).Length -ne 0) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -758,8 +758,8 @@ Write-Host ( # Emit the operation status to the runner log.
     "HISTORICAL README CONTRACT GREEN: {0} unique README requirement token(s) extracted from CommandAst/HashtableAst in docs/Test-*.ps1; all are preserved, including both Threshold Accepting sentinels and 16 scientific component catalogs." -f
     @($historicalReadmeRequirements).Length) -ForegroundColor Green
 
-$historicalQualityPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+$historicalQualityPath = # Resolve the historical quality path for the file operation that follows.
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\Test-ReadmeQuality.ps1"
 
@@ -771,20 +771,20 @@ Write-Host ( # Emit the operation status to the runner log.
 
 $historicalValidatorCandidates =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
             -LiteralPath ( # Use this path literally so metacharacters do not change the selected input.
-                Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+                Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
                     $Root `
                     "docs"
             ) `
-            -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
+            -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
             -File | # Consider only regular files in this enumeration.
         Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
     ) # Finish collecting the inputs for the next operation.
 
 $historicalReadmeValidators = @()
 
-foreach ($historicalValidator in $historicalValidatorCandidates) {
+foreach ($historicalValidator in $historicalValidatorCandidates) { # Handle each entry in the supplied collection before moving to the next one.
     if ([string]::Equals(
             [string]$historicalValidator.Name,
             "Test-ProfessionalReadme.ps1",
@@ -821,7 +821,7 @@ foreach ($historicalValidator in $historicalValidatorCandidates) {
                     if ($node -is
                         [System.Management.Automation.Language.StringConstantExpressionAst]) {
 
-                        return [string]::Equals(
+                        return [string]::Equals( # Return the stated value or end the helper on this control path.
                             [string]$node.Value,
                             "README.md",
                             [System.StringComparison]::OrdinalIgnoreCase)
@@ -830,13 +830,13 @@ foreach ($historicalValidator in $historicalValidatorCandidates) {
                     if ($node -is
                         [System.Management.Automation.Language.ExpandableStringExpressionAst]) {
 
-                        return [string]::Equals(
+                        return [string]::Equals( # Return the stated value or end the helper on this control path.
                             [string]$node.Value,
                             "README.md",
                             [System.StringComparison]::OrdinalIgnoreCase)
                     } # Return to the common path after the condition-dependent work.
 
-                    return $false
+                    return $false # Return the stated value or end the helper on this control path.
                 },
                 $true)
         ) # Finish collecting the inputs for the next operation.
@@ -845,7 +845,7 @@ foreach ($historicalValidator in $historicalValidatorCandidates) {
         continue
     } # Return to the common path after the condition-dependent work.
 
-    $parameterNames =
+    $parameterNames = # Collect the parameter names for the next processing step.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $validatorAst.ParamBlock.Parameters |
             ForEach-Object { # Apply the following mapping to each pipeline input.
@@ -873,20 +873,20 @@ foreach ($historicalValidator in $historicalValidatorCandidates) {
 
     $historicalReadmeValidators +=
         $historicalValidator
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 if (@($historicalReadmeValidators).Length -eq 0) { # Check the stated validation precondition.
     throw "Professional README historical-validator preflight: no README-owning historical validators were discovered." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($historicalValidator in $historicalReadmeValidators) {
+foreach ($historicalValidator in $historicalReadmeValidators) { # Handle each entry in the supplied collection before moving to the next one.
     & $historicalValidator.FullName `
         -Root $Root
 
     Write-Host ( # Emit the operation status to the runner log.
         "HISTORICAL README VALIDATOR GREEN: {0}" -f
         [string]$historicalValidator.Name) -ForegroundColor Green
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 Write-Host ( # Emit the operation status to the runner log.
     "ALL HISTORICAL README VALIDATORS GREEN: {0} README-owning Test-*.ps1 validator(s) executed successfully before Build-Validated." -f

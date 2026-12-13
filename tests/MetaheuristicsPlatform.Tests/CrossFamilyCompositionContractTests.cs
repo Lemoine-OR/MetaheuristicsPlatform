@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.ReferenceGrade;
+using MetaheuristicsPlatform.ReferenceGrade; // Bring the MetaheuristicsPlatform.ReferenceGrade contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -14,12 +14,12 @@ public sealed class CrossFamilyCompositionContractTests // Group the scenarios t
         }; // Complete the ordered fixture data before the next operation.
 
         var valid = new CrossFamilyCompositionContract(
-            nodes,
+            nodes, // Supply nodes as input 1 to CrossFamilyCompositionContract.
             new[] { new ReferenceCompositionEdge("search", "repair") });
         valid.ValidateAcyclic();
 
         Assert.Throws<ArgumentException>(() => new CrossFamilyCompositionContract( // Check how the operation rejects this invalid input or state.
-            nodes,
+            nodes, // Supply nodes as input 1 to CrossFamilyCompositionContract.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new ReferenceCompositionEdge("search", "repair"),

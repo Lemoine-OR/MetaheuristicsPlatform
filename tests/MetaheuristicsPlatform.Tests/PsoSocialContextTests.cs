@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -28,18 +28,18 @@ public sealed class PsoSocialContextTests // Group the scenarios that exercise t
 
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
-                new PsoTopologyContext(
+                new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     2, // Supply this fixed value at argument 1 of PsoTopologyContext.
                     0, // Supply this fixed value at argument 2 of PsoTopologyContext.
-                    OptimizationSense.Minimize),
-                new Xoshiro256StarStarRandomSource(1UL));
+                    OptimizationSense.Minimize), // Read the minimize value for PsoTopologyContext.
+                new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new PsoSocialContext(
                 positions, // Pass the particle coordinates to PsoSocialContext.
                 personalBest, // Pass the particle's historical best state to PsoSocialContext.
                 new[] { 1.0, 2.0 },
-                graph,
-                OptimizationSense.Minimize));
+                graph, // Supply graph as input 4 to PsoSocialContext.
+                OptimizationSense.Minimize)); // Read the minimize value for PsoSocialContext.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoSocialContextTests.

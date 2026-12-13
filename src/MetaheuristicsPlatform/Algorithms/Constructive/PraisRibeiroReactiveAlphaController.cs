@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>
 /// Per-run Reactive GRASP alpha controller following the Prais-Ribeiro probability update.
@@ -30,7 +30,7 @@ public sealed class PraisRibeiroReactiveAlphaController
         int probabilityUpdatePeriod, // Receive the probability update period through the int contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PraisRibeiroReactiveAlphaController.
-        ArgumentNullException.ThrowIfNull(alphaValues);
+        ArgumentNullException.ThrowIfNull(alphaValues); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (alphaValues.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -45,16 +45,16 @@ public sealed class PraisRibeiroReactiveAlphaController
                 nameof(probabilityUpdatePeriod)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        _alphas = new double[alphaValues.Count];
-        _probabilities = new double[alphaValues.Count];
-        _means = new double[alphaValues.Count];
-        _counts = new long[alphaValues.Count];
+        _alphas = new double[alphaValues.Count]; // Set the alphas for later work on this path.
+        _probabilities = new double[alphaValues.Count]; // Set the probabilities for later work on this path.
+        _means = new double[alphaValues.Count]; // Set the means for later work on this path.
+        _counts = new long[alphaValues.Count]; // Set the counts for later work on this path.
         _sense = sense; // Update the objective direction for the current search step.
-        _probabilityUpdatePeriod = probabilityUpdatePeriod;
+        _probabilityUpdatePeriod = probabilityUpdatePeriod; // Set the probability update period for later work on this path.
 
         double uniform = 1.0 / alphaValues.Count;
 
-        for (int i = 0; i < alphaValues.Count; i++)
+        for (int i = 0; i < alphaValues.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double alpha = alphaValues[i];
 
@@ -65,7 +65,7 @@ public sealed class PraisRibeiroReactiveAlphaController
                     "Every Reactive GRASP alpha value must be finite and lie in [0,1]."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
             } // Keep the validation failure inside the guard condition.
 
-            for (int j = 0; j < i; j++)
+            for (int j = 0; j < i; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 if (_alphas[j].Equals(alpha)) // Reject the invalid input or state before the remaining operation can use it.
                 { // Stop at the input or state boundary when the preceding guard fails.
@@ -105,7 +105,7 @@ public sealed class PraisRibeiroReactiveAlphaController
         double u = random.NextDouble();
         double cumulative = 0.0;
 
-        for (int i = 0; i < _probabilities.Length - 1; i++)
+        for (int i = 0; i < _probabilities.Length - 1; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             cumulative += _probabilities[i]; // Accumulate this contribution in the cumulative.
 
@@ -115,7 +115,7 @@ public sealed class PraisRibeiroReactiveAlphaController
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
-        return _probabilities.Length - 1;
+        return _probabilities.Length - 1; // Return the computed value without retaining local intermediate state.
     } // Return the selected item or outcome before the caller applies the next update.
 
     /// <summary>
@@ -149,21 +149,21 @@ public sealed class PraisRibeiroReactiveAlphaController
         else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
             _means[alphaIndex] += // Accumulate the contribution in the selected entry of _means.
-                (objective - _means[alphaIndex]) / count;
+                (objective - _means[alphaIndex]) / count; // Compute the next selected buffer entry from the following expression.
         } // Finish the alternative path before continuing.
 
-        if (!_hasBest ||
+        if (!_hasBest || // Take this branch when any of the stated alternatives holds.
             _sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 objective, // Pass the objective value to IsBetter.
                 _bestObjective)) // Pass the best objective recorded so far to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
             _bestObjective = objective; // Update the best objective recorded so far for the current search step.
-            _hasBest = true;
+            _hasBest = true; // Set the has best for later work on this path.
         } // Keep the improvement update within the successful comparison branch.
 
         _observations++;
 
-        if ((_observations % _probabilityUpdatePeriod) == 0 &&
+        if ((_observations % _probabilityUpdatePeriod) == 0 && // Require all the stated predicates before taking this branch.
             _distinctObserved == _alphas.Length)
         { // Apply the case selected by the size of the inputs or current state.
             RecomputeProbabilities();
@@ -172,7 +172,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
     private void RecomputeProbabilities()
     { // Limit intermediate state for RecomputeProbabilities to the current operation.
-        if (!_hasBest)
+        if (!_hasBest) // Handle the case rejected by the predicate.
         { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.

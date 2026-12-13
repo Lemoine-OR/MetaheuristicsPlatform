@@ -40,7 +40,7 @@ foreach ($relative in @(
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Restart CMA-ES validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $kernel =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsKernel.cs"
@@ -105,7 +105,7 @@ foreach ($pageRelative in @(
     "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md",
     "docs\pages\algorithms\bipop-cma-es-hansen-2009.md"
 )) { # Finish collecting the input list before processing its entries.
-    $page = Read-Utf8 $pageRelative
+    $page = Read-Utf8 $pageRelative # Retain the page for rendering or validation.
 
     if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
         throw "Restart CMA-ES validation: '$pageRelative' contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
@@ -114,8 +114,8 @@ foreach ($pageRelative in @(
     if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stated validation precondition.
         throw "Restart CMA-ES validation: '$pageRelative' contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Restart CMA-ES validation passed: IPOP + BIPOP executable under one exact global OptimizationContext and evaluation lifecycle." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

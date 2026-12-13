@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>
 /// Sequential multi-start local search. Each start is generated independently and improved by the
@@ -21,14 +21,14 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Receive the initial generator through the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract.
         ILocalSearchProcedure<TSolution> localSearch) // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
     { // Establish the initial state of MultiStartLocalSearchOptimizer.
-        _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
-        _localSearch = localSearch ?? throw new ArgumentNullException(nameof(localSearch));
+        _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator)); // Set the initial generator for later work on this path.
+        _localSearch = localSearch ?? throw new ArgumentNullException(nameof(localSearch)); // Set the local search for later work on this path.
     } // Complete MultiStartLocalSearchOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "multi-start-local-search",
+        Id = "multi-start-local-search", // Set the id for later work on this path.
         Name = "Multi-Start Local Search", // Set the constructed object's name before using it.
         Acronym = "MSLS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -64,7 +64,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -76,17 +76,17 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 
         long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
 
-        for (int start = 1; start <= parameters.MaximumStarts; start++)
+        for (int start = 1; start <= parameters.MaximumStarts; start++) // Process the indexed range using start to select the current entry.
         { // Process the current item selected by the start index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TSolution solution = _initialGenerator.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
             double fitness = context.Evaluate( // Compute the fitness data once for the operations that follow.
                 solution, // Supply the solution representation to the evaluation operation.
-                new MultiStartLocalSearchState(start, acceptedMoves));
+                new MultiStartLocalSearchState(start, acceptedMoves)); // Construct the value consumed as input 2 to Evaluate.
 
             StoppingDecision stop = context.EvaluateStopping( // Check whether the current evaluation counters or state require termination.
-                new MultiStartLocalSearchState(start, acceptedMoves));
+                new MultiStartLocalSearchState(start, acceptedMoves)); // Construct the value consumed as input 1 to EvaluateStopping.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
                 return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
@@ -107,7 +107,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
             } // Keep the termination handling within the positive stop branch.
 
             stop = context.EvaluateStopping( // Update the checkpoint decision for the current search step.
-                new MultiStartLocalSearchState(start, acceptedMoves));
+                new MultiStartLocalSearchState(start, acceptedMoves)); // Construct the value consumed as input 1 to EvaluateStopping.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
                 return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
@@ -116,9 +116,9 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumStarts",
-                "The configured multi-start limit was reached."),
-            new MultiStartLocalSearchState(parameters.MaximumStarts, acceptedMoves));
+                "MaximumStarts", // Supply the literal text used by Stop on this path.
+                "The configured multi-start limit was reached."), // Supply the literal text used by Stop on this path.
+            new MultiStartLocalSearchState(parameters.MaximumStarts, acceptedMoves)); // Construct the value consumed as input 2 to Complete.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up MultiStartLocalSearchOptimizer.
 
@@ -139,15 +139,15 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         ILocalSearchProcedure<TSolution> localSearch, // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
         ISolutionPerturbation<TSolution> perturbation) // Receive the perturbation through the ISolutionPerturbation<TSolution> contract.
     { // Establish the initial state of IteratedLocalSearchOptimizer.
-        _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
-        _localSearch = localSearch ?? throw new ArgumentNullException(nameof(localSearch));
-        _perturbation = perturbation ?? throw new ArgumentNullException(nameof(perturbation));
+        _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator)); // Set the initial generator for later work on this path.
+        _localSearch = localSearch ?? throw new ArgumentNullException(nameof(localSearch)); // Set the local search for later work on this path.
+        _perturbation = perturbation ?? throw new ArgumentNullException(nameof(perturbation)); // Set the perturbation for later work on this path.
     } // Complete IteratedLocalSearchOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "iterated-local-search-lourenco-martin-stutzle",
+        Id = "iterated-local-search-lourenco-martin-stutzle", // Set the id for later work on this path.
         Name = "Iterated Local Search - Lourenço-Martin-Stützle", // Set the constructed object's name before using it.
         Acronym = "ILS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -183,7 +183,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -253,7 +253,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                 return context.Complete(localResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the termination handling within the positive stop branch.
 
-            if (ShouldAccept(
+            if (ShouldAccept( // Use the predicate's outcome to decide whether to enter the guarded work.
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     candidateFitness, // Pass the proposed fitness to ShouldAccept.
                     currentFitness, // Pass the current fitness to ShouldAccept.
@@ -279,9 +279,9 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumIlsIterations",
-                "The configured iterated-local-search cycle limit was reached."),
-            new IteratedLocalSearchState(
+                "MaximumIlsIterations", // Supply the literal text used by Stop on this path.
+                "The configured iterated-local-search cycle limit was reached."), // Supply the literal text used by Stop on this path.
+            new IteratedLocalSearchState( // Construct the value consumed as input 2 to Complete.
                 parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
                 acceptedCandidates, // Carry the computed accepted candidates into IteratedLocalSearchState.
                 acceptedLocalMoves, // Carry the computed accepted local moves into IteratedLocalSearchState.
@@ -294,9 +294,9 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         NeighborhoodAcceptanceKind acceptance) // Receive the acceptance through the NeighborhoodAcceptanceKind contract.
     { // Prepare the local state needed to produce the result of ShouldAccept.
-        if (double.IsNaN(candidateFitness))
+        if (double.IsNaN(candidateFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return false;
+            return false; // Report the negative outcome for this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         return acceptance switch

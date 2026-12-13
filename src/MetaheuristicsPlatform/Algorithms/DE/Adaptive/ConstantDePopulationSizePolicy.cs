@@ -17,7 +17,7 @@ public sealed class ConstantDePopulationSizePolicy :
         Validate(
             in context); // Pass the context carrying run state and services to Validate.
 
-        return context.InitialPopulationSize;
+        return context.InitialPopulationSize; // Expose the resulting initial population size to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static void Validate(

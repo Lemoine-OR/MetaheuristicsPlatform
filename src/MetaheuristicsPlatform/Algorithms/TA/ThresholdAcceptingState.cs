@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TA;
+namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TA namespace.
 
 /// <summary>Observable runtime state for Threshold Accepting.</summary>
 public readonly record struct ThresholdAcceptingState(

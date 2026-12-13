@@ -18,7 +18,7 @@ function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this scr
 } # Return to the caller after decoding the requested file.
 
 function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shared by the generated artifacts.
-    $directory = Split-Path -Parent $Path
+    $directory = Split-Path -Parent $Path # Resolve the directory for the file operation that follows.
 
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Path $directory -Force | Out-Null # Prepare the requested file or directory before consumers access it.
@@ -31,7 +31,7 @@ function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shar
 } # Finish writing the generated text before continuing with downstream checks.
 
 function Html([string]$Value) { # Encode data before inserting it into HTML.
-    return [System.Net.WebUtility]::HtmlEncode($Value)
+    return [System.Net.WebUtility]::HtmlEncode($Value) # Return the stated value or end the helper on this control path.
 } # Keep the HTML encoding local to this helper.
 
 $catalogPath = # Resolve the catalog path before reading its records.
@@ -56,7 +56,7 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
     $formulaEncoded =
         Html ([string]$entry.formula)
 
-    $formulaHtml =
+    $formulaHtml = # Retain the formula html for rendering or validation.
         if ([string]$entry.formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' + $formulaEncoded + '\]</div>'
         } # Return to the common path after the condition-dependent work.
@@ -108,17 +108,17 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     $page
 
 Write-Utf8 `
-    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     (Read-Utf8 $catalogPath)
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
     Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
-$homeHtml =
+$homeHtml = # Retain the home html for rendering or validation.
     Read-Utf8 $homePath
 
 if (-not $homeHtml.Contains(
@@ -150,7 +150,7 @@ if (-not $homeHtml.Contains(
     $card =
         '<div class="card"><h3><a href="components/advanced-ant-colony-optimization.html">Advanced Ant Colony Optimization</a></h3><div class="meta">ACS pseudo-random proportional choice &middot; local update &middot; MMAS bounds and best-only reinforcement</div><span class="id">aco.*</span></div>'
 
-    $homeHtml =
+    $homeHtml = # Retain the home html for rendering or validation.
         $homeHtml.Insert(
             $insertAt,
             [Environment]::NewLine + $card)
@@ -163,7 +163,7 @@ foreach ($algorithmId in @(
     "ant-colony-system-dorigo-gambardella-1997",
     "max-min-ant-system-stutzle-hoos-2000"
 )) { # Finish collecting the input list before processing its entries.
-    $algorithmPath =
+    $algorithmPath = # Resolve the algorithm path for the file operation that follows.
         Join-Path $Site ("algorithms\" + $algorithmId + ".html") # Resolve the child location relative to the selected base path.
 
     $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
@@ -189,4 +189,4 @@ foreach ($algorithmId in @(
 
         Write-Utf8 $algorithmPath $algorithmHtml
     } # Complete the actions selected by the expected content check.
-}
+} # Finish the per-entry work before advancing the enumeration.

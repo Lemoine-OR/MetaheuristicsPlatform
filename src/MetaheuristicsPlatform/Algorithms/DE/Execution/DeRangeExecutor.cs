@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
+namespace MetaheuristicsPlatform.Algorithms.DE.Execution; // Keep the following types in the MetaheuristicsPlatform.Algorithms.DE.Execution namespace.
 
 /// <summary>Dispatches independent differential-evolution target ranges.</summary>
 public static class DeRangeExecutor // Dispatches independent differential-evolution target ranges.
@@ -29,9 +29,9 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
-        ArgumentNullException.ThrowIfNull(action);
+        ArgumentNullException.ThrowIfNull(action); // Apply the ThrowIfNull guard before using the current inputs.
 
-        if (!options.ShouldParallelize(
+        if (!options.ShouldParallelize( // Handle the case rejected by the predicate.
                 populationSize, // Pass the active population size to ShouldParallelize.
                 dimension)) // Pass the number of decision coordinates to ShouldParallelize.
         { // Keep the work that depends on this condition within the guarded path.
@@ -80,7 +80,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
         Parallel.For(
             0, // Use this fixed numeric input at argument 1 of For.
             rangeCount, // Use the current range count for For.
-            parallelOptions,
+            parallelOptions, // Supply parallelOptions as input 3 to For.
             rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
                 int start =

@@ -40,16 +40,16 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
         var referenceSet =
             BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
-                updater,
+                updater, // Supply updater as input 1 to BuildReferenceSet.
                 0, 10, 100, 200); // Use this fixed numeric input at argument 2 of BuildReferenceSet.
 
         bool accepted =
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
-                referenceSet,
+                referenceSet, // Supply referenceSet as input 1 to TryUpdate.
                 Point(5), // Use the value computed by Point as an input to TryUpdate.
-                new AbsoluteDistance(),
+                new AbsoluteDistance(), // Construct the value consumed as input 3 to TryUpdate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                new ImmutableSolutionCloner<int>());
+                new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 5 to TryUpdate.
 
         Assert.True(accepted); // Require the predicate for this scenario to hold.
         Assert.Contains(referenceSet.Take(2), point => point.Solution == 0); // Require the expected evidence within the returned sequence or text.
@@ -65,21 +65,21 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
         var referenceSet =
             BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
-                updater,
+                updater, // Supply updater as input 1 to BuildReferenceSet.
                 0, 10, 100, 200); // Use this fixed numeric input at argument 2 of BuildReferenceSet.
 
         bool accepted =
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
-                referenceSet,
+                referenceSet, // Supply referenceSet as input 1 to TryUpdate.
                 Point(500), // Use the value computed by Point as an input to TryUpdate.
-                new AbsoluteDistance(),
+                new AbsoluteDistance(), // Construct the value consumed as input 3 to TryUpdate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                new ImmutableSolutionCloner<int>());
+                new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 5 to TryUpdate.
 
         Assert.True(accepted); // Require the predicate for this scenario to hold.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             referenceSet.Skip(2), // Supply the value or collection used by this containment assertion.
-            point => point.Solution == 500);
+            point => point.Solution == 500); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -93,8 +93,8 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>(); // Construct the value used for reference set before invoking its consumers.
 
-        updater.Initialize(
-            referenceSet,
+        updater.Initialize( // Prepare state through Initialize before consuming it.
+            referenceSet, // Supply referenceSet as input 1 to Initialize.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 Point(0),
@@ -104,9 +104,9 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
             }, // Complete the ordered fixture data before the next operation.
             referenceSetSize: 3, // Set the reference set size input explicitly for Initialize.
             qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for Initialize.
-            new AbsoluteDistance(),
+            new AbsoluteDistance(), // Construct the value consumed as input 5 to Initialize.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            new ImmutableSolutionCloner<int>());
+            new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 7 to Initialize.
 
         Assert.Equal(0, referenceSet[0].Solution); // Compare the observed result with the fixture's expectation.
         Assert.Equal(10, referenceSet[1].Solution); // Compare the observed result with the fixture's expectation.
@@ -117,16 +117,16 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         var generator =
             new GloverScatterSearchSubsetGenerationMethod<int>( // Construct the value used for generator before invoking its consumers.
-                OptimizationSense.Minimize);
+                OptimizationSense.Minimize); // Read the minimize value for GloverScatterSearchSubsetGenerationMethod<int>.
 
         var referenceSet =
-            Enumerable
+            Enumerable // Use the result of ToArray as the reference set for subsequent work.
                 .Range(0, 6)
-                .Select(Point)
+                .Select(Point) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         IReadOnlyList<ScatterSearchSubset<int>> subsets =
-            generator.Generate(referenceSet);
+            generator.Generate(referenceSet); // Use the result of Generate as the subsets for subsequent work.
 
         Assert.Equal(33, subsets.Count); // Compare the observed result with the fixture's expectation.
         Assert.Contains(subsets, subset => subset.Members.Count == 2); // Require the expected evidence within the returned sequence or text.
@@ -153,7 +153,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
         bool rebuilt =
             rebuilder.TryRebuild( // Compute rebuilt from the inputs supplied in the following call.
-                referenceSet,
+                referenceSet, // Supply referenceSet as input 1 to TryRebuild.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     Point(50),
@@ -161,9 +161,9 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                     Point(200)
                 }, // Complete the ordered fixture data before the next operation.
                 qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for TryRebuild.
-                new AbsoluteDistance(),
+                new AbsoluteDistance(), // Construct the value consumed as input 4 to TryRebuild.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                new ImmutableSolutionCloner<int>());
+                new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 6 to TryRebuild.
 
         Assert.True(rebuilt); // Require the predicate for this scenario to hold.
         Assert.Equal(0, referenceSet[0].Solution); // Compare the observed result with the fixture's expectation.
@@ -187,8 +187,8 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                 { // Keep the callback's work scoped to the current invocation.
                     combinationCalls.Add(
                         subset.Members // Use the value computed by ToArray as an input to Add.
-                            .Select(static point => point.Solution)
-                            .ToArray());
+                            .Select(static point => point.Solution) // Project each input entry to the form consumed by the next stage.
+                            .ToArray()); // Materialize the sequence for subsequent use as an array.
 
                     combinationCall++;
 
@@ -199,17 +199,17 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ScatterSearchOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
-                new QueueDiversification(0, 10, 20, 30),
+                new QueueDiversification(0, 10, 20, 30), // Construct the value consumed as input 1 to ScatterSearchOptimizer<int>.
                 improvement: null, // Set the improvement input explicitly for ScatterSearchOptimizer<int>.
-                new ClassicalScatterSearchReferenceSetUpdateMethod<int>(),
-                new PairwiseNewScatterSearchSubsetGenerationMethod<int>(),
-                combination,
-                new AbsoluteDistance(),
+                new ClassicalScatterSearchReferenceSetUpdateMethod<int>(), // Construct the value consumed as input 3 to ScatterSearchOptimizer<int>.
+                new PairwiseNewScatterSearchSubsetGenerationMethod<int>(), // Construct the value consumed as input 4 to ScatterSearchOptimizer<int>.
+                combination, // Supply combination as input 5 to ScatterSearchOptimizer<int>.
+                new AbsoluteDistance(), // Construct the value consumed as input 6 to ScatterSearchOptimizer<int>.
                 referenceSetRebuilding: null); // Set the reference set rebuilding input explicitly for ScatterSearchOptimizer<int>.
 
         _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
-            new MinProblem(),
-            new ScatterSearchParameters
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new ScatterSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 4, // Set the constructed object's diversification population size before using it.
                 ReferenceSetSize = 3, // Set the constructed object's reference set size before using it.
@@ -235,24 +235,24 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
         var referenceSet =
             BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
-                updater,
+                updater, // Supply updater as input 1 to BuildReferenceSet.
                 0, 10, 100, 200); // Use this fixed numeric input at argument 2 of BuildReferenceSet.
 
         bool accepted =
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
-                referenceSet,
+                referenceSet, // Supply referenceSet as input 1 to TryUpdate.
                 Point(105), // Use the value computed by Point as an input to TryUpdate.
-                new AbsoluteDistance(),
+                new AbsoluteDistance(), // Construct the value consumed as input 3 to TryUpdate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                new ImmutableSolutionCloner<int>());
+                new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 5 to TryUpdate.
 
         Assert.True(accepted); // Require the predicate for this scenario to hold.
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             referenceSet.Skip(2), // Use the value computed by Skip as an input to DoesNotContain.
-            point => point.Solution == 100);
+            point => point.Solution == 100); // Provide the callback that supplies this argument's behavior when invoked.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             referenceSet.Skip(2), // Supply the value or collection used by this containment assertion.
-            point => point.Solution == 105);
+            point => point.Solution == 105); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -272,7 +272,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
         bool rebuilt =
             rebuilder.TryRebuild( // Compute rebuilt from the inputs supplied in the following call.
-                referenceSet,
+                referenceSet, // Supply referenceSet as input 1 to TryRebuild.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     Point(200),
@@ -280,16 +280,16 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                     Point(400)
                 }, // Complete the ordered fixture data before the next operation.
                 qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for TryRebuild.
-                new AbsoluteDistance(),
+                new AbsoluteDistance(), // Construct the value consumed as input 4 to TryRebuild.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                new ImmutableSolutionCloner<int>());
+                new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 6 to TryRebuild.
 
         Assert.True(rebuilt); // Require the predicate for this scenario to hold.
         Assert.Equal(0, referenceSet[0].Solution); // Compare the observed result with the fixture's expectation.
         Assert.Equal(10, referenceSet[1].Solution); // Compare the observed result with the fixture's expectation.
         Assert.All( // Apply the property being tested to every returned element.
             referenceSet.Take(2), // Use the value computed by Take as an input to All.
-            point => Assert.False(point.IsNew));
+            point => Assert.False(point.IsNew)); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
     private static List<ScatterSearchReferencePoint<int>> BuildReferenceSet(
         IScatterSearchReferenceSetUpdateMethod<int> updater, // Receive the updater through the IScatterSearchReferenceSetUpdateMethod<int> contract.
@@ -298,14 +298,14 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>(); // Construct the value used for reference set before invoking its consumers.
 
-        updater.Initialize(
-            referenceSet,
+        updater.Initialize( // Prepare state through Initialize before consuming it.
+            referenceSet, // Supply referenceSet as input 1 to Initialize.
             values.Select(Point).ToArray(), // Use the value computed by ToArray as an input to Initialize.
             referenceSetSize: values.Length, // Set the reference set size input explicitly for Initialize.
             qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for Initialize.
-            new AbsoluteDistance(),
+            new AbsoluteDistance(), // Construct the value consumed as input 5 to Initialize.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            new ImmutableSolutionCloner<int>());
+            new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 7 to Initialize.
 
         return referenceSet; // Pass the resulting reference set back to the caller.
     } // End BuildReferenceSet after resolving its result or failure path.
@@ -313,8 +313,8 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     private static ScatterSearchReferencePoint<int> Point(
         int value) => // Receive the value through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            value,
-            value,
+            value, // Supply value as input 1 to the enclosing constructor.
+            value, // Supply value as input 2 to the enclosing constructor.
             isNew: true); // Set the is new input explicitly for the target-typed constructor.
 
     private sealed class AbsoluteDistance :

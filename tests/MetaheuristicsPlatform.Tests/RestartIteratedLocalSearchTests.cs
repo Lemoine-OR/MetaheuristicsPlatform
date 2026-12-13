@@ -12,12 +12,12 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     { // Set up the input and exercise the contract under test.
         var generator = new SequenceGenerator(0, 4, 5);
         var optimizer = new MultiStartLocalSearchOptimizer<int>(
-            generator,
-            new IdentityLocalSearch());
+            generator, // Supply generator as input 1 to MultiStartLocalSearchOptimizer<int>.
+            new IdentityLocalSearch()); // Construct the value consumed as input 2 to MultiStartLocalSearchOptimizer<int>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(5),
-            new MultiStartLocalSearchParameters { MaximumStarts = 3 },
+            new QuadraticProblem(5), // Construct the value consumed as input 1 to Optimize.
+            new MultiStartLocalSearchParameters { MaximumStarts = 3 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -33,14 +33,14 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
             Initial(0), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
-            new TwoBasinLocalSearch(),
-            new DelegateSolutionPerturbation<int>(
+            new TwoBasinLocalSearch(), // Construct the value consumed as input 2 to IteratedLocalSearchOptimizer<int>.
+            new DelegateSolutionPerturbation<int>( // Construct the value consumed as input 3 to IteratedLocalSearchOptimizer<int>.
                 static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
                     solution += 6)); // Accumulate this contribution in the solution representation.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(10),
-            new IteratedLocalSearchParameters
+            new QuadraticProblem(10), // Construct the value consumed as input 1 to Optimize.
+            new IteratedLocalSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 MaximumIterations = 1, // Bound the number of search updates this fixture can run.
                 Acceptance = NeighborhoodAcceptanceKind.ImprovingOnly // Set the constructed object's acceptance before using it.
@@ -59,14 +59,14 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
             Initial(10), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
-            new IdentityLocalSearch(),
-            new DelegateSolutionPerturbation<int>(
+            new IdentityLocalSearch(), // Construct the value consumed as input 2 to IteratedLocalSearchOptimizer<int>.
+            new DelegateSolutionPerturbation<int>( // Construct the value consumed as input 3 to IteratedLocalSearchOptimizer<int>.
                 static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
-                    solution = 0));
+                    solution = 0)); // Set the solution for later work on this path.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
-            new QuadraticProblem(10),
-            new IteratedLocalSearchParameters
+            new QuadraticProblem(10), // Construct the value consumed as input 1 to Optimize.
+            new IteratedLocalSearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 MaximumIterations = 1, // Bound the number of search updates this fixture can run.
                 Acceptance = NeighborhoodAcceptanceKind.Always // Set the constructed object's acceptance before using it.
@@ -128,14 +128,14 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
             Initial(0), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
-            new IdentityLocalSearch(),
-            new DelegateSolutionPerturbation<int>(
+            new IdentityLocalSearch(), // Construct the value consumed as input 2 to IteratedLocalSearchOptimizer<int>.
+            new DelegateSolutionPerturbation<int>( // Construct the value consumed as input 3 to IteratedLocalSearchOptimizer<int>.
                 static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
                     solution++)); // Advance the solution representation after accounting for the current item.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference => reference.Doi == "10.1007/0-306-48056-5_11");
+            reference => reference.Doi == "10.1007/0-306-48056-5_11"); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
@@ -170,7 +170,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
                 currentFitness, // Initialize the constructed value using the current fitness.
                 acceptedMoves: 0, // Set the accepted moves input explicitly for the target-typed constructor.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                StoppingDecision.Continue("LocalOptimum"));
+                StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as argument 4.
     } // End the fixture scope for IdentityLocalSearch.
 
     private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int>

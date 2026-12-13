@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Dynamics namespace.
 
 /// <summary>Cached array form of immutable continuous bounds for parallel kernels.</summary>
 internal sealed class PsoBoundsCache // Cached array form of immutable continuous bounds for parallel kernels.

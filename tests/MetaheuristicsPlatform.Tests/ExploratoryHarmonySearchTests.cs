@@ -16,7 +16,7 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
         Assert.Equal("exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference => reference.Doi == "10.1109/TSMCB.2010.2046035");
+            reference => reference.Doi == "10.1109/TSMCB.2010.2046035"); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -68,8 +68,8 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
         double[] coordinate = [1.0, 2.0, 3.0, 4.0];
         double mean = coordinate.Average(); // Compute the current mean once for the operations that follow.
         double variance =
-            coordinate
-                .Select(value => (value - mean) * (value - mean))
+            coordinate // Use the result of Average as the variance for subsequent work.
+                .Select(value => (value - mean) * (value - mean)) // Project each input entry to the form consumed by the next stage.
                 .Average();
 
         double expected =
@@ -95,16 +95,16 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new( // Assemble the target-typed result using the ordered inputs below.
-            BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
+            BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), // Use the value computed by Uniform as argument 1.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateLinear(
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new( // Assemble the target-typed result using the ordered inputs below.
-            BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0),
+            BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0), // Use the value computed by Uniform as argument 1.
             sense, // Initialize the constructed value using the objective direction.
-            static x => x[0]);
+            static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
     { // Prepare the local state needed to produce the result of Sphere.

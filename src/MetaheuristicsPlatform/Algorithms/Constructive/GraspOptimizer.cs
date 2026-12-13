@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the MetaheuristicsPlatform.Algorithms.Neighborhood contracts into scope for this file.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>
 /// Canonical Greedy Randomized Adaptive Search Procedure (GRASP) of Feo and Resende.
@@ -22,24 +22,24 @@ public sealed class GraspOptimizer<TSolution> :
         IGraspConstructionProcedure<TSolution> construction, // Receive the construction through the IGraspConstructionProcedure<TSolution> contract.
         ILocalSearchProcedure<TSolution> localSearch) // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
     { // Establish the initial state of GraspOptimizer.
-        _construction =
-            construction ?? throw new ArgumentNullException(nameof(construction));
-        _localSearch =
-            localSearch ?? throw new ArgumentNullException(nameof(localSearch));
+        _construction = // Set the construction for later work on this path.
+            construction ?? throw new ArgumentNullException(nameof(construction)); // Compute the next construction from the following expression.
+        _localSearch = // Set the local search for later work on this path.
+            localSearch ?? throw new ArgumentNullException(nameof(localSearch)); // Compute the next local search from the following expression.
     } // Complete GraspOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
-        Id = "grasp-feo-resende-1995",
+        Id = "grasp-feo-resende-1995", // Set the id for later work on this path.
         Name = "GRASP - Feo-Resende", // Set the constructed object's name before using it.
         Acronym = "GRASP", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = // Group the implementation under the scientific families listed below.
-            MetaheuristicFamily.Constructive |
+            MetaheuristicFamily.Constructive | // Compute the next families from the following expression.
             MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-            MetaheuristicMechanism.Constructive |
+            MetaheuristicMechanism.Constructive | // Compute the next mechanisms from the following expression.
             MetaheuristicMechanism.Neighborhood, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -77,7 +77,7 @@ public sealed class GraspOptimizer<TSolution> :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
-            Descriptor,
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
             stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
@@ -118,14 +118,14 @@ public sealed class GraspOptimizer<TSolution> :
                 constructionResult.GreedyScoreEvaluations;
 
             state = new GraspState( // Update the current algorithm state for the current search step.
-                outerIteration - 1,
+                outerIteration - 1, // Pass the difference of these values to GraspState.
                 totalConstructionSteps, // Carry the computed total construction steps into GraspState.
                 totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into GraspState.
                 totalAcceptedLocalMoves, // Carry the computed total accepted local moves into GraspState.
                 parameters.Alpha); // Use the configured alpha for this operation.
 
             TSolution solution =
-                constructionResult.Solution;
+                constructionResult.Solution; // Read the current solution into the local solution.
 
             double fitness = // Compute the fitness data once for the operations that follow.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -180,9 +180,9 @@ public sealed class GraspOptimizer<TSolution> :
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
-                "MaximumGraspIterations",
-                "The configured GRASP outer-iteration limit was reached."),
-            new GraspState(
+                "MaximumGraspIterations", // Supply the literal text used by Stop on this path.
+                "The configured GRASP outer-iteration limit was reached."), // Supply the literal text used by Stop on this path.
+            new GraspState( // Construct the value consumed as input 2 to Complete.
                 parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
                 totalConstructionSteps, // Carry the computed total construction steps into GraspState.
                 totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into GraspState.

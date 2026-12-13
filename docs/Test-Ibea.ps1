@@ -24,7 +24,7 @@ if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expe
     throw "Scientific contract: page missing for ibea-zitzler-kunzli-2004." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
-$pageText = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
+$pageText = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Retain the page text for rendering or validation.
 if (-not $pageText.Contains("## API example") -or
     -not $pageText.Contains("10.1007/978-3-540-30217-9_84")) {
     throw "Scientific contract: page contract incomplete for ibea-zitzler-kunzli-2004." # Report the missing marker so the affected input can be identified.

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa;
+namespace MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa namespace.
 
 /// <summary>Defines the settings passed to the Homaifar Penalty Ga implementation.</summary>
 public sealed class HomaifarPenaltyGaParameters : IMetaheuristicParameters
@@ -28,6 +28,6 @@ public sealed class HomaifarPenaltyGaParameters : IMetaheuristicParameters
         if (!double.IsFinite(MutationProbability) || MutationProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(MutationProbability)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(DistributionIndex) || DistributionIndex <= 0.0) throw new ArgumentOutOfRangeException(nameof(DistributionIndex)); // Reject the invalid input or state before the remaining operation can use it.
         if (ViolationLevelUpperBounds.Count == 0 || PenaltyCoefficients.Count != ViolationLevelUpperBounds.Count) throw new ArgumentException("One level/coefficient vector is required per constrained component."); // Reject the invalid input or state before the remaining operation can use it.
-        for(int j=0;j<ViolationLevelUpperBounds.Count;j++){var bounds=ViolationLevelUpperBounds[j];var coefficients=PenaltyCoefficients[j];if(bounds.Count==0||coefficients.Count!=bounds.Count)throw new ArgumentException("Each constrained component requires aligned level and coefficient vectors.");double previous=0.0;for(int i=0;i<bounds.Count;i++){if(!double.IsFinite(bounds[i])||bounds[i]<=previous)throw new ArgumentException("Violation level bounds must be finite and strictly increasing.");if(!double.IsFinite(coefficients[i])||coefficients[i]<0.0)throw new ArgumentException("Penalty coefficients must be finite and nonnegative.");previous=bounds[i];}}
+        for(int j=0;j<ViolationLevelUpperBounds.Count;j++){var bounds=ViolationLevelUpperBounds[j];var coefficients=PenaltyCoefficients[j];if(bounds.Count==0||coefficients.Count!=bounds.Count)throw new ArgumentException("Each constrained component requires aligned level and coefficient vectors.");double previous=0.0;for(int i=0;i<bounds.Count;i++){if(!double.IsFinite(bounds[i])||bounds[i]<=previous)throw new ArgumentException("Violation level bounds must be finite and strictly increasing.");if(!double.IsFinite(coefficients[i])||coefficients[i]<0.0)throw new ArgumentException("Penalty coefficients must be finite and nonnegative.");previous=bounds[i];}} // Process the indexed range using j to select the current entry.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up HomaifarPenaltyGaParameters.

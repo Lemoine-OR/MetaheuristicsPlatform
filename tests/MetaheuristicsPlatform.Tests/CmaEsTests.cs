@@ -23,7 +23,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1162/106365601750190398");
+                "10.1162/106365601750190398"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -69,7 +69,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                new CmaEsParameters
+                new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 8, // Fix the initial population size for this scenario.
                     ParentCount = 4, // Set the constructed object's parent count before using it.
@@ -98,7 +98,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new CmaEsParameters
+                new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 10, // Fix the initial population size for this scenario.
                     ParentCount = 5, // Set the constructed object's parent count before using it.
@@ -106,7 +106,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
                     InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(5),
+                new MaxEvaluationsStoppingCriterion(5), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -153,7 +153,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
                 CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
-                new CmaEsParameters
+                new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
                     ParentCount = 2, // Set the constructed object's parent count before using it.
@@ -171,7 +171,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new CmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new CmaEsParameters
+            new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
                 ParentCount = 5, // Set the constructed object's parent count before using it.

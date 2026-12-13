@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe namespace.
 
 /// <summary>Defines the settings passed to the Crowding De implementation.</summary>
 public sealed class CrowdingDeParameters : IMetaheuristicParameters

@@ -1,9 +1,9 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.Acceptance;
+namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Classical Dueck (1993) Great Deluge absolute-level acceptance.</summary>
 /// <remarks>
@@ -19,7 +19,7 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
         if (!double.IsFinite(initialWaterLevel)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(initialWaterLevel)); // Stop this path and report the exception instead of returning a partial result.
 
-        WaterLevel = initialWaterLevel;
+        WaterLevel = initialWaterLevel; // Set the water level for later work on this path.
     } // Complete GreatDelugeAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The current objective threshold for move acceptance.</summary>
@@ -43,7 +43,7 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
         if (!double.IsFinite(next)) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException("The Great Deluge water level became non-finite."); // Stop this path and report the exception instead of returning a partial result.
 
-        WaterLevel = next;
+        WaterLevel = next; // Set the water level for later work on this path.
     } // Return control to the caller after AdvanceLevel completes.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>

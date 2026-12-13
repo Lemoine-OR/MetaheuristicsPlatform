@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Execution;
+namespace MetaheuristicsPlatform.Execution; // Keep the following types in the MetaheuristicsPlatform.Execution namespace.
 
 /// <summary>
 /// Executes independent candidate evaluation work.
@@ -40,20 +40,20 @@ public static class EvaluationExecutor
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
-        ArgumentNullException.ThrowIfNull(action);
+        ArgumentNullException.ThrowIfNull(action); // Apply the ThrowIfNull guard before using the current inputs.
 
         int processors =
-            Environment.ProcessorCount;
+            Environment.ProcessorCount; // Read the current processor count into the local processors.
 
         bool parallel =
             EvaluationExecutionPolicy.ShouldParallelize( // Compute parallel from the inputs supplied in the following call.
                 candidateCount, // Use the current candidate count for ShouldParallelize.
-                representationDimension,
-                characteristics,
+                representationDimension, // Supply representationDimension as input 2 to ShouldParallelize.
+                characteristics, // Supply characteristics as input 3 to ShouldParallelize.
                 options, // Pass the configured execution controls to ShouldParallelize.
-                processors);
+                processors); // Supply processors as input 5 to ShouldParallelize.
 
-        if (!parallel)
+        if (!parallel) // Handle the case rejected by the predicate.
         { // Keep the work that depends on this condition within the guarded path.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, candidateCount);
@@ -71,19 +71,19 @@ public static class EvaluationExecutor
 
         bool fineGrained =
             characteristics.VariabilityHint ==
-                EvaluationVariabilityHint.High ||
+                EvaluationVariabilityHint.High || // Compare the preceding value against this reference.
             characteristics.CostHint is // Allow this alternative condition to satisfy the check.
                 EvaluationCostHint.Heavy or
                 EvaluationCostHint.VeryHeavy;
 
-        if (fineGrained)
+        if (fineGrained) // Use the fine grained flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
             // Heavy/heterogeneous work: scheduling overhead is dominated by
             // evaluation cost; one-candidate work items improve load balance.
             Parallel.For(
                 0, // Use this fixed numeric input at argument 1 of For.
                 candidateCount, // Use the current candidate count for For.
-                parallelOptions,
+                parallelOptions, // Supply parallelOptions as input 3 to For.
                 candidate => // Use the candidate solution supplied by the caller.
                     action(
                         candidate, // Pass the candidate solution to action.
@@ -125,7 +125,7 @@ public static class EvaluationExecutor
         Parallel.For(
             0, // Use this fixed numeric input at argument 1 of For.
             actualRangeCount, // Use the current actual range count for For.
-            parallelOptions,
+            parallelOptions, // Supply parallelOptions as input 3 to For.
             rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
                 int start =

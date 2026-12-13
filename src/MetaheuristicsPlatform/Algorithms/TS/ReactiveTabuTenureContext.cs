@@ -17,10 +17,10 @@ public readonly struct ReactiveTabuTenureContext
         double currentObjective, // Objective of the solution occupied at the checkpoint.
         double bestObjective) // Best objective observed by the run at this checkpoint.
     { // Establish the initial state of ReactiveTabuTenureContext.
-        Iteration = iteration;
-        Repetition = repetition;
-        CurrentObjective = currentObjective;
-        BestObjective = bestObjective;
+        Iteration = iteration; // Set the iteration for later work on this path.
+        Repetition = repetition; // Set the repetition for later work on this path.
+        CurrentObjective = currentObjective; // Set the current objective for later work on this path.
+        BestObjective = bestObjective; // Set the best objective for later work on this path.
     } // Complete ReactiveTabuTenureContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>

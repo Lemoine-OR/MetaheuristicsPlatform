@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso namespace.
 
 /// <summary>Defines the settings passed to the Adaptive Niching Pso implementation.</summary>
 public sealed class AdaptiveNichingPsoParameters : IMetaheuristicParameters

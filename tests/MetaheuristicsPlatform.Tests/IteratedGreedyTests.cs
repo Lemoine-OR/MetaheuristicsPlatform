@@ -16,9 +16,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         var random = new FixedRandomSource(0.5);
 
         var improving = new IteratedGreedyAcceptanceContext(
-            OptimizationSense.Minimize, 1, 10.0, 9.0, 9.0);
+            OptimizationSense.Minimize, 1, 10.0, 9.0, 9.0); // Read the minimize value for IteratedGreedyAcceptanceContext.
         var equal = new IteratedGreedyAcceptanceContext(
-            OptimizationSense.Minimize, 1, 10.0, 10.0, 10.0);
+            OptimizationSense.Minimize, 1, 10.0, 10.0, 10.0); // Read the minimize value for IteratedGreedyAcceptanceContext.
 
         Assert.True(policy.ShouldAccept(in improving, random)); // Require the predicate for this scenario to hold.
         Assert.False(policy.ShouldAccept(in equal, random)); // Require the predicate for this rejection case to be false.
@@ -30,7 +30,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     { // Set up the input and exercise the contract under test.
         var policy = new ConstantTemperatureIteratedGreedyAcceptancePolicy(1.0);
         var candidate = new IteratedGreedyAcceptanceContext(
-            OptimizationSense.Minimize, 1, 10.0, 12.0, 10.0);
+            OptimizationSense.Minimize, 1, 10.0, 12.0, 10.0); // Read the minimize value for IteratedGreedyAcceptanceContext.
 
         Assert.True(policy.ShouldAccept(in candidate, new FixedRandomSource(0.10))); // Require the predicate for this scenario to hold.
         Assert.False(policy.ShouldAccept(in candidate, new FixedRandomSource(0.20))); // Require the predicate for this rejection case to be false.
@@ -41,7 +41,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     { // Set up the input and exercise the contract under test.
         var policy = new ConstantTemperatureIteratedGreedyAcceptancePolicy(1.0);
         var candidate = new IteratedGreedyAcceptanceContext(
-            OptimizationSense.Maximize, 1, 10.0, 8.0, 10.0);
+            OptimizationSense.Maximize, 1, 10.0, 8.0, 10.0); // Read the maximize value for IteratedGreedyAcceptanceContext.
 
         Assert.Equal(2.0, candidate.Degradation); // Compare the observed result with the fixture's expectation.
         Assert.True(policy.ShouldAccept(in candidate, new FixedRandomSource(0.10))); // Require the predicate for this scenario to hold.
@@ -53,14 +53,14 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     { // Set up the input and exercise the contract under test.
         var trace = new List<string>();
         var algorithm = new IteratedGreedyOptimizer<int,int>(
-            new ConstantInitial(10),
-            new RecordingDestruction(trace),
-            new ImprovingConstruction(trace),
-            ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance);
+            new ConstantInitial(10), // Construct the value consumed as input 1 to IteratedGreedyOptimizer<int,int>.
+            new RecordingDestruction(trace), // Construct the value consumed as input 2 to IteratedGreedyOptimizer<int,int>.
+            new ImprovingConstruction(trace), // Construct the value consumed as input 3 to IteratedGreedyOptimizer<int,int>.
+            ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance); // Read the instance value for IteratedGreedyOptimizer<int,int>.
 
         var result = algorithm.Optimize(
-            new MinProblem(),
-            new IteratedGreedyParameters
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new IteratedGreedyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 1 // Bound the number of search updates this fixture can run.
@@ -78,14 +78,14 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     public void WorseningCandidateCanBeRejectedWithoutLosingBestSoFar()
     { // Set up the input and exercise the contract under test.
         var algorithm = new IteratedGreedyOptimizer<int,int>(
-            new ConstantInitial(10),
-            new RecordingDestruction(new List<string>()),
-            new WorseningConstruction(),
-            ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance);
+            new ConstantInitial(10), // Construct the value consumed as input 1 to IteratedGreedyOptimizer<int,int>.
+            new RecordingDestruction(new List<string>()), // Construct the value consumed as input 2 to IteratedGreedyOptimizer<int,int>.
+            new WorseningConstruction(), // Construct the value consumed as input 3 to IteratedGreedyOptimizer<int,int>.
+            ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance); // Read the instance value for IteratedGreedyOptimizer<int,int>.
 
         var result = algorithm.Optimize(
-            new MinProblem(),
-            new IteratedGreedyParameters
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new IteratedGreedyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 1 // Bound the number of search updates this fixture can run.
@@ -102,13 +102,13 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     public void PartialSolutionIsNeverEvaluatedBeforeReconstruction()
     { // Set up the input and exercise the contract under test.
         var algorithm = new IteratedGreedyOptimizer<int,int>(
-            new ConstantInitial(10),
-            new SentinelDestruction(),
-            new SentinelConstruction(),
-            ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance);
+            new ConstantInitial(10), // Construct the value consumed as input 1 to IteratedGreedyOptimizer<int,int>.
+            new SentinelDestruction(), // Construct the value consumed as input 2 to IteratedGreedyOptimizer<int,int>.
+            new SentinelConstruction(), // Construct the value consumed as input 3 to IteratedGreedyOptimizer<int,int>.
+            ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance); // Read the instance value for IteratedGreedyOptimizer<int,int>.
 
         var result = algorithm.Optimize(
-            new RejectPartialProblem(),
+            new RejectPartialProblem(), // Construct the value consumed as input 1 to Optimize.
             new IteratedGreedyParameters { MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
@@ -122,15 +122,15 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     { // Set up the input and exercise the contract under test.
         var localSearch = new DecrementLocalSearch();
         var algorithm = new IteratedGreedyOptimizer<int,int>(
-            new ConstantInitial(10),
-            new RecordingDestruction(new List<string>()),
-            new ImprovingConstruction(new List<string>()),
-            ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance,
-            localSearch);
+            new ConstantInitial(10), // Construct the value consumed as input 1 to IteratedGreedyOptimizer<int,int>.
+            new RecordingDestruction(new List<string>()), // Construct the value consumed as input 2 to IteratedGreedyOptimizer<int,int>.
+            new ImprovingConstruction(new List<string>()), // Construct the value consumed as input 3 to IteratedGreedyOptimizer<int,int>.
+            ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance, // Read the instance value for IteratedGreedyOptimizer<int,int>.
+            localSearch); // Supply localSearch as input 5 to IteratedGreedyOptimizer<int,int>.
 
         var result = algorithm.Optimize(
-            new MinProblem(),
-            new IteratedGreedyParameters
+            new MinProblem(), // Construct the value consumed as input 1 to Optimize.
+            new IteratedGreedyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 1 // Bound the number of search updates this fixture can run.
@@ -258,7 +258,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
-            partialSolution = -999;
+            partialSolution = -999; // Set the partial solution for later work on this path.
             return 9;
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for SentinelDestruction.
@@ -271,7 +271,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
-            partialSolution = removedComponents;
+            partialSolution = removedComponents; // Set the partial solution for later work on this path.
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for SentinelConstruction.
 

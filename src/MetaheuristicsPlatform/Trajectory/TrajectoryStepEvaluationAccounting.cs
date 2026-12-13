@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Trajectory;
+namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the MetaheuristicsPlatform.Trajectory namespace.
 
 /// <summary>
 /// Registers an already evaluated trajectory candidate while distinguishing a probe
@@ -31,14 +31,14 @@ public static class TrajectoryStepEvaluationAccounting
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         long evaluationIndex = // Record the evaluation index for later lookup or update.
-            context.RegisterExternalProbeEvaluation(step.CandidateObjective, step);
+            context.RegisterExternalProbeEvaluation(step.CandidateObjective, step); // Use the result of RegisterExternalProbeEvaluation as the evaluation index for subsequent work.
 
-        if (step.Accepted && context.WouldImprove(step.CandidateObjective))
+        if (step.Accepted && context.WouldImprove(step.CandidateObjective)) // Require all the stated predicates before taking this branch.
         { // Keep the work that depends on this condition within the guarded path.
             TSolution snapshot = solutionCloner.Clone(currentSolution);
 
             context.PromoteOwnedExternalProbeSnapshot(
-                snapshot,
+                snapshot, // Supply snapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                 step.CandidateObjective, // Use step's candidate objective as an input to PromoteOwnedExternalProbeSnapshot.
                 evaluationIndex, // Use the current evaluation index for PromoteOwnedExternalProbeSnapshot.
                 step); // Pass the size of the proposed update to PromoteOwnedExternalProbeSnapshot.

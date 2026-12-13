@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.Firefly;
+namespace MetaheuristicsPlatform.Algorithms.Firefly; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Firefly namespace.
 
 /// <summary>Parameters of the canonical continuous Firefly Algorithm.</summary>
 public sealed class FireflyParameters : IMetaheuristicParameters

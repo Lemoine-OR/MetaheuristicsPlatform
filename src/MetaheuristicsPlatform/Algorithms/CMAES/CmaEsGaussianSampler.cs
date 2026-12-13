@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.CMAES;
+namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CMAES namespace.
 
 /// <summary>
 /// Deterministic standard-normal sampler using the polar-free Box-Muller
@@ -15,9 +15,9 @@ internal sealed class CmaEsGaussianSampler
     { // Prepare the local state needed to produce the result of Next.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (_hasSpare)
+        if (_hasSpare) // Use the has spare flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
-            _hasSpare = false;
+            _hasSpare = false; // Set the has spare for later work on this path.
             return _spare; // Pass the resulting spare back to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -42,7 +42,7 @@ internal sealed class CmaEsGaussianSampler
 
         double radius =
             Math.Sqrt( // Take the square root of the expression assembled below.
-                -2.0 * Math.Log(u1));
+                -2.0 * Math.Log(u1)); // Use the scaled result as input 1 to Sqrt.
 
         double angle =
             2.0 * Math.PI * u2;
@@ -50,10 +50,10 @@ internal sealed class CmaEsGaussianSampler
         double first =
             radius * Math.Cos(angle);
 
-        _spare =
-            radius * Math.Sin(angle);
+        _spare = // Set the spare for later work on this path.
+            radius * Math.Sin(angle); // Compute the next spare from the following expression.
 
-        _hasSpare = true;
+        _hasSpare = true; // Set the has spare for later work on this path.
         return first; // Pass the resulting first back to the caller.
     } // End Next after resolving its result or failure path.
 

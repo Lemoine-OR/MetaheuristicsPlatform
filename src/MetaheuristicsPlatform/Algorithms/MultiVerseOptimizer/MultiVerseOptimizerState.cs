@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer;
+namespace MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer; // Keep the following types in the MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer namespace.
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum MultiVerseOptimizerPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>

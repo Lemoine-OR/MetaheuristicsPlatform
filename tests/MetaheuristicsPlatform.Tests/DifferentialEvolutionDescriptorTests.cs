@@ -9,7 +9,7 @@ public sealed class DifferentialEvolutionDescriptorTests // Group the scenarios 
     public void Descriptor_ClassifiesDeAsEvolutionaryPopulationMethod()
     { // Set up the input and exercise the contract under test.
         var descriptor =
-            new DifferentialEvolutionOptimizer()
+            new DifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -33,13 +33,13 @@ public sealed class DifferentialEvolutionDescriptorTests // Group the scenarios 
     public void Descriptor_ContainsStornPriceReference()
     { // Set up the input and exercise the contract under test.
         var descriptor =
-            new DifferentialEvolutionOptimizer()
+            new DifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1023/A:1008202821328");
+                "10.1023/A:1008202821328"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DifferentialEvolutionDescriptorTests.

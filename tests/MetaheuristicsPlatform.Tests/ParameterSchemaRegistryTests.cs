@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.ReferenceGrade;
+using MetaheuristicsPlatform.ReferenceGrade; // Bring the MetaheuristicsPlatform.ReferenceGrade contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -17,7 +17,7 @@ public sealed class ParameterSchemaRegistryTests // Group the scenarios that exe
         Assert.Single(registry.Get("algorithm-id"));
         Assert.Throws<InvalidOperationException>(() => registry.Register("algorithm-id", schema)); // Check how the operation rejects this invalid input or state.
         Assert.Throws<ArgumentException>(() => registry.Register( // Check how the operation rejects this invalid input or state.
-            "other-id",
+            "other-id", // Supply the fixture text expected by Register.
             new[] { schema[0], schema[0] }));
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ParameterSchemaRegistryTests.

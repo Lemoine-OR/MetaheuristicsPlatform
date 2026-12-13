@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Stopping;
+namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops after a maximum number of objective evaluations without strict best-so-far improvement.</summary>
 public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppingCriterion
@@ -15,7 +15,7 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
             throw new ArgumentOutOfRangeException(nameof(maxEvaluationsWithoutImprovement)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        MaxEvaluationsWithoutImprovement = maxEvaluationsWithoutImprovement;
+        MaxEvaluationsWithoutImprovement = maxEvaluationsWithoutImprovement; // Set the max evaluations without improvement for later work on this path.
     } // Complete MaxEvaluationsWithoutImprovementStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive evaluation allowance since the last strict improvement.</summary>
@@ -30,15 +30,15 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when a best solution exists and the evaluation count since its last strict improvement reaches the limit.
     { // Keep the evaluation state and temporary results scoped to this call.
-        if (!state.HasBestSolution)
+        if (!state.HasBestSolution) // Handle the case rejected by the predicate.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return StoppingDecision.Continue(Name);
+            return StoppingDecision.Continue(Name); // Return the result produced by Continue directly to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         long stagnantEvaluations = state.Evaluations - state.LastImprovementEvaluation;
         return stagnantEvaluations >= MaxEvaluationsWithoutImprovement // Choose the caller-visible result according to the condition below.
             ? StoppingDecision.Stop( // Use this value when the preceding condition holds.
-                Name,
+                Name, // Supply Name as input 1 to Stop.
                 $"No strict improvement for {stagnantEvaluations} objective evaluations.")
             : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
     } // Finish this evaluation path before returning control to the caller.

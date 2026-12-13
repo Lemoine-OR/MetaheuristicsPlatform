@@ -12,8 +12,8 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
     private readonly AntSystemOptimizer<int, int, int, CandidateEnumerator>
         _optimizer =
         new( // Construct the value used for optimizer before invoking its consumers.
-            new ConstructionModel(),
-            new ConstantAntSystemDepositPolicy<int>());
+            new ConstructionModel(), // Construct the value consumed as input 1 to the enclosing constructor.
+            new ConstantAntSystemDepositPolicy<int>()); // Construct the value consumed as input 2 to the enclosing constructor.
 
     private readonly Problem _problem = new();
     private readonly ImmutableSolutionCloner<int> _cloner = new();
@@ -23,7 +23,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
     { // Enter the measured operation after fixture setup.
         return _optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
-            new AntSystemParameters
+            new AntSystemParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 32, // Set the constructed object's ant count before using it.
                 MaximumIterations = 10, // Bound the number of search updates this fixture can run.
@@ -32,7 +32,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
                 EvaporationRate = 0.5 // Set the constructed object's evaporation rate before using it.
             }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
-            new MaxEvaluationsStoppingCriterion(10000),
+            new MaxEvaluationsStoppingCriterion(10000), // Construct the value consumed as input 4 to Optimize.
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 
@@ -55,12 +55,12 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
 
             if (_index <= 4) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                component = _index;
-                return true;
+                component = _index; // Set the component for later work on this path.
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            component = default;
-            return false;
+            component = default; // Set the component for later work on this path.
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for CandidateEnumerator.
 

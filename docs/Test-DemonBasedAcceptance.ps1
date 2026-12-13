@@ -11,7 +11,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Demon-Based Acceptance validation: missing '$Relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-    return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8)
+    return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8) # Return the stated value or end the helper on this control path.
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
@@ -87,7 +87,7 @@ foreach($deferredId in @(
     if($d.Count -ne 1 -or [string]$d[0].status -ne "reviewed-deferred") { # Check the number of matching entries before using the result.
         throw "Demon-Based Acceptance validation: '$deferredId' must remain separately reviewed/deferred." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 if([int]$catalog.implementedCount -ne 4 -or [int]$catalog.reviewedDeferredCount -ne 4) { # Check the stated validation precondition.
     throw "Demon-Based Acceptance validation: acceptance catalog counts must be 4 implemented / 4 deferred." # Stop before proceeding with invalid or incomplete inputs.

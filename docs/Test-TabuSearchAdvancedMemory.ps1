@@ -29,17 +29,17 @@ $required = @(
     "tests\MetaheuristicsPlatform.Tests\ReactiveTabuSearchAdvancedTests.cs"
 ) # Finish collecting the inputs for the next operation.
 
-foreach ($relative in $required) {
+foreach ($relative in $required) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Tabu Search advanced memory: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $version = # Read the repository version associated with the documentation.
     Get-Content -LiteralPath (Join-Path $Root "version.json") -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$versionText = [string]$version.version
+$versionText = [string]$version.version # Retain the version text for rendering or validation.
 $versionMatch =
     [System.Text.RegularExpressions.Regex]::Match(
         $versionText,
@@ -63,7 +63,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Get-Content -LiteralPath (Join-Path $Root "docs\ts-memory-control-catalog.json") -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entries = @($catalog.entries)
+$entries = @($catalog.entries) # Collect the entries for the next processing step.
 
 if ($entries.Count -lt 13) { # Check the number of matching entries before using the result.
     throw "Tabu Search advanced memory: expected at least 13 reviewed component entries." # Fail when the result count does not meet the contract.
@@ -121,7 +121,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             [string]::IsNullOrWhiteSpace([string]$property.Value)) {
             throw "Tabu Search advanced memory: '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 
     if (-not $page.Contains($id)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: component page is missing '$id'." # Report the missing marker so the affected input can be identified.
@@ -145,13 +145,13 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         "implemented" {
             $implemented++
 
-            foreach ($field in @("implementationClass", "sourcePath")) {
+            foreach ($field in @("implementationClass", "sourcePath")) { # Handle each entry in the supplied collection before moving to the next one.
                 $property = $entry.PSObject.Properties[$field]
                 if ($null -eq $property -or
                     [string]::IsNullOrWhiteSpace([string]$property.Value)) {
                     throw "Tabu Search advanced memory: implemented '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
                 } # Continue only if this validation guard passes.
-            }
+            } # Finish the per-entry work before advancing the enumeration.
 
             $sourcePathValue =
                 [string]$entry.PSObject.Properties["sourcePath"].Value
@@ -238,7 +238,7 @@ $docsCatalog =
     Get-Content -LiteralPath (Join-Path $Root "docs\algorithm-catalog.json") -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$rtsEntries =
+$rtsEntries = # Collect the rts entries for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $docsCatalog.algorithms |
         Where-Object id -eq $rtsId # Keep only the entries matching the following predicate.
@@ -295,7 +295,7 @@ foreach ($fastPathMarker in @(
     if (-not $rtsOptimizer.Contains($fastPathMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: optional-control fast-path marker '$fastPathMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $reactivePolicy =
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
@@ -338,7 +338,7 @@ if (-not $repetitionMemory.Contains("Dictionary<ulong, Entry>")) { # Check that 
     throw "Tabu Search advanced memory: repetition memory must use hash-based signature lookup." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$rtsPage =
+$rtsPage = # Retain the rts page for rendering or validation.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "docs\pages\algorithms\reactive-tabu-search-battiti-tecchiolli-1994.md" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8

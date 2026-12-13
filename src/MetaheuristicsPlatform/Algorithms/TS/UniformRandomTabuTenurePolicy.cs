@@ -31,8 +31,8 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
             throw new ArgumentOutOfRangeException(nameof(maximumTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        MinimumTenure = minimumTenure;
-        MaximumTenure = maximumTenure;
+        MinimumTenure = minimumTenure; // Set the minimum tenure for later work on this path.
+        MaximumTenure = maximumTenure; // Set the maximum tenure for later work on this path.
     } // Complete UniformRandomTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Lower bound on the tabu tenure.</summary>

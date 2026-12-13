@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
+using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Bring the MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
+namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch namespace.
 
 /// <summary>Wraps a named strategy that removes candidate components for subsequent repair.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -18,8 +18,8 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
         if (string.IsNullOrWhiteSpace(id)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException("Adaptive LNS destroy-operator ID must be non-empty.", nameof(id)); // Stop this path and report the exception instead of returning a partial result.
 
-        Id = id;
-        Operator = @operator ?? throw new ArgumentNullException(nameof(@operator));
+        Id = id; // Set the id for later work on this path.
+        Operator = @operator ?? throw new ArgumentNullException(nameof(@operator)); // Set the operator for later work on this path.
     } // Complete AdaptiveLargeNeighborhoodDestroyOperator construction after its initialization steps.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
@@ -44,8 +44,8 @@ public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
         if (string.IsNullOrWhiteSpace(id)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException("Adaptive LNS repair-operator ID must be non-empty.", nameof(id)); // Stop this path and report the exception instead of returning a partial result.
 
-        Id = id;
-        Operator = @operator ?? throw new ArgumentNullException(nameof(@operator));
+        Id = id; // Set the id for later work on this path.
+        Operator = @operator ?? throw new ArgumentNullException(nameof(@operator)); // Set the operator for later work on this path.
     } // Complete AdaptiveLargeNeighborhoodRepairOperator construction after its initialization steps.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>

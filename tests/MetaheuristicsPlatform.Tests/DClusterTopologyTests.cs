@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Graphs;
+using MetaheuristicsPlatform.Graphs; // Bring the MetaheuristicsPlatform.Graphs contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
@@ -14,7 +14,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
         // Fitness equals particle index; minimization therefore ranks
         // 19,18,...,0 from worst to best.
         double[] fitness = Enumerable.Range(0, 20) // Compute the fitness data once for the operations that follow.
-            .Select(static value => (double)value)
+            .Select(static value => (double)value) // Project each input entry to the form consumed by the next stage.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         var topology = new DClusterTopology(
@@ -29,7 +29,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
 
         NeighborhoodGraph graph = topology.CreateGraph(
             context, // Use the context carrying run state and services when building the requested state or component.
-            new Xoshiro256StarStarRandomSource(1UL));
+            new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         // Central worst cluster: 19,18,17,16 is a clique.
         Assert.True(graph.ContainsEdge(19, 18)); // Require the predicate for this scenario to hold.
@@ -53,7 +53,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
     public void Maximization_RanksLowFitnessAsWorst()
     { // Set up the input and exercise the contract under test.
         double[] fitness = Enumerable.Range(0, 20) // Compute the fitness data once for the operations that follow.
-            .Select(static value => (double)value)
+            .Select(static value => (double)value) // Project each input entry to the form consumed by the next stage.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         var topology = new DClusterTopology(
@@ -68,7 +68,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
 
         NeighborhoodGraph graph = topology.CreateGraph(
             context, // Use the context carrying run state and services when building the requested state or component.
-            new Xoshiro256StarStarRandomSource(1UL));
+            new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         // Worst central cluster for maximization is 0,1,2,3.
         Assert.True(graph.ContainsEdge(0, 1)); // Require the predicate for this scenario to hold.
@@ -94,7 +94,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             topology.CreateGraph(
                 context, // Use the context carrying run state and services when building the requested state or component.
-                new Xoshiro256StarStarRandomSource(1UL)));
+                new Xoshiro256StarStarRandomSource(1UL))); // Construct the value consumed as input 2 to CreateGraph.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

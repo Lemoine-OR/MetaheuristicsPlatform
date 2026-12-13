@@ -24,7 +24,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "10.1109/4235.873238"
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for stochastic-ranking-es-runarsson-yao-2000: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
-$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "stochastic-ranking-es-runarsson-yao-2000" })
+$entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "stochastic-ranking-es-runarsson-yao-2000" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for stochastic-ranking-es-runarsson-yao-2000." }
 if ([string]$entries[0].doi -ne "10.1109/4235.873238") { throw "Scientific catalog DOI mismatch for stochastic-ranking-es-runarsson-yao-2000." }
 Write-Host "Scientific structured contract GREEN: stochastic-ranking-es-runarsson-yao-2000" -ForegroundColor Green # Emit the operation status to the runner log.

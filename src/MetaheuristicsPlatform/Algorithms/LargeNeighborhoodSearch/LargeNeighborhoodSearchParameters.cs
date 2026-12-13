@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
+namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch namespace.
 
 /// <summary>Parameters of the generic Large Neighborhood Search foundation.</summary>
 public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters

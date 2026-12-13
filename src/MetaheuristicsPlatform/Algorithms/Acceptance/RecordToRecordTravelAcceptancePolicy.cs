@@ -1,9 +1,9 @@
-using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices; // Bring the System.Runtime.CompilerServices contracts into scope for this file.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
-using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Acceptance;
+using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Trajectory contracts into scope for this file.
+using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsPlatform.Trajectory.Acceptance contracts into scope for this file.
 
-namespace MetaheuristicsPlatform.Algorithms.Acceptance;
+namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Classical Dueck (1993) best-record deviation acceptance.</summary>
 public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptancePolicy
@@ -16,7 +16,7 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
         if (!double.IsFinite(deviation) || deviation < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(deviation)); // Stop this path and report the exception instead of returning a partial result.
 
-        Deviation = deviation;
+        Deviation = deviation; // Set the deviation for later work on this path.
     } // Complete RecordToRecordTravelAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The allowed deterioration from the best recorded objective.</summary>
@@ -38,6 +38,6 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
             context.BestObjective, // Pass the best recorded objective to ComputeDegradation.
             context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.
 
-        return d <= Deviation;
+        return d <= Deviation; // Use the comparison outcome as the method's result.
     } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up RecordToRecordTravelAcceptancePolicy.

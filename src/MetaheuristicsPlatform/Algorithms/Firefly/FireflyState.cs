@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.Firefly;
+namespace MetaheuristicsPlatform.Algorithms.Firefly; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Firefly namespace.
 
 /// <summary>Lifecycle phase of the Firefly Algorithm.</summary>
 public enum FireflyPhase // Lifecycle phase of the Firefly Algorithm.

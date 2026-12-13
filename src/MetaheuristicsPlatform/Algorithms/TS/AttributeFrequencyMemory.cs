@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// optimizer decides how those counts influence candidate ranking.
 /// </remarks>
 public sealed class AttributeFrequencyMemory<TAttribute>
-    where TAttribute : notnull
+    where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AttributeFrequencyMemory within this type.
     private readonly Dictionary<TAttribute, long> _frequency;
 
@@ -26,9 +26,9 @@ public sealed class AttributeFrequencyMemory<TAttribute>
             throw new ArgumentOutOfRangeException(nameof(initialCapacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _frequency = new Dictionary<TAttribute, long>(
-            initialCapacity,
-            comparer);
+        _frequency = new Dictionary<TAttribute, long>( // Set the frequency for later work on this path.
+            initialCapacity, // Supply initialCapacity as input 1 to Dictionary<TAttribute, long>.
+            comparer); // Supply comparer as input 2 to Dictionary<TAttribute, long>.
     } // Complete AttributeFrequencyMemory construction after its initialization steps.
 
     /// <summary>Number of entries currently represented by the component.</summary>

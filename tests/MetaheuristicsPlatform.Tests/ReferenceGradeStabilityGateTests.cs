@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.ReferenceGrade;
+using MetaheuristicsPlatform.ReferenceGrade; // Bring the MetaheuristicsPlatform.ReferenceGrade contracts into scope for this file.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -16,7 +16,7 @@ public sealed class ReferenceGradeStabilityGateTests // Group the scenarios that
             "params", "dataset", provenance.ComputeFingerprint(), "net10.0"); // Supply this fixed value at argument 4 of ReproducibilityManifest.
         ParameterSchemaRegistry registry = new();
         registry.Register(
-            "algorithm-id",
+            "algorithm-id", // Supply the fixture text expected by Register.
             new[] { new ReferenceParameterDescriptor("iterations", "System.Int32", "10", "Maximum iterations.", 1, 100) });
         var protocol = new BenchmarkProtocol(
             "protocol", "dataset", new ulong[] { 7 }, 0, 1, TimeSpan.FromSeconds(10)); // Supply this fixed value at argument 1 of BenchmarkProtocol.
@@ -31,9 +31,9 @@ public sealed class ReferenceGradeStabilityGateTests // Group the scenarios that
         }; // Complete the ordered fixture data before the next operation.
 
         ReferenceGradeGateReport report = ReferenceGradeStabilityGate.Evaluate(
-            new ReferenceGradeGateInput(
-                provenance, reproducibility, registry, protocol,
-                composition, trace, references));
+            new ReferenceGradeGateInput( // Construct the value consumed as input 1 to Evaluate.
+                provenance, reproducibility, registry, protocol, // Supply provenance as input 1 to ReferenceGradeGateInput.
+                composition, trace, references)); // Supply composition as input 5 to ReferenceGradeGateInput.
 
         Assert.True(report.IsGreen); // Require the predicate for this scenario to hold.
         Assert.Equal(7, report.Checks.Count); // Compare the observed result with the fixture's expectation.

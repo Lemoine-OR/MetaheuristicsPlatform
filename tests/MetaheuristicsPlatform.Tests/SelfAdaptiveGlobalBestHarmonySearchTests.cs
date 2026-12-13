@@ -29,7 +29,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
-                "10.1016/j.amc.2010.01.088");
+                "10.1016/j.amc.2010.01.088"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -99,7 +99,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         _ = // Replace the  with the value returned by Optimize.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new SelfAdaptiveGlobalBestHarmonySearchParameters
+                new SelfAdaptiveGlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
@@ -139,7 +139,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         _ = // Replace the  with the value returned by Optimize.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(2), // Use the value computed by CreateConstantProblem as an input to Optimize.
-                new SelfAdaptiveGlobalBestHarmonySearchParameters
+                new SelfAdaptiveGlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 2, // Set the constructed object's maximum improvisations before using it.
@@ -187,7 +187,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
-                new SelfAdaptiveGlobalBestHarmonySearchParameters
+                new SelfAdaptiveGlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
@@ -218,13 +218,13 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
-                new SelfAdaptiveGlobalBestHarmonySearchParameters
+                new SelfAdaptiveGlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
-                new MaxEvaluationsStoppingCriterion(3),
+                new MaxEvaluationsStoppingCriterion(3), // Construct the value consumed as input 4 to Optimize.
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -299,7 +299,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            new SelfAdaptiveGlobalBestHarmonySearchParameters
+            new SelfAdaptiveGlobalBestHarmonySearchParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                 MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
@@ -329,7 +329,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
                 5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static _ => 0.0);
+            static _ => 0.0); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
@@ -356,7 +356,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
-                Name);
+                Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 
     private sealed class StateCaptureCallback :
@@ -372,10 +372,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         public void OnEvent(
             in OptimizationEvent<double[]> optimizationEvent) // Receive the optimization event through the OptimizationEvent<double[]> contract.
         { // Limit intermediate state for OnEvent to the current operation.
-            if (optimizationEvent.AlgorithmData is
+            if (optimizationEvent.AlgorithmData is // Require all the stated predicates before taking this branch.
                 SelfAdaptiveGlobalBestHarmonySearchState state &&
                 state.Phase ==
-                    HarmonySearchPhase.CompletedImprovisation)
+                    HarmonySearchPhase.CompletedImprovisation) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
                 CompletedStates.Add(
                     state); // Pass the current algorithm state to Add.

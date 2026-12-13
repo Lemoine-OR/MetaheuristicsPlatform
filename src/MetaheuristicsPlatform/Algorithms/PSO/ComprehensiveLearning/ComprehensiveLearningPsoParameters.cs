@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
+namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning namespace.
 
 /// <summary>Defines the settings passed to the Comprehensive Learning Pso implementation.</summary>
 public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameters

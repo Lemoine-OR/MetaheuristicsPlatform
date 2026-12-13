@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Trajectory;
+namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the MetaheuristicsPlatform.Trajectory namespace.
 
 /// <summary>
 /// Clone/snapshot delegate used by the non-reversible fallback executor.

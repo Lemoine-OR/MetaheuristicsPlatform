@@ -29,7 +29,7 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
     private ILocalSearchProcedure<int>[] _localNeighborhoods = null!;
     private ISolutionPerturbation<int>[] _shakingNeighborhoods = null!;
 
-    [Params(256, 4096)]
+    [Params(256, 4096)] // Measure separate cases for the supplied parameter values.
     public int Capacity { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
@@ -37,19 +37,19 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = new MultiBasinProblem(Capacity * 3 / 4); // Update the problem definition for the current search step.
         _bounds = new BoundedMoves(Capacity); // Update the applicable variable bounds for the current search step.
-        _starts = new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(
-            (_, random) => random.NextInt32(Capacity));
-        _descent = new MoveLocalSearchProcedure<int, int, int, StepEnumerator>(
-            FineSteps, MoveOperator, LocalSearchSelectionPolicy.BestImprovement,
+        _starts = new DelegateNeighborhoodSearchInitialSolutionGenerator<int>( // Set the starts for later work on this path.
+            (_, random) => random.NextInt32(Capacity)); // Provide the callback that supplies this argument's behavior when invoked.
+        _descent = new MoveLocalSearchProcedure<int, int, int, StepEnumerator>( // Set the descent for later work on this path.
+            FineSteps, MoveOperator, LocalSearchSelectionPolicy.BestImprovement, // Supply FineSteps as input 1 to MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
             moveApplicability: _bounds); // Pass the applicable variable bounds to MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
-        _localNeighborhoods =
+        _localNeighborhoods = // Set the local neighborhoods for later work on this path.
         [ // Provide the following sequence in the order expected by its consumer.
             _descent,
             new MoveLocalSearchProcedure<int, int, int, StepEnumerator>(
-                new StepNeighborhood(BasinWidth), MoveOperator,
-                LocalSearchSelectionPolicy.BestImprovement, moveApplicability: _bounds)
+                new StepNeighborhood(BasinWidth), MoveOperator, // Construct the value consumed as input 1 to MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
+                LocalSearchSelectionPolicy.BestImprovement, moveApplicability: _bounds) // Read the best improvement value for MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
         ];
-        _shakingNeighborhoods =
+        _shakingNeighborhoods = // Set the shaking neighborhoods for later work on this path.
         [ // Provide the following sequence in the order expected by its consumer.
             new BoundedShake(BasinWidth, Capacity),
             new BoundedShake(BasinWidth * 4, Capacity)
@@ -59,26 +59,26 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
     [Benchmark(Description = "local-search-best-improvement")]
     public OptimizationResult<int> BestImprovement() =>
         new BestImprovementLocalSearchOptimizer<int, int, int, StepEnumerator>(
-            _starts, FineSteps, MoveOperator, moveApplicability: _bounds)
+            _starts, FineSteps, MoveOperator, moveApplicability: _bounds) // Supply _starts as input 1 to BestImprovementLocalSearchOptimizer<int, int, int, StepEnumerator>.
             .Optimize(_problem, new LocalSearchParameters(), Cloner, Budget, Options);
 
     [Benchmark(Description = "local-search-first-improvement")]
     public OptimizationResult<int> FirstImprovement() =>
         new FirstImprovementLocalSearchOptimizer<int, int, int, StepEnumerator>(
-            _starts, FineSteps, MoveOperator, moveApplicability: _bounds)
+            _starts, FineSteps, MoveOperator, moveApplicability: _bounds) // Supply _starts as input 1 to FirstImprovementLocalSearchOptimizer<int, int, int, StepEnumerator>.
             .Optimize(_problem, new LocalSearchParameters(), Cloner, Budget, Options);
 
     [Benchmark(Description = "multi-start-local-search")]
     public OptimizationResult<int> MultiStart() =>
         new MultiStartLocalSearchOptimizer<int>(_starts, _descent)
             .Optimize(_problem, new MultiStartLocalSearchParameters { MaximumStarts = 32 },
-                Cloner, Budget, Options);
+                Cloner, Budget, Options); // Supply Cloner as input 3 to Optimize.
 
     [Benchmark(Description = "iterated-local-search-lourenco-martin-stutzle")]
     public OptimizationResult<int> IteratedLocalSearch() =>
         new IteratedLocalSearchOptimizer<int>(_starts, _descent, _shakingNeighborhoods[1])
             .Optimize(_problem, new IteratedLocalSearchParameters { MaximumIterations = 64 },
-                Cloner, Budget, Options);
+                Cloner, Budget, Options); // Supply Cloner as input 3 to Optimize.
 
     [Benchmark(Description = "variable-neighborhood-descent")]
     public OptimizationResult<int> VariableNeighborhoodDescent() =>
@@ -89,12 +89,12 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
     public OptimizationResult<int> VariableNeighborhoodSearch() =>
         new VariableNeighborhoodSearchOptimizer<int>(_starts, _shakingNeighborhoods, _descent)
             .Optimize(_problem, new VariableNeighborhoodSearchParameters { MaximumCycles = 32 },
-                Cloner, Budget, Options);
+                Cloner, Budget, Options); // Supply Cloner as input 3 to Optimize.
 
     [Benchmark(Description = "guided-local-search-voudouris-tsang-1999")]
     public OptimizationResult<int> GuidedLocalSearch() =>
         new GuidedLocalSearchOptimizer<int, int, int, StepEnumerator, int, FeatureEnumerator>(
-            _starts, FineSteps, MoveOperator, new LocationFeatureModel(_problem),
+            _starts, FineSteps, MoveOperator, new LocationFeatureModel(_problem), // Supply _starts as input 1 to GuidedLocalSearchOptimizer<int, int, int, StepEnumerator, int, FeatureEnumerator>.
             moveApplicability: _bounds) // Pass the applicable variable bounds to GuidedLocalSearchOptimizer<int, int, int, StepEnumerator, int, FeatureEnumerator>.
             .Optimize(_problem, new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
@@ -106,19 +106,19 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
     public OptimizationResult<int> ReducedVariableNeighborhoodSearch() =>
         new ReducedVariableNeighborhoodSearchOptimizer<int>(_starts, _shakingNeighborhoods)
             .Optimize(_problem, new ReducedVariableNeighborhoodSearchParameters { MaximumCycles = 32 },
-                Cloner, Budget, Options);
+                Cloner, Budget, Options); // Supply Cloner as input 3 to Optimize.
 
     [Benchmark(Description = "general-variable-neighborhood-search")]
     public OptimizationResult<int> GeneralVariableNeighborhoodSearch() =>
         new GeneralVariableNeighborhoodSearchOptimizer<int>(
-            _starts, _shakingNeighborhoods, _localNeighborhoods)
+            _starts, _shakingNeighborhoods, _localNeighborhoods) // Supply _starts as input 1 to GeneralVariableNeighborhoodSearchOptimizer<int>.
             .Optimize(_problem, new GeneralVariableNeighborhoodSearchParameters { MaximumCycles = 32 },
-                Cloner, Budget, Options);
+                Cloner, Budget, Options); // Supply Cloner as input 3 to Optimize.
 
     [Benchmark(Description = "skewed-variable-neighborhood-search-hansen-mladenovic-2001")]
     public OptimizationResult<int> SkewedVariableNeighborhoodSearch() =>
         new SkewedVariableNeighborhoodSearchOptimizer<int>(
-            _starts, _shakingNeighborhoods, _descent, new AbsoluteDistance())
+            _starts, _shakingNeighborhoods, _descent, new AbsoluteDistance()) // Supply _starts as input 1 to SkewedVariableNeighborhoodSearchOptimizer<int>.
             .Optimize(_problem, new SkewedVariableNeighborhoodSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 32, // Set the constructed object's maximum cycles before using it.
@@ -134,7 +134,7 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
             // The periodic term creates local optima; the distance term orders the basins.
             int phase = solution % BasinWidth;
             int distanceToBasin = Math.Min(phase, BasinWidth - phase);
-            return 16 * distanceToBasin * distanceToBasin + Math.Abs(solution - target);
+            return 16 * distanceToBasin * distanceToBasin + Math.Abs(solution - target); // Return the computed value without retaining local intermediate state.
         } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for MultiBasinProblem.
 
@@ -149,14 +149,14 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
 
         public bool MoveNext(out int move)
         { // Prepare the local state needed to produce the result of MoveNext.
-            move = _index == 0 ? -step : step;
+            move = _index == 0 ? -step : step; // Set the move for later work on this path.
             if (_index < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
                 _index++;
-                return true;
+                return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            return false;
+            return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for StepEnumerator.
 
@@ -197,14 +197,14 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
 
         public bool MoveNext(out int feature)
         { // Prepare the local state needed to produce the result of MoveNext.
-            feature = location;
-            if (_emitted)
+            feature = location; // Set the feature for later work on this path.
+            if (_emitted) // Use the emitted flag to select this path.
             { // Resolve this case immediately instead of running the rest of the operation.
-                return false;
+                return false; // Report the negative outcome for this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
-            _emitted = true;
-            return true;
+            _emitted = true; // Set the emitted for later work on this path.
+            return true; // Report the affirmative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for FeatureEnumerator.
 } // End the fixture scope for MissingLocalSearchBenchmarks.

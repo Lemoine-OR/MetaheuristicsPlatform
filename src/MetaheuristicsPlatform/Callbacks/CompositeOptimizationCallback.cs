@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Callbacks;
+namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the MetaheuristicsPlatform.Callbacks namespace.
 
 /// <summary>
 /// Fans one standardized event out to several callbacks.
@@ -11,13 +11,13 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
     /// <summary>Initializes the composite callback.</summary>
     public CompositeOptimizationCallback(params IOptimizationCallback<TSolution>[] callbacks) // Initializes the composite callback.
     { // Establish the initial state of CompositeOptimizationCallback.
-        ArgumentNullException.ThrowIfNull(callbacks);
+        ArgumentNullException.ThrowIfNull(callbacks); // Apply the ThrowIfNull guard before using the current inputs.
         if (callbacks.Any(static callback => callback is null)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException("Callback collection cannot contain null elements.", nameof(callbacks)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _callbacks = callbacks;
+        _callbacks = callbacks; // Set the callbacks for later work on this path.
 
         OptimizationCallbackEvents events = OptimizationCallbackEvents.None;
         foreach (IOptimizationCallback<TSolution> callback in callbacks) // Process each callback from the supplied sequence.
@@ -25,7 +25,7 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
             events |= callback.Events;
         } // Finish the current callback before advancing the sequence.
 
-        Events = events;
+        Events = events; // Set the events for later work on this path.
     } // Complete CompositeOptimizationCallback construction after its initialization steps.
 
     /// <inheritdoc />

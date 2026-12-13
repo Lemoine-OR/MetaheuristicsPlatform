@@ -17,7 +17,7 @@ public class PaesBenchmarks // Keep the benchmark operation with the reusable in
             { // Evaluate both objective slots directly from the decision vector.
                 f[0] = x[0]; // Use the first coordinate as the first objective in this trade-off fixture.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
-                for (int i = 1; i < x.Length; i++) sum += x[i];
+                for (int i = 1; i < x.Length; i++) sum += x[i]; // Process the indexed range using i to select the current entry.
                 double g = 1.0 + 9.0 * sum / (x.Length - 1);
                 f[1] = g * (1.0 - Math.Sqrt(x[0] / g)); // Use the scaled square-root curve to define the second objective trade-off.
             }); // Finish the evaluator after filling both objective slots.

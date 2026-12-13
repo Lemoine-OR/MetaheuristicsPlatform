@@ -100,8 +100,8 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
                 new FixedTabuTenurePolicy(FixedTabuTenure),
             TabuTenurePolicyKind.UniformRandom => // Resolve the result for this explicit selection case.
                 new UniformRandomTabuTenurePolicy(
-                    RandomTenureMinimum,
-                    RandomTenureMaximum),
+                    RandomTenureMinimum, // Supply RandomTenureMinimum as input 1 to UniformRandomTabuTenurePolicy.
+                    RandomTenureMaximum), // Supply RandomTenureMaximum as input 2 to UniformRandomTabuTenurePolicy.
             _ => throw new ArgumentOutOfRangeException(nameof(TenurePolicyKind)) // Use this fallback for modes that have no more specific branch.
         });
 

@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
+namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following types in the MetaheuristicsPlatform.SearchSpaces.Continuous namespace.
 
 /// <summary>
 /// Allocation-free objective delegate for continuous vector optimization.

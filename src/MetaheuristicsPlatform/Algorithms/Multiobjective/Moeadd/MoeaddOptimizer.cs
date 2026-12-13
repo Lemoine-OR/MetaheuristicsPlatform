@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
-using MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced contracts into scope for this file.
+using MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII; // Bring the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII contracts into scope for this file.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd;
+namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd namespace.
 
 /// <summary>Implements MOEA/DD for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -17,7 +17,7 @@ public sealed class MoeaddOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Id = MetaheuristicAlgorithmIds.Moeadd,
+            Id = MetaheuristicAlgorithmIds.Moeadd, // Set the id for later work on this path.
             Name = "MOEA/DD", // Set the constructed object's name before using it.
             Acronym = "MOEA/DD", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
@@ -104,10 +104,10 @@ public sealed class MoeaddOptimizer :
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
-                    child,
+                    child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
-                    mutationProbability,
+                    mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
@@ -115,7 +115,7 @@ public sealed class MoeaddOptimizer :
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
-                        child,
+                        child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
@@ -126,7 +126,7 @@ public sealed class MoeaddOptimizer :
             union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             population = // Update the parent population for the current search step.
-                Select(
+                Select( // Use the result of Select to refresh the population.
                     union, // Carry the computed union into Select.
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     references, // Carry the computed references into Select.
@@ -152,7 +152,7 @@ public sealed class MoeaddOptimizer :
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         List<List<MoCandidate>> fronts =
             MultiobjectiveToolkit.SortFronts( // Compute fronts from the inputs supplied in the following call.
-                candidates,
+                candidates, // Supply candidates as input 1 to SortFronts.
                 senses); // Pass the directions for the objective coordinates to SortFronts.
 
         List<MoCandidate> selected =
@@ -172,18 +172,18 @@ public sealed class MoeaddOptimizer :
 
             selected.AddRange( // Append the supplied group of entries in one operation.
                 DecompositionPick( // Use the value computed by DecompositionPick as an input to AddRange.
-                    front,
-                    candidates,
-                    references,
-                    theta,
+                    front, // Supply front as input 1 to DecompositionPick.
+                    candidates, // Supply candidates as input 2 to DecompositionPick.
+                    references, // Supply references as input 3 to DecompositionPick.
+                    theta, // Supply theta as input 4 to DecompositionPick.
                     senses, // Pass the directions for the objective coordinates to DecompositionPick.
-                    needed));
+                    needed)); // Supply needed as input 6 to DecompositionPick.
 
             break;
         } // Finish the current front before advancing the sequence.
 
-        return selected
-            .Select(MultiobjectiveToolkit.Clone)
+        return selected // Return the result produced by ToList directly to the caller.
+            .Select(MultiobjectiveToolkit.Clone) // Project each input entry to the form consumed by the next stage.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // Return the selected item or outcome before the caller applies the next update.
 
@@ -208,20 +208,20 @@ public sealed class MoeaddOptimizer :
 
             var association =
                 ReferenceDirectionUtilities.Associate( // Compute association from the inputs supplied in the following call.
-                    normalized,
-                    references);
+                    normalized, // Supply normalized as input 1 to Associate.
+                    references); // Supply references as input 2 to Associate.
 
             double value =
                 MultiobjectiveAdvancedToolkit.Pbi( // Compute value from the inputs supplied in the following call.
-                    normalized,
+                    normalized, // Supply normalized as input 1 to Pbi.
                     references[association.Reference], // Pass the selected entry from references to Pbi.
-                    theta);
+                    theta); // Supply theta as input 3 to Pbi.
 
-            if (!regions.TryGetValue(
+            if (!regions.TryGetValue( // Handle the case rejected by the predicate.
                     association.Reference, // Use association's reference as an input to TryGetValue.
                     out List<(MoCandidate Candidate, double Value)>? list)) // Receive the list produced by TryGetValue in this scope.
             { // Keep the work that depends on this condition within the guarded path.
-                list = new();
+                list = new(); // Set the list for later work on this path.
                 regions[association.Reference] = list; // Store this step's value in the selected entry of regions.
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -249,11 +249,11 @@ public sealed class MoeaddOptimizer :
 
                 int best = // Compute the best solution retained so far once for the operations that follow.
                     Enumerable.Range(0, list.Count) // Compute the best solution retained so far using the operation and inputs below.
-                        .OrderBy(index => list[index].Value)
+                        .OrderBy(index => list[index].Value) // Apply the stated ordering key to the sequence.
                         .First();
 
                 chosen.Add(
-                    list[best].Candidate);
+                    list[best].Candidate); // Read the candidate value for Add.
 
                 list.RemoveAt(best);
 

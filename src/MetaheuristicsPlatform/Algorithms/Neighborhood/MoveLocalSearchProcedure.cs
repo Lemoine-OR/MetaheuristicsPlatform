@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood defin
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
-namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
+namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>
 /// Allocation-free move local search supporting first- and best-improvement selection.
@@ -14,7 +14,7 @@ public sealed class MoveLocalSearchProcedure<
     TMove,
     TUndo,
     TEnumerator> : ILocalSearchProcedure<TSolution>
-    where TEnumerator : struct, INeighborhoodEnumerator<TMove>
+    where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for MoveLocalSearchProcedure within this type.
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
     private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
@@ -40,8 +40,8 @@ public sealed class MoveLocalSearchProcedure<
         IMoveApplicability<TSolution, TMove>? moveApplicability = null, // Optional predicate that determines whether a move can be applied.
         int maximumAcceptedMoves = int.MaxValue) // Limit on moves accepted by the local search procedure.
     { // Establish the initial state of MoveLocalSearchProcedure.
-        _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
-        _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
+        _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood)); // Set the neighborhood for later work on this path.
+        _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator)); // Set the move operator for later work on this path.
 
         if (!Enum.IsDefined(selectionPolicy)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -53,10 +53,10 @@ public sealed class MoveLocalSearchProcedure<
             throw new ArgumentOutOfRangeException(nameof(maximumAcceptedMoves)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        _selectionPolicy = selectionPolicy;
-        _deltaEvaluator = deltaEvaluator;
-        _moveApplicability = moveApplicability;
-        _maximumAcceptedMoves = maximumAcceptedMoves;
+        _selectionPolicy = selectionPolicy; // Set the selection policy for later work on this path.
+        _deltaEvaluator = deltaEvaluator; // Set the delta evaluator for later work on this path.
+        _moveApplicability = moveApplicability; // Set the move applicability for later work on this path.
+        _maximumAcceptedMoves = maximumAcceptedMoves; // Set the maximum accepted moves for later work on this path.
     } // Complete MoveLocalSearchProcedure construction after its initialization steps.
 
     /// <summary>Applies the configured local improvement to the candidate.</summary>
@@ -92,7 +92,7 @@ public sealed class MoveLocalSearchProcedure<
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                if (_moveApplicability is not null &&
+                if (_moveApplicability is not null && // Require all the stated predicates before taking this branch.
                     !_moveApplicability.IsApplicable(in solution, in move)) // Require this additional condition before taking the guarded path.
                 { // Exclude the current entry from the rest of this iteration.
                     continue; // Leave this entry out of the remaining work for the current pass.
@@ -105,7 +105,7 @@ public sealed class MoveLocalSearchProcedure<
                     in move); // Pass move by read-only reference to EvaluateCandidate.
 
                 long evaluationIndex = // Record the evaluation index for later lookup or update.
-                    context.RegisterExternalProbeEvaluation(candidateFitness);
+                    context.RegisterExternalProbeEvaluation(candidateFitness); // Use the result of RegisterExternalProbeEvaluation as the evaluation index for subsequent work.
 
                 StoppingDecision probeStop = context.EvaluateStopping();
                 if (probeStop.ShouldStop)
@@ -114,34 +114,34 @@ public sealed class MoveLocalSearchProcedure<
                         currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                         acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                         localOptimum: false, // Set the local optimum input explicitly for LocalSearchProcedureResult.
-                        probeStop);
+                        probeStop); // Supply probeStop as input 4 to LocalSearchProcedureResult.
                 } // Keep the termination handling within the positive stop branch.
 
-                if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness))
+                if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness)) // Handle the case rejected by the predicate.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Keep the improvement update within the successful comparison branch.
 
                 if (_selectionPolicy == LocalSearchSelectionPolicy.FirstImprovement) // Apply the case that requires these values to match.
                 { // Keep the work that depends on this condition within the guarded path.
-                    selected = true;
-                    selectedMove = move;
-                    selectedFitness = candidateFitness;
-                    selectedEvaluationIndex = evaluationIndex;
+                    selected = true; // Set the selected for later work on this path.
+                    selectedMove = move; // Set the selected move for later work on this path.
+                    selectedFitness = candidateFitness; // Set the selected fitness for later work on this path.
+                    selectedEvaluationIndex = evaluationIndex; // Set the selected evaluation index for later work on this path.
                     break; // End the current traversal once this branch establishes its outcome.
                 } // Rejoin the enclosing operation after handling this condition.
 
-                if (!selected ||
+                if (!selected || // Take this branch when any of the stated alternatives holds.
                     context.Problem.Sense.IsBetter(candidateFitness, selectedFitness)) // Allow this alternative condition to satisfy the check.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    selected = true;
-                    selectedMove = move;
-                    selectedFitness = candidateFitness;
-                    selectedEvaluationIndex = evaluationIndex;
+                    selected = true; // Set the selected for later work on this path.
+                    selectedMove = move; // Set the selected move for later work on this path.
+                    selectedFitness = candidateFitness; // Set the selected fitness for later work on this path.
+                    selectedEvaluationIndex = evaluationIndex; // Set the selected evaluation index for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
             } // Return to the condition before attempting another pass.
 
-            if (!selected)
+            if (!selected) // Handle the case rejected by the predicate.
             { // Resolve this case immediately instead of running the rest of the operation.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
@@ -150,15 +150,15 @@ public sealed class MoveLocalSearchProcedure<
                     StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
-            _moveOperator.Apply(ref solution, in selectedMove);
+            _moveOperator.Apply(ref solution, in selectedMove); // Apply the prepared operation through Apply at this point.
             currentFitness = selectedFitness; // Update the current fitness for the current search step.
             acceptedMoves++; // Advance the accepted-move count after accounting for the current item.
 
-            if (context.WouldImprove(currentFitness))
+            if (context.WouldImprove(currentFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Keep the work that depends on this condition within the guarded path.
                 TSolution snapshot = solutionCloner.Clone(solution);
                 context.PromoteOwnedExternalProbeSnapshot(
-                    snapshot,
+                    snapshot, // Supply snapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                     currentFitness, // Pass the current fitness to PromoteOwnedExternalProbeSnapshot.
                     selectedEvaluationIndex); // Use the current selected evaluation index for PromoteOwnedExternalProbeSnapshot.
             } // Rejoin the enclosing operation after handling this condition.
@@ -172,7 +172,7 @@ public sealed class MoveLocalSearchProcedure<
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: false, // Set the local optimum input explicitly for LocalSearchProcedureResult.
-                    stepStop);
+                    stepStop); // Supply stepStop as input 4 to LocalSearchProcedureResult.
             } // Keep the termination handling within the positive stop branch.
         } // Return to the condition before attempting another pass.
 
@@ -189,7 +189,7 @@ public sealed class MoveLocalSearchProcedure<
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         in TMove move) // Receive the move through the TMove contract.
     { // Keep the evaluation state and temporary results scoped to this call.
-        if (_deltaEvaluator is not null &&
+        if (_deltaEvaluator is not null && // Require all the stated predicates before taking this branch.
             _deltaEvaluator.TryEvaluateCandidateObjective( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentFitness, // Pass the current fitness to TryEvaluateCandidateObjective.
@@ -200,11 +200,11 @@ public sealed class MoveLocalSearchProcedure<
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         TUndo undo = _moveOperator.CaptureUndo(in solution, in move);
-        _moveOperator.Apply(ref solution, in move);
+        _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
         try
         { // Protect this work with the cleanup that follows.
-            return problem.Evaluate(solution);
+            return problem.Evaluate(solution); // Return the result produced by Evaluate directly to the caller.
         } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.

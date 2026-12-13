@@ -12,13 +12,13 @@ if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether t
         throw "Repository root is required." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $Root =
-        Split-Path <# Separate the requested part of the path for the next file operation. #> `
+    $Root = # Resolve the root for the file operation that follows.
+        Split-Path <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> `
             -Parent `
             $PSScriptRoot
 } # Complete the actions selected by whether the required text is present.
 
-$Root =
+$Root = # Resolve the root for the file operation that follows.
     [System.IO.Path]::GetFullPath(
         $Root)
 
@@ -54,10 +54,10 @@ function Write-Utf8NoBomLf(
 
 function Html([string]$Text) { # Encode data before inserting it into HTML.
     if ($null -eq $Text) { # Choose this path based on whether the optional input is available.
-        return ""
+        return "" # Return the stated value or end the helper on this control path.
     } # Complete the actions selected by whether the optional input is available.
 
-    return [System.Net.WebUtility]::HtmlEncode(
+    return [System.Net.WebUtility]::HtmlEncode( # Return the stated value or end the helper on this control path.
         [string]$Text)
 } # Keep the HTML encoding local to this helper.
 
@@ -66,17 +66,17 @@ function Shorten(
     [int]$Maximum = 180) {
 
     if ([string]::IsNullOrWhiteSpace($Text)) { # Choose this path based on whether the required text is present.
-        return ""
+        return "" # Return the stated value or end the helper on this control path.
     } # Complete the actions selected by whether the required text is present.
 
     $value =
         ([string]$Text).Trim()
 
     if ($value.Length -le $Maximum) { # Apply this part of the workflow only when its input or state condition holds.
-        return $value
+        return $value # Return the stated value or end the helper on this control path.
     } # Return to the common path after the condition-dependent work.
 
-    return (
+    return ( # Return the stated value or end the helper on this control path.
         $value.Substring(
             0,
             $Maximum - 3
@@ -107,14 +107,14 @@ function Algorithm-Url([object]$Algorithm) { # Keep the work and temporary value
         [System.IO.Path]::GetFileNameWithoutExtension(
             $page)
 
-    return (
+    return ( # Return the stated value or end the helper on this control path.
         "https://lemoine-or.github.io/MetaheuristicsPlatform/algorithms/" +
         $slug +
         ".html")
 } # Return control to the caller after Algorithm-Url completes.
 
 function Family-Url([string]$FamilyId) { # Keep the work and temporary values for Family-Url local to this helper.
-    return (
+    return ( # Return the stated value or end the helper on this control path.
         "docs/pages/families/" +
         $FamilyId +
         ".md")
@@ -124,7 +124,7 @@ function Add-Line(
     [System.Text.StringBuilder]$Builder,
     [string]$Text = "") {
 
-    $safeText =
+    $safeText = # Retain the safe text for rendering or validation.
         [regex]::Replace(
             [string]$Text,
             '[ \t]+$',
@@ -193,7 +193,7 @@ function New-AlgorithmCard([object]$Algorithm) { # Keep the work and temporary v
                 Shorten `
                     -Text ([string]$Algorithm.applicability) `
                     -Maximum 190
-            )
+            ) # Finish assembling the assigned value before the subsequent operations use it.
 
     $doi =
         [string]$Algorithm.doi
@@ -206,7 +206,7 @@ function New-AlgorithmCard([object]$Algorithm) { # Keep the work and temporary v
         Html `
             -Text ([string]$Algorithm.factoryMode)
 
-    return (
+    return ( # Return the stated value or end the helper on this control path.
         '<td width="50%" valign="top" data-stable-id="' +
         $id +
         '">' +
@@ -315,16 +315,16 @@ function Add-CompactLinks(
 } # Return control to the caller after Add-CompactLinks completes.
 
 function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the work and temporary values for Get-HistoricalReadmeRequirements local to this helper.
-    $docsRoot =
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+    $docsRoot = # Resolve the docs root for the file operation that follows.
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
             $RepositoryRoot `
             "docs"
 
     $testScripts =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
-                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
+            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
+                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
                 -File | # Consider only regular files in this enumeration.
             Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
         ) # Finish collecting the inputs for the next operation.
@@ -335,7 +335,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
     $requirements = @()
 
-    foreach ($testScript in $testScripts) {
+    foreach ($testScript in $testScripts) { # Handle each entry in the supplied collection before moving to the next one.
         $tokens = $null
         $parseErrors = $null
 
@@ -368,21 +368,21 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     {
                         param($node)
 
-                        return (
+                        return ( # Return the stated value or end the helper on this control path.
                             $node -is
                             [System.Management.Automation.Language.CommandAst])
                     },
                     $true)
             ) # Finish collecting the inputs for the next operation.
 
-        foreach ($command in $commands) {
+        foreach ($command in $commands) { # Handle each entry in the supplied collection before moving to the next one.
             $stringNodes =
                 @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                     $command.FindAll(
                         {
                             param($node)
 
-                            return (
+                            return ( # Return the stated value or end the helper on this control path.
                                 $node -is
                                 [System.Management.Automation.Language.StringConstantExpressionAst] -or
                                 $node -is
@@ -415,7 +415,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
             $readmeOffset =
                 [int]$readmeNode.Extent.StartOffset
 
-            foreach ($stringNode in $stringNodes) {
+            foreach ($stringNode in $stringNodes) { # Handle each entry in the supplied collection before moving to the next one.
                 if ([int]$stringNode.Extent.StartOffset -le
                     $readmeOffset) {
 
@@ -433,8 +433,8 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
                 $requirements +=
                     $value
-            }
-        }
+            } # Finish the per-entry work before advancing the enumeration.
+        } # Finish the per-entry work before advancing the enumeration.
 
         # Secondary compatibility form retained deliberately. It was the v4
         # assumption and may still be useful if a validator later stores
@@ -445,15 +445,15 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     {
                         param($node)
 
-                        return (
+                        return ( # Return the stated value or end the helper on this control path.
                             $node -is
                             [System.Management.Automation.Language.HashtableAst])
                     },
                     $true)
             ) # Finish collecting the inputs for the next operation.
 
-        foreach ($hashtable in $hashtables) {
-            foreach ($pair in $hashtable.KeyValuePairs) {
+        foreach ($hashtable in $hashtables) { # Handle each entry in the supplied collection before moving to the next one.
+            foreach ($pair in $hashtable.KeyValuePairs) { # Handle each entry in the supplied collection before moving to the next one.
                 $keyAst =
                     $pair.Item1
 
@@ -486,7 +486,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                             {
                                 param($node)
 
-                                return (
+                                return ( # Return the stated value or end the helper on this control path.
                                     $node -is
                                     [System.Management.Automation.Language.StringConstantExpressionAst] -or
                                     $node -is
@@ -498,7 +498,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                         }
                     ) # Finish collecting the inputs for the next operation.
 
-                foreach ($stringNode in $stringNodes) {
+                foreach ($stringNode in $stringNodes) { # Handle each entry in the supplied collection before moving to the next one.
                     $value =
                         [string]$stringNode.Value
 
@@ -510,10 +510,10 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
                     $requirements +=
                         $value
-                }
-            }
-        }
-    }
+                } # Finish the per-entry work before advancing the enumeration.
+            } # Finish the per-entry work before advancing the enumeration.
+        } # Finish the per-entry work before advancing the enumeration.
+    } # Finish the per-entry work before advancing the enumeration.
 
     $requirements |
         Sort-Object -Unique # Make the result order deterministic for display or downstream comparison.
@@ -536,7 +536,7 @@ function New-ScientificComponentCard([object]$Component) { # Keep the work and t
         Html `
             -Text ([string]$Component.Code)
 
-    return (
+    return ( # Return the stated value or end the helper on this control path.
         '<a href="' +
         $url +
         '"><strong>' +
@@ -551,7 +551,7 @@ function New-ScientificComponentCard([object]$Component) { # Keep the work and t
 } # Return control to the caller after New-ScientificComponentCard completes.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
@@ -613,7 +613,7 @@ foreach ($family in $families) { # Process the current scientific family before 
         $family
 } # Complete the work for the current scientific family before moving to the next item.
 
-foreach ($familyId in $familyOrder) {
+foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not $familyById.ContainsKey(
             $familyId)) {
 
@@ -621,7 +621,7 @@ foreach ($familyId in $familyOrder) {
             "README generator: required family '{0}' is missing." -f
             $familyId)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $algorithmById =
     @{}
@@ -654,7 +654,7 @@ $familyCounts =
 $totalByFamily =
     0
 
-foreach ($familyId in $familyOrder) {
+foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collection before moving to the next one.
     $count = # Keep the count for the later report or validation condition.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $algorithms |
@@ -669,7 +669,7 @@ foreach ($familyId in $familyOrder) {
 
     $totalByFamily +=
         [int]$count
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 if ($totalByFamily -ne
     @($algorithms).Length) {
@@ -785,7 +785,7 @@ $knownThresholdRequirements =
         "components/threshold-accepting-schedules.html"
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
+foreach ($knownThresholdRequirement in $knownThresholdRequirements) { # Handle each entry in the supplied collection before moving to the next one.
     $knownThresholdMatches =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $historicalReadmeRequirements |
@@ -802,7 +802,7 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
             "README generator: CommandAst compatibility extractor did not recover the known Threshold Accepting requirement '{0}'." -f
             $knownThresholdRequirement)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $scientificComponents =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -966,7 +966,7 @@ Add-TwoColumnTextRow `
         ' native multi-objective entries, ' +
         @($manyObjective).Length +
         ' explicitly many-objective entries, constrained and multimodal search.</sub>'
-    )
+    ) # Finish providing the inputs to this command.
 
 Add-TwoColumnTextRow `
     -Builder $builder `
@@ -979,7 +979,7 @@ Add-TwoColumnTextRow `
     ) `
     -Right (
         '<strong>Reference-grade reproducibility</strong><br><sub>Stable v1 API, deterministic seed ownership, provenance records, versioned releases, canonical hashes and validated scientific documentation.</sub>'
-    )
+    ) # Finish providing the inputs to this command.
 
 Add-Line $builder '</table>'
 Add-Line $builder # Separate generated documentation sections with an empty line.
@@ -1009,7 +1009,7 @@ Add-TwoColumnTextRow `
         '<strong>Multi-objective and Pareto optimization</strong><br><sub>' +
         @($multiobjective).Length +
         ' catalog entries including NSGA-II, PAES, PESA-II, IBEA, MOEA/D, MOPSO, SMPSO, SPEA/SPEA2 and MO-CMA-ES.</sub>'
-    )
+    ) # Finish providing the inputs to this command.
 
 Add-TwoColumnTextRow `
     -Builder $builder `
@@ -1020,7 +1020,7 @@ Add-TwoColumnTextRow `
         '<strong>Constraint handling</strong><br><sub>' +
         @($constrained).Length +
         ' dedicated constrained-optimization identities: feasibility rules, stochastic ranking, dominance, penalties, epsilon constraints, repair/mapping and ensembles.</sub>'
-    )
+    ) # Finish providing the inputs to this command.
 
 Add-TwoColumnTextRow `
     -Builder $builder `
@@ -1033,7 +1033,7 @@ Add-TwoColumnTextRow `
         '<strong>Hyper-heuristics and algorithm selection</strong><br><sub>' +
         @($hyperHeuristics).Length +
         ' methods for cross-domain heuristic selection, adaptive operator selection, bandits, choice functions, reinforcement learning and adaptive acceptance.</sub>'
-    )
+    ) # Finish providing the inputs to this command.
 
 Add-TwoColumnTextRow `
     -Builder $builder `
@@ -1044,7 +1044,7 @@ Add-TwoColumnTextRow `
     ) `
     -Right (
         '<strong>Generic and composable search</strong><br><sub>Neighborhoods, move/undo contracts, local-search procedures, destroy/repair operators, construction engines, decoders and exact-repair backends are reusable across domains.</sub>'
-    )
+    ) # Finish providing the inputs to this command.
 
 Add-Line $builder '</table>'
 Add-Line $builder # Separate generated documentation sections with an empty line.
@@ -1255,7 +1255,7 @@ Add-Line $builder (
 Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<!-- PROFESSIONAL-ALGORITHM-CATALOG-BEGIN -->'
 
-foreach ($familyId in $familyOrder) {
+foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collection before moving to the next one.
     $family =
         $familyById[$familyId]
 
@@ -1275,14 +1275,14 @@ foreach ($familyId in $familyOrder) {
         " (" +
         @($familyAlgorithms).Length +
         ")"
-    )
+    ) # Finish providing the inputs to this command.
 
     Add-Line $builder # Separate generated documentation sections with an empty line.
 
     Add-AlgorithmTable `
         -Builder $builder `
         -Algorithms $familyAlgorithms
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 Add-Line $builder '<!-- PROFESSIONAL-ALGORITHM-CATALOG-END -->'
 Add-Line $builder # Separate generated documentation sections with an empty line.
@@ -1328,12 +1328,12 @@ for ($index = 0;
 Add-Line $builder '</table>'
 Add-Line $builder '<!-- SCIENTIFIC-COMPONENT-CATALOG-END -->'
 
-$preCompatibilityContent =
+$preCompatibilityContent = # Retain the pre compatibility content for rendering or validation.
     $builder.ToString()
 
 $missingHistoricalRequirements = @()
 
-foreach ($requirement in $historicalReadmeRequirements) {
+foreach ($requirement in $historicalReadmeRequirements) { # Handle each entry in the supplied collection before moving to the next one.
     if ($preCompatibilityContent.IndexOf(
             [string]$requirement,
             [System.StringComparison]::Ordinal) -lt 0) {
@@ -1341,7 +1341,7 @@ foreach ($requirement in $historicalReadmeRequirements) {
         $missingHistoricalRequirements +=
             [string]$requirement
     } # Return to the common path after the condition-dependent work.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $compatibilityBuilder =
     New-Object System.Text.StringBuilder
@@ -1370,7 +1370,7 @@ if (@($missingHistoricalRequirements).Length -ne 0) { # Apply this part of the w
         Add-Line $compatibilityBuilder (
             "- " +
             [string]$requirement)
-    }
+    } # Finish the per-entry work before advancing the enumeration.
 
     Add-Line $compatibilityBuilder
     Add-Line $compatibilityBuilder '</details>'
@@ -1379,7 +1379,7 @@ if (@($missingHistoricalRequirements).Length -ne 0) { # Apply this part of the w
 $compatibilityToken =
     "<!-- HISTORICAL-README-COMPATIBILITY-PLACEHOLDER -->"
 
-$compatibilityText =
+$compatibilityText = # Retain the compatibility text for rendering or validation.
     $compatibilityBuilder.ToString()
 
 $content = # Keep the current input text available for the checks or transformations below.
@@ -1434,7 +1434,7 @@ foreach ($qualityCell in [regex]::Matches(
     if (-not $qualityCell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
         throw "README generator quality preflight: every algorithm-section table cell must contain a clickable link." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 $qualityComponentSection =
     [regex]::Match(
@@ -1452,7 +1452,7 @@ foreach ($qualityCell in [regex]::Matches(
     if (-not $qualityCell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
         throw "README generator quality preflight: every scientific-component table cell must contain a clickable link." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 if ([regex]::IsMatch(
         $content,
@@ -1488,7 +1488,7 @@ foreach ($qualityLinkedTitle in @(
             "README generator quality preflight: required clickable title is missing: '{0}'." -f
             $qualityLinkedTitle)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 foreach ($qualityMarker in @(
     ("{0} public algorithms" -f @($algorithms).Length),
@@ -1505,9 +1505,9 @@ foreach ($qualityMarker in @(
             "README generator quality preflight: required quality marker is missing: '{0}'." -f
             $qualityMarker)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
-foreach ($qualityAlgorithm in $algorithms) {
+foreach ($qualityAlgorithm in $algorithms) { # Handle each entry in the supplied collection before moving to the next one.
     $qualityId =
         [string]$qualityAlgorithm.id
 
@@ -1528,20 +1528,20 @@ foreach ($qualityAlgorithm in $algorithms) {
             "README generator quality preflight: stable ID '{0}' is not contained in a clickable algorithm card." -f
             $qualityId)
     } # Continue only if this validation guard passes.
-}
+} # Finish the per-entry work before advancing the enumeration.
 
 Write-Host ( # Emit the operation status to the runner log.
     "README GENERATOR QUALITY PREFLIGHT GREEN: exact historical structure, 155 clickable algorithm identities, five mandatory clickable titles, dynamic counts, zero trailing whitespace and final Scientific components section are all satisfied.") -ForegroundColor Green
 
 $readmePath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "README.md"
 
 if ($Check) { # Apply this part of the workflow only when its input or state condition holds.
     if (-not (
-        Test-Path <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> `
-            -LiteralPath $readmePath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+        Test-Path <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> `
+            -LiteralPath $readmePath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
             -PathType Leaf
     )) {
         throw "README generator check: README.md is missing." # Report the missing path as a validation failure.
@@ -1582,11 +1582,11 @@ if ($Check) { # Apply this part of the workflow only when its input or state con
     Write-Host ( # Emit the operation status to the runner log.
         "PROFESSIONAL README GENERATOR CHECK GREEN: deterministic README matches the canonical 155-algorithm / 8-family catalog and preserves all CommandAst/HashtableAst-extracted historical README contracts.") -ForegroundColor Green
 
-    return
+    return # Return the stated value or end the helper on this control path.
 } # Return to the common path after the condition-dependent work.
 
 Write-Utf8NoBomLf `
-    -Path $readmePath <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+    -Path $readmePath <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
     -Text $content
 
 Write-Host ( # Emit the operation status to the runner log.

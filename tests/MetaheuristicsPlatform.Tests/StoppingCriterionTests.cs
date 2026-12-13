@@ -32,8 +32,8 @@ public sealed class StoppingCriterionTests // Group the scenarios that exercise 
     public void Any_StopsWhenOneChildStops()
     { // Set up the input and exercise the contract under test.
         var criterion = new AnyStoppingCriterion(
-            new MaxIterationsStoppingCriterion(100),
-            new MaxEvaluationsStoppingCriterion(10));
+            new MaxIterationsStoppingCriterion(100), // Construct the value consumed as input 1 to AnyStoppingCriterion.
+            new MaxEvaluationsStoppingCriterion(10)); // Construct the value consumed as input 2 to AnyStoppingCriterion.
 
         var state = new OptimizationState(2, 10, TimeSpan.Zero, true, 1.0, 1, 5, 2);
 
