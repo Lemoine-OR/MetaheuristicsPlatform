@@ -1,27 +1,28 @@
-$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+$ErrorActionPreference = 'Stop' # Fail installation as soon as a prerequisite fails.
+$version = '1.18.0' # Use the renderer version validated against this repository's Doxyfile.
+$expectedHash = 'e84f54cfd49ef06b0b16536056dbec0c496323de28abcce53a4269463de35eaf' # Verify the official Windows x64 release asset.
+$archiveName = "doxygen-$version.windows.x64.bin.zip" # Select the portable package for the Windows x64 runner.
+$releaseUrl = "https://github.com/doxygen/doxygen/releases/download/Release_$($version.Replace('.', '_'))/$archiveName" # Resolve the official asset for the pinned release.
+$tempDirectory = $env:RUNNER_TEMP ?? [IO.Path]::GetTempPath() # Use runner storage in CI and the system temporary directory locally.
+$archivePath = Join-Path $tempDirectory $archiveName # Stage the archive outside the checkout.
+$installPath = Join-Path $tempDirectory "MetaheuristicsPlatform-Doxygen-$version" # Isolate this version from any renderer already installed on the runner.
 
-if (Get-Command doxygen -ErrorAction SilentlyContinue) { # Apply this part of the workflow only when its input or state condition holds.
-    & doxygen --version # Verify the selected executable and report its version.
-    exit 0 # Report success when the required Doxygen executable is available.
-} # Return to the common path after the condition-dependent work.
+Invoke-WebRequest -Uri $releaseUrl -OutFile $archivePath # Download the exact archive checked below.
+$actualHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash # Hash the downloaded bytes before extracting them.
+if ($actualHash -ne $expectedHash) { # Reject any archive that differs from the verified release asset.
+    throw "Doxygen $version archive SHA-256 verification failed." # Prevent execution of files from a mismatched archive.
+} # Only a verified archive reaches extraction.
 
-if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { # Check the stated validation precondition.
-    throw "Doxygen is missing and Chocolatey is unavailable." # Stop before proceeding with invalid or incomplete inputs.
-} # Continue only if this validation guard passes.
+Expand-Archive -LiteralPath $archivePath -DestinationPath $installPath -Force # Install the verified portable executable.
+$binary = Join-Path $installPath 'doxygen.exe' # Use the executable at the root of the release archive.
+$reportedVersion = & $binary --version # Confirm the renderer starts and reports the expected version.
+if ($LASTEXITCODE -ne 0 -or $reportedVersion -notmatch "^$([regex]::Escape($version))(?:\s|$)") { # Treat a failed launch or mismatched release as an installation error.
+    throw "Doxygen $version validation failed: $reportedVersion" # Include the observed version in the runner output.
+} # Only the verified renderer is added to PATH.
 
-choco install doxygen.install -y --no-progress # Invoke choco with the inputs selected on this path.
+$env:PATH = "$installPath$([IO.Path]::PathSeparator)$env:PATH" # Give the pinned renderer precedence within the current PowerShell process.
+if ($env:GITHUB_PATH) { # Register PATH with GitHub Actions when the installer runs in CI.
+    Add-Content -LiteralPath $env:GITHUB_PATH -Value $installPath -Encoding utf8 # Make the renderer available to subsequent workflow steps.
+} # Local calls use the process PATH directly.
 
-if (-not (Get-Command doxygen -ErrorAction SilentlyContinue)) { # Apply this part of the workflow only when its input or state condition holds.
-    $possible = # Set the possible for the operations that follow.
-        Get-ChildItem "C:\ProgramData\chocolatey\lib" -Recurse -File -Filter "doxygen.exe" -ErrorAction SilentlyContinue | # Collect the matching file-system entries before applying downstream filters.
-        Select-Object -First 1 # Select the properties or entries needed by the next operation.
-
-    if ($null -eq $possible) { # Check the stated validation precondition.
-        throw "Doxygen installation completed but doxygen.exe could not be found." # Stop before proceeding with invalid or incomplete inputs.
-    } # Continue only if this validation guard passes.
-
-    $env:PATH = # Assign the result computed on the next line to the destination above.
-        "$($possible.Directory.FullName);$env:PATH" # Supply the text value, expanding the interpolated fields as required.
-} # Return to the common path after the condition-dependent work.
-
-& doxygen --version # Verify the selected executable and report its version.
+Write-Host "Doxygen $reportedVersion" # Record the version selected for documentation generation.

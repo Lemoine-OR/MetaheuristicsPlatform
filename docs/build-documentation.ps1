@@ -406,7 +406,11 @@ else { # Use the fallback path when none of the preceding conditions holds.
             } # Complete the work in this scope before continuing the enclosing operation.
         ) # Finish collecting the inputs for the next operation.
 
-    if ($doxygenExitCode -ne 0) { # Check the stated validation precondition.
+    if ($doxygenExitCode -ne 0) { # Report the renderer's fatal diagnostics before stopping the build.
+        $warningsLog = Join-Path $Root 'docs/doxygen-warnings.log' # Locate the warning output redirected by the Doxyfile.
+        if (Test-Path -LiteralPath $warningsLog) { # The renderer may exit before creating its warning file.
+            Get-Content -LiteralPath $warningsLog | Out-Host # Preserve the specific warnings in CI logs.
+        } # The standard output log is available regardless of the warning file.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Doxygen build failed with exit code {0}. See {1}" -f # Fill the placeholders using the values supplied on the following lines.
             $doxygenExitCode, # Provide this entry in the order expected by the consumer.
