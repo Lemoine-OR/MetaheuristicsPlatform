@@ -34,21 +34,21 @@ internal sealed class AntSystemConstructionEngine<
 
     public AntColonyConstructionResult<TSolution, TPheromoneKey> Construct(
         IOptimizationProblem<TSolution> problem,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         AntSystemPheromoneMemory<TPheromoneKey> pheromones,
         double alpha,
         double beta,
         int maximumConstructionSteps,
-        CancellationToken cancellationToken,
+        CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
         double exploitationProbability = 0.0,
         Action<TPheromoneKey>? selectedKeyUpdate = null)
     {
         if (!double.IsFinite(exploitationProbability) ||
             exploitationProbability < 0.0 ||
             exploitationProbability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(exploitationProbability));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         TSolution solution =
             _model.CreateInitialSolution(problem, random);
@@ -64,10 +64,10 @@ internal sealed class AntSystemConstructionEngine<
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (steps >= maximumConstructionSteps)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Ant construction exceeded MaximumConstructionSteps before producing a complete solution.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             TEnumerator enumerator =
                 _model.GetCandidateEnumerator(in solution, problem);
@@ -90,10 +90,10 @@ internal sealed class AntSystemConstructionEngine<
                     pheromones.Get(key);
 
                 if (!double.IsFinite(tau) || tau <= 0.0)
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Ant Colony Optimization requires finite strictly-positive pheromone values.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 double logWeight =
                     alpha == 0.0
@@ -109,10 +109,10 @@ internal sealed class AntSystemConstructionEngine<
                             problem);
 
                     if (!double.IsFinite(eta) || eta <= 0.0)
-                    {
+                    { // Reject values that fail the numeric validity check before further arithmetic.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "Ant Colony Optimization requires finite strictly-positive heuristic information when Beta is positive.");
-                    }
+                    } // Keep the validation failure inside the guard condition.
 
                     logWeight +=
                         beta * Math.Log(eta);
@@ -125,10 +125,10 @@ internal sealed class AntSystemConstructionEngine<
             } // Return to the condition before attempting another pass.
 
             if (components.Count == 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Ant construction reached an incomplete solution with no feasible candidate.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             int selectedIndex;
 
@@ -157,10 +157,10 @@ internal sealed class AntSystemConstructionEngine<
                     double u = random.NextDouble();
 
                     if (!double.IsFinite(u) || u < 0.0 || u >= 1.0)
-                    {
+                    { // Reject values that fail the numeric validity check before further arithmetic.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "The random source returned a value outside [0,1).");
-                    }
+                    } // Keep the validation failure inside the guard condition.
 
                     u = Math.Max(double.Epsilon, u);
 

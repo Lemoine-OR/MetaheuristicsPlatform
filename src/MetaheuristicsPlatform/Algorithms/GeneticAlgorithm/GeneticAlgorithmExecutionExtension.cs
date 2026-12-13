@@ -21,7 +21,7 @@ internal interface IGeneticAlgorithmExecutionExtension<TSolution>
         in GeneticAlgorithmState state,
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 
     /// <summary>Receives the final global-improvement outcome of a completed generation.</summary>
     void CompleteGeneration(bool improvedGlobalBest); // Receives the final global-improvement outcome of a completed generation.

@@ -69,7 +69,7 @@ public sealed class AntSystemTests
             optimizer.Optimize(
                 new TargetProblem(),
                 new AntSystemParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     AntCount = 4,
                     MaximumIterations = 3,
                     Alpha = 1.0,
@@ -97,7 +97,7 @@ public sealed class AntSystemTests
             optimizer.Optimize(
                 new TargetProblem(),
                 new AntSystemParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     AntCount = 10,
                     MaximumIterations = 10
                 },
@@ -122,7 +122,7 @@ public sealed class AntSystemTests
 
         AntSystemParameters parameters =
             new()
-            {
+            { // Supply the configuration values before the constructed object is used.
                 AntCount = 8,
                 MaximumIterations = 5,
                 Alpha = 1.0,
@@ -187,7 +187,7 @@ public sealed class AntSystemTests
             () => optimizer.Optimize(
                 new TargetProblem(),
                 new AntSystemParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     AntCount = 1,
                     MaximumIterations = 1
                 },
@@ -209,7 +209,7 @@ public sealed class AntSystemTests
             () => optimizer.Optimize(
                 new TargetProblem(),
                 new AntSystemParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     AntCount = 1,
                     MaximumIterations = 1,
                     Beta = 1.0
@@ -232,7 +232,7 @@ public sealed class AntSystemTests
             replace: true);
 
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> created =
-            MetaheuristicFactory.Create<
+            MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>>(
                 MetaheuristicAlgorithmIds.AntSystem);
 
@@ -247,7 +247,7 @@ public sealed class AntSystemTests
 
     private sealed class TargetProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for TargetProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
             Math.Abs(10 - solution) + 1.0;
@@ -255,7 +255,7 @@ public sealed class AntSystemTests
 
     private sealed class MaximizeProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MaximizeProblem together.
-        public OptimizationSense Sense => OptimizationSense.Maximize;
+        public OptimizationSense Sense => OptimizationSense.Maximize; // Define the fixture objective so larger values are preferred.
 
         public double Evaluate(int solution) => solution;
     } // End the fixture scope for MaximizeProblem.
@@ -295,7 +295,7 @@ public sealed class AntSystemTests
     { // Keep scenario setup and checks for SumToTargetConstructionModel together.
         public int CreateInitialSolution(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => 0;
+            IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
             in int solution,
@@ -331,7 +331,7 @@ public sealed class AntSystemTests
     { // Keep scenario setup and checks for ZeroHeuristicModel together.
         public int CreateInitialSolution(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => 0;
+            IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
             in int solution,
@@ -367,7 +367,7 @@ public sealed class AntSystemTests
     { // Keep scenario setup and checks for EmptyModel together.
         public int CreateInitialSolution(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => 0;
+            IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
             in int solution,
@@ -405,7 +405,7 @@ public sealed class AntSystemTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for AntSystemTests.

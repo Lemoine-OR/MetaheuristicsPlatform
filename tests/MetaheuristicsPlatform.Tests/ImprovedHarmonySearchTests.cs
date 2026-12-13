@@ -36,7 +36,7 @@ public sealed class ImprovedHarmonySearchTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new ImprovedHarmonySearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumImprovisations = 100,
                 MinimumPitchAdjustmentRate = 0.01,
                 MaximumPitchAdjustmentRate = 0.99,
@@ -77,11 +77,11 @@ public sealed class ImprovedHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new ImprovedHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4,
                     MaximumImprovisations = 1,
                     HarmonyMemoryConsiderationRate = 1.0,
@@ -112,11 +112,11 @@ public sealed class ImprovedHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2),
                 new ImprovedHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5,
                     MaximumImprovisations = 10
                 },
@@ -142,12 +142,12 @@ public sealed class ImprovedHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationUsesObjectiveSenseSymmetrically()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Maximize),
                 new ImprovedHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3,
                     MaximumImprovisations = 4,
                     HarmonyMemoryConsiderationRate = 0.0
@@ -195,7 +195,7 @@ public sealed class ImprovedHarmonySearchTests
         Assert.Throws<ArgumentException>(
             () =>
                 new ImprovedHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MinimumPitchAdjustmentRate = 0.9,
                     MaximumPitchAdjustmentRate = 0.1
                 }.Validate());
@@ -203,14 +203,14 @@ public sealed class ImprovedHarmonySearchTests
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new ImprovedHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MinimumPitchAdjustmentBandwidth = 0.0
                 }.Validate());
 
         Assert.Throws<ArgumentException>(
             () =>
                 new ImprovedHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MinimumPitchAdjustmentBandwidth = 2.0,
                     MaximumPitchAdjustmentBandwidth = 1.0
                 }.Validate());
@@ -220,17 +220,17 @@ public sealed class ImprovedHarmonySearchTests
     public void FactoryCreatesImprovedHarmonySearchAndCanonicalHsRemainsDistinct()
     { // Set up the input and exercise the contract under test.
         ImprovedHarmonySearchOptimizer improved =
-            MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ImprovedHarmonySearch);
 
         HarmonySearchOptimizer canonical =
-            MetaheuristicFactory.Create<HarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.HarmonySearch);
 
-        Assert.NotNull(
+        Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             improved);
 
-        Assert.NotNull(
+        Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             canonical);
 
         Assert.NotEqual(
@@ -242,7 +242,7 @@ public sealed class ImprovedHarmonySearchTests
         new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new ImprovedHarmonySearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 8,
                 MaximumImprovisations = 20,
                 HarmonyMemoryConsiderationRate = 0.9,
@@ -260,7 +260,7 @@ public sealed class ImprovedHarmonySearchTests
     private static ContinuousOptimizationProblem
         CreateLinearProblem(OptimizationSense sense) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1,
                 -10.0,
                 10.0),
@@ -270,7 +270,7 @@ public sealed class ImprovedHarmonySearchTests
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -289,7 +289,7 @@ public sealed class ImprovedHarmonySearchTests
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -300,7 +300,7 @@ public sealed class ImprovedHarmonySearchTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
                 Name);
     } // End the fixture scope for NeverStoppingCriterion.

@@ -23,7 +23,7 @@ public sealed class LShadeSuccessHistoryTests
                 0.5, // Supply the expected value from the fixture's contract.
                 memory.GetCrossoverProbability(i)); // Read the observed result to compare against the expectation.
 
-            Assert.False(
+            Assert.False( // Require the scenario's rejection or negative predicate to hold.
                 memory.IsCrossoverTerminal(i));
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
@@ -88,7 +88,7 @@ public sealed class LShadeSuccessHistoryTests
             1,
             in second);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 2,
@@ -97,7 +97,7 @@ public sealed class LShadeSuccessHistoryTests
 
         DeSelectionFeedback[] feedback =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
                     Accepted: true,
@@ -167,7 +167,7 @@ public sealed class LShadeSuccessHistoryTests
             0,
             in zeroCr);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 1,
@@ -176,7 +176,7 @@ public sealed class LShadeSuccessHistoryTests
 
         DeSelectionFeedback[] feedback =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
                     Accepted: true,

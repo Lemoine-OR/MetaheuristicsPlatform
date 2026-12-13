@@ -10,8 +10,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Ant System validation: missing '$Relative'."
-    }
+        throw "Ant System validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -35,9 +35,9 @@ $requiredFiles = @(
 )
 
 foreach ($relative in $requiredFiles) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) {
-        throw "Ant System validation: missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
+        throw "Ant System validation: missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $optimizer =
@@ -53,9 +53,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "context.EvaluateStopping",
     "MaximumAntSystemIterations"
 )) {
-    if (-not $optimizer.Contains($marker)) {
-        throw "Ant System validation: optimizer is missing '$marker'."
-    }
+    if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Ant System validation: optimizer is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $engine =
@@ -69,9 +69,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "EvaluateHeuristic",
     "MaximumConstructionSteps"
 )) {
-    if (-not $engine.Contains($marker)) {
-        throw "Ant System validation: construction engine is missing '$marker'."
-    }
+    if (-not $engine.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Ant System validation: construction engine is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $memory =
@@ -83,9 +83,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "Math.Pow(_retention, rounds)",
     "double.Epsilon"
 )) {
-    if (-not $memory.Contains($marker)) {
-        throw "Ant System validation: pheromone memory is missing '$marker'."
-    }
+    if (-not $memory.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Ant System validation: pheromone memory is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $deposit =
@@ -97,9 +97,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "OptimizationSense.Minimize",
     "_q / objective"
 )) {
-    if (-not $deposit.Contains($marker)) {
-        throw "Ant System validation: deposit policies are missing '$marker'."
-    }
+    if (-not $deposit.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Ant System validation: deposit policies are missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $tests =
@@ -112,9 +112,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "PositiveInverseDepositRejectsUnsupportedObjectiveScales",
     "StableIdSupportsTypedFactoryRegistration"
 )) {
-    if (-not $tests.Contains($marker)) {
-        throw "Ant System validation: focused test '$marker' is missing."
-    }
+    if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Ant System validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -136,8 +136,8 @@ foreach ($foundationId in @(
 
     if ($foundation.Count -ne 1 -or
         [string]$foundation[0].status -ne "implemented") {
-        throw "Ant System validation: foundation identity '$foundationId' is missing, duplicated or not implemented."
-    }
+        throw "Ant System validation: foundation identity '$foundationId' is missing, duplicated or not implemented." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 foreach ($id in @(
@@ -148,9 +148,9 @@ foreach ($id in @(
     "aco.variant.ant-colony-system",
     "aco.variant.max-min-ant-system"
 )) {
-    if (@($entries | Where-Object { [string]$_.id -eq $id }).Count -ne 1) {
-        throw "Ant System validation: catalog identity '$id' is missing or duplicated."
-    }
+    if (@($entries | Where-Object { [string]$_.id -eq $id }).Count -ne 1) { # Check the number of matching entries before using the result.
+        throw "Ant System validation: catalog identity '$id' is missing or duplicated." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 $page = # Hold the rendered page text for the checks or updates below.
@@ -177,8 +177,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.1016/S0167-739X(00)00043-1"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "Ant System validation: scientific page is missing '$marker'."
-    }
+        throw "Ant System validation: scientific page is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 
@@ -186,8 +186,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 if ([regex]::IsMatch(
         $page,
         '\\\([^\r\n]*?\\\)')) {
-    throw "Ant System validation: scientific page contains legacy inline Doxygen math delimiters."
-}
+    throw "Ant System validation: scientific page contains legacy inline Doxygen math delimiters." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ([regex]::IsMatch(
         $page,
@@ -195,8 +195,8 @@ if ([regex]::IsMatch(
     [regex]::IsMatch(
         $page,
         '(?m)^[ \t]*\\\][ \t]*$')) {
-    throw "Ant System validation: scientific page contains legacy display Doxygen math delimiters."
-}
+    throw "Ant System validation: scientific page contains legacy display Doxygen math delimiters." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host `
     "Ant System validation passed: generic proportional construction + lazy exact evaporation + all-ant reinforcement + stable v0.44 foundation identities." `

@@ -17,13 +17,13 @@ public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (DestructionSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(DestructionSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (MaximumIterations <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        }
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LargeNeighborhoodSearchParameters.

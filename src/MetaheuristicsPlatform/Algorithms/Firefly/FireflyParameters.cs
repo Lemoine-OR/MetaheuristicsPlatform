@@ -27,31 +27,31 @@ public sealed class FireflyParameters : IMetaheuristicParameters
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (PopulationSize < 2)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (MaximumIterations <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        }
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(BaseAttractiveness) ||
             BaseAttractiveness < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(BaseAttractiveness));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(LightAbsorptionCoefficient) ||
             LightAbsorptionCoefficient < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(LightAbsorptionCoefficient));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(RandomizationAmplitude) ||
             RandomizationAmplitude < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(RandomizationAmplitude));
-        }
+        } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up FireflyParameters.

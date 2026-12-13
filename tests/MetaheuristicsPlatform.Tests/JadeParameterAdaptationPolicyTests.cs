@@ -51,7 +51,7 @@ public sealed class JadeParameterAdaptationPolicyTests
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: populationSize,
@@ -71,12 +71,12 @@ public sealed class JadeParameterAdaptationPolicyTests
                 buffers.GetTrial(
                     target);
 
-            Assert.InRange(
+            Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 sampled.DifferentialWeight,
                 double.Epsilon,
                 1.0);
 
-            Assert.InRange(
+            Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 sampled.CrossoverProbability,
                 0.0,
                 1.0);
@@ -118,7 +118,7 @@ public sealed class JadeParameterAdaptationPolicyTests
             1,
             in second);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 2,
@@ -127,7 +127,7 @@ public sealed class JadeParameterAdaptationPolicyTests
 
         DeSelectionFeedback[] feedback =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
                     Accepted: true,
@@ -175,7 +175,7 @@ public sealed class JadeParameterAdaptationPolicyTests
             buffers,
             activePopulationSize: 1);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 1,
@@ -184,7 +184,7 @@ public sealed class JadeParameterAdaptationPolicyTests
 
         DeSelectionFeedback[] feedback =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
                     Accepted: false,

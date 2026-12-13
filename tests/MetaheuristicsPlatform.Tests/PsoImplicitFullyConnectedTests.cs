@@ -14,7 +14,7 @@ public sealed class PsoImplicitFullyConnectedTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void GraphlessSocialContext_RejectsExplicitGraphAccess()
     { // Set up the input and exercise the contract under test.
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext(
                 new double[8],
                 new double[8],
@@ -52,7 +52,7 @@ public sealed class PsoImplicitFullyConnectedTests
     {
         var problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     16,
                     -5.12,
                     5.12),
@@ -77,7 +77,7 @@ public sealed class PsoImplicitFullyConnectedTests
         return new ParticleSwarmOptimizer().Optimize(
             problem, // Supply the objective, search space, and optimization sense for this run.
             new PsoParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 64,
                 Topology =
                     new FullyConnectedTopology(),
@@ -90,16 +90,16 @@ public sealed class PsoImplicitFullyConnectedTests
                         4.10),
                 Execution =
                     new PsoExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode = mode,
                         MaxDegreeOfParallelism = 4,
                         MinimumParallelWork = 0
-                    }
+                    } // Finish setting the selected fields before passing the constructed object onward.
             },
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(15),
-            new OptimizationOptions
-            {
+            new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+            { // Supply the configuration values before the constructed object is used.
                 Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.

@@ -121,10 +121,10 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
         if (!double.IsFinite(probability) ||
             probability < 0.0 ||
             probability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(probability));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Probability = probability;
     } // Complete ProbabilisticMemeticLocalSearchPolicy construction after its initialization steps.
@@ -175,10 +175,10 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
         if (!double.IsFinite(fraction) ||
             fraction <= 0.0 ||
             fraction > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(fraction));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Fraction = fraction;
     } // Complete TopFractionMemeticLocalSearchPolicy construction after its initialization steps.
@@ -237,24 +237,24 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
         if (!double.IsFinite(minimumProbability) ||
             minimumProbability < 0.0 ||
             minimumProbability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(minimumProbability));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(maximumProbability) ||
             maximumProbability < minimumProbability ||
             maximumProbability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(maximumProbability));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (stagnationWindow <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(stagnationWindow));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         MinimumProbability = minimumProbability;
         MaximumProbability = maximumProbability;

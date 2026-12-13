@@ -87,15 +87,15 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "iterated-greedy-ruiz-stutzle-2007",
         Name = "Iterated Greedy - Ruiz-Stützle",
         Acronym = "IG",
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.Constructive,
         Mechanisms = MetaheuristicMechanism.Trajectory | MetaheuristicMechanism.Constructive,
-        SearchSpaces =
-            SearchSpaceKind.Binary | SearchSpaceKind.Integer | SearchSpaceKind.Permutation |
+        SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+            SearchSpaceKind.Binary | SearchSpaceKind.Integer | SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
@@ -161,7 +161,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         TSolution current =
             _initial.Create(
                 problem,
-                context.Random);
+                context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
         double currentObjective =
             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -192,7 +192,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     CreateState(
                         0,
                         currentObjective,
-                        context.State.BestFitness,
+                        context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                         currentObjective,
                         parameters.DestructionSize,
                         acceptedCandidates,
@@ -206,7 +206,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             CreateState(
                 0,
                 currentObjective,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 currentObjective,
                 parameters.DestructionSize,
                 acceptedCandidates,
@@ -214,8 +214,8 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 localSearchInvocations,
                 acceptedLocalSearchMoves);
 
-        StoppingDecision stop =
-            context.EvaluateStopping(state);
+        StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+            context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -241,10 +241,10 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     in sizeContext);
 
             if (destructionSize <= 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The Iterated Greedy destruction-size policy returned a non-positive size.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             TSolution candidate =
                 solutionCloner.Clone(current);
@@ -254,7 +254,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     ref candidate,
                     destructionSize,
                     problem,
-                    context.Random);
+                    context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             _partialSolutionImprovement?.Improve(
                 ref candidate,
@@ -267,13 +267,13 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 ref candidate,
                 in removed,
                 problem,
-                context.Random);
+                context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
                     iteration - 1,
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     double.NaN,
                     destructionSize,
                     acceptedCandidates,
@@ -288,11 +288,11 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
 
             // Audit fix v0.38.0: stopping criteria now receive the objective of the
             // complete reconstructed candidate that has just been evaluated.
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
                     iteration - 1,
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     candidateObjective,
                     destructionSize,
                     acceptedCandidates,
@@ -301,7 +301,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     acceptedLocalSearchMoves);
 
             stop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -330,7 +330,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                         CreateState(
                             iteration - 1,
                             currentObjective,
-                            context.State.BestFitness,
+                            context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                             candidateObjective,
                             destructionSize,
                             acceptedCandidates,
@@ -350,7 +350,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
 
             if (_acceptance.ShouldAccept(
                     in acceptanceContext,
-                    context.Random))
+                    context.Random)) // Use the run-owned random stream instead of drawing from unrelated state.
             {
                 current =
                     candidate;
@@ -378,11 +378,11 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                         1);
             }
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
                     iteration,
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     candidateObjective,
                     destructionSize,
                     acceptedCandidates,
@@ -390,22 +390,22 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     localSearchInvocations,
                     acceptedLocalSearchMoves);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             stop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing iteration.
 
-        state =
+        state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
             CreateState(
                 parameters.MaximumIterations,
                 currentObjective,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 currentObjective,
                 parameters.DestructionSize,
                 acceptedCandidates,

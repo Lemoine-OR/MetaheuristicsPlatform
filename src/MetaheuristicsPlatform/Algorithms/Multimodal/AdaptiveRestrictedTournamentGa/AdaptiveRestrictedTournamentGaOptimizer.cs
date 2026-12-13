@@ -14,7 +14,7 @@ public sealed class AdaptiveRestrictedTournamentGaOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.AdaptiveRestrictedTournamentGa,
             Name = "Adaptive Restricted Tournament Selection Genetic Algorithm",
             Acronym = "ARTS",
@@ -25,9 +25,9 @@ public sealed class AdaptiveRestrictedTournamentGaOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     AdaptiveRestrictedTournamentGaOptimizerReferences.Primary
-                }
+                } // Keep the array entries together as one ordered input.
         };
 
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
@@ -46,10 +46,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             MultimodalToolkit.CreateRandom(options, out ulong seed);
 
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         List<MultimodalCandidate> population =
             MultimodalToolkit.Initialize(
                 problem,
@@ -122,7 +122,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 if (MultimodalToolkit.Better(
                         offspring.Objective,
                         population[competitor].Objective,
-                        problem.Sense))
+                        problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     population[competitor] = offspring;
             } // Finish the current indexed update before advancing childIndex.
         } // Finish the current indexed update before advancing generation.
@@ -130,7 +130,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         return new MultimodalOptimizationResult(
             MultimodalToolkit.ExtractDistinctOptima(
                 population,
-                problem.Sense,
+                problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.NicheRadius,
                 parameters.MaximumOptima),
             evaluations,
@@ -142,7 +142,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         IReadOnlyList<MultimodalCandidate> population,
         ReadOnlySpan<double> offspring,
         int window,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         int best =
             random.NextInt32(population.Count);

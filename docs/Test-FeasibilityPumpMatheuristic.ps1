@@ -9,8 +9,8 @@ $pagePath = # Resolve the documentation page in the configured checkout.
         "docs\pages\algorithms\feasibility-pump-fischetti-glover-lodi-2005.md"
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
-    throw "Matheuristic page missing for feasibility-pump-fischetti-glover-lodi-2005."
-}
+    throw "Matheuristic page missing for feasibility-pump-fischetti-glover-lodi-2005." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -41,10 +41,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "MatheuristicOptimizationResult"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw (
+        throw ( # Report the missing marker so the affected input can be identified.
             "Matheuristic page marker missing for feasibility-pump-fischetti-glover-lodi-2005: {0}" -f
             $marker)
-    }
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host "Matheuristic scientific contract GREEN: feasibility-pump-fischetti-glover-lodi-2005" -ForegroundColor Green

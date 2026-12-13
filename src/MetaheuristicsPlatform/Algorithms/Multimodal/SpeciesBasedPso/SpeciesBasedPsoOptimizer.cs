@@ -14,7 +14,7 @@ public sealed class SpeciesBasedPsoOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SpeciesBasedPso,
             Name = "Species-Based Particle Swarm Optimization",
             Acronym = "SPSO",
@@ -25,9 +25,9 @@ public sealed class SpeciesBasedPsoOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     SpeciesBasedPsoOptimizerReferences.Primary
-                }
+                } // Keep the array entries together as one ordered input.
         };
 
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
@@ -46,12 +46,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
     parameters.Validate(); // Reject inconsistent search settings before using them.
 
-    IRandomSource random =
+    IRandomSource random = // Resolve the random source used by the operations that follow.
         MultimodalToolkit.CreateRandom(
             options,
             out ulong seed);
 
-    int evaluations = 0;
+    int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
     List<MultimodalCandidate> swarm =
         MultimodalToolkit.Initialize(
             problem,
@@ -75,7 +75,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         BuildSpecies(
             swarm,
             parameters.NicheRadius,
-            problem.Sense);
+            problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
         for (int i = 0; i < swarm.Count; i++)
         { // Process the current item selected by the i index.
@@ -99,7 +99,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                      swarm[i].Position[d]);
 
                 swarm[i].Position[d] =
-                    Math.Clamp(
+                    Math.Clamp( // Project the value into the lower and upper limits supplied below.
                         swarm[i].Position[d] +
                         swarm[i].Velocity[d],
                         lower[d],
@@ -115,7 +115,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             if (MultimodalToolkit.Better(
                     swarm[i].Objective,
                     swarm[i].PersonalBestObjective,
-                    problem.Sense))
+                    problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
             {
                 swarm[i].PersonalBestObjective =
                     swarm[i].Objective;
@@ -142,7 +142,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     return new MultimodalOptimizationResult(
         MultimodalToolkit.ExtractDistinctOptima(
             archive,
-            problem.Sense,
+            problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             resultRadius,
             parameters.MaximumOptima),
         evaluations,
@@ -153,11 +153,11 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     private static int[] BuildSpecies(
         IReadOnlyList<MultimodalCandidate> swarm,
         double radius,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int[] leader =
             Enumerable.Repeat(-1, swarm.Count)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         int[] order =
             Enumerable.Range(0, swarm.Count)
@@ -165,7 +165,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     MultimodalToolkit.Key(
                         swarm[index].Objective,
                         sense))
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         List<int> seeds = new();
 

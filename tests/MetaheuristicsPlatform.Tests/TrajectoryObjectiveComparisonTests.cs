@@ -37,7 +37,7 @@ public sealed class TrajectoryObjectiveComparisonTests
         2.0,
         TrajectoryTransitionQuality.Equal)]
     public void ClassificationIsSenseAware(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidate,
         double current,
         TrajectoryTransitionQuality expected)

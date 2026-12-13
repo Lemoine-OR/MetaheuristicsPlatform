@@ -17,7 +17,7 @@ public sealed class StandardPso2007Optimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.StandardParticleSwarm2007,
             Name = "Standard Particle Swarm Optimization 2007",
             Acronym = "SPSO-2007",
@@ -57,7 +57,7 @@ public sealed class StandardPso2007Optimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("SPSO-2007 requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
@@ -86,7 +86,7 @@ public sealed class StandardPso2007Optimizer :
         { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
 
-            for (int d = 0; d < dimension; d++)
+            for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 velocities[particle][d] =
                     (lower[d] - positions[particle][d]) +
@@ -123,9 +123,9 @@ public sealed class StandardPso2007Optimizer :
                         particle,
                         informs,
                         personalBestFitness,
-                        problem.Sense);
+                        problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     velocities[particle][d] =
                         parameters.InertiaWeight * velocities[particle][d] +
@@ -215,7 +215,7 @@ public sealed class StandardPso2007Optimizer :
         int target,
         bool[][] informs,
         ReadOnlySpan<double> personalBestFitness,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int best = target;
         bool found = false;

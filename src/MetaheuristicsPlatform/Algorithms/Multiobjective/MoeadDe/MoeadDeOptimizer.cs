@@ -15,7 +15,7 @@ public sealed class MoeadDeOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.MoeadDe,
             Name = "MOEA/D-DE",
             Acronym = "MOEA/D-DE",
@@ -43,12 +43,12 @@ public sealed class MoeadDeOptimizer :
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom(
                 options,
                 out ulong seed);
 
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int n = parameters.PopulationSize;
         int d = problem.SearchSpace.Dimension;
 
@@ -63,7 +63,7 @@ public sealed class MoeadDeOptimizer :
             CreateWeights(
                 n,
                 problem.ObjectiveCount,
-                random);
+                random); // Continue sampling from the stream supplied by the caller.
 
         int[][] neighborhoods =
             CreateNeighborhoods(
@@ -77,7 +77,7 @@ public sealed class MoeadDeOptimizer :
 
         int[] allIndices =
             Enumerable.Range(0, n)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
@@ -97,18 +97,18 @@ public sealed class MoeadDeOptimizer :
 
                 int first =
                     pool[
-                        random.NextInt32(
+                        random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                             pool.Length)];
 
                 int second =
                     pool[
-                        random.NextInt32(
+                        random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                             pool.Length)];
 
                 while (second == first)
                     second =
                         pool[
-                            random.NextInt32(
+                            random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                                 pool.Length)];
 
                 double[] child =
@@ -196,7 +196,7 @@ public sealed class MoeadDeOptimizer :
     private static double[][] CreateWeights(
         int count,
         int objectives,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateWeights.
         double[][] weights =
             new double[count][];
@@ -213,7 +213,7 @@ public sealed class MoeadDeOptimizer :
 
                 weights[i] =
                     new[]
-                    {
+                    { // List the values in the order expected by the receiving operation.
                         first,
                         1.0 - first
                     };
@@ -247,7 +247,7 @@ public sealed class MoeadDeOptimizer :
                                 weights[index],
                                 weights[other]))
                     .Take(size)
-                    .ToArray();
+                    .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
         } // Finish the current indexed update before advancing i.
 
         return result;

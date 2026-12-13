@@ -14,30 +14,30 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.GeneralMipFeasibilityPump,
             Name = "General-MIP Feasibility Pump",
             Acronym = "GFP",
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-            Families =
+            Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Decomposition,
-            SearchSpaces =
-                SearchSpaceKind.Continuous |
-                SearchSpaceKind.Binary |
-                SearchSpaceKind.Integer |
-                SearchSpaceKind.Combinatorial |
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+                SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     GeneralMipFeasibilityPumpOptimizerReferences.Primary
-                }
+                } // Keep the array entries together as one ordered input.
         };
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
@@ -57,7 +57,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
         ExactRepairToolkit.ValidateDomain(domain);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             ExactRepairToolkit.CreateRandom(options, out ulong seed);
 
         MatheuristicPoint best =
@@ -118,7 +118,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 ExactRepairToolkit.SolveRelaxation(
                     domain,
                     new ExactRepairRequest
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode = MatheuristicSolveMode.DistanceToTarget,
                         TargetValues = target,
                         NodeLimit = parameters.NodeLimit
@@ -145,7 +145,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 ExactRepairToolkit.SolveExact(
                     domain,
                     new ExactRepairRequest
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode = MatheuristicSolveMode.DistanceToTarget,
                         TargetValues = lastTarget,
                         NodeLimit = parameters.NodeLimit
@@ -180,7 +180,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         IExactRepairMatheuristicDomain domain,
         double[] target,
         double fraction,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         int[] integerIndices =
             Enumerable.Range(0, domain.VariableKinds.Count)
@@ -188,7 +188,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     index =>
                         domain.VariableKinds[index] !=
                         MatheuristicVariableKind.Continuous)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         if (integerIndices.Length == 0)
             return;
@@ -204,7 +204,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         { // Process the current item selected by the change index.
             int index =
                 integerIndices[
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         integerIndices.Length)];
 
             if (domain.VariableKinds[index] ==

@@ -45,7 +45,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double ComputeDegradation(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective,
         double candidateObjective)
     {

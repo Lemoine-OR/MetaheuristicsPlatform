@@ -37,11 +37,11 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
         var optimizer = new GeneralVariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 5)
             },
             new ILocalSearchProcedure<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new ConditionalLocalSearch(5, 8),
                 new ConditionalLocalSearch(8, 10)
             });
@@ -49,7 +49,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(10),
             new GeneralVariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 1,
                 MaximumNeighborhoodRestarts = 20
             },
@@ -68,7 +68,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
         var optimizer = new SkewedVariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(
                     static (ref int x) =>
                     {
@@ -84,7 +84,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new ThreePointValleyProblem(),
             new SkewedVariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 1,
                 Alpha = 2.0
             },
@@ -103,7 +103,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
         var optimizer = new SkewedVariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 1)
             },
             new IdentityLocalSearch(),
@@ -112,7 +112,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new ThreePointValleyProblem(),
             new SkewedVariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 1,
                 Alpha = 0.0
             },
@@ -130,7 +130,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
         var optimizer = new SkewedVariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 1)
             },
             new IdentityLocalSearch(),
@@ -140,7 +140,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
             optimizer.Optimize(
                 new ThreePointValleyProblem(),
                 new SkewedVariableNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumCycles = 1,
                     Alpha = 1.0
                 },
@@ -154,25 +154,25 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReducedVariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GeneralVariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GeneralVariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumNeighborhoodRestarts = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new SkewedVariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Alpha = -0.1
             }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -189,7 +189,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
             new GeneralVariableNeighborhoodSearchOptimizer<int>(
                 Initial(0),
                 new ISolutionPerturbation<int>[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     Perturb(static (ref int _) => { })
                 },
                 Array.Empty<ILocalSearchProcedure<int>>()));
@@ -198,7 +198,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
             new SkewedVariableNeighborhoodSearchOptimizer<int>(
                 Initial(0),
                 new ISolutionPerturbation<int>[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     Perturb(static (ref int _) => { })
                 },
                 new IdentityLocalSearch(),
@@ -209,7 +209,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
     public void CatalogContainsAdvancedVariableNeighborhoodStableIds()
     { // Set up the input and exercise the contract under test.
         foreach (string id in new[]
-                 {
+                 { // List the values in the order expected by the receiving operation.
                      "reduced-variable-neighborhood-search",
                      "general-variable-neighborhood-search",
                      "skewed-variable-neighborhood-search-hansen-mladenovic-2001"
@@ -243,14 +243,14 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
         var rvns = new ReducedVariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int _) => { })
             });
 
         var svns = new SkewedVariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int _) => { })
             },
             new IdentityLocalSearch(),
@@ -311,7 +311,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             if (solution != _from)
             {
@@ -350,7 +350,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken) =>
+            CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
             new(
                 currentFitness,
                 acceptedMoves: 0,
@@ -375,7 +375,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
 
         public QuadraticProblem(int target) => _target = target;
 
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
             (solution - _target) * (double)(solution - _target);
@@ -383,7 +383,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
 
     private sealed class ThreePointValleyProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for ThreePointValleyProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
             solution switch

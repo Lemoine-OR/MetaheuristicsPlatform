@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 using MetaheuristicsPlatform.Algorithms.PSO.Execution;
 using MetaheuristicsPlatform.Algorithms.PSO.Social;
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO;
@@ -51,27 +51,27 @@ public sealed class PsoParameters :
     /// Execution controls for homogeneous PSO movement/social kernels.
     /// </summary>
     public PsoExecutionOptions MovementExecution
-    {
+    { // Keep the property's read and write policies with its declaration.
         get => _movementExecution;
         init =>
             _movementExecution =
                 value ??
                 throw new ArgumentNullException(
                     nameof(value));
-    }
+    } // Close the access contract before the next type member.
 
     /// <summary>
     /// Backward-compatible alias for MovementExecution.
     /// </summary>
     public PsoExecutionOptions Execution
-    {
+    { // Keep the property's read and write policies with its declaration.
         get => _movementExecution;
         init =>
             _movementExecution =
                 value ??
                 throw new ArgumentNullException(
                     nameof(value));
-    }
+    } // Close the access contract before the next type member.
 
     /// <summary>
     /// Generic objective/candidate evaluation execution policy.
@@ -89,10 +89,10 @@ public sealed class PsoParameters :
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (SwarmSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(SwarmSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(Topology);
         ArgumentNullException.ThrowIfNull(InfluencePolicy);
@@ -103,19 +103,19 @@ public sealed class PsoParameters :
         if (!double.IsFinite(
                 InitialVelocityRangeFraction) ||
             InitialVelocityRangeFraction < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialVelocityRangeFraction));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (VelocityLimitRangeFraction.HasValue &&
             (!double.IsFinite(
                  VelocityLimitRangeFraction.Value) ||
              VelocityLimitRangeFraction.Value <= 0.0))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(VelocityLimitRangeFraction));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         MovementExecution.Validate();
         EvaluationExecution.Validate();

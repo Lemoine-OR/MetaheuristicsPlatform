@@ -61,7 +61,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new SelfAdaptiveGlobalBestHarmonySearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumImprovisations = 100,
                 MinimumPitchAdjustmentBandwidth = 0.0005,
                 MaximumPitchAdjustmentBandwidthFractionOfRange = 0.1
@@ -100,7 +100,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4,
                     MaximumImprovisations = 20,
                     LearningPeriod = 5
@@ -114,16 +114,16 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
         Assert.NotEmpty(
             callback.CompletedStates);
 
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             callback.CompletedStates,
             state =>
             {
-                Assert.InRange(
+                Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                     state.HarmonyMemoryConsiderationRate,
                     0.9,
                     1.0);
 
-                Assert.InRange(
+                Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                     state.PitchAdjustmentRate,
                     0.0,
                     1.0);
@@ -140,7 +140,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(2),
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3,
                     MaximumImprovisations = 2,
                     LearningPeriod = 2
@@ -184,11 +184,11 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4,
                     MaximumImprovisations = 1,
                     LearningPeriod = 10
@@ -215,11 +215,11 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2),
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5,
                     MaximumImprovisations = 10
                 },
@@ -268,19 +268,19 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
     public void FactoryCreatesFourDistinctHarmonySearchIdentities()
     { // Set up the input and exercise the contract under test.
         HarmonySearchOptimizer canonical =
-            MetaheuristicFactory.Create<HarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.HarmonySearch);
 
         ImprovedHarmonySearchOptimizer improved =
-            MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ImprovedHarmonySearch);
 
         GlobalBestHarmonySearchOptimizer globalBest =
-            MetaheuristicFactory.Create<GlobalBestHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<GlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.GlobalBestHarmonySearch);
 
         SelfAdaptiveGlobalBestHarmonySearchOptimizer selfAdaptive =
-            MetaheuristicFactory.Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch);
 
         string[] ids =
@@ -300,7 +300,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
         new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new SelfAdaptiveGlobalBestHarmonySearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 5,
                 MaximumImprovisations = 20,
                 LearningPeriod = 5
@@ -312,9 +312,9 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem CreateSphere(
-        int dimension) =>
+        int dimension) => // Size the constructed representation for this many coordinates.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -322,9 +322,9 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateConstantProblem(
-        int dimension) =>
+        int dimension) => // Size the constructed representation for this many coordinates.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -343,7 +343,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -354,7 +354,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
                 Name);
     } // End the fixture scope for NeverStoppingCriterion.

@@ -26,11 +26,11 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (weights.Length != informers.Length)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Weight buffer length must equal informer count.",
                 nameof(weights));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (informers.IsEmpty)
         {

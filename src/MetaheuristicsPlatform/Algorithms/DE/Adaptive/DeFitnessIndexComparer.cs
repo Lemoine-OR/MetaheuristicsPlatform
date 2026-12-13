@@ -15,7 +15,7 @@ internal sealed class DeFitnessIndexComparer :
 
     internal DeFitnessIndexComparer(
         DePopulationBuffers population,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of DeFitnessIndexComparer.
         _population =
             population ??

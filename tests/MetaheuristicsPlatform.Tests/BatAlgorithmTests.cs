@@ -25,8 +25,8 @@ public sealed class BAScientificTests
                 reference.Doi ==
                 "10.1007/978-3-642-12538-6_6");
 
-        Assert.NotNull(
-            MetaheuristicFactory.Create<BatAlgorithmOptimizer>(
+        Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
+            MetaheuristicFactory.Create<BatAlgorithmOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.BatAlgorithm));
     } // End the scenario after all assertions have been evaluated.
 
@@ -59,11 +59,11 @@ public sealed class BAScientificTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void OneCompleteIterationHasExactEvaluationAccounting()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BatAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 new BatAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6,
                     MaximumIterations = 1
                 },
@@ -85,11 +85,11 @@ public sealed class BAScientificTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationUsesObjectiveSenseWithoutFailure()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BatAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearMaximizationProblem(4),
                 new BatAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6,
                     MaximumIterations = 1
                 },
@@ -99,7 +99,7 @@ public sealed class BAScientificTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(double.IsFinite(result.BestFitness));
+        Assert.True(double.IsFinite(result.BestFitness)); // Require the run to produce a finite best objective.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -115,7 +115,7 @@ public sealed class BAScientificTests
         new BatAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new BatAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6,
                     MaximumIterations = 2
                 },
@@ -126,9 +126,9 @@ public sealed class BAScientificTests
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(
-        int dimension) =>
+        int dimension) => // Size the constructed representation for this many coordinates.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -136,9 +136,9 @@ public sealed class BAScientificTests
             static x => x[0]);
 
     private static ContinuousOptimizationProblem CreateSphere(
-        int dimension) =>
+        int dimension) => // Size the constructed representation for this many coordinates.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -153,7 +153,7 @@ public sealed class BAScientificTests
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
             sum += x[i] * x[i];
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -164,7 +164,7 @@ public sealed class BAScientificTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for BAScientificTests.

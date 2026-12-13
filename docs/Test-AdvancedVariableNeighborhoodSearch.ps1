@@ -10,8 +10,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "v0.27 advanced VNS validation: missing '$Relative'."
-    }
+        throw "v0.27 advanced VNS validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -25,18 +25,18 @@ function Require-Contains(
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if (-not $text.Contains($marker)) {
-            throw "v0.27 advanced VNS validation: '$Relative' is missing '$marker'."
-        }
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "v0.27 advanced VNS validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
 $versionText = [version]([string]$version.version)
 
-if ($versionText -lt [version]"0.27.0") {
-    throw "v0.27 advanced VNS validation: expected repository version 0.27.0 or later."
-}
+if ($versionText -lt [version]"0.27.0") { # Check the repository version against the guard used by this validator.
+    throw "v0.27 advanced VNS validation: expected repository version 0.27.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -105,18 +105,18 @@ $variantCatalog =
     (Read-Utf8 "docs\advanced-variable-neighborhood-search-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if (@($variantCatalog.executable).Count -ne 3) {
-    throw "v0.27 advanced VNS validation: expected exactly three executable variants."
-}
+if (@($variantCatalog.executable).Count -ne 3) { # Check the number of matching entries before using the result.
+    throw "v0.27 advanced VNS validation: expected exactly three executable variants." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if (@($variantCatalog.reviewedDeferred).Count -ne 1) {
-    throw "v0.27 advanced VNS validation: expected exactly one reviewed/deferred variant."
-}
+if (@($variantCatalog.reviewedDeferred).Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "v0.27 advanced VNS validation: expected exactly one reviewed/deferred variant." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 if ([string]$variantCatalog.reviewedDeferred[0].id -ne
     "variable-neighborhood-decomposition-search") {
-    throw "v0.27 advanced VNS validation: VNDS reviewed entry is missing."
-}
+    throw "v0.27 advanced VNS validation: VNDS reviewed entry is missing." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -131,14 +131,14 @@ foreach ($id in @(
     "general-variable-neighborhood-search",
     "skewed-variable-neighborhood-search-hansen-mladenovic-2001"
 )) {
-    if ($ids -notcontains $id) {
-        throw "v0.27 advanced VNS validation: documentation catalog is missing '$id'."
-    }
+    if ($ids -notcontains $id) { # Check the stated validation precondition.
+        throw "v0.27 advanced VNS validation: documentation catalog is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
-if (@($catalog.algorithms).Count -lt 19) {
-    throw "v0.27 advanced VNS validation: expected at least nineteen public algorithms."
-}
+if (@($catalog.algorithms).Count -lt 19) { # Check the number of matching entries before using the result.
+    throw "v0.27 advanced VNS validation: expected at least nineteen public algorithms." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $readme = Read-Utf8 "README.md"
 
@@ -147,9 +147,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "general-variable-neighborhood-search",
     "skewed-variable-neighborhood-search-hansen-mladenovic-2001"
 )) {
-    if (-not $readme.Contains($marker)) {
-        throw "v0.27 advanced VNS validation: README is missing '$marker'."
-    }
+    if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "v0.27 advanced VNS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host `

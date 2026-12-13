@@ -112,7 +112,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.AdaptiveLargeNeighborhoodSearch,
             Name = "Adaptive Large Neighborhood Search - Ropke-Pisinger",
             Acronym = "ALNS",
@@ -124,11 +124,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 MetaheuristicMechanism.Constructive |
                 MetaheuristicMechanism.MemoryBased |
                 MetaheuristicMechanism.Adaptive,
-            SearchSpaces =
-                SearchSpaceKind.Binary |
-                SearchSpaceKind.Integer |
-                SearchSpaceKind.Permutation |
-                SearchSpaceKind.Combinatorial |
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+                SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -168,7 +168,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
                 problem,
@@ -226,7 +226,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         TSolution current =
             _initial.Create(
                 problem,
-                context.Random);
+                context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
         double currentObjective =
             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -245,7 +245,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 segment: 1,
                 iterationInSegment: 0,
                 currentObjective,
-                bestObjective: context.State.BestFitness,
+                bestObjective: context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 lastCandidateObjective: currentObjective,
                 destroyOperatorId: null,
                 repairOperatorId: null,
@@ -260,16 +260,16 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 rejectedCandidates,
                 segmentWeightUpdates);
 
-        StoppingDecision stop =
+        StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
             context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                 state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
                 stop, // Attach the current termination decision when finalizing the run.
                 state); // Supply the algorithm's state snapshot for this lifecycle operation.
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
@@ -279,7 +279,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 selectionSession.Select(
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     iteration);
 
             int destroyIndex =
@@ -306,7 +306,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                     ref candidate,
                     parameters.DestructionSize,
                     problem,
-                    context.Random);
+                    context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             destroyInvocations++;
 
@@ -314,7 +314,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 ref candidate,
                 in removed,
                 problem,
-                context.Random);
+                context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             repairInvocations++;
 
@@ -328,7 +328,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                  parameters.SegmentLength) +
                 1;
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
                     iterationsCompleted: iteration - 1,
                     segment,
@@ -371,7 +371,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                     candidateObjective,
                     currentObjective);
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 state with
                 {
                     BestObjective = context.State.BestFitness,
@@ -384,11 +384,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop, // Attach the current termination decision when finalizing the run.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the early return scoped to a positive stop decision.
 
             var acceptanceContext =
                 new LargeNeighborhoodAcceptanceContext(
@@ -401,7 +401,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             bool accepted =
                 acceptance.ShouldAccept(
                     in acceptanceContext,
-                    context.Random);
+                    context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             double reward =
                 AdaptiveLargeNeighborhoodAdaptation.DetermineReward(
@@ -437,13 +437,13 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                     in selection,
                     iteration);
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
                     iterationsCompleted: iteration,
                     segment,
                     iterationInSegment,
                     currentObjective,
-                    bestObjective: context.State.BestFitness,
+                    bestObjective: context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     lastCandidateObjective: candidateObjective,
                     destroyOperatorId: destroy.Id,
                     repairOperatorId: repair.Id,
@@ -458,20 +458,20 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                     rejectedCandidates,
                     segmentWeightUpdates);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             stop =
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop, // Attach the current termination decision when finalizing the run.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -489,10 +489,10 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             ids.ToArray();
 
         if (materialized.Length == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Adaptive LNS {poolName} operator pool must be non-empty.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         var seen =
             new HashSet<string>(
@@ -501,16 +501,16 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         foreach (string id in materialized)
         { // Handle the current id from the input sequence.
             if (string.IsNullOrWhiteSpace(id))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"Adaptive LNS {poolName} operator IDs must be non-empty.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             if (!seen.Add(id))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"Adaptive LNS {poolName} operator ID '{id}' is duplicated.");
-            }
+            } // Continue into the operation only when the guard permits it.
         } // Finish the current id before advancing the sequence.
     } // Return normally once the applicable validation checks have passed.
 
@@ -557,9 +557,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         double objective)
     {
         if (!double.IsFinite(objective))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Adaptive Large Neighborhood Search requires finite objective values.");
-        }
+        } // Keep the validation failure inside the guard condition.
     }
 } // End the scope of the members that make up AdaptiveLargeNeighborhoodSearchOptimizer.

@@ -21,7 +21,7 @@ public sealed class IteratedGreedyParameters : IMetaheuristicParameters
         if (DestructionSize <= 0)
             throw new ArgumentOutOfRangeException(nameof(DestructionSize));
 
-        if (MaximumIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up IteratedGreedyParameters.

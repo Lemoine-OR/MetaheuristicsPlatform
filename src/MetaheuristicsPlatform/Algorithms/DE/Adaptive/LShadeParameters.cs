@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Algorithms.DE.Execution;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
@@ -79,58 +79,58 @@ public sealed class LShadeParameters :
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (InitialPopulationSize < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialPopulationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(
                 InitialPopulationSizeMultiplier) ||
             InitialPopulationSizeMultiplier <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialPopulationSizeMultiplier));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (MinimumPopulationSize < 4)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumPopulationSize),
                 "current-to-pbest/1 requires at least four individuals.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(ArchiveSizeRatio) ||
             ArchiveSizeRatio <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(ArchiveSizeRatio));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(PBestFraction) ||
             PBestFraction <= 0.0 ||
             PBestFraction > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PBestFraction));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (MemorySize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MemorySize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumFunctionEvaluations < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumFunctionEvaluations));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (FunctionEvaluationsPerDimension <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(FunctionEvaluationsPerDimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(
             VariationExecution);
@@ -154,11 +154,11 @@ public sealed class LShadeParameters :
     public int ResolveInitialPopulationSize( // Resolves the initial population size for the search dimension.
         int dimension) // The number of coordinates in each candidate.
     {
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int resolved =
             InitialPopulationSize > 0
@@ -170,10 +170,10 @@ public sealed class LShadeParameters :
                         MidpointRounding.AwayFromZero));
 
         if (resolved < MinimumPopulationSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Resolved initial population is smaller than the minimum population.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return resolved;
     }
@@ -184,11 +184,11 @@ public sealed class LShadeParameters :
     public long ResolveMaximumFunctionEvaluations( // Resolves the objective-evaluation budget for the search dimension.
         int dimension) // The number of coordinates in each candidate.
     {
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return MaximumFunctionEvaluations > 0
             ? MaximumFunctionEvaluations
@@ -204,10 +204,10 @@ public sealed class LShadeParameters :
         int populationSize) // The number of candidates in the population.
     {
         if (populationSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return Math.Max(
             1,

@@ -35,10 +35,10 @@ internal sealed class CmaEsGaussianSampler
             u1 > 1.0 ||
             u2 < 0.0 ||
             u2 >= 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The random source returned an invalid uniform variate.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double radius =
             Math.Sqrt(
@@ -58,7 +58,7 @@ internal sealed class CmaEsGaussianSampler
     }
 
     public void Fill(
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         Span<double> destination)
     {
         for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.

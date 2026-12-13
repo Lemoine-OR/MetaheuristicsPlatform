@@ -8,9 +8,9 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 if ([string]::IsNullOrWhiteSpace($Root)) {
-    if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-        throw "Repository root is required."
-    }
+    if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { # Check the stated validation precondition.
+        throw "Repository root is required." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $Root =
         Split-Path `
@@ -98,10 +98,10 @@ function Algorithm-Url([object]$Algorithm) {
             ".md",
             [System.StringComparison]::OrdinalIgnoreCase)) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: unexpected algorithm page path '{0}'." -f
             $page)
-    }
+    } # Continue only if this validation guard passes.
 
     $slug =
         [System.IO.Path]::GetFileNameWithoutExtension(
@@ -329,9 +329,9 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
             Sort-Object FullName
         )
 
-    if (@($testScripts).Length -eq 0) {
-        throw "README compatibility extraction: no docs/Test-*.ps1 scripts were found."
-    }
+    if (@($testScripts).Length -eq 0) { # Check the stated validation precondition.
+        throw "README compatibility extraction: no docs/Test-*.ps1 scripts were found." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $requirements = @()
 
@@ -345,11 +345,11 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                 [ref]$tokens,
                 [ref]$parseErrors)
 
-        if (@($parseErrors).Length -ne 0) {
-            throw (
+        if (@($parseErrors).Length -ne 0) { # Check the stated validation precondition.
+            throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "README compatibility extraction: validator '{0}' does not parse." -f
                 [string]$testScript.Name)
-        }
+        } # Continue only if this validation guard passes.
 
         # Primary contract form used by historical validators:
         #
@@ -570,17 +570,17 @@ $families =
         $catalog.families
     )
 
-if (@($algorithms).Length -ne 155) {
-    throw (
+if (@($algorithms).Length -ne 155) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "README generator: expected exactly 155 algorithms for v1.0.1; found {0}." -f
         @($algorithms).Length)
-}
+} # Continue only if this validation guard passes.
 
-if (@($families).Length -ne 8) {
-    throw (
+if (@($families).Length -ne 8) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "README generator: expected exactly 8 scientific families; found {0}." -f
         @($families).Length)
-}
+} # Continue only if this validation guard passes.
 
 $familyOrder =
     @(
@@ -604,10 +604,10 @@ foreach ($family in $families) {
     if ($familyById.ContainsKey(
             $familyId)) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: duplicate family ID '{0}'." -f
             $familyId)
-    }
+    } # Continue only if this validation guard passes.
 
     $familyById[$familyId] =
         $family
@@ -617,10 +617,10 @@ foreach ($familyId in $familyOrder) {
     if (-not $familyById.ContainsKey(
             $familyId)) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: required family '{0}' is missing." -f
             $familyId)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $algorithmById =
@@ -633,16 +633,16 @@ foreach ($algorithm in $algorithms) {
     if ([string]::IsNullOrWhiteSpace(
             $algorithmId)) {
 
-        throw "README generator: blank stable algorithm ID."
-    }
+        throw "README generator: blank stable algorithm ID." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     if ($algorithmById.ContainsKey(
             $algorithmId)) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: duplicate stable algorithm ID '{0}'." -f
             $algorithmId)
-    }
+    } # Continue only if this validation guard passes.
 
     $algorithmById[$algorithmId] =
         $algorithm
@@ -674,11 +674,11 @@ foreach ($familyId in $familyOrder) {
 if ($totalByFamily -ne
     @($algorithms).Length) {
 
-    throw (
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "README generator: family-count sum {0} does not equal catalog total {1}." -f
         $totalByFamily,
         @($algorithms).Length)
-}
+} # Continue only if this validation guard passes.
 
 $multiobjective =
     @(
@@ -775,9 +775,9 @@ $historicalReadmeRequirements =
             -RepositoryRoot $Root
     )
 
-if (@($historicalReadmeRequirements).Length -eq 0) {
-    throw "README generator: no historical README requirements were extracted from docs/Test-*.ps1."
-}
+if (@($historicalReadmeRequirements).Length -eq 0) { # Check the stated validation precondition.
+    throw "README generator: no historical README requirements were extracted from docs/Test-*.ps1." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $knownThresholdRequirements =
     @(
@@ -797,11 +797,11 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
             }
         )
 
-    if (@($knownThresholdMatches).Length -ne 1) {
-        throw (
+    if (@($knownThresholdMatches).Length -ne 1) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: CommandAst compatibility extractor did not recover the known Threshold Accepting requirement '{0}'." -f
             $knownThresholdRequirement)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $scientificComponents =
@@ -904,11 +904,11 @@ $scientificComponents =
         }
     )
 
-if (@($scientificComponents).Length -ne 16) {
-    throw (
+if (@($scientificComponents).Length -ne 16) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "README generator: expected exactly 16 validated scientific component catalogs; found {0}." -f
         @($scientificComponents).Length)
-}
+} # Continue only if this validation guard passes.
 
 $builder =
     New-Object System.Text.StringBuilder
@@ -1364,8 +1364,8 @@ if (@($missingHistoricalRequirements).Length -ne 0) {
                 "`n",
                 [System.StringComparison]::Ordinal) -ge 0) {
 
-            throw "README generator: historical requirement contains a line break and cannot be retained safely."
-        }
+            throw "README generator: historical requirement contains a line break and cannot be retained safely." # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
 
         Add-Line $compatibilityBuilder (
             "- " +
@@ -1405,35 +1405,35 @@ for ($lineIndex = 0;
             [string]$contentLines[$lineIndex],
             '[ \t]+$')) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator quality preflight: trailing whitespace at generated line {0}." -f
             ($lineIndex + 1))
-    }
+    } # Continue only if this validation guard passes.
 }
 
 if ($content.IndexOf(
         "## Documentation contract",
         [System.StringComparison]::Ordinal) -ge 0) {
 
-    throw "README generator quality preflight: internal Documentation contract section is forbidden."
-}
+    throw "README generator quality preflight: internal Documentation contract section is forbidden." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $qualityAlgorithmSection =
     [regex]::Match(
         $content,
         '(?ms)^## All algorithms\s*(?<body>.*?)(?=^## Scientific components\s*$)')
 
-if (-not $qualityAlgorithmSection.Success) {
-    throw "README generator quality preflight: All algorithms section is missing or malformed."
-}
+if (-not $qualityAlgorithmSection.Success) { # Check the stated validation precondition.
+    throw "README generator quality preflight: All algorithms section is missing or malformed." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($qualityCell in [regex]::Matches(
     $qualityAlgorithmSection.Groups["body"].Value,
     '(?is)<td\b[^>]*>(?<body>.*?)</td>')) {
 
-    if (-not $qualityCell.Groups["body"].Value.Contains('<a href=')) {
-        throw "README generator quality preflight: every algorithm-section table cell must contain a clickable link."
-    }
+    if (-not $qualityCell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
+        throw "README generator quality preflight: every algorithm-section table cell must contain a clickable link." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $qualityComponentSection =
@@ -1441,32 +1441,32 @@ $qualityComponentSection =
         $content,
         '(?ms)^## Scientific components\s*(?<body>.*)\z')
 
-if (-not $qualityComponentSection.Success) {
-    throw "README generator quality preflight: Scientific components must be the final H2 section."
-}
+if (-not $qualityComponentSection.Success) { # Check the stated validation precondition.
+    throw "README generator quality preflight: Scientific components must be the final H2 section." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($qualityCell in [regex]::Matches(
     $qualityComponentSection.Groups["body"].Value,
     '(?is)<td\b[^>]*>(?<body>.*?)</td>')) {
 
-    if (-not $qualityCell.Groups["body"].Value.Contains('<a href=')) {
-        throw "README generator quality preflight: every scientific-component table cell must contain a clickable link."
-    }
+    if (-not $qualityCell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
+        throw "README generator quality preflight: every scientific-component table cell must contain a clickable link." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 if ([regex]::IsMatch(
         $content,
         '(?is)<td\b[^>]*>\s*</td>')) {
 
-    throw "README generator quality preflight: empty table cells are forbidden."
-}
+    throw "README generator quality preflight: empty table cells are forbidden." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ([regex]::IsMatch(
         $content,
         '(?is)<p>\s*<a\s+href="[^"]*/components/')) {
 
-    throw "README generator quality preflight: scientific-component links must remain inside the Scientific components table."
-}
+    throw "README generator quality preflight: scientific-component links must remain inside the Scientific components table." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($qualityLinkedTitle in @(
     "GRASP with Path Relinking",
@@ -1484,10 +1484,10 @@ foreach ($qualityLinkedTitle in @(
             $content,
             $qualityLinkedPattern)) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator quality preflight: required clickable title is missing: '{0}'." -f
             $qualityLinkedTitle)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 foreach ($qualityMarker in @(
@@ -1501,10 +1501,10 @@ foreach ($qualityMarker in @(
             $qualityMarker,
             [System.StringComparison]::Ordinal) -lt 0) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator quality preflight: required quality marker is missing: '{0}'." -f
             $qualityMarker)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 foreach ($qualityAlgorithm in $algorithms) {
@@ -1524,10 +1524,10 @@ foreach ($qualityAlgorithm in $algorithms) {
             $qualityAlgorithmSection.Groups["body"].Value,
             $qualityCardPattern)) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator quality preflight: stable ID '{0}' is not contained in a clickable algorithm card." -f
             $qualityId)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 Write-Host (
@@ -1544,8 +1544,8 @@ if ($Check) {
             -LiteralPath $readmePath `
             -PathType Leaf
     )) {
-        throw "README generator check: README.md is missing."
-    }
+        throw "README generator check: README.md is missing." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     $actual =
         Read-Utf8 `
@@ -1576,8 +1576,8 @@ if ($Check) {
             $expected,
             [System.StringComparison]::Ordinal)) {
 
-        throw "README generator check failed: README.md is not the deterministic output of Build-ProfessionalReadme.ps1."
-    }
+        throw "README generator check failed: README.md is not the deterministic output of Build-ProfessionalReadme.ps1." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     Write-Host (
         "PROFESSIONAL README GENERATOR CHECK GREEN: deterministic README matches the canonical 155-algorithm / 8-family catalog and preserves all CommandAst/HashtableAst-extracted historical README contracts.") -ForegroundColor Green

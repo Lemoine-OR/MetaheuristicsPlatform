@@ -8,26 +8,26 @@ $catalog = [System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UT
 $entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "sms-emoa-beume-naujoks-emmerich-2007" })
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
-    throw "Scientific contract: expected exactly one sms-emoa-beume-naujoks-emmerich-2007 catalog entry."
-}
+    throw "Scientific contract: expected exactly one sms-emoa-beume-naujoks-emmerich-2007 catalog entry." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ([string]$entry[0].doi -ne "10.1016/j.ejor.2006.08.008") {
-    throw "Scientific contract: DOI mismatch for sms-emoa-beume-naujoks-emmerich-2007."
-}
+if ([string]$entry[0].doi -ne "10.1016/j.ejor.2006.08.008") { # Check the stated validation precondition.
+    throw "Scientific contract: DOI mismatch for sms-emoa-beume-naujoks-emmerich-2007." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) {
-    throw "Scientific contract: aligned update formula missing for sms-emoa-beume-naujoks-emmerich-2007."
-}
+if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) { # Check that this source or generated artifact contains the required marker.
+    throw "Scientific contract: aligned update formula missing for sms-emoa-beume-naujoks-emmerich-2007." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $pagePath = Join-Path $Root "docs\\pages\\algorithms\\sms-emoa-beume-naujoks-emmerich-2007.md"
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
-    throw "Scientific contract: page missing for sms-emoa-beume-naujoks-emmerich-2007."
-}
+    throw "Scientific contract: page missing for sms-emoa-beume-naujoks-emmerich-2007." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $pageText = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
 if (-not $pageText.Contains("## API example") -or
     -not $pageText.Contains("10.1016/j.ejor.2006.08.008")) {
-    throw "Scientific contract: page contract incomplete for sms-emoa-beume-naujoks-emmerich-2007."
-}
+    throw "Scientific contract: page contract incomplete for sms-emoa-beume-naujoks-emmerich-2007." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 Write-Host "Scientific structured contract GREEN: sms-emoa-beume-naujoks-emmerich-2007"

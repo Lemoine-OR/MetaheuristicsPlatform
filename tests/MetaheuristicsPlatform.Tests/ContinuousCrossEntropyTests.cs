@@ -29,11 +29,11 @@ public sealed class ContinuousCrossEntropyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void TwoCompleteIterationsUseExactlyTwoSamplePopulations()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 new ContinuousCrossEntropyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     SampleCount = 10,
                     EliteFraction = 0.2,
                     MaximumIterations = 2,
@@ -55,11 +55,11 @@ public sealed class ContinuousCrossEntropyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsInsideIterationWithoutDistributionUpdate()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 new ContinuousCrossEntropyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     SampleCount = 10,
                     EliteFraction = 0.2,
                     MaximumIterations = 20,
@@ -98,21 +98,21 @@ public sealed class ContinuousCrossEntropyTests
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new ContinuousCrossEntropyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     SampleCount = 1
                 }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new ContinuousCrossEntropyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     EliteFraction = 1.0
                 }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new ContinuousCrossEntropyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     StandardDeviationSmoothingBase = 1.0
                 }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -125,7 +125,7 @@ public sealed class ContinuousCrossEntropyTests
                 new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                     CreateSphere(2),
                     new ContinuousCrossEntropyParameters
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         SampleCount = 8,
                         MaximumIterations = 1,
                         InitialMean = [50.0, 0.0]
@@ -141,7 +141,7 @@ public sealed class ContinuousCrossEntropyTests
     public void FactoryCreatesContinuousCrossEntropy()
     { // Set up the input and exercise the contract under test.
         ContinuousCrossEntropyOptimizer optimizer =
-            MetaheuristicFactory.Create<ContinuousCrossEntropyOptimizer>(
+            MetaheuristicFactory.Create<ContinuousCrossEntropyOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ContinuousCrossEntropy);
 
         Assert.NotNull(optimizer);
@@ -151,7 +151,7 @@ public sealed class ContinuousCrossEntropyTests
         new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(6),
             new ContinuousCrossEntropyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SampleCount = 30,
                 EliteFraction = 0.2,
                 MaximumIterations = 8,
@@ -166,7 +166,7 @@ public sealed class ContinuousCrossEntropyTests
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -10.0,
                 10.0),
@@ -185,7 +185,7 @@ public sealed class ContinuousCrossEntropyTests
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -195,7 +195,7 @@ public sealed class ContinuousCrossEntropyTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for ContinuousCrossEntropyTests.

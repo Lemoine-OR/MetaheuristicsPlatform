@@ -265,7 +265,7 @@ public sealed class MemeticAlgorithmTests
             replace: true);
 
         MemeticAlgorithmOptimizer<int> created =
-            MetaheuristicFactory.Create<
+            MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MemeticAlgorithmOptimizer<int>>(
                 MetaheuristicAlgorithmIds.MemeticAlgorithm);
 
@@ -291,15 +291,15 @@ public sealed class MemeticAlgorithmTests
         _ = optimizer.Optimize(
             new ArrayProblem(),
             new MemeticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 GeneticAlgorithm =
                     new GeneticAlgorithmParameters
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         PopulationSize = 2,
                         MaximumGenerations = 2,
                         CrossoverProbability = 1.0,
                         MutationProbability = 0.0
-                    }
+                    } // Finish setting the selected fields before passing the constructed object onward.
             },
             new ArraySolutionCloner<int>(),
             new MaxEvaluationsStoppingCriterion(100),
@@ -328,16 +328,16 @@ public sealed class MemeticAlgorithmTests
         int populationSize,
         int generations) =>
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             GeneticAlgorithm =
                 new GeneticAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = populationSize,
                     MaximumGenerations = generations,
                     CrossoverProbability = 1.0,
                     MutationProbability = 0.0,
                     EliteCount = 0
-                }
+                } // Finish setting the selected fields before passing the constructed object onward.
         };
 
     private static OptimizationResult<int> Run(
@@ -377,8 +377,8 @@ public sealed class MemeticAlgorithmTests
                 generations: 3),
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(1000),
-            new OptimizationOptions
-            {
+            new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+            { // Supply the configuration values before the constructed object is used.
                 Seed = seed // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -403,7 +403,7 @@ public sealed class MemeticAlgorithmTests
 
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Assemble the fixture supplied by Create.
             int result =
                 _index == 0
@@ -421,7 +421,7 @@ public sealed class MemeticAlgorithmTests
     { // Keep scenario setup and checks for RandomInitializer together.
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             random.NextInt32(10, 101);
     } // End the fixture scope for RandomInitializer.
 
@@ -430,8 +430,8 @@ public sealed class MemeticAlgorithmTests
     { // Keep scenario setup and checks for FirstParentSelection together.
         public int SelectParent(
             IReadOnlyList<GeneticPopulationMember<int>> population,
-            OptimizationSense sense,
-            IRandomSource random) =>
+            OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             0;
     } // End the fixture scope for FirstParentSelection.
 
@@ -444,7 +444,7 @@ public sealed class MemeticAlgorithmTests
             int firstParent,
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             FirstParents.Add(firstParent);
 
@@ -460,7 +460,7 @@ public sealed class MemeticAlgorithmTests
         public int Mutate(
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution;
     } // End the fixture scope for NoOpMutation.
 
@@ -470,7 +470,7 @@ public sealed class MemeticAlgorithmTests
         public int Mutate(
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution -
             random.NextInt32(0, 3);
     } // End the fixture scope for RandomStepMutation.
@@ -493,17 +493,17 @@ public sealed class MemeticAlgorithmTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             Calls++;
             solution -= _step;
 
-            double objective =
+            double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate(solution);
 
-            StoppingDecision stop =
+            StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping();
 
             return new LocalSearchProcedureResult(
@@ -522,11 +522,11 @@ public sealed class MemeticAlgorithmTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             solution += 1;
 
-            double objective =
+            double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate(solution);
 
             return new LocalSearchProcedureResult(
@@ -555,7 +555,7 @@ public sealed class MemeticAlgorithmTests
 
         public int[] Create(
             IOptimizationProblem<int[]> problem,
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Assemble the fixture supplied by Create.
             int[] result =
                 new[] { _next };
@@ -570,8 +570,8 @@ public sealed class MemeticAlgorithmTests
     { // Keep scenario setup and checks for FixedArrayParentSelection together.
         public int SelectParent(
             IReadOnlyList<GeneticPopulationMember<int[]>> population,
-            OptimizationSense sense,
-            IRandomSource random) =>
+            OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             0;
     } // End the fixture scope for FixedArrayParentSelection.
 
@@ -584,7 +584,7 @@ public sealed class MemeticAlgorithmTests
             int[] firstParent,
             int[] secondParent,
             IOptimizationProblem<int[]> problem,
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             FirstParents.Add(
                 (int[])firstParent.Clone());
@@ -601,7 +601,7 @@ public sealed class MemeticAlgorithmTests
         public int[] Mutate(
             int[] solution,
             IOptimizationProblem<int[]> problem,
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution;
     } // End the fixture scope for NoOpArrayMutation.
 
@@ -613,11 +613,11 @@ public sealed class MemeticAlgorithmTests
             double currentFitness,
             OptimizationContext<int[]> context,
             ISolutionCloner<int[]> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             solution[0] -= 5;
 
-            double objective =
+            double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate(solution);
 
             return new LocalSearchProcedureResult(

@@ -58,8 +58,8 @@ $reviewedCount =
         Where-Object availability -eq "reviewed-composite"
     ).Count
 
-$componentDirectory =
-    Join-Path $Site "components"
+$componentDirectory = # Resolve the destination for generated component documentation.
+    Join-Path $Site "components" # Place component pages under the generated site root.
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
 
@@ -68,7 +68,7 @@ Copy-Item `
     -Destination (Join-Path $Site "ts-memory-control-catalog.json") `
     -Force
 
-$cards =
+$cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
 foreach ($entry in $entries) {
@@ -175,12 +175,12 @@ $componentPage =
 
 Write-Utf8 $componentPage $page
 
-$homePath =
-    Join-Path $Site "index.html"
+$homePath = # Locate the generated home page before inspecting or updating its links.
+    Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
-if (-not (Test-Path -LiteralPath $homePath)) {
-    throw "Tabu Search advanced documentation: generated home page is missing."
-}
+if (-not (Test-Path -LiteralPath $homePath)) { # Check that the required path exists before accessing it.
+    throw "Tabu Search advanced documentation: generated home page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText($homePath)
@@ -197,16 +197,16 @@ $componentsGridMarker =
     '<h2 id="components">Scientific components</h2>'
 
 if ($homeContent.Contains($componentsGridMarker)) {
-    $gridStart =
+    $gridStart = # Locate the component grid within the target page.
         $homeContent.IndexOf(
             '<div class="grid">',
             $homeContent.IndexOf($componentsGridMarker))
 
-    if ($gridStart -lt 0) {
-        throw "Tabu Search advanced documentation: unable to locate scientific-components grid."
-    }
+    if ($gridStart -lt 0) { # Check the stated validation precondition.
+        throw "Tabu Search advanced documentation: unable to locate scientific-components grid." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
-    $insertAt =
+    $insertAt = # Compute the insertion point relative to the matched page structure.
         $gridStart + '<div class="grid">'.Length
 
     $homeContent = # Hold the home page text while updating its navigation.
@@ -215,9 +215,9 @@ if ($homeContent.Contains($componentsGridMarker)) {
             "`n" + $homeSection)
 }
 else {
-    if (-not $homeContent.Contains("</main>")) {
-        throw "Tabu Search advanced documentation: unable to inject component panel."
-    }
+    if (-not $homeContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
+        throw "Tabu Search advanced documentation: unable to inject component panel." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $newComponents = @"
 <h2 id="components">Scientific components</h2>
@@ -241,9 +241,9 @@ foreach ($algorithmPageName in @(
     $algorithmPath =
         Join-Path $Site ("algorithms\" + $algorithmPageName)
 
-    if (-not (Test-Path -LiteralPath $algorithmPath)) {
-        throw "Tabu Search advanced documentation: generated algorithm page '$algorithmPageName' is missing."
-    }
+    if (-not (Test-Path -LiteralPath $algorithmPath)) { # Check that the required path exists before accessing it.
+        throw "Tabu Search advanced documentation: generated algorithm page '$algorithmPageName' is missing." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     $algorithmContent =
         [System.IO.File]::ReadAllText($algorithmPath)
@@ -256,9 +256,9 @@ foreach ($algorithmPageName in @(
 </div>
 "@
 
-    if (-not $algorithmContent.Contains("</main>")) {
-        throw "Tabu Search advanced documentation: unable to inject component link into '$algorithmPageName'."
-    }
+    if (-not $algorithmContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
+        throw "Tabu Search advanced documentation: unable to inject component link into '$algorithmPageName'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $algorithmContent =
         $algorithmContent.Replace(

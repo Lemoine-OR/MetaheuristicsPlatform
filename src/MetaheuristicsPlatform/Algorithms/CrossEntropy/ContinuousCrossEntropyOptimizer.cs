@@ -19,7 +19,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ContinuousCrossEntropy,
             Name = "Cross-Entropy Method - Continuous Optimization",
             Acronym = "CE",
@@ -68,11 +68,11 @@ public sealed class ContinuousCrossEntropyOptimizer :
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
-        {
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "Continuous Cross-Entropy requires ISpanContinuousOptimizationProblem.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace =
             continuousProblem.SearchSpace;
@@ -80,17 +80,17 @@ public sealed class ContinuousCrossEntropyOptimizer :
         int dimension =
             searchSpace.Dimension;
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Continuous Cross-Entropy requires a positive dimension.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int sampleCount =
             parameters.SampleCount;
 
         int eliteCount =
-            Math.Clamp(
+            Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 (int)Math.Ceiling(
                     parameters.EliteFraction *
                     sampleCount),
@@ -120,21 +120,21 @@ public sealed class ContinuousCrossEntropyOptimizer :
         for (int i = 0; i < sampleCount; i++)
         { // Process the current item selected by the i index.
             samples[i] =
-                new double[dimension];
+                new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
             order[i] = i;
         } // Finish the current indexed update before advancing i.
 
         double[] eliteMean =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] eliteStandardDeviation =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         var gaussian =
             new GaussianSampler();
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
                 problem,
@@ -169,7 +169,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 state with
                 {
                     Iteration = iteration - 1,
@@ -200,7 +200,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 searchSpace.Clamp(
                     sample.AsSpan());
 
-                double objective =
+                double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         sample,
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -238,7 +238,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 order,
                 (left, right) =>
                     CompareFitness(
-                        problem.Sense,
+                        problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                         objectiveValues[left],
                         objectiveValues[right]));
 
@@ -313,7 +313,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     parameters.DynamicSmoothingExponent,
                     iteration);
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 state with
                 {
                     Phase = CrossEntropyPhase.DistributionUpdate,
@@ -339,10 +339,10 @@ public sealed class ContinuousCrossEntropyOptimizer :
 
                 if (!double.IsFinite(updatedSigma) ||
                     updatedSigma < 0.0)
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Continuous Cross-Entropy produced an invalid standard deviation.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 standardDeviation[coordinate] =
                     Math.Max(
@@ -354,7 +354,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 GetSigmaRange(
                     standardDeviation);
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new ContinuousCrossEntropyState(
                     Iteration: iteration,
                     Phase: CrossEntropyPhase.CompletedIteration,
@@ -366,9 +366,9 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     MaximumCoordinateStandardDeviation: maxSigma,
                     IterationBestFitness: iterationBest);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 iterationBest,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision globalStop =
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -410,27 +410,27 @@ public sealed class ContinuousCrossEntropyOptimizer :
         if (configured is not null)
         {
             if (configured.Length != dimension)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "InitialMean dimension does not match the search space.",
                     nameof(configured));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             double[] result =
                 (double[])configured.Clone();
 
             if (!searchSpace.Contains(result))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(configured),
                     "InitialMean must belong to the bounded search space.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return result;
         }
 
         double[] center =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         ReadOnlySpan<double> lower =
             searchSpace.LowerBounds;
@@ -475,10 +475,10 @@ public sealed class ContinuousCrossEntropyOptimizer :
 
             if (!double.IsFinite(width) ||
                 width < 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Continuous Cross-Entropy requires finite ordered bounds.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             result[coordinate] =
                 Math.Max(
@@ -508,10 +508,10 @@ public sealed class ContinuousCrossEntropyOptimizer :
         if (!double.IsFinite(betaT) ||
             betaT <= 0.0 ||
             betaT > beta)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Dynamic Cross-Entropy smoothing produced an invalid coefficient.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return betaT;
     }
@@ -548,7 +548,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
     }
 
     private static int CompareFitness(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double left,
         double right)
     {
@@ -569,10 +569,10 @@ public sealed class ContinuousCrossEntropyOptimizer :
         double objective)
     {
         if (!double.IsFinite(objective))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Continuous Cross-Entropy requires finite objective values.");
-        }
+        } // Keep the validation failure inside the guard condition.
     }
 
     private sealed class GaussianSampler
@@ -581,7 +581,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
         private double _spare;
 
         public double Next(
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             if (_hasSpare)
             {
@@ -603,10 +603,10 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 u1 > 1.0 ||
                 u2 < 0.0 ||
                 u2 >= 1.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The random source returned an invalid uniform variate.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             double radius =
                 Math.Sqrt(

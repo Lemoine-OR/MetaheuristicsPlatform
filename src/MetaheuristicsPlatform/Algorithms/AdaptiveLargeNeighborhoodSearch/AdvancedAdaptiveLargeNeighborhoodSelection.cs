@@ -81,7 +81,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
         public long SegmentUpdateCount { get; private set; }
 
         public AdaptiveLargeNeighborhoodOperatorSelection Select(
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration)
         {
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -92,7 +92,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             int pairIndex =
                 AdaptiveLargeNeighborhoodAdaptation.SelectIndex(
                     _pairWeights,
-                    random);
+                    random); // Continue sampling from the stream supplied by the caller.
 
             int destroyIndex =
                 pairIndex /
@@ -199,15 +199,15 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         if (!double.IsFinite(alpha) ||
             alpha < 0.0 ||
             alpha > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(alpha));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(initialAverageReward) ||
             initialAverageReward < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(initialAverageReward));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Alpha =
             alpha;
@@ -294,7 +294,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             0L;
 
         public AdaptiveLargeNeighborhoodOperatorSelection Select(
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration)
         {
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -304,7 +304,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
             int pairIndex =
                 SelectPair(
-                    random,
+                    random, // Continue sampling from the stream supplied by the caller.
                     iteration);
 
             int destroyIndex =
@@ -382,7 +382,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         }
 
         private int SelectPair(
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration)
         {
             var unseen =
@@ -397,7 +397,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             if (unseen.Count > 0)
             {
                 return unseen[
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         unseen.Count)];
             }
 

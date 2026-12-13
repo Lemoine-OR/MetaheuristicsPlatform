@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Algorithms.DE.Execution;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.DE;
@@ -48,39 +48,39 @@ public sealed class DifferentialEvolutionParameters :
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (PopulationSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PopulationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(DifferentialWeight) ||
             DifferentialWeight <= 0.0 ||
             DifferentialWeight > 2.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DifferentialWeight),
                 "F must be finite and in (0, 2].");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(CrossoverProbability) ||
             CrossoverProbability < 0.0 ||
             CrossoverProbability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CrossoverProbability),
                 "CR must be finite and in [0, 1].");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         int minimum =
             MinimumPopulationSizeFor(
                 MutationStrategy);
 
         if (PopulationSize < minimum)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PopulationSize),
                 $"Mutation strategy {MutationStrategy} requires at least {minimum} individuals.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(
             VariationExecution);

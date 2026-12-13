@@ -31,8 +31,8 @@ public sealed class BatAlgorithmParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (PopulationSize < 2)
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));
-        if (MaximumIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         if (!double.IsFinite(MinimumFrequency) || MinimumFrequency < 0.0)
             throw new ArgumentOutOfRangeException(nameof(MinimumFrequency));
         if (!double.IsFinite(MaximumFrequency) || MaximumFrequency < MinimumFrequency)

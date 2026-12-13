@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Evaluation;
+using MetaheuristicsPlatform.Evaluation; // Use shared objective evaluation and result-handling services.
 using MetaheuristicsPlatform.Evaluation.Delegates;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -22,7 +22,7 @@ public sealed class EvaluationPipelineValueTypeTests
                     new DelegateSolutionRepair<ValueSolution>(
                         static (
                             ref ValueSolution solution,
-                            CancellationToken _) =>
+                            CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
                             solution =
                                 new ValueSolution(
@@ -34,7 +34,7 @@ public sealed class EvaluationPipelineValueTypeTests
                     new DelegateSolutionImprover<ValueSolution>(
                         static (
                             ref ValueSolution solution,
-                            CancellationToken _) =>
+                            CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
                             solution =
                                 new ValueSolution(
@@ -94,7 +94,7 @@ public sealed class EvaluationPipelineValueTypeTests
                     new DelegateSolutionImprover<ReferenceSolution>(
                         static (
                             ref ReferenceSolution solution,
-                            CancellationToken _) =>
+                            CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
                             solution =
                                 new ReferenceSolution(

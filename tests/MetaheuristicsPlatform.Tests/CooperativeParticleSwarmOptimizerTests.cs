@@ -33,7 +33,7 @@ public sealed class CooperativePsoScientificTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void CooperativeDecompositionRunsWithMoreThanOneSubswarm()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new CooperativeParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(6),
                 new CooperativePsoParameters { SubswarmCount = 3, SubswarmSize = 3, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
@@ -42,7 +42,7 @@ public sealed class CooperativePsoScientificTests
                 new OptimizationOptions { Seed = 77UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.True(double.IsFinite(result.BestFitness));
+        Assert.True(double.IsFinite(result.BestFitness)); // Require the run to produce a finite best objective.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -61,11 +61,11 @@ public sealed class CooperativePsoScientificTests
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static double Sphere(ReadOnlySpan<double> x)
+    private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
@@ -74,7 +74,7 @@ public sealed class CooperativePsoScientificTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for CooperativePsoScientificTests.

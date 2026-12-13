@@ -13,7 +13,7 @@ $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\PSO\Coopera
 foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check that the catalog, rendered page and implementation source are all available.
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
-    }
+    } # Continue only after the required path has been found.
 }
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -25,26 +25,26 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entry = # Select the catalog entry associated with this documentation target.
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004"
-        }
+        } # Finish matching the requested catalog identity.
     )
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
-    throw "Scientific contract expected exactly one catalog entry for cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004."
-}
+    throw "Scientific contract expected exactly one catalog entry for cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ([string]$entry[0].doi -ne "10.1109/TEVC.2004.826069") {
-    throw "Scientific contract DOI mismatch for cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004."
-}
+if ([string]$entry[0].doi -ne "10.1109/TEVC.2004.826069") { # Check the stated validation precondition.
+    throw "Scientific contract DOI mismatch for cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ([string]$entry[0].class -ne "CooperativeParticleSwarmOptimizer") {
-    throw "Scientific contract runtime-class mismatch for cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004."
-}
+if ([string]$entry[0].class -ne "CooperativeParticleSwarmOptimizer") { # Check the stated validation precondition.
+    throw "Scientific contract runtime-class mismatch for cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ([string]$entry[0].factoryMode -ne "direct") {
-    throw "Scientific contract requires direct factory mode for cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004."
-}
+if ([string]$entry[0].factoryMode -ne "direct") { # Check the catalog registration mode expected by this validator.
+    throw "Scientific contract requires direct factory mode for cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004." # Report an implementation registration mode that differs from the expected contract.
+} # Continue only with the expected catalog registration mode.
 
 $page = # Hold the rendered page text for the checks or updates below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -57,9 +57,9 @@ foreach ($requiredText in @(
     "## API example", # Require a usage example in the checked material.
     "### Update equations / iterations"
 )) {
-    if (-not $page.Contains($requiredText)) {
-        throw "Scientific page lacks required text '$requiredText'."
-    }
+    if (-not $page.Contains($requiredText)) { # Check that this source or generated artifact contains the required marker.
+        throw "Scientific page lacks required text '$requiredText'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $source =
@@ -69,7 +69,7 @@ $source =
 
 if (-not $source.Contains("MetaheuristicAlgorithmIds.CooperativeParticleSwarm") -or
     -not $source.Contains("CooperativePsoReferences")) {
-    throw "Scientific source is not bound to the canonical ID/reference object."
-}
+    throw "Scientific source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 Write-Host "Scientific structured contract GREEN: cooperative-particle-swarm-cpso-sk-van-den-bergh-engelbrecht-2004" -ForegroundColor Green

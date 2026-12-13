@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 /// the run-wide best-so-far solution.
 /// </summary>
 public readonly record struct IteratedGreedyDestructionSizeContext(
-    OptimizationSense Sense,
+    OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
     long Iteration,
     int BaseDestructionSize,
     int ConsecutiveNonImprovingIterations,

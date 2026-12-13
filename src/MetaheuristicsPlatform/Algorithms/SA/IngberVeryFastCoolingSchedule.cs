@@ -21,18 +21,18 @@ public sealed class IngberVeryFastCoolingSchedule :
         int dimension, // Number of coordinates per solution or archived vector.
         double c) // Positive coefficient controlling the rate of the very-fast temperature decrease.
     { // Establish the initial state of IngberVeryFastCoolingSchedule.
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(c) ||
             c <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(c));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Dimension = dimension;
         C = c;

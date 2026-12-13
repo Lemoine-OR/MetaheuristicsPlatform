@@ -125,7 +125,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
                 problem,
@@ -166,12 +166,12 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
             TSolution generated =
                 _initializer.Create(
                     problem,
-                    context.Random);
+                    context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             TSolution owned =
                 solutionCloner.Clone(generated);
 
-            double objective =
+            double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     owned,
                     CreateAlgorithmState(state));
@@ -181,7 +181,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                     owned,
                     objective));
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new GeneticAlgorithmState(
                     0,
                     population.Count,
@@ -207,7 +207,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         object completedInitializationState =
             CreateAlgorithmState(state);
 
-        StoppingDecision stop =
+        StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
             context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                 completedInitializationState);
 
@@ -233,7 +233,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 population,
                 nextPopulation,
                 parameters.EliteCount,
-                problem.Sense,
+                problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 solutionCloner);
 
             while (nextPopulation.Count < parameters.PopulationSize)
@@ -243,14 +243,14 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 int firstParentIndex =
                     SelectParentIndex(
                         population,
-                        problem.Sense,
-                        context.Random);
+                        problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
+                        context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
                 int secondParentIndex =
                     SelectParentIndex(
                         population,
-                        problem.Sense,
-                        context.Random);
+                        problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
+                        context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
                 parentSelections += 2;
 
@@ -266,14 +266,14 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
 
                 if (ShouldApply(
                         parameters.CrossoverProbability,
-                        context.Random))
+                        context.Random)) // Use the run-owned random stream instead of drawing from unrelated state.
                 {
                     rawOffspring =
                         _crossover.Crossover(
                             firstParent,
                             secondParent,
                             problem,
-                            context.Random);
+                            context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
                     crossoverEvents++;
                 }
@@ -305,14 +305,14 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 nextPopulation.Add(firstChild);
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     object stoppedState =
                         CreateAlgorithmState(state);
 
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         stop, // Attach the current termination decision when finalizing the run.
                         stoppedState);
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 if (nextPopulation.Count >= parameters.PopulationSize)
                     break;
@@ -337,17 +337,17 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 nextPopulation.Add(secondChild);
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     object stoppedState =
                         CreateAlgorithmState(state);
 
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         stop, // Attach the current termination decision when finalizing the run.
                         stoppedState);
-                }
+                } // Keep the early return scoped to a positive stop decision.
             } // Return to the condition before attempting another pass.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new GeneticAlgorithmState(
                     generation,
                     nextPopulation.Count,
@@ -368,14 +368,14 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                         cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     object stoppedState =
                         CreateAlgorithmState(state);
 
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         stop, // Attach the current termination decision when finalizing the run.
                         stoppedState);
-                }
+                } // Keep the early return scoped to a positive stop decision.
             }
 
             population =
@@ -394,9 +394,9 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
             double generationBest =
                 BestObjective(
                     population,
-                    problem.Sense);
+                    problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 generationBest,
                 generationState);
 
@@ -431,20 +431,20 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
 
     private int SelectParentIndex(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense,
-        IRandomSource random)
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         int selected =
             _parentSelection.SelectParent(
                 population,
                 sense,
-                random);
+                random); // Continue sampling from the stream supplied by the caller.
 
         if ((uint)selected >= (uint)population.Count)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The parent-selection method returned an index outside the current population.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return selected;
     }
@@ -469,13 +469,13 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
 
         if (ShouldApply(
                 parameters.MutationProbability,
-                context.Random))
+                context.Random)) // Use the run-owned random stream instead of drawing from unrelated state.
         {
             candidate =
                 _mutation.Mutate(
                     candidate,
                     problem,
-                    context.Random);
+                    context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             mutationEvents++;
         }
@@ -493,13 +493,13 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 mutationEvents,
                 parameters.EliteCount);
 
-        double objective =
+        double objective = // Keep the candidate's scalar objective for the comparison or update below.
             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                 owned,
                 CreateAlgorithmState(
                     evaluationState));
 
-        state =
+        state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
             new GeneticAlgorithmState(
                 generation,
                 nextPopulationCount + 1,
@@ -521,7 +521,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
 
     private static bool ShouldApply(
         double probability,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         if (probability <= 0.0)
             return false;
@@ -536,7 +536,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         ICollection<GeneticPopulationMember<TSolution>> destination,
         int eliteCount,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         ISolutionCloner<TSolution> solutionCloner)
     {
         if (eliteCount == 0)
@@ -545,7 +545,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         int[] indices =
             Enumerable
                 .Range(0, population.Count)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Array.Sort(
             indices,
@@ -571,7 +571,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
 
     private static double BestObjective(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         double best =
             population[0].Objective;
@@ -595,7 +595,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
     private static int CompareObjectives(
         double left,
         double right,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         if (sense.IsBetter(left, right))
             return -1;
@@ -608,7 +608,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
 
     private static MetaheuristicDescriptor CreateCanonicalDescriptor() =>
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.GeneticAlgorithm,
             Name = "Generational Genetic Algorithm",
             Acronym = "GA",
@@ -616,12 +616,12 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
             Families = MetaheuristicFamily.Evolutionary,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators,
-            SearchSpaces =
-                SearchSpaceKind.Continuous |
-                SearchSpaceKind.Binary |
-                SearchSpaceKind.Integer |
-                SearchSpaceKind.Permutation |
-                SearchSpaceKind.Combinatorial |
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+                SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.

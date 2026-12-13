@@ -8,9 +8,9 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8Path([string]$Path) {
-    if (-not (Test-Path -LiteralPath $Path)) {
-        throw "Rendered portal quality: missing '$Path'."
-    }
+    if (-not (Test-Path -LiteralPath $Path)) { # Check that the required path exists before accessing it.
+        throw "Rendered portal quality: missing '$Path'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $Path,
@@ -25,17 +25,17 @@ function Get-MarkdownApiExample([string]$RelativePage) {
         $text,
         '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)')
 
-    if (-not $section.Success) {
-        throw "Rendered portal quality: '$RelativePage' has no API example section."
-    }
+    if (-not $section.Success) { # Check the stated validation precondition.
+        throw "Rendered portal quality: '$RelativePage' has no API example section." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $code = [regex]::Match(
         $section.Groups["body"].Value,
         '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$')
 
-    if (-not $code.Success) {
-        throw "Rendered portal quality: '$RelativePage' has no fenced C# API example."
-    }
+    if (-not $code.Success) { # Check the stated validation precondition.
+        throw "Rendered portal quality: '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     return $code.Groups["code"].Value.Trim()
 }
@@ -82,9 +82,9 @@ foreach ($algorithm in @($catalog.algorithms)) {
 
     $html = Read-Utf8Path $pagePath
 
-    if (-not $html.Contains('mathjax@3.2.2/es5/tex-chtml.js')) {
-        throw "Rendered portal quality: '$($algorithm.id)' is not using pinned MathJax 3.2.2."
-    }
+    if (-not $html.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Check that this source or generated artifact contains the required marker.
+        throw "Rendered portal quality: '$($algorithm.id)' is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $expectedProblem =
         '<div class="math">\[' +
@@ -96,36 +96,36 @@ foreach ($algorithm in @($catalog.algorithms)) {
         [System.Net.WebUtility]::HtmlEncode([string]$algorithm.update) +
         '\]</div>'
 
-    if (-not $html.Contains($expectedProblem)) {
-        throw "Rendered portal quality: '$($algorithm.id)' problem formula does not match the catalog."
-    }
+    if (-not $html.Contains($expectedProblem)) { # Check that this source or generated artifact contains the required marker.
+        throw "Rendered portal quality: '$($algorithm.id)' problem formula does not match the catalog." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
-    if (-not $html.Contains($expectedUpdate)) {
-        throw "Rendered portal quality: '$($algorithm.id)' update formula does not match the catalog."
-    }
+    if (-not $html.Contains($expectedUpdate)) { # Check that this source or generated artifact contains the required marker.
+        throw "Rendered portal quality: '$($algorithm.id)' update formula does not match the catalog." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $blocks =
         [regex]::Matches(
             $html,
             '(?s)<div class="math">(?<math>.*?)</div>')
 
-    if ($blocks.Count -ne 2) {
-        throw "Rendered portal quality: '$($algorithm.id)' must contain exactly two primary math blocks."
-    }
+    if ($blocks.Count -ne 2) { # Check the number of matching entries before using the result.
+        throw "Rendered portal quality: '$($algorithm.id)' must contain exactly two primary math blocks." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 
     foreach ($block in $blocks) {
         $inner = $block.Groups["math"].Value
 
-        if ($inner -match '<(?!/?(?:span|mjx))') {
-            throw "Rendered portal quality: '$($algorithm.id)' contains raw HTML markup inside a math block."
-        }
+        if ($inner -match '<(?!/?(?:span|mjx))') { # Check the stated validation precondition.
+            throw "Rendered portal quality: '$($algorithm.id)' contains raw HTML markup inside a math block." # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
 
         $checkedFormulaBlocks++
     }
 
-    if ($html.Contains('MetaheuristicFactory.Create&lt;...&gt;')) {
-        throw "Rendered portal quality: '$($algorithm.id)' still exposes the invalid generic API placeholder."
-    }
+    if ($html.Contains('MetaheuristicFactory.Create&lt;...&gt;')) { # Check that this source or generated artifact contains the required marker.
+        throw "Rendered portal quality: '$($algorithm.id)' still exposes the invalid generic API placeholder." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $canonicalApi =
         Get-MarkdownApiExample ([string]$algorithm.page)
@@ -136,9 +136,9 @@ foreach ($algorithm in @($catalog.algorithms)) {
     $normalizedHtml = $html.Replace("`r`n", "`n")
     $normalizedApi = $encodedApi.Replace("`r`n", "`n")
 
-    if (-not $normalizedHtml.Contains("<pre><code>$normalizedApi</code></pre>")) {
-        throw "Rendered portal quality: '$($algorithm.id)' portal API example is not synchronized with its canonical Markdown page."
-    }
+    if (-not $normalizedHtml.Contains("<pre><code>$normalizedApi</code></pre>")) { # Check that this source or generated artifact contains the required marker.
+        throw "Rendered portal quality: '$($algorithm.id)' portal API example is not synchronized with its canonical Markdown page." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $checkedApiExamples++
 
@@ -150,15 +150,15 @@ foreach ($algorithm in @($catalog.algorithms)) {
 
     if (-not $html.Contains('class="science-link"') -or
         -not $html.Contains('href="' + $expectedHref + '"')) {
-        throw "Rendered portal quality: '$($algorithm.id)' is missing its canonical scientific-documentation link."
-    }
+        throw "Rendered portal quality: '$($algorithm.id)' is missing its canonical scientific-documentation link." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $target =
         Join-Path $Site ("api\" + $doxygenFile)
 
-    if (-not (Test-Path -LiteralPath $target)) {
-        throw "Rendered portal quality: canonical Doxygen target is missing for '$($algorithm.id)': '$doxygenFile'."
-    }
+    if (-not (Test-Path -LiteralPath $target)) { # Check that the required path exists before accessing it.
+        throw "Rendered portal quality: canonical Doxygen target is missing for '$($algorithm.id)': '$doxygenFile'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     $checkedScienceLinks++
 }
@@ -215,9 +215,9 @@ foreach ($check in $componentChecks) {
     $componentHtml =
         Read-Utf8Path (Join-Path $Site $check.page)
 
-    if (-not $componentHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) {
-        throw "Rendered portal quality: '$($check.page)' is not using pinned MathJax 3.2.2."
-    }
+    if (-not $componentHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Check that this source or generated artifact contains the required marker.
+        throw "Rendered portal quality: '$($check.page)' is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     foreach ($entry in @($componentCatalog.entries)) {
         $encoded =
@@ -230,9 +230,9 @@ foreach ($check in $componentChecks) {
                     $encoded +
                     '\]</div>'
 
-                if (-not $componentHtml.Contains($expected)) {
-                    throw "Rendered portal quality: component '$($entry.id)' math formula is not rendered as display mathematics."
-                }
+                if (-not $componentHtml.Contains($expected)) { # Check that this source or generated artifact contains the required marker.
+                    throw "Rendered portal quality: component '$($entry.id)' math formula is not rendered as display mathematics." # Report the missing marker so the affected input can be identified.
+                } # Continue only after the expected content has been found.
 
                 $componentMathBlocks++
             }
@@ -240,17 +240,17 @@ foreach ($check in $componentChecks) {
             "prose" {
                 if (-not $componentHtml.Contains('<div class="formula-note">') -or
                     -not $componentHtml.Contains($encoded)) {
-                    throw "Rendered portal quality: component '$($entry.id)' prose model is missing."
-                }
+                    throw "Rendered portal quality: component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
+                } # Continue only after the expected content has been found.
 
                 $mathWrapped =
                     '<div class="math">\[' +
                     $encoded +
                     '\]</div>'
 
-                if ($componentHtml.Contains($mathWrapped)) {
-                    throw "Rendered portal quality: prose component '$($entry.id)' is incorrectly wrapped in MathJax."
-                }
+                if ($componentHtml.Contains($mathWrapped)) { # Check that this source or generated artifact contains the required marker.
+                    throw "Rendered portal quality: prose component '$($entry.id)' is incorrectly wrapped in MathJax." # Report the missing marker so the affected input can be identified.
+                } # Continue only after the expected content has been found.
 
                 $componentProseModels++
             }
@@ -267,15 +267,15 @@ $thresholdAcceptingPortal =
 
 if (-not $thresholdAcceptingPortal.Contains(
     '../components/threshold-accepting-schedules.html')) {
-    throw "Rendered portal quality: Threshold Accepting portal page is missing the schedule-catalog link."
-}
+    throw "Rendered portal quality: Threshold Accepting portal page is missing the schedule-catalog link." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $thresholdAcceptingDoxygen =
     Join-Path $Site "api\threshold_accepting_schedules.html"
 
-if (-not (Test-Path -LiteralPath $thresholdAcceptingDoxygen)) {
-    throw "Rendered portal quality: canonical Threshold Accepting schedule Doxygen page is missing."
-}
+if (-not (Test-Path -LiteralPath $thresholdAcceptingDoxygen)) { # Check that the required path exists before accessing it.
+    throw "Rendered portal quality: canonical Threshold Accepting schedule Doxygen page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 foreach ($dueckAlgorithm in @(
     "great-deluge-dueck-1993",
     "record-to-record-travel-dueck-1993",
@@ -287,16 +287,16 @@ foreach ($dueckAlgorithm in @(
 
     if (-not $dueckPortal.Contains(
         '../components/acceptance-based-trajectory-methods.html')) {
-        throw "Rendered portal quality: '$dueckAlgorithm' is missing its acceptance-family link."
-    }
+        throw "Rendered portal quality: '$dueckAlgorithm' is missing its acceptance-family link." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $acceptanceDoxygen =
     Join-Path $Site "api\acceptance_based_trajectory_methods.html"
 
-if (-not (Test-Path -LiteralPath $acceptanceDoxygen)) {
-    throw "Rendered portal quality: canonical acceptance-based trajectory Doxygen page is missing."
-}
+if (-not (Test-Path -LiteralPath $acceptanceDoxygen)) { # Check that the required path exists before accessing it.
+    throw "Rendered portal quality: canonical acceptance-based trajectory Doxygen page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 $pathRelinkingCatalog =
     (Read-Utf8Path (Join-Path $Root "docs\path-relinking-strategy-catalog.json")) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
@@ -304,9 +304,9 @@ $pathRelinkingCatalog =
 $pathRelinkingHtml =
     Read-Utf8Path (Join-Path $Site "components\path-relinking-strategies.html")
 
-if (-not $pathRelinkingHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) {
-    throw "Rendered portal quality: Path Relinking component is not using pinned MathJax 3.2.2."
-}
+if (-not $pathRelinkingHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Check that this source or generated artifact contains the required marker.
+    throw "Rendered portal quality: Path Relinking component is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($entry in @($pathRelinkingCatalog.implemented)) {
     $encoded =
@@ -317,9 +317,9 @@ foreach ($entry in @($pathRelinkingCatalog.implemented)) {
         $encoded +
         '\]</div>'
 
-    if (-not $pathRelinkingHtml.Contains($expected)) {
-        throw "Rendered portal quality: Path Relinking component '$($entry.id)' math formula is not rendered as display mathematics."
-    }
+    if (-not $pathRelinkingHtml.Contains($expected)) { # Check that this source or generated artifact contains the required marker.
+        throw "Rendered portal quality: Path Relinking component '$($entry.id)' math formula is not rendered as display mathematics." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $componentMathBlocks++
 }
@@ -330,17 +330,17 @@ foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) {
 
     if (-not $pathRelinkingHtml.Contains('<div class="formula-note">') -or
         -not $pathRelinkingHtml.Contains($encoded)) {
-        throw "Rendered portal quality: Path Relinking component '$($entry.id)' prose model is missing."
-    }
+        throw "Rendered portal quality: Path Relinking component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $mathWrapped =
         '<div class="math">\[' +
         $encoded +
         '\]</div>'
 
-    if ($pathRelinkingHtml.Contains($mathWrapped)) {
-        throw "Rendered portal quality: Path Relinking prose component '$($entry.id)' is incorrectly wrapped in MathJax."
-    }
+    if ($pathRelinkingHtml.Contains($mathWrapped)) { # Check that this source or generated artifact contains the required marker.
+        throw "Rendered portal quality: Path Relinking prose component '$($entry.id)' is incorrectly wrapped in MathJax." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $componentProseModels++
 }
@@ -350,44 +350,44 @@ $graspPathRelinkingPortal =
 
 if (-not $graspPathRelinkingPortal.Contains(
     '../components/path-relinking-strategies.html')) {
-    throw "Rendered portal quality: GRASP-PR portal page is missing the Advanced Path Relinking component link."
-}
+    throw "Rendered portal quality: GRASP-PR portal page is missing the Advanced Path Relinking component link." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $geneticAlgorithmPortal =
     Read-Utf8Path (Join-Path $Site "algorithms\genetic-algorithm-generational.html")
 
 if (-not $geneticAlgorithmPortal.Contains(
     '../components/advanced-genetic-algorithm-operators.html')) {
-    throw "Rendered portal quality: Generational GA portal page is missing the Advanced Genetic Algorithm operator link."
-}
+    throw "Rendered portal quality: Generational GA portal page is missing the Advanced Genetic Algorithm operator link." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $advancedGeneticDoxygen =
     Join-Path $Site "api\advanced_genetic_algorithm_operators.html"
 
-if (-not (Test-Path -LiteralPath $advancedGeneticDoxygen)) {
-    throw "Rendered portal quality: canonical Advanced Genetic Algorithm Doxygen page is missing."
-}
+if (-not (Test-Path -LiteralPath $advancedGeneticDoxygen)) { # Check that the required path exists before accessing it.
+    throw "Rendered portal quality: canonical Advanced Genetic Algorithm Doxygen page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $memeticAlgorithmPortal =
     Read-Utf8Path (Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html")
 
 if (-not $memeticAlgorithmPortal.Contains(
     '../components/memetic-algorithm-components.html')) {
-    throw "Rendered portal quality: Memetic Algorithm portal page is missing the Memetic components link."
-}
+    throw "Rendered portal quality: Memetic Algorithm portal page is missing the Memetic components link." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $memeticDoxygen =
     Join-Path $Site "api\memetic_algorithm_components.html"
 
-if (-not (Test-Path -LiteralPath $memeticDoxygen)) {
-    throw "Rendered portal quality: canonical Memetic Algorithm component Doxygen page is missing."
-}
+if (-not (Test-Path -LiteralPath $memeticDoxygen)) { # Check that the required path exists before accessing it.
+    throw "Rendered portal quality: canonical Memetic Algorithm component Doxygen page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 $pathRelinkingDoxygen =
     Join-Path $Site "api\path_relinking_strategies.html"
 
-if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) {
-    throw "Rendered portal quality: canonical Path Relinking Doxygen page is missing."
-}
+if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the required path exists before accessing it.
+    throw "Rendered portal quality: canonical Path Relinking Doxygen page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 $apiHtmlFiles =
     @(
         Get-ChildItem `
@@ -425,12 +425,12 @@ foreach ($apiPage in $apiHtmlFiles) {
 
             $observedSources.Add($src)
 
-            if ($src -match '(?i)/es5/es5/') {
-                throw (
+            if ($src -match '(?i)/es5/es5/') { # Check the stated validation precondition.
+                throw ( # Stop before proceeding with invalid or incomplete inputs.
                     "Rendered portal quality: Doxygen page '{0}' contains a duplicated MathJax /es5/es5/ path: {1}" -f
                     $apiPage.Name,
                     $src)
-            }
+            } # Continue only if this validation guard passes.
 
             if ($src -match '(?i)https://cdn\.jsdelivr\.net/npm/mathjax@3\.2\.2/es5/tex(?:-mml)?-chtml(?:-full)?\.js(?:[?#].*)?$') {
                 $validPinnedScript = $true
@@ -438,18 +438,18 @@ foreach ($apiPage in $apiHtmlFiles) {
             }
         }
 
-        if (-not $validPinnedScript) {
-            throw (
+        if (-not $validPinnedScript) { # Check the stated validation precondition.
+            throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "Rendered portal quality: Doxygen page '{0}' does not use an accepted pinned MathJax 3.2.2 CHTML bundle. Observed: {1}" -f
                 $apiPage.Name,
                 ($observedSources -join ', '))
-        }
+        } # Continue only if this validation guard passes.
     }
 }
 
-if ($mathJaxApiPages -eq 0) {
-    throw "Rendered portal quality: no MathJax-enabled Doxygen pages were found."
-}
+if ($mathJaxApiPages -eq 0) { # Check the stated validation precondition.
+    throw "Rendered portal quality: no MathJax-enabled Doxygen pages were found." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host (
     "Rendered portal quality validation passed: {0} algorithm pages, {1} algorithm formula blocks, {2} canonical API examples, {3} scientific links, {4} component math models, {5} prose composite models, {6} pinned-MathJax Doxygen pages." -f

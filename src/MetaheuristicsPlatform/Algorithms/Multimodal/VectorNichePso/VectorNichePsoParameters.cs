@@ -25,8 +25,8 @@ public sealed class VectorNichePsoParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (SwarmSize < 4)
             throw new ArgumentOutOfRangeException(nameof(SwarmSize));
-        if (MaximumIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         if (!double.IsFinite(Inertia) || Inertia < 0.0)
             throw new ArgumentOutOfRangeException(nameof(Inertia));
         if (!double.IsFinite(Cognitive) || Cognitive < 0.0)

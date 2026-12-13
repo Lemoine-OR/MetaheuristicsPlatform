@@ -62,23 +62,23 @@ public sealed class AntSystemOptimizer<
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.AntSystem,
         Name = "Ant System - Dorigo-Maniezzo-Colorni",
         Acronym = "AS",
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families =
+        Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.SwarmIntelligence |
             MetaheuristicFamily.Constructive,
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Swarm |
             MetaheuristicMechanism.Constructive |
             MetaheuristicMechanism.MemoryBased,
-        SearchSpaces =
-            SearchSpaceKind.Binary |
-            SearchSpaceKind.Integer |
-            SearchSpaceKind.Permutation |
-            SearchSpaceKind.Combinatorial |
+        SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+            SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
@@ -116,7 +116,7 @@ public sealed class AntSystemOptimizer<
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
                 problem,
@@ -171,7 +171,7 @@ public sealed class AntSystemOptimizer<
                 AntColonyConstructionResult<TSolution, TPheromoneKey> construction =
                     _construction.Construct(
                         problem,
-                        context.Random,
+                        context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                         pheromones,
                         parameters.Alpha,
                         parameters.Beta,
@@ -182,7 +182,7 @@ public sealed class AntSystemOptimizer<
                 constructionSteps += construction.ConstructionSteps;
                 transitionEvaluations += construction.TransitionEvaluations;
 
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new AntSystemState(
                         iteration - 1,
                         antsConstructed,
@@ -193,7 +193,7 @@ public sealed class AntSystemOptimizer<
                         depositApplications,
                         iterationBest);
 
-                double objective =
+                double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         construction.Solution,
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -206,7 +206,7 @@ public sealed class AntSystemOptimizer<
                     iterationBest = objective;
                 }
 
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new AntSystemState(
                         iteration - 1,
                         antsConstructed,
@@ -223,13 +223,13 @@ public sealed class AntSystemOptimizer<
                         construction.PheromoneKeys,
                         objective));
 
-                StoppingDecision stop =
-                    context.EvaluateStopping(state);
+                StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
             } // Finish the current indexed update before advancing ant.
 
             pheromones.Evaporate();
@@ -251,10 +251,10 @@ public sealed class AntSystemOptimizer<
 
                 if (!double.IsFinite(deposit) ||
                     deposit < 0.0)
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         $"Ant System deposit policy '{_depositPolicy.Id}' returned an invalid deposit.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 foreach (TPheromoneKey key in completed.PheromoneKeys)
                 { // Handle the current key from the input sequence.
@@ -263,7 +263,7 @@ public sealed class AntSystemOptimizer<
                 } // Finish the current key before advancing the sequence.
             } // Finish the current indexed update before advancing ant.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new AntSystemState(
                     iteration,
                     antsConstructed,
@@ -274,12 +274,12 @@ public sealed class AntSystemOptimizer<
                     depositApplications,
                     iterationBest);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 iterationBest,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
             {

@@ -97,12 +97,12 @@ public sealed class ReactiveTabuSearchOptimizer<
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = "reactive-tabu-search-battiti-tecchiolli-1994",
             Name = "Reactive Tabu Search",
             Acronym = "RTS",
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-            Families =
+            Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased |
                 MetaheuristicFamily.LocalSearch,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
@@ -110,22 +110,22 @@ public sealed class ReactiveTabuSearchOptimizer<
                 MetaheuristicMechanism.Trajectory |
                 MetaheuristicMechanism.MemoryBased |
                 MetaheuristicMechanism.Adaptive,
-            SearchSpaces =
-                SearchSpaceKind.Continuous |
-                SearchSpaceKind.Binary |
-                SearchSpaceKind.Integer |
-                SearchSpaceKind.Permutation |
-                SearchSpaceKind.Combinatorial |
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+                SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     TabuSearchReferences.BattitiTecchiolli1994,
                     TabuSearchReferences.Glover1989,
                     TabuSearchReferences.Glover1990,
                     TabuSearchReferences.GloverLaguna1997
-                }
+                } // Keep the array entries together as one ordered input.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -252,7 +252,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
         ReactiveTabuSearchState state = CreateState(
             currentObjective,
-            context.State.BestFitness,
+            context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
             movesExamined,
             applicableMoves,
             candidateEvaluations,
@@ -275,13 +275,13 @@ public sealed class ReactiveTabuSearchOptimizer<
             diversificationMovesRemaining,
             iterationsSinceBestImprovement);
 
-        StoppingDecision stop =
-            context.EvaluateStopping(state);
+        StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+            context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         while (true)
         { // Perform one pass while the loop condition still permits progress.
@@ -327,7 +327,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 {
                     state = CreateState(
                         currentObjective,
-                        context.State.BestFitness,
+                        context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                         movesExamined,
                         applicableMoves,
                         candidateEvaluations,
@@ -359,7 +359,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
                 state = CreateState(
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     movesExamined,
                     applicableMoves,
                     candidateEvaluations,
@@ -382,17 +382,17 @@ public sealed class ReactiveTabuSearchOptimizer<
                     diversificationMovesRemaining,
                     iterationsSinceBestImprovement);
 
-                context.CompleteIteration(
+                context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                     currentObjective,
-                    state);
+                    state); // Publish the algorithm-specific state after completing this iteration.
 
                 stop =
-                    context.EvaluateStopping(state);
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 continue;
             }
@@ -453,7 +453,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
                     if (!aspirationCriterion.IsAspirational(
                             in preEvaluationAspirationContext,
-                            problem.Sense))
+                            problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     {
                         tabuRejections++;
                         continue;
@@ -488,7 +488,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
                 state = CreateState(
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     movesExamined,
                     applicableMoves,
                     candidateEvaluations,
@@ -512,12 +512,12 @@ public sealed class ReactiveTabuSearchOptimizer<
                     iterationsSinceBestImprovement);
 
                 stop =
-                    context.EvaluateStopping(state);
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 if (isTabu &&
                     !aspirationGrantedBeforeEvaluation)
@@ -532,7 +532,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
                     if (!aspirationCriterion.IsAspirational(
                             in aspirationContext,
-                            problem.Sense))
+                            problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     {
                         tabuRejections++;
                         continue;
@@ -554,7 +554,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                         candidateObjective,
                         candidateFrequency,
                         parameters.FrequencyPenaltyWeight,
-                        problem.Sense);
+                        problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
                 if (!selected ||
                     problem.Sense.IsBetter(
@@ -586,7 +586,7 @@ public sealed class ReactiveTabuSearchOptimizer<
             {
                 state = CreateState(
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     movesExamined,
                     applicableMoves,
                     candidateEvaluations,
@@ -627,10 +627,10 @@ public sealed class ReactiveTabuSearchOptimizer<
             }
 
             if (admissibleThisIteration <= 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A selected Reactive Tabu Search move requires at least one admissible candidate.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             _moveOperator.Apply(
                 ref solution,
@@ -687,7 +687,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                     iteration,
                     in repetition,
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     ref tenureChanges);
 
             RegisterTabuAttribute(
@@ -724,7 +724,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
             state = CreateState(
                 currentObjective,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 movesExamined,
                 applicableMoves,
                 candidateEvaluations,
@@ -747,19 +747,19 @@ public sealed class ReactiveTabuSearchOptimizer<
                 diversificationMovesRemaining,
                 iterationsSinceBestImprovement);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             stop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop, // Attach the current termination decision when finalizing the run.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 
@@ -789,7 +789,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         ref long diversificationMoves,
         ref int diversificationMovesRemaining,
         ref long iterationsSinceBestImprovement,
-        CancellationToken cancellationToken,
+        CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
         out double resultingObjective)
     {
         TEnumerator enumerator =
@@ -913,7 +913,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 iteration,
                 in repetition,
                 candidateObjective,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 ref tenureChanges);
 
         RegisterTabuAttribute(
@@ -983,17 +983,17 @@ public sealed class ReactiveTabuSearchOptimizer<
                 in reactiveContext);
 
         if (reaction.TabuTenure <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The reactive tabu-tenure policy returned a non-positive tenure.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (reaction.DiversificationRequested &&
             reaction.DiversificationMoves <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "A reactive diversification request must contain a positive move count.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (reaction.TenureChanged)
         {
@@ -1069,7 +1069,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         double candidateObjective,
         long frequency,
         double penaltyWeight,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         if (penaltyWeight <= 0.0 ||
             frequency <= 0)
@@ -1086,10 +1086,10 @@ public sealed class ReactiveTabuSearchOptimizer<
                 : candidateObjective - penalty;
 
         if (!double.IsFinite(score))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The frequency-diversification score became non-finite.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return score;
     }

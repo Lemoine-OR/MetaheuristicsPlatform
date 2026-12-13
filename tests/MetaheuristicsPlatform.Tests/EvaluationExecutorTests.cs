@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -17,7 +17,7 @@ public sealed class EvaluationExecutorTests
                 EvaluationCostHint.Light,
                 EvaluationVariabilityHint.Uniform),
             new EvaluationExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode =
                     EvaluationExecutionMode.Sequential
             },
@@ -30,7 +30,7 @@ public sealed class EvaluationExecutorTests
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             visits,
             static count =>
                 Assert.Equal(1, count));
@@ -49,7 +49,7 @@ public sealed class EvaluationExecutorTests
                 EvaluationCostHint.Heavy,
                 EvaluationVariabilityHint.High),
             new EvaluationExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode =
                     EvaluationExecutionMode.Parallel,
                 MaxDegreeOfParallelism = 4
@@ -64,7 +64,7 @@ public sealed class EvaluationExecutorTests
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             visits,
             static count =>
                 Assert.Equal(1, count));

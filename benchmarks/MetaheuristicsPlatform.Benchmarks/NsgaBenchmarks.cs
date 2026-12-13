@@ -13,7 +13,7 @@ public class NsgaBenchmarks
         new(
             BoundedContinuousSearchSpace.Uniform(6, 0.0, 1.0),
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 OptimizationSense.Minimize // Treat lower objective values as preferable.
             },

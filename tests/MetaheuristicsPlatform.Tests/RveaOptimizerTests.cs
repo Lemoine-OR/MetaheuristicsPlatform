@@ -25,8 +25,8 @@ public sealed class RveaOptimizerTests
         Assert.NotEmpty(result.ParetoFront); // Require the run to retain at least one reported trade-off.
         Assert.True(result.Evaluations > 0); // Check that the run performed objective evaluations.
 
-        Assert.IsType<RveaOptimizer>(
-            MetaheuristicFactory.Create<RveaOptimizer>(
+        Assert.IsType<RveaOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
+            MetaheuristicFactory.Create<RveaOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.Rvea));
 
         foreach (MultiobjectivePoint first in result.ParetoFront) // Select the front member whose nondominance is checked.

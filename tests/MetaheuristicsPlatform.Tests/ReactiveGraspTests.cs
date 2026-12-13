@@ -125,25 +125,25 @@ public sealed class ReactiveGraspTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() =>
             new ReactiveGraspParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 AlphaValues = Array.Empty<double>()
             }.Validate());
 
         Assert.Throws<ArgumentException>(() =>
             new ReactiveGraspParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 AlphaValues = new[] { 0.2, 0.2 }
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReactiveGraspParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 AlphaValues = new[] { -0.1, 0.5 }
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReactiveGraspParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 ProbabilityUpdatePeriod = 0
             }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -160,7 +160,7 @@ public sealed class ReactiveGraspTests
             optimizer.Optimize(
                 new PositiveMinimizationProblem(),
                 new ReactiveGraspParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 20,
                     AlphaValues = new[] { 0.2 },
                     ProbabilityUpdatePeriod = 1
@@ -185,7 +185,7 @@ public sealed class ReactiveGraspTests
             optimizer.Optimize(
                 new PositiveMinimizationProblem(),
                 new GraspParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 20,
                     Alpha = 0.2
                 },
@@ -240,10 +240,10 @@ public sealed class ReactiveGraspTests
     { // Keep scenario setup and checks for PositiveFixedConstructionProcedure together.
         public GraspConstructionResult<int> Construct(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             double alpha,
             int maximumConstructionSteps,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -262,7 +262,7 @@ public sealed class ReactiveGraspTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 

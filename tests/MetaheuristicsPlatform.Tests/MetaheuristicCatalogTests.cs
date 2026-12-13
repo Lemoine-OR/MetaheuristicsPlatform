@@ -10,12 +10,12 @@ public sealed class MetaheuristicCatalogTests
         string[] ids =
             MetaheuristicCatalog.All
                 .Select(static entry => entry.Id)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             ids,
             static id =>
-                Assert.False(
+                Assert.False( // Require the scenario's rejection or negative predicate to hold.
                     string.IsNullOrWhiteSpace(id)));
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -57,10 +57,10 @@ public sealed class MetaheuristicCatalogTests
             replace: true);
 
         DummyAlgorithm algorithm =
-            MetaheuristicFactory.Create<DummyAlgorithm>(
+            MetaheuristicFactory.Create<DummyAlgorithm>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.SimulatedAnnealing);
 
-        Assert.NotNull(
+        Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             algorithm);
     } // End the scenario after all assertions have been evaluated.
 

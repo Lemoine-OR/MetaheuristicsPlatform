@@ -25,7 +25,7 @@ public sealed class PsoFullyConnectedFastPathTests
     {
         var problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     4,
                     -5.0,
                     5.0),
@@ -53,7 +53,7 @@ public sealed class PsoFullyConnectedFastPathTests
         return optimizer.Optimize(
             problem, // Supply the objective, search space, and optimization sense for this run.
             new PsoParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 32,
                 Topology =
                     new FullyConnectedTopology(),
@@ -66,17 +66,17 @@ public sealed class PsoFullyConnectedFastPathTests
                         4.10),
                 Execution =
                     new PsoExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode =
                             PsoExecutionMode.Parallel,
                         MaxDegreeOfParallelism = 4,
                         MinimumParallelWork = 0
-                    }
+                    } // Finish setting the selected fields before passing the constructed object onward.
             },
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(10),
-            new OptimizationOptions
-            {
+            new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+            { // Supply the configuration values before the constructed object is used.
                 Seed = 987654321UL // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.

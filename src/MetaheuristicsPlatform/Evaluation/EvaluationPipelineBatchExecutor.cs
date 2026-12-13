@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Evaluation;
 
@@ -30,18 +30,18 @@ public static class EvaluationPipelineBatchExecutor
         ArgumentNullException.ThrowIfNull(executionOptions);
 
         if (candidates.Length == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Candidate batch cannot be empty.",
                 nameof(candidates));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (fitness.Length != candidates.Length)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Fitness buffer length must equal candidate count.",
                 nameof(fitness));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         EvaluationExecutor.ForCandidates(
             candidates.Length,

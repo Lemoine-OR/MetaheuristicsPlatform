@@ -13,7 +13,7 @@ public sealed class AdaptiveNichingPsoOptimizerTests
     { // Set up the input and exercise the contract under test.
         ContinuousMultimodalOptimizationProblem problem =
             new(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     2,
                     -1.0,
                     1.0),
@@ -28,28 +28,28 @@ public sealed class AdaptiveNichingPsoOptimizerTests
             new AdaptiveNichingPsoOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 problem, // Supply the objective, search space, and optimization sense for this run.
                 new AdaptiveNichingPsoParameters { MaximumIterations = 4, SwarmSize = 24 }, // Bound the search effort so the fixture exercises a small, known run.
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = 55667788UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.NotEmpty(result.Optima);
+        Assert.NotEmpty(result.Optima); // Require the run to report at least one candidate optimum.
         Assert.True(result.Evaluations > 0); // Check that the run performed objective evaluations.
-        Assert.All(
-            result.Optima,
-            point => Assert.True(double.IsFinite(point.Objective)));
+        Assert.All( // Apply the property being tested to every returned element.
+            result.Optima, // Check the reported optima rather than the internal candidate population.
+            point => Assert.True(double.IsFinite(point.Objective))); // Require a finite objective for every reported optimum.
 
-        Assert.IsType<AdaptiveNichingPsoOptimizer>(
-            MetaheuristicFactory.Create<AdaptiveNichingPsoOptimizer>(
+        Assert.IsType<AdaptiveNichingPsoOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
+            MetaheuristicFactory.Create<AdaptiveNichingPsoOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.AdaptiveNichingPso));
 
-        for (int i = 0; i < result.Optima.Count; i++)
-        for (int j = i + 1; j < result.Optima.Count; j++)
+        for (int i = 0; i < result.Optima.Count; i++) // Select the first optimum of each unordered pair.
+        for (int j = i + 1; j < result.Optima.Count; j++) // Visit only later optima to avoid duplicate pairs and self-comparison.
             Assert.True( // Require the predicate below to hold for the resulting state.
                 MultimodalDistance(
                     result.Optima[i].Solution,
-                    result.Optima[j].Solution) > 0.0);
+                    result.Optima[j].Solution) > 0.0); // Check the two reported solutions are at positive distance.
     } // End the scenario after all assertions have been evaluated.
 
     private static double MultimodalDistance(

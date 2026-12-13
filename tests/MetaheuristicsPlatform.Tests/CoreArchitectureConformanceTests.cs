@@ -25,12 +25,12 @@ public sealed class CoreArchitectureConformanceTests
         { // Perform one pass while the loop condition still permits progress.
             StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 OptimizationResult<double> result = context.Complete(stop);
                 Assert.Equal(5.0, result.BestFitness);
                 Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
                 return;
-            }
+            } // Keep the early return scoped to a positive stop decision.
 
             current -= 1.0;
             context.Evaluate(current);
@@ -125,7 +125,7 @@ public sealed class CoreArchitectureConformanceTests
         MetaheuristicFamily family,
         MetaheuristicMechanism mechanism) =>
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = id,
             Name = id,
             SolutionModel = solutionModel,
@@ -137,7 +137,7 @@ public sealed class CoreArchitectureConformanceTests
 
     private sealed class ScalarProblem : IOptimizationProblem<double>
     { // Keep scenario setup and checks for ScalarProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(double solution) => solution;
     } // End the fixture scope for ScalarProblem.

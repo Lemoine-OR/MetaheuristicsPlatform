@@ -24,17 +24,17 @@ public sealed class ConstantDePopulationSizePolicy :
         in DePopulationSizeContext context)
     { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (context.MinimumPopulationSize <= 0 ||
             context.MinimumPopulationSize >
                 context.InitialPopulationSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ConstantDePopulationSizePolicy.

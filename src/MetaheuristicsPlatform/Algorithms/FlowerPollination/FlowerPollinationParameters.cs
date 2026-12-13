@@ -21,8 +21,8 @@ public sealed class FlowerPollinationParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (PopulationSize < 3)
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));
-        if (MaximumIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         if (!double.IsFinite(GlobalPollinationProbability) ||
             GlobalPollinationProbability <= 0.0 ||
             GlobalPollinationProbability >= 1.0)

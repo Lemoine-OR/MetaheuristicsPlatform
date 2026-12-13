@@ -39,7 +39,7 @@ public sealed class BestNeighborhoodGuideSelectorTests
     } // End the scenario after all assertions have been evaluated.
 
     private static PsoSocialContext CreateContext(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double[] fitness)
     { // Assemble the fixture supplied by CreateContext.
         double[][] positions =

@@ -17,19 +17,19 @@ public sealed class CmaEsOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CmaEs,
             Name = "Covariance Matrix Adaptation Evolution Strategy",
             Acronym = "CMA-ES",
             SolutionModel =
                 MetaheuristicSolutionModel.Population,
-            Families =
+            Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Evolutionary,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.MemoryBased,
-            SearchSpaces =
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -71,19 +71,19 @@ public sealed class CmaEsOptimizer :
 
         if (problem is not
             ISpanContinuousOptimizationProblem continuousProblem)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "CMA-ES requires ISpanContinuousOptimizationProblem.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int dimension =
             continuousProblem.SearchSpace.Dimension;
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "CMA-ES requires a positive search-space dimension.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int lambda =
             parameters.PopulationSize > 0
@@ -102,11 +102,11 @@ public sealed class CmaEsOptimizer :
                 : lambda / 2;
 
         if (mu <= 0 || mu > lambda)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parameters.ParentCount),
                 "Resolved CMA-ES parent count must lie in [1,lambda].");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double[] weights =
             BuildPositiveWeights(mu);
@@ -185,7 +185,7 @@ public sealed class CmaEsOptimizer :
             new double[dimension * dimension];
 
         double[] axisScales =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int i = 0; i < dimension; i++)
         { // Process the current item selected by the i index.
@@ -197,10 +197,10 @@ public sealed class CmaEsOptimizer :
         double conditionNumber = 1.0;
 
         double[] pSigma =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] pC =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[][] population =
             new double[lambda][];
@@ -217,30 +217,30 @@ public sealed class CmaEsOptimizer :
         for (int k = 0; k < lambda; k++)
         { // Process the current item selected by the k index.
             population[k] =
-                new double[dimension];
+                new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
             normalizedSteps[k] =
-                new double[dimension];
+                new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
             order[k] = k;
         } // Finish the current indexed update before advancing k.
 
         double[] z =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] transformed =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] deltaMean =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] whitenedDelta =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         var gaussian =
             new CmaEsGaussianSampler();
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
                 problem,
@@ -276,7 +276,7 @@ public sealed class CmaEsOptimizer :
             for (int k = 0; k < lambda; k++)
             { // Process the current item selected by the k index.
                 gaussian.Fill(
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     z);
 
                 CmaEsSymmetricEigenSolver.Transform(
@@ -309,7 +309,7 @@ public sealed class CmaEsOptimizer :
                         sigma;
                 } // Finish the current indexed update before advancing i.
 
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new CmaEsState(
                         Generation: generation - 1,
                         PopulationSize: lambda,
@@ -318,16 +318,16 @@ public sealed class CmaEsOptimizer :
                         ConditionNumberEstimate: conditionNumber,
                         GenerationBestFitness: generationBest);
 
-                double objective =
+                double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         candidate, // Evaluate the proposed candidate through the run's accounting context.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (!double.IsFinite(objective))
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "CMA-ES requires finite objective values.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 fitness[k] =
                     objective;
@@ -342,7 +342,7 @@ public sealed class CmaEsOptimizer :
                 }
 
                 StoppingDecision partialStop =
-                    context.EvaluateStopping(state);
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (partialStop.ShouldStop)
                 {
@@ -357,7 +357,7 @@ public sealed class CmaEsOptimizer :
                 order,
                 (left, right) =>
                     CompareFitness(
-                        problem.Sense,
+                        problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                         fitness[left],
                         fitness[right]));
 
@@ -504,10 +504,10 @@ public sealed class CmaEsOptimizer :
                         rankMu;
 
                     if (!double.IsFinite(updated))
-                    {
+                    { // Reject values that fail the numeric validity check before further arithmetic.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "CMA-ES covariance update became non-finite.");
-                    }
+                    } // Keep the validation failure inside the guard condition.
 
                     covariance[rc] =
                         updated;
@@ -527,10 +527,10 @@ public sealed class CmaEsOptimizer :
 
             if (!double.IsFinite(sigma) ||
                 sigma <= 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "CMA-ES step-size adaptation produced an invalid sigma.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             conditionNumber =
                 CmaEsSymmetricEigenSolver.Decompose(
@@ -547,12 +547,12 @@ public sealed class CmaEsOptimizer :
 
             if (!double.IsFinite(conditionNumber) ||
                 conditionNumber <= 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "CMA-ES covariance condition estimate is invalid.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new CmaEsState(
                     Generation: generation,
                     PopulationSize: lambda,
@@ -561,12 +561,12 @@ public sealed class CmaEsOptimizer :
                     ConditionNumberEstimate: conditionNumber,
                     GenerationBestFitness: generationBest);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 generationBest,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision generationStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (generationStop.ShouldStop)
             {
@@ -628,27 +628,27 @@ public sealed class CmaEsOptimizer :
         if (parameters.InitialMean is not null)
         {
             if (parameters.InitialMean.Length != dimension)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "InitialMean dimension does not match the search space.",
                     nameof(parameters));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             double[] mean =
                 (double[])parameters.InitialMean.Clone();
 
             if (!searchSpace.Contains(mean))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(parameters),
                     "InitialMean must belong to the bounded search space.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return mean;
         }
 
         double[] center =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         ReadOnlySpan<double> lower =
             searchSpace.LowerBounds;
@@ -704,10 +704,10 @@ public sealed class CmaEsOptimizer :
 
         if (!double.IsFinite(sigma) ||
             sigma <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to derive a valid default CMA-ES initial step size.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return sigma;
     }
@@ -728,7 +728,7 @@ public sealed class CmaEsOptimizer :
     }
 
     private static int CompareFitness(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double left,
         double right)
     {

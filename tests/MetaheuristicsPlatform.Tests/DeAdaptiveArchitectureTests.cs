@@ -90,7 +90,7 @@ public sealed class DeAdaptiveArchitectureTests
                 123UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 4,
@@ -157,7 +157,7 @@ public sealed class DeAdaptiveArchitectureTests
                 capacity: 3,
                 dimension: 2);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(99UL);
@@ -191,7 +191,7 @@ public sealed class DeAdaptiveArchitectureTests
                 capacity: 4,
                 dimension: 3);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(1234UL);
@@ -202,7 +202,7 @@ public sealed class DeAdaptiveArchitectureTests
         { // Process the current item selected by the i index.
             double[] vector =
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     (double)i,
                     i + 1.0,
                     i + 2.0
@@ -212,7 +212,7 @@ public sealed class DeAdaptiveArchitectureTests
                 vector,
                 random);
 
-            Assert.InRange(
+            Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 archive.Count,
                 1,
                 archive.Capacity);

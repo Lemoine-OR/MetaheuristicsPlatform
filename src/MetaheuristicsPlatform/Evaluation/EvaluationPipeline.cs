@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Evaluation.Instrumentation;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Evaluation;
 
@@ -54,19 +54,19 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
         if (feedbackMode != ImprovementFeedbackMode.None &&
             improver is null)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Baldwinian or Lamarckian feedback requires an improvement stage.",
                 nameof(improver));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (feedbackMode == ImprovementFeedbackMode.Lamarckian &&
             feedback is null)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Lamarckian feedback requires an ILamarckianFeedback implementation.",
                 nameof(feedback));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         FeedbackMode = feedbackMode;
         EvaluationCharacteristics = evaluationCharacteristics;
@@ -107,7 +107,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     private EvaluationPipelineResult<TSolution>
         EvaluateUninstrumented(
             ref TCandidate candidate,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -166,7 +166,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     private EvaluationPipelineResult<TSolution>
         EvaluateInstrumented(
             ref TCandidate candidate,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 

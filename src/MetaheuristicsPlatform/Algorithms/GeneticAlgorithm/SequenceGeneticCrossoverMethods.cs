@@ -44,17 +44,17 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
     internal static void ValidateParents(
         T[] firstParent,
         T[] secondParent,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Check the preconditions handled by ValidateParents.
         ArgumentNullException.ThrowIfNull(firstParent);
         ArgumentNullException.ThrowIfNull(secondParent);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (firstParent.Length != secondParent.Length)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Sequence crossover requires parents with equal lengths.");
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up OnePointGeneticCrossoverMethod.
 
@@ -89,7 +89,7 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
             random.NextInt32(firstParent.Length - 1);
 
         int right =
-            random.NextInt32(
+            random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 left + 1,
                 firstParent.Length + 1);
 
@@ -118,9 +118,9 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         if (!double.IsFinite(exchangeProbability) ||
             exchangeProbability < 0.0 ||
             exchangeProbability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(exchangeProbability));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         ExchangeProbability = exchangeProbability;
     } // Complete UniformGeneticCrossoverMethod construction after its initialization steps.

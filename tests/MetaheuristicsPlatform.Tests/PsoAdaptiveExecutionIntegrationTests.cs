@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm fa
 using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using EvaluationParallelMode = MetaheuristicsPlatform.Execution.EvaluationExecutionMode;
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
@@ -41,7 +41,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
     {
         var problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     32,
                     -5.12,
                     5.12),
@@ -77,7 +77,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
         return new ParticleSwarmOptimizer().Optimize(
             problem, // Supply the objective, search space, and optimization sense for this run.
             new PsoParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 80,
                 Topology =
                     new FullyConnectedTopology(),
@@ -90,19 +90,19 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
                         4.10),
                 MovementExecution =
                     new PsoExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode = movementMode
-                    },
+                    }, // Finish setting the selected fields before passing the constructed object onward.
                 EvaluationExecution =
                     new EvaluationExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode = evaluationMode
-                    }
+                    } // Finish setting the selected fields before passing the constructed object onward.
             },
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(10),
-            new OptimizationOptions
-            {
+            new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+            { // Supply the configuration values before the constructed object is used.
                 Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.

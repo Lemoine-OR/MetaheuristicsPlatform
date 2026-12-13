@@ -12,9 +12,9 @@ public sealed class UndirectedGraphBuilder
     public UndirectedGraphBuilder(int nodeCount) // Initializes a graph builder.
     { // Establish the initial state of UndirectedGraphBuilder.
         if (nodeCount <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(nodeCount));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         NodeCount = nodeCount;
     } // Complete UndirectedGraphBuilder construction after its initialization steps.
@@ -130,8 +130,8 @@ public sealed class UndirectedGraphBuilder
     private void ValidateNode(int node)
     { // Check the preconditions handled by ValidateNode.
         if ((uint)node >= (uint)NodeCount)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(node));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up UndirectedGraphBuilder.

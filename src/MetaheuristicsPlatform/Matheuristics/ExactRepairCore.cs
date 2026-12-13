@@ -267,7 +267,7 @@ internal static class ExactRepairToolkit
 
     public static MatheuristicPoint Initialize(
         IExactRepairMatheuristicDomain domain,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the state consumed by the first search update.
         MatheuristicPoint initial = domain.CreateInitial(random);
         ValidatePoint(domain, initial, requireIntegerFeasible: true);
@@ -276,8 +276,8 @@ internal static class ExactRepairToolkit
 
     public static MatheuristicSolveResult SolveRelaxation(
         IExactRepairMatheuristicDomain domain,
-        ExactRepairRequest request,
-        CancellationToken cancellationToken,
+        ExactRepairRequest request, // Receive the subproblem objective and restrictions imposed by the caller.
+        CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
         ref int relaxationSolves)
     {
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -307,8 +307,8 @@ internal static class ExactRepairToolkit
 
     public static MatheuristicSolveResult SolveExact(
         IExactRepairMatheuristicDomain domain,
-        ExactRepairRequest request,
-        CancellationToken cancellationToken,
+        ExactRepairRequest request, // Receive the subproblem objective and restrictions imposed by the caller.
+        CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
         ref int exactSolves)
     {
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -367,14 +367,14 @@ internal static class ExactRepairToolkit
     public static bool Better(
         MatheuristicPoint candidate,
         MatheuristicPoint incumbent,
-        OptimizationSense sense) =>
+        OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         sense == OptimizationSense.Minimize
             ? candidate.Objective < incumbent.Objective
             : candidate.Objective > incumbent.Objective;
 
     public static double ImprovementCutoff(
         MatheuristicPoint incumbent,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double amount) =>
         sense == OptimizationSense.Minimize
             ? incumbent.Objective - amount
@@ -390,10 +390,10 @@ internal static class ExactRepairToolkit
 
         double distance = 0.0;
 
-        for (int index = 0; index < first.Count; index++)
+        for (int index = 0; index < first.Count; index++) // Pair coordinates by index while comparing the two inputs.
             distance += Math.Abs(first[index] - second[index]);
 
-        return distance;
+        return distance; // Return the distance after accumulating the contributions from the compared inputs.
     }
 
     public static int HammingDistance(
@@ -408,7 +408,7 @@ internal static class ExactRepairToolkit
 
         int distance = 0;
 
-        for (int index = 0; index < first.Count; index++)
+        for (int index = 0; index < first.Count; index++) // Pair coordinates by index while comparing the two inputs.
         { // Process the current item selected by the index index.
             if (kinds[index] != MatheuristicVariableKind.Binary)
                 continue;
@@ -417,20 +417,20 @@ internal static class ExactRepairToolkit
                 distance++;
         } // Finish the current indexed update before advancing index.
 
-        return distance;
+        return distance; // Return the distance after accumulating the contributions from the compared inputs.
     }
 
     public static int[] BinaryIndices(IExactRepairMatheuristicDomain domain) =>
         Enumerable.Range(0, domain.VariableKinds.Count)
             .Where(index => domain.VariableKinds[index] == MatheuristicVariableKind.Binary)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     public static int[] ActiveBinaryIndices(
         IExactRepairMatheuristicDomain domain,
         MatheuristicPoint point) =>
         BinaryIndices(domain)
             .Where(index => point.Values[index] >= 0.5)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     public static MatheuristicOptimizationResult Result(
         MatheuristicPoint best,
@@ -471,7 +471,7 @@ internal static class ExactRepairToolkit
 
     private static void ValidateRequest(
         IExactRepairMatheuristicDomain domain,
-        ExactRepairRequest request)
+        ExactRepairRequest request) // Receive the subproblem objective and restrictions imposed by the caller.
     { // Check the preconditions handled by ValidateRequest.
         ArgumentNullException.ThrowIfNull(request);
 

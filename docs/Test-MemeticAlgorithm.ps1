@@ -9,8 +9,8 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Memetic Algorithm validation: missing '$Relative'."
-    }
+        throw "Memetic Algorithm validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -24,9 +24,9 @@ function Require-Contains(
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if (-not $text.Contains($marker)) {
-            throw "Memetic Algorithm validation: '$Relative' is missing '$marker'."
-        }
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Memetic Algorithm validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
@@ -34,9 +34,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version]([string]$version.version) -lt [version]"0.43.0") {
-    throw "Memetic Algorithm validation: expected repository version 0.43.0 or later."
-}
+if ([version]([string]$version.version) -lt [version]"0.43.0") { # Check the repository version against the guard used by this validator.
+    throw "Memetic Algorithm validation: expected repository version 0.43.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GenerationalGeneticAlgorithmOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -142,21 +142,21 @@ $deferred =
     @($catalog.entries |
       Where-Object status -eq "reviewed-deferred")
 
-if ($implemented.Count -ne 7) {
-    throw "Memetic Algorithm validation: expected seven executable memetic components."
-}
+if ($implemented.Count -ne 7) { # Check the number of matching entries before using the result.
+    throw "Memetic Algorithm validation: expected seven executable memetic components." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ($deferred.Count -ne 2) {
-    throw "Memetic Algorithm validation: expected two reviewed/deferred memetic extensions."
-}
+if ($deferred.Count -ne 2) { # Check the number of matching entries before using the result.
+    throw "Memetic Algorithm validation: expected two reviewed/deferred memetic extensions." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 foreach ($entry in @($catalog.entries)) {
     if ([string]::IsNullOrWhiteSpace(
             [string]$entry.formulaMode) -or
         [string]::IsNullOrWhiteSpace(
             [string]$entry.formula)) {
-        throw "Memetic Algorithm validation: '$($entry.id)' lacks a scientific model."
-    }
+        throw "Memetic Algorithm validation: '$($entry.id)' lacks a scientific model." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 Require-Contains `
@@ -215,13 +215,13 @@ $memeticBuilderSafety =
 if ([regex]::IsMatch(
         $memeticBuilderSafety,
         '(?<![A-Za-z0-9_])\$home(?![A-Za-z0-9_])')) {
-    throw "Memetic Algorithm validation: builder must not use automatic `$HOME through `$home."
-}
+    throw "Memetic Algorithm validation: builder must not use automatic `$HOME through `$home." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($character in $memeticBuilderSafety.ToCharArray()) {
-    if ([int]$character -gt 127) {
-        throw "Memetic Algorithm validation: builder source must remain ASCII-only for Windows PowerShell 5.1."
-    }
+    if ([int]$character -gt 127) { # Check the stated validation precondition.
+        throw "Memetic Algorithm validation: builder source must remain ASCII-only for Windows PowerShell 5.1." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 Write-Host `
     "Memetic Algorithm validation passed: shared GA engine + 5 local-improvement policies + Lamarckian/Baldwinian learning + exact common evaluation accounting." `

@@ -11,9 +11,9 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
     public MaxEvaluationsStoppingCriterion(long maxEvaluations) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxEvaluationsStoppingCriterion.
         if (maxEvaluations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maxEvaluations));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         MaxEvaluations = maxEvaluations;
     } // Complete MaxEvaluationsStoppingCriterion construction after its initialization steps.

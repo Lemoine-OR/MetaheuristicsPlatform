@@ -62,17 +62,17 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (!double.IsFinite(duplicateDistanceTolerance) ||
             duplicateDistanceTolerance < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(duplicateDistanceTolerance));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(minimumQualityDistance) ||
             minimumQualityDistance < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(minimumQualityDistance));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         QualityTierSize = qualityTierSize;
         DuplicateDistanceTolerance = duplicateDistanceTolerance;
@@ -109,21 +109,21 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (qualityReferenceSetSize != QualityTierSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The configured quality tier must equal ScatterSearchParameters.QualityReferenceSetSize.",
                 nameof(qualityReferenceSetSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (referenceSetSize <= QualityTierSize)
             throw new ArgumentOutOfRangeException(nameof(referenceSetSize));
 
         if (population.Count < referenceSetSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The diversified population is smaller than the requested RefSet.",
                 nameof(population));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         referenceSet.Clear();
 
@@ -174,10 +174,10 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Finish the current candidate before advancing the sequence.
 
         if (referenceSet.Count < QualityTierSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The diversified population does not contain enough mutually admissible solutions for the quality tier.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         while (referenceSet.Count < referenceSetSize)
         { // Perform one pass while the loop condition still permits progress.
@@ -216,10 +216,10 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             } // Finish the current candidate before advancing the sequence.
 
             if (selected is null)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The diversified population does not contain enough distinct solutions to fill the diversity tier.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             referenceSet.Add(
                 ClonePoint(
@@ -251,11 +251,11 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (referenceSet.Count <= QualityTierSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "A two-tier RefSet must contain at least one diversity member.",
                 nameof(referenceSet));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (IsDuplicate(
                 referenceSet,
@@ -449,10 +449,10 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (!double.IsFinite(value) ||
             value < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Scatter Search distance functions must return a finite non-negative value.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return value;
     }
@@ -469,7 +469,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
     private static int CompareObjectives(
         double left,
         double right,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         if (sense.IsBetter(left, right))
             return -1;
@@ -497,10 +497,10 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
     { // Establish the initial state of MaxMinScatterSearchReferenceSetRebuildingMethod.
         if (!double.IsFinite(duplicateDistanceTolerance) ||
             duplicateDistanceTolerance < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(duplicateDistanceTolerance));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         DuplicateDistanceTolerance = duplicateDistanceTolerance;
     } // Complete MaxMinScatterSearchReferenceSetRebuildingMethod construction after its initialization steps.
@@ -531,10 +531,10 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
 
         if (qualityReferenceSetSize <= 0 ||
             qualityReferenceSetSize >= referenceSet.Count)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(qualityReferenceSetSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int targetSize = referenceSet.Count;
 
@@ -565,7 +565,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                             return 0;
                         }))
                 .Take(qualityReferenceSetSize)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         foreach (ScatterSearchReferencePoint<TSolution> member in qualityTier)
         { // Handle the current member from the input sequence.
@@ -689,10 +689,10 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
 
         if (!double.IsFinite(value) ||
             value < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Scatter Search distance functions must return a finite non-negative value.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return value;
     }
@@ -739,7 +739,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
                                 left.Point.Objective,
                                 right.Point.Objective,
                                 _sense)))
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         var result =
             new List<ScatterSearchSubset<TSolution>>();
@@ -781,7 +781,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
                 pair
                     .Append(bestOutside)
                     .OrderBy(static value => value)
-                    .ToArray();
+                    .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             if (AddUniqueRaw(type2, triple))
             {
@@ -810,7 +810,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
                 triple
                     .Append(bestOutside)
                     .OrderBy(static value => value)
-                    .ToArray();
+                    .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             if (AddUniqueRaw(type3, quadruple))
             {
@@ -827,7 +827,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
             int[] bestSubset =
                 Enumerable
                     .Range(0, size)
-                    .ToArray();
+                    .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             AddIfAdmissible(
                 bestSubset,
@@ -872,7 +872,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         var members =
             rankedIndices
                 .Select(index => ranked[index].Point)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         if (!members.Any(static point => point.IsNew))
             return;
@@ -906,7 +906,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
     private static int CompareObjectives(
         double left,
         double right,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         if (sense.IsBetter(left, right))
             return -1;

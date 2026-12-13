@@ -15,7 +15,7 @@ public sealed class BatAlgorithmOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.BatAlgorithm,
             Name = "Bat Algorithm",
             Acronym = "BA",
@@ -57,7 +57,7 @@ public sealed class BatAlgorithmOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException(
                 "Bat Algorithm requires ISpanContinuousOptimizationProblem.");
 
@@ -67,7 +67,7 @@ public sealed class BatAlgorithmOptimizer :
         int dimension =
             searchSpace.Dimension;
 
-        if (dimension <= 0)
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Bat Algorithm requires a positive dimension.");
 
@@ -96,13 +96,13 @@ public sealed class BatAlgorithmOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             positions[i] =
-                new double[dimension];
+                new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
             velocities[i] =
-                new double[dimension];
+                new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
         } // Finish the current indexed update before advancing i.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
                 problem,
@@ -126,7 +126,7 @@ public sealed class BatAlgorithmOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             searchSpace.Sample(
-                context.Random,
+                context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 positions[i]);
 
             objectives[i] =
@@ -136,8 +136,8 @@ public sealed class BatAlgorithmOptimizer :
 
             RequireFinite(objectives[i]);
 
-            StoppingDecision stop =
-                context.EvaluateStopping(state);
+            StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -146,7 +146,7 @@ public sealed class BatAlgorithmOptimizer :
         int acceptedMoves = 0;
 
         double[] candidate =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
@@ -157,7 +157,7 @@ public sealed class BatAlgorithmOptimizer :
             int bestIndex =
                 BestIndex(
                     objectives,
-                    problem.Sense);
+                    problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             double[] best =
                 (double[])positions[bestIndex].Clone();
@@ -168,7 +168,7 @@ public sealed class BatAlgorithmOptimizer :
             double meanLoudness =
                 loudness.Average();
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new BatAlgorithmState(
                     iteration - 1,
                     BatAlgorithmPhase.Search,
@@ -187,7 +187,7 @@ public sealed class BatAlgorithmOptimizer :
                     ) *
                     context.Random.NextDouble();
 
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     velocities[i][d] +=
                         (
@@ -211,7 +211,7 @@ public sealed class BatAlgorithmOptimizer :
                         ) -
                         1.0;
 
-                    for (int d = 0; d < dimension; d++)
+                    for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
                         candidate[d] =
                             best[d] +
@@ -265,15 +265,15 @@ public sealed class BatAlgorithmOptimizer :
                     acceptedMoves++;
                 }
 
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with
                     {
                         AcceptedMoves = acceptedMoves,
                         MeanLoudness = loudness.Average()
                     };
 
-                StoppingDecision stop =
-                    context.EvaluateStopping(state);
+                StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -282,9 +282,9 @@ public sealed class BatAlgorithmOptimizer :
             bestIndex =
                 BestIndex(
                     objectives,
-                    problem.Sense);
+                    problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new BatAlgorithmState(
                     iteration,
                     BatAlgorithmPhase.CompletedIteration,
@@ -293,12 +293,12 @@ public sealed class BatAlgorithmOptimizer :
                     loudness.Average(),
                     objectives[bestIndex]);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 state.IterationBestFitness,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
                 return context.Complete(iterationStop, state);
@@ -313,7 +313,7 @@ public sealed class BatAlgorithmOptimizer :
 
     private static int BestIndex(
         ReadOnlySpan<double> values,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int best = 0;
 
@@ -333,9 +333,9 @@ public sealed class BatAlgorithmOptimizer :
     private static void RequireFinite(double value)
     {
         if (!double.IsFinite(value))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Bat Algorithm requires finite objective values.");
-        }
+        } // Keep the validation failure inside the guard condition.
     }
 } // End the scope of the members that make up BatAlgorithmOptimizer.

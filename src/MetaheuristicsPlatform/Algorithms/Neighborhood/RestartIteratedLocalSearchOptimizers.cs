@@ -27,7 +27,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "multi-start-local-search",
         Name = "Multi-Start Local Search",
         Acronym = "MSLS",
@@ -38,10 +38,10 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             NeighborhoodSearchReferences.Marti2003,
             NeighborhoodSearchReferences.Talbi2009
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <inheritdoc />
@@ -88,9 +88,9 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
             StoppingDecision stop = context.EvaluateStopping( // Check whether the current evaluation counters or state require termination.
                 new MultiStartLocalSearchState(start, acceptedMoves));
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop);
-            }
+            } // Keep the early return scoped to a positive stop decision.
 
             LocalSearchProcedureResult localResult = _localSearch.Improve(
                 ref solution,
@@ -109,9 +109,9 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
             stop = context.EvaluateStopping(
                 new MultiStartLocalSearchState(start, acceptedMoves));
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop);
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Finish the current indexed update before advancing start.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -146,7 +146,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "iterated-local-search-lourenco-martin-stutzle",
         Name = "Iterated Local Search - Lourenço-Martin-Stützle",
         Acronym = "ILS",
@@ -157,10 +157,10 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             NeighborhoodSearchReferences.LourencoMartinStutzle2003,
             NeighborhoodSearchReferences.Talbi2009
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <inheritdoc />
@@ -198,9 +198,9 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop);
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         LocalSearchProcedureResult initialLocalResult = _localSearch.Improve(
             ref current,
@@ -235,9 +235,9 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
             stop = context.EvaluateStopping(state);
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop);
-            }
+            } // Keep the early return scoped to a positive stop decision.
 
             LocalSearchProcedureResult localResult = _localSearch.Improve(
                 ref candidate,
@@ -254,7 +254,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             }
 
             if (ShouldAccept(
-                    problem.Sense,
+                    problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     candidateFitness,
                     currentFitness,
                     parameters.Acceptance))
@@ -272,9 +272,9 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
             stop = context.EvaluateStopping(state);
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -289,7 +289,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
     } // End the run after its result or stopping path has been resolved.
 
     private static bool ShouldAccept(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidateFitness,
         double currentFitness,
         NeighborhoodAcceptanceKind acceptance)

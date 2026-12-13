@@ -11,9 +11,9 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
     public TargetFitnessStoppingCriterion(double targetFitness) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of TargetFitnessStoppingCriterion.
         if (double.IsNaN(targetFitness))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(targetFitness));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         TargetFitness = targetFitness;
     } // Complete TargetFitnessStoppingCriterion construction after its initialization steps.

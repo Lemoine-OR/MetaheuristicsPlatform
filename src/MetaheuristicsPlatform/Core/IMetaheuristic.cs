@@ -34,5 +34,5 @@ public interface IMetaheuristic<TSolution, TParameters> : IMetaheuristic<TSoluti
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up IMetaheuristic.

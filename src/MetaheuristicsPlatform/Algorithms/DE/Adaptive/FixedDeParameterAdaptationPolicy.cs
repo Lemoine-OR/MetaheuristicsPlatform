@@ -103,11 +103,11 @@ public sealed class FixedDeParameterAdaptationPolicy :
 
         if (feedback.Length !=
             context.ActivePopulationSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.",
                 nameof(feedback));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         // Classical fixed DE has no adaptive state to update.
     }
@@ -118,9 +118,9 @@ public sealed class FixedDeParameterAdaptationPolicy :
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up FixedDeParameterAdaptationPolicy.

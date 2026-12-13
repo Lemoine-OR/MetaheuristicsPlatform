@@ -44,14 +44,14 @@ public sealed class MoveLocalSearchProcedure<
         _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
 
         if (!Enum.IsDefined(selectionPolicy))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(selectionPolicy));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (maximumAcceptedMoves <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumAcceptedMoves));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _selectionPolicy = selectionPolicy;
         _deltaEvaluator = deltaEvaluator;

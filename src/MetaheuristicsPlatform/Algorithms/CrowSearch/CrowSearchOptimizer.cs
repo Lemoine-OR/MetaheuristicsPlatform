@@ -15,7 +15,7 @@ public sealed class CrowSearchOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CrowSearch,
             Name = "Crow Search Algorithm",
             Acronym = "CSA",
@@ -55,12 +55,12 @@ public sealed class CrowSearchOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("CSA requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
-        if (dimension <= 0)
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("CSA requires a positive dimension.");
 
         int n = parameters.PopulationSize;
@@ -112,7 +112,7 @@ public sealed class CrowSearchOptimizer :
                 if (awarenessDraw >= parameters.AwarenessProbability)
                 {
                     double r = context.Random.NextDouble();
-                    for (int d = 0; d < dimension; d++)
+                    for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
                         nextPositions[i][d] =
                             positions[i][d] +

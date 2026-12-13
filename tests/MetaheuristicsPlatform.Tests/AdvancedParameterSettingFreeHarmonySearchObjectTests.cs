@@ -31,7 +31,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 TargetObjective = 0.0
             };
 
@@ -84,7 +84,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 TargetObjective = 0.0
             };
 
@@ -102,7 +102,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 TargetObjective = 0.0
             };
 
@@ -126,7 +126,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 TargetObjective = 0.0
             };
 
@@ -149,7 +149,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                         CreateLinearProblem(
                             OptimizationSense.Maximize),
                         new AdvancedParameterSettingFreeHarmonySearchObjectParameters
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             TargetObjective = 0.0,
                             HarmonyMemorySize = 3,
                             MaximumImprovisations = 5
@@ -164,13 +164,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void TargetCanStopDuringInitialization()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     CreateConstantProblem(
                         value: 0.0),
                     new AdvancedParameterSettingFreeHarmonySearchObjectParameters
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         TargetObjective = 0.0,
                         HarmonyMemorySize = 5,
                         MaximumImprovisations = 20
@@ -217,21 +217,21 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     { // Set up the input and exercise the contract under test.
         string[] ids =
         [
-            MetaheuristicFactory.Create<HarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.HarmonySearch).Descriptor.Id,
-            MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ImprovedHarmonySearch).Descriptor.Id,
-            MetaheuristicFactory.Create<GlobalBestHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<GlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.GlobalBestHarmonySearch).Descriptor.Id,
-            MetaheuristicFactory.Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch).Descriptor.Id,
-            MetaheuristicFactory.Create<NovelGlobalHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<NovelGlobalHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch).Descriptor.Id,
-            MetaheuristicFactory.Create<ParameterSettingFreeHarmonySearchOptimizer>(
+            MetaheuristicFactory.Create<ParameterSettingFreeHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch).Descriptor.Id,
-            MetaheuristicFactory.Create<AdvancedParameterSettingFreeHarmonySearchIterationOptimizer>(
+            MetaheuristicFactory.Create<AdvancedParameterSettingFreeHarmonySearchIterationOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchIteration).Descriptor.Id,
-            MetaheuristicFactory.Create<AdvancedParameterSettingFreeHarmonySearchObjectOptimizer>(
+            MetaheuristicFactory.Create<AdvancedParameterSettingFreeHarmonySearchObjectOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchObject).Descriptor.Id
         ];
 
@@ -248,7 +248,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                     dimension: 5,
                     offset: 100.0),
                 new AdvancedParameterSettingFreeHarmonySearchObjectParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     TargetObjective = 100.0,
                     HarmonyMemorySize = 5,
                     MaximumImprovisations = 30,
@@ -261,10 +261,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem CreateShiftedSphere(
-        int dimension,
+        int dimension, // Size the constructed representation for this many coordinates.
         double offset) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -276,7 +276,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     private static ContinuousOptimizationProblem CreateConstantProblem(
         double value) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 2,
                 -5.0,
                 5.0),
@@ -284,9 +284,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
             _ => value);
 
     private static ContinuousOptimizationProblem CreateLinearProblem(
-        OptimizationSense sense) =>
+        OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1,
                 -10.0,
                 10.0),
@@ -307,7 +307,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -318,7 +318,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
                 Name);
     } // End the fixture scope for NeverStoppingCriterion.

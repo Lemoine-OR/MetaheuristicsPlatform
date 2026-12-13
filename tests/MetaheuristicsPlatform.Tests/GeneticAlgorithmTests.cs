@@ -51,31 +51,31 @@ public sealed class GeneticAlgorithmTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GeneticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 1
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GeneticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumGenerations = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GeneticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 CrossoverProbability = double.NaN
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GeneticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MutationProbability = 1.01
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GeneticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 4,
                 EliteCount = 4
             }.Validate());
@@ -90,7 +90,7 @@ public sealed class GeneticAlgorithmTests
 
         var population =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new GeneticPopulationMember<int>(0, 10.0),
                 new GeneticPopulationMember<int>(1, 5.0)
             };
@@ -113,7 +113,7 @@ public sealed class GeneticAlgorithmTests
 
         var population =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new GeneticPopulationMember<int>(0, 10.0),
                 new GeneticPopulationMember<int>(1, 5.0)
             };
@@ -141,7 +141,7 @@ public sealed class GeneticAlgorithmTests
             optimizer.Optimize(
                 new LinearProblem(OptimizationSense.Minimize),
                 new GeneticAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 5,
                     MaximumGenerations = 10
                 },
@@ -220,7 +220,7 @@ public sealed class GeneticAlgorithmTests
             optimizer.Optimize(
                 new LinearProblem(OptimizationSense.Minimize),
                 new GeneticAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4,
                     MaximumGenerations = 1,
                     CrossoverProbability = 0.0,
@@ -247,7 +247,7 @@ public sealed class GeneticAlgorithmTests
             optimizer.Optimize(
                 new LinearProblem(OptimizationSense.Minimize),
                 new GeneticAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4,
                     MaximumGenerations = 1,
                     CrossoverProbability = 1.0,
@@ -284,7 +284,7 @@ public sealed class GeneticAlgorithmTests
             optimizer.Optimize(
                 new LinearProblem(OptimizationSense.Minimize),
                 new GeneticAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4,
                     MaximumGenerations = 1,
                     CrossoverProbability = 1.0,
@@ -341,7 +341,7 @@ public sealed class GeneticAlgorithmTests
         _ = optimizer.Optimize(
             new ArrayLinearProblem(),
             new GeneticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 4,
                 MaximumGenerations = 1,
                 CrossoverProbability = 1.0,
@@ -352,7 +352,7 @@ public sealed class GeneticAlgorithmTests
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         int[] observedParents =
-            Assert.IsType<int[]>(
+            Assert.IsType<int[]>( // Verify that the returned instance has the expected concrete implementation type.
                 crossover.FirstObservedParents);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -372,7 +372,7 @@ public sealed class GeneticAlgorithmTests
             replace: true);
 
         GenerationalGeneticAlgorithmOptimizer<int> created =
-            MetaheuristicFactory.Create<
+            MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 GenerationalGeneticAlgorithmOptimizer<int>>(
                 MetaheuristicAlgorithmIds.GeneticAlgorithm);
 
@@ -386,7 +386,7 @@ public sealed class GeneticAlgorithmTests
         optimizer.Optimize(
             new LinearProblem(OptimizationSense.Minimize),
             new GeneticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = populationSize,
                 MaximumGenerations = 1,
                 CrossoverProbability = 1.0,
@@ -410,7 +410,7 @@ public sealed class GeneticAlgorithmTests
         return optimizer.Optimize(
             new LinearProblem(OptimizationSense.Minimize),
             new GeneticAlgorithmParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 6,
                 MaximumGenerations = 3,
                 CrossoverProbability = 0.8,
@@ -419,8 +419,8 @@ public sealed class GeneticAlgorithmTests
             },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(3),
-            new OptimizationOptions
-            {
+            new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+            { // Supply the configuration values before the constructed object is used.
                 Seed = seed // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -439,7 +439,7 @@ public sealed class GeneticAlgorithmTests
         IOptimizationProblem<int>
     { // Keep scenario setup and checks for LinearProblem together.
         public LinearProblem(
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             Sense = sense;
 
         public OptimizationSense Sense { get; }
@@ -463,7 +463,7 @@ public sealed class GeneticAlgorithmTests
 
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Assemble the fixture supplied by Create.
             int value =
                 _values[_index % _values.Length];
@@ -479,7 +479,7 @@ public sealed class GeneticAlgorithmTests
     { // Keep scenario setup and checks for RandomInitializer together.
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             random.NextInt32(-100, 101);
     } // End the fixture scope for RandomInitializer.
 
@@ -492,8 +492,8 @@ public sealed class GeneticAlgorithmTests
 
         public int SelectParent(
             IReadOnlyList<GeneticPopulationMember<int>> population,
-            OptimizationSense sense,
-            IRandomSource random)
+            OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             int selected =
                 _next % Math.Min(2, population.Count);
@@ -514,7 +514,7 @@ public sealed class GeneticAlgorithmTests
             int firstParent,
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             Calls++;
 
@@ -531,7 +531,7 @@ public sealed class GeneticAlgorithmTests
             int firstParent,
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             int midpoint =
                 (firstParent + secondParent) / 2;
@@ -549,7 +549,7 @@ public sealed class GeneticAlgorithmTests
             int firstParent,
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Crossover must not be invoked.");
     } // End the fixture scope for ThrowingCrossover.
@@ -560,7 +560,7 @@ public sealed class GeneticAlgorithmTests
         public int Mutate(
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution;
     } // End the fixture scope for NoOpMutation.
 
@@ -578,7 +578,7 @@ public sealed class GeneticAlgorithmTests
         public int Mutate(
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             Calls++;
 
@@ -592,7 +592,7 @@ public sealed class GeneticAlgorithmTests
         public int Mutate(
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution +
             random.NextInt32(-2, 3);
     } // End the fixture scope for RandomStepMutation.
@@ -603,7 +603,7 @@ public sealed class GeneticAlgorithmTests
         public int Mutate(
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Mutation must not be invoked.");
     } // End the fixture scope for ThrowingMutation.
@@ -616,7 +616,7 @@ public sealed class GeneticAlgorithmTests
 
         public int[] Create(
             IOptimizationProblem<int[]> problem,
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Assemble the fixture supplied by Create.
             _shared[0] = _next;
             _next++;
@@ -632,8 +632,8 @@ public sealed class GeneticAlgorithmTests
 
         public int SelectParent(
             IReadOnlyList<GeneticPopulationMember<int[]>> population,
-            OptimizationSense sense,
-            IRandomSource random)
+            OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             int index =
                 _next % 2;
@@ -653,7 +653,7 @@ public sealed class GeneticAlgorithmTests
             int[] firstParent,
             int[] secondParent,
             IOptimizationProblem<int[]> problem,
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             FirstObservedParents ??=
             [
@@ -673,7 +673,7 @@ public sealed class GeneticAlgorithmTests
         public int[] Mutate(
             int[] solution,
             IOptimizationProblem<int[]> problem,
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution;
     } // End the fixture scope for NoOpArrayMutation.
 

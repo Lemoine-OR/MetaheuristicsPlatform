@@ -9,9 +9,9 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class SelfAdaptiveGlobalBestHarmonySearchBenchmarks
 { // Keep scenario setup and checks for SelfAdaptiveGlobalBestHarmonySearchBenchmarks together.
-    private readonly ContinuousOptimizationProblem _problem =
+    private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 30,
                 -5.0,
                 5.0),
@@ -23,7 +23,7 @@ public class SelfAdaptiveGlobalBestHarmonySearchBenchmarks
 
     private readonly SelfAdaptiveGlobalBestHarmonySearchParameters _parameters =
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             HarmonyMemorySize = 5,
             MaximumImprovisations = 200,
             InitialMeanHarmonyMemoryConsiderationRate = 0.98,
@@ -40,7 +40,7 @@ public class SelfAdaptiveGlobalBestHarmonySearchBenchmarks
             _parameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(1000),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
     private static double Sphere(
         ReadOnlySpan<double> x)
@@ -54,6 +54,6 @@ public class SelfAdaptiveGlobalBestHarmonySearchBenchmarks
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 } // End the fixture scope for SelfAdaptiveGlobalBestHarmonySearchBenchmarks.

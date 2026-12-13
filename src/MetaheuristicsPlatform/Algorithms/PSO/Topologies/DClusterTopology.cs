@@ -34,9 +34,9 @@ public sealed class DClusterTopology : IPsoTopology
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of DClusterTopology.
         if (clusterSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(clusterSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ClusterSize = clusterSize;
         IncludeSelf = includeSelf;
@@ -49,7 +49,7 @@ public sealed class DClusterTopology : IPsoTopology
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "dcluster-exact",
         Name = "DCluster",
         Aliases = new[] { "Dynamic Cluster" },
@@ -63,26 +63,26 @@ public sealed class DClusterTopology : IPsoTopology
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!context.HasCurrentFitness)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "DCluster requires current fitness values.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int expectedSwarmSize =
             checked(ClusterSize * (ClusterSize + 1));
 
         if (context.SwarmSize != expectedSwarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Exact DCluster with cluster size {ClusterSize} requires swarm size " +
                 $"{expectedSwarmSize} = p(p+1), but received {context.SwarmSize}.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int[] ranked = Enumerable.Range(
             0,

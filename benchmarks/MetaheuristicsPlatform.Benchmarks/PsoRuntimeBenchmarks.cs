@@ -76,7 +76,7 @@ public class PsoRuntimeBenchmarks
             SwarmSize,
             Dimension,
             new PsoExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Parallel
             },
             (start, end) =>

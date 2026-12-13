@@ -9,9 +9,9 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class RestartCmaEsBenchmarks
 { // Keep scenario setup and checks for RestartCmaEsBenchmarks together.
-    private readonly ContinuousOptimizationProblem _problem =
+    private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 20,
                 -5.0,
                 5.0),
@@ -23,7 +23,7 @@ public class RestartCmaEsBenchmarks
 
     private readonly RestartCmaEsParameters _parameters =
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             InitialPopulationSize = 10,
             MaximumRestarts = 2,
             MaximumGenerationsPerRestart = 5,
@@ -58,6 +58,6 @@ public class RestartCmaEsBenchmarks
             sum += x[i] * x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 } // End the fixture scope for RestartCmaEsBenchmarks.

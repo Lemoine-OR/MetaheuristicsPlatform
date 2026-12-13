@@ -9,24 +9,24 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Demon-Based Acceptance validation: missing '$Relative'."
-    }
+        throw "Demon-Based Acceptance validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
     return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8)
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
     foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if(-not $text.Contains($marker)) {
-            throw "Demon-Based Acceptance validation: '$Relative' is missing '$marker'."
-        }
+        if(-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Demon-Based Acceptance validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
 $version=(Read-Utf8 "version.json")|ConvertFrom-Json
-if([version]([string]$version.version) -lt [version]"0.36.0") {
-    throw "Demon-Based Acceptance validation: expected version 0.36.0 or later."
-}
+if([version]([string]$version.version) -lt [version]"0.36.0") { # Check the repository version against the guard used by this validator.
+    throw "Demon-Based Acceptance validation: expected version 0.36.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonAcceptanceReferences.cs" @(
     "Creutz1983", # Require this specific source or documentation marker in the checked file.
@@ -72,25 +72,25 @@ Require-Contains "docs\pages\algorithms\demon-based-acceptance-talbi-2009.md" @(
 
 $catalog=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json
 $demon=@($catalog.entries|Where-Object { [string]$_.id -eq "acceptance.demon.budget" })
-if($demon.Count -ne 1 -or [string]$demon[0].status -ne "implemented") {
-    throw "Demon-Based Acceptance validation: conserved credit-budget component must be uniquely implemented."
-}
-if([string]$demon[0].formulaMode -ne "math") {
-    throw "Demon-Based Acceptance validation: conserved credit-budget component must expose mathematics."
-}
+if($demon.Count -ne 1 -or [string]$demon[0].status -ne "implemented") { # Check the number of matching entries before using the result.
+    throw "Demon-Based Acceptance validation: conserved credit-budget component must be uniquely implemented." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
+if([string]$demon[0].formulaMode -ne "math") { # Check the stated validation precondition.
+    throw "Demon-Based Acceptance validation: conserved credit-budget component must expose mathematics." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach($deferredId in @(
     "acceptance.demon.credit-reset-ils",
     "acceptance.demon.zimmermann-salamon-1992"
 )) {
     $d=@($catalog.entries|Where-Object { [string]$_.id -eq $deferredId })
-    if($d.Count -ne 1 -or [string]$d[0].status -ne "reviewed-deferred") {
-        throw "Demon-Based Acceptance validation: '$deferredId' must remain separately reviewed/deferred."
-    }
+    if($d.Count -ne 1 -or [string]$d[0].status -ne "reviewed-deferred") { # Check the number of matching entries before using the result.
+        throw "Demon-Based Acceptance validation: '$deferredId' must remain separately reviewed/deferred." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
-if([int]$catalog.implementedCount -ne 4 -or [int]$catalog.reviewedDeferredCount -ne 4) {
-    throw "Demon-Based Acceptance validation: acceptance catalog counts must be 4 implemented / 4 deferred."
-}
+if([int]$catalog.implementedCount -ne 4 -or [int]$catalog.reviewedDeferredCount -ne 4) { # Check the stated validation precondition.
+    throw "Demon-Based Acceptance validation: acceptance catalog counts must be 4 implemented / 4 deferred." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host "Demon-Based Acceptance validation passed: conserved Creutz/Talbi credit-energy controller executable; ILS credit-reset and Zimmermann-Salamon ensemble lineages remain distinct; Wood-Downs variants are documented without fabricated DOI metadata." -ForegroundColor Green

@@ -30,9 +30,9 @@ function Write-Utf8(
 $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\threshold-accepting-schedule-catalog.json"
 
-if (-not (Test-Path -LiteralPath $catalogPath)) {
-    throw "Threshold Accepting documentation: schedule catalog is missing."
-}
+if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path exists before accessing it.
+    throw "Threshold Accepting documentation: schedule catalog is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -40,8 +40,8 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
         [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$componentDirectory =
-    Join-Path $Site "components"
+$componentDirectory = # Resolve the destination for generated component documentation.
+    Join-Path $Site "components" # Place component pages under the generated site root.
 
 New-Item `
     -ItemType Directory `
@@ -54,7 +54,7 @@ Copy-Item `
     -Destination (Join-Path $Site "threshold-accepting-schedule-catalog.json") `
     -Force
 
-$cards =
+$cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
 foreach ($entry in @($catalog.entries)) {
@@ -160,12 +160,12 @@ $componentPage =
 
 Write-Utf8 $componentPage $page
 
-$homePath =
-    Join-Path $Site "index.html"
+$homePath = # Locate the generated home page before inspecting or updating its links.
+    Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
-if (-not (Test-Path -LiteralPath $homePath)) {
-    throw "Threshold Accepting documentation: generated home page is missing."
-}
+if (-not (Test-Path -LiteralPath $homePath)) { # Check that the required path exists before accessing it.
+    throw "Threshold Accepting documentation: generated home page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -188,16 +188,16 @@ if ($homeContent.Contains(
     # Idempotent no-op.
 }
 elseif ($homeContent.Contains($componentsMarker)) {
-    $gridStart =
+    $gridStart = # Locate the component grid within the target page.
         $homeContent.IndexOf(
             '<div class="grid">',
             $homeContent.IndexOf($componentsMarker))
 
-    if ($gridStart -lt 0) {
-        throw "Threshold Accepting documentation: scientific-components grid is missing."
-    }
+    if ($gridStart -lt 0) { # Check the stated validation precondition.
+        throw "Threshold Accepting documentation: scientific-components grid is missing." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
-    $insertAt =
+    $insertAt = # Compute the insertion point relative to the matched page structure.
         $gridStart +
         '<div class="grid">'.Length
 
@@ -207,9 +207,9 @@ elseif ($homeContent.Contains($componentsMarker)) {
             "`n" + $homeCard)
 }
 else {
-    if (-not $homeContent.Contains("</main>")) {
-        throw "Threshold Accepting documentation: unable to inject Scientific components."
-    }
+    if (-not $homeContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
+        throw "Threshold Accepting documentation: unable to inject Scientific components." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $newSection = @"
 <h2 id="components">Scientific components</h2>
@@ -229,9 +229,9 @@ Write-Utf8 $homePath $homeContent
 $algorithmPath =
     Join-Path $Site "algorithms\threshold-accepting-dueck-scheuer-1990.html"
 
-if (-not (Test-Path -LiteralPath $algorithmPath)) {
-    throw "Threshold Accepting documentation: generated algorithm page is missing."
-}
+if (-not (Test-Path -LiteralPath $algorithmPath)) { # Check that the required path exists before accessing it.
+    throw "Threshold Accepting documentation: generated algorithm page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $algorithmContent =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -248,9 +248,9 @@ if (-not $algorithmContent.Contains(
 </div>
 "@
 
-    if (-not $algorithmContent.Contains("</main>")) {
-        throw "Threshold Accepting documentation: unable to inject schedule-catalog link."
-    }
+    if (-not $algorithmContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
+        throw "Threshold Accepting documentation: unable to inject schedule-catalog link." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $algorithmContent =
         $algorithmContent.Replace(

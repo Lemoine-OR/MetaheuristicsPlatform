@@ -30,12 +30,12 @@ public class MissingTrajectoryBenchmarks
     private readonly RingMoves _moves = new();
     private readonly RingTabuAttributes _attributes = new();
     private readonly SimulatedAnnealingParameters _annealing = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         InitialTemperature = 100,
         StopAtMinimumTemperature = false
     };
     private readonly ThresholdAcceptingParameters _threshold = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         InitialThreshold = 80,
         StopAtMinimumThreshold = false
     };
@@ -119,7 +119,7 @@ public class MissingTrajectoryBenchmarks
 
     private sealed class RuggedRingProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for RuggedRingProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) => Objective(solution);
 

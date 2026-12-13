@@ -37,25 +37,25 @@ public sealed class CmaEsTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = -1
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumGenerations = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 InitialStepSize = 0.0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MinimumCovarianceEigenvalue = 0.0
             }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -66,11 +66,11 @@ public sealed class CmaEsTests
         var optimizer =
             new CmaEsOptimizer();
 
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize(
                 CreateSphere(4),
                 new CmaEsParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 8,
                     ParentCount = 4,
                     MaximumGenerations = 3,
@@ -95,11 +95,11 @@ public sealed class CmaEsTests
         var optimizer =
             new CmaEsOptimizer();
 
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize(
                 CreateSphere(3),
                 new CmaEsParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 10,
                     ParentCount = 5,
                     MaximumGenerations = 100,
@@ -138,7 +138,7 @@ public sealed class CmaEsTests
     public void CanonicalIdIsRegisteredByFactory()
     { // Set up the input and exercise the contract under test.
         CmaEsOptimizer created =
-            MetaheuristicFactory.Create<CmaEsOptimizer>(
+            MetaheuristicFactory.Create<CmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.CmaEs);
 
         Assert.NotNull(created);
@@ -154,7 +154,7 @@ public sealed class CmaEsTests
             () => optimizer.Optimize(
                 CreateSphere(2),
                 new CmaEsParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4,
                     ParentCount = 2,
                     MaximumGenerations = 1,
@@ -172,7 +172,7 @@ public sealed class CmaEsTests
         new CmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new CmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10,
                 ParentCount = 5,
                 MaximumGenerations = 7,
@@ -187,7 +187,7 @@ public sealed class CmaEsTests
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -10.0,
                 10.0),
@@ -204,7 +204,7 @@ public sealed class CmaEsTests
             sum += x[i] * x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -214,7 +214,7 @@ public sealed class CmaEsTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for CmaEsTests.

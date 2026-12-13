@@ -10,7 +10,7 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
 { // Keep the implementation and owned state for PesaIIOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.PesaII,
         Name = "PESA-II",
         Acronym = "PESA-II",
@@ -37,7 +37,7 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations);
         List<MoCandidate> archive = new();
         foreach (MoCandidate candidate in population)

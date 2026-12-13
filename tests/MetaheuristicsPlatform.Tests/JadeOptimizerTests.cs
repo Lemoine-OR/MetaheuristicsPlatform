@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
@@ -80,31 +80,31 @@ public sealed class JadeOptimizerTests
                 populationSize,
                 seed);
 
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new JadeOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     problem, // Supply the objective, search space, and optimization sense for this run.
                     new JadeParameters
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         PopulationSize = populationSize,
                         UseExternalArchive = useArchive,
                         VariationExecution =
                             new DeExecutionOptions
-                            {
+                            { // Supply the configuration values before the constructed object is used.
                                 Mode =
                                     DeExecutionMode.Sequential
-                            },
+                            }, // Finish setting the selected fields before passing the constructed object onward.
                         EvaluationExecution =
                             new EvaluationExecutionOptions
-                            {
+                            { // Supply the configuration values before the constructed object is used.
                                 Mode =
                                     EvaluationExecutionMode.Sequential
-                            }
+                            } // Finish setting the selected fields before passing the constructed object onward.
                     },
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(50),
-                    new OptimizationOptions
-                    {
+                    new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                    { // Supply the configuration values before the constructed object is used.
                         Seed = seed, // Fix the random stream for repeatable execution of this fixture.
                         RandomSourceFactory =
                             Xoshiro256StarStarRandomSourceFactory.Instance
@@ -154,26 +154,26 @@ public sealed class JadeOptimizerTests
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
                 new JadeParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 64,
                     UseExternalArchive = useArchive,
                     VariationExecution =
                         new DeExecutionOptions
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             Mode = variationMode,
                             MaxDegreeOfParallelism = 4
-                        },
+                        }, // Finish setting the selected fields before passing the constructed object onward.
                     EvaluationExecution =
                         new EvaluationExecutionOptions
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             Mode = evaluationMode,
                             MaxDegreeOfParallelism = 4
-                        }
+                        } // Finish setting the selected fields before passing the constructed object onward.
                 },
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(30),
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -222,7 +222,7 @@ public sealed class JadeOptimizerTests
     private static ContinuousOptimizationProblem
         CreateSphereProblem() =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 16,
                 -5.12,
                 5.12),

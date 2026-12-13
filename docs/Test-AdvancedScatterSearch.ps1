@@ -9,9 +9,9 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
-    if(-not (Test-Path -LiteralPath $path)) {
-        throw "Advanced Scatter Search validation: missing '$Relative'."
-    }
+    if(-not (Test-Path -LiteralPath $path)) { # Check that the required path exists before accessing it.
+        throw "Advanced Scatter Search validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -22,9 +22,9 @@ function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reu
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if(-not $text.Contains($marker)) {
-            throw "Advanced Scatter Search validation: '$Relative' is missing '$marker'."
-        }
+        if(-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Advanced Scatter Search validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
@@ -32,9 +32,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if([version]([string]$version.version) -lt [version]"0.40.0") {
-    throw "Advanced Scatter Search validation: expected version 0.40.0 or later."
-}
+if([version]([string]$version.version) -lt [version]"0.40.0") { # Check the repository version against the guard used by this validator.
+    throw "Advanced Scatter Search validation: expected version 0.40.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\AdvancedScatterSearchStrategies.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -99,17 +99,17 @@ $entries = @($catalog.entries)
 $implemented = @($entries | Where-Object status -eq "implemented")
 $deferred = @($entries | Where-Object status -eq "reviewed/deferred")
 
-if($implemented.Count -ne 5) {
-    throw "Advanced Scatter Search validation: expected exactly 5 implemented entries."
-}
+if($implemented.Count -ne 5) { # Check the number of matching entries before using the result.
+    throw "Advanced Scatter Search validation: expected exactly 5 implemented entries." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if($deferred.Count -ne 6) {
-    throw "Advanced Scatter Search validation: expected exactly 6 reviewed/deferred entries."
-}
+if($deferred.Count -ne 6) { # Check the number of matching entries before using the result.
+    throw "Advanced Scatter Search validation: expected exactly 6 reviewed/deferred entries." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if([string]$catalog.algorithmId -ne "scatter-search-marti-laguna-glover-2006") {
-    throw "Advanced Scatter Search validation: canonical public Scatter Search ID changed."
-}
+if([string]$catalog.algorithmId -ne "scatter-search-marti-laguna-glover-2006") { # Check the stated validation precondition.
+    throw "Advanced Scatter Search validation: canonical public Scatter Search ID changed." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Require-Contains `
     "docs\pages\components\advanced-scatter-search-strategies.md" @( # Resolve this input relative to the repository before testing its content.

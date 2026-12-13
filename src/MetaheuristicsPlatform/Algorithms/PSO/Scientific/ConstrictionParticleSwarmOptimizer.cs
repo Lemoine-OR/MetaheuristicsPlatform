@@ -15,7 +15,7 @@ public sealed class ConstrictionParticleSwarmOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ConstrictionParticleSwarm,
             Name = "Clerc-Kennedy Constriction Particle Swarm",
             Acronym = "CKPSO",

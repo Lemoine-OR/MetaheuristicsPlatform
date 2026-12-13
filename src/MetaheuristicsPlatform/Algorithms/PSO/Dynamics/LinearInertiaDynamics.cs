@@ -18,23 +18,23 @@ public sealed class LinearInertiaDynamics :
     { // Establish the initial state of LinearInertiaDynamics.
         if (!double.IsFinite(initialWeight) ||
             initialWeight < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialWeight));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(finalWeight) ||
             finalWeight < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(finalWeight));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (transitionIterations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(transitionIterations));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         InitialWeight = initialWeight;
         FinalWeight = finalWeight;
@@ -59,7 +59,7 @@ public sealed class LinearInertiaDynamics :
         long iteration) // Search iteration at which this operation is invoked.
     {
         double progress =
-            Math.Clamp(
+            Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 iteration /
                     (double)TransitionIterations,
                 0.0,

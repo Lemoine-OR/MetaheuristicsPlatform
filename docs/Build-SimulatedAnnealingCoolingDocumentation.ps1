@@ -40,8 +40,8 @@ $reviewedCount = @(
     Where-Object availability -eq "reviewed-composite"
 ).Count
 
-$componentDirectory =
-    Join-Path $Site "components"
+$componentDirectory = # Resolve the destination for generated component documentation.
+    Join-Path $Site "components" # Place component pages under the generated site root.
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
 
 Copy-Item `
@@ -49,7 +49,7 @@ Copy-Item `
     -Destination (Join-Path $Site "sa-cooling-catalog.json") `
     -Force
 
-$cards = New-Object System.Collections.Generic.List[string]
+$cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 
 foreach ($entry in $entries) {
     $status =
@@ -150,12 +150,12 @@ $componentPage =
     Join-Path $componentDirectory "simulated-annealing-cooling-schedules.html"
 Write-Utf8 $componentPage $page
 
-$homePath =
-    Join-Path $Site "index.html"
+$homePath = # Locate the generated home page before inspecting or updating its links.
+    Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
-if (-not (Test-Path -LiteralPath $homePath)) {
-    throw "SA cooling documentation: generated home page is missing."
-}
+if (-not (Test-Path -LiteralPath $homePath)) { # Check that the required path exists before accessing it.
+    throw "SA cooling documentation: generated home page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText($homePath)
@@ -171,9 +171,9 @@ $homeSection = @"
 </div>
 "@
 
-if (-not $homeContent.Contains("</main>")) {
-    throw "SA cooling documentation: unable to inject the component panel into generated home page."
-}
+if (-not $homeContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
+    throw "SA cooling documentation: unable to inject the component panel into generated home page." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $homeContent = # Hold the home page text while updating its navigation.
     $homeContent.Replace(
@@ -184,9 +184,9 @@ Write-Utf8 $homePath $homeContent
 $saPath =
     Join-Path $Site "algorithms\simulated-annealing-metropolis.html"
 
-if (-not (Test-Path -LiteralPath $saPath)) {
-    throw "SA cooling documentation: generated Simulated Annealing page is missing."
-}
+if (-not (Test-Path -LiteralPath $saPath)) { # Check that the required path exists before accessing it.
+    throw "SA cooling documentation: generated Simulated Annealing page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $saPage =
     [System.IO.File]::ReadAllText($saPath)
@@ -199,9 +199,9 @@ $saSection = @"
 </div>
 "@
 
-if (-not $saPage.Contains("</main>")) {
-    throw "SA cooling documentation: unable to inject the cooling link into generated SA page."
-}
+if (-not $saPage.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
+    throw "SA cooling documentation: unable to inject the cooling link into generated SA page." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $saPage =
     $saPage.Replace(

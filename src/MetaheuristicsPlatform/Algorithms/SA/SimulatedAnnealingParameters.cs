@@ -90,49 +90,49 @@ public sealed class SimulatedAnnealingParameters :
         if (!double.IsFinite(
                 InitialTemperature) ||
             InitialTemperature <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialTemperature));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(
                 MinimumTemperature) ||
             MinimumTemperature <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumTemperature));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (MinimumTemperature >=
             InitialTemperature)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumTemperature),
                 "Minimum temperature must be smaller than initial temperature.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (TransitionsPerTemperatureLevel <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(TransitionsPerTemperatureLevel));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumConsecutiveSamplingFailures <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumConsecutiveSamplingFailures));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ISimulatedAnnealingCoolingSchedule schedule =
             CreateCoolingSchedule();
 
         if (schedule is ISimulatedAnnealingStatisticalCoolingSchedule &&
             TransitionsPerTemperatureLevel < 2)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(TransitionsPerTemperatureLevel),
                 "Statistical cooling schedules require at least two transitions per temperature level.");
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
     internal ISimulatedAnnealingCoolingSchedule

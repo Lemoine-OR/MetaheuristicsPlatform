@@ -16,14 +16,14 @@ function Write-Utf8File([string]$p,[string]$c) { # Define how the script writes 
 
 $catalogPath=Join-Path $Root "docs\acceptance-based-trajectory-catalog.json"
 $catalog=[System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8)|ConvertFrom-Json
-$componentDirectory=Join-Path $Site "components"
+$componentDirectory=Join-Path $Site "components" # Resolve the destination for generated component documentation.
 New-Item -ItemType Directory -Force -Path $componentDirectory|Out-Null
 Copy-Item $catalogPath (Join-Path $Site "acceptance-based-trajectory-catalog.json") -Force
 
 $implementedCount=@($catalog.entries|Where-Object { [string]$_.status -eq "implemented" }).Count
 $deferredCount=@($catalog.entries|Where-Object { [string]$_.status -ne "implemented" }).Count
 
-$cards=New-Object System.Collections.Generic.List[string]
+$cards=New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 foreach($entry in @($catalog.entries)){
     $f=Html([string]$entry.formula)
     $fh=switch([string]$entry.formulaMode){
@@ -51,7 +51,7 @@ $page=@"
 "@
 Write-Utf8File (Join-Path $componentDirectory "acceptance-based-trajectory-methods.html") $page
 
-$homePath=Join-Path $Site "index.html"
+$homePath=Join-Path $Site "index.html" # Locate the generated home page before inspecting or updating its links.
 $homeContent=[System.IO.File]::ReadAllText($homePath,[System.Text.Encoding]::UTF8)
 if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.html")){
     $marker='<h2 id="components">Scientific components</h2>'

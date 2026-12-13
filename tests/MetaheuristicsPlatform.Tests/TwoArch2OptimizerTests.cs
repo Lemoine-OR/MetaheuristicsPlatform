@@ -24,8 +24,8 @@ public sealed class TwoArch2OptimizerTests
         Assert.NotEmpty(result.ParetoFront); // Require the run to retain at least one reported trade-off.
         Assert.True(result.Evaluations > 0); // Check that the run performed objective evaluations.
 
-        Assert.IsType<TwoArch2Optimizer>(
-            MetaheuristicFactory.Create<TwoArch2Optimizer>(
+        Assert.IsType<TwoArch2Optimizer>( // Verify that the returned instance has the expected concrete implementation type.
+            MetaheuristicFactory.Create<TwoArch2Optimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.TwoArch2));
 
         foreach (MultiobjectivePoint first in result.ParetoFront) // Select the front member whose nondominance is checked.
@@ -48,7 +48,7 @@ public sealed class TwoArch2OptimizerTests
         return new ContinuousMultiobjectiveOptimizationProblem(
             BoundedContinuousSearchSpace.Uniform(4, 0.0, 1.0),
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 OptimizationSense.Minimize // Treat lower objective values as preferable.
             },

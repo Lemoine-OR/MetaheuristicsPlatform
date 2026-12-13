@@ -15,7 +15,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm,
             Name = "Whale Optimization Algorithm",
             Acronym = "WOA",
@@ -55,14 +55,14 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("WOA requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         int n = parameters.PopulationSize;
 
-        if (dimension <= 0)
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("WOA requires a positive dimension.");
 
         double[][] whales = CreatePopulation(n, dimension);
@@ -137,7 +137,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                     1.0;
                 double p = context.Random.NextDouble();
 
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     if (p < 0.5)
                     {

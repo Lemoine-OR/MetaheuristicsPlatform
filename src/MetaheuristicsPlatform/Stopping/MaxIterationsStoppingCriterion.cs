@@ -11,9 +11,9 @@ public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
     public MaxIterationsStoppingCriterion(long maxIterations) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxIterationsStoppingCriterion.
         if (maxIterations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maxIterations));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         MaxIterations = maxIterations;
     } // Complete MaxIterationsStoppingCriterion construction after its initialization steps.

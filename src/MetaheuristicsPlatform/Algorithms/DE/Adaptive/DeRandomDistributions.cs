@@ -22,17 +22,17 @@ public static class DeRandomDistributions
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(mean))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(mean));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(standardDeviation) ||
             standardDeviation <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(standardDeviation));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double u1;
 
@@ -73,17 +73,17 @@ public static class DeRandomDistributions
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(location))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(location));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(scale) ||
             scale <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(scale));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double u =
             random.NextDouble();

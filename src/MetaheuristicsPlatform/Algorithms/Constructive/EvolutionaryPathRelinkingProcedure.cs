@@ -54,39 +54,39 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
         int maximumGenerations,
         int maximumPathSteps,
         bool improveOffspring,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         ArgumentNullException.ThrowIfNull(initialPopulation);
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (maximumGenerations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumGenerations));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (maximumPathSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumPathSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         pathRelinkingOptions.Validate();
 
         if (!pathRelinkingOptions.IsCanonicalGreedyForward &&
             _pathRelinking is not IAdvancedPathRelinkingProcedure<TSolution>)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Advanced evolutionary path-relinking options require an " +
                 "IAdvancedPathRelinkingProcedure<TSolution> implementation.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!initialPopulation.TryGetBest(
                 out TSolution bestSolution,
                 out double bestFitness))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Evolutionary path relinking requires a non-empty elite population.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         bestSolution =
             solutionCloner.Clone(bestSolution);
@@ -125,10 +125,10 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             if (!population.TryGetBest(
                     out _,
                     out double previousGenerationBest))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Evolutionary path-relinking population unexpectedly became empty.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             int populationCount =
                 population.Count;
@@ -274,11 +274,11 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                         elitePoolUpdates++;
                     }
 
-                    StoppingDecision stop =
+                    StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                         context.EvaluateStopping();
 
                     if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                    {
+                    { // Take the requested termination path before starting another search step.
                         return new EvolutionaryPathRelinkingResult<TSolution>(
                             bestSolution,
                             bestFitness,
@@ -289,7 +289,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                             acceptedLocalMoves,
                             elitePoolUpdates,
                             stop);
-                    }
+                    } // Keep the early return scoped to a positive stop decision.
                 } // Finish the current indexed update before advancing secondIndex.
             } // Finish the current indexed update before advancing firstIndex.
 

@@ -22,7 +22,7 @@ foreach ($requiredPath in @(
 )) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
-    }
+    } # Continue only after the required path has been found.
 }
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -34,26 +34,26 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entry = # Select the catalog entry associated with this documentation target.
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "flower-pollination-algorithm-yang-2012"
-        }
+        } # Finish matching the requested catalog identity.
     )
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
-    throw "Scientific contract expected exactly one structured catalog entry for flower-pollination-algorithm-yang-2012."
-}
+    throw "Scientific contract expected exactly one structured catalog entry for flower-pollination-algorithm-yang-2012." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ([string]$entry[0].doi -ne "10.1007/978-3-642-32894-7_27") {
-    throw "Scientific contract DOI mismatch for flower-pollination-algorithm-yang-2012."
-}
+if ([string]$entry[0].doi -ne "10.1007/978-3-642-32894-7_27") { # Check the stated validation precondition.
+    throw "Scientific contract DOI mismatch for flower-pollination-algorithm-yang-2012." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ([string]$entry[0].class -ne "FlowerPollinationOptimizer") {
-    throw "Scientific contract runtime class mismatch for flower-pollination-algorithm-yang-2012."
-}
+if ([string]$entry[0].class -ne "FlowerPollinationOptimizer") { # Check the stated validation precondition.
+    throw "Scientific contract runtime class mismatch for flower-pollination-algorithm-yang-2012." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ([string]$entry[0].factoryMode -ne "direct") {
-    throw "Scientific contract requires direct factory mode for flower-pollination-algorithm-yang-2012."
-}
+if ([string]$entry[0].factoryMode -ne "direct") { # Check the catalog registration mode expected by this validator.
+    throw "Scientific contract requires direct factory mode for flower-pollination-algorithm-yang-2012." # Report an implementation registration mode that differs from the expected contract.
+} # Continue only with the expected catalog registration mode.
 
 $page = # Hold the rendered page text for the checks or updates below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -63,8 +63,8 @@ $page = # Hold the rendered page text for the checks or updates below.
 if (-not $page.Contains("10.1007/978-3-642-32894-7_27") -or
     -not $page.Contains("flower-pollination-algorithm-yang-2012") -or
     -not $page.Contains("### Update equations / iterations")) {
-    throw "Scientific contract page lacks structured identity/equation sections."
-}
+    throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $source =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -73,7 +73,7 @@ $source =
 
 if (-not $source.Contains("MetaheuristicAlgorithmIds.FlowerPollinationAlgorithm") -or
     -not $source.Contains("FlowerPollinationReferences")) {
-    throw "Scientific contract source is not bound to the canonical ID/reference object."
-}
+    throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 Write-Host "Scientific structured contract GREEN: flower-pollination-algorithm-yang-2012" -ForegroundColor Green

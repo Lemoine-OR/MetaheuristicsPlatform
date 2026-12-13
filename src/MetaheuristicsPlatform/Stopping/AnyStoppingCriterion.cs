@@ -16,14 +16,14 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
     { // Establish the initial state of AnyStoppingCriterion.
         ArgumentNullException.ThrowIfNull(criteria);
         if (criteria.Length == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException("At least one stopping criterion is required.", nameof(criteria));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (criteria.Any(static criterion => criterion is null))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException("Stopping criteria cannot contain null elements.", nameof(criteria));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _criteria = criteria;
     } // Complete AnyStoppingCriterion construction after its initialization steps.

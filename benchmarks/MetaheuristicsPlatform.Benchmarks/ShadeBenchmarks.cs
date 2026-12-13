@@ -22,7 +22,7 @@ public class ShadeBenchmarks
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension,
                     -5.12,
                     5.12),
@@ -53,14 +53,14 @@ public class ShadeBenchmarks
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
                     new JadeParameters
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         PopulationSize =
                             PopulationSize
                     },
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(30),
-                    new OptimizationOptions
-                    {
+                    new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                    { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 
@@ -75,7 +75,7 @@ public class ShadeBenchmarks
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
                     new ShadeParameters
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         PopulationSize =
                             PopulationSize,
                         MemorySize =
@@ -83,8 +83,8 @@ public class ShadeBenchmarks
                     },
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(30),
-                    new OptimizationOptions
-                    {
+                    new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                    { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 

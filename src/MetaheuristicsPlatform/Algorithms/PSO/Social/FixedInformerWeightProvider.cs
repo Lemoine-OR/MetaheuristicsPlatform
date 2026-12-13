@@ -32,11 +32,11 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (weights.Length != informers.Length)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Weight buffer length must equal informer count.",
                 nameof(weights));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         for (int i = 0; i < informers.Length; i++) // Visit each element of informers in index order.
         { // Process the current item selected by the i index.
@@ -46,10 +46,10 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
 
             if (!double.IsFinite(value) ||
                 value < 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Informer weights must be finite and non-negative.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             weights[i] = value;
         } // Finish the current indexed update before advancing i.

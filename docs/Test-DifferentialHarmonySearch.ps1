@@ -24,25 +24,25 @@ foreach($marker in @( # Check each required content marker against the generated
     "Minimize",
     "maximization"
 )){
-    if(-not $science.Contains([string]$marker)){
-        throw "DHS validation: scientific marker '$marker' is missing."
-    }
+    if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "DHS validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "SupportsPublishedMinimizeOrMaximize",
     "ScaleFactorIsUniformUnitInterval",
     "FactoryCreatesScientificIdentity"
 )){
-    if(-not $tests.Contains([string]$marker)){
-        throw "DHS validation: focused test '$marker' is missing."
-    }
+    if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "DHS validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){
-    if(-not $page.Contains($marker)){
-        throw "DHS validation: page marker '$marker' is missing."
-    }
+    if(-not $page.Contains($marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "DHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 Write-Host "DHS scientific validation passed." -ForegroundColor Green

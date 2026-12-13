@@ -7,9 +7,9 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 if ([string]::IsNullOrWhiteSpace($Root)) {
-    if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-        throw "Repository root is required."
-    }
+    if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { # Check the stated validation precondition.
+        throw "Repository root is required." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $Root =
         Split-Path `
@@ -96,13 +96,13 @@ $canonicalCrHash =
 if ($canonicalLfHash -ne $canonicalCrlfHash -or
     $canonicalLfHash -ne $canonicalCrHash) {
 
-    throw "Canonical text SHA-256 contract failed across LF/CRLF/CR."
-}
+    throw "Canonical text SHA-256 contract failed across LF/CRLF/CR." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 function Read-Json([string]$Path) {
-    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
-        throw "Required v1 freeze file is missing: '$Path'."
-    }
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { # Check that the required path exists before accessing it.
+        throw "Required v1 freeze file is missing: '$Path'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return (
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -148,15 +148,15 @@ $currentCatalog =
     Read-Json `
         -Path $currentCatalogPath
 
-if ([string]$manifest.baselineRelease -ne "1.0.0") {
-    throw "Unexpected v1 freeze baseline release."
-}
+if ([string]$manifest.baselineRelease -ne "1.0.0") { # Check the stated validation precondition.
+    throw "Unexpected v1 freeze baseline release." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ([string]$manifest.sourceCommit -ne
     "7ac478247fc88052296565f22a2eb2d2809f0b5f") {
 
-    throw "Unexpected v1 freeze source commit."
-}
+    throw "Unexpected v1 freeze source commit." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 $hashSemanticsProperty =
     $manifest.PSObject.Properties["hashSemantics"]
 
@@ -164,20 +164,20 @@ if ($null -eq $hashSemanticsProperty -or
     [string]$hashSemanticsProperty.Value -ne
     "canonical-utf8-lf-no-bom") {
 
-    throw "Unexpected v1 freeze hash semantics."
-}
+    throw "Unexpected v1 freeze hash semantics." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ([string]$manifest.catalogBaselineSha256 -ne
     (Get-CanonicalTextSha256 -Path $catalogBaselinePath)) {
 
-    throw "Scientific catalog baseline SHA-256 mismatch."
-}
+    throw "Scientific catalog baseline SHA-256 mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ([string]$manifest.publicApiBaselineSha256 -ne
     (Get-CanonicalTextSha256 -Path $apiBaselinePath)) {
 
-    throw "Public API baseline SHA-256 mismatch."
-}
+    throw "Public API baseline SHA-256 mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $baselineAlgorithms =
     @(
@@ -199,29 +199,29 @@ $currentFamilies =
         $currentCatalog.families
     )
 
-if (@($baselineAlgorithms).Length -ne 155) {
-    throw (
+if (@($baselineAlgorithms).Length -ne 155) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "The v1 scientific catalog baseline must contain exactly 155 algorithm identities; found {0}." -f
         @($baselineAlgorithms).Length)
-}
+} # Continue only if this validation guard passes.
 
-if (@($baselineFamilies).Length -ne 8) {
-    throw (
+if (@($baselineFamilies).Length -ne 8) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "The v1 family baseline must contain exactly 8 families; found {0}." -f
         @($baselineFamilies).Length)
-}
+} # Continue only if this validation guard passes.
 
 if ([int]$manifest.algorithmCount -ne
     @($baselineAlgorithms).Length) {
 
-    throw "Freeze manifest algorithm count mismatch."
-}
+    throw "Freeze manifest algorithm count mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ([int]$manifest.familyCount -ne
     @($baselineFamilies).Length) {
 
-    throw "Freeze manifest family count mismatch."
-}
+    throw "Freeze manifest family count mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $duplicateCurrentIds =
     @(
@@ -232,25 +232,25 @@ $duplicateCurrentIds =
         }
     )
 
-if (@($duplicateCurrentIds).Length -ne 0) {
-    throw "Current scientific catalog contains duplicate stable IDs."
-}
+if (@($duplicateCurrentIds).Length -ne 0) { # Check the stated validation precondition.
+    throw "Current scientific catalog contains duplicate stable IDs." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($baseline in $baselineAlgorithms) {
     $matches =
         @(
             $currentAlgorithms |
-            Where-Object {
+            Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq
                 [string]$baseline.id
-            }
+            } # Finish matching the requested catalog identity.
         )
 
-    if (@($matches).Length -ne 1) {
-        throw (
+    if (@($matches).Length -ne 1) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Frozen v1 algorithm ID missing or ambiguous: '{0}'." -f
             [string]$baseline.id)
-    }
+    } # Continue only if this validation guard passes.
 
     $current =
         $matches[0]
@@ -271,13 +271,13 @@ foreach ($baseline in $baselineAlgorithms) {
         if ($baselineValue -ne
             $currentValue) {
 
-            throw (
+            throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "Frozen v1 scientific mapping changed for '{0}': property '{1}' expected '{2}', found '{3}'." -f
                 [string]$baseline.id,
                 $propertyName,
                 $baselineValue,
                 $currentValue)
-        }
+        } # Continue only if this validation guard passes.
     }
 }
 
@@ -285,25 +285,25 @@ foreach ($baselineFamily in $baselineFamilies) {
     $matches =
         @(
             $currentFamilies |
-            Where-Object {
+            Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq
                 [string]$baselineFamily.id
-            }
+            } # Finish matching the requested catalog identity.
         )
 
-    if (@($matches).Length -ne 1) {
-        throw (
+    if (@($matches).Length -ne 1) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Frozen v1 family ID missing or ambiguous: '{0}'." -f
             [string]$baselineFamily.id)
-    }
+    } # Continue only if this validation guard passes.
 
     if ([string]$matches[0].name -ne
         [string]$baselineFamily.name) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Frozen v1 family name changed for '{0}'." -f
             [string]$baselineFamily.id)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $apiSignatures =
@@ -311,15 +311,15 @@ $apiSignatures =
         $apiBaseline.signatures
     )
 
-if (@($apiSignatures).Length -le 100) {
-    throw "The public API baseline is unexpectedly small."
-}
+if (@($apiSignatures).Length -le 100) { # Check the stated validation precondition.
+    throw "The public API baseline is unexpectedly small." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ([int]$manifest.publicApiSignatureCount -ne
     @($apiSignatures).Length) {
 
-    throw "Freeze manifest public API signature count mismatch."
-}
+    throw "Freeze manifest public API signature count mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $apiStability =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -340,18 +340,18 @@ foreach ($markerText in @(
             $markerText,
             [System.StringComparison]::Ordinal) -lt 0) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "API-STABILITY v1 marker missing: '{0}'." -f
             $markerText)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 if ($readme.IndexOf(
         "## v1.0 stability contract",
         [System.StringComparison]::Ordinal) -lt 0) {
 
-    throw "README v1 stability section is missing."
-}
+    throw "README v1 stability section is missing." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $documentationParity =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -362,8 +362,8 @@ if ($documentationParity.IndexOf(
         "# CURRENT-RELEASE-VERSION-CONTRACT",
         [System.StringComparison]::Ordinal) -lt 0) {
 
-    throw "Documentation parity current-release version contract is missing."
-}
+    throw "Documentation parity current-release version contract is missing." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $legacyParityLock =
     'version.version -ne "0.173.0"'
@@ -378,8 +378,8 @@ if ($documentationParity.IndexOf(
         $legacyParityMessage,
         [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
 
-    throw "Documentation parity regressed to a release-specific current-version literal."
-}
+    throw "Documentation parity regressed to a release-specific current-version literal." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host (
     "V1 COMPATIBILITY FREEZE GREEN: {0} baseline public signatures preserved; {1} frozen scientific IDs and {2} family IDs remain stable; additive 1.x extensions remain allowed." -f

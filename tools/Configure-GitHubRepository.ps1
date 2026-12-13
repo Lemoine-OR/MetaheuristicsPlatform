@@ -7,9 +7,9 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $gh = Get-Command gh -ErrorAction SilentlyContinue
-if ($null -eq $gh) {
-    throw "GitHub CLI (gh) is required for repository metadata configuration."
-}
+if ($null -eq $gh) { # Check the stated validation precondition.
+    throw "GitHub CLI (gh) is required for repository metadata configuration." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 & gh auth status
 if ($LASTEXITCODE -ne 0) { throw "GitHub CLI authentication is not ready." }

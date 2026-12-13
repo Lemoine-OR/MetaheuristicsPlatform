@@ -26,9 +26,9 @@ $requiredFiles = @(
     "docs\local-search-foundation-catalog.json"
 )
 foreach ($relative in $requiredFiles) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) {
-        throw "Local Search core: missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
+        throw "Local Search core: missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $version = Get-Content (Join-Path $Root "version.json") -Raw | ConvertFrom-Json
@@ -38,9 +38,9 @@ $repoVersion = [System.Version]::new(
     [int]$match.Groups['major'].Value,
     [int]$match.Groups['minor'].Value,
     [int]$match.Groups['patch'].Value)
-if ($repoVersion -lt [System.Version]::new(0, 23, 0)) {
-    throw "Local Search core: requires repository version 0.23.0 or later."
-}
+if ($repoVersion -lt [System.Version]::new(0, 23, 0)) { # Check the stated validation precondition.
+    throw "Local Search core: requires repository version 0.23.0 or later." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $contracts = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchContracts.cs"
 foreach ($marker in @("LocalSearchSelectionPolicy", "FirstImprovement", "BestImprovement", "ILocalSearchProcedure")) { # Visit each required marker and report it precisely if absent.
@@ -49,9 +49,9 @@ foreach ($marker in @("LocalSearchSelectionPolicy", "FirstImprovement", "BestImp
 
 
 $parameters = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchParameters.cs"
-if (-not $parameters.Contains("LocalSearchParameters")) {
-    throw "Local Search core: LocalSearchParameters is missing."
-}
+if (-not $parameters.Contains("LocalSearchParameters")) { # Check that this source or generated artifact contains the required marker.
+    throw "Local Search core: LocalSearchParameters is missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $engine = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\MoveLocalSearchProcedure.cs"
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -84,16 +84,16 @@ foreach ($entry in $catalogEntries) {
     $catalogIds[$id] = $true
     foreach ($field in @("name","doi","sourcePath","page","class","publication")) {
         $value = Get-PropertyValue $entry $field
-        if ($null -eq $value -or [string]::IsNullOrWhiteSpace([string]$value)) {
-            throw "Local Search core: '$id' missing '$field'."
-        }
+        if ($null -eq $value -or [string]::IsNullOrWhiteSpace([string]$value)) { # Check the stated validation precondition.
+            throw "Local Search core: '$id' missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
     }
-    if (-not (Test-Path -LiteralPath (Join-Path $Root ([string]$entry.sourcePath)))) {
-        throw "Local Search core: source path missing for '$id'."
-    }
-    if (-not (Test-Path -LiteralPath (Join-Path $Root ([string]$entry.page)))) {
-        throw "Local Search core: documentation page missing for '$id'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root ([string]$entry.sourcePath)))) { # Check that the required path exists before accessing it.
+        throw "Local Search core: source path missing for '$id'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
+    if (-not (Test-Path -LiteralPath (Join-Path $Root ([string]$entry.page)))) { # Check that the required path exists before accessing it.
+        throw "Local Search core: documentation page missing for '$id'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 foreach ($id in $ids) {
     if (-not $catalogIds.ContainsKey($id)) { throw "Local Search core: catalog missing '$id'." }
@@ -104,9 +104,9 @@ $runtimeCatalog = Read-Utf8 "src\MetaheuristicsPlatform\Catalog\MetaheuristicCat
 $idsSource = Read-Utf8 "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs"
 $readme = Read-Utf8 "README.md"
 foreach ($id in $ids) {
-    if (@($globalCatalog.algorithms | Where-Object id -eq $id).Count -ne 1) {
-        throw "Local Search core: global catalog must contain exactly one '$id'."
-    }
+    if (@($globalCatalog.algorithms | Where-Object id -eq $id).Count -ne 1) { # Check the number of matching entries before using the result.
+        throw "Local Search core: global catalog must contain exactly one '$id'." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
     if (-not $runtimeCatalog.Contains('"' + $id + '"')) { throw "Local Search core: runtime catalog missing '$id'." }
     if (-not $idsSource.Contains('"' + $id + '"')) { throw "Local Search core: public IDs missing '$id'." }
     if (-not $readme.Contains($id)) { throw "Local Search core: README missing '$id'." }
@@ -124,12 +124,12 @@ foreach ($entry in $catalogEntries) {
     foreach ($marker in $pageMarkers) { # Visit each required marker and report it precisely if absent.
         if (-not $page.Contains($marker)) { throw "Local Search core: '$($entry.id)' page missing '$marker'." }
     } # Finish checking this marker before advancing the required list.
-    if (-not $page.Contains([string]$entry.id) -or -not $page.Contains([string]$entry.doi)) {
-        throw "Local Search core: '$($entry.id)' page missing stable ID or DOI."
-    }
-    if ($page.Contains("\(") -or $page.Contains("\)")) {
-        throw "Local Search core: raw parenthesized LaTeX delimiters are forbidden in Doxygen pages."
-    }
+    if (-not $page.Contains([string]$entry.id) -or -not $page.Contains([string]$entry.doi)) { # Check that this source or generated artifact contains the required marker.
+        throw "Local Search core: '$($entry.id)' page missing stable ID or DOI." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
+    if ($page.Contains("\(") -or $page.Contains("\)")) { # Check that this source or generated artifact contains the required marker.
+        throw "Local Search core: raw parenthesized LaTeX delimiters are forbidden in Doxygen pages." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $tests = Read-Utf8 "tests\MetaheuristicsPlatform.Tests\LocalSearchFoundationTests.cs"
@@ -139,11 +139,11 @@ $optimizeCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\.Opti
 $tokenCount = [System.Text.RegularExpressions.Regex]::Matches(
     $tests,
     'cancellationToken:\s*TestContext\.Current\.CancellationToken').Count
-if ($optimizeCount -ne $tokenCount) {
-    throw "Local Search core: every Optimize call must pass the xUnit cancellation token. Optimize=$optimizeCount token=$tokenCount."
-}
-if ($tests.Contains("MultiStartLocalSearchOptimizer") -or $tests.Contains("IteratedLocalSearchOptimizer")) {
-    throw "Local Search core: future restart/ILS tests must not be included in v0.23.0."
-}
+if ($optimizeCount -ne $tokenCount) { # Check the stated validation precondition.
+    throw "Local Search core: every Optimize call must pass the xUnit cancellation token. Optimize=$optimizeCount token=$tokenCount." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
+if ($tests.Contains("MultiStartLocalSearchOptimizer") -or $tests.Contains("IteratedLocalSearchOptimizer")) { # Check that this source or generated artifact contains the required marker.
+    throw "Local Search core: future restart/ILS tests must not be included in v0.23.0." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 Write-Host "Local Search core validation passed: 2 algorithms, $factCount focused tests." -ForegroundColor Green

@@ -15,31 +15,31 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entry = # Select the catalog entry associated with this documentation target.
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "multiobjective-cma-es-igel-hansen-roth-2007"
-        }
+        } # Finish matching the requested catalog identity.
     )
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
-    throw "Scientific contract: expected exactly one multiobjective-cma-es-igel-hansen-roth-2007 entry."
-}
+    throw "Scientific contract: expected exactly one multiobjective-cma-es-igel-hansen-roth-2007 entry." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ([string]$entry[0].doi -ne "10.1162/evco.2007.15.1.1") {
-    throw "Scientific contract: DOI mismatch for multiobjective-cma-es-igel-hansen-roth-2007."
-}
+if ([string]$entry[0].doi -ne "10.1162/evco.2007.15.1.1") { # Check the stated validation precondition.
+    throw "Scientific contract: DOI mismatch for multiobjective-cma-es-igel-hansen-roth-2007." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if (-not ([string]$entry[0].problem).Contains("ParetoMin") -or
     -not ([string]$entry[0].update).Contains('\begin{aligned}')) {
-    throw "Scientific contract: native Pareto/aligned mathematics missing for multiobjective-cma-es-igel-hansen-roth-2007."
-}
+    throw "Scientific contract: native Pareto/aligned mathematics missing for multiobjective-cma-es-igel-hansen-roth-2007." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root "docs\\pages\\algorithms\\multiobjective-cma-es-igel-hansen-roth-2007.md"
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
-    throw "Scientific contract: page missing for multiobjective-cma-es-igel-hansen-roth-2007."
-}
+    throw "Scientific contract: page missing for multiobjective-cma-es-igel-hansen-roth-2007." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $pageText =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -63,9 +63,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1162/evco.2007.15.1.1"
 )) {
-    if (-not $pageText.Contains($marker)) {
-        throw "Scientific contract: page marker missing for multiobjective-cma-es-igel-hansen-roth-2007: $marker"
-    }
+    if (-not $pageText.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Scientific contract: page marker missing for multiobjective-cma-es-igel-hansen-roth-2007: $marker" # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host "Scientific structured contract GREEN: multiobjective-cma-es-igel-hansen-roth-2007"

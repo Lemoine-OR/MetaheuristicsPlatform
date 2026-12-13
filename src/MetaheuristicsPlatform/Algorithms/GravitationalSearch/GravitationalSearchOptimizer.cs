@@ -15,7 +15,7 @@ public sealed class GravitationalSearchOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.GravitationalSearch,
             Name = "Gravitational Search Algorithm",
             Acronym = "GSA",
@@ -55,12 +55,12 @@ public sealed class GravitationalSearchOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("GSA requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
-        if (dimension <= 0)
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("GSA requires a positive dimension.");
 
         int n = parameters.PopulationSize;
@@ -121,7 +121,7 @@ public sealed class GravitationalSearchOptimizer :
                     if (j == i) continue;
 
                     double distanceSquared = 0.0;
-                    for (int d = 0; d < dimension; d++)
+                    for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
                         double delta = positions[j][d] - positions[i][d];
                         distanceSquared += delta * delta;
@@ -133,7 +133,7 @@ public sealed class GravitationalSearchOptimizer :
                         randomWeight * gravity * masses[j] /
                         (distance + parameters.DistanceEpsilon);
 
-                    for (int d = 0; d < dimension; d++)
+                    for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                         accelerations[i][d] += coefficient * (positions[j][d] - positions[i][d]);
                 } // Finish the current indexed update before advancing rank.
             } // Finish the current indexed update before advancing i.
@@ -149,7 +149,7 @@ public sealed class GravitationalSearchOptimizer :
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
                 double inertiaRandom = context.Random.NextDouble();
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     nextVelocities[i][d] =
                         inertiaRandom * velocities[i][d] + accelerations[i][d];
@@ -200,7 +200,7 @@ public sealed class GravitationalSearchOptimizer :
 
     private static void ComputeNormalizedMasses(
         ReadOnlySpan<double> objectives,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         Span<double> masses)
     {
         double best = objectives[0];

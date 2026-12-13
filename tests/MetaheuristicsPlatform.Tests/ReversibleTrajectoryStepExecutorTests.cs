@@ -29,7 +29,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests
         IntSolution solution =
             new(10);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom();
 
         AddMove move =
@@ -46,16 +46,16 @@ public sealed class ReversibleTrajectoryStepExecutorTests
                 random,
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             result.Accepted);
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             result.UsedDeltaEvaluation);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             result.MoveApplied);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             result.MoveUndone);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -92,7 +92,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests
         IntSolution solution =
             new(10);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom();
 
         AddMove move =
@@ -145,7 +145,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests
         IntSolution solution =
             new(10);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom();
 
         AddMove move =
@@ -162,10 +162,10 @@ public sealed class ReversibleTrajectoryStepExecutorTests
                 random,
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             result.Accepted);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             result.UsedDeltaEvaluation);
 
         Assert.True( // Require the predicate below to hold for the resulting state.
@@ -208,7 +208,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests
         IntSolution solution =
             new(10);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom();
 
         AddMove move =

@@ -49,11 +49,11 @@ function Resolve-NativeExecutable(
         }
     }
 
-    if ($resolvedPaths.Count -eq 0) {
-        throw (
+    if ($resolvedPaths.Count -eq 0) { # Check the number of matching entries before using the result.
+        throw ( # Fail when the result count does not meet the contract.
             "Unable to resolve native executable '{0}' to an existing file." -f
             $CommandName)
-    }
+    } # Continue only with the expected number of matches.
 
     return [string]$resolvedPaths[0]
 }
@@ -97,9 +97,9 @@ function Resolve-RepositoryCommit(
         $gitStartInfo
 
     try {
-        if (-not $gitProcess.Start()) {
-            throw "Unable to start git.exe for release commit proof."
-        }
+        if (-not $gitProcess.Start()) { # Check the stated validation precondition.
+            throw "Unable to start git.exe for release commit proof." # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
 
         $gitOutputTask =
             $gitProcess.StandardOutput.ReadToEndAsync()
@@ -115,22 +115,22 @@ function Resolve-RepositoryCommit(
         $gitError =
             ([string]$gitErrorTask.Result).Trim()
 
-        if ($gitProcess.ExitCode -ne 0) {
-            throw (
+        if ($gitProcess.ExitCode -ne 0) { # Check the stated validation precondition.
+            throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "Unable to prove release commit from repository root '{0}'. Exit={1}. {2}" -f
                 $RepositoryRoot,
                 $gitProcess.ExitCode,
                 $gitError)
-        }
+        } # Continue only if this validation guard passes.
 
         if (-not [regex]::IsMatch(
                 $gitOutput,
                 '^[0-9a-fA-F]{40}$')) {
 
-            throw (
+            throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "git rev-parse HEAD returned an invalid commit id: '{0}'." -f
                 $gitOutput)
-        }
+        } # Continue only if this validation guard passes.
 
         return $gitOutput.ToLowerInvariant()
     }
@@ -164,9 +164,9 @@ New-Item -ItemType Directory -Force -Path $release | Out-Null
 $binaryRoot =
     Join-Path $rootFull "src\MetaheuristicsPlatform\bin\Release\net10.0"
 
-if (-not (Test-Path $binaryRoot)) {
-    throw "Release binary directory does not exist. Run build/Build-All.ps1 first."
-}
+if (-not (Test-Path $binaryRoot)) { # Check that the required path exists before accessing it.
+    throw "Release binary directory does not exist. Run build/Build-All.ps1 first." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $binaryZip =
     Join-Path $release "MetaheuristicsPlatform-$releaseVersion-binaries.zip"
@@ -209,10 +209,10 @@ else {
             $CommitId,
             '^[0-9a-fA-F]{40}$')) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Prepare-ReleaseAssets CommitId must be exactly 40 hexadecimal characters; found '{0}'." -f
             $CommitId)
-    }
+    } # Continue only if this validation guard passes.
 
     $commit =
         $CommitId.ToLowerInvariant()

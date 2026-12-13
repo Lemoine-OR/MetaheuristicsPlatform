@@ -20,7 +20,7 @@ public sealed class GuidedLocalSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new PiecewiseMinProblem(),
             new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0,
                 MaximumPenaltyUpdates = 1,
                 SelectionPolicy = LocalSearchSelectionPolicy.BestImprovement
@@ -47,7 +47,7 @@ public sealed class GuidedLocalSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new PiecewiseMinProblem(),
             new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 1.0,
                 MaximumPenaltyUpdates = 1
             },
@@ -73,7 +73,7 @@ public sealed class GuidedLocalSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new PiecewiseMaxProblem(),
             new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0,
                 MaximumPenaltyUpdates = 1
             },
@@ -97,7 +97,7 @@ public sealed class GuidedLocalSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             problem, // Supply the objective, search space, and optimization sense for this run.
             new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0,
                 MaximumPenaltyUpdates = 1
             },
@@ -115,25 +115,25 @@ public sealed class GuidedLocalSearchTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 0.0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumPenaltyUpdates = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumAcceptedMovesPerPenaltyPhase = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SelectionPolicy = (LocalSearchSelectionPolicy)999
             }.Validate());
     } // End the scenario after all assertions have been evaluated.

@@ -13,9 +13,9 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
     { // Establish the initial state of CompositeOptimizationCallback.
         ArgumentNullException.ThrowIfNull(callbacks);
         if (callbacks.Any(static callback => callback is null))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException("Callback collection cannot contain null elements.", nameof(callbacks));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _callbacks = callbacks;
 

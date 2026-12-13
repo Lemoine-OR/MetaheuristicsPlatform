@@ -106,45 +106,45 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (MaximumIterations <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        }
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(Alpha) || Alpha < 0.0 || Alpha > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(Alpha));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (MaximumConstructionSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (ElitePoolSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(ElitePoolSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MinimumEliteDistance <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MinimumEliteDistance));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumPathSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumPathSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumEvolutionaryGenerations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumEvolutionaryGenerations));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumEvolutionaryPathSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumEvolutionaryPathSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         CreatePathRelinkingExecutionOptions().Validate();
         CreateEvolutionaryPathRelinkingExecutionOptions().Validate();

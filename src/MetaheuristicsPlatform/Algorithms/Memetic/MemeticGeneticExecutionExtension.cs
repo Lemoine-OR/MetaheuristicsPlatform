@@ -74,14 +74,14 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         in GeneticAlgorithmState state,
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         ArgumentNullException.ThrowIfNull(nextPopulation);
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         int firstOffspringIndex =
-            Math.Clamp(
+            Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 state.EliteCount,
                 0,
                 nextPopulation.Count);
@@ -145,16 +145,16 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             MemeticLocalSearchDecision localSearchDecision =
                 _localSearchPolicy.Decide(
                     policyContext,
-                    context.Random);
+                    context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             if (!double.IsFinite(
                     localSearchDecision.Probability) ||
                 localSearchDecision.Probability < 0.0 ||
                 localSearchDecision.Probability > 1.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The memetic local-search policy returned an invalid probability.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             _lastLocalSearchProbability =
                 localSearchDecision.Probability;
@@ -181,10 +181,10 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             if (context.Problem.Sense.IsBetter(
                     member.Objective,
                     localResult.Fitness))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A memetic local-search procedure returned a solution worse than its starting objective.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             bool improved =
                 context.Problem.Sense.IsBetter(
@@ -220,10 +220,10 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
             if (double.IsNaN(
                     learningDecision.SelectionObjective))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The memetic learning policy returned NaN as its selection objective.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             nextPopulation[index] =
                 new GeneticPopulationMember<TSolution>(
@@ -237,7 +237,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 return localResult.StoppingDecision;
             }
 
-            StoppingDecision stop =
+            StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     CreateAlgorithmState(state));
 
@@ -265,7 +265,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     private static int[] BuildOffspringRanks(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         int firstOffspringIndex,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int[] indices =
             Enumerable
@@ -273,7 +273,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     firstOffspringIndex,
                     population.Count -
                     firstOffspringIndex)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Array.Sort(
             indices,
@@ -299,7 +299,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
     private static double BestObjective(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         double best =
             population[0].Objective;
@@ -323,7 +323,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     private static int CompareObjectives(
         double left,
         double right,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         if (sense.IsBetter(left, right))
             return -1;

@@ -9,24 +9,24 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Late Acceptance validation: missing '$Relative'."
-    }
+        throw "Late Acceptance validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
     return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8)
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
     foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if(-not $text.Contains($marker)) {
-            throw "Late Acceptance validation: '$Relative' is missing '$marker'."
-        }
+        if(-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Late Acceptance validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
 $version=(Read-Utf8 "version.json")|ConvertFrom-Json
-if([version]([string]$version.version) -lt [version]"0.35.0") {
-    throw "Late Acceptance validation: expected version 0.35.0 or later."
-}
+if([version]([string]$version.version) -lt [version]"0.35.0") { # Check the repository version against the guard used by this validator.
+    throw "Late Acceptance validation: expected version 0.35.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\LateAcceptancePolicy.cs" @(
     "CurrentReference", # Require this specific source or documentation marker in the checked file.
@@ -55,21 +55,21 @@ Require-Contains "docs\pages\algorithms\late-acceptance-hill-climbing-burke-byko
 
 $catalog=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json
 $lahc=@($catalog.entries|Where-Object { [string]$_.id -eq "acceptance.lahc.burke-bykov-2017" })
-if($lahc.Count -ne 1 -or [string]$lahc[0].status -ne "implemented") {
-    throw "Late Acceptance validation: LAHC component entry must be uniquely implemented."
-}
-if([string]$lahc[0].doi -ne "10.1016/j.ejor.2016.07.012") {
-    throw "Late Acceptance validation: incorrect LAHC DOI."
-}
+if($lahc.Count -ne 1 -or [string]$lahc[0].status -ne "implemented") { # Check the number of matching entries before using the result.
+    throw "Late Acceptance validation: LAHC component entry must be uniquely implemented." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
+if([string]$lahc[0].doi -ne "10.1016/j.ejor.2016.07.012") { # Check the stated validation precondition.
+    throw "Late Acceptance validation: incorrect LAHC DOI." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach($demonId in @(
     "acceptance.demon.budget",
     "acceptance.demon.zimmermann-salamon-1992"
 )) {
     $d=@($catalog.entries|Where-Object { [string]$_.id -eq $demonId })
-    if($d.Count -ne 1) {
-        throw "Late Acceptance validation: distinct Demon entry '$demonId' must remain cataloged."
-    }
+    if($d.Count -ne 1) { # Check the number of matching entries before using the result.
+        throw "Late Acceptance validation: distinct Demon entry '$demonId' must remain cataloged." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 Write-Host "Late Acceptance validation passed: final Burke-Bykov LAHC executable; distinct Demon identities remain separately cataloged." -ForegroundColor Green

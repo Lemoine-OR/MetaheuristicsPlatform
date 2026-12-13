@@ -21,10 +21,10 @@ public sealed class HuangStatisticalCoolingSchedule :
         if (!double.IsFinite(lambda) ||
             lambda <= 0.0 ||
             lambda > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(lambda));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Lambda = lambda;
     } // Complete HuangStatisticalCoolingSchedule construction after its initialization steps.
@@ -63,20 +63,20 @@ public sealed class HuangStatisticalCoolingSchedule :
         in SimulatedAnnealingCoolingContext context)
     {
         if (context.LevelObjectiveSamples < 2)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Huang cooling requires at least two objective samples in the completed temperature level.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double variance =
             context.LevelObjectiveVariance;
 
         if (!double.IsFinite(variance) ||
             variance < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Huang cooling requires a finite non-negative level objective variance.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return
             Math.Sqrt(

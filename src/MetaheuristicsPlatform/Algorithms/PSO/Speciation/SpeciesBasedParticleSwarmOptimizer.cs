@@ -18,7 +18,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm,
             Name = "Species-Based Particle Swarm Optimization",
             Acronym = "SPSO-Species",
@@ -58,7 +58,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("Species-based PSO requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
@@ -73,7 +73,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         double[] personalBestFitness = new double[n];
 
         double diagonal = 0.0;
-        for (int d = 0; d < dimension; d++)
+        for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
         { // Process the current item selected by the d index.
             double width = upper[d] - lower[d];
             diagonal += width * width;
@@ -91,7 +91,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
 
-            for (int d = 0; d < dimension; d++)
+            for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 double vmax =
                     (upper[d] - lower[d]) *
@@ -118,7 +118,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
                 SpeciesPartitioner.AssignSpeciesSeeds(
                     personalBest,
                     personalBestFitness,
-                    problem.Sense,
+                    problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     speciesRadius);
 
             int speciesCount = seedForParticle.Distinct().Count();
@@ -131,7 +131,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
             { // Process the current item selected by the particle index.
                 int seed = seedForParticle[particle];
 
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     velocities[particle][d] =
                         parameters.InertiaWeight * velocities[particle][d] +

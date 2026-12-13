@@ -16,8 +16,8 @@ public sealed class ProximitySearchMatheuristicParameters : IMetaheuristicParame
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (MaximumIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         if (!double.IsFinite(MinimumImprovement) || MinimumImprovement <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(MinimumImprovement));
         if (NodeLimit <= 0)

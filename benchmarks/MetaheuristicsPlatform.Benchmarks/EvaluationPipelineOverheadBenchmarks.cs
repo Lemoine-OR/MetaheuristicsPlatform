@@ -1,8 +1,8 @@
 using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
-using MetaheuristicsPlatform.Evaluation;
+using MetaheuristicsPlatform.Evaluation; // Use shared objective evaluation and result-handling services.
 using MetaheuristicsPlatform.Evaluation.Delegates;
 using MetaheuristicsPlatform.Evaluation.Instrumentation;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 

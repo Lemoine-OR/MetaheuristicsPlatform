@@ -26,9 +26,9 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         IEqualityComparer<TAttribute>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of ExpirationTabuMemory.
         if (initialCapacity < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(initialCapacity));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _tabuUntil = new Dictionary<TAttribute, long>(initialCapacity, comparer);
         _expirations = new PriorityQueue<ExpirationEntry, long>(initialCapacity);
@@ -86,9 +86,9 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         long tabuUntilIteration) // Iteration boundary stored for the restriction.
     {
         if (tabuUntilIteration < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(tabuUntilIteration));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _tabuUntil[attribute] = tabuUntilIteration;
         _expirations.Enqueue(

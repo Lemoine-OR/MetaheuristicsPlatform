@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Evaluation;
+using MetaheuristicsPlatform.Evaluation; // Use shared objective evaluation and result-handling services.
 using MetaheuristicsPlatform.Evaluation.Caching;
 using MetaheuristicsPlatform.Evaluation.Delegates;
 using MetaheuristicsPlatform.Evaluation.Instrumentation;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -11,7 +11,7 @@ public sealed class CachedEvaluationPipelineTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void BaldwinianCache_HitDoesNotAliasCachedSolution()
     { // Set up the input and exercise the contract under test.
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
         var inner =
             new EvaluationPipeline<int, MutableSolution>(
@@ -87,7 +87,7 @@ public sealed class CachedEvaluationPipelineTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void LamarckianCache_HitReplaysCandidateFeedback()
     { // Set up the input and exercise the contract under test.
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
         var inner =
             new EvaluationPipeline<int, MutableSolution>(
@@ -120,7 +120,7 @@ public sealed class CachedEvaluationPipelineTests
                         static (
                             MutableSolution solution,
                             ref int candidate,
-                            CancellationToken _) =>
+                            CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
                             candidate =
                                 solution.Value;
@@ -239,7 +239,7 @@ public sealed class CachedEvaluationPipelineTests
                         static (
                             MutableSolution solution,
                             ref int candidate,
-                            CancellationToken _) =>
+                            CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
                             candidate =
                                 solution.Value;

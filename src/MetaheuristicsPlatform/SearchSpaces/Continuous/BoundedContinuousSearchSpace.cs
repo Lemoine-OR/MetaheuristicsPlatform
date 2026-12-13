@@ -22,14 +22,14 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         ArgumentNullException.ThrowIfNull(upperBounds);
 
         if (lowerBounds.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException("At least one dimension is required.", nameof(lowerBounds));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (lowerBounds.Count != upperBounds.Count)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException("Lower and upper bounds must have the same dimension.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _lowerBounds = new double[lowerBounds.Count];
         _upperBounds = new double[upperBounds.Count];
@@ -40,31 +40,31 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             double upper = upperBounds[i];
 
             if (!double.IsFinite(lower))
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(lowerBounds),
                     $"Lower bound at dimension {i} must be finite.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             if (!double.IsFinite(upper))
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(upperBounds),
                     $"Upper bound at dimension {i} must be finite.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             if (lower >= upper)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"Lower bound must be strictly smaller than upper bound at dimension {i}.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             double width = upper - lower;
             if (!double.IsFinite(width))
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"The interval width at dimension {i} must be finite.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             _lowerBounds[i] = lower;
             _upperBounds[i] = upper;
@@ -77,10 +77,10 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         double lowerBound,
         double upperBound)
     {
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double[] lower = new double[dimension];
         double[] upper = new double[dimension];
@@ -145,11 +145,11 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             double value = position[i];
 
             if (double.IsNaN(value))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"Position contains NaN at dimension {i}.",
                     nameof(position));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             position[i] = Math.Clamp(value, _lowerBounds[i], _upperBounds[i]);
         } // Finish the current indexed update before advancing i.
@@ -158,10 +158,10 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     private void ValidateDimension(int dimension, string parameterName)
     { // Check the preconditions handled by ValidateDimension.
         if (dimension != _lowerBounds.Length)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected dimension {_lowerBounds.Length}, received {dimension}.",
                 parameterName);
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BoundedContinuousSearchSpace.

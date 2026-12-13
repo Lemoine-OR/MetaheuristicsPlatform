@@ -23,7 +23,7 @@ public sealed class CustomGraphTopology : IPsoTopology
         _graph = graph ?? throw new ArgumentNullException(nameof(graph));
 
         Descriptor = new PsoTopologyDescriptor
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = id,
             Name = name,
             Dynamics = PsoTopologyDynamics.Static,
@@ -38,16 +38,16 @@ public sealed class CustomGraphTopology : IPsoTopology
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_graph.NodeCount != context.SwarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Custom graph node count must equal swarm size.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return _graph;
     } // Finish construction before returning the requested component or value.

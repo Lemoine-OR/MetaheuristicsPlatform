@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Evaluation;
+using MetaheuristicsPlatform.Evaluation; // Use shared objective evaluation and result-handling services.
 using MetaheuristicsPlatform.Evaluation.Delegates;
 using MetaheuristicsPlatform.Evaluation.Instrumentation;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -43,7 +43,7 @@ public sealed class EvaluationPipelineInstrumentationTests
                         static (
                             MutableSolution solution,
                             ref int candidate,
-                            CancellationToken _) =>
+                            CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
                             candidate =
                                 solution.Value;

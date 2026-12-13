@@ -97,7 +97,7 @@ internal static class PsoMovementKernel
         PsoSocialContext context,
         CanonicalBestInfluencePolicy policy,
         PsoVelocityCoefficients dynamics,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int guide,
         ReadOnlySpan<double> lowerBounds,
         ReadOnlySpan<double> upperBounds,
@@ -166,7 +166,7 @@ internal static class PsoMovementKernel
         PsoSocialContext context,
         FullyInformedInfluencePolicy policy,
         PsoVelocityCoefficients dynamics,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ReadOnlySpan<double> lowerBounds,
         ReadOnlySpan<double> upperBounds,
         ReadOnlySpan<double> velocityLimits,
@@ -182,10 +182,10 @@ internal static class PsoMovementKernel
             context.Graph.GetNeighbors(particle);
 
         if (informers.IsEmpty)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double coefficient =
             policy.TotalAccelerationCoefficient /
@@ -329,7 +329,7 @@ internal static class PsoMovementKernel
 
             case PsoBoundaryHandling.Clamp:
                 position =
-                    Math.Clamp(
+                    Math.Clamp( // Project the value into the lower and upper limits supplied below.
                         position,
                         lower,
                         upper);
@@ -337,7 +337,7 @@ internal static class PsoMovementKernel
 
             case PsoBoundaryHandling.ClampAndZeroVelocity:
                 position =
-                    Math.Clamp(
+                    Math.Clamp( // Project the value into the lower and upper limits supplied below.
                         position,
                         lower,
                         upper);
@@ -368,10 +368,10 @@ internal static class PsoMovementKernel
             upper - lower;
 
         if (!(width > 0.0))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Search-space width must be strictly positive.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double period =
             2.0 * width;

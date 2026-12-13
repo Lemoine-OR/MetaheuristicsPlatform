@@ -113,7 +113,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "scatter-search-marti-laguna-glover-2006",
         Name = "Scatter Search",
         Acronym = "SS",
@@ -123,12 +123,12 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             MetaheuristicMechanism.EvolutionaryOperators |
             MetaheuristicMechanism.MemoryBased |
             MetaheuristicMechanism.Constructive,
-        SearchSpaces =
-            SearchSpaceKind.Continuous |
-            SearchSpaceKind.Binary |
-            SearchSpaceKind.Integer |
-            SearchSpaceKind.Permutation |
-            SearchSpaceKind.Combinatorial |
+        SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+            SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Mixed,
         IsStochastic = false,
         References = // Associate the descriptor with its existing scientific reference records.
@@ -168,7 +168,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
                 problem,
@@ -209,20 +209,20 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             TSolution solution =
                 _diversification.Generate(
                     problem,
-                    context.Random);
+                    context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             if (_improvement is not null)
             {
                 _improvement.Improve(
                     ref solution,
                     problem,
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 improvementInvocations++;
             }
 
-            double objective =
+            double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     solution,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -235,7 +235,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     objective,
                     isNew: true));
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new ScatterSearchState(
                     0,
                     diversificationEvaluated,
@@ -247,7 +247,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     improvementInvocations);
 
             StoppingDecision initialStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (initialStop.ShouldStop)
                 return context.Complete(initialStop, state);
@@ -263,10 +263,10 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             parameters.ReferenceSetSize,
             parameters.QualityReferenceSetSize,
             _distance,
-            problem.Sense,
-            solutionCloner);
+            problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
+            solutionCloner); // Use the caller's snapshot policy when retaining candidate state.
 
-        state =
+        state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
             CreateState(
                 0,
                 diversificationEvaluated,
@@ -276,8 +276,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                 referenceSetUpdates,
                 improvementInvocations);
 
-        StoppingDecision stop =
-            context.EvaluateStopping(state);
+        StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+            context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -299,7 +299,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
             if (subsets.Count == 0)
             {
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     CreateState(
                         iteration - 1,
                         diversificationEvaluated,
@@ -327,7 +327,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     _combination.Combine(
                         subset,
                         problem,
-                        context.Random) ??
+                        context.Random) ?? // Use the run-owned random stream instead of drawing from unrelated state.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The Scatter Search combination method returned null.");
 
@@ -346,13 +346,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                         _improvement.Improve(
                             ref candidate,
                             problem,
-                            context.Random,
+                            context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                         improvementInvocations++;
                     }
 
-                    state =
+                    state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                         CreateState(
                             iteration - 1,
                             diversificationEvaluated,
@@ -362,7 +362,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             referenceSetUpdates,
                             improvementInvocations);
 
-                    double objective =
+                    double objective = // Keep the candidate's scalar objective for the comparison or update below.
                         context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                             candidate, // Evaluate the proposed candidate through the run's accounting context.
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -379,7 +379,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             referenceSet,
                             candidatePoint,
                             _distance,
-                            problem.Sense,
+                            problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                             solutionCloner))
                     {
                         referenceSetUpdates++;
@@ -391,7 +391,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                         }
                     }
 
-                    state =
+                    state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                         CreateState(
                             iteration - 1,
                             diversificationEvaluated,
@@ -402,7 +402,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             improvementInvocations);
 
                     stop =
-                        context.EvaluateStopping(state);
+                        context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                     if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                         return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -415,7 +415,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     break;
             } // Finish the current subset before advancing the sequence.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
                     iteration,
                     diversificationEvaluated,
@@ -425,12 +425,12 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     referenceSetUpdates,
                     improvementInvocations);
 
-            context.CompleteIteration(
-                context.State.BestFitness,
-                state);
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             stop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -456,14 +456,14 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                         TSolution rebuildSolution =
                             _diversification.Generate(
                                 problem,
-                                context.Random);
+                                context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
                         if (_improvement is not null)
                         {
                             _improvement.Improve(
                                 ref rebuildSolution,
                                 problem,
-                                context.Random,
+                                context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                             improvementInvocations++;
@@ -482,7 +482,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                                 rebuildObjective,
                                 isNew: true));
 
-                        state =
+                        state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                             CreateState(
                                 iteration,
                                 diversificationEvaluated,
@@ -493,7 +493,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                                 improvementInvocations);
 
                         StoppingDecision rebuildStop =
-                            context.EvaluateStopping(state);
+                            context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                         if (rebuildStop.ShouldStop)
                             return context.Complete(rebuildStop, state);
@@ -504,7 +504,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             rebuildPopulation,
                             parameters.QualityReferenceSetSize,
                             _distance,
-                            problem.Sense,
+                            problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                             solutionCloner))
                     {
                         referenceSetRebuilds++;
@@ -520,7 +520,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             }
         } // Finish the current indexed update before advancing iteration.
 
-        state =
+        state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
             CreateState(
                 parameters.MaximumIterations,
                 diversificationEvaluated,

@@ -8,9 +8,9 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
-    if(-not (Test-Path -LiteralPath $path)) {
-        throw "Advanced Iterated Greedy validation: missing '$Relative'."
-    }
+    if(-not (Test-Path -LiteralPath $path)) { # Check that the required path exists before accessing it.
+        throw "Advanced Iterated Greedy validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -20,9 +20,9 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
     foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if(-not $text.Contains($marker)) {
-            throw "Advanced Iterated Greedy validation: '$Relative' is missing '$marker'."
-        }
+        if(-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Advanced Iterated Greedy validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
@@ -30,9 +30,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if([version]([string]$version.version) -lt [version]"0.38.0") {
-    throw "Advanced Iterated Greedy validation: expected version 0.38.0 or later."
-}
+if([version]([string]$version.version) -lt [version]"0.38.0") { # Check the repository version against the guard used by this validator.
+    throw "Advanced Iterated Greedy validation: expected version 0.38.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\AdvancedIteratedGreedyStrategies.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -83,15 +83,15 @@ foreach($marker in @( # Check each required content marker against the generated
     "10.1016/j.swevo.2021.100874",
     "10.1016/j.eswa.2025.130422"
 )) {
-    if(-not $references.Contains($marker)) {
-        throw "Advanced Iterated Greedy validation: reference source is missing '$marker'."
-    }
+    if(-not $references.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Advanced Iterated Greedy validation: reference source is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if($references.Contains("Reviewed advanced Iterated Greedy lineage") -or
    $references.Contains("Reviewed adaptive Iterated Greedy lineage")) {
-    throw "Advanced Iterated Greedy validation: placeholder bibliographic authors remain."
-}
+    throw "Advanced Iterated Greedy validation: placeholder bibliographic authors remain." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\advanced-iterated-greedy-catalog.json") |
@@ -103,8 +103,8 @@ $entries =
 if([int]$catalog.implementedCount -ne 5 -or
    [int]$catalog.reviewedDeferredCount -ne 9 -or
    $entries.Count -ne 14) {
-    throw "Advanced Iterated Greedy validation: expected 5 implemented + 9 reviewed/deferred = 14 entries."
-}
+    throw "Advanced Iterated Greedy validation: expected 5 implemented + 9 reviewed/deferred = 14 entries." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $ids =
     @($entries | ForEach-Object { [string]$_.id })
@@ -125,9 +125,9 @@ foreach($id in @(
     "ig.adaptive.li-pan-li-gao-tasgetiren-2021",
     "ig.two-stage.zhang-qian-hu-li-yang-2026"
 )) {
-    if($ids -notcontains $id) {
-        throw "Advanced Iterated Greedy validation: catalog is missing '$id'."
-    }
+    if($ids -notcontains $id) { # Check the stated validation precondition.
+        throw "Advanced Iterated Greedy validation: catalog is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 Require-Contains `
@@ -158,9 +158,9 @@ $documentationBuilder =
 $legacyRenderedMarker =
     '<div class="section"><h2>Mathematical details</h2>'
 
-if($documentationBuilder.Contains($legacyRenderedMarker)) {
-    throw "Advanced Iterated Greedy validation: legacy one-line mathematical-details marker remains in the rendered-portal builder."
-}
+if($documentationBuilder.Contains($legacyRenderedMarker)) { # Check that this source or generated artifact contains the required marker.
+    throw "Advanced Iterated Greedy validation: legacy one-line mathematical-details marker remains in the rendered-portal builder." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 Require-Contains `
     "docs\pages\algorithms\iterated-greedy-ruiz-stutzle-2007.md" @( # Resolve this input relative to the repository before testing its content.

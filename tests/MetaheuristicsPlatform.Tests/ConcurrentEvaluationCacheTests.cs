@@ -29,12 +29,12 @@ public sealed class ConcurrentEvaluationCacheTests
 
                                         return 49;
                                     }).Value))
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         int[] values =
             await Task.WhenAll(tasks);
 
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             values,
             static value =>
                 Assert.Equal(49, value));
@@ -71,7 +71,7 @@ public sealed class ConcurrentEvaluationCacheTests
                 1,
                 static _ => 10);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             retry.IsHit);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

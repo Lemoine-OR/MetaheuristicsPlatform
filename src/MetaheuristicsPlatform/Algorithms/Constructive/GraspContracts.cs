@@ -37,7 +37,7 @@ public interface IGraspConstructionModel<
     /// <summary>Creates the initial partial solution for one GRASP construction.</summary>
     TSolution CreateInitialSolution( // Creates the initial partial solution for one GRASP construction.
         IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+        IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
     /// <summary>Returns whether the partial solution is complete and ready for objective evaluation.</summary>
     bool IsComplete( // Returns whether the partial solution is complete and ready for objective evaluation.
@@ -77,8 +77,8 @@ public interface IGraspConstructionProcedure<TSolution>
     /// <summary>Builds one complete randomized greedy solution.</summary>
     GraspConstructionResult<TSolution> Construct( // Builds one complete randomized greedy solution.
         IOptimizationProblem<TSolution> problem,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double alpha,
         int maximumConstructionSteps,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up IGraspConstructionProcedure.

@@ -14,30 +14,30 @@ public sealed class KernelPumpMatheuristicOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.KernelPumpMatheuristic,
             Name = "Kernel Pump",
             Acronym = "KP",
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-            Families =
+            Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Decomposition,
-            SearchSpaces =
-                SearchSpaceKind.Continuous |
-                SearchSpaceKind.Binary |
-                SearchSpaceKind.Integer |
-                SearchSpaceKind.Combinatorial |
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+                SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     KernelPumpMatheuristicOptimizerReferences.Primary
-                }
+                } // Keep the array entries together as one ordered input.
         };
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
@@ -57,7 +57,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
         ExactRepairToolkit.ValidateDomain(domain);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             ExactRepairToolkit.CreateRandom(options, out ulong seed);
 
         MatheuristicPoint best =
@@ -131,7 +131,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                     ExactRepairToolkit.SolveRelaxation(
                         domain,
                         new ExactRepairRequest
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             Mode = MatheuristicSolveMode.DistanceToTarget,
                             TargetValues = target.Values,
                             AllowedActiveIndices = kernel.ToArray(),
@@ -157,7 +157,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             ExactRepairToolkit.SolveExact(
                 domain,
                 new ExactRepairRequest
-                {
+                { // Supply the configuration values before the constructed object is used.
                     AllowedActiveIndices =
                         ExactRepairToolkit.BinaryIndices(domain),
                     NodeLimit = parameters.NodeLimit
@@ -210,13 +210,13 @@ public sealed class KernelPumpMatheuristicOptimizer :
                             domain.VariableKinds.Count
                             ? relaxation.ReducedCosts[index]
                             : 0.0)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         if (ranked.Length == 0)
         {
             kernel = new HashSet<int>();
             return new List<int[]>
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Array.Empty<int>()
             };
         }
@@ -241,7 +241,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             int[] bucket =
                 ranked.Skip(offset)
                     .Take(bucketSize)
-                    .ToArray();
+                    .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             buckets.Add(bucket);
             offset += bucket.Length;

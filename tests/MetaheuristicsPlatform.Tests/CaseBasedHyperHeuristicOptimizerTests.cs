@@ -17,11 +17,11 @@ public sealed class CaseBasedHyperHeuristicOptimizerTests
             new CaseBasedHyperHeuristicOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 domain,
                 new CaseBasedHyperHeuristicParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 24
                 },
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = 44556677UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -31,8 +31,8 @@ public sealed class CaseBasedHyperHeuristicOptimizerTests
         Assert.NotEmpty(result.HeuristicTrace);
         Assert.True(result.BestObjective <= 16.0);
 
-        Assert.IsType<CaseBasedHyperHeuristicOptimizer>(
-            MetaheuristicFactory.Create<CaseBasedHyperHeuristicOptimizer>(
+        Assert.IsType<CaseBasedHyperHeuristicOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
+            MetaheuristicFactory.Create<CaseBasedHyperHeuristicOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.CaseBasedHyperHeuristic));
     } // End the scenario after all assertions have been evaluated.
 
@@ -51,7 +51,7 @@ public sealed class CaseBasedHyperHeuristicOptimizerTests
 
         public void Apply(
             IHyperHeuristicSolution solution,
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             VectorSolution vector =
                 Assert.IsType<VectorSolution>(solution); // Require that the decoded representation preserves the fixture's vector type.
@@ -67,7 +67,7 @@ public sealed class CaseBasedHyperHeuristicOptimizerTests
 
         public void Apply(
             IHyperHeuristicSolution solution,
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             VectorSolution vector =
                 Assert.IsType<VectorSolution>(solution); // Require that the decoded representation preserves the fixture's vector type.
@@ -83,16 +83,16 @@ public sealed class CaseBasedHyperHeuristicOptimizerTests
     { // Keep scenario setup and checks for TestDomain together.
         private readonly ILowLevelHeuristic[] _heuristics =
             new ILowLevelHeuristic[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new ScaleHeuristic(),
                 new NudgeHeuristic()
             };
 
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public IReadOnlyList<ILowLevelHeuristic> Heuristics => _heuristics;
 
         public IHyperHeuristicSolution CreateInitial(
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             new VectorSolution(4.0);
 
         public double Evaluate(

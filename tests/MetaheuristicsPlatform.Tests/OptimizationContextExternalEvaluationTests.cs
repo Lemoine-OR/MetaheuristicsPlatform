@@ -9,7 +9,7 @@ public sealed class OptimizationContextExternalEvaluationTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void NonImprovingExternalEvaluation_DoesNotNeedCandidate()
     { // Set up the input and exercise the contract under test.
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             CreateContext();
 
         context.Start();
@@ -33,7 +33,7 @@ public sealed class OptimizationContextExternalEvaluationTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ImprovingExternalEvaluation_WithoutCandidateIsRejected()
     { // Set up the input and exercise the contract under test.
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             CreateContext();
 
         context.Start();
@@ -49,7 +49,7 @@ public sealed class OptimizationContextExternalEvaluationTests
     { // Assemble the fixture supplied by CreateContext.
         var descriptor =
             new MetaheuristicDescriptor
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Id = "test",
                 Name = "Test",
                 SolutionModel =

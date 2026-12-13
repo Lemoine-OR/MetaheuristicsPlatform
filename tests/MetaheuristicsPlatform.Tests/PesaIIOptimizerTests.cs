@@ -25,8 +25,8 @@ public sealed class PesaIIOptimizerTests
         Assert.NotEmpty(result.ParetoFront); // Require the run to retain at least one reported trade-off.
         Assert.True(result.Evaluations > 0); // Check that the run performed objective evaluations.
 
-        Assert.IsType<PesaIIOptimizer>(
-            MetaheuristicFactory.Create<PesaIIOptimizer>(
+        Assert.IsType<PesaIIOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
+            MetaheuristicFactory.Create<PesaIIOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.PesaII));
 
         foreach (MultiobjectivePoint first in result.ParetoFront) // Select the front member whose nondominance is checked.

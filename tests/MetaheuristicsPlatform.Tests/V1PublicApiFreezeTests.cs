@@ -40,7 +40,7 @@ public sealed class V1PublicApiFreezeTests
                 JsonSerializer.Serialize(
                     payload,
                     new JsonSerializerOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         WriteIndented = true
                     });
 
@@ -75,7 +75,7 @@ public sealed class V1PublicApiFreezeTests
                 .EnumerateArray()
                 .Select(element => element.GetString() ?? "")
                 .Where(value => value.Length != 0)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             baseline.Length > 100,
@@ -92,7 +92,7 @@ public sealed class V1PublicApiFreezeTests
             baseline
                 .Where(signature => !actual.Contains(signature))
                 .Take(40)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             missing.Length == 0,

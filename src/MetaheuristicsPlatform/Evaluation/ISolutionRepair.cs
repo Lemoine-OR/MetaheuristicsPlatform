@@ -12,5 +12,5 @@ public interface ISolutionRepair<TSolution>
     /// <returns>True when the repair changed or replaced the solution.</returns>
     bool Repair(
         ref TSolution solution,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up ISolutionRepair.

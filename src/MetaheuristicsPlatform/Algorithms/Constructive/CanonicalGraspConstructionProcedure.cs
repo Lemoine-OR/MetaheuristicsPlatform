@@ -23,33 +23,33 @@ public sealed class CanonicalGraspConstructionProcedure<
         _model = model ?? throw new ArgumentNullException(nameof(model));
 
         if (!Enum.IsDefined(_model.GreedyScoreSense))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(model),
                 "The construction model exposes an invalid greedy-score sense.");
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Complete CanonicalGraspConstructionProcedure construction after its initialization steps.
 
     /// <inheritdoc />
     public GraspConstructionResult<TSolution> Construct(
         IOptimizationProblem<TSolution> problem,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double alpha,
         int maximumConstructionSteps,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(alpha));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (maximumConstructionSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumConstructionSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         TSolution solution =
             _model.CreateInitialSolution(problem, random);
@@ -62,10 +62,10 @@ public sealed class CanonicalGraspConstructionProcedure<
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (constructionSteps >= maximumConstructionSteps)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "GRASP construction exceeded MaximumConstructionSteps before reaching a complete solution.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             TEnumerator rangeEnumerator =
                 _model.GetCandidateEnumerator(in solution, problem);
@@ -87,10 +87,10 @@ public sealed class CanonicalGraspConstructionProcedure<
                 scoreEvaluations++;
 
                 if (!double.IsFinite(score))
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "GRASP greedy scores must be finite.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 if (!found)
                 {
@@ -112,10 +112,10 @@ public sealed class CanonicalGraspConstructionProcedure<
             } // Return to the condition before attempting another pass.
 
             if (!found)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "GRASP construction is incomplete but the candidate list is empty.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             double threshold =
                 ComputeThreshold(
@@ -144,10 +144,10 @@ public sealed class CanonicalGraspConstructionProcedure<
                 scoreEvaluations++;
 
                 if (!double.IsFinite(score))
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "GRASP greedy scores must be finite.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 if (!Qualifies(
                     score,
@@ -167,10 +167,10 @@ public sealed class CanonicalGraspConstructionProcedure<
             } // Return to the condition before attempting another pass.
 
             if (!selected)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "GRASP restricted candidate list is unexpectedly empty.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             _model.ApplyCandidate(
                 ref solution,

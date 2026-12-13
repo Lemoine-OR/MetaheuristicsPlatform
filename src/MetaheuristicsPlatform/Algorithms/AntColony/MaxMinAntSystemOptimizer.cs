@@ -49,12 +49,12 @@ public sealed class MaxMinAntSystemOptimizer<
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.MaxMinAntSystem,
         Name = "MAX-MIN Ant System - Stutzle-Hoos",
         Acronym = "MMAS",
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families =
+        Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.SwarmIntelligence |
             MetaheuristicFamily.Constructive,
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
@@ -62,11 +62,11 @@ public sealed class MaxMinAntSystemOptimizer<
             MetaheuristicMechanism.Constructive |
             MetaheuristicMechanism.MemoryBased |
             MetaheuristicMechanism.Adaptive,
-        SearchSpaces =
-            SearchSpaceKind.Binary |
-            SearchSpaceKind.Integer |
-            SearchSpaceKind.Permutation |
-            SearchSpaceKind.Combinatorial |
+        SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+            SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = [ AntSystemReferences.StutzleHoos2000 ]
@@ -101,7 +101,7 @@ public sealed class MaxMinAntSystemOptimizer<
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
                 problem,
@@ -151,7 +151,7 @@ public sealed class MaxMinAntSystemOptimizer<
                 AntColonyConstructionResult<TSolution,TPheromoneKey> construction =
                     _construction.Construct(
                         problem,
-                        context.Random,
+                        context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                         pheromones,
                         parameters.Alpha,
                         parameters.Beta,
@@ -174,7 +174,7 @@ public sealed class MaxMinAntSystemOptimizer<
                     nonImproving,
                     hasIterationBest ? iterationBestObjective : null);
 
-                double objective =
+                double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate(construction.Solution, state);
 
                 if (!hasIterationBest ||
@@ -196,13 +196,13 @@ public sealed class MaxMinAntSystemOptimizer<
                     improvedThisIteration = true;
                 }
 
-                StoppingDecision stop =
-                    context.EvaluateStopping(state);
+                StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
             } // Finish the current indexed update before advancing ant.
 
             if (!hasIterationBest ||
@@ -211,10 +211,10 @@ public sealed class MaxMinAntSystemOptimizer<
                 !hasGlobalBest ||
                 globalBestSolution is null ||
                 globalBestPath is null)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "MMAS completed a colony without a valid best solution.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             pheromones.Evaporate();
 
@@ -245,10 +245,10 @@ public sealed class MaxMinAntSystemOptimizer<
                     problem);
 
             if (!double.IsFinite(deposit) || deposit < 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "MMAS deposit policy returned an invalid deposit.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             foreach (TPheromoneKey key in reinforcementPath)
             { // Handle the current key from the input sequence.
@@ -281,12 +281,12 @@ public sealed class MaxMinAntSystemOptimizer<
                 nonImproving,
                 iterationBestObjective);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 iterationBestObjective,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
             {

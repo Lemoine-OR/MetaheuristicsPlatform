@@ -77,7 +77,7 @@ public sealed class ThresholdAcceptingTests
                 in boundary,
                 random));
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.ShouldAccept(
                 in outside,
                 random));
@@ -117,7 +117,7 @@ public sealed class ThresholdAcceptingTests
                 in accepted,
                 random));
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.ShouldAccept(
                 in rejected,
                 random));
@@ -137,7 +137,7 @@ public sealed class ThresholdAcceptingTests
                 3.000001,
                 2.0);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.ShouldAccept(
                 in worsening,
                 new FixedRandomSource()));
@@ -149,7 +149,7 @@ public sealed class ThresholdAcceptingTests
         var schedule =
             new LinearThresholdSchedule(0.25);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new ThresholdAcceptingScheduleContext(
                 1,
                 100,
@@ -169,7 +169,7 @@ public sealed class ThresholdAcceptingTests
         var schedule =
             new GeometricThresholdSchedule(0.8);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new ThresholdAcceptingScheduleContext(
                 1,
                 100,
@@ -190,7 +190,7 @@ public sealed class ThresholdAcceptingTests
         Assert.Throws<ArgumentException>(() =>
             new ExplicitThresholdSchedule(
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     1.0,
                     1.1,
                     0.0
@@ -199,7 +199,7 @@ public sealed class ThresholdAcceptingTests
         var schedule =
             new ExplicitThresholdSchedule(
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     0.8,
                     0.3,
                     0.0
@@ -252,7 +252,7 @@ public sealed class ThresholdAcceptingTests
             optimizer.Optimize(
                 new IdentityMinimizationProblem(),
                 new ThresholdAcceptingParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     InitialThreshold = 1.0,
                     MinimumThreshold = 0.0,
                     TransitionsPerThresholdLevel = 100,
@@ -297,7 +297,7 @@ public sealed class ThresholdAcceptingTests
             optimizer.Optimize(
                 new IdentityMinimizationProblem(),
                 new ThresholdAcceptingParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     InitialThreshold = 1.0,
                     MinimumThreshold = 0.0,
                     TransitionsPerThresholdLevel = 1,
@@ -360,26 +360,26 @@ public sealed class ThresholdAcceptingTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ThresholdAcceptingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 InitialThreshold = -1.0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ThresholdAcceptingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 InitialThreshold = 1.0,
                 MinimumThreshold = 2.0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ThresholdAcceptingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 TransitionsPerThresholdLevel = 0
             }.Validate());
 
         Assert.Throws<InvalidOperationException>(() =>
             new ThresholdAcceptingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 ThresholdSchedule =
                     ThresholdAcceptingScheduleKind.Explicit
             }.Validate());
@@ -409,7 +409,7 @@ public sealed class ThresholdAcceptingTests
 
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _value;
     } // End the fixture scope for ConstantInitialSolutionGenerator.
 
@@ -426,7 +426,7 @@ public sealed class ThresholdAcceptingTests
 
         public bool TrySampleMove(
             in int solution,
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             out int move)
         {
             move =

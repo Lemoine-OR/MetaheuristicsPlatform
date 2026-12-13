@@ -8,7 +8,7 @@ public static class TabuSearchComponentCatalog
     private static readonly TabuSearchComponentDescriptor[] Entries =
     [
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ShortTermExpirationMemory,
             Name = "Expiration-based short-term tabu memory",
             Category = "memory",
@@ -18,7 +18,7 @@ public static class TabuSearchComponentCatalog
                 "Expected O(1) tabu lookup plus ordered expiration for variable tenure."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.AttributeFrequencyMemory,
             Name = "Attribute frequency memory",
             Category = "memory",
@@ -28,7 +28,7 @@ public static class TabuSearchComponentCatalog
                 "Long-term visit counts used by frequency-guided diversification."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ConfigurationRepetitionHashMemory,
             Name = "Configuration repetition hash memory",
             Category = "memory",
@@ -38,7 +38,7 @@ public static class TabuSearchComponentCatalog
                 "Expected O(1) detection of repeated configuration signatures and cycle lengths."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.FixedTenure,
             Name = "Fixed tabu tenure",
             Category = "tenure",
@@ -48,7 +48,7 @@ public static class TabuSearchComponentCatalog
                 "Classical fixed short-term prohibition period."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.UniformRandomTenure,
             Name = "Uniformly varying tabu tenure",
             Category = "tenure",
@@ -58,7 +58,7 @@ public static class TabuSearchComponentCatalog
                 "Randomly varying tenure supported by the short-term TS foundation."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ReactiveTenure,
             Name = "Reactive tabu tenure",
             Category = "tenure",
@@ -68,7 +68,7 @@ public static class TabuSearchComponentCatalog
                 "Feedback increases tenure on repetitions and decreases it when repetition evidence disappears."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.BestSoFarAspiration,
             Name = "Best-so-far aspiration",
             Category = "aspiration",
@@ -78,7 +78,7 @@ public static class TabuSearchComponentCatalog
                 "Releases a tabu move when its candidate objective strictly improves the global best."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.EliteRestartIntensification,
             Name = "Elite restart intensification",
             Category = "intensification",
@@ -88,7 +88,7 @@ public static class TabuSearchComponentCatalog
                 "Optional restart from the best-owned solution after configured stagnation."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.FrequencyPenaltyDiversification,
             Name = "Frequency-penalty diversification",
             Category = "diversification",
@@ -98,7 +98,7 @@ public static class TabuSearchComponentCatalog
                 "Optional linear selection penalty based on long-term candidate-attribute frequency."
         },
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ReactiveRandomWalkDiversification,
             Name = "Reactive random-walk escape",
             Category = "diversification",
@@ -106,7 +106,7 @@ public static class TabuSearchComponentCatalog
             Reference = "Battiti & Tecchiolli (1994)",
             ScientificScope =
                 "Uniformly sampled applicable moves; escape length follows moving-average cycle length."
-        }
+        } // Finish setting the selected fields before passing the constructed object onward.
     ];
 
     private static readonly IReadOnlyDictionary<string, TabuSearchComponentDescriptor>
@@ -143,10 +143,10 @@ public static class TabuSearchComponentCatalog
         if (!TryGet(
                 id,
                 out TabuSearchComponentDescriptor? descriptor))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new KeyNotFoundException(
                 $"Unknown Tabu Search component id '{id}'.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return descriptor!;
     }

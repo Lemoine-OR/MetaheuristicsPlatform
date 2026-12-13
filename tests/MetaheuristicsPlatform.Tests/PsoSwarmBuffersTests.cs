@@ -23,7 +23,7 @@ public sealed class PsoSwarmBuffersTests
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] // Supply the expected value from the fixture's contract.
-            {
+            { // List the values in the order expected by the receiving operation.
                 1.0, 1.0, 1.0, 1.0,
                 2.0, 2.0, 2.0, 2.0
             },

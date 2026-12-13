@@ -29,11 +29,11 @@ public sealed class ArtificialBeeColonyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void OneCycleUsesInitializationEmployedAndOnlookerEvaluations()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new ArtificialBeeColonyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4,
                     MaximumCycles = 1,
                     AbandonmentLimit = 1000
@@ -54,11 +54,11 @@ public sealed class ArtificialBeeColonyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsInsideCycleWithoutOvershoot()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new ArtificialBeeColonyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4,
                     MaximumCycles = 100,
                     AbandonmentLimit = 1000
@@ -79,11 +79,11 @@ public sealed class ArtificialBeeColonyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ConstantObjectiveTriggersOneScoutAtLimit()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(2),
                 new ArtificialBeeColonyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4,
                     MaximumCycles = 1,
                     AbandonmentLimit = 1
@@ -120,10 +120,10 @@ public sealed class ArtificialBeeColonyTests
     public void FactoryCreatesArtificialBeeColony()
     { // Set up the input and exercise the contract under test.
         ArtificialBeeColonyOptimizer optimizer =
-            MetaheuristicFactory.Create<ArtificialBeeColonyOptimizer>(
+            MetaheuristicFactory.Create<ArtificialBeeColonyOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ArtificialBeeColony);
 
-        Assert.NotNull(
+        Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             optimizer);
     } // End the scenario after all assertions have been evaluated.
 
@@ -131,7 +131,7 @@ public sealed class ArtificialBeeColonyTests
         new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new ArtificialBeeColonyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 FoodSourceCount = 8,
                 MaximumCycles = 6,
                 AbandonmentLimit = 40
@@ -145,7 +145,7 @@ public sealed class ArtificialBeeColonyTests
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -10.0,
                 10.0),
@@ -155,7 +155,7 @@ public sealed class ArtificialBeeColonyTests
     private static ContinuousOptimizationProblem
         CreateConstantProblem(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -10.0,
                 10.0),
@@ -174,7 +174,7 @@ public sealed class ArtificialBeeColonyTests
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -185,7 +185,7 @@ public sealed class ArtificialBeeColonyTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
                 Name);
     } // End the fixture scope for NeverStoppingCriterion.

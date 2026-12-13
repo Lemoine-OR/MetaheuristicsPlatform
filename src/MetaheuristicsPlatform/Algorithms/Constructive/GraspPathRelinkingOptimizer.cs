@@ -42,12 +42,12 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "grasp-path-relinking",
         Name = "GRASP with Path Relinking",
         Acronym = "GRASP-PR",
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families =
+        Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.Constructive |
             MetaheuristicFamily.LocalSearch |
             MetaheuristicFamily.Hybrid,
@@ -56,11 +56,11 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             MetaheuristicMechanism.Neighborhood |
             MetaheuristicMechanism.MemoryBased |
             MetaheuristicMechanism.Hybrid,
-        SearchSpaces =
-            SearchSpaceKind.Binary |
-            SearchSpaceKind.Integer |
-            SearchSpaceKind.Permutation |
-            SearchSpaceKind.Combinatorial |
+        SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+            SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
@@ -114,11 +114,11 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
              (parameters.EvolutionaryPathRelinkingEnabled &&
               !evolutionaryOptions.IsCanonicalGreedyForward)) &&
             _pathRelinking is not IAdvancedPathRelinkingProcedure<TSolution>)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Advanced path-relinking parameters require an " +
                 "IAdvancedPathRelinkingProcedure<TSolution> implementation.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor,
@@ -173,7 +173,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             GraspConstructionResult<TSolution> constructionResult =
                 _construction.Construct(
                     problem,
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     parameters.Alpha,
                     parameters.MaximumConstructionSteps,
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
@@ -202,13 +202,13 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
                     solution,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            StoppingDecision stop =
-                context.EvaluateStopping(state);
+            StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Keep the early return scoped to a positive stop decision.
 
             LocalSearchProcedureResult localResult =
                 _localSearch.Improve(
@@ -243,7 +243,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
 
             if (elitePool.TrySelectGuide(
                     in solution,
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     out TSolution guidingSolution,
                     out double guidingFitness))
             {
@@ -327,17 +327,17 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
                 elitePool.Count,
                 elitePoolUpdates);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 fitness,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             stop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Finish the current indexed update before advancing outerIteration.
 
         if (parameters.EvolutionaryPathRelinkingEnabled &&
@@ -461,7 +461,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             pathCandidateEvaluations,
             elitePoolCount,
             elitePoolUpdates)
-        {
+        { // Supply the configuration values before the constructed object is used.
             EvolutionaryGenerationsCompleted =
                 evolutionaryGenerationsCompleted,
             EvolutionaryPairRelinkings =

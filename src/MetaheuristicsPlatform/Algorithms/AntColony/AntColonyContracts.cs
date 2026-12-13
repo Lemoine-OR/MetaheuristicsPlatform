@@ -26,7 +26,7 @@ public interface IAntColonyConstructionModel<
     /// <summary>Creates a fresh empty/partial solution for one ant.</summary>
     TSolution CreateInitialSolution( // Creates a fresh empty/partial solution for one ant.
         IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+        IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
     /// <summary>Returns whether the partial solution is complete.</summary>
     bool IsComplete( // Returns whether the partial solution is complete.

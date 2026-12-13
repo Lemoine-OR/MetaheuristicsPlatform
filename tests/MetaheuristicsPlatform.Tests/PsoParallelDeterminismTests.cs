@@ -44,7 +44,7 @@ public sealed class PsoParallelDeterminismTests
             swarmSize,
             dimension,
             new PsoExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode = mode,
                 MaxDegreeOfParallelism = 4
             },
@@ -54,7 +54,7 @@ public sealed class PsoParallelDeterminismTests
                      particle < end;
                      particle++)
                 { // Process the current item selected by the particle index.
-                    IRandomSource random =
+                    IRandomSource random = // Resolve the random source used by the operations that follow.
                         streams.Get(particle);
 
                     double sum = 0.0;

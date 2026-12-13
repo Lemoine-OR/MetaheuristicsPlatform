@@ -15,7 +15,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
 { // Keep the implementation and owned state for ImperialistCompetitiveAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.ImperialistCompetitiveAlgorithm,
         Name = "Imperialist Competitive Algorithm",
         Acronym = "ICA",
@@ -55,7 +55,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("ICA requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;

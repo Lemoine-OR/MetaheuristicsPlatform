@@ -8,7 +8,7 @@ public sealed class DeDistinctIndexSamplerTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void Sample5_ReturnsFiveDistinctIndicesExcludingTarget()
     { // Set up the input and exercise the contract under test.
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(12345UL);
@@ -18,7 +18,7 @@ public sealed class DeDistinctIndexSamplerTests
              repeat++)
         { // Process the current item selected by the repeat index.
             DeDistinctIndexSampler.Sample5(
-                random,
+                random, // Continue sampling from the stream supplied by the caller.
                 20,
                 excluded: 7,
                 out int r1,
@@ -29,7 +29,7 @@ public sealed class DeDistinctIndexSamplerTests
 
             int[] values =
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     r1,
                     r2,
                     r3,

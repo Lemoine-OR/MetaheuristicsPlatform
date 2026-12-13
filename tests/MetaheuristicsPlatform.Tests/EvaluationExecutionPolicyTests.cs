@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -13,7 +13,7 @@ public sealed class EvaluationExecutionPolicyTests
                 EvaluationCostHint.Heavy,
                 EvaluationVariabilityHint.High);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             EvaluationExecutionPolicy.ShouldAutoParallelize(
                 256,
                 128,
@@ -36,7 +36,7 @@ public sealed class EvaluationExecutionPolicyTests
                 EvaluationCostHint.Medium,
                 EvaluationVariabilityHint.Uniform);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             EvaluationExecutionPolicy.ShouldAutoParallelize(
                 64,
                 32,

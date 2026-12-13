@@ -71,8 +71,8 @@ if (Test-Path $site) {
     }
 }
 
-if ($errors.Count -gt 0) {
-    throw ("Documentation link validation failed:`n" + ($errors -join "`n"))
-}
+if ($errors.Count -gt 0) { # Check the number of matching entries before using the result.
+    throw ("Documentation link validation failed:`n" + ($errors -join "`n")) # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 Write-Host "Documentation link validation passed: no broken local href/src targets found." -ForegroundColor Green

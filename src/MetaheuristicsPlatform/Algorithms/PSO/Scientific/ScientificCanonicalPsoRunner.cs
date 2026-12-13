@@ -23,7 +23,7 @@ internal static class ScientificCanonicalPsoRunner
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -31,7 +31,7 @@ internal static class ScientificCanonicalPsoRunner
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("Scientific PSO variants require ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
@@ -60,7 +60,7 @@ internal static class ScientificCanonicalPsoRunner
         { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
 
-            for (int d = 0; d < dimension; d++)
+            for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 double maxVelocity =
                     (upper[d] - lower[d]) *
@@ -101,7 +101,7 @@ internal static class ScientificCanonicalPsoRunner
 
             for (int particle = 0; particle < swarmSize; particle++)
             { // Process the current item selected by the particle index.
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     double attraction =
                         cognitiveCoefficient *

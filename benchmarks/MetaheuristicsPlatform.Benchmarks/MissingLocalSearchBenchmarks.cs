@@ -97,7 +97,7 @@ public class MissingLocalSearchBenchmarks
             _starts, FineSteps, MoveOperator, new LocationFeatureModel(_problem),
             moveApplicability: _bounds)
             .Optimize(_problem, new GuidedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumPenaltyUpdates = 24,
                 PenaltyWeight = 2.0
             }, Cloner, Budget, Options);
@@ -120,14 +120,14 @@ public class MissingLocalSearchBenchmarks
         new SkewedVariableNeighborhoodSearchOptimizer<int>(
             _starts, _shakingNeighborhoods, _descent, new AbsoluteDistance())
             .Optimize(_problem, new SkewedVariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 32,
                 Alpha = 1.5
             }, Cloner, Budget, Options);
 
     private sealed class MultiBasinProblem(int target) : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MultiBasinProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution)
         {

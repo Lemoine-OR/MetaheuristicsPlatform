@@ -54,30 +54,30 @@ public sealed class ThresholdAcceptingParameters :
     { // Check the preconditions handled by Validate.
         if (!double.IsFinite(InitialThreshold) ||
             InitialThreshold < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialThreshold));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(MinimumThreshold) ||
             MinimumThreshold < 0.0 ||
             MinimumThreshold > InitialThreshold)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumThreshold));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (TransitionsPerThresholdLevel <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(TransitionsPerThresholdLevel));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumConsecutiveSamplingFailures <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumConsecutiveSamplingFailures));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         IThresholdAcceptingSchedule schedule =
             CreateThresholdSchedule();
@@ -86,11 +86,11 @@ public sealed class ThresholdAcceptingParameters :
             ExplicitThresholds is not null &&
             ExplicitThresholds.Count > 0 &&
             ExplicitThresholds[0] > InitialThreshold)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(ExplicitThresholds),
                 "The first explicit next threshold cannot exceed InitialThreshold.");
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
     internal IThresholdAcceptingSchedule

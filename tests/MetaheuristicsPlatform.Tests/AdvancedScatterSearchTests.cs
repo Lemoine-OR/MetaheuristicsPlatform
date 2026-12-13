@@ -96,7 +96,7 @@ public sealed class AdvancedScatterSearchTests
         updater.Initialize(
             referenceSet,
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Point(0),
                 Point(1),
                 Point(10),
@@ -123,7 +123,7 @@ public sealed class AdvancedScatterSearchTests
             Enumerable
                 .Range(0, 6)
                 .Select(Point)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         IReadOnlyList<ScatterSearchSubset<int>> subsets =
             generator.Generate(referenceSet);
@@ -144,7 +144,7 @@ public sealed class AdvancedScatterSearchTests
 
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Point(0),
                 Point(1),
                 Point(10),
@@ -155,7 +155,7 @@ public sealed class AdvancedScatterSearchTests
             rebuilder.TryRebuild(
                 referenceSet,
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     Point(50),
                     Point(100),
                     Point(200)
@@ -210,7 +210,7 @@ public sealed class AdvancedScatterSearchTests
         _ = optimizer.Optimize(
             new MinProblem(),
             new ScatterSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 4,
                 ReferenceSetSize = 3,
                 QualityReferenceSetSize = 2,
@@ -263,7 +263,7 @@ public sealed class AdvancedScatterSearchTests
 
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Point(50),
                 Point(0),
                 Point(100),
@@ -274,7 +274,7 @@ public sealed class AdvancedScatterSearchTests
             rebuilder.TryRebuild(
                 referenceSet,
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     Point(200),
                     Point(300),
                     Point(400)
@@ -287,7 +287,7 @@ public sealed class AdvancedScatterSearchTests
         Assert.True(rebuilt);
         Assert.Equal(0, referenceSet[0].Solution);
         Assert.Equal(10, referenceSet[1].Solution);
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             referenceSet.Take(2),
             point => Assert.False(point.IsNew));
     } // End the scenario after all assertions have been evaluated.
@@ -349,7 +349,7 @@ public sealed class AdvancedScatterSearchTests
 
         public int Generate(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _values.Dequeue();
     } // End the fixture scope for QueueDiversification.
 } // End the fixture scope for AdvancedScatterSearchTests.

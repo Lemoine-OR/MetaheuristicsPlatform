@@ -66,9 +66,9 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     public int NextInt32(int exclusiveMax)
     {
         if (exclusiveMax <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return (int)NextUInt64Bounded((ulong)exclusiveMax);
     }
@@ -77,11 +77,11 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     public int NextInt32(int inclusiveMin, int exclusiveMax)
     {
         if (inclusiveMin >= exclusiveMax)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(exclusiveMax),
                 "exclusiveMax must be strictly greater than inclusiveMin.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ulong range = (ulong)((long)exclusiveMax - inclusiveMin);
         long offset = (long)NextUInt64Bounded(range);

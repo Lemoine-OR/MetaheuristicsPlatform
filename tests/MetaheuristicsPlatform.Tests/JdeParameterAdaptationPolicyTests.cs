@@ -55,7 +55,7 @@ public sealed class JdeParameterAdaptationPolicyTests
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: populationSize,
@@ -78,12 +78,12 @@ public sealed class JdeParameterAdaptationPolicyTests
                 buffers.GetTrial(
                     target);
 
-            Assert.InRange(
+            Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 trial.DifferentialWeight,
                 0.1,
                 1.0);
 
-            Assert.InRange(
+            Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 trial.CrossoverProbability,
                 0.0,
                 1.0);
@@ -133,7 +133,7 @@ public sealed class JdeParameterAdaptationPolicyTests
             1,
             in rejectedTrial);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 2,
@@ -142,7 +142,7 @@ public sealed class JdeParameterAdaptationPolicyTests
 
         DeSelectionFeedback[] feedback =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
                     Accepted: true,

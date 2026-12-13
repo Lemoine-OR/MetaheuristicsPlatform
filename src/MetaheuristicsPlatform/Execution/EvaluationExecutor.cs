@@ -28,16 +28,16 @@ public static class EvaluationExecutor
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (candidateCount <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(candidateCount));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (representationDimension <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(representationDimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
         ArgumentNullException.ThrowIfNull(action);
@@ -62,7 +62,7 @@ public static class EvaluationExecutor
 
         var parallelOptions =
             new ParallelOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 CancellationToken =
                     cancellationToken,
                 MaxDegreeOfParallelism =

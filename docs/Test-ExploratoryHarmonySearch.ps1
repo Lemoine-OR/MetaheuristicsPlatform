@@ -24,25 +24,25 @@ foreach($marker in @( # Check each required content marker against the generated
     "0.99",
     "0.33"
 )){
-    if(-not $science.Contains([string]$marker)){
-        throw "EHS validation: scientific marker '$marker' is missing."
-    }
+    if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "EHS validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "PublishedDefaultKIsOnePointOneSeven",
     "FineTuningWidthUsesHarmonyMemoryStandardDeviation",
     "FactoryCreatesScientificIdentity"
 )){
-    if(-not $tests.Contains([string]$marker)){
-        throw "EHS validation: focused test '$marker' is missing."
-    }
+    if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "EHS validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){
-    if(-not $page.Contains($marker)){
-        throw "EHS validation: page marker '$marker' is missing."
-    }
+    if(-not $page.Contains($marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "EHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 Write-Host "EHS scientific validation passed." -ForegroundColor Green

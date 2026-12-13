@@ -176,7 +176,7 @@ internal static class MultimodalToolkit
 
     public static double Key(
         double objective,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         return sense == OptimizationSense.Minimize
             ? objective
@@ -186,7 +186,7 @@ internal static class MultimodalToolkit
     public static bool Better(
         double left,
         double right,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         return Key(left, sense) < Key(right, sense);
     }
@@ -204,7 +204,7 @@ internal static class MultimodalToolkit
     public static List<MultimodalCandidate> Initialize(
         IContinuousMultimodalOptimizationProblem problem,
         int size,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations)
     { // Prepare the state consumed by the first search update.
         List<MultimodalCandidate> population = new(size);
@@ -268,7 +268,7 @@ internal static class MultimodalToolkit
                     population[targetIndex].Position,
                     population[index].Position))
             .Take(Math.Min(count, population.Count - 1))
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
     }
 
     public static double MedianNearestNeighborDistance(
@@ -306,7 +306,7 @@ internal static class MultimodalToolkit
         ReadOnlySpan<double> first,
         ReadOnlySpan<double> second,
         IBoundedContinuousSearchSpace space,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double crossoverProbability,
         double distributionIndex)
     {
@@ -334,7 +334,7 @@ internal static class MultimodalToolkit
                         1.0 / (distributionIndex + 1.0));
 
             child[i] =
-                Math.Clamp(
+                Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     0.5 *
                     ((1.0 + beta) * first[i] +
                      (1.0 - beta) * second[i]),
@@ -348,7 +348,7 @@ internal static class MultimodalToolkit
     public static void PolynomialMutate(
         Span<double> position,
         IBoundedContinuousSearchSpace space,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double probability,
         double distributionIndex)
     {
@@ -376,7 +376,7 @@ internal static class MultimodalToolkit
                         1.0 / (distributionIndex + 1.0));
 
             position[i] =
-                Math.Clamp(
+                Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     position[i] + delta * width,
                     lower[i],
                     upper[i]);
@@ -388,7 +388,7 @@ internal static class MultimodalToolkit
         int targetIndex,
         IReadOnlyList<int> pool,
         IBoundedContinuousSearchSpace space,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double differentialWeight,
         double crossoverProbability)
     {
@@ -396,7 +396,7 @@ internal static class MultimodalToolkit
             pool
                 .Where(index => index != targetIndex)
                 .Distinct()
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         if (available.Length < 3)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -405,7 +405,7 @@ internal static class MultimodalToolkit
 
         int a =
             available[
-                random.NextInt32(
+                random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     available.Length)];
 
         int b;
@@ -415,7 +415,7 @@ internal static class MultimodalToolkit
         {
             b =
                 available[
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         available.Length)];
         }
         while (b == a);
@@ -424,7 +424,7 @@ internal static class MultimodalToolkit
         {
             c =
                 available[
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         available.Length)];
         }
         while (c == a || c == b);
@@ -457,7 +457,7 @@ internal static class MultimodalToolkit
 
     public static List<MultimodalPoint> ExtractDistinctOptima(
         IReadOnlyList<MultimodalCandidate> population,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double nicheRadius,
         int maximumOptima)
     {

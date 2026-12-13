@@ -10,7 +10,7 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
 { // Keep the implementation and owned state for PaesOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Paes,
         Name = "Pareto Archived Evolution Strategy",
         Acronym = "PAES",
@@ -37,7 +37,7 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int d = problem.SearchSpace.Dimension;
         double[] x = new double[d];
         problem.SearchSpace.Sample(random, x);

@@ -17,7 +17,7 @@ public sealed class BipopCmaEsOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.BipopCmaEs,
             Name = "BIPOP-CMA-ES",
             Acronym = "BIPOP-CMA-ES",

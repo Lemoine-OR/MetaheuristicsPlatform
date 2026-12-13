@@ -88,9 +88,9 @@ public sealed class OptimizationContext<TSolution>
     public void Start(object? algorithmState = null) // Starts the common lifecycle.
     {
         if (_started)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("Optimization context has already been started.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _started = true;
         _algorithmState = algorithmState;
@@ -168,10 +168,10 @@ public sealed class OptimizationContext<TSolution>
         EnsureRunning();
 
         if (WouldImprove(fitness))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "An improving external evaluation must provide its candidate solution.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _evaluations++;
 
@@ -304,9 +304,9 @@ public sealed class OptimizationContext<TSolution>
         EnsureRunning();
 
         if (evaluationIndex <= 0 || evaluationIndex > _evaluations)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(evaluationIndex));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (_hasBestSolution &&
             !_problem.Sense.IsBetter(fitness, _bestFitness))
@@ -379,14 +379,14 @@ public sealed class OptimizationContext<TSolution>
         EnsureRunning();
 
         if (!stopDecision.ShouldStop)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException("A completed optimization requires a stopping decision.", nameof(stopDecision));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!_hasBestSolution || _bestSolution is null)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("The optimization completed without evaluating a valid best solution.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _completed = true;
         _clockTicks = Stopwatch.GetTimestamp() - _clockTicks;
@@ -399,7 +399,7 @@ public sealed class OptimizationContext<TSolution>
             algorithmData);
 
         return new OptimizationResult<TSolution>
-        {
+        { // Supply the configuration values before the constructed object is used.
             Algorithm = _descriptor,
             BestSolution = _bestSolution,
             BestFitness = _bestFitness,
@@ -446,13 +446,13 @@ public sealed class OptimizationContext<TSolution>
     private void EnsureRunning()
     {
         if (!_started)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("Optimization context has not been started.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (_completed)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("Optimization context has already been completed.");
-        }
+        } // Continue into the operation only when the guard permits it.
     }
 } // End the scope of the members that make up OptimizationContext.

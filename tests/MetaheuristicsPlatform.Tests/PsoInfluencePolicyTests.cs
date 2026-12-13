@@ -66,7 +66,7 @@ public sealed class PsoInfluencePolicyTests
                     OptimizationSense.Minimize),
                 new Xoshiro256StarStarRandomSource(1UL));
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext(
                 positions,
                 personalBest,
@@ -126,7 +126,7 @@ public sealed class PsoInfluencePolicyTests
                     OptimizationSense.Minimize),
                 new Xoshiro256StarStarRandomSource(1UL));
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext(
                 positions,
                 personalBest,
@@ -244,9 +244,9 @@ public sealed class PsoInfluencePolicyTests
             int exclusiveMax)
         {
             if (inclusiveMin >= exclusiveMax)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return inclusiveMin +
                 ((exclusiveMax - inclusiveMin) / 2);

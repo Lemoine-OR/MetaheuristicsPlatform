@@ -24,28 +24,28 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     { // Establish the initial state of AntSystemPheromoneMemory.
         if (!double.IsFinite(initialPheromone) ||
             initialPheromone <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(initialPheromone));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(evaporationRate) ||
             evaporationRate < 0.0 ||
             evaporationRate >= 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(evaporationRate));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(minimum) ||
             minimum <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(minimum));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (double.IsNaN(maximum) ||
             maximum < minimum)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximum));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _initialPheromone = Clamp(initialPheromone, minimum, maximum);
         _retention = 1.0 - evaporationRate;
@@ -83,9 +83,9 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     public void Deposit(TKey key, double amount)
     {
         if (!double.IsFinite(amount) || amount < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(amount));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double current = Get(key);
         Set(key, current + amount);
@@ -94,10 +94,10 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     public void Set(TKey key, double value)
     {
         if (!double.IsFinite(value) || value <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Pheromone update produced a non-finite or non-positive value.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         _entries[key] =
             new Entry(

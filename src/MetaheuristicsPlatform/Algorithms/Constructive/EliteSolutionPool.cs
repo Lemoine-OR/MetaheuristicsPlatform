@@ -26,14 +26,14 @@ public sealed class EliteSolutionPool<TSolution>
         ISolutionCloner<TSolution> solutionCloner)
     { // Establish the initial state of EliteSolutionPool.
         if (capacity <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(capacity));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (minimumDistance <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(minimumDistance));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _distance =
             distance ?? throw new ArgumentNullException(nameof(distance));
@@ -248,9 +248,9 @@ public sealed class EliteSolutionPool<TSolution>
         out double fitness)
     {
         if ((uint)index >= (uint)_count)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(index));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         solution = _solutions[index];
         fitness = _fitness[index];
@@ -262,11 +262,11 @@ public sealed class EliteSolutionPool<TSolution>
     /// </summary>
     public bool TrySelectGuide(
         in TSolution initiatingSolution,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         out TSolution guidingSolution) =>
         TrySelectGuide(
             in initiatingSolution,
-            random,
+            random, // Continue sampling from the stream supplied by the caller.
             out guidingSolution,
             out _);
 
@@ -275,7 +275,7 @@ public sealed class EliteSolutionPool<TSolution>
     /// </summary>
     public bool TrySelectGuide( // Selects a distinct guide and returns the objective value already stored with it.
         in TSolution initiatingSolution,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         out TSolution guidingSolution,
         out double guidingFitness)
     {
@@ -441,9 +441,9 @@ public sealed class EliteSolutionPool<TSolution>
         double fitness)
     { // Check the preconditions handled by ValidateFitness.
         if (double.IsNaN(fitness))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(fitness));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
     private int GetValidatedDistance(
@@ -457,11 +457,11 @@ public sealed class EliteSolutionPool<TSolution>
                 _problem);
 
         if (distance < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Elite-pool distance must be non-negative.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        return distance;
+        return distance; // Return the distance after accumulating the contributions from the compared inputs.
     }
 } // End the scope of the members that make up EliteSolutionPool.

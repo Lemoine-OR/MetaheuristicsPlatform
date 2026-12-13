@@ -11,8 +11,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
-        throw "PSF-HS validation: missing '$Relative'."
-    }
+        throw "PSF-HS validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -23,9 +23,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version][string]$version.version -lt [version]"0.60.0") {
-    throw "PSF-HS validation requires repository version 0.60.0 or later."
-}
+if ([version][string]$version.version -lt [version]"0.60.0") { # Check the repository version against the guard used by this validator.
+    throw "PSF-HS validation requires repository version 0.60.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ParameterSettingFreeHarmonySearchOptimizer.cs"
@@ -59,8 +59,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $optimizer.Contains($marker) -and
         -not $parameters.Contains($marker) -and
         -not $state.Contains($marker)) {
-        throw "PSF-HS validation: implementation marker '$marker' is missing."
-    }
+        throw "PSF-HS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if (-not $optimizer.Contains(
@@ -68,8 +68,8 @@ if (-not $optimizer.Contains(
     -not $optimizer.Contains(
         "? 0.0")) {
 
-    throw "PSF-HS validation: zero-denominator defensive PAR completion is missing."
-}
+    throw "PSF-HS validation: zero-denominator defensive PAR completion is missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($testMarker in @(
     "DefaultsPreserveConventionalRehearsalSettings",
@@ -82,9 +82,9 @@ foreach ($testMarker in @(
     "FactoryCreatesSixDistinctHarmonySearchIdentities",
     "OptimizationCallbackEvents.IterationCompleted"
 )) {
-    if (-not $tests.Contains($testMarker)) {
-        throw "PSF-HS validation: focused test '$testMarker' is missing."
-    }
+    if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
+        throw "PSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -104,32 +104,32 @@ $ids =
 foreach ($identity in $ids) {
     if (@(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq $identity
-        }
+        } # Finish matching the requested catalog identity.
     ).Count -ne 1) {
-        throw "PSF-HS validation: identity '$identity' must occur exactly once."
-    }
+        throw "PSF-HS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 $psf =
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "parameter-setting-free-harmony-search-geem-sim-2010"
-        }
+        } # Finish matching the requested catalog identity.
     )[0]
 
-if ([string]$psf.doi -ne "10.1016/j.amc.2010.09.049") {
-    throw "PSF-HS validation: primary DOI mismatch."
-}
+if ([string]$psf.doi -ne "10.1016/j.amc.2010.09.049") { # Check the stated validation precondition.
+    throw "PSF-HS validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ($page.Contains('\\f') -or
     $page.Contains('\\begin') -or
     $page.Contains('\\end')) {
-    throw "PSF-HS validation: doubled Doxygen/TeX escaping detected."
-}
+    throw "PSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "Operation Type Matrix",
@@ -145,8 +145,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.1016/j.amc.2010.09.049"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "PSF-HS validation: page marker '$marker' is missing."
-    }
+        throw "PSF-HS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host `

@@ -24,9 +24,9 @@ try {
         $lines = [IO.File]::ReadAllLines((Join-Path $root $path))
         [void][System.Management.Automation.Language.Parser]::ParseFile(
             (Join-Path $root $path), [ref]$tokens, [ref]$errors)
-        if ($errors.Count -ne 0) {
-            throw "Could not parse '$path': $($errors[0].Message)"
-        }
+        if ($errors.Count -ne 0) { # Check the number of matching entries before using the result.
+            throw "Could not parse '$path': $($errors[0].Message)" # Fail when the result count does not meet the contract.
+        } # Continue only with the expected number of matches.
 
         $code = [Collections.Generic.HashSet[int]]::new()
         $comments = [Collections.Generic.HashSet[int]]::new()

@@ -22,7 +22,7 @@ public sealed class GraspPathRelinkingTests
         var procedure =
             CreateForwardProcedure();
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<int>(
                 TestDescriptor(),
                 problem,
@@ -71,7 +71,7 @@ public sealed class GraspPathRelinkingTests
                 new IntMoveOperator(),
                 new IntDeltaEvaluator());
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<int>(
                 TestDescriptor(),
                 problem,
@@ -162,19 +162,19 @@ public sealed class GraspPathRelinkingTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 ElitePoolSize = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MinimumEliteDistance = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumPathSteps = 0
             }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -193,7 +193,7 @@ public sealed class GraspPathRelinkingTests
             optimizer.Optimize(
                 new PositiveIntMinimizationProblem(),
                 new GraspPathRelinkingParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 20,
                     Alpha = 0.2,
                     ElitePoolSize = 3,
@@ -529,7 +529,7 @@ public sealed class GraspPathRelinkingTests
         var cloner =
             new ImmutableSolutionCloner<int>();
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<int>(
                 TestDescriptor(),
                 problem,
@@ -625,7 +625,7 @@ public sealed class GraspPathRelinkingTests
             optimizer.Optimize(
                 new CenteredIntMinimizationProblem(center: 5),
                 new GraspPathRelinkingParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 3,
                     ElitePoolSize = 3,
                     MinimumEliteDistance = 1,
@@ -658,25 +658,25 @@ public sealed class GraspPathRelinkingTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumEvolutionaryGenerations = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumEvolutionaryPathSteps = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 EvolutionaryPathFraction = 0.0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 EvolutionaryPathRelinkingAlpha = 1.01
             }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -726,7 +726,7 @@ public sealed class GraspPathRelinkingTests
 
     private static MetaheuristicDescriptor TestDescriptor() =>
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = "test-path-relinking",
             Name = "Test Path Relinking",
             SolutionModel = MetaheuristicSolutionModel.SingleSolution
@@ -903,10 +903,10 @@ public sealed class GraspPathRelinkingTests
 
         public GraspConstructionResult<int> Construct(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             double alpha,
             int maximumConstructionSteps,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -932,7 +932,7 @@ public sealed class GraspPathRelinkingTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 

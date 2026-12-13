@@ -15,9 +15,9 @@ public sealed class VariableNeighborhoodDescentParameters : IMetaheuristicParame
     public void Validate()
     { // Check the preconditions handled by Validate.
         if (MaximumNeighborhoodRestarts <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumNeighborhoodRestarts));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up VariableNeighborhoodDescentParameters.
 
@@ -34,8 +34,8 @@ public sealed class VariableNeighborhoodSearchParameters : IMetaheuristicParamet
     public void Validate()
     { // Check the preconditions handled by Validate.
         if (MaximumCycles <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up VariableNeighborhoodSearchParameters.

@@ -8,7 +8,7 @@ public sealed class CrossFamilyCompositionContractTests
     public void ValidateAcyclic_RejectsCycles()
     { // Set up the input and exercise the contract under test.
         var nodes = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             new ReferenceCompositionNode("search", "search-id", ReferenceCompositionRole.PrimarySearch),
             new ReferenceCompositionNode("repair", "repair-id", ReferenceCompositionRole.ExactRepair)
         };
@@ -21,7 +21,7 @@ public sealed class CrossFamilyCompositionContractTests
         Assert.Throws<ArgumentException>(() => new CrossFamilyCompositionContract(
             nodes,
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new ReferenceCompositionEdge("search", "repair"),
                 new ReferenceCompositionEdge("repair", "search")
             }));

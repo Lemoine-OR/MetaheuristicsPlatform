@@ -57,27 +57,27 @@ public readonly record struct PathRelinkingExecutionOptions(
     public void Validate() // Validates the execution policy.
     { // Check the preconditions handled by Validate.
         if (!Enum.IsDefined(Direction))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(Direction));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!Enum.IsDefined(MoveSelection))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MoveSelection));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(PathFraction) ||
             PathFraction <= 0.0 ||
             PathFraction > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(PathFraction));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(GreedyRandomizedAlpha) ||
             GreedyRandomizedAlpha < 0.0 ||
             GreedyRandomizedAlpha > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(GreedyRandomizedAlpha));
-        }
+        } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PathRelinkingExecutionOptions.

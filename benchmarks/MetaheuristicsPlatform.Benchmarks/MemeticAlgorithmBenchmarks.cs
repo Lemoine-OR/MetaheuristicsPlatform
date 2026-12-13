@@ -21,7 +21,7 @@ public class MemeticAlgorithmBenchmarks
 
     private readonly GeneticAlgorithmParameters _gaParameters =
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             PopulationSize = 32,
             MaximumGenerations = 5,
             CrossoverProbability = 0.9,
@@ -31,16 +31,16 @@ public class MemeticAlgorithmBenchmarks
 
     private readonly MemeticAlgorithmParameters _memeticParameters =
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             GeneticAlgorithm =
                 new GeneticAlgorithmParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 32,
                     MaximumGenerations = 5,
                     CrossoverProbability = 0.9,
                     MutationProbability = 0.0,
                     EliteCount = 1
-                }
+                } // Finish setting the selected fields before passing the constructed object onward.
         };
 
     [Benchmark(Baseline = true)]
@@ -58,7 +58,7 @@ public class MemeticAlgorithmBenchmarks
             _gaParameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     }
 
     [Benchmark] // Include this operation in the benchmark workload.
@@ -79,7 +79,7 @@ public class MemeticAlgorithmBenchmarks
             _memeticParameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     }
 
     [Benchmark] // Include this operation in the benchmark workload.
@@ -100,12 +100,12 @@ public class MemeticAlgorithmBenchmarks
             _memeticParameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     }
 
     private sealed class LinearProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for LinearProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => solution;
     } // End the fixture scope for LinearProblem.
 
@@ -113,7 +113,7 @@ public class MemeticAlgorithmBenchmarks
     { // Keep scenario setup and checks for RandomInitializer together.
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             random.NextInt32(0, 10000);
     } // End the fixture scope for RandomInitializer.
 
@@ -123,7 +123,7 @@ public class MemeticAlgorithmBenchmarks
             int firstParent,
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             new(firstParent, secondParent);
     } // End the fixture scope for IdentityCrossover.
 
@@ -132,7 +132,7 @@ public class MemeticAlgorithmBenchmarks
         public int Mutate(
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution;
     } // End the fixture scope for NoOpMutation.
 
@@ -143,11 +143,11 @@ public class MemeticAlgorithmBenchmarks
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             solution--;
 
-            double objective =
+            double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate(solution);
 
             return new LocalSearchProcedureResult(

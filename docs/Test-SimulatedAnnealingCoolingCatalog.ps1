@@ -9,9 +9,9 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\sa-cooling-catalog.json"
 
-if (-not (Test-Path -LiteralPath $catalogPath)) {
-    throw "SA cooling catalog validation: missing docs/sa-cooling-catalog.json."
-}
+if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path exists before accessing it.
+    throw "SA cooling catalog validation: missing docs/sa-cooling-catalog.json." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 |
@@ -19,9 +19,9 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $entries = @($catalog.entries)
 
-if ($entries.Count -lt 13) {
-    throw "SA cooling catalog validation: expected at least 13 reviewed entries."
-}
+if ($entries.Count -lt 13) { # Check the number of matching entries before using the result.
+    throw "SA cooling catalog validation: expected at least 13 reviewed entries." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $requiredFields = @(
     "id",
@@ -44,24 +44,24 @@ $reviewedComposite = 0
 $pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root "docs\pages\components\simulated-annealing-cooling-schedules.md"
 
-if (-not (Test-Path -LiteralPath $pagePath)) {
-    throw "SA cooling catalog validation: missing scientific cooling-catalog page."
-}
+if (-not (Test-Path -LiteralPath $pagePath)) { # Check that the required path exists before accessing it.
+    throw "SA cooling catalog validation: missing scientific cooling-catalog page." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
     Get-Content -LiteralPath $pagePath -Raw -Encoding UTF8
 
 if ($page.Contains("\(") -or
     $page.Contains("\)")) {
-    throw "SA cooling catalog validation: Doxygen Markdown must use \f$...\f$ for inline mathematics, not \(...\)."
-}
+    throw "SA cooling catalog validation: Doxygen Markdown must use \f$...\f$ for inline mathematics, not \(...\)." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $coolingDocumentationBuilderPath =
     Join-Path $Root "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1"
 
-if (-not (Test-Path -LiteralPath $coolingDocumentationBuilderPath)) {
-    throw "SA cooling catalog validation: missing SA cooling documentation builder."
-}
+if (-not (Test-Path -LiteralPath $coolingDocumentationBuilderPath)) { # Check that the required path exists before accessing it.
+    throw "SA cooling catalog validation: missing SA cooling documentation builder." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $coolingDocumentationBuilderSource =
     Get-Content -LiteralPath $coolingDocumentationBuilderPath -Raw -Encoding UTF8
@@ -69,8 +69,8 @@ $coolingDocumentationBuilderSource =
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
         $coolingDocumentationBuilderSource,
         '(?im)\$home\b')) {
-    throw "SA cooling catalog validation: documentation builder must not use PowerShell automatic variable name HOME (case-insensitive)."
-}
+    throw "SA cooling catalog validation: documentation builder must not use PowerShell automatic variable name HOME (case-insensitive)." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $enumPath =
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleKind.cs"
@@ -85,8 +85,8 @@ $optimizerPath =
 
 foreach ($path in @($enumPath,$idsPath,$runtimeCatalogPath,$parametersPath,$optimizerPath)) {
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "SA cooling catalog validation: required source file missing: '$path'."
-    }
+        throw "SA cooling catalog validation: required source file missing: '$path'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $enumSource = Get-Content -LiteralPath $enumPath -Raw -Encoding UTF8
@@ -100,26 +100,26 @@ foreach ($entry in $entries) {
         $value = $entry.$field
         if ($null -eq $value -or
             [string]::IsNullOrWhiteSpace([string]$value)) {
-            throw "SA cooling catalog validation: '$($entry.id)' is missing '$field'."
-        }
+            throw "SA cooling catalog validation: '$($entry.id)' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
     }
 
     $id = [string]$entry.id
 
-    if ($ids.ContainsKey($id)) {
-        throw "SA cooling catalog validation: duplicate stable ID '$id'."
-    }
+    if ($ids.ContainsKey($id)) { # Check the stated validation precondition.
+        throw "SA cooling catalog validation: duplicate stable ID '$id'." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
     $ids[$id] = $true
 
-    if (-not $page.Contains($id)) {
-        throw "SA cooling catalog validation: scientific page is missing stable ID '$id'."
-    }
+    if (-not $page.Contains($id)) { # Check that this source or generated artifact contains the required marker.
+        throw "SA cooling catalog validation: scientific page is missing stable ID '$id'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $doi = [string]$entry.doi
     if (-not [string]::IsNullOrWhiteSpace($doi) -and
         -not $page.Contains($doi)) {
-        throw "SA cooling catalog validation: scientific page is missing DOI '$doi' for '$id'."
-    }
+        throw "SA cooling catalog validation: scientific page is missing DOI '$doi' for '$id'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     switch ([string]$entry.availability) {
         "implemented" {
@@ -129,54 +129,54 @@ foreach ($entry in $entries) {
                 $value = $entry.$field
                 if ($null -eq $value -or
                     [string]::IsNullOrWhiteSpace([string]$value)) {
-                    throw "SA cooling catalog validation: implemented entry '$id' is missing '$field'."
-                }
+                    throw "SA cooling catalog validation: implemented entry '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
+                } # Continue only if this validation guard passes.
             }
 
             $sourcePath =
                 Join-Path $Root ([string]$entry.sourcePath)
 
-            if (-not (Test-Path -LiteralPath $sourcePath)) {
-                throw "SA cooling catalog validation: source path does not exist for '$id': '$($entry.sourcePath)'."
-            }
+            if (-not (Test-Path -LiteralPath $sourcePath)) { # Check that the required path exists before accessing it.
+                throw "SA cooling catalog validation: source path does not exist for '$id': '$($entry.sourcePath)'." # Report the missing path as a validation failure.
+            } # Continue only after the required path has been found.
 
             $implementationSource =
                 Get-Content -LiteralPath $sourcePath -Raw -Encoding UTF8
 
-            if (-not $implementationSource.Contains("public string Id")) {
-                throw "SA cooling catalog validation: implementation '$($entry.implementationClass)' does not expose the required cooling-schedule Id contract."
-            }
+            if (-not $implementationSource.Contains("public string Id")) { # Check that this source or generated artifact contains the required marker.
+                throw "SA cooling catalog validation: implementation '$($entry.implementationClass)' does not expose the required cooling-schedule Id contract." # Report the missing marker so the affected input can be identified.
+            } # Continue only after the expected content has been found.
 
             $kindToken =
                 "SimulatedAnnealingCoolingScheduleKind.$([string]$entry.kind)"
 
-            if (-not $parametersSource.Contains($kindToken)) {
-                throw "SA cooling catalog validation: parameter factory is missing '$kindToken'."
-            }
+            if (-not $parametersSource.Contains($kindToken)) { # Check that this source or generated artifact contains the required marker.
+                throw "SA cooling catalog validation: parameter factory is missing '$kindToken'." # Report the missing marker so the affected input can be identified.
+            } # Continue only after the expected content has been found.
 
-            if (-not $runtimeCatalogSource.Contains($kindToken)) {
-                throw "SA cooling catalog validation: runtime catalog is missing '$kindToken'."
-            }
+            if (-not $runtimeCatalogSource.Contains($kindToken)) { # Check that this source or generated artifact contains the required marker.
+                throw "SA cooling catalog validation: runtime catalog is missing '$kindToken'." # Report the missing marker so the affected input can be identified.
+            } # Continue only after the expected content has been found.
 
-            if (-not $enumSource.Contains([string]$entry.kind)) {
-                throw "SA cooling catalog validation: enum is missing '$($entry.kind)'."
-            }
+            if (-not $enumSource.Contains([string]$entry.kind)) { # Check that this source or generated artifact contains the required marker.
+                throw "SA cooling catalog validation: enum is missing '$($entry.kind)'." # Report the missing marker so the affected input can be identified.
+            } # Continue only after the expected content has been found.
 
-            if (-not $runtimeCatalogSource.Contains([string]$entry.implementationClass)) {
-                throw "SA cooling catalog validation: runtime catalog is missing implementation '$($entry.implementationClass)'."
-            }
+            if (-not $runtimeCatalogSource.Contains([string]$entry.implementationClass)) { # Check that this source or generated artifact contains the required marker.
+                throw "SA cooling catalog validation: runtime catalog is missing implementation '$($entry.implementationClass)'." # Report the missing marker so the affected input can be identified.
+            } # Continue only after the expected content has been found.
 
-            if (-not $idsSource.Contains('"' + $id + '"')) {
-                throw "SA cooling catalog validation: stable ID '$id' is missing from SimulatedAnnealingCoolingScheduleIds."
-            }
+            if (-not $idsSource.Contains('"' + $id + '"')) { # Check that this source or generated artifact contains the required marker.
+                throw "SA cooling catalog validation: stable ID '$id' is missing from SimulatedAnnealingCoolingScheduleIds." # Report the missing marker so the affected input can be identified.
+            } # Continue only after the expected content has been found.
         }
 
         "reviewed-composite" {
             $reviewedComposite++
 
-            if (-not [string]::IsNullOrWhiteSpace([string]$entry.sourcePath)) {
-                throw "SA cooling catalog validation: reviewed-composite entry '$id' must not pretend to have an implementation source path."
-            }
+            if (-not [string]::IsNullOrWhiteSpace([string]$entry.sourcePath)) { # Check the stated validation precondition.
+                throw "SA cooling catalog validation: reviewed-composite entry '$id' must not pretend to have an implementation source path." # Stop before proceeding with invalid or incomplete inputs.
+            } # Continue only if this validation guard passes.
         }
 
         default {
@@ -185,26 +185,26 @@ foreach ($entry in $entries) {
     }
 }
 
-if ($implemented -ne 10) {
-    throw "SA cooling catalog validation: expected exactly 10 implemented built-in schedules, found $implemented."
-}
+if ($implemented -ne 10) { # Check the stated validation precondition.
+    throw "SA cooling catalog validation: expected exactly 10 implemented built-in schedules, found $implemented." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ($reviewedComposite -lt 3) {
-    throw "SA cooling catalog validation: expected at least 3 reviewed-composite controllers."
-}
+if ($reviewedComposite -lt 3) { # Check the stated validation precondition.
+    throw "SA cooling catalog validation: expected at least 3 reviewed-composite controllers." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (-not $parametersSource.Contains("CustomCoolingSchedule")) {
-    throw "SA cooling catalog validation: custom cooling-schedule extension point is missing."
-}
+if (-not $parametersSource.Contains("CustomCoolingSchedule")) { # Check that this source or generated artifact contains the required marker.
+    throw "SA cooling catalog validation: custom cooling-schedule extension point is missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "ISimulatedAnnealingStatisticalCoolingSchedule",
     "SimulatedAnnealingLevelStatisticsAccumulator",
     "LevelObjectiveVariance"
 )) {
-    if (-not $optimizerSource.Contains($marker)) {
-        throw "SA cooling catalog validation: optimizer integration marker '$marker' is missing."
-    }
+    if (-not $optimizerSource.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "SA cooling catalog validation: optimizer integration marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $versionPath =
@@ -219,9 +219,9 @@ $versionMatch = [System.Text.RegularExpressions.Regex]::Match(
     $versionText,
     '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
 
-if (-not $versionMatch.Success) {
-    throw "SA cooling catalog validation: version.json contains unsupported version '$versionText'."
-}
+if (-not $versionMatch.Success) { # Check the repository version against the guard used by this validator.
+    throw "SA cooling catalog validation: version.json contains unsupported version '$versionText'." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $repositoryVersion = [System.Version]::new(
     [int]$versionMatch.Groups['major'].Value,
@@ -229,9 +229,9 @@ $repositoryVersion = [System.Version]::new(
     [int]$versionMatch.Groups['patch'].Value)
 $minimumSupportedVersion = [System.Version]::new(0, 20, 0)
 
-if ($repositoryVersion -lt $minimumSupportedVersion) {
-    throw "SA cooling catalog validation: the scientific cooling catalog requires repository version 0.20.0 or later."
-}
+if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated validation precondition.
+    throw "SA cooling catalog validation: the scientific cooling catalog requires repository version 0.20.0 or later." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host (
     "SA cooling catalog validation passed: {0} implemented, {1} reviewed-composite, {2} total reviewed entries." -f

@@ -65,14 +65,14 @@ public interface ISolutionPerturbation<TSolution>
     void Perturb( // Perturbs an owned candidate solution in place.
         ref TSolution solution,
         IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+        IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 } // End the scope of the members that make up ISolutionPerturbation.
 
 /// <summary>Delegate signature for a domain-owned ILS perturbation.</summary>
 public delegate void SolutionPerturbationDelegate<TSolution>(
     ref TSolution solution,
     IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
 /// <summary>Delegate-backed solution perturbation.</summary>
 public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbation<TSolution>
@@ -89,7 +89,7 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
     public void Perturb(
         ref TSolution solution,
         IOptimizationProblem<TSolution> problem,
-        IRandomSource random) =>
+        IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         _perturbation(ref solution, problem, random);
 } // End the scope of the members that make up DelegateSolutionPerturbation.
 
@@ -134,5 +134,5 @@ public interface ILocalSearchProcedure<TSolution>
         double currentFitness,
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up ILocalSearchProcedure.

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class SCAScientificBenchmarks
 { // Keep scenario setup and checks for SCAScientificBenchmarks together.
-    private readonly ContinuousOptimizationProblem _problem =
+    private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new(
             BoundedContinuousSearchSpace.Uniform(30, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -26,12 +26,12 @@ public class SCAScientificBenchmarks
             _parameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(5000),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
-    private static double Sphere(ReadOnlySpan<double> x)
+    private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 } // End the fixture scope for SCAScientificBenchmarks.

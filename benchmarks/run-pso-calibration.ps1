@@ -10,9 +10,9 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
 $project = Join-Path $PSScriptRoot "MetaheuristicsPlatform.Benchmarks\MetaheuristicsPlatform.Benchmarks.csproj"
 
-if (-not (Test-Path $project)) {
-    throw "Benchmark project not found: $project"
-}
+if (-not (Test-Path $project)) { # Check that the required path exists before accessing it.
+    throw "Benchmark project not found: $project" # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $reportRoot = Join-Path $PSScriptRoot "Reports\PsoCalibration\$timestamp"
@@ -24,9 +24,9 @@ try {
     Write-Host ""
     Write-Host "=== BUILD RELEASE ===" -ForegroundColor Cyan
     & dotnet build "MetaheuristicsPlatform.sln" -c Release
-    if ($LASTEXITCODE -ne 0) {
-        throw "Release build failed."
-    }
+    if ($LASTEXITCODE -ne 0) { # Check the external command status before using its output.
+        throw "Release build failed." # Propagate the failing external command as an error.
+    } # Proceed only when the external command completed successfully.
 
     $filters = switch ($Suite) {
         "Parallel" {
@@ -66,9 +66,9 @@ try {
             -- `
             --filter $filter
 
-        if ($LASTEXITCODE -ne 0) {
-            throw "BenchmarkDotNet failed for filter $filter."
-        }
+        if ($LASTEXITCODE -ne 0) { # Check the external command status before using its output.
+            throw "BenchmarkDotNet failed for filter $filter." # Propagate the failing external command as an error.
+        } # Proceed only when the external command completed successfully.
     }
 
     $artifactRoot = Join-Path $root "BenchmarkDotNet.Artifacts"

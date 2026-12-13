@@ -30,43 +30,43 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (AntCount <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(AntCount));
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (MaximumIterations <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        }
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(Alpha) || Alpha < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(Alpha));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(Beta) || Beta < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(Beta));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(EvaporationRate) ||
             EvaporationRate <= 0.0 ||
             EvaporationRate >= 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(EvaporationRate),
                 "EvaporationRate must belong to the open interval (0,1).");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(InitialPheromone) ||
             InitialPheromone <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(InitialPheromone));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (MaximumConstructionSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up AntSystemParameters.

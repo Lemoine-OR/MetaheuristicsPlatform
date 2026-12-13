@@ -73,7 +73,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CompleteTransition(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double resultingObjective)
     {
         if (TrajectoryObjectiveComparison.IsBetter(
@@ -91,7 +91,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static bool IsNoWorse(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidate,
         double current) =>
         TrajectoryObjectiveComparison.IsBetter(sense, candidate, current) ||

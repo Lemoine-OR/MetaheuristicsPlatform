@@ -23,10 +23,10 @@ public sealed class PsoParticleRandomStreams
         IRandomSourceFactory factory) // Callback or factory used to create the requested run component.
     { // Establish the initial state of PsoParticleRandomStreams.
         if (swarmSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(factory);
 
@@ -67,10 +67,10 @@ public sealed class PsoParticleRandomStreams
     {
         if ((uint)particle >=
             (uint)_streams.Length)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(particle));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return _streams[particle];
     }

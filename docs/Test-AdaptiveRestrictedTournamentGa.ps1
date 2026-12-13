@@ -11,8 +11,8 @@ $pagePath = # Resolve the documentation page in the configured checkout.
         "docs\pages\algorithms\adaptive-rts-ga-roy-parmee-2006.md"
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
-    throw "Scientific page missing for adaptive-rts-ga-roy-parmee-2006."
-}
+    throw "Scientific page missing for adaptive-rts-ga-roy-parmee-2006." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -38,10 +38,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.1007/BFb0032787"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw (
+        throw ( # Report the missing marker so the affected input can be identified.
             "Scientific page marker missing for adaptive-rts-ga-roy-parmee-2006: {0}" -f
             $marker)
-    }
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -53,17 +53,17 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entries =
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "adaptive-rts-ga-roy-parmee-2006"
-        }
+        } # Finish matching the requested catalog identity.
     )
 
-if ($entries.Count -ne 1) {
-    throw "Scientific catalog identity count mismatch for adaptive-rts-ga-roy-parmee-2006."
-}
+if ($entries.Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "Scientific catalog identity count mismatch for adaptive-rts-ga-roy-parmee-2006." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ([string]$entries[0].doi -ne "10.1007/BFb0032787") {
-    throw "Scientific catalog DOI mismatch for adaptive-rts-ga-roy-parmee-2006."
-}
+if ([string]$entries[0].doi -ne "10.1007/BFb0032787") { # Check the stated validation precondition.
+    throw "Scientific catalog DOI mismatch for adaptive-rts-ga-roy-parmee-2006." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host "Scientific multimodal contract GREEN: adaptive-rts-ga-roy-parmee-2006" -ForegroundColor Green

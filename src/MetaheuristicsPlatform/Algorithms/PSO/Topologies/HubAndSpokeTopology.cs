@@ -16,9 +16,9 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     public HubAndSpokeTopology(int hubIndex = 0, bool includeSelf = true) // Creates the communication topology with the supplied structure.
     { // Establish the initial state of HubAndSpokeTopology.
         if (hubIndex < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(hubIndex));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         HubIndex = hubIndex;
         IncludeSelf = includeSelf;
@@ -31,7 +31,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "hub-and-spoke",
         Name = "Hub-and-Spoke",
         Aliases = new[] { "star (Kennedy & Mendes 2002)" },
@@ -44,17 +44,17 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (HubIndex >= context.SwarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HubIndex),
                 "Hub index must be smaller than swarm size.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 

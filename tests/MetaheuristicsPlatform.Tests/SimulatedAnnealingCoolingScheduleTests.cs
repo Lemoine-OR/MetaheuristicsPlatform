@@ -11,7 +11,7 @@ public sealed class SimulatedAnnealingCoolingScheduleTests
             new GeometricCoolingSchedule(
                 alpha: 0.9);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new SimulatedAnnealingCoolingContext(
                 CompletedTemperatureLevels: 1,
                 AttemptedTransitions: 100,
@@ -33,7 +33,7 @@ public sealed class SimulatedAnnealingCoolingScheduleTests
             new LundyMeesCoolingSchedule(
                 beta: 0.01);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new SimulatedAnnealingCoolingContext(
                 CompletedTemperatureLevels: 1,
                 AttemptedTransitions: 100,

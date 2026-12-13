@@ -19,7 +19,7 @@ public class LShadeBenchmarks
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension,
                     -5.12,
                     5.12),
@@ -50,7 +50,7 @@ public class LShadeBenchmarks
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
                     new ShadeParameters
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         PopulationSize =
                             18 * Dimension,
                         MemorySize = 6,
@@ -58,8 +58,8 @@ public class LShadeBenchmarks
                     },
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(20),
-                    new OptimizationOptions
-                    {
+                    new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                    { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 
@@ -74,14 +74,14 @@ public class LShadeBenchmarks
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
                     new LShadeParameters
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         MaximumFunctionEvaluations =
                             10_000L * Dimension
                     },
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(20),
-                    new OptimizationOptions
-                    {
+                    new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                    { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 

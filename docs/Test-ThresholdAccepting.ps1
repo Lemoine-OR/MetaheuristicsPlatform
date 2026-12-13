@@ -10,8 +10,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Threshold Accepting validation: missing '$Relative'."
-    }
+        throw "Threshold Accepting validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -25,9 +25,9 @@ function Require-Contains(
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if (-not $text.Contains($marker)) {
-            throw "Threshold Accepting validation: '$Relative' is missing '$marker'."
-        }
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Threshold Accepting validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
@@ -35,9 +35,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version]([string]$version.version) -lt [version]"0.33.0") {
-    throw "Threshold Accepting validation: expected repository version 0.33.0 or later."
-}
+if ([version]([string]$version.version) -lt [version]"0.33.0") { # Check the repository version against the guard used by this validator.
+    throw "Threshold Accepting validation: expected repository version 0.33.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptancePolicy.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -119,20 +119,20 @@ $deferred =
     @($catalog.entries |
       Where-Object status -eq "reviewed-deferred")
 
-if ($implemented.Count -ne 3) {
-    throw "Threshold Accepting validation: expected 3 executable monotone threshold schedules."
-}
+if ($implemented.Count -ne 3) { # Check the number of matching entries before using the result.
+    throw "Threshold Accepting validation: expected 3 executable monotone threshold schedules." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 if ($deferred.Count -ne 1 -or
     [string]$deferred[0].id -ne "ta.acceptance.old-bachelor") {
-    throw "Threshold Accepting validation: Old Bachelor Acceptance must remain the single reviewed/deferred non-monotone controller."
-}
+    throw "Threshold Accepting validation: Old Bachelor Acceptance must remain the single reviewed/deferred non-monotone controller." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 foreach ($entry in $implemented) {
     if ([string]$entry.formulaMode -ne "math" -or
         [string]::IsNullOrWhiteSpace([string]$entry.formula)) {
-        throw "Threshold Accepting validation: implemented schedule '$($entry.id)' lacks mathematics."
-    }
+        throw "Threshold Accepting validation: implemented schedule '$($entry.id)' lacks mathematics." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 Require-Contains `

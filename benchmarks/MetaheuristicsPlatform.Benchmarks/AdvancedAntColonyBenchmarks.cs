@@ -25,13 +25,13 @@ public class AdvancedAntColonyBenchmarks
         return optimizer.Optimize(
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new AntColonySystemParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 AntCount = 32,
                 MaximumIterations = 5
             },
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     }
 
     [Benchmark] // Include this operation in the benchmark workload.
@@ -45,18 +45,18 @@ public class AdvancedAntColonyBenchmarks
         return optimizer.Optimize(
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new MaxMinAntSystemParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 AntCount = 32,
                 MaximumIterations = 5
             },
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     }
 
     private sealed class Problem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for Problem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => Math.Abs(100 - solution) + 1.0;
     } // End the fixture scope for Problem.
 

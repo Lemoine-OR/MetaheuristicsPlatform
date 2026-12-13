@@ -12,7 +12,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new AdaptiveLargeNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SegmentLength = 1,
                 ReactionFactor = 1.0,
                 InitialOperatorWeight = 1.0
@@ -82,7 +82,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
         { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
-                    random,
+                    random, // Continue sampling from the stream supplied by the caller.
                     iteration);
 
             seen.Add(
@@ -106,7 +106,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
 
         AdaptiveLargeNeighborhoodOperatorSelection exploit =
             session.Select(
-                random,
+                random, // Continue sampling from the stream supplied by the caller.
                 5);
 
         Assert.Equal(0, exploit.DestroyIndex);
@@ -145,7 +145,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
                 in accepted,
                 random));
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             acceptance.ShouldAccept(
                 in rejected,
                 random));
@@ -184,7 +184,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
                 in accepted,
                 random));
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             acceptance.ShouldAccept(
                 in rejected,
                 random));

@@ -13,7 +13,7 @@ $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SalpSwarm\S
 foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check that the catalog, rendered page and implementation source are all available.
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
-    }
+    } # Continue only after the required path has been found.
 }
 
 $catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -25,13 +25,13 @@ if ([string]$entry[0].class -ne "SalpSwarmAlgorithmOptimizer") { throw "Scientif
 if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for salp-swarm-algorithm-mirjalili-gandomi-mirjalili-saremi-faris-mirjalili-2017." }
 
 $page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8)
-if (-not $page.Contains("10.1016/j.advengsoft.2017.07.002") -or -not $page.Contains("salp-swarm-algorithm-mirjalili-gandomi-mirjalili-saremi-faris-mirjalili-2017") -or -not $page.Contains("### Update equations / iterations")) {
-    throw "Scientific contract page lacks structured identity/equation sections."
-}
+if (-not $page.Contains("10.1016/j.advengsoft.2017.07.002") -or -not $page.Contains("salp-swarm-algorithm-mirjalili-gandomi-mirjalili-saremi-faris-mirjalili-2017") -or -not $page.Contains("### Update equations / iterations")) { # Check that this source or generated artifact contains the required marker.
+    throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $source = [System.IO.File]::ReadAllText($sourcePath, [System.Text.Encoding]::UTF8)
-if (-not $source.Contains("MetaheuristicAlgorithmIds.SalpSwarmAlgorithm") -or -not $source.Contains("SalpSwarmAlgorithmReferences")) {
-    throw "Scientific contract source is not bound to the canonical ID/reference object."
-}
+if (-not $source.Contains("MetaheuristicAlgorithmIds.SalpSwarmAlgorithm") -or -not $source.Contains("SalpSwarmAlgorithmReferences")) { # Check that this source or generated artifact contains the required marker.
+    throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 Write-Host "Scientific structured contract GREEN: salp-swarm-algorithm-mirjalili-gandomi-mirjalili-saremi-faris-mirjalili-2017" -ForegroundColor Green

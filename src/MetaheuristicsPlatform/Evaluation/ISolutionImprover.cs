@@ -13,5 +13,5 @@ public interface ISolutionImprover<TSolution>
     /// <returns>True when the improvement stage changed or replaced the solution.</returns>
     bool Improve(
         ref TSolution solution,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up ISolutionImprover.

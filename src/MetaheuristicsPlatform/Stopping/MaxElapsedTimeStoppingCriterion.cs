@@ -11,9 +11,9 @@ public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
     public MaxElapsedTimeStoppingCriterion(TimeSpan maxElapsed) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxElapsedTimeStoppingCriterion.
         if (maxElapsed <= TimeSpan.Zero)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maxElapsed));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         MaxElapsed = maxElapsed;
     } // Complete MaxElapsedTimeStoppingCriterion construction after its initialization steps.

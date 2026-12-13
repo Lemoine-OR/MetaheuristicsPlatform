@@ -53,7 +53,7 @@ public sealed class AdvancedAntColonyTests
             CreateAcs().Optimize(
                 new TargetProblem(),
                 new AntColonySystemParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     AntCount = 4,
                     MaximumIterations = 3
                 },
@@ -73,7 +73,7 @@ public sealed class AdvancedAntColonyTests
             CreateMmas().Optimize(
                 new TargetProblem(),
                 new MaxMinAntSystemParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     AntCount = 10,
                     MaximumIterations = 10
                 },
@@ -93,7 +93,7 @@ public sealed class AdvancedAntColonyTests
         var a = CreateAcs().Optimize(
             new TargetProblem(),
             new AntColonySystemParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 AntCount = 6,
                 MaximumIterations = 4
             },
@@ -105,7 +105,7 @@ public sealed class AdvancedAntColonyTests
         var b = CreateAcs().Optimize(
             new TargetProblem(),
             new AntColonySystemParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 AntCount = 6,
                 MaximumIterations = 4
             },
@@ -137,13 +137,13 @@ public sealed class AdvancedAntColonyTests
 
         Assert.Same(
             acs,
-            MetaheuristicFactory.Create<
+            MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 AntColonySystemOptimizer<int,int,int,ThreeCandidateEnumerator>>(
                 MetaheuristicAlgorithmIds.AntColonySystem));
 
         Assert.Same(
             mmas,
-            MetaheuristicFactory.Create<
+            MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MaxMinAntSystemOptimizer<int,int,int,ThreeCandidateEnumerator>>(
                 MetaheuristicAlgorithmIds.MaxMinAntSystem));
     } // End the scenario after all assertions have been evaluated.
@@ -162,7 +162,7 @@ public sealed class AdvancedAntColonyTests
 
     private sealed class TargetProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for TargetProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) =>
             Math.Abs(10 - solution) + 1.0;
     } // End the fixture scope for TargetProblem.
@@ -193,7 +193,7 @@ public sealed class AdvancedAntColonyTests
     { // Keep scenario setup and checks for SumToTargetConstructionModel together.
         public int CreateInitialSolution(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => 0;
+            IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
             in int solution,
@@ -230,7 +230,7 @@ public sealed class AdvancedAntColonyTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for AdvancedAntColonyTests.

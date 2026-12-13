@@ -12,7 +12,7 @@ public sealed class TessemaYenPenaltyGaOptimizerTests
    var problem=CreateProblem();
    ConstrainedOptimizationResult result=new TessemaYenPenaltyGaOptimizer().Optimize(problem,new TessemaYenPenaltyGaParameters { MaximumGenerations = 4 },new OptimizationOptions{Seed=11223344UL},cancellationToken: TestContext.Current.CancellationToken);
    Assert.True(result.Evaluations>0);Assert.True(double.IsFinite(result.Best.Objective));Assert.True(result.Best.Constraints.TotalViolation>=0.0);
-   Assert.IsType<TessemaYenPenaltyGaOptimizer>(MetaheuristicFactory.Create<TessemaYenPenaltyGaOptimizer>(MetaheuristicAlgorithmIds.TessemaYenPenaltyGa));
+   Assert.IsType<TessemaYenPenaltyGaOptimizer>(MetaheuristicFactory.Create<TessemaYenPenaltyGaOptimizer>(MetaheuristicAlgorithmIds.TessemaYenPenaltyGa)); // Verify that the returned instance has the expected concrete implementation type.
  } // End the scenario after all assertions have been evaluated.
  private static ContinuousConstrainedOptimizationProblem CreateProblem()=>new(BoundedContinuousSearchSpace.Uniform(2,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];});
 } // End the fixture scope for TessemaYenPenaltyGaOptimizerTests.

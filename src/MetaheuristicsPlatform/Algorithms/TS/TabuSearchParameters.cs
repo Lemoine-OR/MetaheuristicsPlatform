@@ -59,35 +59,35 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (FixedTabuTenure <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(FixedTabuTenure));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (RandomTenureMinimum <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(RandomTenureMinimum));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (RandomTenureMaximum < RandomTenureMinimum ||
             RandomTenureMaximum == int.MaxValue)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(RandomTenureMaximum));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MemoryInitialCapacity < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MemoryInitialCapacity));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!Enum.IsDefined(TenurePolicyKind))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(TenurePolicyKind));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!Enum.IsDefined(AspirationCriterionKind))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Resolves the policy used to determine how long a tabu registration lasts.</summary>

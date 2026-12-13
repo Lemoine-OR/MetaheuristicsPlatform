@@ -36,15 +36,15 @@ public sealed class OptimizationOptions
     public void Validate() // Validates common options.
     { // Check the preconditions handled by Validate.
         if (RandomSourceFactory is null)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentNullException(nameof(RandomSourceFactory));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (IterationCallbackFrequency <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(IterationCallbackFrequency),
                 "Iteration callback frequency must be strictly positive.");
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up OptimizationOptions.

@@ -10,8 +10,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Scientific component documentation parity: missing '$Relative'."
-    }
+        throw "Scientific component documentation parity: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -25,9 +25,9 @@ function Require-Contains(
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if (-not $text.Contains($marker)) {
-            throw "Scientific component documentation parity: '$Relative' is missing '$marker'."
-        }
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Scientific component documentation parity: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
@@ -37,9 +37,9 @@ $version = # Read the repository version associated with the documentation.
 
 $versionText = [version]([string]$version.version)
 
-if ($versionText -lt [version]"0.27.1") {
-    throw "Scientific component documentation parity: expected repository version 0.27.1 or later."
-}
+if ($versionText -lt [version]"0.27.1") { # Check the repository version against the guard used by this validator.
+    throw "Scientific component documentation parity: expected repository version 0.27.1 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\pso-topology-catalog.json") |
@@ -47,9 +47,9 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $entries = @($catalog.entries)
 
-if ($entries.Count -ne 10) {
-    throw "PSO topology documentation: expected exactly ten implemented topology entries."
-}
+if ($entries.Count -ne 10) { # Check the number of matching entries before using the result.
+    throw "PSO topology documentation: expected exactly ten implemented topology entries." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $ids =
     @($entries | ForEach-Object { [string]$_.id })
@@ -68,41 +68,41 @@ $expectedIds = @(
 )
 
 foreach ($id in $expectedIds) {
-    if ($ids -notcontains $id) {
-        throw "PSO topology documentation: catalog is missing '$id'."
-    }
+    if ($ids -notcontains $id) { # Check the stated validation precondition.
+        throw "PSO topology documentation: catalog is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 $defaultEntries =
     @($entries | Where-Object { [bool]$_.inDefaultCatalog })
 
-if ($defaultEntries.Count -ne 8) {
-    throw "PSO topology documentation: expected eight PsoTopologyCatalog.CreateDefaults entries."
-}
+if ($defaultEntries.Count -ne 8) { # Check the number of matching entries before using the result.
+    throw "PSO topology documentation: expected eight PsoTopologyCatalog.CreateDefaults entries." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $parameterDefaults =
     @($entries | Where-Object { [bool]$_.isPsoParameterDefault })
 
 if ($parameterDefaults.Count -ne 1 -or
     [string]$parameterDefaults[0].id -ne "fully-connected") {
-    throw "PSO topology documentation: Fully Connected must be the unique PsoParameters default."
-}
+    throw "PSO topology documentation: Fully Connected must be the unique PsoParameters default." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $dcluster =
     @($entries | Where-Object id -eq "dcluster-exact")
 
-if ($dcluster.Count -ne 1) {
-    throw "PSO topology documentation: DCluster entry is missing."
-}
+if ($dcluster.Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "PSO topology documentation: DCluster entry is missing." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 if ([string]$dcluster[0].dynamics -ne "FitnessDynamic" -or
     [string]$dcluster[0].requiredData -ne "CurrentFitness") {
-    throw "PSO topology documentation: DCluster dynamic metadata is incorrect."
-}
+    throw "PSO topology documentation: DCluster dynamic metadata is incorrect." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (-not ([string]$dcluster[0].parameters).Contains("N=p(p+1)")) {
-    throw "PSO topology documentation: DCluster N=p(p+1) condition is missing."
-}
+if (-not ([string]$dcluster[0].parameters).Contains("N=p(p+1)")) { # Check that this source or generated artifact contains the required marker.
+    throw "PSO topology documentation: DCluster N=p(p+1) condition is missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $topologySources = @{
     "fully-connected" = "FullyConnectedTopology.cs"
@@ -440,15 +440,15 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "components/adaptive-large-neighborhood-search-components.html",
     "components/advanced-adaptive-large-neighborhood-search-components.html"
 )) {
-    if (-not $readme.Contains($marker)) {
-        throw "README documentation parity: missing '$marker'."
-    }
+    if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "README documentation parity: missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ($readme.Contains("</table>`n###") -or
     $readme.Contains("</table>`r`n###")) {
-    throw "README rendering parity: a Markdown family heading immediately follows an HTML table without a blank line."
-}
+    throw "README rendering parity: a Markdown family heading immediately follows an HTML table without a blank line." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($heading in @(
     "### Swarm intelligence",
@@ -456,9 +456,9 @@ foreach ($heading in @(
     "### Trajectory-based methods",
     "### Hybrid / memetic methods"
 )) {
-    if (-not $readme.Contains($heading)) {
-        throw "README rendering parity: missing family heading '$heading'."
-    }
+    if (-not $readme.Contains($heading)) { # Check that this source or generated artifact contains the required marker.
+        throw "README rendering parity: missing family heading '$heading'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 Write-Host `

@@ -39,7 +39,7 @@ public sealed record ReproducibilityManifest(
         Validate();
 
         var canonical = new SortedDictionary<string, string>(StringComparer.Ordinal)
-        {
+        { // Supply the configuration values before the constructed object is used.
             ["algorithmId"] = AlgorithmId.Trim(),
             ["datasetFingerprint"] = DatasetFingerprint.Trim(),
             ["libraryVersion"] = LibraryVersion.Trim(),

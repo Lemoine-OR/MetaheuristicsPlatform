@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm famil
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
@@ -38,7 +38,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
         _optimizer = new ParticleSwarmOptimizer();
 
         IBoundedContinuousSearchSpace space =
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 Dimension,
                 -5.12,
                 5.12);
@@ -96,7 +96,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
             PsoExecutionMode.Parallel);
 
         _runtime = new OptimizationOptions
-        {
+        { // Supply the configuration values before the constructed object is used.
             Seed = 0x0BADF00DUL,
             CallbackEvents = OptimizationCallbackEvents.None
         };
@@ -123,7 +123,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
     private PsoParameters CreateParameters(
         PsoExecutionMode mode) =>
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             SwarmSize = SwarmSize,
             Topology = new FullyConnectedTopology(),
             InfluencePolicy =
@@ -133,10 +133,10 @@ public class PsoObjectiveCostCalibrationBenchmarks
             VelocityDynamics =
                 new ClercKennedyConstrictionDynamics(4.10),
             Execution = new PsoExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode = mode,
                 MinimumParallelWork = 0
-            },
+            }, // Finish setting the selected fields before passing the constructed object onward.
             EnableParallelObjectiveEvaluation = true
         };
 

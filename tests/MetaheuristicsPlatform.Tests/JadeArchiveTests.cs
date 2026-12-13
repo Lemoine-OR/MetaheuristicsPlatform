@@ -13,7 +13,7 @@ public sealed class JadeArchiveTests
                 capacity: 4,
                 dimension: 3);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(123UL);
@@ -40,7 +40,7 @@ public sealed class JadeArchiveTests
                 capacity: 3,
                 dimension: 2);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(456UL);

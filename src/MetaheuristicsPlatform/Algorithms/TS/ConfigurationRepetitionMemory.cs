@@ -18,9 +18,9 @@ public sealed class ConfigurationRepetitionMemory
     public ConfigurationRepetitionMemory(int initialCapacity = 256) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConfigurationRepetitionMemory.
         if (initialCapacity < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(initialCapacity));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _entries = new Dictionary<ulong, Entry>(initialCapacity);
     } // Complete ConfigurationRepetitionMemory construction after its initialization steps.
@@ -37,18 +37,18 @@ public sealed class ConfigurationRepetitionMemory
         long iteration) // Search iteration at which this operation is invoked.
     {
         if (iteration < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(iteration));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (_entries.TryGetValue(signature, out Entry previous))
         {
             long cycleLength = iteration - previous.LastIteration;
             if (cycleLength <= 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A repeated configuration must be observed at a strictly later iteration.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             long visits = checked(previous.VisitCount + 1);
             _entries[signature] = new Entry(iteration, visits);

@@ -25,7 +25,7 @@ public sealed class DifferentialEvolutionParametersTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new DifferentialEvolutionParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 5,
                 MutationStrategy =
                     DeMutationStrategy.Rand2

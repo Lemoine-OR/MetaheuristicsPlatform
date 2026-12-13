@@ -44,7 +44,7 @@ public sealed class LargeNeighborhoodSearchTests
                 in minimizeImproving,
                 random));
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             ImprovingOnlyLargeNeighborhoodAcceptancePolicy.Instance.ShouldAccept(
                 in minimizeEqual,
                 random));
@@ -75,7 +75,7 @@ public sealed class LargeNeighborhoodSearchTests
             optimizer.Optimize(
                 new MinProblem(),
                 new LargeNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2,
                     MaximumIterations = 1
                 },
@@ -118,7 +118,7 @@ public sealed class LargeNeighborhoodSearchTests
             optimizer.Optimize(
                 new RejectPartialProblem(),
                 new LargeNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 1
                 },
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -144,7 +144,7 @@ public sealed class LargeNeighborhoodSearchTests
             optimizer.Optimize(
                 new MinProblem(),
                 new LargeNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2,
                     MaximumIterations = 10
                 },
@@ -183,7 +183,7 @@ public sealed class LargeNeighborhoodSearchTests
             optimizer.Optimize(
                 new MinProblem(),
                 new LargeNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2,
                     MaximumIterations = 1
                 },
@@ -253,7 +253,7 @@ public sealed class LargeNeighborhoodSearchTests
             replace: true);
 
         LargeNeighborhoodSearchOptimizer<int,int> created =
-            MetaheuristicFactory.Create<LargeNeighborhoodSearchOptimizer<int,int>>(
+            MetaheuristicFactory.Create<LargeNeighborhoodSearchOptimizer<int,int>>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.LargeNeighborhoodSearch);
 
         Assert.Same(
@@ -267,14 +267,14 @@ public sealed class LargeNeighborhoodSearchTests
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new LargeNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 0
                 }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new LargeNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 0
                 }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -290,7 +290,7 @@ public sealed class LargeNeighborhoodSearchTests
         return optimizer.Optimize(
             new MinProblem(),
             new LargeNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 3,
                 MaximumIterations = 8
             },
@@ -311,9 +311,9 @@ public sealed class LargeNeighborhoodSearchTests
             if (!double.IsFinite(nextDouble) ||
                 nextDouble < 0.0 ||
                 nextDouble >= 1.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException(nameof(nextDouble));
-            }
+            } // Keep the validation failure inside the guard condition.
 
             _nextDouble =
                 nextDouble;
@@ -338,9 +338,9 @@ public sealed class LargeNeighborhoodSearchTests
             int exclusiveMax)
         {
             if (exclusiveMax <= 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return 0;
         }
@@ -350,9 +350,9 @@ public sealed class LargeNeighborhoodSearchTests
             int exclusiveMax)
         {
             if (inclusiveMin >= exclusiveMax)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return inclusiveMin;
         }
@@ -383,10 +383,10 @@ public sealed class LargeNeighborhoodSearchTests
             int solution)
         {
             if (solution < 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A partial solution was evaluated.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return solution;
         }
@@ -406,7 +406,7 @@ public sealed class LargeNeighborhoodSearchTests
 
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _value;
     } // End the fixture scope for ConstantInitial.
 
@@ -426,7 +426,7 @@ public sealed class LargeNeighborhoodSearchTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             _trace.Add(
                 $"destroy:{destructionSize}");
@@ -454,7 +454,7 @@ public sealed class LargeNeighborhoodSearchTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             _trace.Add(
                 $"repair:{removedComponents}");
@@ -472,7 +472,7 @@ public sealed class LargeNeighborhoodSearchTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution +=
                 removedComponents +
@@ -487,7 +487,7 @@ public sealed class LargeNeighborhoodSearchTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution =
                 -999;
@@ -503,7 +503,7 @@ public sealed class LargeNeighborhoodSearchTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution =
                 9;
@@ -517,7 +517,7 @@ public sealed class LargeNeighborhoodSearchTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             int removed =
                 destructionSize +
@@ -537,7 +537,7 @@ public sealed class LargeNeighborhoodSearchTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution +=
                 removedComponents -

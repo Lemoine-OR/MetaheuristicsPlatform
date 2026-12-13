@@ -17,12 +17,12 @@ public sealed class DelegateSolutionImprover<TSolution> :
         ArgumentNullException.ThrowIfNull(improve);
 
         if (typeof(TSolution).IsValueType)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Value-type solutions require RefSolutionMutationDelegate<TSolution> " +
                 "so improved values propagate back to the pipeline.",
                 nameof(improve));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _byValueImprove = improve;
     } // Complete DelegateSolutionImprover construction after its initialization steps.

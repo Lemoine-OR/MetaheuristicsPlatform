@@ -34,10 +34,10 @@ public sealed class ThresholdAcceptancePolicy :
     {
         if (!double.IsFinite(threshold) ||
             threshold < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(threshold));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Threshold =
             threshold;
@@ -47,7 +47,7 @@ public sealed class ThresholdAcceptancePolicy :
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

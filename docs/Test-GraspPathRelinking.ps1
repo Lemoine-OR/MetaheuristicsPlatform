@@ -9,24 +9,24 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "GRASP Path Relinking validation: missing '$Relative'."
-    }
+        throw "GRASP Path Relinking validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
     return [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains([string]$Relative, [string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if (-not $text.Contains($marker)) {
-            throw "GRASP Path Relinking validation: '$Relative' is missing '$marker'."
-        }
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "GRASP Path Relinking validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
-if ([version]([string]$version.version) -lt [version]"0.32.0") {
-    throw "GRASP Path Relinking validation: expected repository version 0.32.0 or later."
-}
+if ([version]([string]$version.version) -lt [version]"0.32.0") { # Check the repository version against the guard used by this validator.
+    throw "GRASP Path Relinking validation: expected repository version 0.32.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\AdvancedPathRelinkingProcedure.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -108,13 +108,13 @@ Require-Contains `
 
 $catalog = (Read-Utf8 "docs\path-relinking-strategy-catalog.json") | ConvertFrom-Json
 
-if (@($catalog.implemented).Count -ne 7) {
-    throw "GRASP Path Relinking validation: expected 7 implemented strategy entries."
-}
+if (@($catalog.implemented).Count -ne 7) { # Check the number of matching entries before using the result.
+    throw "GRASP Path Relinking validation: expected 7 implemented strategy entries." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if (@($catalog.reviewedDeferred).Count -ne 0) {
-    throw "GRASP Path Relinking validation: no Path Relinking strategy should remain deferred in v0.32.0."
-}
+if (@($catalog.reviewedDeferred).Count -ne 0) { # Check the number of matching entries before using the result.
+    throw "GRASP Path Relinking validation: no Path Relinking strategy should remain deferred in v0.32.0." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $evolutionary =
     @($catalog.implemented |
@@ -122,14 +122,14 @@ $evolutionary =
 
 if ($evolutionary.Count -ne 1 -or
     [string]$evolutionary[0].formulaMode -ne "math") {
-    throw "GRASP Path Relinking validation: pr.evolutionary must be an implemented mathematical component."
-}
+    throw "GRASP Path Relinking validation: pr.evolutionary must be an implemented mathematical component." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 foreach ($entry in @($catalog.implemented)) {
     if ([string]::IsNullOrWhiteSpace([string]$entry.formula) -or
         [string]$entry.formulaMode -ne "math") {
-        throw "GRASP Path Relinking validation: implemented entry '$($entry.id)' lacks a mathematical model."
-    }
+        throw "GRASP Path Relinking validation: implemented entry '$($entry.id)' lacks a mathematical model." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 Require-Contains `

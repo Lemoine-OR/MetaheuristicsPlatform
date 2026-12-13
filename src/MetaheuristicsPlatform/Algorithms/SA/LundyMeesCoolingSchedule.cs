@@ -20,10 +20,10 @@ public sealed class LundyMeesCoolingSchedule :
     { // Establish the initial state of LundyMeesCoolingSchedule.
         if (!double.IsFinite(beta) ||
             beta <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(beta));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Beta = beta;
     } // Complete LundyMeesCoolingSchedule construction after its initialization steps.
@@ -46,10 +46,10 @@ public sealed class LundyMeesCoolingSchedule :
 
         if (!double.IsFinite(temperature) ||
             temperature <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return
             temperature /

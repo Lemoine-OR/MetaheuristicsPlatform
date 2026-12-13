@@ -23,9 +23,9 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
         int? maxPoints = null) // Optional hard cap on stored points.
     { // Establish the initial state of ConvergenceTraceCallback.
         if (maxPoints.HasValue && maxPoints.Value <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maxPoints));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         Events = events;
         _maxPoints = maxPoints;

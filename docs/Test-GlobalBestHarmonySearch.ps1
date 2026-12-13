@@ -11,8 +11,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
-        throw "Global-best Harmony Search validation: missing '$Relative'."
-    }
+        throw "Global-best Harmony Search validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -23,9 +23,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version][string]$version.version -lt [version]"0.57.0") {
-    throw "Global-best Harmony Search validation requires repository version 0.57.0 or later."
-}
+if ([version][string]$version.version -lt [version]"0.57.0") { # Check the repository version against the guard used by this validator.
+    throw "Global-best Harmony Search validation requires repository version 0.57.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $requiredFiles =
     @(
@@ -38,9 +38,9 @@ $requiredFiles =
     )
 
 foreach ($relative in $requiredFiles) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) {
-        throw "Global-best Harmony Search validation: required file missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) { # Check that the required path exists before accessing it.
+        throw "Global-best Harmony Search validation: required file missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $optimizer =
@@ -73,16 +73,16 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $optimizer.Contains($marker) -and
         -not $parameters.Contains($marker)) {
 
-        throw "Global-best Harmony Search validation: implementation marker '$marker' is missing."
-    }
+        throw "Global-best Harmony Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ($parameters.Contains("Bandwidth") -or
     $optimizer.Contains("PitchAdjustmentBandwidth") -or
     $state.Contains("Bandwidth")) {
 
-    throw "Global-best Harmony Search validation: GHS must not reintroduce a bandwidth parameter/state."
-}
+    throw "Global-best Harmony Search validation: GHS must not reintroduce a bandwidth parameter/state." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($testMarker in @(
     "DynamicParScheduleMatchesPublishedEquation",
@@ -93,9 +93,9 @@ foreach ($testMarker in @(
     "SameSeedProducesSameResult",
     "FactoryCreatesThreeDistinctHarmonySearchIdentities"
 )) {
-    if (-not $tests.Contains($testMarker)) {
-        throw "Global-best Harmony Search validation: focused test '$testMarker' is missing."
-    }
+    if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Global-best Harmony Search validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -112,43 +112,43 @@ foreach ($identity in @(
     $matches =
         @(
             $catalog.algorithms |
-            Where-Object {
+            Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq $identity
-            }
+            } # Finish matching the requested catalog identity.
         )
 
-    if ($matches.Count -ne 1) {
-        throw "Global-best Harmony Search validation: identity '$identity' must occur exactly once."
-    }
+    if ($matches.Count -ne 1) { # Check the number of matching entries before using the result.
+        throw "Global-best Harmony Search validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 $ghs =
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "global-best-harmony-search-omran-mahdavi-2008"
-        }
+        } # Finish matching the requested catalog identity.
     )[0]
 
-if ([string]$ghs.doi -ne "10.1016/j.amc.2007.09.004") {
-    throw "Global-best Harmony Search validation: primary DOI mismatch."
-}
+if ([string]$ghs.doi -ne "10.1016/j.amc.2007.09.004") { # Check the stated validation precondition.
+    throw "Global-best Harmony Search validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ([string]$ghs.category -ne "other-metaheuristics") {
-    throw "Global-best Harmony Search validation: documentary family mismatch."
-}
+if ([string]$ghs.category -ne "other-metaheuristics") { # Check the stated validation precondition.
+    throw "Global-best Harmony Search validation: documentary family mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (-not ([string]$ghs.update).Contains("\begin{aligned}")) {
-    throw "Global-best Harmony Search validation: aligned mathematical update block is missing."
-}
+if (-not ([string]$ghs.update).Contains("\begin{aligned}")) { # Check that this source or generated artifact contains the required marker.
+    throw "Global-best Harmony Search validation: aligned mathematical update block is missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 if ($page.Contains('\\f') -or
     $page.Contains('\\begin') -or
     $page.Contains('\\end')) {
 
-    throw "Global-best Harmony Search validation: doubled Doxygen/TeX command escaping detected."
-}
+    throw "Global-best Harmony Search validation: doubled Doxygen/TeX command escaping detected." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "## General description", # Require an overview of the algorithm.
@@ -172,8 +172,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "platform boundary repair"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "Global-best Harmony Search validation: page marker '$marker' is missing."
-    }
+        throw "Global-best Harmony Search validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host `

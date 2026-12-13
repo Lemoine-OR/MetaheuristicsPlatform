@@ -27,9 +27,9 @@ function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer s
 $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\advanced-genetic-algorithm-catalog.json"
 
-if(-not (Test-Path -LiteralPath $catalogPath)) {
-    throw "Advanced Genetic Algorithm documentation: catalog is missing."
-}
+if(-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path exists before accessing it.
+    throw "Advanced Genetic Algorithm documentation: catalog is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -37,8 +37,8 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
         [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$componentDirectory =
-    Join-Path $Site "components"
+$componentDirectory = # Resolve the destination for generated component documentation.
+    Join-Path $Site "components" # Place component pages under the generated site root.
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
 
@@ -47,7 +47,7 @@ Copy-Item `
     -Destination (Join-Path $Site "advanced-genetic-algorithm-catalog.json") `
     -Force
 
-$cards =
+$cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
 foreach($entry in @($catalog.entries)) {
@@ -133,12 +133,12 @@ $componentPage =
 
 Write-Utf8 $componentPage $page
 
-$homePath =
-    Join-Path $Site "index.html"
+$homePath = # Locate the generated home page before inspecting or updating its links.
+    Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
-if(-not (Test-Path -LiteralPath $homePath)) {
-    throw "Advanced Genetic Algorithm documentation: generated home page is missing."
-}
+if(-not (Test-Path -LiteralPath $homePath)) { # Check that the required path exists before accessing it.
+    throw "Advanced Genetic Algorithm documentation: generated home page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -161,16 +161,16 @@ if($homeContent.Contains(
     # Idempotent.
 }
 elseif($homeContent.Contains($componentsMarker)) {
-    $gridStart =
+    $gridStart = # Locate the component grid within the target page.
         $homeContent.IndexOf(
             '<div class="grid">',
             $homeContent.IndexOf($componentsMarker))
 
-    if($gridStart -lt 0) {
-        throw "Advanced Genetic Algorithm documentation: scientific-components grid is missing."
-    }
+    if($gridStart -lt 0) { # Check the stated validation precondition.
+        throw "Advanced Genetic Algorithm documentation: scientific-components grid is missing." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
-    $insertAt =
+    $insertAt = # Compute the insertion point relative to the matched page structure.
         $gridStart + '<div class="grid">'.Length
 
     $homeContent = # Hold the home page text while updating its navigation.
@@ -187,11 +187,11 @@ Write-Utf8 $homePath $homeContent
 $algorithmPath =
     Join-Path $Site "algorithms\genetic-algorithm-generational.html"
 
-if(-not (Test-Path -LiteralPath $algorithmPath)) {
-    throw "Advanced Genetic Algorithm documentation: generated GA page is missing."
-}
+if(-not (Test-Path -LiteralPath $algorithmPath)) { # Check that the required path exists before accessing it.
+    throw "Advanced Genetic Algorithm documentation: generated GA page is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
-$algorithmHtml =
+$algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $algorithmPath,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -205,9 +205,9 @@ if(-not $algorithmHtml.Contains(
     $headingIndex =
         $algorithmHtml.IndexOf($headingMarker)
 
-    if($headingIndex -lt 0) {
-        throw "Advanced Genetic Algorithm documentation: mathematical-details heading missing."
-    }
+    if($headingIndex -lt 0) { # Check the stated validation precondition.
+        throw "Advanced Genetic Algorithm documentation: mathematical-details heading missing." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $sectionMarker =
         '<div class="section">'
@@ -217,16 +217,16 @@ if(-not $algorithmHtml.Contains(
             $sectionMarker,
             $headingIndex)
 
-    if($sectionIndex -lt 0) {
-        throw "Advanced Genetic Algorithm documentation: mathematical-details section missing."
-    }
+    if($sectionIndex -lt 0) { # Check the stated validation precondition.
+        throw "Advanced Genetic Algorithm documentation: mathematical-details section missing." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $linkBlock =
         '<div class="section"><h2>Advanced Genetic Algorithm operator catalog</h2>' +
         '<p><a href="../components/advanced-genetic-algorithm-operators.html">' +
         '<strong>Open the Advanced Genetic Algorithm operator catalog</strong></a></p></div>'
 
-    $algorithmHtml =
+    $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
         $algorithmHtml.Insert(
             $sectionIndex,
             $linkBlock + "`n")

@@ -134,7 +134,7 @@ public sealed class LateAcceptanceHillClimbingTests
 
     private sealed class MinProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MinProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => solution;
     } // End the fixture scope for MinProblem.
 

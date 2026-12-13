@@ -41,15 +41,15 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "demon-based-acceptance-talbi-2009",
         Name = "Demon-Based Acceptance",
         Acronym = "DA",
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces =
-            SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
+        SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+            SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = [ DemonAcceptanceReferences.Creutz1983, DemonAcceptanceReferences.Talbi2009 ]
@@ -109,7 +109,7 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
 
         DemonAcceptanceState state = CreateState(
             current,
-            context.State.BestFitness,
+            context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
             policy,
             in statistics,
             failures);
@@ -129,7 +129,7 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
                 failures++;
                 state = CreateState(
                     current,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     policy,
                     in statistics,
                     failures);
@@ -156,11 +156,11 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
             TrajectoryStepResult step = executor.Execute(
                 ref solution,
                 current,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 in move,
                 transition,
-                problem.Sense,
-                context.Random,
+                problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
+                context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
@@ -175,7 +175,7 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
 
             state = CreateState(
                 current,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 policy,
                 in statistics,
                 failures);

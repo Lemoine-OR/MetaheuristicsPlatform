@@ -8,9 +8,9 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this script.
-    if (-not (Test-Path -LiteralPath $Path)) {
-        throw "Advanced ACO documentation: missing '$Path'."
-    }
+    if (-not (Test-Path -LiteralPath $Path)) { # Check that the required path exists before accessing it.
+        throw "Advanced ACO documentation: missing '$Path'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $Path,
@@ -41,7 +41,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 $catalogPath) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$cards =
+$cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
 foreach ($entry in @($catalog.entries)) {
@@ -104,8 +104,8 @@ window.MathJax = { tex: { inlineMath: [["\\(","\\)"]], displayMath: [["\\[","\\]
 </body>
 </html>'
 
-$componentDirectory =
-    Join-Path $Site "components"
+$componentDirectory = # Resolve the destination for generated component documentation.
+    Join-Path $Site "components" # Place component pages under the generated site root.
 
 Write-Utf8 `
     (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") `
@@ -115,8 +115,8 @@ Write-Utf8 `
     (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") `
     (Read-Utf8 $catalogPath)
 
-$homePath =
-    Join-Path $Site "index.html"
+$homePath = # Locate the generated home page before inspecting or updating its links.
+    Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
 $homeHtml =
     Read-Utf8 $homePath
@@ -130,20 +130,20 @@ if (-not $homeHtml.Contains(
     $markerIndex =
         $homeHtml.IndexOf($marker)
 
-    if ($markerIndex -lt 0) {
-        throw "Advanced ACO documentation: Scientific components marker is missing."
-    }
+    if ($markerIndex -lt 0) { # Check the stated validation precondition.
+        throw "Advanced ACO documentation: Scientific components marker is missing." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
-    $gridStart =
+    $gridStart = # Locate the component grid within the target page.
         $homeHtml.IndexOf(
             '<div class="grid">',
             $markerIndex)
 
-    if ($gridStart -lt 0) {
-        throw "Advanced ACO documentation: Scientific components grid is missing."
-    }
+    if ($gridStart -lt 0) { # Check the stated validation precondition.
+        throw "Advanced ACO documentation: Scientific components grid is missing." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
-    $insertAt =
+    $insertAt = # Compute the insertion point relative to the matched page structure.
         $gridStart +
         '<div class="grid">'.Length
 
@@ -166,7 +166,7 @@ foreach ($algorithmId in @(
     $algorithmPath =
         Join-Path $Site ("algorithms\" + $algorithmId + ".html")
 
-    $algorithmHtml =
+    $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
         Read-Utf8 $algorithmPath
 
     if (-not $algorithmHtml.Contains(
@@ -175,14 +175,14 @@ foreach ($algorithmId in @(
         $mainEnd =
             $algorithmHtml.LastIndexOf('</main>')
 
-        if ($mainEnd -lt 0) {
-            throw "Advanced ACO documentation: algorithm portal main element is missing."
-        }
+        if ($mainEnd -lt 0) { # Check the stated validation precondition.
+            throw "Advanced ACO documentation: algorithm portal main element is missing." # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
 
         $componentLink =
             '<div class="section"><h2>Advanced ACO scientific components</h2><p><a href="../components/advanced-ant-colony-optimization.html"><strong>Open the Advanced Ant Colony Optimization catalog</strong></a></p></div>'
 
-        $algorithmHtml =
+        $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
             $algorithmHtml.Insert(
                 $mainEnd,
                 $componentLink)

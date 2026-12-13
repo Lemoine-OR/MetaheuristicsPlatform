@@ -15,7 +15,7 @@ public sealed class HypeOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Hype,
             Name = "Hypervolume Estimation Algorithm",
             Acronym = "HypE",
@@ -43,12 +43,12 @@ public sealed class HypeOptimizer :
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom(
                 options,
                 out ulong seed);
 
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
         List<MoCandidate> population =
             MultiobjectiveToolkit.Initialize(
@@ -131,7 +131,7 @@ public sealed class HypeOptimizer :
                     parameters.PopulationSize,
                     parameters.HypervolumeSamples,
                     problem.ObjectiveSenses,
-                    random);
+                    random); // Continue sampling from the stream supplied by the caller.
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
@@ -148,7 +148,7 @@ public sealed class HypeOptimizer :
         int size,
         int samples,
         IReadOnlyList<OptimizationSense> senses,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         List<MoCandidate> working =
             union
@@ -193,7 +193,7 @@ public sealed class HypeOptimizer :
         IReadOnlyList<MoCandidate> candidates,
         int samples,
         IReadOnlyList<OptimizationSense> senses,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         if (candidates.Count == 0)
             return;
@@ -203,13 +203,13 @@ public sealed class HypeOptimizer :
             Enumerable.Repeat(
                 double.PositiveInfinity,
                 objectives)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         double[] upper =
             Enumerable.Repeat(
                 double.NegativeInfinity,
                 objectives)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         double[][] points =
             new double[candidates.Count][];

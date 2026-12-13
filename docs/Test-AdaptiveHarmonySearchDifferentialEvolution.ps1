@@ -25,9 +25,9 @@ foreach($marker in @( # Check each required content marker against the generated
     "LearningPeriod",
     "0.99"
 )){
-    if(-not $science.Contains([string]$marker)){
-        throw "aHSDE validation: scientific marker '$marker' is missing."
-    }
+    if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "aHSDE validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "AdaptiveSampleIsClampedToPublishedRange",
@@ -35,16 +35,16 @@ foreach($marker in @( # Check each required content marker against the generated
     "MaximizationIsRejected",
     "FactoryCreatesScientificIdentity"
 )){
-    if(-not $tests.Contains([string]$marker)){
-        throw "aHSDE validation: focused test '$marker' is missing."
-    }
+    if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "aHSDE validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){
-    if(-not $page.Contains($marker)){
-        throw "aHSDE validation: page marker '$marker' is missing."
-    }
+    if(-not $page.Contains($marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "aHSDE validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 Write-Host "aHSDE scientific validation passed." -ForegroundColor Green

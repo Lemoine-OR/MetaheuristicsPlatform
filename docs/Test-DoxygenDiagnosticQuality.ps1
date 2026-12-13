@@ -10,8 +10,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Doxygen quality validation: missing '$Relative'."
-    }
+        throw "Doxygen quality validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -24,9 +24,9 @@ $version = # Read the repository version associated with the documentation.
 
 $versionText = [version]([string]$version.version)
 
-if ($versionText -lt [version]"0.27.1") {
-    throw "Doxygen quality validation: expected repository version 0.27.1 or later."
-}
+if ($versionText -lt [version]"0.27.1") { # Check the repository version against the guard used by this validator.
+    throw "Doxygen quality validation: expected repository version 0.27.1 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $doxyfile = Read-Utf8 "docs\Doxyfile"
 
@@ -50,9 +50,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'DOT_GRAPH_MAX_NODES',
     'MAX_DOT_GRAPH_DEPTH'
 )) {
-    if (-not $doxyfile.Contains($marker)) {
-        throw "Doxygen quality validation: Doxyfile is missing '$marker'."
-    }
+    if (-not $doxyfile.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Doxygen quality validation: Doxyfile is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($graphPolicyMarker in @(
@@ -68,15 +68,15 @@ foreach ($graphPolicyMarker in @(
     'DOT_GRAPH_MAX_NODES    = 40',
     'MAX_DOT_GRAPH_DEPTH    = 2'
 )) {
-    if (-not $doxyfile.Contains($graphPolicyMarker)) {
-        throw "Doxygen quality validation: scalable graph policy is missing '$graphPolicyMarker'."
-    }
+    if (-not $doxyfile.Contains($graphPolicyMarker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Doxygen quality validation: scalable graph policy is missing '$graphPolicyMarker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
-if (-not $doxyfile.Contains('NUM_PROC_THREADS       = 0')) {
+if (-not $doxyfile.Contains('NUM_PROC_THREADS       = 0')) { # Check that this source or generated artifact contains the required marker.
 
-    throw "Doxygen quality validation: parallel input processing policy is missing 'NUM_PROC_THREADS       = 0'."
+    throw "Doxygen quality validation: parallel input processing policy is missing 'NUM_PROC_THREADS       = 0'." # Report the missing marker so the affected input can be identified.
 
-}
+} # Continue only after the expected content has been found.
 
 
 
@@ -91,9 +91,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'init\s*;',
     'GuidedDescentResult'
 )) {
-    if (-not $filter.Contains($marker)) {
-        throw "Doxygen quality validation: C# compatibility filter is missing '$marker'."
-    }
+    if (-not $filter.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Doxygen quality validation: C# compatibility filter is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $build =
@@ -104,9 +104,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'Doxygen emitted diagnostics',
     '(?i)(^|:\s)(warning|error):'
 )) {
-    if (-not $build.Contains($marker)) {
-        throw "Doxygen quality validation: documentation build is missing '$marker'."
-    }
+    if (-not $build.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Doxygen quality validation: documentation build is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $markdownFiles =
@@ -142,16 +142,16 @@ foreach ($file in $markdownFiles) {
 
     if ($bareDisplayOpen.IsMatch($text) -or
         $bareDisplayClose.IsMatch($text)) {
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Doxygen quality validation: legacy display-math delimiter remains in '{0}'." -f
             $file.FullName)
-    }
+    } # Continue only if this validation guard passes.
 
-    if ($legacyInline.IsMatch($text)) {
-        throw (
+    if ($legacyInline.IsMatch($text)) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Doxygen quality validation: legacy inline-math delimiter remains in '{0}'." -f
             $file.FullName)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 Write-Host `

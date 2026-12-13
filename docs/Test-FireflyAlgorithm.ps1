@@ -11,8 +11,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Firefly validation: missing '$Relative'."
-    }
+        throw "Firefly validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -23,9 +23,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version]([string]$version.version) -lt [version]"0.51.0") {
-    throw "Firefly validation: expected repository version 0.51.0 or later."
-}
+if ([version]([string]$version.version) -lt [version]"0.51.0") { # Check the repository version against the guard used by this validator.
+    throw "Firefly validation: expected repository version 0.51.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
     "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyOptimizer.cs",
@@ -36,9 +36,9 @@ foreach ($relative in @(
     "benchmarks\MetaheuristicsPlatform.Benchmarks\FireflyAlgorithmBenchmarks.cs",
     "docs\pages\algorithms\firefly-algorithm-yang-2009.md"
 )) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) {
-        throw "Firefly validation: missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
+        throw "Firefly validation: missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $source =
@@ -54,9 +54,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "partial pairwise sweep",
     "MaximumFireflyIterations"
 )) {
-    if (-not $source.Contains($marker)) {
-        throw "Firefly validation: implementation marker '$marker' is missing."
-    }
+    if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Firefly validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $references =
@@ -66,9 +66,9 @@ foreach ($doi in @(
     "10.1007/978-3-642-04944-6_14",
     "10.1504/IJBIC.2010.032124"
 )) {
-    if (-not $references.Contains($doi)) {
-        throw "Firefly validation: DOI '$doi' is missing."
-    }
+    if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
+        throw "Firefly validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $tests =
@@ -82,9 +82,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "SameSeedProducesSameResult",
     "FactoryCreatesFireflyAlgorithm"
 )) {
-    if (-not $tests.Contains($marker)) {
-        throw "Firefly validation: focused test '$marker' is missing."
-    }
+    if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Firefly validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -94,34 +94,34 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entry = # Select the catalog entry associated with this documentation target.
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "firefly-algorithm-yang-2009"
-        }
+        } # Finish matching the requested catalog identity.
     )
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
-    throw "Firefly validation: catalog identity is missing or duplicated."
-}
+    throw "Firefly validation: catalog identity is missing or duplicated." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ([string]$entry[0].doi -ne "10.1007/978-3-642-04944-6_14") {
-    throw "Firefly validation: primary DOI mismatch."
-}
+if ([string]$entry[0].doi -ne "10.1007/978-3-642-04944-6_14") { # Check the stated validation precondition.
+    throw "Firefly validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) {
-    throw "Firefly validation: update mathematics must use aligned display layout."
-}
+if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) { # Check that this source or generated artifact contains the required marker.
+    throw "Firefly validation: update mathematics must use aligned display layout." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\firefly-algorithm-yang-2009.md"
 
-if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) {
-    throw "Firefly validation: page contains legacy inline Doxygen math."
-}
+if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
+    throw "Firefly validation: page contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) {
-    throw "Firefly validation: page contains legacy display Doxygen math."
-}
+if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stated validation precondition.
+    throw "Firefly validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host `
     "Firefly validation passed: distance-decaying attraction + canonical randomization + exact partial-sweep accounting." `

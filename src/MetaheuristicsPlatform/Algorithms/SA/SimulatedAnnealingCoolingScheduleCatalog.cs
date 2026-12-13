@@ -11,7 +11,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
         SimulatedAnnealingCoolingScheduleDescriptor> Entries =
         Array.AsReadOnly(
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new SimulatedAnnealingCoolingScheduleDescriptor(
                     SimulatedAnnealingCoolingScheduleIds.Geometric,
                     "Geometric cooling",
@@ -164,11 +164,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
         string id) // Stable identifier to look up.
     {
         if (string.IsNullOrWhiteSpace(id))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "A cooling-schedule ID is required.",
                 nameof(id));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         foreach (SimulatedAnnealingCoolingScheduleDescriptor entry in
                  Entries)

@@ -7,9 +7,9 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 if ([string]::IsNullOrWhiteSpace($Root)) {
-    if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-        throw "Repository root is required."
-    }
+    if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { # Check the stated validation precondition.
+        throw "Repository root is required." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $Root =
         Split-Path `
@@ -36,9 +36,9 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
             Sort-Object FullName
         )
 
-    if (@($testScripts).Length -eq 0) {
-        throw "README compatibility extraction: no docs/Test-*.ps1 scripts were found."
-    }
+    if (@($testScripts).Length -eq 0) { # Check the stated validation precondition.
+        throw "README compatibility extraction: no docs/Test-*.ps1 scripts were found." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $requirements = @()
 
@@ -52,11 +52,11 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                 [ref]$tokens,
                 [ref]$parseErrors)
 
-        if (@($parseErrors).Length -ne 0) {
-            throw (
+        if (@($parseErrors).Length -ne 0) { # Check the stated validation precondition.
+            throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "README compatibility extraction: validator '{0}' does not parse." -f
                 [string]$testScript.Name)
-        }
+        } # Continue only if this validation guard passes.
 
         # Primary contract form used by historical validators:
         #
@@ -251,17 +251,17 @@ $families =
         $catalog.families
     )
 
-if (@($algorithms).Length -ne 155) {
-    throw (
+if (@($algorithms).Length -ne 155) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected exactly 155 algorithms; found {0}." -f
         @($algorithms).Length)
-}
+} # Continue only if this validation guard passes.
 
-if (@($families).Length -ne 8) {
-    throw (
+if (@($families).Length -ne 8) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected exactly 8 families; found {0}." -f
         @($families).Length)
-}
+} # Continue only if this validation guard passes.
 
 $readme =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -289,10 +289,10 @@ foreach ($forbidden in @(
             $forbidden,
             [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: non-uniform table layout token is forbidden: {0}" -f
             $forbidden)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $requiredSections =
@@ -317,10 +317,10 @@ foreach ($section in $requiredSections) {
             $section,
             [System.StringComparison]::Ordinal) -lt 0) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: missing section '{0}'." -f
             $section)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $requiredDynamicQualityMarkers =
@@ -354,10 +354,10 @@ foreach ($dynamicQualityMarker in $requiredDynamicQualityMarkers) {
             $dynamicQualityMarker,
             [System.StringComparison]::Ordinal) -lt 0) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: historical README-quality marker missing: '{0}'." -f
             $dynamicQualityMarker)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $requiredScientificTerms =
@@ -408,10 +408,10 @@ foreach ($term in $requiredScientificTerms) {
             $term,
             [System.StringComparison]::OrdinalIgnoreCase) -lt 0) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: missing scientific/discoverability term '{0}'." -f
             $term)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $beginMarker =
@@ -434,8 +434,8 @@ if ($beginIndex -lt 0 -or
     $endIndex -lt 0 -or
     $endIndex -le $beginIndex) {
 
-    throw "Professional README parity: algorithm-catalog markers are missing or out of order."
-}
+    throw "Professional README parity: algorithm-catalog markers are missing or out of order." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ($normalized.IndexOf(
         $beginMarker,
@@ -446,8 +446,8 @@ if ($normalized.IndexOf(
         $endIndex + $endMarker.Length,
         [System.StringComparison]::Ordinal) -ge 0) {
 
-    throw "Professional README parity: algorithm-catalog markers are not unique."
-}
+    throw "Professional README parity: algorithm-catalog markers are not unique." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $catalogRegion =
     $normalized.Substring(
@@ -465,11 +465,11 @@ $cardMatches =
 if (@($cardMatches).Length -ne
     @($algorithms).Length) {
 
-    throw (
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected {0} catalog cards, found {1}." -f
         @($algorithms).Length,
         @($cardMatches).Length)
-}
+} # Continue only if this validation guard passes.
 
 foreach ($algorithm in $algorithms) {
     $token =
@@ -485,12 +485,12 @@ foreach ($algorithm in $algorithms) {
                     $token))
         )
 
-    if (@($matches).Length -ne 1) {
-        throw (
+    if (@($matches).Length -ne 1) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: stable ID '{0}' must appear exactly once as a catalog card; found {1}." -f
             [string]$algorithm.id,
             @($matches).Length)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $expectedRows =
@@ -520,10 +520,10 @@ foreach ($family in $families) {
             $heading,
             [System.StringComparison]::Ordinal) -lt 0) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: family heading missing or count drifted: '{0}'." -f
             $heading)
-    }
+    } # Continue only if this validation guard passes.
 
     $rows =
         [int](
@@ -545,11 +545,11 @@ $rowMatches =
 if (@($rowMatches).Length -ne
     $expectedRows) {
 
-    throw (
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected {0} two-column catalog rows, found {1}." -f
         $expectedRows,
         @($rowMatches).Length)
-}
+} # Continue only if this validation guard passes.
 
 $catalogCellMatches =
     @(
@@ -561,11 +561,11 @@ $catalogCellMatches =
 if (@($catalogCellMatches).Length -ne
     (2 * $expectedRows)) {
 
-    throw (
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected {0} 50%-width catalog cells, found {1}." -f
         (2 * $expectedRows),
         @($catalogCellMatches).Length)
-}
+} # Continue only if this validation guard passes.
 
 $taxonomyStart =
     $normalized.IndexOf(
@@ -580,8 +580,8 @@ $taxonomyEnd =
 if ($taxonomyStart -lt 0 -or
     $taxonomyEnd -le $taxonomyStart) {
 
-    throw "Professional README parity: taxonomy region cannot be resolved."
-}
+    throw "Professional README parity: taxonomy region cannot be resolved." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $taxonomyRegion =
     $normalized.Substring(
@@ -597,10 +597,10 @@ foreach ($family in $families) {
             $familyName,
             [System.StringComparison]::Ordinal) -lt 0) {
 
-        throw (
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: taxonomy does not expose family '{0}'." -f
             $familyName)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $requiredComponentUrls =
@@ -623,9 +623,9 @@ $requiredComponentUrls =
         "https://lemoine-or.github.io/MetaheuristicsPlatform/components/advanced-adaptive-large-neighborhood-search-components.html"
     )
 
-if (@($requiredComponentUrls).Length -ne 16) {
-    throw "Professional README parity: internal component URL contract must contain exactly 16 entries."
-}
+if (@($requiredComponentUrls).Length -ne 16) { # Check the stated validation precondition.
+    throw "Professional README parity: internal component URL contract must contain exactly 16 entries." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $componentBegin =
     $normalized.IndexOf(
@@ -640,8 +640,8 @@ $componentEnd =
 if ($componentBegin -lt 0 -or
     $componentEnd -le $componentBegin) {
 
-    throw "Professional README parity: scientific component-catalog markers are missing or out of order."
-}
+    throw "Professional README parity: scientific component-catalog markers are missing or out of order." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $componentRegion =
     $normalized.Substring(
@@ -657,11 +657,11 @@ $componentCells =
             '<td width="50%" valign="top" data-component-url="')
     )
 
-if (@($componentCells).Length -ne 16) {
-    throw (
+if (@($componentCells).Length -ne 16) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected 16 uniform scientific-component cells; found {0}." -f
         @($componentCells).Length)
-}
+} # Continue only if this validation guard passes.
 
 $componentRows =
     @(
@@ -670,11 +670,11 @@ $componentRows =
             '(?m)^<tr>$')
     )
 
-if (@($componentRows).Length -ne 8) {
-    throw (
+if (@($componentRows).Length -ne 8) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected 8 two-column scientific-component rows; found {0}." -f
         @($componentRows).Length)
-}
+} # Continue only if this validation guard passes.
 
 foreach ($componentUrl in $requiredComponentUrls) {
     $urlMatches =
@@ -685,12 +685,12 @@ foreach ($componentUrl in $requiredComponentUrls) {
                     $componentUrl))
         )
 
-    if (@($urlMatches).Length -ne 2) {
-        throw (
+    if (@($urlMatches).Length -ne 2) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: component URL '{0}' must appear exactly twice in its component card (data attribute + href); found {1}." -f
             $componentUrl,
             @($urlMatches).Length)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $historicalReadmeRequirements =
@@ -699,9 +699,9 @@ $historicalReadmeRequirements =
             -RepositoryRoot $Root
     )
 
-if (@($historicalReadmeRequirements).Length -eq 0) {
-    throw "Professional README parity: no historical README requirements were extracted by AST."
-}
+if (@($historicalReadmeRequirements).Length -eq 0) { # Check the stated validation precondition.
+    throw "Professional README parity: no historical README requirements were extracted by AST." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $knownThresholdRequirements =
     @(
@@ -721,11 +721,11 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
             }
         )
 
-    if (@($knownThresholdMatches).Length -ne 1) {
-        throw (
+    if (@($knownThresholdMatches).Length -ne 1) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: CommandAst extractor did not recover the known Threshold Accepting README contract '{0}'." -f
             $knownThresholdRequirement)
-    }
+    } # Continue only if this validation guard passes.
 }
 
 $missingHistoricalRequirements = @()
@@ -740,19 +740,19 @@ foreach ($requirement in $historicalReadmeRequirements) {
     }
 }
 
-if (@($missingHistoricalRequirements).Length -ne 0) {
-    throw (
+if (@($missingHistoricalRequirements).Length -ne 0) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: {0} historical README validator requirement(s) are missing: {1}" -f
         @($missingHistoricalRequirements).Length,
         (@($missingHistoricalRequirements) -join " | "))
-}
+} # Continue only if this validation guard passes.
 
 if ($normalized.IndexOf(
         "## v1.0 stability contract",
         [System.StringComparison]::Ordinal) -lt 0) {
 
-    throw "Professional README parity: direct v1 freeze README stability contract is missing."
-}
+    throw "Professional README parity: direct v1 freeze README stability contract is missing." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host (
     "HISTORICAL README CONTRACT GREEN: {0} unique README requirement token(s) extracted from CommandAst/HashtableAst in docs/Test-*.ps1; all are preserved, including both Threshold Accepting sentinels and 16 scientific component catalogs." -f
@@ -806,11 +806,11 @@ foreach ($historicalValidator in $historicalValidatorCandidates) {
             [ref]$validatorTokens,
             [ref]$validatorParseErrors)
 
-    if (@($validatorParseErrors).Length -ne 0) {
-        throw (
+    if (@($validatorParseErrors).Length -ne 0) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README historical-validator preflight: '{0}' does not parse." -f
             [string]$historicalValidator.Name)
-    }
+    } # Continue only if this validation guard passes.
 
     $readmeLiteralNodes =
         @(
@@ -864,20 +864,20 @@ foreach ($historicalValidator in $historicalValidatorCandidates) {
             }
         )
 
-    if (@($rootParameters).Length -ne 1) {
-        throw (
+    if (@($rootParameters).Length -ne 1) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README historical-validator preflight: README-owning validator '{0}' must expose exactly one Root parameter; found parameters: {1}" -f
             [string]$historicalValidator.Name,
             (@($parameterNames) -join " | "))
-    }
+    } # Continue only if this validation guard passes.
 
     $historicalReadmeValidators +=
         $historicalValidator
 }
 
-if (@($historicalReadmeValidators).Length -eq 0) {
-    throw "Professional README historical-validator preflight: no README-owning historical validators were discovered."
-}
+if (@($historicalReadmeValidators).Length -eq 0) { # Check the stated validation precondition.
+    throw "Professional README historical-validator preflight: no README-owning historical validators were discovered." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($historicalValidator in $historicalReadmeValidators) {
     & $historicalValidator.FullName `

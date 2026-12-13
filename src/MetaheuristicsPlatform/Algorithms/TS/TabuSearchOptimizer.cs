@@ -76,7 +76,7 @@ public sealed class TabuSearchOptimizer<
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = "tabu-search-glover",
             Name = "Tabu Search",
             Acronym = "TS",
@@ -86,19 +86,19 @@ public sealed class TabuSearchOptimizer<
                          MetaheuristicMechanism.Trajectory |
                          MetaheuristicMechanism.MemoryBased,
             SearchSpaces = SearchSpaceKind.Continuous |
-                           SearchSpaceKind.Binary |
-                           SearchSpaceKind.Integer |
-                           SearchSpaceKind.Permutation |
-                           SearchSpaceKind.Combinatorial |
+                           SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                           SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                           SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+                           SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                            SearchSpaceKind.Mixed,
             IsStochastic = false,
             References = new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 TabuSearchReferences.Glover1986,
                 TabuSearchReferences.Glover1989,
                 TabuSearchReferences.Glover1990,
                 TabuSearchReferences.GloverLaguna1997
-            }
+            } // Keep the array entries together as one ordered input.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -182,7 +182,7 @@ public sealed class TabuSearchOptimizer<
 
         TabuSearchState state = CreateState(
             currentObjective,
-            context.State.BestFitness,
+            context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
             movesExamined,
             applicableMoves,
             candidateEvaluations,
@@ -199,9 +199,9 @@ public sealed class TabuSearchOptimizer<
 
         StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         while (true)
         { // Perform one pass while the loop condition still permits progress.
@@ -251,7 +251,7 @@ public sealed class TabuSearchOptimizer<
 
                     if (!aspirationCriterion.IsAspirational(
                             in preEvaluationAspirationContext,
-                            problem.Sense))
+                            problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     {
                         tabuRejections++;
                         continue;
@@ -283,7 +283,7 @@ public sealed class TabuSearchOptimizer<
 
                 state = CreateState(
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     movesExamined,
                     applicableMoves,
                     candidateEvaluations,
@@ -300,9 +300,9 @@ public sealed class TabuSearchOptimizer<
 
                 stop = context.EvaluateStopping(state);
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 if (isTabu && !aspirationGrantedBeforeEvaluation)
                 {
@@ -315,7 +315,7 @@ public sealed class TabuSearchOptimizer<
 
                     if (!aspirationCriterion.IsAspirational(
                             in aspirationContext,
-                            problem.Sense))
+                            problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     {
                         tabuRejections++;
                         continue;
@@ -342,7 +342,7 @@ public sealed class TabuSearchOptimizer<
             {
                 state = CreateState(
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     movesExamined,
                     applicableMoves,
                     candidateEvaluations,
@@ -369,10 +369,10 @@ public sealed class TabuSearchOptimizer<
             }
 
             if (admissibleThisIteration <= 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A selected Tabu Search move requires at least one admissible candidate.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             double previousObjective = currentObjective;
 
@@ -413,10 +413,10 @@ public sealed class TabuSearchOptimizer<
 
             int tenure = tenurePolicy.GetTenure(in tenureContext, context.Random);
             if (tenure <= 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The Tabu Search tenure policy returned a non-positive tenure.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             lastTabuTenure = tenure;
             long tabuUntilIteration = checked(iteration + tenure);
@@ -424,7 +424,7 @@ public sealed class TabuSearchOptimizer<
 
             state = CreateState(
                 currentObjective,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 movesExamined,
                 applicableMoves,
                 candidateEvaluations,
@@ -443,9 +443,9 @@ public sealed class TabuSearchOptimizer<
 
             stop = context.EvaluateStopping(state);
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 

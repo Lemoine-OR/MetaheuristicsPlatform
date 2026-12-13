@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Evaluation.Instrumentation;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Evaluation.Caching;
 
@@ -68,11 +68,11 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         if (inner.FeedbackMode ==
                 ImprovementFeedbackMode.Lamarckian &&
             candidateCloner is null)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Lamarckian caching requires an independent candidate snapshot cloner.",
                 nameof(candidateCloner));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Complete CachedEvaluationPipeline construction after its initialization steps.
 
     /// <summary>Gets the feedback policy of the underlying evaluation pipeline.</summary>
@@ -156,7 +156,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     private EvaluationCacheEntry<TCandidate, TSolution>
         EvaluateAndSnapshot(
             TCandidate inputCandidate,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         TCandidate workingCandidate =
             FeedbackMode ==

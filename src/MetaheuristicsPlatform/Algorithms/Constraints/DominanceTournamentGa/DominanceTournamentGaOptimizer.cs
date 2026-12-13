@@ -12,7 +12,7 @@ public sealed class DominanceTournamentGaOptimizer : IConstrainedOptimizer<Domin
 { // Keep the implementation and owned state for DominanceTournamentGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.DominanceTournamentGa, Name = "Dominance-Based Tournament Genetic Algorithm", Acronym = "DBT-GA",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,
         Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true,

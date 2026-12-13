@@ -43,10 +43,10 @@ public sealed class LinearThresholdSchedule :
     { // Establish the initial state of LinearThresholdSchedule.
         if (!double.IsFinite(decrement) ||
             decrement <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(decrement));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Decrement =
             decrement;
@@ -81,10 +81,10 @@ public sealed class GeometricThresholdSchedule :
         if (!double.IsFinite(alpha) ||
             alpha <= 0.0 ||
             alpha >= 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(alpha));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Alpha =
             alpha;
@@ -128,11 +128,11 @@ public sealed class ExplicitThresholdSchedule :
             thresholds.ToArray();
 
         if (_thresholds.Length == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one explicit threshold is required.",
                 nameof(thresholds));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double previous =
             double.PositiveInfinity;
@@ -146,18 +146,18 @@ public sealed class ExplicitThresholdSchedule :
 
             if (!double.IsFinite(threshold) ||
                 threshold < 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(thresholds),
                     "Explicit thresholds must be finite and non-negative.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             if (threshold > previous)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Explicit thresholds must be non-increasing.",
                     nameof(thresholds));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             previous =
                 threshold;

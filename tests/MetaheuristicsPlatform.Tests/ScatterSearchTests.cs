@@ -40,7 +40,7 @@ public sealed class ScatterSearchTests
 
         var population =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Point(0),
                 Point(1),
                 Point(2),
@@ -74,7 +74,7 @@ public sealed class ScatterSearchTests
 
         var referenceSet =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new ScatterSearchReferencePoint<int>(0, 0, false),
                 new ScatterSearchReferencePoint<int>(1, 1, false),
                 new ScatterSearchReferencePoint<int>(2, 2, true)
@@ -84,7 +84,7 @@ public sealed class ScatterSearchTests
             generator.Generate(referenceSet);
 
         Assert.Equal(2, subsets.Count);
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             subsets,
             subset =>
                 Assert.Contains( // Require the collection or text to contain the expected evidence.
@@ -100,7 +100,7 @@ public sealed class ScatterSearchTests
 
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Point(1),
                 Point(5),
                 Point(9)
@@ -127,7 +127,7 @@ public sealed class ScatterSearchTests
 
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Point(1),
                 Point(5),
                 Point(9)
@@ -152,7 +152,7 @@ public sealed class ScatterSearchTests
 
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Point(1),
                 Point(5),
                 Point(9)
@@ -206,7 +206,7 @@ public sealed class ScatterSearchTests
             optimizer.Optimize(
                 new MinProblem(),
                 new ScatterSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DiversificationPopulationSize = 4,
                     ReferenceSetSize = 3,
                     QualityReferenceSetSize = 2,
@@ -235,7 +235,7 @@ public sealed class ScatterSearchTests
             optimizer.Optimize(
                 new MinProblem(),
                 new ScatterSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DiversificationPopulationSize = 4,
                     ReferenceSetSize = 3,
                     QualityReferenceSetSize = 2,
@@ -275,8 +275,8 @@ public sealed class ScatterSearchTests
             new DelegateScatterSearchImprovementMethod<MutableBox>(
                 (ref MutableBox candidate,
                  IOptimizationProblem<MutableBox> problem,
-                 IRandomSource random,
-                 CancellationToken cancellationToken) =>
+                 IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
+                 CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
                 {
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                     improvementCallCount++;
@@ -300,7 +300,7 @@ public sealed class ScatterSearchTests
         _ = optimizer.Optimize(
             new BoxMinProblem(),
             new ScatterSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 3,
                 ReferenceSetSize = 2,
                 QualityReferenceSetSize = 1,
@@ -319,7 +319,7 @@ public sealed class ScatterSearchTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ScatterSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 1,
                 ReferenceSetSize = 2,
                 QualityReferenceSetSize = 1
@@ -327,7 +327,7 @@ public sealed class ScatterSearchTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ScatterSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 10,
                 ReferenceSetSize = 4,
                 QualityReferenceSetSize = 4
@@ -335,7 +335,7 @@ public sealed class ScatterSearchTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ScatterSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 10,
                 ReferenceSetSize = 4,
                 QualityReferenceSetSize = 2,
@@ -351,7 +351,7 @@ public sealed class ScatterSearchTests
 
         var population =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Point(0),
                 Point(1),
                 Point(2)
@@ -415,7 +415,7 @@ public sealed class ScatterSearchTests
 
         public int Generate(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _values.Dequeue();
     } // End the fixture scope for QueueDiversification.
 
@@ -436,7 +436,7 @@ public sealed class ScatterSearchTests
 
         public int Generate(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             _trace.Add("diversify");
             return _values.Dequeue();
@@ -455,8 +455,8 @@ public sealed class ScatterSearchTests
         public void Improve(
             ref int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random,
-            CancellationToken cancellationToken)
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             _trace.Add("improve");
@@ -520,7 +520,7 @@ public sealed class ScatterSearchTests
 
         public MutableBox Generate(
             IOptimizationProblem<MutableBox> problem,
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _values.Dequeue();
     } // End the fixture scope for BoxDiversification.
 

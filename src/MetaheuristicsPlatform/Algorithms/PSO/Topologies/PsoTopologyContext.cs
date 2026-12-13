@@ -16,15 +16,15 @@ public sealed class PsoTopologyContext
     public PsoTopologyContext( // Initializes a topology context.
         int swarmSize,
         long iteration,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double[]? currentFitness = null,
         double[]? personalBestFitness = null,
         IReadOnlyList<double[]>? positions = null)
     { // Establish the initial state of PsoTopologyContext.
         if (swarmSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(swarmSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         SwarmSize = swarmSize;
         Iteration = iteration;
@@ -35,26 +35,26 @@ public sealed class PsoTopologyContext
 
         if (_currentFitness.Length != 0 &&
             _currentFitness.Length != swarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Current-fitness length must equal swarm size.",
                 nameof(currentFitness));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (_personalBestFitness.Length != 0 &&
             _personalBestFitness.Length != swarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Personal-best-fitness length must equal swarm size.",
                 nameof(personalBestFitness));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (_positions is not null && _positions.Count != swarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Position count must equal swarm size.",
                 nameof(positions));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Complete PsoTopologyContext construction after its initialization steps.
 
     /// <summary>Number of particles represented by the swarm.</summary>
@@ -78,10 +78,10 @@ public sealed class PsoTopologyContext
     {
         ValidateParticle(particle);
         if (!HasCurrentFitness)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Current fitness is required but was not supplied.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return _currentFitness[particle];
     }
@@ -93,10 +93,10 @@ public sealed class PsoTopologyContext
     {
         ValidateParticle(particle);
         if (!HasPersonalBestFitness)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Personal-best fitness is required but was not supplied.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return _personalBestFitness[particle];
     }
@@ -108,10 +108,10 @@ public sealed class PsoTopologyContext
     {
         ValidateParticle(particle);
         if (_positions is null)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Particle positions are required but were not supplied.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return _positions[particle];
     }
@@ -119,8 +119,8 @@ public sealed class PsoTopologyContext
     private void ValidateParticle(int particle)
     { // Check the preconditions handled by ValidateParticle.
         if ((uint)particle >= (uint)SwarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(particle));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PsoTopologyContext.

@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Algorithms.DE.Execution;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
@@ -59,11 +59,11 @@ public sealed class JdeParameters :
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (PopulationSize < 4)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PopulationSize),
                 "Canonical jDE uses DE/rand/1/bin and therefore requires at least four individuals.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(
             VariationExecution);

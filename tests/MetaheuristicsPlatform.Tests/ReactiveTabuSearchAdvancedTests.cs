@@ -212,7 +212,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         TabuSearchRepetitionObservation repetition =
             new(true, 0, 1, 2);
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new ReactiveTabuTenureContext(
                 1,
                 in repetition,
@@ -235,7 +235,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         TabuSearchRepetitionObservation repetition =
             new(true, 0, 4, 2);
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new ReactiveTabuTenureContext(
                 4,
                 in repetition,
@@ -257,7 +257,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         TabuSearchRepetitionObservation repetition =
             new(true, 0, 2, 2);
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new ReactiveTabuTenureContext(
                 2,
                 in repetition,
@@ -279,7 +279,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 0.0,
                 0.0);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.Observe(in freshContext)
                 .DiversificationRequested);
     } // End the scenario after all assertions have been evaluated.
@@ -289,7 +289,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ReactiveTabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 InitialTabuTenure = 5,
                 MinimumTabuTenure = 1,
                 MaximumTabuTenure = 4
@@ -301,13 +301,13 @@ public sealed class ReactiveTabuSearchAdvancedTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ReactiveTabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 TenureIncreaseFactor = 1.0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ReactiveTabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 TenureDecreaseFactor = 1.0
             }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -390,7 +390,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
             optimizer.Optimize(
                 new QuadraticProblem(target: 2),
                 new ReactiveTabuSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DiversificationRepetitionThreshold = 100
                 },
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -419,7 +419,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
             optimizer.Optimize(
                 new QuadraticProblem(target: 2),
                 new ReactiveTabuSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DiversificationRepetitionThreshold = 100
                 },
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -456,7 +456,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         _ = optimizer.Optimize(
             new QuadraticProblem(target: 2),
             new ReactiveTabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DiversificationRepetitionThreshold = 100
             },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -497,7 +497,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
             optimizer.Optimize(
                 new QuadraticProblem(target: 2),
                 new ReactiveTabuSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DiversificationRepetitionThreshold = 100
                 },
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -535,7 +535,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         _ = optimizer.Optimize(
             new AbsoluteValueProblem(),
             new ReactiveTabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 InitialTabuTenure = 1,
                 DiversificationRepetitionThreshold = 100
             },
@@ -577,7 +577,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         _ = optimizer.Optimize(
             new AbsoluteValueProblem(),
             new ReactiveTabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DiversificationRepetitionThreshold = 1,
                 DiversificationCycleMultiplier = 1.0,
                 MaximumDiversificationMoves = 10
@@ -621,7 +621,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         _ = optimizer.Optimize(
             new AbsoluteValueProblem(),
             new ReactiveTabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 IntensificationAfterIterationsWithoutImprovement = 1,
                 DiversificationRepetitionThreshold = 100
             },
@@ -657,7 +657,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         _ = optimizer.Optimize(
             new AbsoluteValueProblem(),
             new ReactiveTabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 FrequencyPenaltyWeight = 10.0,
                 DiversificationRepetitionThreshold = 100
             },

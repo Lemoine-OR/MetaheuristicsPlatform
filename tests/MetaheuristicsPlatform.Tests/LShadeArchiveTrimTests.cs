@@ -13,7 +13,7 @@ public sealed class LShadeArchiveTrimTests
                 capacity: 10,
                 dimension: 2);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(123UL);
@@ -24,7 +24,7 @@ public sealed class LShadeArchiveTrimTests
         { // Process the current item selected by the i index.
             double[] vector =
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     (double)i,
                     (double)(-i)
                 };

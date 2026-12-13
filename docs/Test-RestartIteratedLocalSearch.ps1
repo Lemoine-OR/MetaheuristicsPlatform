@@ -11,23 +11,23 @@ function Require-Contains(
     [string[]]$Markers) {
 
     $fullPath = Join-Path $Root $Path
-    if (-not (Test-Path $fullPath)) {
-        throw "v0.24 validation: missing '$Path'."
-    }
+    if (-not (Test-Path $fullPath)) { # Check that the required path exists before accessing it.
+        throw "v0.24 validation: missing '$Path'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     $text = Get-Content $fullPath -Raw
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if (-not $text.Contains($marker)) {
-            throw "v0.24 validation: '$Path' is missing '$marker'."
-        }
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "v0.24 validation: '$Path' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
 $version = Get-Content (Join-Path $Root "version.json") -Raw | ConvertFrom-Json
 $versionText = [version]([string]$version.version)
-if ($versionText -lt [version]"0.24.0") {
-    throw "v0.24 validation: expected repository version 0.24.0 or later."
-}
+if ($versionText -lt [version]"0.24.0") { # Check the repository version against the guard used by this validator.
+    throw "v0.24 validation: expected repository version 0.24.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchContracts.cs" @(
     "ISolutionPerturbation", # Require this specific source or documentation marker in the checked file.
@@ -90,9 +90,9 @@ Require-Contains "docs\restart-iterated-local-search-catalog.json" @(
 $catalog = Get-Content (Join-Path $Root "docs\algorithm-catalog.json") -Raw | ConvertFrom-Json
 $ids = @($catalog.algorithms | ForEach-Object { [string]$_.id })
 foreach ($id in @("multi-start-local-search", "iterated-local-search-lourenco-martin-stutzle")) {
-    if ($ids -notcontains $id) {
-        throw "v0.24 validation: docs/algorithm-catalog.json is missing '$id'."
-    }
+    if ($ids -notcontains $id) { # Check the stated validation precondition.
+        throw "v0.24 validation: docs/algorithm-catalog.json is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 # Keep the v0.24 scope exact. These belong to later neighborhood-search releases.
@@ -104,9 +104,9 @@ $neighborhoodFiles = Get-ChildItem (Join-Path $Root "src\MetaheuristicsPlatform\
 foreach ($file in $neighborhoodFiles) {
     $text = Get-Content $file.FullName -Raw
     foreach ($token in $futureTokens) {
-        if ($text.Contains($token)) {
-            throw "v0.24 validation: future algorithm '$token' must not be preintroduced in this release."
-        }
+        if ($text.Contains($token)) { # Check that this source or generated artifact contains the required marker.
+            throw "v0.24 validation: future algorithm '$token' must not be preintroduced in this release." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     }
 }
 

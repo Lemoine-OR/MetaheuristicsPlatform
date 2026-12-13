@@ -23,7 +23,7 @@ public sealed class LinearDePopulationSizeReductionPolicy :
             in context);
 
         long boundedEvaluations =
-            Math.Clamp(
+            Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 context.FunctionEvaluations,
                 0L,
                 context.MaximumFunctionEvaluations);
@@ -53,23 +53,23 @@ public sealed class LinearDePopulationSizeReductionPolicy :
         in DePopulationSizeContext context)
     { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (context.MinimumPopulationSize <= 0 ||
             context.MinimumPopulationSize >
                 context.InitialPopulationSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (context.MaximumFunctionEvaluations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LinearDePopulationSizeReductionPolicy.

@@ -129,7 +129,7 @@ internal static class MultiobjectiveAdvancedToolkit
                 .Select(
                     candidate =>
                         new List<MoCandidate>
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             MultiobjectiveToolkit.Clone(candidate)
                         })
                 .ToList();
@@ -269,7 +269,7 @@ internal static class MultiobjectiveAdvancedToolkit
             return Math.PI / 2.0;
 
         double cosine =
-            Math.Clamp(
+            Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 dot / denominator,
                 -1.0,
                 1.0);
@@ -305,15 +305,15 @@ internal static class MultiobjectiveAdvancedToolkit
 
     public static int TournamentByFitness(
         IReadOnlyList<MoCandidate> population,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         bool smallerIsBetter = true)
     {
         int first =
-            random.NextInt32(
+            random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 population.Count);
 
         int second =
-            random.NextInt32(
+            random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 population.Count);
 
         double a = population[first].Fitness;
@@ -332,7 +332,7 @@ internal static class MultiobjectiveAdvancedToolkit
 
     public static double[] RandomWeights(
         int objectives,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         double[] weights =
             new double[objectives];
@@ -414,7 +414,7 @@ internal static class MultiobjectiveAdvancedToolkit
             Enumerable.Repeat(
                 double.PositiveInfinity,
                 senses.Count)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         foreach (MoCandidate candidate in population)
             for (int objective = 0;

@@ -348,7 +348,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
             optimizer.Optimize(
                 new QuadraticProblem(),
                 new SimulatedAnnealingParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     InitialTemperature = 10.0,
                     MinimumTemperature = 1e-9,
                     TransitionsPerTemperatureLevel = 2,
@@ -357,8 +357,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 },
                 new ImmutableSolutionCloner<IntSolution>(),
                 new MaxIterationsStoppingCriterion(2),
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = 20260815UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -390,7 +390,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new SimulatedAnnealingParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 InitialTemperature = 10.0,
                 MinimumTemperature = 1e-9,
                 TransitionsPerTemperatureLevel = 1,
@@ -468,7 +468,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
     { // Keep scenario setup and checks for TowardZeroNeighborhood together.
         public bool TrySampleMove(
             in IntSolution solution,
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             out AddMove move)
         {
             ArgumentNullException.ThrowIfNull(
@@ -591,7 +591,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 10.0,
             CurrentTemperature:
                 currentTemperature)
-        {
+        { // Supply the configuration values before the constructed object is used.
             LevelAttemptedTransitions =
                 100,
             LevelAcceptedTransitions =

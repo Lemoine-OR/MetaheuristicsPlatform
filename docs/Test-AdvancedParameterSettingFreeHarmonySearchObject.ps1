@@ -10,8 +10,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
-        throw "Object APSF-HS validation: missing '$Relative'."
-    }
+        throw "Object APSF-HS validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -19,9 +19,9 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
-if ([version][string]$version.version -lt [version]"0.62.0") {
-    throw "Object APSF-HS validation requires version 0.62.0 or later."
-}
+if ([version][string]$version.version -lt [version]"0.62.0") { # Check the repository version against the guard used by this validator.
+    throw "Object APSF-HS validation requires version 0.62.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchObjectOptimizer.cs"
@@ -53,8 +53,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 )) {
     if (-not $optimizer.Contains($marker) -and
         -not $parameters.Contains($marker)) {
-        throw "Object APSF-HS validation: implementation marker '$marker' is missing."
-    }
+        throw "Object APSF-HS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($forbidden in @(
@@ -64,8 +64,8 @@ foreach ($forbidden in @(
 )) {
     if ($optimizer.Contains($forbidden) -or
         $parameters.Contains($forbidden)) {
-        throw "Object APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected."
-    }
+        throw "Object APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 foreach ($testMarker in @(
@@ -79,9 +79,9 @@ foreach ($testMarker in @(
     "SameSeedProducesSameResult",
     "FactoryCreatesEightDistinctHarmonySearchIdentities"
 )) {
-    if (-not $tests.Contains($testMarker)) {
-        throw "Object APSF-HS validation: focused test '$testMarker' is missing."
-    }
+    if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Object APSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json
@@ -97,11 +97,11 @@ $ids = @(
 )
 
 foreach ($identity in $ids) {
-    if (@($catalog.algorithms | Where-Object {
+    if (@($catalog.algorithms | Where-Object { # Check the number of matching entries before using the result.
         [string]$_.id -eq $identity
     }).Count -ne 1) {
-        throw "Object APSF-HS validation: identity '$identity' must occur exactly once."
-    }
+        throw "Object APSF-HS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 $entry = # Select the catalog entry associated with this documentation target.
@@ -110,9 +110,9 @@ $entry = # Select the catalog entry associated with this documentation target.
             "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020"
     })[0]
 
-if ([string]$entry.doi -ne "10.3390/app10072586") {
-    throw "Object APSF-HS validation: DOI mismatch."
-}
+if ([string]$entry.doi -ne "10.3390/app10072586") { # Check the stated validation precondition.
+    throw "Object APSF-HS validation: DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "Equation (7)",
@@ -130,15 +130,15 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.3390/app10072586"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "Object APSF-HS validation: page marker '$marker' is missing."
-    }
+        throw "Object APSF-HS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ($page.Contains('\\f') -or
     $page.Contains('\\begin') -or
     $page.Contains('\\end')) {
-    throw "Object APSF-HS validation: doubled Doxygen/TeX escaping detected."
-}
+    throw "Object APSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 Write-Host `
     "Object APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (7),(8),(9), minimization target semantics and object-only adaptive bandwidth executable." `

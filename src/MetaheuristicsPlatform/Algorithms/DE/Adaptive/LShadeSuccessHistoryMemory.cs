@@ -27,18 +27,18 @@ public sealed class LShadeSuccessHistoryMemory
         double initialValue = 0.5) // Value stored at initialization.
     { // Establish the initial state of LShadeSuccessHistoryMemory.
         if (capacity <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(capacity));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(initialValue) ||
             initialValue <= 0.0 ||
             initialValue > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialValue));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Capacity = capacity;
 
@@ -132,18 +132,18 @@ public sealed class LShadeSuccessHistoryMemory
         if (!double.IsFinite(weightedLehmerMeanCr) ||
             weightedLehmerMeanCr <= 0.0 ||
             weightedLehmerMeanCr > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedLehmerMeanCr));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(weightedLehmerMeanF) ||
             weightedLehmerMeanF <= 0.0 ||
             weightedLehmerMeanF > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedLehmerMeanF));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         _crossoverProbabilities[Position] =
             weightedLehmerMeanCr;
@@ -168,9 +168,9 @@ public sealed class LShadeSuccessHistoryMemory
     { // Check the preconditions handled by ValidateIndex.
         if ((uint)index >=
             (uint)Capacity)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(index));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LShadeSuccessHistoryMemory.

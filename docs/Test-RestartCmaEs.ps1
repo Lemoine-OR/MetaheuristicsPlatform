@@ -10,8 +10,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Restart CMA-ES validation: missing '$Relative'."
-    }
+        throw "Restart CMA-ES validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -22,9 +22,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version]([string]$version.version) -lt [version]"0.48.0") {
-    throw "Restart CMA-ES validation: expected repository version 0.48.0 or later."
-}
+if ([version]([string]$version.version) -lt [version]"0.48.0") { # Check the repository version against the guard used by this validator.
+    throw "Restart CMA-ES validation: expected repository version 0.48.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
     "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsKernel.cs",
@@ -37,9 +37,9 @@ foreach ($relative in @(
     "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md",
     "docs\pages\algorithms\bipop-cma-es-hansen-2009.md"
 )) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) {
-        throw "Restart CMA-ES validation: missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
+        throw "Restart CMA-ES validation: missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $kernel =
@@ -56,16 +56,16 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "uniform *",
     "sigma0 *"
 )) {
-    if (-not $kernel.Contains($marker)) {
-        throw "Restart CMA-ES validation: kernel is missing '$marker'."
-    }
+    if (-not $kernel.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Restart CMA-ES validation: kernel is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if (($kernel.Split(
         [string[]]@("new OptimizationContext<double[]>"),
         [System.StringSplitOptions]::None).Count - 1) -ne 1) {
-    throw "Restart CMA-ES validation: exactly one global OptimizationContext must be created."
-}
+    throw "Restart CMA-ES validation: exactly one global OptimizationContext must be created." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\cma-es-component-catalog.json") |
@@ -82,8 +82,8 @@ foreach ($id in @(
         [string]$entry[0].status -ne "implemented" -or
         [string]$entry[0].formulaMode -ne "math" -or
         [string]::IsNullOrWhiteSpace([string]$entry[0].doi)) {
-        throw "Restart CMA-ES validation: '$id' is not one implemented mathematical component."
-    }
+        throw "Restart CMA-ES validation: '$id' is not one implemented mathematical component." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 $tests =
@@ -96,9 +96,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "BipopIsDeterministicForSameSeed",
     "RestartIdsAreRegisteredByFactory"
 )) {
-    if (-not $tests.Contains($marker)) {
-        throw "Restart CMA-ES validation: focused test '$marker' is missing."
-    }
+    if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Restart CMA-ES validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($pageRelative in @(
@@ -107,13 +107,13 @@ foreach ($pageRelative in @(
 )) {
     $page = Read-Utf8 $pageRelative
 
-    if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) {
-        throw "Restart CMA-ES validation: '$pageRelative' contains legacy inline Doxygen math."
-    }
+    if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
+        throw "Restart CMA-ES validation: '$pageRelative' contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
-    if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) {
-        throw "Restart CMA-ES validation: '$pageRelative' contains legacy display Doxygen math."
-    }
+    if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stated validation precondition.
+        throw "Restart CMA-ES validation: '$pageRelative' contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 Write-Host `

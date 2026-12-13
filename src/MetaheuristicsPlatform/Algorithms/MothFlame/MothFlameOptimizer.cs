@@ -15,7 +15,7 @@ public sealed class MothFlameOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.MothFlameOptimization,
             Name = "Moth-Flame Optimization",
             Acronym = "MFO",
@@ -55,7 +55,7 @@ public sealed class MothFlameOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException(
                 "MFO requires ISpanContinuousOptimizationProblem.");
 
@@ -65,7 +65,7 @@ public sealed class MothFlameOptimizer :
         int dimension = searchSpace.Dimension;
         int n = parameters.PopulationSize;
 
-        if (dimension <= 0)
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("MFO requires a positive dimension.");
 
         double[][] moths = CreatePopulation(n, dimension);
@@ -111,7 +111,7 @@ public sealed class MothFlameOptimizer :
             objectives,
             flames,
             flameObjectives,
-            problem.Sense,
+            problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             dimension);
 
         for (int iteration = 1;
@@ -147,7 +147,7 @@ public sealed class MothFlameOptimizer :
                 int flameIndex =
                     Math.Min(i, flameCount - 1);
 
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     double distance =
                         Math.Abs(
@@ -185,7 +185,7 @@ public sealed class MothFlameOptimizer :
                 flameObjectives,
                 merged,
                 mergedObjectives,
-                problem.Sense,
+                problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 dimension);
 
             (moths, nextMoths) =
@@ -199,12 +199,12 @@ public sealed class MothFlameOptimizer :
                 a,
                 flameObjectives[0]);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 state.BestFlameFitness,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
                 return context.Complete(iterationStop, state);
@@ -230,7 +230,7 @@ public sealed class MothFlameOptimizer :
         double[] objectives,
         double[][] flames,
         double[] flameObjectives,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         int dimension)
     { // Prepare the state consumed by the first search update.
         int[] order = RankBestFirst(objectives, sense);
@@ -250,7 +250,7 @@ public sealed class MothFlameOptimizer :
         double[] flameObjectives,
         double[][] merged,
         double[] mergedObjectives,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         int dimension)
     {
         int n = moths.Length;
@@ -275,7 +275,7 @@ public sealed class MothFlameOptimizer :
 
     private static int[] RankBestFirst(
         ReadOnlySpan<double> values,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int[] order = Enumerable.Range(0, values.Length).ToArray();
         double[] snapshot = values.ToArray();

@@ -9,9 +9,9 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
-    if(-not (Test-Path -LiteralPath $path)) {
-        throw "Scatter Search validation: missing '$Relative'."
-    }
+    if(-not (Test-Path -LiteralPath $path)) { # Check that the required path exists before accessing it.
+        throw "Scatter Search validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -22,9 +22,9 @@ function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reu
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if(-not $text.Contains($marker)) {
-            throw "Scatter Search validation: '$Relative' is missing '$marker'."
-        }
+        if(-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Scatter Search validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
@@ -32,9 +32,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if([version]([string]$version.version) -lt [version]"0.39.0") {
-    throw "Scatter Search validation: expected version 0.39.0 or later."
-}
+if([version]([string]$version.version) -lt [version]"0.39.0") { # Check the repository version against the guard used by this validator.
+    throw "Scatter Search validation: expected version 0.39.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -134,18 +134,18 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $entry = # Select the catalog entry associated with this documentation target.
     @($catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "scatter-search-marti-laguna-glover-2006"
         })
 
-if($entry.Count -ne 1) {
-    throw "Scatter Search validation: expected exactly one algorithm-catalog entry."
-}
+if($entry.Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "Scatter Search validation: expected exactly one algorithm-catalog entry." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 if([string]$entry[0].category -ne "evolutionary-methods" -or
    [string]$entry[0].factoryMode -ne "registration" -or
    -not [bool]$entry[0].requiresComposition) {
-    throw "Scatter Search validation: catalog classification/factory mode is incorrect."
-}
+    throw "Scatter Search validation: catalog classification/factory mode is incorrect." # Report an implementation registration mode that differs from the expected contract.
+} # Continue only with the expected catalog registration mode.
 
 Write-Host "Scatter Search validation passed: five-method foundation + quality/diversity RefSet + pairwise-new subset generation + stable composition ID." -ForegroundColor Green

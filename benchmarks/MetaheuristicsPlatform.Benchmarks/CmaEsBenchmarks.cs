@@ -11,9 +11,9 @@ public class CmaEsBenchmarks
 { // Keep scenario setup and checks for CmaEsBenchmarks together.
     private readonly CmaEsOptimizer _optimizer = new();
 
-    private readonly ContinuousOptimizationProblem _problem =
+    private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 20,
                 -5.0,
                 5.0),
@@ -30,7 +30,7 @@ public class CmaEsBenchmarks
             _optimizer.Optimize(
                 _problem, // Supply the objective, search space, and optimization sense for this run.
                 new CmaEsParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 16,
                     ParentCount = 8,
                     MaximumGenerations = 20,
@@ -53,6 +53,6 @@ public class CmaEsBenchmarks
             sum += x[i] * x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 } // End the fixture scope for CmaEsBenchmarks.

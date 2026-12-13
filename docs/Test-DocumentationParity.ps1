@@ -9,9 +9,9 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\algorithm-catalog.json" # Resolve the catalog relative to this checkout.
 
-if (-not (Test-Path $catalogPath)) {
-    throw "Missing docs/algorithm-catalog.json."
-}
+if (-not (Test-Path $catalogPath)) { # Check that the required path exists before accessing it.
+    throw "Missing docs/algorithm-catalog.json." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) |
@@ -216,9 +216,9 @@ $families = @($catalog.families)
 
 & (Join-Path $Root "docs\Test-BiogeographyBasedOptimization.ps1") -Root $Root
 
-if ($algorithms.Count -lt 155) {
-    throw "Documentation parity: expected at least 57 currently public algorithms."
-}
+if ($algorithms.Count -lt 155) { # Check the number of matching entries before using the result.
+    throw "Documentation parity: expected at least 57 currently public algorithms." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $requiredFields = @(
     "id","name","class","category","kind","family","time","space",
@@ -234,22 +234,22 @@ foreach ($algorithm in $algorithms) {
 
         if ($null -eq $value -or
             [string]::IsNullOrWhiteSpace([string]$value)) {
-            throw "Documentation parity: '$($algorithm.id)' is missing '$field'."
-        }
+            throw "Documentation parity: '$($algorithm.id)' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
     }
 
-    if ($ids.ContainsKey($algorithm.id)) {
-        throw "Documentation parity: duplicate stable ID '$($algorithm.id)'."
-    }
+    if ($ids.ContainsKey($algorithm.id)) { # Check the stated validation precondition.
+        throw "Documentation parity: duplicate stable ID '$($algorithm.id)'." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $ids[$algorithm.id] = $true
 
     $pagePath = # Resolve the documentation page in the configured checkout.
         Join-Path $Root $algorithm.page
 
-    if (-not (Test-Path $pagePath)) {
-        throw "Documentation parity: missing page '$($algorithm.page)'."
-    }
+    if (-not (Test-Path $pagePath)) { # Check that the required path exists before accessing it.
+        throw "Documentation parity: missing page '$($algorithm.page)'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     $page = # Hold the rendered page text for the checks or updates below.
         [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8)
@@ -274,26 +274,26 @@ foreach ($algorithm in $algorithms) {
     )
 
     foreach ($marker in $requiredPageMarkers) { # Visit each required marker and report it precisely if absent.
-        if (-not $page.Contains([string]$marker)) {
-            throw "Documentation parity: '$($algorithm.id)' page is missing '$marker'."
-        }
+        if (-not $page.Contains([string]$marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Documentation parity: '$($algorithm.id)' page is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 
     $sourcePath =
         Join-Path $Root $algorithm.sourcePath
 
-    if (-not (Test-Path $sourcePath)) {
-        throw "Documentation parity: catalog source path does not exist: '$($algorithm.sourcePath)'."
-    }
+    if (-not (Test-Path $sourcePath)) { # Check that the required path exists before accessing it.
+        throw "Documentation parity: catalog source path does not exist: '$($algorithm.sourcePath)'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 foreach ($family in $families) {
     $familyPath =
         Join-Path $Root "docs\pages\families\$($family.id).md"
 
-    if (-not (Test-Path $familyPath)) {
-        throw "Documentation parity: missing family page '$($family.id)'."
-    }
+    if (-not (Test-Path $familyPath)) { # Check that the required path exists before accessing it.
+        throw "Documentation parity: missing family page '$($family.id)'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     $familyLines =
         [System.IO.File]::ReadAllLines(
@@ -306,10 +306,10 @@ foreach ($family in $families) {
                 [string]$familyLine,
                 [regex]::Escape("@subpage")).Count
 
-        if ($subpageCount -gt 1) {
-            throw (
+        if ($subpageCount -gt 1) { # Check the stated validation precondition.
+            throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "Documentation parity: family page '$($family.id)' contains multiple @subpage directives on one line.")
-        }
+        } # Continue only if this validation guard passes.
     }
 }
 
@@ -689,35 +689,35 @@ $requiredRepoFiles = @(
 )
 
 foreach ($relative in $requiredRepoFiles) {
-    if (-not (Test-Path (Join-Path $Root $relative))) {
-        throw "Documentation parity: required ULSAlgorithms-parity file missing: '$relative'."
-    }
+    if (-not (Test-Path (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
+        throw "Documentation parity: required ULSAlgorithms-parity file missing: '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $readme =
     [System.IO.File]::ReadAllText((Join-Path $Root "README.md"), [System.Text.Encoding]::UTF8)
 
 foreach ($algorithm in $algorithms) {
-    if (-not $readme.Contains($algorithm.id)) {
-        throw "Documentation parity: README panel missing stable ID '$($algorithm.id)'."
-    }
+    if (-not $readme.Contains($algorithm.id)) { # Check that this source or generated artifact contains the required marker.
+        throw "Documentation parity: README panel missing stable ID '$($algorithm.id)'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 
 $idsSourcePath =
     Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs"
 
-if (-not (Test-Path $idsSourcePath)) {
-    throw "Documentation parity: MetaheuristicAlgorithmIds.cs is missing."
-}
+if (-not (Test-Path $idsSourcePath)) { # Check that the required path exists before accessing it.
+    throw "Documentation parity: MetaheuristicAlgorithmIds.cs is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $idsSource =
     [System.IO.File]::ReadAllText($idsSourcePath, [System.Text.Encoding]::UTF8)
 
 foreach ($algorithm in $algorithms) {
-    if (-not $idsSource.Contains('"' + $algorithm.id + '"')) {
-        throw "Documentation parity: stable ID '$($algorithm.id)' is not declared in MetaheuristicAlgorithmIds."
-    }
+    if (-not $idsSource.Contains('"' + $algorithm.id + '"')) { # Check that this source or generated artifact contains the required marker.
+        throw "Documentation parity: stable ID '$($algorithm.id)' is not declared in MetaheuristicAlgorithmIds." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $version = # Read the repository version associated with the documentation.
@@ -733,10 +733,10 @@ if ([string]::IsNullOrWhiteSpace($currentVersion) -or
         $currentVersion,
         '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$')) {
 
-    throw (
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: version.json contains an invalid semantic version '{0}'." -f
         $currentVersion)
-}
+} # Continue only if this validation guard passes.
 
 $citationPath =
     Join-Path $Root "CITATION.cff"
@@ -753,11 +753,11 @@ $citationVersionMatches =
             '(?m)^version:[ \t]*"?([^"\r\n]+)"?[ \t]*\r?$')
     )
 
-if (@($citationVersionMatches).Length -ne 1) {
-    throw (
+if (@($citationVersionMatches).Length -ne 1) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: CITATION.cff must contain exactly one version key; found {0}." -f
         @($citationVersionMatches).Length)
-}
+} # Continue only if this validation guard passes.
 
 $citationVersion =
     ([string]$citationVersionMatches[0].Groups[1].Value).Trim()
@@ -767,11 +767,11 @@ if (-not [string]::Equals(
         $currentVersion,
         [System.StringComparison]::Ordinal)) {
 
-    throw (
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: CITATION.cff version '{0}' does not match version.json '{1}'." -f
         $citationVersion,
         $currentVersion)
-}
+} # Continue only if this validation guard passes.
 
 $changelogVersionMarker =
     "## [" +
@@ -787,10 +787,10 @@ if ($changelogText.IndexOf(
         $changelogVersionMarker,
         [System.StringComparison]::Ordinal) -lt 0) {
 
-    throw (
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: CHANGELOG.md does not contain the current version marker '{0}'." -f
         $changelogVersionMarker)
-}
+} # Continue only if this validation guard passes.
 
 $apiVersionMarker =
     "## v" +
@@ -805,10 +805,10 @@ if ($apiStabilityText.IndexOf(
         $apiVersionMarker,
         [System.StringComparison]::Ordinal) -lt 0) {
 
-    throw (
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: API-STABILITY.md does not contain the current version marker '{0}'." -f
         $apiVersionMarker)
-}
+} # Continue only if this validation guard passes.
 
 Write-Host (
     "CURRENT RELEASE VERSION CONTRACT GREEN: version.json, CITATION.cff, CHANGELOG.md and API-STABILITY.md agree on {0}." -f
@@ -901,12 +901,12 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) {
             }
         )
 
-    if ($xunit2031Violations.Count -gt 0) {
-        throw (
+    if ($xunit2031Violations.Count -gt 0) { # Check the number of matching entries before using the result.
+        throw ( # Fail when the result count does not meet the contract.
             "Documentation parity: xUnit2031 safety violation(s): {0}. " +
             "Replace Assert.Single(collection.Where(predicate)) with " +
             "Assert.Single(collection, predicate)." -f
             (($xunit2031Violations |
                 ForEach-Object { $_.FullName }) -join "; "))
-    }
+    } # Continue only with the expected number of matches.
 }

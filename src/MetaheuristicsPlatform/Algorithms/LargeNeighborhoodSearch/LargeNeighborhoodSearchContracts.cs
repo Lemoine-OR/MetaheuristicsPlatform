@@ -44,7 +44,7 @@ public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>(
     ref TSolution partialSolution,
     int destructionSize,
     IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
 /// <summary>Delegate-backed LNS destruction operator.</summary>
 public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved> :
@@ -86,7 +86,7 @@ public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>(
     ref TSolution partialSolution,
     in TRemoved removedComponents,
     IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
 /// <summary>Delegate-backed LNS repair operator.</summary>
 public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> :
@@ -124,7 +124,7 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
 
 /// <summary>Context supplied to an LNS incumbent-acceptance policy.</summary>
 public readonly record struct LargeNeighborhoodAcceptanceContext(
-    OptimizationSense Sense,
+    OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
     int Iteration,
     double CurrentObjective,
     double CandidateObjective,

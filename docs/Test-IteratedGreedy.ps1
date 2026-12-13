@@ -9,8 +9,8 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Iterated Greedy validation: missing '$Relative'."
-    }
+        throw "Iterated Greedy validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -20,16 +20,16 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
     foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if(-not $text.Contains($marker)) {
-            throw "Iterated Greedy validation: '$Relative' is missing '$marker'."
-        }
+        if(-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Iterated Greedy validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
-if([version]([string]$version.version) -lt [version]"0.37.0") {
-    throw "Iterated Greedy validation: expected version 0.37.0 or later."
-}
+if([version]([string]$version.version) -lt [version]"0.37.0") { # Check the repository version against the guard used by this validator.
+    throw "Iterated Greedy validation: expected version 0.37.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyContracts.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -105,17 +105,17 @@ $entry = @(
     Where-Object { [string]$_.id -eq "iterated-greedy-ruiz-stutzle-2007" }
 )
 
-if($entry.Count -ne 1) {
-    throw "Iterated Greedy validation: the public catalog entry must be unique."
-}
+if($entry.Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "Iterated Greedy validation: the public catalog entry must be unique." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if([string]$entry[0].doi -ne "10.1016/j.ejor.2005.12.009") {
-    throw "Iterated Greedy validation: incorrect principal DOI."
-}
+if([string]$entry[0].doi -ne "10.1016/j.ejor.2005.12.009") { # Check the stated validation precondition.
+    throw "Iterated Greedy validation: incorrect principal DOI." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if(-not [bool]$entry[0].requiresComposition) {
-    throw "Iterated Greedy validation: generic destruction/reconstruction requires typed composition."
-}
+if(-not [bool]$entry[0].requiresComposition) { # Check the stated validation precondition.
+    throw "Iterated Greedy validation: generic destruction/reconstruction requires typed composition." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Require-Contains "README.md" @(
     "iterated-greedy-ruiz-stutzle-2007" # Require this specific source or documentation marker in the checked file.

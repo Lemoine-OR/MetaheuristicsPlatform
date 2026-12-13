@@ -33,7 +33,7 @@ public class PsoParallelCrossoverBenchmarks
 
         _problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension,
                     -5.12,
                     5.12),
@@ -55,7 +55,7 @@ public class PsoParallelCrossoverBenchmarks
         _parallel = Create(PsoExecutionMode.Parallel);
 
         _runtime = new OptimizationOptions
-        {
+        { // Supply the configuration values before the constructed object is used.
             Seed = 0x13579BDF2468ACE0UL,
             CallbackEvents = OptimizationCallbackEvents.None
         };
@@ -73,7 +73,7 @@ public class PsoParallelCrossoverBenchmarks
 
     private PsoParameters Create(PsoExecutionMode mode) =>
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             SwarmSize = SwarmSize,
             Topology = new FullyConnectedTopology(),
             InfluencePolicy =
@@ -84,10 +84,10 @@ public class PsoParallelCrossoverBenchmarks
             VelocityLimitRangeFraction = 1.0,
             EnableParallelObjectiveEvaluation = true,
             Execution = new PsoExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode = mode,
                 MinimumParallelWork = 0
-            }
+            } // Finish setting the selected fields before passing the constructed object onward.
         };
 
     private OptimizationResult<double[]> Run(PsoParameters parameters) =>

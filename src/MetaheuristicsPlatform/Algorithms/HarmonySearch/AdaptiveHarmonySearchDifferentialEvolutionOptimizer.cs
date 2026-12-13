@@ -16,7 +16,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.AdaptiveHarmonySearchDifferentialEvolution,
             Name = "Adaptive Harmony Search with Differential Evolution",
             Acronym = "aHSDE",
@@ -60,16 +60,16 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem.Sense != OptimizationSense.Minimize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "Published aHSDE learning/improvement equations are implemented for minimization.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
-        {
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "aHSDE requires ISpanContinuousOptimizationProblem.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
@@ -86,7 +86,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             memory[i] = new double[dimension];
         } // Finish the current indexed update before advancing i.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
                 problem,
@@ -151,7 +151,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             int best = FindBestIndex(fitness, activeHms);
             int worst = FindWorstIndex(fitness, activeHms);
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
                     Iteration: improvisation - 1,
                     Phase: HarmonySearchPhase.Improvisation,
@@ -174,7 +174,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 scale,
                 parameters.PitchAdjustmentBandwidth,
                 searchSpace,
-                context.Random);
+                context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             double candidateFitness = context.Evaluate(candidate, state);
             RequireFiniteObjective(candidateFitness);
@@ -210,7 +210,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     MidpointRounding.AwayFromZero);
 
             targetHms =
-                Math.Clamp(
+                Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     targetHms,
                     parameters.MinimumHarmonyMemorySize,
                     maximumHms);
@@ -230,7 +230,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             best = FindBestIndex(fitness, activeHms);
             worst = FindWorstIndex(fitness, activeHms);
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
                     Iteration: improvisation,
                     Phase: HarmonySearchPhase.CompletedImprovisation,
@@ -246,9 +246,9 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             context.CompleteIteration(fitness[best], state);
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -268,7 +268,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         double scale,
         double bandwidth,
         IBoundedContinuousSearchSpace searchSpace,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         ReadOnlySpan<double> lower = searchSpace.LowerBounds;
         ReadOnlySpan<double> upper = searchSpace.UpperBounds;
@@ -306,13 +306,13 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
     private static int[] SelectFourDistinct(
         int count,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         if (count < 5)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "aHSDE requires at least five active harmonies.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int[] result = new int[4];
         for (int i = 0; i < result.Length; i++) // Visit each element of result in index order.
@@ -339,7 +339,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     }
 
     private static double NextGaussian(
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double mean,
         double standardDeviation)
     {
@@ -417,9 +417,9 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     private static void RequireFiniteObjective(double value)
     {
         if (!double.IsFinite(value))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "aHSDE requires finite objective values.");
-        }
+        } // Keep the validation failure inside the guard condition.
     }
 } // End the scope of the members that make up AdaptiveHarmonySearchDifferentialEvolutionOptimizer.

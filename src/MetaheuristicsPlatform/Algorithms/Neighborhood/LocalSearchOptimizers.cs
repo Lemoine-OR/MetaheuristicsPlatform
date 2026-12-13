@@ -143,7 +143,7 @@ public sealed class BestImprovementLocalSearchOptimizer<
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "local-search-best-improvement",
         Name = "Local Search - Best Improvement",
         Acronym = "LS-BI",
@@ -183,7 +183,7 @@ public sealed class FirstImprovementLocalSearchOptimizer<
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "local-search-first-improvement",
         Name = "Local Search - First Improvement",
         Acronym = "LS-FI",

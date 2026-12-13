@@ -17,12 +17,12 @@ public sealed class DelegateSolutionRepair<TSolution> :
         ArgumentNullException.ThrowIfNull(repair);
 
         if (typeof(TSolution).IsValueType)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Value-type solutions require RefSolutionMutationDelegate<TSolution> " +
                 "so repaired values propagate back to the pipeline.",
                 nameof(repair));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _byValueRepair = repair;
     } // Complete DelegateSolutionRepair construction after its initialization steps.

@@ -11,8 +11,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Release workflow topology: missing '$Relative'."
-    }
+        throw "Release workflow topology: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -31,9 +31,9 @@ $release =
 $githubExpressionLiteral =
     'ref: ${{ env.TARGET_SHA }}'
 
-if (-not $githubExpressionLiteral.Contains('${{')) {
-    throw "Release workflow topology self-test: GitHub expression literal was not preserved."
-}
+if (-not $githubExpressionLiteral.Contains('${{')) { # Check that this source or generated artifact contains the required marker.
+    throw "Release workflow topology self-test: GitHub expression literal was not preserved." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "workflow_run:",
@@ -45,25 +45,25 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "pull_request:",
     "workflow_dispatch:"
 )) {
-    if (-not $documentation.Contains($marker)) {
-        throw "Release workflow topology: documentation workflow is missing '$marker'."
-    }
+    if (-not $documentation.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Release workflow topology: documentation workflow is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ([regex]::IsMatch(
     $documentation,
     '(?m)^  push:\s*$')) {
-    throw "Release workflow topology: documentation must follow Build and Test."
-}
+    throw "Release workflow topology: documentation must follow Build and Test." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicsPlatform-Binaries",
     "src/MetaheuristicsPlatform/bin/Release/net10.0",
     "actions/upload-artifact@v7"
 )) {
-    if (-not $build.Contains($marker)) {
-        throw "Release workflow topology: build workflow is missing validated-binary artifact marker '$marker'."
-    }
+    if (-not $build.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Release workflow topology: build workflow is missing validated-binary artifact marker '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -81,9 +81,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "gh run download",
     '-CommitId $env:TARGET_SHA'
 )) {
-    if (-not $release.Contains($marker)) {
-        throw "Release workflow topology: release workflow is missing '$marker'."
-    }
+    if (-not $release.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Release workflow topology: release workflow is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ($release.Contains("Build-All.ps1") -or
@@ -92,39 +92,39 @@ if ($release.Contains("Build-All.ps1") -or
     $release.Contains("Install Doxygen") -or
     $release.Contains("Install Graphviz")) {
 
-    throw "Release workflow topology: Create Release must consume exact-SHA validated artifacts and must not rebuild/retest/regenerate documentation."
-}
+    throw "Release workflow topology: Create Release must consume exact-SHA validated artifacts and must not rebuild/retest/regenerate documentation." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
-if ($release.Contains("- Build and Test")) {
-    throw "Release workflow topology: Create Release must not listen directly to Build and Test."
-}
+if ($release.Contains("- Build and Test")) { # Check that this source or generated artifact contains the required marker.
+    throw "Release workflow topology: Create Release must not listen directly to Build and Test." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     'select(.path==".github/workflows/build.yml")',
     'select(.path==".github/workflows/documentation.yml")',
     'docs_conclusion="$WORKFLOW_CONCLUSION"'
 )) {
-    if (-not $release.Contains($marker)) {
-        throw "Release workflow topology: stable workflow identity marker '$marker' is missing."
-    }
+    if (-not $release.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Release workflow topology: stable workflow identity marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ($release.Contains('select(.name=="Build and Test")') -or
     $release.Contains('select(.name=="Build Documentation")')) {
 
-    throw "Release workflow topology: workflow runs must be identified by stable path, not display/run name."
-}
+    throw "Release workflow topology: workflow runs must be identified by stable path, not display/run name." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $automaticPrerequisiteMatches =
     [regex]::Matches(
         $release,
         '(?m)^\s+- Build Documentation\s*$')
 
-if ($automaticPrerequisiteMatches.Count -ne 1) {
-    throw (
+if ($automaticPrerequisiteMatches.Count -ne 1) { # Check the number of matching entries before using the result.
+    throw ( # Fail when the result count does not meet the contract.
         "Release workflow topology: expected exactly one automatic release prerequisite; " +
         "found $($automaticPrerequisiteMatches.Count).")
-}
+} # Continue only with the expected number of matches.
 
 Write-Host `
     "Release workflow topology passed: Build -> Documentation -> artifact-only Release; no release-stage rebuild/retest/Doxygen." `

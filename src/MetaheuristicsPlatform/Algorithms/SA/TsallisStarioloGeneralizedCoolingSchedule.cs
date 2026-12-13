@@ -28,11 +28,11 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
         if (!double.IsFinite(visitingQ) ||
             visitingQ < 1.0 ||
             visitingQ >= 3.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(visitingQ),
                 "The implemented Tsallis-Stariolo visiting-q range is 1 <= q < 3.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         VisitingQ =
             visitingQ;

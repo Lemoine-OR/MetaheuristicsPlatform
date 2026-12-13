@@ -18,10 +18,10 @@ public static class BestNeighborhoodGuideSelector
             context.Graph.GetNeighbors(particle);
 
         if (neighbors.IsEmpty)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int best = neighbors[0];
         double bestFitness =

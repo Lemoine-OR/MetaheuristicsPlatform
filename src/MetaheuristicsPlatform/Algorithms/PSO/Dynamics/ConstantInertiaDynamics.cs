@@ -13,10 +13,10 @@ public sealed class ConstantInertiaDynamics :
     { // Establish the initial state of ConstantInertiaDynamics.
         if (!double.IsFinite(inertiaWeight) ||
             inertiaWeight < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(inertiaWeight));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         InertiaWeight = inertiaWeight;
     } // Complete ConstantInertiaDynamics construction after its initialization steps.

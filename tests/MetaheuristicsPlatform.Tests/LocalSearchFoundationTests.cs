@@ -309,7 +309,7 @@ public sealed class LocalSearchFoundationTests
     { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target;
         public QuadraticProblem(int target) => _target = target;
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) =>
             (solution - _target) * (double)(solution - _target);
     } // End the fixture scope for QuadraticProblem.
@@ -318,7 +318,7 @@ public sealed class LocalSearchFoundationTests
     { // Keep scenario setup and checks for PeakProblem together.
         private readonly int _target;
         public PeakProblem(int target) => _target = target;
-        public OptimizationSense Sense => OptimizationSense.Maximize;
+        public OptimizationSense Sense => OptimizationSense.Maximize; // Define the fixture objective so larger values are preferred.
         public double Evaluate(int solution) =>
             -(solution - _target) * (double)(solution - _target);
     } // End the fixture scope for PeakProblem.

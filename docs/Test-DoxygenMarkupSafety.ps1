@@ -55,16 +55,16 @@ function Get-InvalidDoxygenMathEscapes(
 $validFixture =
     '\f[\begin{aligned}x&=1,\\y&=2\end{aligned}\f]'
 
-if (@(Get-InvalidDoxygenMathEscapes $validFixture).Count -ne 0) {
-    throw "Doxygen markup safety self-test: valid Doxygen/TeX mathematics was rejected."
-}
+if (@(Get-InvalidDoxygenMathEscapes $validFixture).Count -ne 0) { # Check the number of matching entries before using the result.
+    throw "Doxygen markup safety self-test: valid Doxygen/TeX mathematics was rejected." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $invalidFixture =
     '\\f[\\begin{aligned}x=1\\end{aligned}\\f]'
 
-if (@(Get-InvalidDoxygenMathEscapes $invalidFixture).Count -lt 2) {
-    throw "Doxygen markup safety self-test: doubled Doxygen/TeX escaping was not detected."
-}
+if (@(Get-InvalidDoxygenMathEscapes $invalidFixture).Count -lt 2) { # Check the number of matching entries before using the result.
+    throw "Doxygen markup safety self-test: doubled Doxygen/TeX escaping was not detected." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $files =
     @(

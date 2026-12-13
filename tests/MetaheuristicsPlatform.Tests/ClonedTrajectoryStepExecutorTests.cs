@@ -33,7 +33,7 @@ public sealed class ClonedTrajectoryStepExecutorTests
         IntSolution solution =
             new(10);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom();
 
         AddMove move =
@@ -50,7 +50,7 @@ public sealed class ClonedTrajectoryStepExecutorTests
                 random,
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             result.Accepted);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -81,7 +81,7 @@ public sealed class ClonedTrajectoryStepExecutorTests
         IntSolution solution =
             new(10);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom();
 
         AddMove move =

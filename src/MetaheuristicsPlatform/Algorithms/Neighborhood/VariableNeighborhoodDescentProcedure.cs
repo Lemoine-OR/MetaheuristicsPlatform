@@ -22,16 +22,16 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         ArgumentNullException.ThrowIfNull(neighborhoods);
 
         if (neighborhoods.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one local-search neighborhood is required.",
                 nameof(neighborhoods));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (maximumNeighborhoodRestarts <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumNeighborhoodRestarts));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count];
         for (int i = 0; i < neighborhoods.Count; i++)
@@ -54,7 +54,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         double currentFitness,
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -118,13 +118,13 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return new LocalSearchProcedureResult(
                     currentFitness,
                     acceptedMoves,
                     localOptimum: false,
                     stop);
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
 
         return new LocalSearchProcedureResult(

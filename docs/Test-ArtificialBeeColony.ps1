@@ -11,8 +11,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Artificial Bee Colony validation: missing '$Relative'."
-    }
+        throw "Artificial Bee Colony validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -23,9 +23,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version]([string]$version.version) -lt [version]"0.49.0") {
-    throw "Artificial Bee Colony validation: expected repository version 0.49.0 or later."
-}
+if ([version]([string]$version.version) -lt [version]"0.49.0") { # Check the repository version against the guard used by this validator.
+    throw "Artificial Bee Colony validation: expected repository version 0.49.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
     "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs",
@@ -36,9 +36,9 @@ foreach ($relative in @(
     "benchmarks\MetaheuristicsPlatform.Benchmarks\ArtificialBeeColonyBenchmarks.cs",
     "docs\pages\algorithms\artificial-bee-colony-karaboga-basturk-2007.md"
 )) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) {
-        throw "Artificial Bee Colony validation: missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
+        throw "Artificial Bee Colony validation: missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $source =
@@ -56,9 +56,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "context.EvaluateStopping(",
     "context.CompleteIteration("
 )) {
-    if (-not $source.Contains($marker)) {
-        throw "Artificial Bee Colony validation: implementation marker '$marker' is missing."
-    }
+    if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Artificial Bee Colony validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $references =
@@ -68,9 +68,9 @@ foreach ($doi in @(
     "10.1007/s10898-007-9149-x",
     "10.1016/j.asoc.2007.05.007"
 )) {
-    if (-not $references.Contains($doi)) {
-        throw "Artificial Bee Colony validation: DOI '$doi' is missing."
-    }
+    if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
+        throw "Artificial Bee Colony validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $tests =
@@ -83,21 +83,21 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "SameSeedProducesSameResult",
     "FactoryCreatesArtificialBeeColony"
 )) {
-    if (-not $tests.Contains($marker)) {
-        throw "Artificial Bee Colony validation: focused test '$marker' is missing."
-    }
+    if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Artificial Bee Colony validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\artificial-bee-colony-karaboga-basturk-2007.md"
 
-if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) {
-    throw "Artificial Bee Colony validation: page contains legacy inline Doxygen math."
-}
+if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
+    throw "Artificial Bee Colony validation: page contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) {
-    throw "Artificial Bee Colony validation: page contains legacy display Doxygen math."
-}
+if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stated validation precondition.
+    throw "Artificial Bee Colony validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Write-Host `
     "Artificial Bee Colony validation passed: canonical employed/onlooker/scout lifecycle, exact evaluation accounting and peer-reviewed provenance." `

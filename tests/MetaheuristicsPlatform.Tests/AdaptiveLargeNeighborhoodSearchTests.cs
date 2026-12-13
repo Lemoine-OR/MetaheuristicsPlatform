@@ -20,7 +20,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         int index =
             AdaptiveLargeNeighborhoodAdaptation.SelectIndex(
                 new[] { 1.0, 3.0 },
-                random);
+                random); // Continue sampling from the stream supplied by the caller.
 
         Assert.Equal(1, index);
         Assert.Equal(1, random.NextDoubleCalls);
@@ -108,7 +108,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                 in improvingMin,
                 random));
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             acceptance.ShouldAccept(
                 in worseningMax,
                 random));
@@ -134,7 +134,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             optimizer.Optimize(
                 new MinProblem(),
                 new AdaptiveLargeNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2,
                     MaximumIterations = 1,
                     SegmentLength = 1,
@@ -166,7 +166,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             optimizer.Optimize(
                 new MinProblem(),
                 new AdaptiveLargeNeighborhoodSearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 10
                 },
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -209,7 +209,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                 new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>(
                     new ConstantInitial(10),
                     new[]
-                    {
+                    { // List the values in the order expected by the receiving operation.
                         new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                             "same",
                             destroy),
@@ -218,7 +218,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                             destroy)
                     },
                     new[]
-                    {
+                    { // List the values in the order expected by the receiving operation.
                         new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                             "repair",
                             repair)
@@ -251,7 +251,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             replace: true);
 
         AdaptiveLargeNeighborhoodSearchOptimizer<int,int> created =
-            MetaheuristicFactory.Create<AdaptiveLargeNeighborhoodSearchOptimizer<int,int>>(
+            MetaheuristicFactory.Create<AdaptiveLargeNeighborhoodSearchOptimizer<int,int>>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.AdaptiveLargeNeighborhoodSearch);
 
         Assert.Same(configured, created);
@@ -264,13 +264,13 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         new(
             new ConstantInitial(10),
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                     "destroy",
                     destroy)
             },
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                     "repair",
                     repair)
@@ -283,7 +283,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>(
                 new ConstantInitial(20),
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                         "d1",
                         new RandomDestroy(0)),
@@ -292,7 +292,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                         new RandomDestroy(1))
                 },
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                         "r1",
                         new RandomRepair(0)),
@@ -305,7 +305,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         return optimizer.Optimize(
             new MinProblem(),
             new AdaptiveLargeNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2,
                 MaximumIterations = 12,
                 SegmentLength = 4,
@@ -340,7 +340,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
 
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _value;
     } // End the fixture scope for ConstantInitial.
 
@@ -353,7 +353,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             Calls++;
             partialSolution -= destructionSize;
@@ -370,7 +370,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             Calls++;
             partialSolution += removedComponents - 1;
@@ -391,7 +391,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             int removed =
                 destructionSize +
@@ -417,7 +417,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution +=
                 removedComponents -
@@ -435,9 +435,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             if (!double.IsFinite(nextDouble) ||
                 nextDouble < 0.0 ||
                 nextDouble >= 1.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException(nameof(nextDouble));
-            }
+            } // Keep the validation failure inside the guard condition.
 
             _nextDouble = nextDouble;
         } // Complete CountingRandomSource construction after its initialization steps.

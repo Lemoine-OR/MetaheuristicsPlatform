@@ -14,7 +14,7 @@ public sealed class ClearingGaOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ClearingGa,
             Name = "Clearing Genetic Algorithm",
             Acronym = "Clearing-GA",
@@ -25,9 +25,9 @@ public sealed class ClearingGaOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     ClearingGaOptimizerReferences.Primary
-                }
+                } // Keep the array entries together as one ordered input.
         };
 
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
@@ -46,12 +46,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
     parameters.Validate(); // Reject inconsistent search settings before using them.
 
-    IRandomSource random =
+    IRandomSource random = // Resolve the random source used by the operations that follow.
         MultimodalToolkit.CreateRandom(
             options,
             out ulong seed);
 
-    int evaluations = 0;
+    int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
     List<MultimodalCandidate> population =
         MultimodalToolkit.Initialize(
@@ -78,12 +78,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         { // Perform one pass while the loop condition still permits progress.
             MultimodalCandidate first =
                 population[
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         population.Count)];
 
             MultimodalCandidate second =
                 population[
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         population.Count)];
 
             double[] child =
@@ -122,7 +122,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     return new MultimodalOptimizationResult(
         MultimodalToolkit.ExtractDistinctOptima(
             population,
-            problem.Sense,
+            problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             parameters.NicheRadius,
             parameters.MaximumOptima),
         evaluations,
@@ -135,7 +135,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         int populationSize,
         double nicheRadius,
         int nicheCapacity,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         List<MultimodalCandidate> ordered =
             candidates

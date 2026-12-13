@@ -18,6 +18,6 @@ public interface IPsoInfluencePolicy
     void ComputeAttraction(
         int particle,
         PsoSocialContext context,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         Span<double> destination);
 } // End the scope of the members that make up IPsoInfluencePolicy.

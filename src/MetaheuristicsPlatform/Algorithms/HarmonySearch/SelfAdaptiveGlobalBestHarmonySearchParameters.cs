@@ -53,28 +53,28 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumImprovisations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (LearningPeriod <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(LearningPeriod),
                 LearningPeriod,
                 "Learning period must be positive.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ValidateInRange(
             InitialMeanHarmonyMemoryConsiderationRate,
@@ -90,21 +90,21 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
 
         if (!double.IsFinite(MinimumPitchAdjustmentBandwidth) ||
             MinimumPitchAdjustmentBandwidth <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumPitchAdjustmentBandwidth),
                 MinimumPitchAdjustmentBandwidth,
                 "BWmin must be finite and strictly positive.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(MaximumPitchAdjustmentBandwidthFractionOfRange) ||
             MaximumPitchAdjustmentBandwidthFractionOfRange <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumPitchAdjustmentBandwidthFractionOfRange),
                 MaximumPitchAdjustmentBandwidthFractionOfRange,
                 "The BWmax range fraction must be finite and strictly positive.");
-        }
+        } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
     /// <summary>
@@ -122,21 +122,21 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
 
         if (generation < 1 ||
             generation > MaximumImprovisations)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation),
                 generation,
                 $"Generation must be in [1,{MaximumImprovisations}].");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(coordinateSpan) ||
             coordinateSpan <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(coordinateSpan),
                 coordinateSpan,
                 "Coordinate span must be finite and strictly positive.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double maximumBandwidth =
             MaximumPitchAdjustmentBandwidthFractionOfRange *
@@ -144,11 +144,11 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
 
         if (maximumBandwidth <
             MinimumPitchAdjustmentBandwidth)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The configured SGHS BWmin exceeds the coordinate-wise BWmax. " +
                 "Lower BWmin or increase the BWmax fraction.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if ((2L * generation) >= MaximumImprovisations)
         {
@@ -172,11 +172,11 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         if (!double.IsFinite(value) ||
             value < minimum ||
             value > maximum)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName,
                 value,
                 $"Value must be finite and in [{minimum},{maximum}].");
-        }
+        } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up SelfAdaptiveGlobalBestHarmonySearchParameters.

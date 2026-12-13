@@ -89,8 +89,8 @@ public sealed class NeighborhoodGraph
     private void ValidateNode(int node)
     { // Check the preconditions handled by ValidateNode.
         if ((uint)node >= (uint)NodeCount)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(node));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up NeighborhoodGraph.

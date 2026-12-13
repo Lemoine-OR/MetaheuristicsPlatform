@@ -11,7 +11,7 @@ public class BiobjectiveMultimodalEaOptimizerBenchmarks
 { // Keep scenario setup and checks for BiobjectiveMultimodalEaOptimizerBenchmarks together.
     private readonly ContinuousMultimodalOptimizationProblem _problem =
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 4,
                 -1.0,
                 1.0),
@@ -25,14 +25,14 @@ public class BiobjectiveMultimodalEaOptimizerBenchmarks
                 x[3] * x[3]);
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Optimize()
+    public double Optimize() // Run the configured optimizer as the workload measured by the benchmark.
     {
         return new BiobjectiveMultimodalEaOptimizer()
             .Optimize( // Measure or verify the production search with the configured fixture.
                 _problem, // Supply the objective, search space, and optimization sense for this run.
                 new BiobjectiveMultimodalEaParameters { MaximumGenerations = 2, PopulationSize = 24 }, // Bound the search effort so the fixture exercises a small, known run.
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .Optima[0].Objective;

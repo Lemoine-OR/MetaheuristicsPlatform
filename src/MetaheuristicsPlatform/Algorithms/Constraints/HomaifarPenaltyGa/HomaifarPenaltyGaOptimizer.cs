@@ -12,7 +12,7 @@ public sealed class HomaifarPenaltyGaOptimizer : IConstrainedOptimizer<HomaifarP
 { // Keep the implementation and owned state for HomaifarPenaltyGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.HomaifarPenaltyGa, Name = "Homaifar-Qi-Lai Penalty Genetic Algorithm", Acronym = "HQL-GA",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,
         Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true,

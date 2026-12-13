@@ -27,7 +27,7 @@ public class PsoOptimizerBenchmarks
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension,
                     -5.12,
                     5.12),
@@ -66,7 +66,7 @@ public class PsoOptimizerBenchmarks
     {
         var parameters =
             new PsoParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SwarmSize = SwarmSize,
                 Topology =
                     new RingTopology(),
@@ -79,10 +79,10 @@ public class PsoOptimizerBenchmarks
                         4.10),
                 Execution =
                     new PsoExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode = mode,
                         MinimumParallelWork = 0
-                    }
+                    } // Finish setting the selected fields before passing the constructed object onward.
             };
 
         return _optimizer.Optimize(
@@ -90,8 +90,8 @@ public class PsoOptimizerBenchmarks
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(50),
-            new OptimizationOptions
-            {
+            new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+            { // Supply the configuration values before the constructed object is used.
                 Seed = 123UL, // Fix the random stream for repeatable execution of this fixture.
                 CallbackEvents =
                     MetaheuristicsPlatform.Callbacks

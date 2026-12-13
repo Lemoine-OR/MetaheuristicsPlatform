@@ -22,7 +22,7 @@ public sealed class LShadePopulationSchedule
         long functionEvaluations, // The number of objective evaluations already performed.
         long maximumFunctionEvaluations) // The objective-evaluation budget.
     {
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DePopulationSizeContext(
                 initialPopulationSize,
                 currentPopulationSize,

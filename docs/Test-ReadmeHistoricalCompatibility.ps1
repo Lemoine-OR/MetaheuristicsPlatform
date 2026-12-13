@@ -9,9 +9,9 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 $readmePath =
     Join-Path $Root "README.md"
 
-if (-not (Test-Path -LiteralPath $readmePath)) {
-    throw "README historical compatibility: README.md is missing."
-}
+if (-not (Test-Path -LiteralPath $readmePath)) { # Check that the required path exists before accessing it.
+    throw "README historical compatibility: README.md is missing." # Report the missing path as a validation failure.
+} # Continue only after the required path has been found.
 
 $readme =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -57,9 +57,9 @@ $requiredMarkers = @(
 )
 
 foreach ($marker in $requiredMarkers) { # Visit each required marker and report it precisely if absent.
-    if (-not $readme.Contains($marker)) {
-        throw "README historical compatibility: missing '$marker'."
-    }
+    if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "README historical compatibility: missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 # Aggregate counts are current-product invariants owned by Test-ReadmeQuality.ps1.
@@ -109,9 +109,9 @@ $validGuardFixture =
         'Require-Contains "README.md" @("grasp-feo-resende-1995")'
     ) -join [Environment]::NewLine
 
-if (@(Get-FrozenReadmeAggregateCounts $validGuardFixture).Count -ne 0) {
-    throw "README historical compatibility self-test: catalog lower bound produced a false-positive README aggregate count."
-}
+if (@(Get-FrozenReadmeAggregateCounts $validGuardFixture).Count -ne 0) { # Check the number of matching entries before using the result.
+    throw "README historical compatibility self-test: catalog lower bound produced a false-positive README aggregate count." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $invalidGuardFixtures =
     @(
@@ -125,8 +125,8 @@ foreach ($invalidGuardFixture in $invalidGuardFixtures) {
 
     if ($fixtureMatches.Count -ne 1 -or
         [string]$fixtureMatches[0] -ne "19 trajectory methods") {
-        throw "README historical compatibility self-test: frozen README aggregate count was not detected."
-    }
+        throw "README historical compatibility self-test: frozen README aggregate count was not detected." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 $algorithmValidators =
@@ -182,16 +182,16 @@ function Get-FrozenPublicCatalogExactCounts(
 $validPublicCatalogGuardFixture =
     'if (@($publicCatalog.algorithms).Count -lt 44) { throw "preserve the historical floor" }'
 
-if (@(Get-FrozenPublicCatalogExactCounts $validPublicCatalogGuardFixture).Count -ne 0) {
-    throw "Historical validator forward-compatibility self-test: a legitimate lower-bound catalog guard was rejected."
-}
+if (@(Get-FrozenPublicCatalogExactCounts $validPublicCatalogGuardFixture).Count -ne 0) { # Check the number of matching entries before using the result.
+    throw "Historical validator forward-compatibility self-test: a legitimate lower-bound catalog guard was rejected." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $invalidPublicCatalogGuardFixture =
     'if (@($publicCatalog.algorithms).Count -ne 44) { throw "freeze future releases" }'
 
-if (@(Get-FrozenPublicCatalogExactCounts $invalidPublicCatalogGuardFixture).Count -ne 1) {
-    throw "Historical validator forward-compatibility self-test: an exact historical public-catalog count was not detected."
-}
+if (@(Get-FrozenPublicCatalogExactCounts $invalidPublicCatalogGuardFixture).Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "Historical validator forward-compatibility self-test: an exact historical public-catalog count was not detected." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 foreach ($validator in $algorithmValidators) {
     if ($validator.Name -eq "Test-DocumentationParity.ps1" -or

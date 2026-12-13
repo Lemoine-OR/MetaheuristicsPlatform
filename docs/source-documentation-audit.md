@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 19,408 |
-| Test C# | 224 | 30,341 | 9,604 |
-| Benchmark C# | 145 | 10,418 | 2,466 |
+| Library C# | 809 | 66,672 | 23,215 |
+| Test C# | 224 | 30,341 | 14,164 |
+| Benchmark C# | 145 | 10,418 | 6,151 |
 | Tool C# | 2 | 149 | 0 |
-| PowerShell | 196 | 19,470 | 5,369 |
-| **Total** | **1,376** | **127,050** | **36,847** |
+| PowerShell | 196 | 19,470 | 8,524 |
+| **Total** | **1,376** | **127,050** | **52,054**** |
 
 ### Cross-cutting contracts
 
@@ -84,7 +84,11 @@ All three GitHub Actions workflows have English annotations for each of their 46
 
 ### Catalog records and verification fixtures
 
-This batch adds 11,816 English inline comments in 1,002 files. All 2,192 code lines of the main algorithm catalog now carry same-line comments, including lookup behavior and each positional metadata field. The recorded citations and scientific metadata are preserved. Other additions describe common optimizer call arguments, validation and lifecycle checkpoints, test expectations, benchmark input preparation, and required evidence in PowerShell validation scripts. The audit reports 36,847 of 127,050 lines with an inline comment and 90,203 remaining.
+This batch adds 11,816 English inline comments in 1,002 files. All 2,192 code lines of the main algorithm catalog now carry same-line comments, including lookup behavior and each positional metadata field. The recorded citations and scientific metadata are preserved. Other additions describe common optimizer call arguments, validation and lifecycle checkpoints, test expectations, benchmark input preparation, and required evidence in PowerShell validation scripts. That batch brought coverage to 36,847 of 127,050 lines.
+
+### Exact-repair fixtures and search stages
+
+This batch adds 15,207 English inline comments in 850 C# and PowerShell files. It documents the repeated exact-repair fixture methods, including assignment enumeration, objective and distance calculations, feasibility restrictions, and how ranking uses the repair mode. Nine exact-repair test files and nine benchmark files now have comments on every code line. The production comments cover differential-evolution generation boundaries, donor and trial handling, evaluation and adaptation accounting, and shared search contracts. PowerShell comments cover validation checks and artifact, catalog, and page inputs. The audit reports 52,054 of 127,050 lines with inline comments and 74,996 remaining. The proposed annotations in GuidedLocalSearchOptimizer.cs were withdrawn after Doxygen stopped emitting that type's two HTML pages.
 
 ## Source equivalence
 

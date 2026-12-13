@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Evaluation;
 
@@ -27,13 +27,13 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
 
         if (pipeline.FeedbackMode ==
             ImprovementFeedbackMode.Lamarckian)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The standard IOptimizationProblem<T> API cannot expose Lamarckian " +
                 "candidate replacement. Use the evaluation pipeline directly or an " +
                 "algorithm that consumes IEvaluationPipeline.",
                 nameof(pipeline));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         Sense = sense;
     } // Complete EvaluationPipelineProblemAdapter construction after its initialization steps.

@@ -67,9 +67,9 @@ try {
             -- `
             --filter $filter
 
-        if ($LASTEXITCODE -ne 0) {
-            throw "BenchmarkDotNet failed for filter $filter."
-        }
+        if ($LASTEXITCODE -ne 0) { # Check the external command status before using its output.
+            throw "BenchmarkDotNet failed for filter $filter." # Propagate the failing external command as an error.
+        } # Proceed only when the external command completed successfully.
     }
 
     $artifacts =

@@ -40,25 +40,25 @@ public sealed class JadeParameterAdaptationPolicy :
             nameof(initialMeanCrossoverProbability));
 
         if (initialMeanDifferentialWeight <= 0.0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialMeanDifferentialWeight));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(adaptationRate) ||
             adaptationRate <= 0.0 ||
             adaptationRate > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(adaptationRate));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(distributionScale) ||
             distributionScale <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(distributionScale));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         MeanDifferentialWeight =
             initialMeanDifferentialWeight;
@@ -149,9 +149,9 @@ public sealed class JadeParameterAdaptationPolicy :
                 randomStreams.Get(target);
 
             double cr =
-                Math.Clamp(
+                Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     DeRandomDistributions.SampleNormal(
-                        random,
+                        random, // Continue sampling from the stream supplied by the caller.
                         MeanCrossoverProbability,
                         DistributionScale),
                     0.0,
@@ -163,7 +163,7 @@ public sealed class JadeParameterAdaptationPolicy :
             {
                 f =
                     DeRandomDistributions.SampleCauchy(
-                        random,
+                        random, // Continue sampling from the stream supplied by the caller.
                         MeanDifferentialWeight,
                         DistributionScale);
             }
@@ -204,11 +204,11 @@ public sealed class JadeParameterAdaptationPolicy :
 
         if (feedback.Length !=
             context.ActivePopulationSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.",
                 nameof(feedback));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int successes = 0;
         double sumCr = 0.0;
@@ -223,11 +223,11 @@ public sealed class JadeParameterAdaptationPolicy :
                 ref feedback[target];
 
             if (item.TargetIndex != target)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Selection feedback must be ordered by target index.",
                     nameof(feedback));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             if (!item.Accepted)
             {
@@ -282,10 +282,10 @@ public sealed class JadeParameterAdaptationPolicy :
         if (!double.IsFinite(value) ||
             value < 0.0 ||
             value > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName);
-        }
+        } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateActivePopulation(
@@ -294,9 +294,9 @@ public sealed class JadeParameterAdaptationPolicy :
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up JadeParameterAdaptationPolicy.

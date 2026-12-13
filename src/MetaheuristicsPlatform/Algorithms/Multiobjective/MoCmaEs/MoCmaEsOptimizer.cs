@@ -35,7 +35,7 @@ public sealed class MoCmaEsOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.MoCmaEs,
             Name = "Multi-objective CMA-ES",
             Acronym = "MO-CMA-ES",
@@ -63,13 +63,13 @@ public sealed class MoCmaEsOptimizer :
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom(
                 options,
                 out ulong seed);
 
-        int evaluations = 0;
-        int dimension = problem.SearchSpace.Dimension;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
+        int dimension = problem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
 
         List<MoCandidate> initial =
             MultiobjectiveToolkit.Initialize(
@@ -123,7 +123,7 @@ public sealed class MoCmaEsOptimizer :
                         parent.Covariance);
 
                 double[] normal =
-                    new double[dimension];
+                    new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
                 for (int coordinate = 0;
                      coordinate < dimension;
@@ -133,7 +133,7 @@ public sealed class MoCmaEsOptimizer :
                             random);
 
                 double[] step =
-                    new double[dimension];
+                    new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
                 double[] child =
                     (double[])parent.Candidate.Position.Clone();

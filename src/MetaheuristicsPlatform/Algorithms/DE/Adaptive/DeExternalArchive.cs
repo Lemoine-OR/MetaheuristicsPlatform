@@ -25,16 +25,16 @@ public sealed class DeExternalArchive :
         int dimension) // Number of coordinates per solution or archived vector.
     { // Establish the initial state of DeExternalArchive.
         if (capacity <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(capacity));
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         Capacity = capacity;
         Dimension = dimension;
@@ -70,11 +70,11 @@ public sealed class DeExternalArchive :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (vector.Length != Dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Archive vector dimension mismatch.",
                 nameof(vector));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (_count < Capacity)
         {
@@ -86,7 +86,7 @@ public sealed class DeExternalArchive :
         }
 
         int removedIndex =
-            random.NextInt32(
+            random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 Capacity + 1);
 
         if (removedIndex == Capacity)
@@ -106,10 +106,10 @@ public sealed class DeExternalArchive :
         int index)
     {
         if ((uint)index >= (uint)_count)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(index));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return GetSlotReadOnly(index);
     }
@@ -120,21 +120,21 @@ public sealed class DeExternalArchive :
     /// </summary>
     public void TrimToCount(
         int maxCount,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (maxCount < 0 ||
             maxCount > Capacity)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(maxCount));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         while (_count > maxCount)
         { // Perform one pass while the loop condition still permits progress.
             int removedIndex =
-                random.NextInt32(
+                random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     _count);
 
             int lastIndex =
@@ -161,20 +161,20 @@ public sealed class DeExternalArchive :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Cannot sample an empty DE archive.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (destination.Length != Dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Destination dimension mismatch.",
                 nameof(destination));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int index =
-            random.NextInt32(
+            random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 _count);
 
         GetSlotReadOnly(index)

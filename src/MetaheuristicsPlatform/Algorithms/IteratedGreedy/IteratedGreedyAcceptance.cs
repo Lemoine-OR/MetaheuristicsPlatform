@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 
 /// <summary>Acceptance data for one complete reconstructed Iterated Greedy candidate.</summary>
 public readonly record struct IteratedGreedyAcceptanceContext(
-    OptimizationSense Sense,
+    OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
     long Iteration,
     double CurrentObjective,
     double CandidateObjective,

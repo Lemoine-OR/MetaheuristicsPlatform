@@ -28,7 +28,7 @@ public sealed class PsoSocialDescriptorTests
                 4.1,
                 EqualInformerWeightProvider.Instance);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.Descriptor.IsPublishedExactStructure);
 
         Assert.DoesNotContain(

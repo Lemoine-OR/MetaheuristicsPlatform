@@ -83,12 +83,12 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.MemeticAlgorithm,
         Name = "Memetic Algorithm - Moscato",
         Acronym = "MA",
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families =
+        Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.Evolutionary |
             MetaheuristicFamily.LocalSearch |
             MetaheuristicFamily.Hybrid,
@@ -96,12 +96,12 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             MetaheuristicMechanism.EvolutionaryOperators |
             MetaheuristicMechanism.Hybrid |
             MetaheuristicMechanism.Adaptive,
-        SearchSpaces =
-            SearchSpaceKind.Continuous |
-            SearchSpaceKind.Binary |
-            SearchSpaceKind.Integer |
-            SearchSpaceKind.Permutation |
-            SearchSpaceKind.Combinatorial |
+        SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+            SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.

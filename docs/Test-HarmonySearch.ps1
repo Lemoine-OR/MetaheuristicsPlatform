@@ -11,8 +11,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
-        throw "Harmony Search validation: missing '$Relative'."
-    }
+        throw "Harmony Search validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -23,9 +23,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version][string]$version.version -lt [version]"0.55.0") {
-    throw "Harmony Search validation requires repository version 0.55.0 or later."
-}
+if ([version][string]$version.version -lt [version]"0.55.0") { # Check the repository version against the guard used by this validator.
+    throw "Harmony Search validation requires repository version 0.55.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $requiredFiles =
     @(
@@ -40,9 +40,9 @@ $requiredFiles =
     )
 
 foreach ($relative in $requiredFiles) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) {
-        throw "Harmony Search validation: required file missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) { # Check that the required path exists before accessing it.
+        throw "Harmony Search validation: required file missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $optimizer =
@@ -74,8 +74,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $optimizer.Contains($marker) -and
         -not $parameters.Contains($marker)) {
 
-        throw "Harmony Search validation: implementation marker '$marker' is missing."
-    }
+        throw "Harmony Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($doi in @(
@@ -83,9 +83,9 @@ foreach ($doi in @(
     "10.1016/j.amc.2006.11.033",
     "10.1016/j.amc.2007.09.004"
 )) {
-    if (-not $references.Contains($doi)) {
-        throw "Harmony Search validation: scientific DOI '$doi' is missing."
-    }
+    if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
+        throw "Harmony Search validation: scientific DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 if (-not $tests.Contains("SameSeedProducesSameResult") -or
@@ -93,8 +93,8 @@ if (-not $tests.Contains("SameSeedProducesSameResult") -or
     -not $tests.Contains("EvaluationBudgetMayStopDuringHarmonyMemoryInitialization") -or
     -not $tests.Contains("FactoryCreatesHarmonySearch")) {
 
-    throw "Harmony Search validation: focused regression tests are incomplete."
-}
+    throw "Harmony Search validation: focused regression tests are incomplete." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -103,15 +103,15 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $matchItems =
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
             "harmony-search-geem-kim-loganathan-2001"
-        }
+        } # Finish matching the requested catalog identity.
     )
 
-if ($matchItems.Count -ne 1) {
-    throw "Harmony Search validation: canonical catalog identity must occur exactly once."
-}
+if ($matchItems.Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "Harmony Search validation: canonical catalog identity must occur exactly once." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $entry = # Select the catalog entry associated with this documentation target.
     $matchItems[0]
@@ -119,27 +119,27 @@ $entry = # Select the catalog entry associated with this documentation target.
 if ([string]$entry.doi -ne
     "10.1177/003754970107600201") {
 
-    throw "Harmony Search validation: primary DOI mismatch."
-}
+    throw "Harmony Search validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 if ([string]$entry.category -ne
     "other-metaheuristics") {
 
-    throw "Harmony Search validation: documentary family classification mismatch."
-}
+    throw "Harmony Search validation: documentary family classification mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (-not ([string]$entry.update).Contains("\begin{aligned}")) {
-    throw "Harmony Search validation: aligned mathematical update block is missing."
-}
+if (-not ([string]$entry.update).Contains("\begin{aligned}")) { # Check that this source or generated artifact contains the required marker.
+    throw "Harmony Search validation: aligned mathematical update block is missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 if ($page.Contains('\\f') -or
     $page.Contains('\\begin') -or
     $page.Contains('\\end')) {
 
-    throw (
+    throw ( # Report the missing marker so the affected input can be identified.
         "Harmony Search validation: scientific page contains doubled Doxygen/TeX " +
         "command escaping. PowerShell here-strings preserve backslashes literally.")
-}
+} # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "## General description", # Require an overview of the algorithm.
@@ -164,8 +164,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "separate public identity since v0.57.0"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "Harmony Search validation: algorithm page is missing '$marker'."
-    }
+        throw "Harmony Search validation: algorithm page is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host `

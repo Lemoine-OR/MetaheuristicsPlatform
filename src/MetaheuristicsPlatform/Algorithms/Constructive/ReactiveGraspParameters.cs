@@ -19,11 +19,11 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     /// The default platform grid is 0.0, 0.1, ..., 1.0.
     /// </summary>
     public double[] AlphaValues
-    {
+    { // Keep the property's read and write policies with its declaration.
         get => _alphaValues;
         set => _alphaValues =
             value ?? throw new ArgumentNullException(nameof(value));
-    }
+    } // Close the access contract before the next type member.
 
     /// <summary>
     /// Number of completed Reactive GRASP observations between probability-update attempts.
@@ -37,48 +37,48 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     /// <inheritdoc />
     public void Validate()
     { // Check the preconditions handled by Validate.
-        if (MaximumIterations <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        }
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
+        } // Continue into the operation only when the guard permits it.
 
         if (_alphaValues.Length == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reactive GRASP requires at least one alpha value.",
                 nameof(AlphaValues));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         for (int i = 0; i < _alphaValues.Length; i++) // Visit each element of _alphaValues in index order.
         { // Process the current item selected by the i index.
             double alpha = _alphaValues[i];
 
             if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(AlphaValues),
                     "Every Reactive GRASP alpha value must be finite and lie in [0,1].");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             for (int j = 0; j < i; j++)
             { // Process the current item selected by the j index.
                 if (_alphaValues[j].Equals(alpha))
-                {
+                { // Stop at the input or state boundary when the preceding guard fails.
                     throw new ArgumentException( // Fail before using arguments that violate the input contract.
                         "Reactive GRASP alpha values must be unique.",
                         nameof(AlphaValues));
-                }
+                } // Continue into the operation only when the guard permits it.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
         if (ProbabilityUpdatePeriod <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(ProbabilityUpdatePeriod));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumConstructionSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ReactiveGraspParameters.

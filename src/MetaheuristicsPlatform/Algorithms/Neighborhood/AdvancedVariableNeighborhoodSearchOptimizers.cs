@@ -30,7 +30,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "reduced-variable-neighborhood-search",
         Name = "Reduced Variable Neighborhood Search",
         Acronym = "RVNS",
@@ -38,15 +38,15 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
-                       SearchSpaceKind.Integer | SearchSpaceKind.Permutation |
+                       SearchSpaceKind.Integer | SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.MladenovicHansen1997,
             VariableNeighborhoodSearchReferences.HansenMladenovic2001,
             AdvancedVariableNeighborhoodSearchReferences.HansenMladenovicTodosijevicHanafi2017
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -88,9 +88,9 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop);
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         int acceptedCandidates = 0;
 
@@ -134,9 +134,9 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
 
                 stop = context.EvaluateStopping(state);
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing cycle.
 
@@ -155,11 +155,11 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
 
         if (shakingNeighborhoods.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one shaking neighborhood is required.",
                 nameof(shakingNeighborhoods));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         var copy =
             new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];
@@ -220,11 +220,11 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(localSearchNeighborhoods);
 
         if (localSearchNeighborhoods.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one VND local-search neighborhood is required.",
                 nameof(localSearchNeighborhoods));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _localSearchNeighborhoods =
             new ILocalSearchProcedure<TSolution>[localSearchNeighborhoods.Count];
@@ -240,7 +240,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "general-variable-neighborhood-search",
         Name = "General Variable Neighborhood Search",
         Acronym = "GVNS",
@@ -248,14 +248,14 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
-                       SearchSpaceKind.Integer | SearchSpaceKind.Permutation |
+                       SearchSpaceKind.Integer | SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.HansenMladenovic2001,
             AdvancedVariableNeighborhoodSearchReferences.HansenMladenovicTodosijevicHanafi2017
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -297,9 +297,9 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop);
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         var vnd = new VariableNeighborhoodDescentProcedure<TSolution>(
             _localSearchNeighborhoods,
@@ -329,9 +329,9 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 
                 stop = context.EvaluateStopping(state);
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 LocalSearchProcedureResult localResult = vnd.Improve(
                     ref candidate,
@@ -367,9 +367,9 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 
                 stop = context.EvaluateStopping(state);
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing cycle.
 
@@ -389,11 +389,11 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
 
         if (shakingNeighborhoods.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one shaking neighborhood is required.",
                 nameof(shakingNeighborhoods));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         var copy =
             new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];
@@ -462,7 +462,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "skewed-variable-neighborhood-search-hansen-mladenovic-2001",
         Name = "Skewed Variable Neighborhood Search - Hansen-Mladenovic",
         Acronym = "SVNS",
@@ -470,14 +470,14 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
-                       SearchSpaceKind.Integer | SearchSpaceKind.Permutation |
+                       SearchSpaceKind.Integer | SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.HansenMladenovic2001,
             AdvancedVariableNeighborhoodSearchReferences.HansenMladenovicTodosijevicHanafi2017
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -519,9 +519,9 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop);
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         int acceptedCandidates = 0;
         long acceptedLocalMoves = 0;
@@ -548,9 +548,9 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
                 stop = context.EvaluateStopping(state);
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 LocalSearchProcedureResult localResult = _localSearch.Improve(
                     ref candidate,
@@ -576,10 +576,10 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                         _distance.Distance(in current, in candidate);
 
                     if (!double.IsFinite(distance) || distance < 0.0)
-                    {
+                    { // Reject values that fail the numeric validity check before further arithmetic.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "SVNS solution distance must be finite and non-negative.");
-                    }
+                    } // Keep the validation failure inside the guard condition.
 
                     double skewedCandidate =
                         problem.Sense == OptimizationSense.Minimize
@@ -614,9 +614,9 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
                 stop = context.EvaluateStopping(state);
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing cycle.
 
@@ -636,11 +636,11 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
 
         if (shakingNeighborhoods.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one shaking neighborhood is required.",
                 nameof(shakingNeighborhoods));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         var copy =
             new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];

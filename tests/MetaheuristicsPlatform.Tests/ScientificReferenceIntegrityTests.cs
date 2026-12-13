@@ -12,7 +12,7 @@ public sealed class ScientificReferenceIntegrityTests
             ScientificReferenceIntegrity.NormalizeDoi("https://doi.org/10.1007/s10107-003-0395-5")); // Read the observed result to compare against the expectation.
 
         var refs = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             new LockedScientificReference("lb", "10.1007/s10107-003-0395-5", "Fischetti and Lodi (2003).")
         };
 

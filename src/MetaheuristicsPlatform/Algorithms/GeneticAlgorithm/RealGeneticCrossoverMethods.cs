@@ -30,10 +30,10 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         ArgumentNullException.ThrowIfNull(upperBounds);
 
         if (lowerBounds.Count != upperBounds.Count)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Lower and upper bound vectors must have equal lengths.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(distributionIndex) || distributionIndex < 0.0)
             throw new ArgumentOutOfRangeException(nameof(distributionIndex));
@@ -41,10 +41,10 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         if (!double.IsFinite(perVariableCrossoverProbability) ||
             perVariableCrossoverProbability < 0.0 ||
             perVariableCrossoverProbability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(perVariableCrossoverProbability));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         _lowerBounds = lowerBounds.ToArray();
         _upperBounds = upperBounds.ToArray();
@@ -56,10 +56,10 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             if (!double.IsFinite(_lowerBounds[index]) ||
                 !double.IsFinite(_upperBounds[index]) ||
                 _lowerBounds[index] > _upperBounds[index])
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Bounds must be finite and lower <= upper.");
-            }
+            } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing index.
 
         DistributionIndex = distributionIndex;
@@ -90,10 +90,10 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
 
         if (firstParent.Length != secondParent.Length ||
             firstParent.Length != _lowerBounds.Length)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "SBX parents and bound vectors must have equal lengths.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ValidateInsideBounds(firstParent);
         ValidateInsideBounds(secondParent);
@@ -192,11 +192,11 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             if (!double.IsFinite(value) ||
                 value < _lowerBounds[index] ||
                 value > _upperBounds[index])
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(values),
                     "SBX requires finite parents inside the configured bounds.");
-            }
+            } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing index.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BoundedSimulatedBinaryGeneticCrossoverMethod.

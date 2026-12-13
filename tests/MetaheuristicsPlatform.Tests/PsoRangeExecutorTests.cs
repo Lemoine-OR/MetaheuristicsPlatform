@@ -13,7 +13,7 @@ public sealed class PsoRangeExecutorTests
             100,
             10,
             new PsoExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Sequential
             },
             (start, end) =>
@@ -25,7 +25,7 @@ public sealed class PsoRangeExecutorTests
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             visits,
             static count => Assert.Equal(1, count));
     } // End the scenario after all assertions have been evaluated.
@@ -39,7 +39,7 @@ public sealed class PsoRangeExecutorTests
             1_000,
             100,
             new PsoExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Parallel,
                 MaxDegreeOfParallelism = 4
             },
@@ -53,7 +53,7 @@ public sealed class PsoRangeExecutorTests
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             visits,
             static count => Assert.Equal(1, count));
     } // End the scenario after all assertions have been evaluated.

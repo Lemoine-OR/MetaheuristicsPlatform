@@ -47,7 +47,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         ValidateCommon(initiatingFitness, context, solutionCloner, maximumPathSteps);
 
@@ -74,14 +74,14 @@ public sealed class AdvancedPathRelinkingProcedure<
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         ValidateCommon(initiatingFitness, context, solutionCloner, maximumPathSteps);
 
         if (double.IsNaN(guidingFitness))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(guidingFitness));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         executionOptions.Validate();
 
@@ -150,7 +150,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         PathRelinkingProcedureResult<TSolution> backward =
             RunDirectional(
@@ -218,7 +218,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         TSolution current = solutionCloner.Clone(startSolution);
         double currentFitness = startFitness;
@@ -263,11 +263,11 @@ public sealed class AdvancedPathRelinkingProcedure<
             }
 
             if (!selected.Selected)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Path relinking has positive remaining distance but the domain " +
                     "neighborhood exposed no target-directed move.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             TMove selectedMove = selected.Move;
 
@@ -277,11 +277,11 @@ public sealed class AdvancedPathRelinkingProcedure<
                 GetValidatedDistance(in current, in targetSolution, context.Problem);
 
             if (nextDistance >= currentDistance)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The selected path-relinking move did not strictly decrease " +
                     "the distance to the guiding solution.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             currentDistance = nextDistance;
             currentFitness = selected.Fitness;
@@ -302,7 +302,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return new PathRelinkingProcedureResult<TSolution>(
                     best,
                     bestFitness,
@@ -310,7 +310,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     candidateEvaluations,
                     currentDistance == 0,
                     stop);
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
 
         return new PathRelinkingProcedureResult<TSolution>(
@@ -336,7 +336,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         TSolution left = solutionCloner.Clone(initiatingSolution);
         TSolution right = solutionCloner.Clone(guidingSolution);
@@ -411,11 +411,11 @@ public sealed class AdvancedPathRelinkingProcedure<
             }
 
             if (!selected.Selected)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Mixed path relinking has positive remaining endpoint distance but " +
                     "the active endpoint exposed no target-directed move.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             TMove selectedMove = selected.Move;
 
@@ -434,11 +434,11 @@ public sealed class AdvancedPathRelinkingProcedure<
                 GetValidatedDistance(in left, in right, context.Problem);
 
             if (nextDistance >= currentDistance)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The selected mixed path-relinking move did not strictly decrease " +
                     "the distance between active endpoints.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             currentDistance = nextDistance;
             pathSteps++;
@@ -478,7 +478,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return new PathRelinkingProcedureResult<TSolution>(
                     best,
                     bestFitness,
@@ -486,7 +486,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     candidateEvaluations,
                     currentDistance == 0,
                     stop);
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
 
         return new PathRelinkingProcedureResult<TSolution>(
@@ -510,7 +510,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         PathRelinkingMoveSelectionStrategy selection,
         double alpha,
         OptimizationContext<TSolution> context,
-        CancellationToken cancellationToken) =>
+        CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
         selection switch
         {
             PathRelinkingMoveSelectionStrategy.Greedy =>
@@ -538,7 +538,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         double currentFitness,
         in TSolution target,
         OptimizationContext<TSolution> context,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         TEnumerator enumerator =
             _neighborhood.GetEnumerator(in current, in target, context.Problem);
@@ -602,7 +602,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         in TSolution target,
         double alpha,
         OptimizationContext<TSolution> context,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         CandidateProbe[] buffer =
             ArrayPool<CandidateProbe>.Shared.Rent(16);
@@ -629,10 +629,10 @@ public sealed class AdvancedPathRelinkingProcedure<
                         in move);
 
                 if (!double.IsFinite(candidateFitness))
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Greedy-randomized path relinking requires finite candidate objectives.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 long evaluationIndex =
                     context.RegisterExternalProbeEvaluation(candidateFitness);
@@ -709,10 +709,10 @@ public sealed class AdvancedPathRelinkingProcedure<
             } // Finish the current indexed update before advancing i.
 
             if (eligibleCount <= 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The greedy-randomized path-relinking restricted candidate list is empty.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             int selectedOrdinal = context.Random.NextInt32(eligibleCount);
 
@@ -750,7 +750,7 @@ public sealed class AdvancedPathRelinkingProcedure<
     private static bool IsEligible(
         double fitness,
         double threshold,
-        OptimizationSense sense) =>
+        OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         sense == OptimizationSense.Minimize
             ? fitness <= threshold
             : fitness >= threshold;
@@ -793,12 +793,12 @@ public sealed class AdvancedPathRelinkingProcedure<
         int distance = _distance.GetDistance(in first, in second, problem);
 
         if (distance < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Path-relinking distance must be non-negative.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        return distance;
+        return distance; // Return the distance after accumulating the contributions from the compared inputs.
     }
 
     private double EvaluateCandidate(
@@ -815,10 +815,10 @@ public sealed class AdvancedPathRelinkingProcedure<
                 out double candidateFitness))
         {
             if (double.IsNaN(candidateFitness))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The path-relinking delta evaluator returned NaN.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return candidateFitness;
         }
@@ -831,10 +831,10 @@ public sealed class AdvancedPathRelinkingProcedure<
             double evaluatedFitness = problem.Evaluate(solution);
 
             if (double.IsNaN(evaluatedFitness))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The objective returned NaN during path relinking.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return evaluatedFitness;
         } // Leave the protected operation through its cleanup path.
@@ -854,14 +854,14 @@ public sealed class AdvancedPathRelinkingProcedure<
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (double.IsNaN(initiatingFitness))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(initiatingFitness));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (maximumPathSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumPathSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
     private static void ReturnBuffer(CandidateProbe[] buffer) =>

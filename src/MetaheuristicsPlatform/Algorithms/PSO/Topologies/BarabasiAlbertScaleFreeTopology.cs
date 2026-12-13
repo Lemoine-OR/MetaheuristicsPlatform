@@ -24,15 +24,15 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of BarabasiAlbertScaleFreeTopology.
         if (initialCliqueSize < 2)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(initialCliqueSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (edgesPerNewNode <= 0 ||
             edgesPerNewNode > initialCliqueSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(edgesPerNewNode));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         InitialCliqueSize = initialCliqueSize;
         EdgesPerNewNode = edgesPerNewNode;
@@ -48,7 +48,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "scale-free-barabasi-albert",
         Name = "Scale Free (Barabasi-Albert style)",
         Dynamics = PsoTopologyDynamics.RandomStatic,
@@ -60,7 +60,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -68,10 +68,10 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         int n = context.SwarmSize;
 
         if (InitialCliqueSize > n)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Initial clique size cannot exceed swarm size.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         var builder = new UndirectedGraphBuilder(n);
         int[] degrees = new int[n];
@@ -97,7 +97,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
                     degrees,
                     node,
                     selected,
-                    random);
+                    random); // Continue sampling from the stream supplied by the caller.
 
                 selected.Add(target);
             } // Return to the condition before attempting another pass.
@@ -118,7 +118,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         int[] degrees,
         int exclusiveUpperBound,
         HashSet<int> excluded,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         long totalWeight = 0;
 

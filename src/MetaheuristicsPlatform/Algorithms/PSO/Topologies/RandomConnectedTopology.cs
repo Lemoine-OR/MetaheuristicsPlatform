@@ -18,9 +18,9 @@ public sealed class RandomConnectedTopology : IPsoTopology
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of RandomConnectedTopology.
         if (extraEdgeProbability is < 0.0 or > 1.0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(extraEdgeProbability));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ExtraEdgeProbability = extraEdgeProbability;
         IncludeSelf = includeSelf;
@@ -33,7 +33,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "random-connected",
         Name = "Random Connected",
         Dynamics = PsoTopologyDynamics.RandomStatic,
@@ -45,7 +45,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.

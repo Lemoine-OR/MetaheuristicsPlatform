@@ -62,14 +62,14 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
 
         if (QualityReferenceSetSize <= 0 ||
             QualityReferenceSetSize >= ReferenceSetSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(QualityReferenceSetSize),
                 "The initial RefSet must reserve at least one position for quality and one for diversity.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (MaximumIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
 
         if (!Enum.IsDefined(ReferenceSetRefreshMode))
             throw new ArgumentOutOfRangeException(nameof(ReferenceSetRefreshMode));
@@ -78,9 +78,9 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumReferenceSetRebuilds));
 
         if (RebuildDiversificationPopulationSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RebuildDiversificationPopulationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ScatterSearchParameters.

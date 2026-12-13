@@ -9,8 +9,8 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "v0.26 GLS validation: missing '$Relative'."
-    }
+        throw "v0.26 GLS validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -24,17 +24,17 @@ function Require-Contains(
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if (-not $text.Contains($marker)) {
-            throw "v0.26 GLS validation: '$Relative' is missing '$marker'."
-        }
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "v0.26 GLS validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
 $versionText = [version]([string]$version.version)
-if ($versionText -lt [version]"0.26.0") {
-    throw "v0.26 GLS validation: expected repository version 0.26.0 or later."
-}
+if ($versionText -lt [version]"0.26.0") { # Check the repository version against the guard used by this validator.
+    throw "v0.26 GLS validation: expected repository version 0.26.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -113,20 +113,20 @@ $ids =
 
 if ($ids -notcontains
     "guided-local-search-voudouris-tsang-1999") {
-    throw "v0.26 GLS validation: documentation catalog is missing GLS."
-}
+    throw "v0.26 GLS validation: documentation catalog is missing GLS." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (@($catalog.algorithms).Count -lt 16) {
-    throw "v0.26 GLS validation: expected at least sixteen public algorithms."
-}
+if (@($catalog.algorithms).Count -lt 16) { # Check the number of matching entries before using the result.
+    throw "v0.26 GLS validation: expected at least sixteen public algorithms." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $readme = Read-Utf8 "README.md"
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "guided-local-search-voudouris-tsang-1999"
 )) {
-    if (-not $readme.Contains($marker)) {
-        throw "v0.26 GLS validation: README is missing '$marker'."
-    }
+    if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "v0.26 GLS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host `

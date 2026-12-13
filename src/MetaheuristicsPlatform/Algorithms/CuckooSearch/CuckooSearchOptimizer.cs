@@ -20,7 +20,7 @@ public sealed class CuckooSearchOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CuckooSearch,
             Name = "Cuckoo Search via Levy Flights",
             Acronym = "CS",
@@ -60,7 +60,7 @@ public sealed class CuckooSearchOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException(
                 "Cuckoo Search requires ISpanContinuousOptimizationProblem.");
 
@@ -70,7 +70,7 @@ public sealed class CuckooSearchOptimizer :
         int dimension =
             searchSpace.Dimension;
 
-        if (dimension <= 0)
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Cuckoo Search requires a positive dimension.");
 
@@ -86,7 +86,7 @@ public sealed class CuckooSearchOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
             nests[i] = new double[dimension];
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
                 problem,
@@ -110,7 +110,7 @@ public sealed class CuckooSearchOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             searchSpace.Sample(
-                context.Random,
+                context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 nests[i]);
 
             objectives[i] =
@@ -120,8 +120,8 @@ public sealed class CuckooSearchOptimizer :
 
             RequireFinite(objectives[i]);
 
-            StoppingDecision stop =
-                context.EvaluateStopping(state);
+            StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -131,7 +131,7 @@ public sealed class CuckooSearchOptimizer :
         int abandonedNests = 0;
 
         double[] candidate =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
@@ -139,7 +139,7 @@ public sealed class CuckooSearchOptimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new CuckooSearchState(
                     iteration - 1,
                     CuckooSearchPhase.Search,
@@ -151,7 +151,7 @@ public sealed class CuckooSearchOptimizer :
             int cuckoo =
                 context.Random.NextInt32(n);
 
-            for (int d = 0; d < dimension; d++)
+            for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 candidate[d] =
                     nests[cuckoo][d] +
@@ -187,14 +187,14 @@ public sealed class CuckooSearchOptimizer :
                     candidateObjective;
             }
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 state with
                 {
                     LevyFlights = levyFlights
                 };
 
             StoppingDecision cuckooStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (cuckooStop.ShouldStop)
                 return context.Complete(cuckooStop, state);
@@ -208,7 +208,7 @@ public sealed class CuckooSearchOptimizer :
             int[] worstFirst =
                 RankWorstFirst(
                     objectives,
-                    problem.Sense);
+                    problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             for (int k = 0; k < abandonCount; k++)
             { // Process the current item selected by the k index.
@@ -216,7 +216,7 @@ public sealed class CuckooSearchOptimizer :
                     worstFirst[k];
 
                 searchSpace.Sample(
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     nests[index]);
 
                 objectives[index] =
@@ -228,20 +228,20 @@ public sealed class CuckooSearchOptimizer :
 
                 abandonedNests++;
 
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with
                     {
                         AbandonedNests = abandonedNests
                     };
 
-                StoppingDecision stop =
-                    context.EvaluateStopping(state);
+                StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing k.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new CuckooSearchState(
                     iteration,
                     CuckooSearchPhase.CompletedIteration,
@@ -250,12 +250,12 @@ public sealed class CuckooSearchOptimizer :
                     abandonedNests,
                     BestObjective(objectives, problem.Sense));
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 state.IterationBestFitness,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
                 return context.Complete(iterationStop, state);
@@ -269,7 +269,7 @@ public sealed class CuckooSearchOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static double LevyStep(
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         double u =
             MantegnaSigmaBeta15 *
@@ -290,7 +290,7 @@ public sealed class CuckooSearchOptimizer :
     }
 
     private static double StandardNormal(
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         double u1 =
             Math.Max(
@@ -309,7 +309,7 @@ public sealed class CuckooSearchOptimizer :
 
     private static int[] RankWorstFirst(
         ReadOnlySpan<double> values,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int[] order =
             Enumerable.Range(
@@ -338,7 +338,7 @@ public sealed class CuckooSearchOptimizer :
 
     private static double BestObjective(
         ReadOnlySpan<double> values,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         double best =
             values[0];
@@ -355,9 +355,9 @@ public sealed class CuckooSearchOptimizer :
     private static void RequireFinite(double value)
     {
         if (!double.IsFinite(value))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Cuckoo Search requires finite objective values.");
-        }
+        } // Keep the validation failure inside the guard condition.
     }
 } // End the scope of the members that make up CuckooSearchOptimizer.

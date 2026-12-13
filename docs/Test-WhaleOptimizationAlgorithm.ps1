@@ -13,7 +13,7 @@ $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\WhaleOptimi
 foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check that the catalog, rendered page and implementation source are all available.
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
-    }
+    } # Continue only after the required path has been found.
 }
 
 $catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -25,13 +25,13 @@ if ([string]$entry[0].class -ne "WhaleOptimizationAlgorithmOptimizer") { throw "
 if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for whale-optimization-algorithm-mirjalili-lewis-2016." }
 
 $page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8)
-if (-not $page.Contains("10.1016/j.advengsoft.2016.01.008") -or -not $page.Contains("whale-optimization-algorithm-mirjalili-lewis-2016") -or -not $page.Contains("### Update equations / iterations")) {
-    throw "Scientific contract page lacks structured identity/equation sections."
-}
+if (-not $page.Contains("10.1016/j.advengsoft.2016.01.008") -or -not $page.Contains("whale-optimization-algorithm-mirjalili-lewis-2016") -or -not $page.Contains("### Update equations / iterations")) { # Check that this source or generated artifact contains the required marker.
+    throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $source = [System.IO.File]::ReadAllText($sourcePath, [System.Text.Encoding]::UTF8)
-if (-not $source.Contains("MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm") -or -not $source.Contains("WhaleOptimizationAlgorithmReferences")) {
-    throw "Scientific contract source is not bound to the canonical ID/reference object."
-}
+if (-not $source.Contains("MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm") -or -not $source.Contains("WhaleOptimizationAlgorithmReferences")) { # Check that this source or generated artifact contains the required marker.
+    throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 Write-Host "Scientific structured contract GREEN: whale-optimization-algorithm-mirjalili-lewis-2016" -ForegroundColor Green

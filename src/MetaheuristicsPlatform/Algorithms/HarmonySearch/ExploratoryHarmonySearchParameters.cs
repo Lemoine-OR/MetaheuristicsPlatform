@@ -27,29 +27,29 @@ public sealed class ExploratoryHarmonySearchParameters : IMetaheuristicParameter
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(HarmonyMemorySize));
-        }
+        } // Continue into the operation only when the guard permits it.
         if (MaximumImprovisations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumImprovisations));
-        }
+        } // Continue into the operation only when the guard permits it.
         if (!double.IsFinite(HarmonyMemoryConsiderationRate) ||
             HarmonyMemoryConsiderationRate < 0.0 ||
             HarmonyMemoryConsiderationRate > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(HarmonyMemoryConsiderationRate));
-        }
+        } // Keep the validation failure inside the guard condition.
         if (!double.IsFinite(PitchAdjustmentRate) ||
             PitchAdjustmentRate < 0.0 || PitchAdjustmentRate > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(PitchAdjustmentRate));
-        }
+        } // Keep the validation failure inside the guard condition.
         if (!double.IsFinite(StandardDeviationMultiplier) ||
             StandardDeviationMultiplier < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(StandardDeviationMultiplier));
-        }
+        } // Keep the validation failure inside the guard condition.
 
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ExploratoryHarmonySearchParameters.

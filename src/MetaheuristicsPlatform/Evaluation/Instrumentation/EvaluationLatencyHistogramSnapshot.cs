@@ -16,7 +16,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
 
     /// <summary>Total number of observations recorded by the component.</summary>
     public long TotalObservations // Total number of observations recorded by the component.
-    {
+    { // Keep the property's read and write policies with its declaration.
         get
         {
             long total = 0;
@@ -28,7 +28,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
 
             return total;
         }
-    }
+    } // Close the access contract before the next type member.
 
     /// <summary>Resolves the time boundary associated with a histogram bucket.</summary>
     /// <param name="bucketIndex">The zero-based index of the latency bucket.</param>
@@ -36,10 +36,10 @@ public sealed class EvaluationLatencyHistogramSnapshot
     public TimeSpan GetApproximateUpperBound(int bucketIndex) // Resolves the time boundary associated with a histogram bucket.
     {
         if ((uint)bucketIndex >= (uint)Buckets.Count)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(bucketIndex));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double upperTicks =
             Math.Pow(

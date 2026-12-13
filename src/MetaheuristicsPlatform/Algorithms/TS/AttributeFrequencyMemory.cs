@@ -22,9 +22,9 @@ public sealed class AttributeFrequencyMemory<TAttribute>
         IEqualityComparer<TAttribute>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of AttributeFrequencyMemory.
         if (initialCapacity < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(initialCapacity));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _frequency = new Dictionary<TAttribute, long>(
             initialCapacity,

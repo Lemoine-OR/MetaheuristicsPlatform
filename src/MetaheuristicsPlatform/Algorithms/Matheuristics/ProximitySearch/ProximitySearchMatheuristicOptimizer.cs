@@ -14,30 +14,30 @@ public sealed class ProximitySearchMatheuristicOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ProximitySearchMatheuristic,
             Name = "Proximity Search",
             Acronym = "PS",
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-            Families =
+            Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Decomposition,
-            SearchSpaces =
-                SearchSpaceKind.Continuous |
-                SearchSpaceKind.Binary |
-                SearchSpaceKind.Integer |
-                SearchSpaceKind.Combinatorial |
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+                SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     ProximitySearchMatheuristicOptimizerReferences.Primary
-                }
+                } // Keep the array entries together as one ordered input.
         };
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
@@ -57,7 +57,7 @@ public sealed class ProximitySearchMatheuristicOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
         ExactRepairToolkit.ValidateDomain(domain);
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             ExactRepairToolkit.CreateRandom(options, out ulong seed);
 
         MatheuristicPoint best =
@@ -111,11 +111,11 @@ public sealed class ProximitySearchMatheuristicOptimizer :
 
     private static ExactRepairRequest BuildProximityRequest(
         MatheuristicPoint incumbent,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double minimumImprovement,
         int nodeLimit) =>
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Mode = MatheuristicSolveMode.ProximityToReference,
             ReferenceValues = incumbent.Values,
             ObjectiveCutoff =

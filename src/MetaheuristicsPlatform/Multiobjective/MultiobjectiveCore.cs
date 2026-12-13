@@ -247,11 +247,11 @@ internal static class MultiobjectiveToolkit
     public static List<MoCandidate> Initialize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         int size,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations)
     { // Prepare the state consumed by the first search update.
         List<MoCandidate> population = new(size);
-        int dimension = problem.SearchSpace.Dimension;
+        int dimension = problem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
 
         for (int i = 0; i < size; i++)
         { // Process the current item selected by the i index.
@@ -422,7 +422,7 @@ internal static class MultiobjectiveToolkit
 
     public static MoCandidate Tournament(
         IReadOnlyList<MoCandidate> population,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         MoCandidate first =
             population[random.NextInt32(population.Count)];
@@ -443,7 +443,7 @@ internal static class MultiobjectiveToolkit
         ReadOnlySpan<double> firstParent,
         ReadOnlySpan<double> secondParent,
         IBoundedContinuousSearchSpace space,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double crossoverProbability,
         double distributionIndex)
     {
@@ -528,13 +528,13 @@ internal static class MultiobjectiveToolkit
                  betaQ * (y2 - y1));
 
             firstChild =
-                Math.Clamp(
+                Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     firstChild,
                     lower[coordinate],
                     upper[coordinate]);
 
             secondChild =
-                Math.Clamp(
+                Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     secondChild,
                     lower[coordinate],
                     upper[coordinate]);
@@ -551,7 +551,7 @@ internal static class MultiobjectiveToolkit
     public static void PolynomialMutate(
         Span<double> position,
         IBoundedContinuousSearchSpace space,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double probability,
         double distributionIndex)
     {
@@ -623,7 +623,7 @@ internal static class MultiobjectiveToolkit
             }
 
             position[coordinate] =
-                Math.Clamp(
+                Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     position[coordinate] +
                     delta * width,
                     lower[coordinate],
@@ -681,7 +681,7 @@ internal static class MultiobjectiveToolkit
         int capacity,
         int divisions,
         IReadOnlyList<OptimizationSense> senses,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         for (int i = archive.Count - 1; i >= 0; i--)
         { // Process the current item selected by the i index.
@@ -722,11 +722,11 @@ internal static class MultiobjectiveToolkit
                             pair.Value ==
                             maximumDensity)
                     .Select(pair => pair.Key)
-                    .ToArray();
+                    .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             int chosenCell =
                 crowdedCells[
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         crowdedCells.Length)];
 
             int[] occupants =
@@ -737,11 +737,11 @@ internal static class MultiobjectiveToolkit
                         index =>
                             grid.CellIds[index] ==
                             chosenCell)
-                    .ToArray();
+                    .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             archive.RemoveAt(
                 occupants[
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         occupants.Length)]);
         } // Return to the condition before attempting another pass.
 
@@ -752,7 +752,7 @@ internal static class MultiobjectiveToolkit
         IReadOnlyList<MoCandidate> archive,
         int divisions,
         IReadOnlyList<OptimizationSense> senses,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         if (archive.Count == 0)
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -767,7 +767,7 @@ internal static class MultiobjectiveToolkit
         int[] occupiedCells =
             grid.Densities.Keys
                 .OrderBy(value => value)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         double[] weights =
             new double[occupiedCells.Length];
@@ -815,11 +815,11 @@ internal static class MultiobjectiveToolkit
                     index =>
                         grid.CellIds[index] ==
                         selectedCell)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         return archive[
             members[
-                random.NextInt32(
+                random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     members.Length)]];
     }
 
@@ -828,7 +828,7 @@ internal static class MultiobjectiveToolkit
         return new MoCandidate(
             (double[])source.Position.Clone(),
             (double[])source.Objectives.Clone())
-        {
+        { // Supply the configuration values before the constructed object is used.
             Rank = source.Rank,
             Crowding = source.Crowding,
             Fitness = source.Fitness,
@@ -862,7 +862,7 @@ internal static class MultiobjectiveToolkit
 
     public static double Normalize(
         double value,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         return sense == OptimizationSense.Minimize
             ? value
@@ -1034,7 +1034,7 @@ internal static class MultiobjectiveToolkit
         } // Finish the current indexed update before advancing i.
 
         return new GridSnapshot
-        {
+        { // Supply the configuration values before the constructed object is used.
             CellIds = ids,
             Densities = densities
         };

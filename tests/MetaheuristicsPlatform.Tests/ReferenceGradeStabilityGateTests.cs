@@ -26,7 +26,7 @@ public sealed class ReferenceGradeStabilityGateTests
         ReferenceRandomStreamTrace trace = new(7UL);
         trace.DeriveSeed("main");
         var references = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             new LockedScientificReference("algorithm-id", "10.1000/example", "Example reference.")
         };
 

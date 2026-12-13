@@ -30,8 +30,8 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (ExpectedInformerCount <= 0)
             throw new ArgumentOutOfRangeException(nameof(ExpectedInformerCount));
-        if (MaximumIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         RequirePositive(InertiaWeight, nameof(InertiaWeight));
         RequirePositive(AccelerationCoefficient, nameof(AccelerationCoefficient));
     } // Return normally once the applicable validation checks have passed.

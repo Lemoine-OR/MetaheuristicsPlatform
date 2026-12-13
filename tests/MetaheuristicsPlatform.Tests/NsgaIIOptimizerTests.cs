@@ -46,8 +46,8 @@ public sealed class NsgaIIOptimizerTests
         Assert.NotEmpty(result.ParetoFront); // Require the run to retain at least one reported trade-off.
         Assert.True(result.Evaluations > 0); // Check that the run performed objective evaluations.
 
-        Assert.IsType<NsgaIIOptimizer>(
-            MetaheuristicFactory.Create<NsgaIIOptimizer>(
+        Assert.IsType<NsgaIIOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
+            MetaheuristicFactory.Create<NsgaIIOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.NsgaII));
 
         foreach (MultiobjectivePoint first in result.ParetoFront) // Select the front member whose nondominance is checked.

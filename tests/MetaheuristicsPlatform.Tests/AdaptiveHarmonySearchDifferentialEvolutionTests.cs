@@ -22,7 +22,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void OneImprovisationAddsOneEvaluation()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new AdaptiveHarmonySearchDifferentialEvolutionOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 CreateShortParameters(),
@@ -48,7 +48,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests
     public void FactoryCreatesScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var instance =
-            MetaheuristicFactory.Create<AdaptiveHarmonySearchDifferentialEvolutionOptimizer>(
+            MetaheuristicFactory.Create<AdaptiveHarmonySearchDifferentialEvolutionOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.AdaptiveHarmonySearchDifferentialEvolution);
         Assert.Equal("adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020", instance.Descriptor.Id);
     } // End the scenario after all assertions have been evaluated.
@@ -64,7 +64,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests
                         : value <= 0.0
                             ? 0.001
                             : value)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.Equal([0.001, 0.001, 0.25, 1.0, 1.0], clamped);
     } // End the scenario after all assertions have been evaluated.
@@ -120,20 +120,20 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateLinear(
-        OptimizationSense sense) =>
+        OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new(
             BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0),
             sense,
             static x => x[0]);
 
-    private static double Sphere(ReadOnlySpan<double> x)
+    private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += x[i] * x[i];
         } // Finish the current indexed update before advancing i.
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
@@ -142,7 +142,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for AdaptiveHarmonySearchDifferentialEvolutionTests.

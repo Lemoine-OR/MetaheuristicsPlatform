@@ -74,7 +74,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
             })
             .OrderBy(x => x.StableId, StringComparer.Ordinal)
             .Select(x => $"{x.StableId}|{x.Doi}|{x.Citation.Trim()}")
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         if (canonical.Select(x => x.Split('|')[0]).Distinct(StringComparer.Ordinal).Count() != canonical.Length)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.

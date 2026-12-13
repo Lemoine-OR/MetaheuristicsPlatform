@@ -32,22 +32,22 @@ public sealed class DeExecutionOptions
     { // Check the preconditions handled by Validate.
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaxDegreeOfParallelism));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (RangesPerWorker <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RangesPerWorker));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MinimumParallelWork < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumParallelWork));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Decides whether to dispatch the iteration concurrently under the execution policy.</summary>

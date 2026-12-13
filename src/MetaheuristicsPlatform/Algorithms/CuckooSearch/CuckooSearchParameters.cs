@@ -21,8 +21,8 @@ public sealed class CuckooSearchParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (NestCount < 3)
             throw new ArgumentOutOfRangeException(nameof(NestCount));
-        if (MaximumIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
+            throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         if (!double.IsFinite(DiscoveryProbability) ||
             DiscoveryProbability <= 0.0 ||
             DiscoveryProbability >= 1.0)

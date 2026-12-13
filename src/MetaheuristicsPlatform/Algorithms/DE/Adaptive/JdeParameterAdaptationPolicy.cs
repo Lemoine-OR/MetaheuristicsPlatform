@@ -53,29 +53,29 @@ public sealed class JdeParameterAdaptationPolicy :
         if (!double.IsFinite(
                 differentialWeightLowerBound) ||
             differentialWeightLowerBound <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(differentialWeightLowerBound));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(
                 differentialWeightRange) ||
             differentialWeightRange <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(differentialWeightRange));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double maximumDifferentialWeight =
             differentialWeightLowerBound +
             differentialWeightRange;
 
         if (maximumDifferentialWeight > 2.0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(differentialWeightRange),
                 "The maximum generated differential weight must not exceed 2.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ValidateProbability(
             differentialWeightAdaptationProbability,
@@ -232,11 +232,11 @@ public sealed class JdeParameterAdaptationPolicy :
 
         if (feedback.Length !=
             context.ActivePopulationSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.",
                 nameof(feedback));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         for (int target = 0;
              target < feedback.Length;
@@ -246,11 +246,11 @@ public sealed class JdeParameterAdaptationPolicy :
                 ref feedback[target];
 
             if (item.TargetIndex != target)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Selection feedback must be ordered by target index.",
                     nameof(feedback));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             if (item.Accepted)
             {
@@ -267,10 +267,10 @@ public sealed class JdeParameterAdaptationPolicy :
         if (!double.IsFinite(value) ||
             value < 0.0 ||
             value > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName);
-        }
+        } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateActivePopulation(
@@ -279,9 +279,9 @@ public sealed class JdeParameterAdaptationPolicy :
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up JdeParameterAdaptationPolicy.

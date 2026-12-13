@@ -106,7 +106,7 @@ public sealed class TabuSearchFoundationTests
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new TabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 RandomTenureMinimum = 5,
                 RandomTenureMaximum = 4
             }.Validate());
@@ -207,7 +207,7 @@ public sealed class TabuSearchFoundationTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(target: 2),
             new TabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 FixedTabuTenure = 2,
                 AspirationCriterionKind = TabuAspirationCriterionKind.BestSoFar
             },
@@ -230,7 +230,7 @@ public sealed class TabuSearchFoundationTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(target: 2),
             new TabuSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 FixedTabuTenure = 2,
                 AspirationCriterionKind = TabuAspirationCriterionKind.None
             },
@@ -367,7 +367,7 @@ public sealed class TabuSearchFoundationTests
     { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target;
         public QuadraticProblem(int target) => _target = target;
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) =>
             (solution - _target) * (double)(solution - _target);
     } // End the fixture scope for QuadraticProblem.
@@ -393,7 +393,7 @@ public sealed class TabuSearchFoundationTests
 
     private sealed class LandscapeProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for LandscapeProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => Landscape(solution);
         public static double Landscape(int x) => x switch
         {

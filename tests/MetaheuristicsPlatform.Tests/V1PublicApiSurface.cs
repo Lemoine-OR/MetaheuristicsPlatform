@@ -156,7 +156,7 @@ internal static class V1PublicApiSurface
         return signatures
             .Distinct(StringComparer.Ordinal)
             .OrderBy(value => value, StringComparer.Ordinal)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
     }
 
     private static string FormatConstructor(ConstructorInfo constructor)

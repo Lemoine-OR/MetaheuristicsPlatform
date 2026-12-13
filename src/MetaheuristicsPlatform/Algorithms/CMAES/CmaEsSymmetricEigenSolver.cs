@@ -14,18 +14,18 @@ internal static class CmaEsSymmetricEigenSolver
         Span<double> eigenvectors,
         Span<double> axisScales)
     {
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (matrix.Length != dimension * dimension ||
             eigenvectors.Length != dimension * dimension ||
             axisScales.Length != dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES eigensolver buffer dimensions are inconsistent.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         const int maximumStackDimension = 32;
         bool useStack = dimension <= maximumStackDimension;
@@ -176,10 +176,10 @@ internal static class CmaEsSymmetricEigenSolver
                 a[(i * dimension) + i];
 
             if (!double.IsFinite(eigenvalue))
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "CMA-ES covariance eigendecomposition produced a non-finite eigenvalue.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             eigenvalue =
                 Math.Max(
@@ -215,10 +215,10 @@ internal static class CmaEsSymmetricEigenSolver
 
         if (eigenvectors.Length != dimension * dimension ||
             matrix.Length != dimension * dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES reconstruction buffer dimensions are inconsistent.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         matrix.Clear();
 
@@ -279,10 +279,10 @@ internal static class CmaEsSymmetricEigenSolver
         if (eigenvectors.Length != dimension * dimension ||
             standardNormal.Length != dimension ||
             destination.Length != dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES transform buffer dimensions are inconsistent.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         destination.Clear();
 
@@ -319,13 +319,13 @@ internal static class CmaEsSymmetricEigenSolver
         if (eigenvectors.Length != dimension * dimension ||
             vector.Length != dimension ||
             destination.Length != dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES inverse-square-root buffer dimensions are inconsistent.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double[] projected =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int column = 0;
              column < dimension;

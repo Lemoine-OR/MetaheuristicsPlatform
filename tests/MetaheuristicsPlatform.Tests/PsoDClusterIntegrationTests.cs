@@ -16,7 +16,7 @@ public sealed class PsoDClusterIntegrationTests
     { // Set up the input and exercise the contract under test.
         var problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     3,
                     -5.0,
                     5.0),
@@ -39,7 +39,7 @@ public sealed class PsoDClusterIntegrationTests
 
         var parameters =
             new PsoParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 20,
                 Topology =
                     new DClusterTopology(
@@ -52,23 +52,23 @@ public sealed class PsoDClusterIntegrationTests
                         4.10),
                 Execution =
                     new PsoExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode =
                             PsoExecutionMode.Sequential
-                    }
+                    } // Finish setting the selected fields before passing the constructed object onward.
             };
 
         var optimizer =
             new ParticleSwarmOptimizer();
 
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize(
                 problem, // Supply the objective, search space, and optimization sense for this run.
                 parameters, // Apply the method-specific configuration selected by the caller.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(5),
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = 42UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.

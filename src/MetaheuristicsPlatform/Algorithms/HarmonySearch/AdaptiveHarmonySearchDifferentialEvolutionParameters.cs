@@ -43,35 +43,35 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionParameters : IMeta
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(HarmonyMemorySize));
-        }
+        } // Continue into the operation only when the guard permits it.
         if (MaximumImprovisations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumImprovisations));
-        }
+        } // Continue into the operation only when the guard permits it.
         if (!double.IsFinite(HarmonyMemoryConsiderationRate) ||
             HarmonyMemoryConsiderationRate < 0.0 ||
             HarmonyMemoryConsiderationRate > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(HarmonyMemoryConsiderationRate));
-        }
+        } // Keep the validation failure inside the guard condition.
         if (MinimumHarmonyMemorySize < 5)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MinimumHarmonyMemorySize));
-        }
+        } // Continue into the operation only when the guard permits it.
         if (MaximumHarmonyMemorySizePerDimension <= 0 ||
             MaximumFunctionEvaluationsPerDimension <= 0 ||
             LearningPeriod <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumHarmonyMemorySizePerDimension));
-        }
+        } // Continue into the operation only when the guard permits it.
         if (!double.IsFinite(PitchAdjustmentBandwidth) ||
             PitchAdjustmentBandwidth < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(PitchAdjustmentBandwidth));
-        }
+        } // Keep the validation failure inside the guard condition.
 
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up AdaptiveHarmonySearchDifferentialEvolutionParameters.

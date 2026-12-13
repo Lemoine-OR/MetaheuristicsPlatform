@@ -23,10 +23,10 @@ public sealed class DeTargetRandomStreams
         IRandomSourceFactory factory) // Callback or factory used to create the requested run component.
     { // Establish the initial state of DeTargetRandomStreams.
         if (populationSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(factory);
 

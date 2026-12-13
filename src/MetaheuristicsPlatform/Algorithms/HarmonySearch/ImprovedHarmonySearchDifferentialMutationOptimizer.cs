@@ -16,7 +16,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ImprovedHarmonySearchDifferentialMutation,
             Name = "Improved Harmony Search Based on Differential Mutation Operator",
             Acronym = "IHSDE",
@@ -57,23 +57,23 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem.Sense != OptimizationSense.Minimize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "This published Harmony Search variant is implemented for minimization only.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
-        {
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "Improved Harmony Search Based on Differential Mutation Operator requires ISpanContinuousOptimizationProblem.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("Positive dimension required.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int harmonyMemorySize = parameters.HarmonyMemorySize;
         double[][] harmonyMemory = new double[harmonyMemorySize][];
@@ -83,7 +83,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
             harmonyMemory[i] = new double[dimension];
         } // Finish the current indexed update before advancing i.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
                 problem,
@@ -132,7 +132,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
             int worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
             int bestIndex = FindBestIndex(objectiveValues, problem.Sense);
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
                     Iteration: improvisation - 1,
                     Phase: HarmonySearchPhase.Improvisation,
@@ -151,7 +151,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
                 candidate,
                 parameters,
                 searchSpace,
-                context.Random,
+                context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 improvisation);
 
             double candidateObjective = context.Evaluate(candidate, state);
@@ -171,7 +171,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
             bestIndex = FindBestIndex(objectiveValues, problem.Sense);
             worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
                     Iteration: improvisation,
                     Phase: HarmonySearchPhase.CompletedImprovisation,
@@ -188,9 +188,9 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -207,7 +207,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         Span<double> destination,
         ImprovedHarmonySearchDifferentialMutationParameters parameters,
         IBoundedContinuousSearchSpace searchSpace,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int improvisation)
     {
         _ = objectiveValues;
@@ -259,7 +259,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
 
     private static int FindBestIndex(
         ReadOnlySpan<double> values,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int index = 0;
         for (int i = 1; i < values.Length; i++)
@@ -274,7 +274,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
 
     private static int FindWorstIndex(
         ReadOnlySpan<double> values,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int index = 0;
         for (int i = 1; i < values.Length; i++)
@@ -290,10 +290,10 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
     private static void RequireFiniteObjective(double value)
     {
         if (!double.IsFinite(value))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Harmony Search variant requires finite objective values.");
-        }
+        } // Keep the validation failure inside the guard condition.
     }
 
 } // End the scope of the members that make up ImprovedHarmonySearchDifferentialMutationOptimizer.

@@ -22,25 +22,25 @@ foreach($marker in @( # Check each required content marker against the generated
     "r2 == j || r2 == r1",
     "minimization only"
 )){
-    if(-not $science.Contains([string]$marker)){
-        throw "IHSDE validation: scientific marker '$marker' is missing."
-    }
+    if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "IHSDE validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "ScaleFactorRangeIsPointSixToOne",
     "MaximizationIsRejected",
     "FactoryCreatesScientificIdentity"
 )){
-    if(-not $tests.Contains([string]$marker)){
-        throw "IHSDE validation: focused test '$marker' is missing."
-    }
+    if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "IHSDE validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){
-    if(-not $page.Contains($marker)){
-        throw "IHSDE validation: page marker '$marker' is missing."
-    }
+    if(-not $page.Contains($marker)){ # Check that this source or generated artifact contains the required marker.
+        throw "IHSDE validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 Write-Host "IHSDE scientific validation passed." -ForegroundColor Green

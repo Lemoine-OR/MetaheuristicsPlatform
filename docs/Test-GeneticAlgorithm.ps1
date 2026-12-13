@@ -9,9 +9,9 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
-    if(-not (Test-Path -LiteralPath $path)) {
-        throw "Genetic Algorithm validation: missing '$Relative'."
-    }
+    if(-not (Test-Path -LiteralPath $path)) { # Check that the required path exists before accessing it.
+        throw "Genetic Algorithm validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -25,9 +25,9 @@ function Require-Contains(
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if(-not $text.Contains($marker)) {
-            throw "Genetic Algorithm validation: '$Relative' is missing '$marker'."
-        }
+        if(-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Genetic Algorithm validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
@@ -35,9 +35,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if([version]([string]$version.version) -lt [version]"0.41.0") {
-    throw "Genetic Algorithm validation: expected version 0.41.0 or later."
-}
+if([version]([string]$version.version) -lt [version]"0.41.0") { # Check the repository version against the guard used by this validator.
+    throw "Genetic Algorithm validation: expected version 0.41.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -114,17 +114,17 @@ $ga =
         Where-Object id -eq "genetic-algorithm-generational"
     )
 
-if($ga.Count -ne 1) {
-    throw "Genetic Algorithm validation: expected exactly one canonical catalog entry."
-}
+if($ga.Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "Genetic Algorithm validation: expected exactly one canonical catalog entry." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if([string]$ga[0].factoryMode -ne "registration") {
-    throw "Genetic Algorithm validation: composed GA must use registration factory mode."
-}
+if([string]$ga[0].factoryMode -ne "registration") { # Check the catalog registration mode expected by this validator.
+    throw "Genetic Algorithm validation: composed GA must use registration factory mode." # Report an implementation registration mode that differs from the expected contract.
+} # Continue only with the expected catalog registration mode.
 
-if([string]$ga[0].doi -ne "10.1007/978-3-662-05094-1_3") {
-    throw "Genetic Algorithm validation: principal DOI mismatch."
-}
+if([string]$ga[0].doi -ne "10.1007/978-3-662-05094-1_3") { # Check the stated validation precondition.
+    throw "Genetic Algorithm validation: principal DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 Require-Contains `
     "docs\pages\algorithms\genetic-algorithm-generational.md" @( # Resolve this input relative to the repository before testing its content.

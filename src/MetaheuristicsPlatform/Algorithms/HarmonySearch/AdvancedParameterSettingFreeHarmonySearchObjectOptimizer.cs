@@ -25,7 +25,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id =
                 MetaheuristicAlgorithmIds
                     .AdvancedParameterSettingFreeHarmonySearchObject,
@@ -79,16 +79,16 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
         if (problem.Sense !=
             OptimizationSense.Minimize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "The published Object PSF-HS Equation (7) is minimization-only.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
-        {
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "Object Advanced PSF-HS requires ISpanContinuousOptimizationProblem.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace =
             continuousProblem.SearchSpace;
@@ -96,11 +96,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         int dimension =
             searchSpace.Dimension;
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Object Advanced PSF-HS requires positive dimension.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ValidateFinitePositiveSpans(
             searchSpace);
@@ -119,10 +119,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
              row++)
         { // Process the current item selected by the row index.
             harmonyMemory[row] =
-                new double[dimension];
+                new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
         } // Finish the current indexed update before advancing row.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
                 problem,
@@ -161,7 +161,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
              row++)
         { // Process the current item selected by the row index.
             searchSpace.Sample(
-                context.Random,
+                context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 harmonyMemory[row]);
 
             objectiveValues[row] =
@@ -199,7 +199,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         } // Finish the current indexed update before advancing row.
 
         double[] candidate =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         // Paper: perform HMS improvisations with fixed HMCR/PAR before Loss_start.
         int totalImprovisations = 0;
@@ -211,7 +211,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         { // Process the current item selected by the rehearsal index.
             totalImprovisations++;
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 RunOneImprovisation(
                     context,
                     searchSpace,
@@ -237,9 +237,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 state.MemoryBestFitness!.Value,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision rehearsalStop =
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -307,7 +307,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             totalImprovisations++;
             positionInBlock++;
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 RunOneImprovisation(
                     context,
                     searchSpace,
@@ -326,9 +326,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             if (state.MemoryBestFitness <=
                 parameters.TargetObjective)
             {
-                context.CompleteIteration(
+                context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                     state.MemoryBestFitness.Value,
-                    state);
+                    state); // Publish the algorithm-specific state after completing this iteration.
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop(
@@ -351,10 +351,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
                 if (!double.IsFinite(bandwidthFraction) ||
                     bandwidthFraction < 0.0)
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Object PSF-HS Equation (9) produced an invalid bandwidth fraction.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 previousBlockMean =
                     blockMean;
@@ -363,7 +363,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 completedBandwidthBlocks++;
             }
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 state with
                 {
                     CompletedAdaptiveBandwidthBlocks =
@@ -374,20 +374,20 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                         Mean(objectiveValues)
                 };
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 state.MemoryBestFitness!.Value,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision stop =
+            StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop, // Attach the current termination decision when finalizing the run.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -450,7 +450,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             par,
             bandwidthFraction,
             searchSpace,
-            context.Random);
+            context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
         double candidateObjective =
             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -511,7 +511,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         double par,
         double bandwidthFraction,
         IBoundedContinuousSearchSpace searchSpace,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         ReadOnlySpan<double> lower =
             searchSpace.LowerBounds;
@@ -529,7 +529,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 hmcr)
             {
                 int source =
-                    random.NextInt32(
+                    random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         harmonyMemory.Length);
 
                 value =
@@ -674,10 +674,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
             if (!double.IsFinite(span) ||
                 span <= 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Object Advanced PSF-HS requires finite positive coordinate spans.");
-            }
+            } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing i.
     } // Return normally once the applicable validation checks have passed.
 
@@ -685,9 +685,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         double objective)
     {
         if (!double.IsFinite(objective))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Object Advanced PSF-HS requires finite objective values.");
-        }
+        } // Keep the validation failure inside the guard condition.
     }
 } // End the scope of the members that make up AdvancedParameterSettingFreeHarmonySearchObjectOptimizer.

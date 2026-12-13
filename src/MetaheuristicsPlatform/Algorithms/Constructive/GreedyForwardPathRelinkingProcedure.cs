@@ -47,20 +47,20 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (double.IsNaN(initiatingFitness))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(initiatingFitness));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (maximumPathSteps <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumPathSteps));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         TSolution current =
             solutionCloner.Clone(initiatingSolution);
@@ -143,11 +143,11 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             } // Return to the condition before attempting another pass.
 
             if (!selected)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Path relinking has positive remaining distance but the domain " +
                     "neighborhood exposed no target-directed move.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             _moveOperator.Apply(
                 ref current,
@@ -160,11 +160,11 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                     context.Problem);
 
             if (nextDistance >= currentDistance)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The selected path-relinking move did not strictly decrease " +
                     "the distance to the guiding solution.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             currentDistance = nextDistance;
             currentFitness = selectedFitness;
@@ -230,12 +230,12 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                 problem);
 
         if (distance < 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Path-relinking distance must be non-negative.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        return distance;
+        return distance; // Return the distance after accumulating the contributions from the compared inputs.
     }
 
     private double EvaluateCandidate(
@@ -252,10 +252,10 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                 out double candidateFitness))
         {
             if (double.IsNaN(candidateFitness))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The path-relinking delta evaluator returned NaN.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return candidateFitness;
         }
@@ -275,10 +275,10 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                 problem.Evaluate(solution);
 
             if (double.IsNaN(evaluatedFitness))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The objective returned NaN during path relinking.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return evaluatedFitness;
         } // Leave the protected operation through its cleanup path.

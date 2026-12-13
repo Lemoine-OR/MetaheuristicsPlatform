@@ -20,10 +20,10 @@ public sealed class DeParameterBuffers
     public DeParameterBuffers(int capacity) // Initializes the component with the supplied settings.
     { // Establish the initial state of DeParameterBuffers.
         if (capacity <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(capacity));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         Capacity = capacity;
 
@@ -141,9 +141,9 @@ public sealed class DeParameterBuffers
     { // Check the preconditions handled by ValidateTarget.
         if ((uint)target >=
             (uint)Capacity)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(target));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up DeParameterBuffers.

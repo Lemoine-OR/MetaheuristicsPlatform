@@ -55,10 +55,10 @@ public sealed class MetropolisAcceptancePolicy :
     {
         if (!double.IsFinite(temperature) ||
             temperature <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(temperature));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         Temperature =
             temperature;
@@ -133,17 +133,17 @@ public sealed class MetropolisAcceptancePolicy :
     {
         if (!double.IsFinite(degradation) ||
             degradation < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(degradation));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(temperature) ||
             temperature <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(temperature));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         // The zero-loss endpoint is exactly one and needs no exponential evaluation.
         if (degradation == 0.0)

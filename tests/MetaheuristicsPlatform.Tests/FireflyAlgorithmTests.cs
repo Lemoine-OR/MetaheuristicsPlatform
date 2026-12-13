@@ -29,12 +29,12 @@ public sealed class FireflyAlgorithmTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void TwoFirefliesWithPureAttractionPerformExactlyOneMove()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Minimize),
                 new FireflyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2,
                     MaximumIterations = 1,
                     BaseAttractiveness = 1.0,
@@ -57,12 +57,12 @@ public sealed class FireflyAlgorithmTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsInsidePairwiseSweepWithoutCountingIteration()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Minimize),
                 new FireflyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2,
                     MaximumIterations = 10,
                     BaseAttractiveness = 1.0,
@@ -85,11 +85,11 @@ public sealed class FireflyAlgorithmTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ConstantBrightnessCompletesIterationWithoutAttractionEvaluations()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(3),
                 new FireflyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4,
                     MaximumIterations = 1
                 },
@@ -106,12 +106,12 @@ public sealed class FireflyAlgorithmTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationUsesObjectiveSenseSymmetrically()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Maximize),
                 new FireflyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2,
                     MaximumIterations = 1,
                     BaseAttractiveness = 1.0,
@@ -156,14 +156,14 @@ public sealed class FireflyAlgorithmTests
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new FireflyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 1
                 }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new FireflyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     LightAbsorptionCoefficient = -1.0
                 }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -172,10 +172,10 @@ public sealed class FireflyAlgorithmTests
     public void FactoryCreatesFireflyAlgorithm()
     { // Set up the input and exercise the contract under test.
         FireflyOptimizer optimizer =
-            MetaheuristicFactory.Create<FireflyOptimizer>(
+            MetaheuristicFactory.Create<FireflyOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.Firefly);
 
-        Assert.NotNull(
+        Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             optimizer);
     } // End the scenario after all assertions have been evaluated.
 
@@ -183,7 +183,7 @@ public sealed class FireflyAlgorithmTests
         new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new FireflyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 8,
                 MaximumIterations = 5,
                 BaseAttractiveness = 1.0,
@@ -199,7 +199,7 @@ public sealed class FireflyAlgorithmTests
     private static ContinuousOptimizationProblem
         CreateLinearProblem(OptimizationSense sense) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1,
                 -10.0,
                 10.0),
@@ -209,7 +209,7 @@ public sealed class FireflyAlgorithmTests
     private static ContinuousOptimizationProblem
         CreateConstantProblem(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -10.0,
                 10.0),
@@ -219,7 +219,7 @@ public sealed class FireflyAlgorithmTests
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -238,7 +238,7 @@ public sealed class FireflyAlgorithmTests
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -249,7 +249,7 @@ public sealed class FireflyAlgorithmTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
                 Name);
     } // End the fixture scope for NeverStoppingCriterion.

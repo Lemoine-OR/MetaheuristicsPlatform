@@ -26,11 +26,11 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(neighborhoods);
 
         if (neighborhoods.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one local-search neighborhood is required.",
                 nameof(neighborhoods));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count];
         for (int i = 0; i < neighborhoods.Count; i++)
@@ -44,7 +44,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "variable-neighborhood-descent",
         Name = "Variable Neighborhood Descent",
         Acronym = "VND",
@@ -55,10 +55,10 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = false,
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.MladenovicHansen1997,
             VariableNeighborhoodSearchReferences.HansenMladenovic2001
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <inheritdoc />
@@ -96,9 +96,9 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop);
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         var procedure = new VariableNeighborhoodDescentProcedure<TSolution>(
             _neighborhoods,
@@ -157,11 +157,11 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
 
         if (shakingNeighborhoods.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one shaking neighborhood is required.",
                 nameof(shakingNeighborhoods));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _shakingNeighborhoods =
             new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];
@@ -177,7 +177,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "variable-neighborhood-search-mladenovic-hansen",
         Name = "Variable Neighborhood Search - Mladenovic-Hansen",
         Acronym = "VNS",
@@ -188,10 +188,10 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.MladenovicHansen1997,
             VariableNeighborhoodSearchReferences.HansenMladenovic2001
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <inheritdoc />
@@ -229,9 +229,9 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop);
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         int acceptedCandidates = 0;
         long acceptedLocalMoves = 0;
@@ -256,15 +256,15 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                 _shakingNeighborhoods[neighborhoodIndex].Perturb(
                     ref candidate,
                     problem,
-                    context.Random);
+                    context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
                 double candidateFitness = context.Evaluate(candidate, state);
 
                 stop = context.EvaluateStopping(state);
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 LocalSearchProcedureResult localResult = _localSearch.Improve(
                     ref candidate,
@@ -303,9 +303,9 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
                 stop = context.EvaluateStopping(state);
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-                }
+                } // Keep the early return scoped to a positive stop decision.
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing cycle.
 

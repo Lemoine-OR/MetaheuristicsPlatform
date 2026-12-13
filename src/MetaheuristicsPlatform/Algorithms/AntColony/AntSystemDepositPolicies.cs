@@ -17,9 +17,9 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
     public ConstantAntSystemDepositPolicy(double deposit = 1.0) // Creates the policy with the supplied configuration.
     { // Establish the initial state of ConstantAntSystemDepositPolicy.
         if (!double.IsFinite(deposit) || deposit < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(deposit));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         _deposit = deposit;
     } // Complete ConstantAntSystemDepositPolicy construction after its initialization steps.
@@ -52,9 +52,9 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
     public PositiveInverseObjectiveAntSystemDepositPolicy(double q = 1.0) // Creates the policy with the supplied configuration.
     { // Establish the initial state of PositiveInverseObjectiveAntSystemDepositPolicy.
         if (!double.IsFinite(q) || q <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(q));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         _q = q;
     } // Complete PositiveInverseObjectiveAntSystemDepositPolicy construction after its initialization steps.
@@ -73,16 +73,16 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
 
         if (problem.Sense != OptimizationSense.Minimize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The Q/L Ant System deposit is defined here only for minimization problems.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(objective) || objective <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The Q/L Ant System deposit requires a finite strictly-positive objective.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return _q / objective;
     }

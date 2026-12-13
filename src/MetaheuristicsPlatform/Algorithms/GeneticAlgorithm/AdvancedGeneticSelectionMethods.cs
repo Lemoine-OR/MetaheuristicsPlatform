@@ -18,9 +18,9 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
         if (!double.IsFinite(selectedFraction) ||
             selectedFraction <= 0.0 ||
             selectedFraction > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(selectedFraction));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         SelectedFraction = selectedFraction;
     } // Complete TruncationGeneticParentSelectionMethod construction after its initialization steps.
@@ -71,9 +71,9 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         if (!double.IsFinite(selectivePressure) ||
             selectivePressure < 1.0 ||
             selectivePressure > 2.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(selectivePressure));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         SelectivePressure = selectivePressure;
     } // Complete LinearRankingGeneticParentSelectionMethod construction after its initialization steps.
@@ -117,7 +117,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         int rankedIndex =
             GeneticSelectionUtilities.SampleWeights(
                 weights,
-                random);
+                random); // Continue sampling from the stream supplied by the caller.
 
         return ranked[rankedIndex];
     }
@@ -175,7 +175,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
         int rankedIndex =
             GeneticSelectionUtilities.SampleWeights(
                 weights,
-                random);
+                random); // Continue sampling from the stream supplied by the caller.
 
         return ranked[rankedIndex];
     }
@@ -226,17 +226,17 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
                     sense);
 
             if (!double.IsFinite(weight) || weight < 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Fitness-proportionate selection requires finite non-negative explicit weights.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             weights[index] = weight;
         } // Finish the current indexed update before advancing index.
 
         return GeneticSelectionUtilities.SampleWeights(
             weights,
-            random);
+            random); // Continue sampling from the stream supplied by the caller.
     }
 } // End the scope of the members that make up ExplicitFitnessProportionateGeneticParentSelectionMethod.
 
@@ -244,27 +244,27 @@ internal static class GeneticSelectionUtilities
 { // Keep the implementation and owned state for GeneticSelectionUtilities within this type.
     public static void ValidatePopulation<TSolution>(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Check the preconditions handled by ValidatePopulation.
         ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (population.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Parent selection requires a non-empty population.",
                 nameof(population));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
     public static int[] RankBestFirst<TSolution>(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         int[] indices =
             Enumerable
                 .Range(0, population.Count)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Array.Sort(
             indices,
@@ -289,7 +289,7 @@ internal static class GeneticSelectionUtilities
 
     public static int SampleWeights(
         IReadOnlyList<double> weights,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Draw the values required by the sampling operation.
         double total = 0.0;
 
@@ -300,19 +300,19 @@ internal static class GeneticSelectionUtilities
             double weight = weights[index];
 
             if (!double.IsFinite(weight) || weight < 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Selection weights must be finite and non-negative.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             total += weight;
         } // Finish the current indexed update before advancing index.
 
         if (!double.IsFinite(total) || total <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "At least one strictly positive selection weight is required.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double threshold =
             random.NextDouble() * total;

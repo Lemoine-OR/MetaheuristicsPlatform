@@ -43,25 +43,25 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
         if (!double.IsFinite(CrossoverProbability) ||
             CrossoverProbability < 0.0 ||
             CrossoverProbability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CrossoverProbability));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(MutationProbability) ||
             MutationProbability < 0.0 ||
             MutationProbability > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MutationProbability));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (EliteCount < 0 ||
             EliteCount >= PopulationSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(EliteCount),
                 "EliteCount must be non-negative and strictly smaller than PopulationSize.");
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GeneticAlgorithmParameters.

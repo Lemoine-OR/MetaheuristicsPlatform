@@ -9,7 +9,7 @@ public sealed class ParameterSchemaRegistryTests
     { // Set up the input and exercise the contract under test.
         ParameterSchemaRegistry registry = new();
         var schema = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             new ReferenceParameterDescriptor("iterations", "System.Int32", "100", "Maximum iterations.", 1, 10000)
         };
 

@@ -28,24 +28,24 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
     public void Validate()
     { // Check the preconditions handled by Validate.
         if (!double.IsFinite(PenaltyWeight) || PenaltyWeight <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(PenaltyWeight));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (MaximumPenaltyUpdates <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumPenaltyUpdates));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumAcceptedMovesPerPenaltyPhase <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumAcceptedMovesPerPenaltyPhase));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!Enum.IsDefined(SelectionPolicy))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(SelectionPolicy));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GuidedLocalSearchParameters.

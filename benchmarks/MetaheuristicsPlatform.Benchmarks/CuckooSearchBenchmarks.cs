@@ -9,9 +9,9 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class CSScientificBenchmarks
 { // Keep scenario setup and checks for CSScientificBenchmarks together.
-    private readonly ContinuousOptimizationProblem _problem =
+    private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 30,
                 -5.0,
                 5.0),
@@ -31,7 +31,7 @@ public class CSScientificBenchmarks
             _parameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(2000),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
     private static double Sphere(
         ReadOnlySpan<double> x)
@@ -41,6 +41,6 @@ public class CSScientificBenchmarks
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
             sum += x[i] * x[i];
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 } // End the fixture scope for CSScientificBenchmarks.

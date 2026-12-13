@@ -53,7 +53,7 @@ public sealed class AdvancedIteratedGreedyTests
         algorithm.Optimize(
             new MinProblem(),
             new IteratedGreedyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 3,
                 MaximumIterations = 2
             },
@@ -88,7 +88,7 @@ public sealed class AdvancedIteratedGreedyTests
         algorithm.Optimize(
             new MinProblem(),
             new IteratedGreedyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 1,
                 MaximumIterations = 3
             },
@@ -118,7 +118,7 @@ public sealed class AdvancedIteratedGreedyTests
         algorithm.Optimize(
             new MinProblem(),
             new IteratedGreedyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2,
                 MaximumIterations = 1
             },
@@ -128,7 +128,7 @@ public sealed class AdvancedIteratedGreedyTests
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] // Supply the expected value from the fixture's contract.
-            {
+            { // List the values in the order expected by the receiving operation.
                 "destroy",
                 "partial-improve",
                 "reconstruct"
@@ -150,7 +150,7 @@ public sealed class AdvancedIteratedGreedyTests
             algorithm.Optimize(
                 new MinProblem(),
                 new IteratedGreedyParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 1,
                     MaximumIterations = 5
                 },
@@ -207,7 +207,7 @@ public sealed class AdvancedIteratedGreedyTests
         IIteratedGreedyDestructionSizePolicy policy,
         int stagnation)
     {
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new IteratedGreedyDestructionSizeContext(
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 Iteration: 1,
@@ -243,7 +243,7 @@ public sealed class AdvancedIteratedGreedyTests
 
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _value;
     } // End the fixture scope for ConstantInitial.
 
@@ -260,7 +260,7 @@ public sealed class AdvancedIteratedGreedyTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             _sizes.Add(
                 destructionSize);
@@ -280,7 +280,7 @@ public sealed class AdvancedIteratedGreedyTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution +=
                 removedComponents + 2;
@@ -294,7 +294,7 @@ public sealed class AdvancedIteratedGreedyTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution +=
                 removedComponents - 1;
@@ -314,7 +314,7 @@ public sealed class AdvancedIteratedGreedyTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             _trace.Add("destroy");
             partialSolution -= destructionSize;
@@ -335,8 +335,8 @@ public sealed class AdvancedIteratedGreedyTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random,
-            CancellationToken cancellationToken)
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             _trace.Add("partial-improve");
@@ -357,7 +357,7 @@ public sealed class AdvancedIteratedGreedyTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             _trace.Add("reconstruct");
             partialSolution += removedComponents;
@@ -372,17 +372,17 @@ public sealed class AdvancedIteratedGreedyTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense)
+            OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
         {
             if (state.Evaluations < 2)
                 return StoppingDecision.Continue(Name);
 
             if (state.AlgorithmState is not IteratedGreedyState igState ||
                 !double.IsFinite(igState.LastCandidateObjective))
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Stopping criterion received stale Iterated Greedy candidate state.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             return StoppingDecision.Stop(Name);
         }

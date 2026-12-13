@@ -15,7 +15,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm,
             Name = "Comprehensive Learning Particle Swarm Optimizer",
             Acronym = "CLPSO",
@@ -55,7 +55,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("CLPSO requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
@@ -82,7 +82,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
 
-            for (int d = 0; d < dimension; d++)
+            for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 double maxVelocity =
                     (upper[d] - lower[d]) *
@@ -105,7 +105,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         for (int particle = 0; particle < n; particle++)
             RefreshExemplars(
                 particle, exemplar[particle], personalBestFitness,
-                problem.Sense, context, n, dimension);
+                problem.Sense, context, n, dimension); // Carry the problem's minimize or maximize direction into this operation.
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
         { // Process the current item selected by the iteration index.
@@ -128,11 +128,11 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                 {
                     RefreshExemplars(
                         particle, exemplar[particle], personalBestFitness,
-                        problem.Sense, context, n, dimension);
+                        problem.Sense, context, n, dimension); // Carry the problem's minimize or maximize direction into this operation.
                     stagnation[particle] = 0;
                 }
 
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     int guide = exemplar[particle][d];
                     velocities[particle][d] =
@@ -180,7 +180,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         int particle,
         int[] destination,
         ReadOnlySpan<double> personalBestFitness,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         OptimizationContext<double[]> context,
         int swarmSize,
         int dimension)
@@ -191,7 +191,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
         bool learnsFromOther = false;
 
-        for (int d = 0; d < dimension; d++)
+        for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
         { // Process the current item selected by the d index.
             if (context.Random.NextDouble() < pc)
             {

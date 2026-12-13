@@ -174,7 +174,7 @@ internal static class HyperHeuristicToolkit
 
     public static HyperHeuristicCandidate Initialize(
         IHyperHeuristicDomain domain,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations)
     { // Prepare the state consumed by the first search update.
         IHyperHeuristicSolution solution =
@@ -190,7 +190,7 @@ internal static class HyperHeuristicToolkit
         IHyperHeuristicDomain domain,
         HyperHeuristicCandidate current,
         int heuristicIndex,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations)
     {
         IHyperHeuristicSolution solution =
@@ -211,7 +211,7 @@ internal static class HyperHeuristicToolkit
         IHyperHeuristicSolution solution,
         ref int evaluations)
     { // Keep the evaluation state and temporary results scoped to this call.
-        double objective =
+        double objective = // Keep the candidate's scalar objective for the comparison or update below.
             domain.Evaluate(solution);
 
         if (!double.IsFinite(objective))
@@ -227,7 +227,7 @@ internal static class HyperHeuristicToolkit
 
     public static double Key(
         double objective,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         return sense == OptimizationSense.Minimize
             ? objective
@@ -237,7 +237,7 @@ internal static class HyperHeuristicToolkit
     public static bool Better(
         double left,
         double right,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         return Key(left, sense) <
                Key(right, sense);
@@ -246,7 +246,7 @@ internal static class HyperHeuristicToolkit
     public static double SignedImprovement(
         double before,
         double after,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         return
             Key(before, sense) -
@@ -256,7 +256,7 @@ internal static class HyperHeuristicToolkit
     public static double Improvement(
         double before,
         double after,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         return Math.Max(
             0.0,
@@ -268,7 +268,7 @@ internal static class HyperHeuristicToolkit
 
     public static int RandomHeuristic(
         IHyperHeuristicDomain domain,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         return random.NextInt32(
             domain.Heuristics.Count);
@@ -276,7 +276,7 @@ internal static class HyperHeuristicToolkit
 
     public static int BestScoreIndex(
         IReadOnlyList<double> scores,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         double best =
             scores.Max();
@@ -284,10 +284,10 @@ internal static class HyperHeuristicToolkit
         int[] ties =
             Enumerable.Range(0, scores.Count)
                 .Where(index => scores[index] == best)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         return ties[
-            random.NextInt32(
+            random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 ties.Length)];
     }
 

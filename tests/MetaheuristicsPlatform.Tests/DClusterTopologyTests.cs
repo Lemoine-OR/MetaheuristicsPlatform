@@ -15,7 +15,7 @@ public sealed class DClusterTopologyTests
         // 19,18,...,0 from worst to best.
         double[] fitness = Enumerable.Range(0, 20)
             .Select(static value => (double)value)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         var topology = new DClusterTopology(
             clusterSize: 4,
@@ -54,7 +54,7 @@ public sealed class DClusterTopologyTests
     { // Set up the input and exercise the contract under test.
         double[] fitness = Enumerable.Range(0, 20)
             .Select(static value => (double)value)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         var topology = new DClusterTopology(
             clusterSize: 4,

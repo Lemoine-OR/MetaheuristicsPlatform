@@ -73,7 +73,7 @@ public static class DeDistinctIndexSampler
         out int r5) // Receives the fifth donor index.
     { // Draw the values required by the sampling operation.
         Sample3(
-            random,
+            random, // Continue sampling from the stream supplied by the caller.
             populationSize,
             excluded,
             out r1,
@@ -108,7 +108,7 @@ public static class DeDistinctIndexSampler
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static int NextDifferent(
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int populationSize,
         int excluded)
     {
@@ -117,7 +117,7 @@ public static class DeDistinctIndexSampler
         do
         {
             candidate =
-                random.NextInt32(
+                random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     populationSize);
         }
         while (candidate == excluded);

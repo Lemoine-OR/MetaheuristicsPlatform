@@ -100,32 +100,32 @@ public sealed class SimulatedAnnealingOptimizer<
     /// <summary>Gets the catalog identity, supported search spaces, and literature for this optimizer.</summary>
     public MetaheuristicDescriptor Descriptor { get; } =
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = "simulated-annealing-metropolis",
             Name = "Simulated Annealing",
             Acronym = "SA",
             SolutionModel =
                 MetaheuristicSolutionModel.SingleSolution,
-            Families =
+            Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased |
                 MetaheuristicFamily.LocalSearch,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
                 MetaheuristicMechanism.Trajectory,
-            SearchSpaces =
-                SearchSpaceKind.Continuous |
-                SearchSpaceKind.Binary |
-                SearchSpaceKind.Integer |
-                SearchSpaceKind.Permutation |
-                SearchSpaceKind.Combinatorial |
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+                SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
-                {
+                { // List the values in the order expected by the receiving operation.
                     SimulatedAnnealingReferences.MetropolisEtAl1953,
                     SimulatedAnnealingReferences.KirkpatrickGelattVecchi1983
-                }
+                } // Keep the array entries together as one ordered input.
         };
 
     /// <summary>Creates a fresh set of simulated-annealing parameters.</summary>
@@ -169,7 +169,7 @@ public sealed class SimulatedAnnealingOptimizer<
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
                 problem,
@@ -183,7 +183,7 @@ public sealed class SimulatedAnnealingOptimizer<
         TSolution solution =
             _initialSolutionGenerator.Create(
                 problem,
-                context.Random);
+                context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
         double temperature =
             parameters.InitialTemperature;
@@ -267,7 +267,7 @@ public sealed class SimulatedAnnealingOptimizer<
         SimulatedAnnealingState state =
             CreateState(
                 currentObjective,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 temperature,
                 temperatureLevel,
                 transitionsInLevel,
@@ -275,17 +275,17 @@ public sealed class SimulatedAnnealingOptimizer<
                 consecutiveSamplingFailures);
 
         // Give the caller a checkpoint after the initial objective, even for a run with no moves.
-        StoppingDecision stop =
+        StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
             context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                 state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return
                 context.Complete(
                     stop, // Attach the current termination decision when finalizing the run.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         long transitionIndex = 0;
 
@@ -295,16 +295,16 @@ public sealed class SimulatedAnnealingOptimizer<
 
             if (!_neighborhood.TrySampleMove(
                     in solution,
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     out TMove move))
             {
                 // A failed sample consumes neither a transition index nor a cooling-level slot.
                 consecutiveSamplingFailures++;
 
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     CreateState(
                         currentObjective,
-                        context.State.BestFitness,
+                        context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                         temperature,
                         temperatureLevel,
                         transitionsInLevel,
@@ -327,12 +327,12 @@ public sealed class SimulatedAnnealingOptimizer<
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return
                         context.Complete(
                             stop, // Attach the current termination decision when finalizing the run.
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 continue;
             }
@@ -348,11 +348,11 @@ public sealed class SimulatedAnnealingOptimizer<
                 executor.Execute(
                     ref solution,
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     in move,
                     transitionIndex,
-                    problem.Sense,
-                    context.Random,
+                    problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             // Account for candidate evaluations before publishing the new trajectory snapshot.
@@ -395,7 +395,7 @@ public sealed class SimulatedAnnealingOptimizer<
                             parameters.InitialTemperature,
                         CurrentTemperature:
                             temperature)
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         LevelAttemptedTransitions =
                             statistics.Attempts -
                             levelAttemptStart,
@@ -422,10 +422,10 @@ public sealed class SimulatedAnnealingOptimizer<
 
                 if (!double.IsFinite(nextTemperature) ||
                     nextTemperature < 0.0)
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The simulated-annealing cooling schedule returned a non-finite or negative temperature.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 // Clamp the validated schedule output to the configured minimum.
                 temperature =
@@ -442,10 +442,10 @@ public sealed class SimulatedAnnealingOptimizer<
                     statistics.Accepted;
             }
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     temperature,
                     temperatureLevel,
                     transitionsInLevel,
@@ -453,9 +453,9 @@ public sealed class SimulatedAnnealingOptimizer<
                     consecutiveSamplingFailures);
 
             // Report the completed transition before testing termination conditions.
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             if (parameters.StopAtMinimumTemperature &&
                 temperature <=
@@ -474,12 +474,12 @@ public sealed class SimulatedAnnealingOptimizer<
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return
                     context.Complete(
                         stop, // Attach the current termination decision when finalizing the run.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 

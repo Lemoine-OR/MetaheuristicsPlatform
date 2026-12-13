@@ -14,14 +14,14 @@ internal static class PsoNeighborhoodGuideCache
         PsoSocialContext context,
         IPsoTopology topology,
         PsoExecutionOptions execution,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         if (guides.Length != context.SwarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Guide buffer length must equal swarm size.",
                 nameof(guides));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (topology is FullyConnectedTopology)
         {

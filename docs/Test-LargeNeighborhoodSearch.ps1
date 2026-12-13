@@ -11,8 +11,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Large Neighborhood Search validation: missing '$Relative'."
-    }
+        throw "Large Neighborhood Search validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -23,9 +23,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version]([string]$version.version) -lt [version]"0.52.0") {
-    throw "Large Neighborhood Search validation: expected repository version 0.52.0 or later."
-}
+if ([version]([string]$version.version) -lt [version]"0.52.0") { # Check the repository version against the guard used by this validator.
+    throw "Large Neighborhood Search validation: expected repository version 0.52.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
     "src\MetaheuristicsPlatform\Algorithms\LargeNeighborhoodSearch\LargeNeighborhoodSearchOptimizer.cs",
@@ -40,9 +40,9 @@ foreach ($relative in @(
     "docs\pages\components\large-neighborhood-search-components.md",
     "docs\pages\algorithms\large-neighborhood-search-shaw-1998.md"
 )) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) {
-        throw "Large Neighborhood Search validation: missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
+        throw "Large Neighborhood Search validation: missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $source =
@@ -59,9 +59,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "incomplete and is not counted",
     "MaximumLargeNeighborhoodSearchIterations"
 )) {
-    if (-not $source.Contains($marker)) {
-        throw "Large Neighborhood Search validation: implementation marker '$marker' is missing."
-    }
+    if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Large Neighborhood Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $contracts =
@@ -74,9 +74,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "ImprovingOnlyLargeNeighborhoodAcceptancePolicy",
     "context.Sense.IsBetter("
 )) {
-    if (-not $contracts.Contains($marker)) {
-        throw "Large Neighborhood Search validation: contract marker '$marker' is missing."
-    }
+    if (-not $contracts.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Large Neighborhood Search validation: contract marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $references =
@@ -86,9 +86,9 @@ foreach ($doi in @(
     "10.1007/3-540-49481-2_30",
     "10.1007/978-1-4419-1665-5_13"
 )) {
-    if (-not $references.Contains($doi)) {
-        throw "Large Neighborhood Search validation: DOI '$doi' is missing."
-    }
+    if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
+        throw "Large Neighborhood Search validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $tests =
@@ -108,14 +108,14 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "public int NextInt32(",
     "public void Fill("
 )) {
-    if (-not $tests.Contains($marker)) {
-        throw "Large Neighborhood Search validation: focused test '$marker' is missing."
-    }
+    if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Large Neighborhood Search validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ($tests.Contains("FixedRandomSource")) {
-    throw "Large Neighborhood Search validation: test references undeclared helper 'FixedRandomSource'. Test-only helpers introduced by this release must be declared locally or verified in the exact baseline."
-}
+if ($tests.Contains("FixedRandomSource")) { # Check that this source or generated artifact contains the required marker.
+    throw "Large Neighborhood Search validation: test references undeclared helper 'FixedRandomSource'. Test-only helpers introduced by this release must be declared locally or verified in the exact baseline." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -124,23 +124,23 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entry = # Select the catalog entry associated with this documentation target.
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "large-neighborhood-search-shaw-1998"
-        }
+        } # Finish matching the requested catalog identity.
     )
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
-    throw "Large Neighborhood Search validation: public catalog identity is missing or duplicated."
-}
+    throw "Large Neighborhood Search validation: public catalog identity is missing or duplicated." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ([string]$entry[0].doi -ne "10.1007/3-540-49481-2_30") {
-    throw "Large Neighborhood Search validation: primary DOI mismatch."
-}
+if ([string]$entry[0].doi -ne "10.1007/3-540-49481-2_30") { # Check the stated validation precondition.
+    throw "Large Neighborhood Search validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) {
-    throw "Large Neighborhood Search validation: update mathematics must use aligned display layout."
-}
+if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) { # Check that this source or generated artifact contains the required marker.
+    throw "Large Neighborhood Search validation: update mathematics must use aligned display layout." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $components =
     (Read-Utf8 "docs\large-neighborhood-search-component-catalog.json") |
@@ -148,8 +148,8 @@ $components =
 
 if ([int]$components.implementedCount -ne 3 -or
     [int]$components.reviewedDeferredCount -ne 3) {
-    throw "Large Neighborhood Search validation: component counts are incorrect."
-}
+    throw "Large Neighborhood Search validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $ids =
     @(
@@ -167,9 +167,9 @@ foreach ($id in @(
     "lns.repair.constraint-lds",
     "lns.adaptive.operator-selection"
 )) {
-    if ($ids -notcontains $id) {
-        throw "Large Neighborhood Search validation: component '$id' is missing."
-    }
+    if ($ids -notcontains $id) { # Check the stated validation precondition.
+        throw "Large Neighborhood Search validation: component '$id' is missing." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 $page = # Hold the rendered page text for the checks or updates below.
@@ -183,8 +183,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "\begin{aligned}"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "Large Neighborhood Search validation: scientific-page marker '$marker' is missing."
-    }
+        throw "Large Neighborhood Search validation: scientific-page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host `

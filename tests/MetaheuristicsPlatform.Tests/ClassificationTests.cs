@@ -8,7 +8,7 @@ public sealed class ClassificationTests
     public void Descriptor_AllowsMultidimensionalClassification()
     { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = "pso",
             Name = "Particle Swarm Optimization",
             Acronym = "PSO",

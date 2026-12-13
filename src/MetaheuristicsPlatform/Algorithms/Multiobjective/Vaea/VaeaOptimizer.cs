@@ -15,7 +15,7 @@ public sealed class VaeaOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Vaea,
             Name = "Vector Angle-Based Evolutionary Algorithm",
             Acronym = "VaEA",
@@ -43,12 +43,12 @@ public sealed class VaeaOptimizer :
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        IRandomSource random =
+        IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom(
                 options,
                 out ulong seed);
 
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
         List<MoCandidate> population =
             MultiobjectiveToolkit.Initialize(

@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.DE; // Bring the algorithm family under 
 using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
@@ -90,7 +90,7 @@ public sealed class DifferentialEvolutionOptimizerTests
         DeMutationStrategy mutation,
         DeCrossoverStrategy crossover)
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             Run(
                 42UL,
                 DeExecutionMode.Sequential,
@@ -98,10 +98,10 @@ public sealed class DifferentialEvolutionOptimizerTests
                 mutation,
                 crossover);
 
-        Assert.All(
+        Assert.All( // Apply the property being tested to every returned element.
             result.BestSolution,
             value =>
-                Assert.InRange(
+                Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                     value,
                     -5.12,
                     5.12));
@@ -129,11 +129,11 @@ public sealed class DifferentialEvolutionOptimizerTests
         var optimizer =
             new DifferentialEvolutionOptimizer();
 
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize(
                 problem, // Supply the objective, search space, and optimization sense for this run.
                 new DifferentialEvolutionParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = populationSize,
                     DifferentialWeight = 0.7,
                     CrossoverProbability = 0.9,
@@ -143,21 +143,21 @@ public sealed class DifferentialEvolutionOptimizerTests
                         DeCrossoverStrategy.Binomial,
                     VariationExecution =
                         new DeExecutionOptions
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             Mode =
                                 DeExecutionMode.Sequential
-                        },
+                        }, // Finish setting the selected fields before passing the constructed object onward.
                     EvaluationExecution =
                         new EvaluationExecutionOptions
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             Mode =
                                 EvaluationExecutionMode.Sequential
-                        }
+                        } // Finish setting the selected fields before passing the constructed object onward.
                 },
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(50),
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = seed, // Fix the random stream for repeatable execution of this fixture.
                     RandomSourceFactory =
                         Xoshiro256StarStarRandomSourceFactory.Instance
@@ -224,7 +224,7 @@ public sealed class DifferentialEvolutionOptimizerTests
         return optimizer.Optimize(
             CreateSphereProblem(),
             new DifferentialEvolutionParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize =
                     mutation == DeMutationStrategy.Rand2
                         ? 72
@@ -237,23 +237,23 @@ public sealed class DifferentialEvolutionOptimizerTests
                     DeBoundaryHandling.Reflect,
                 VariationExecution =
                     new DeExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode =
                             variationMode,
                         MaxDegreeOfParallelism = 4
-                    },
+                    }, // Finish setting the selected fields before passing the constructed object onward.
                 EvaluationExecution =
                     new EvaluationExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode =
                             evaluationMode,
                         MaxDegreeOfParallelism = 4
-                    }
+                    } // Finish setting the selected fields before passing the constructed object onward.
             },
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(20),
-            new OptimizationOptions
-            {
+            new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+            { // Supply the configuration values before the constructed object is used.
                 Seed = seed // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -263,7 +263,7 @@ public sealed class DifferentialEvolutionOptimizerTests
     private static ContinuousOptimizationProblem
         CreateSphereProblem() =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 16,
                 -5.12,
                 5.12),

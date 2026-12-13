@@ -44,11 +44,11 @@ public sealed class RestartCmaEsTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void IpopDoublesPopulationAcrossRestarts()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new IpopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new RestartCmaEsParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     InitialPopulationSize = 4,
                     MaximumRestarts = 2,
                     MaximumGenerationsPerRestart = 1,
@@ -72,11 +72,11 @@ public sealed class RestartCmaEsTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void BipopBalancesSmallAndLargeBudgets()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new RestartCmaEsParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     InitialPopulationSize = 4,
                     MaximumRestarts = 3,
                     MaximumGenerationsPerRestart = 1,
@@ -107,14 +107,14 @@ public sealed class RestartCmaEsTests
     { // Set up the input and exercise the contract under test.
         RestartCmaEsParameters parameters =
             new()
-            {
+            { // Supply the configuration values before the constructed object is used.
                 InitialPopulationSize = 4,
                 MaximumRestarts = 5,
                 MaximumGenerationsPerRestart = 2,
                 InitialStepSize = 1.0
             };
 
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             bipop
                 ? new BipopCmaEsOptimizer().Optimize(
                     CreateSphere(3),
@@ -157,11 +157,11 @@ public sealed class RestartCmaEsTests
     public void RestartIdsAreRegisteredByFactory()
     { // Set up the input and exercise the contract under test.
         IpopCmaEsOptimizer ipop =
-            MetaheuristicFactory.Create<IpopCmaEsOptimizer>(
+            MetaheuristicFactory.Create<IpopCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.IpopCmaEs);
 
         BipopCmaEsOptimizer bipop =
-            MetaheuristicFactory.Create<BipopCmaEsOptimizer>(
+            MetaheuristicFactory.Create<BipopCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.BipopCmaEs);
 
         Assert.NotNull(ipop);
@@ -172,7 +172,7 @@ public sealed class RestartCmaEsTests
         new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new RestartCmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 InitialPopulationSize = 6,
                 MaximumRestarts = 3,
                 MaximumGenerationsPerRestart = 2,
@@ -187,7 +187,7 @@ public sealed class RestartCmaEsTests
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -10.0,
                 10.0),
@@ -204,7 +204,7 @@ public sealed class RestartCmaEsTests
             sum += x[i] * x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -214,7 +214,7 @@ public sealed class RestartCmaEsTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for RestartCmaEsTests.

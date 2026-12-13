@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Algorithms.DE.Execution;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
@@ -59,25 +59,25 @@ public sealed class JadeParameters :
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (PopulationSize < 4)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PopulationSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(PBestFraction) ||
             PBestFraction <= 0.0 ||
             PBestFraction > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PBestFraction));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (PopulationSize * PBestFraction < 1.0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PBestFraction),
                 "p must identify at least one p-best candidate.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(
             VariationExecution);

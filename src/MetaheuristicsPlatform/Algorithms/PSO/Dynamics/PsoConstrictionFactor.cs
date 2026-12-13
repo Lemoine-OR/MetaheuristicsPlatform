@@ -15,19 +15,19 @@ public static class PsoConstrictionFactor
     {
         if (!double.IsFinite(phi) ||
             phi <= 4.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(phi),
                 "phi must be finite and strictly greater than 4.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(kappa) ||
             kappa <= 0.0 ||
             kappa > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(kappa));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double discriminant =
             Math.Sqrt(

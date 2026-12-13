@@ -36,37 +36,37 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (MaximumImprovisations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (RehearsalMemoryCycles <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RehearsalMemoryCycles),
                 RehearsalMemoryCycles,
                 "Rehearsal memory cycles must be positive.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(PitchAdjustmentBandwidthFractionOfRange) ||
             PitchAdjustmentBandwidthFractionOfRange < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidthFractionOfRange),
                 PitchAdjustmentBandwidthFractionOfRange,
                 "Pitch-adjustment bandwidth fraction must be finite and nonnegative.");
-        }
+        } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Resolves the number of improvisations used during rehearsal.</summary>

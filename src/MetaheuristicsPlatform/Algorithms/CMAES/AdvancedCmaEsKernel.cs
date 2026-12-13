@@ -23,7 +23,7 @@ internal static class AdvancedCmaEsKernel
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -33,19 +33,19 @@ internal static class AdvancedCmaEsKernel
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
-        {
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "Advanced CMA-ES requires ISpanContinuousOptimizationProblem.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        int dimension = continuousProblem.SearchSpace.Dimension;
+        int dimension = continuousProblem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Advanced CMA-ES requires a positive search-space dimension.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int lambda =
             parameters.PopulationSize > 0
@@ -60,19 +60,19 @@ internal static class AdvancedCmaEsKernel
                 : lambda / 2;
 
         if (mu <= 0 || mu > lambda)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parameters.ParentCount),
                 "Resolved CMA-ES parent count must lie in [1,lambda].");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (mode == AdvancedCmaEsMode.ActiveFullCovariance &&
             mu >= lambda)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parameters.ParentCount),
                 "Active CMA-ES requires at least one non-parent offspring.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double[] positiveWeights = BuildPositiveWeights(mu);
         double squaredWeightSum = 0.0;
@@ -175,7 +175,7 @@ internal static class AdvancedCmaEsKernel
                 : Array.Empty<double>();
 
         double[] axisScales =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] variances =
             mode == AdvancedCmaEsMode.SeparableCovariance
@@ -228,7 +228,7 @@ internal static class AdvancedCmaEsKernel
         var gaussian =
             new CmaEsGaussianSampler();
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 descriptor,
                 problem,
@@ -263,7 +263,7 @@ internal static class AdvancedCmaEsKernel
             for (int k = 0; k < lambda; k++)
             { // Process the current item selected by the k index.
                 gaussian.Fill(
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     z);
 
                 if (mode == AdvancedCmaEsMode.ActiveFullCovariance)
@@ -308,7 +308,7 @@ internal static class AdvancedCmaEsKernel
                         sigma;
                 } // Finish the current indexed update before advancing i.
 
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new CmaEsState(
                         Generation: generation - 1,
                         PopulationSize: lambda,
@@ -317,16 +317,16 @@ internal static class AdvancedCmaEsKernel
                         ConditionNumberEstimate: conditionNumber,
                         GenerationBestFitness: generationBest);
 
-                double objective =
+                double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         candidate, // Evaluate the proposed candidate through the run's accounting context.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (!double.IsFinite(objective))
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Advanced CMA-ES requires finite objective values.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 fitness[k] = objective;
 
@@ -339,7 +339,7 @@ internal static class AdvancedCmaEsKernel
                 }
 
                 StoppingDecision partialStop =
-                    context.EvaluateStopping(state);
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (partialStop.ShouldStop)
                 {
@@ -354,7 +354,7 @@ internal static class AdvancedCmaEsKernel
                 order,
                 (left, right) =>
                     CompareFitness(
-                        problem.Sense,
+                        problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                         fitness[left],
                         fitness[right]));
 
@@ -512,19 +512,19 @@ internal static class AdvancedCmaEsKernel
 
             if (!double.IsFinite(sigma) ||
                 sigma <= 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Advanced CMA-ES step-size adaptation produced an invalid sigma.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             if (!double.IsFinite(conditionNumber) ||
                 conditionNumber <= 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Advanced CMA-ES covariance condition estimate is invalid.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new CmaEsState(
                     Generation: generation,
                     PopulationSize: lambda,
@@ -533,12 +533,12 @@ internal static class AdvancedCmaEsKernel
                     ConditionNumberEstimate: conditionNumber,
                     GenerationBestFitness: generationBest);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 generationBest,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision generationStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (generationStop.ShouldStop)
             {
@@ -666,10 +666,10 @@ internal static class AdvancedCmaEsKernel
                     rankUpdate;
 
                 if (!double.IsFinite(updated))
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Active CMA-ES covariance update became non-finite.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 covariance[rc] =
                     updated;
@@ -743,10 +743,10 @@ internal static class AdvancedCmaEsKernel
                  rankMu);
 
             if (!double.IsFinite(updated))
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "sep-CMA-ES diagonal covariance update became non-finite.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             updated =
                 Math.Max(
@@ -816,11 +816,11 @@ internal static class AdvancedCmaEsKernel
         double cMu)
     {
         if (cMu <= 0.0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parentCount),
                 "Active CMA-ES requires a parent configuration with positive rank-mu learning rate.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double[] weights =
             new double[populationSize];
@@ -869,11 +869,11 @@ internal static class AdvancedCmaEsKernel
 
         if (negativeAbsoluteSum <= 0.0 ||
             negativeSquaredSum <= 0.0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parentCount),
                 "Active CMA-ES requires at least one strictly negative ranked covariance weight.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double muEffectiveNegative =
             (negativeAbsoluteSum *
@@ -950,27 +950,27 @@ internal static class AdvancedCmaEsKernel
         if (parameters.InitialMean is not null)
         {
             if (parameters.InitialMean.Length != dimension)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "InitialMean dimension does not match the search space.",
                     nameof(parameters));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             double[] mean =
                 (double[])parameters.InitialMean.Clone();
 
             if (!searchSpace.Contains(mean))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(parameters),
                     "InitialMean must belong to the bounded search space.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return mean;
         }
 
         double[] center =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         ReadOnlySpan<double> lower =
             searchSpace.LowerBounds;
@@ -1027,10 +1027,10 @@ internal static class AdvancedCmaEsKernel
 
         if (!double.IsFinite(sigma) ||
             sigma <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to derive a valid default Advanced CMA-ES initial step size.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return sigma;
     }
@@ -1051,7 +1051,7 @@ internal static class AdvancedCmaEsKernel
     }
 
     private static int CompareFitness(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double left,
         double right)
     {

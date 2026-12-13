@@ -38,7 +38,7 @@ internal static class RestartCmaEsKernel
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -48,11 +48,11 @@ internal static class RestartCmaEsKernel
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
-        {
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException(
                 "Restart CMA-ES requires ISpanContinuousOptimizationProblem.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace =
             continuousProblem.SearchSpace;
@@ -60,11 +60,11 @@ internal static class RestartCmaEsKernel
         int dimension =
             searchSpace.Dimension;
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Restart CMA-ES requires a positive search-space dimension.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int lambda0 =
             parameters.InitialPopulationSize > 0
@@ -86,7 +86,7 @@ internal static class RestartCmaEsKernel
                 searchSpace,
                 parameters.InitialMean);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 descriptor,
                 problem,
@@ -169,7 +169,7 @@ internal static class RestartCmaEsKernel
                         InitialMean:
                             SampleUniformMean(
                                 searchSpace,
-                                context.Random));
+                                context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
             }
             else
             { // Handle the complementary case after the preceding condition failed.
@@ -193,7 +193,7 @@ internal static class RestartCmaEsKernel
                             InitialMean:
                                 SampleUniformMean(
                                     searchSpace,
-                                    context.Random));
+                                    context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
                 }
                 else
                 { // Handle the complementary case after the preceding condition failed.
@@ -221,7 +221,7 @@ internal static class RestartCmaEsKernel
                             InitialMean:
                                 SampleUniformMean(
                                     searchSpace,
-                                    context.Random));
+                                    context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
                 }
             }
 
@@ -327,7 +327,7 @@ internal static class RestartCmaEsKernel
         RunPlan plan,
         long largeBudget,
         long smallBudget,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         int dimension =
             continuousProblem.SearchSpace.Dimension;
@@ -413,13 +413,13 @@ internal static class RestartCmaEsKernel
             new double[dimension * dimension];
 
         double[] axisScales =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] pSigma =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] pC =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int i = 0; i < dimension; i++)
         { // Process the current item selected by the i index.
@@ -445,25 +445,25 @@ internal static class RestartCmaEsKernel
         for (int k = 0; k < lambda; k++)
         { // Process the current item selected by the k index.
             population[k] =
-                new double[dimension];
+                new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
             normalizedSteps[k] =
-                new double[dimension];
+                new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
             order[k] = k;
         } // Finish the current indexed update before advancing k.
 
         double[] z =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] transformed =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] deltaMean =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] whitenedDelta =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         var gaussian =
             new CmaEsGaussianSampler();
@@ -486,7 +486,7 @@ internal static class RestartCmaEsKernel
             for (int k = 0; k < lambda; k++)
             { // Process the current item selected by the k index.
                 gaussian.Fill(
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     z);
 
                 CmaEsSymmetricEigenSolver.Transform(
@@ -532,16 +532,16 @@ internal static class RestartCmaEsKernel
                         SmallPopulationEvaluationBudget: smallBudget,
                         GenerationBestFitness: generationBest);
 
-                double objective =
+                double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         candidate, // Evaluate the proposed candidate through the run's accounting context.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (!double.IsFinite(objective))
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Restart CMA-ES requires finite objective values.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 fitness[k] =
                     objective;
@@ -556,7 +556,7 @@ internal static class RestartCmaEsKernel
                 }
 
                 StoppingDecision partialStop =
-                    context.EvaluateStopping(state);
+                    context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (partialStop.ShouldStop)
                 {
@@ -725,10 +725,10 @@ internal static class RestartCmaEsKernel
                         rankMu;
 
                     if (!double.IsFinite(updated))
-                    {
+                    { // Reject values that fail the numeric validity check before further arithmetic.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "Restart CMA-ES covariance update became non-finite.");
-                    }
+                    } // Keep the validation failure inside the guard condition.
 
                     covariance[rc] =
                         updated;
@@ -748,10 +748,10 @@ internal static class RestartCmaEsKernel
 
             if (!double.IsFinite(sigma) ||
                 sigma <= 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Restart CMA-ES step-size adaptation produced an invalid sigma.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             conditionNumber =
                 CmaEsSymmetricEigenSolver.Decompose(
@@ -768,10 +768,10 @@ internal static class RestartCmaEsKernel
 
             if (!double.IsFinite(conditionNumber) ||
                 conditionNumber <= 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Restart CMA-ES covariance condition estimate is invalid.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             RestartCmaEsState completed =
                 new(
@@ -786,7 +786,7 @@ internal static class RestartCmaEsKernel
                     SmallPopulationEvaluationBudget: smallBudget,
                     GenerationBestFitness: generationBest);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 generationBest,
                 completed);
 
@@ -853,10 +853,10 @@ internal static class RestartCmaEsKernel
 
         if (!double.IsFinite(resolved) ||
             resolved > int.MaxValue)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Restart CMA-ES population schedule exceeds Int32 capacity.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return
             Math.Max(
@@ -895,7 +895,7 @@ internal static class RestartCmaEsKernel
                 lambdaLarge / 2);
 
         return
-            Math.Clamp(
+            Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 population,
                 lambda0,
                 upper);
@@ -911,27 +911,27 @@ internal static class RestartCmaEsKernel
         if (configured is not null)
         {
             if (configured.Length != dimension)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "InitialMean dimension does not match the search space.",
                     nameof(configured));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             double[] mean =
                 (double[])configured.Clone();
 
             if (!searchSpace.Contains(mean))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(configured),
                     "InitialMean must belong to the bounded search space.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return mean;
         }
 
         double[] center =
-            new double[dimension];
+            new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         ReadOnlySpan<double> lower =
             searchSpace.LowerBounds;
@@ -1012,10 +1012,10 @@ internal static class RestartCmaEsKernel
 
         if (!double.IsFinite(sigma) ||
             sigma <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to derive a valid Restart CMA-ES initial step size.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return sigma;
     }
@@ -1071,7 +1071,7 @@ internal static class RestartCmaEsKernel
     }
 
     private static int CompareFitness(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double left,
         double right)
     {

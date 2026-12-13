@@ -59,10 +59,10 @@ public static class DeAutoExecutionPolicy
         int processorCount) // The processor count considered by the scheduling heuristic.
     {
         if (processorCount <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(processorCount));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return Math.Max(
             16,
@@ -77,10 +77,10 @@ public static class DeAutoExecutionPolicy
         int processorCount) // The processor count considered by the scheduling heuristic.
     {
         if (processorCount <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(processorCount));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return Math.Max(
             768L,

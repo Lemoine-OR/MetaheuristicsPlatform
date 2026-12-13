@@ -55,7 +55,7 @@ public sealed class ShadeParameterAdaptationPolicyTests
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: populationSize,
@@ -75,12 +75,12 @@ public sealed class ShadeParameterAdaptationPolicyTests
                 buffers.GetTrial(
                     target);
 
-            Assert.InRange(
+            Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 value.DifferentialWeight,
                 double.Epsilon,
                 1.0);
 
-            Assert.InRange(
+            Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 value.CrossoverProbability,
                 0.0,
                 1.0);
@@ -119,7 +119,7 @@ public sealed class ShadeParameterAdaptationPolicyTests
             1,
             in second);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 2,
@@ -128,7 +128,7 @@ public sealed class ShadeParameterAdaptationPolicyTests
 
         DeSelectionFeedback[] feedback =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     TargetIndex: 0,
                     Accepted: true,
@@ -188,7 +188,7 @@ public sealed class ShadeParameterAdaptationPolicyTests
             buffers,
             activePopulationSize: 1);
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 1,
@@ -197,7 +197,7 @@ public sealed class ShadeParameterAdaptationPolicyTests
 
         DeSelectionFeedback[] feedback =
             new[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     TargetIndex: 0,
                     Accepted: false,

@@ -133,7 +133,7 @@ public sealed class GraspTests
             optimizer.Optimize(
                 new DistanceProblem(),
                 new GraspParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 3,
                     Alpha = 0.2
                 },
@@ -197,7 +197,7 @@ public sealed class GraspTests
 
     private sealed class DistanceProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for DistanceProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
             Math.Abs(10 - solution);
@@ -250,7 +250,7 @@ public sealed class GraspTests
 
         public int CreateInitialSolution(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => 0;
+            IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
             in int solution,
@@ -285,7 +285,7 @@ public sealed class GraspTests
 
         public int CreateInitialSolution(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => 0;
+            IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
             in int solution,
@@ -321,7 +321,7 @@ public sealed class GraspTests
 
         public int CreateInitialSolution(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => 0;
+            IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
             in int solution,
@@ -355,7 +355,7 @@ public sealed class GraspTests
 
         public int CreateInitialSolution(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => 0;
+            IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
             in int solution,
@@ -393,10 +393,10 @@ public sealed class GraspTests
 
         public GraspConstructionResult<int> Construct(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             double alpha,
             int maximumConstructionSteps,
-            CancellationToken cancellationToken) =>
+            CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
             new(_solution, 1, 1);
     } // End the fixture scope for FixedConstructionProcedure.
 
@@ -408,7 +408,7 @@ public sealed class GraspTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             solution = 10;
             double fitness = context.Evaluate(solution);
@@ -427,7 +427,7 @@ public sealed class GraspTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 

@@ -9,7 +9,7 @@ public static class PsoTopologyCatalog
     /// <summary>Creates representative built-in topology instances.</summary>
     public static IReadOnlyList<IPsoTopology> CreateDefaults() => // Creates representative built-in topology instances.
         new IPsoTopology[]
-        {
+        { // List the values in the order expected by the receiving operation.
             new FullyConnectedTopology(),
             new RingTopology(),
             new HubAndSpokeTopology(),

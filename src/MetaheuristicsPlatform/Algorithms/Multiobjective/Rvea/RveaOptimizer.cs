@@ -11,7 +11,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
 { // Keep the implementation and owned state for RveaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Rvea,
         Name = "Reference Vector Guided Evolutionary Algorithm",
         Acronym = "RVEA",
@@ -38,7 +38,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
-        int evaluations = 0;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations);
         double[][] baseReferences = ReferenceDirectionUtilities.DasDennis(problem.ObjectiveCount, parameters.ReferenceDivisions);
         double[][] references = baseReferences.Select(vector => (double[])vector.Clone()).ToArray();

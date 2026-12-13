@@ -38,11 +38,11 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (population.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Tournament selection requires a non-empty population.",
                 nameof(population));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int bestIndex =
             random.NextInt32(population.Count);

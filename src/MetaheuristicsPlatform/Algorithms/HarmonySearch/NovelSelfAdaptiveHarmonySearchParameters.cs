@@ -26,10 +26,10 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
     /// <returns>The rate used to consider harmony memory.</returns>
     public static double GetHarmonyMemoryConsiderationRate(int dimension) // Resolves the dimension-dependent memory consideration rate.
     {
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
         return 1.0 - (1.0 / (dimension + 1.0));
     }
 
@@ -37,25 +37,25 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(HarmonyMemorySize));
-        }
+        } // Continue into the operation only when the guard permits it.
         if (MaximumImprovisations <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(MaximumImprovisations));
-        }
+        } // Continue into the operation only when the guard permits it.
         if (!double.IsFinite(HarmonyMemoryConsiderationRate) ||
             HarmonyMemoryConsiderationRate < 0.0 ||
             HarmonyMemoryConsiderationRate > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(HarmonyMemoryConsiderationRate));
-        }
+        } // Keep the validation failure inside the guard condition.
         if (!double.IsFinite(FitnessStandardDeviationThreshold) ||
             FitnessStandardDeviationThreshold <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(FitnessStandardDeviationThreshold));
-        }
+        } // Keep the validation failure inside the guard condition.
 
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up NovelSelfAdaptiveHarmonySearchParameters.

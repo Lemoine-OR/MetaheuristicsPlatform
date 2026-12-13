@@ -86,7 +86,7 @@ public sealed class ThresholdAcceptingOptimizer<
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id =
                 "threshold-accepting-dueck-scheuer-1990",
             Name =
@@ -95,18 +95,18 @@ public sealed class ThresholdAcceptingOptimizer<
                 "TA",
             SolutionModel =
                 MetaheuristicSolutionModel.SingleSolution,
-            Families =
+            Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased |
                 MetaheuristicFamily.LocalSearch,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
                 MetaheuristicMechanism.Trajectory,
-            SearchSpaces =
-                SearchSpaceKind.Continuous |
-                SearchSpaceKind.Binary |
-                SearchSpaceKind.Integer |
-                SearchSpaceKind.Permutation |
-                SearchSpaceKind.Combinatorial |
+            SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+                SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+                SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed,
             IsStochastic =
                 true,
@@ -148,7 +148,7 @@ public sealed class ThresholdAcceptingOptimizer<
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context =
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
                 problem,
@@ -161,7 +161,7 @@ public sealed class ThresholdAcceptingOptimizer<
         TSolution solution =
             _initialSolutionGenerator.Create(
                 problem,
-                context.Random);
+                context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
         double threshold =
             parameters.InitialThreshold;
@@ -233,24 +233,24 @@ public sealed class ThresholdAcceptingOptimizer<
         ThresholdAcceptingState state =
             CreateState(
                 currentObjective,
-                context.State.BestFitness,
+                context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 threshold,
                 thresholdLevel,
                 transitionsInLevel,
                 in statistics,
                 consecutiveSamplingFailures);
 
-        StoppingDecision stop =
+        StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
             context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                 state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return
                 context.Complete(
                     stop, // Attach the current termination decision when finalizing the run.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         if (parameters.StopAtMinimumThreshold &&
             threshold <= parameters.MinimumThreshold)
@@ -271,15 +271,15 @@ public sealed class ThresholdAcceptingOptimizer<
 
             if (!_neighborhood.TrySampleMove(
                     in solution,
-                    context.Random,
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     out TMove move))
             {
                 consecutiveSamplingFailures++;
 
-                state =
+                state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     CreateState(
                         currentObjective,
-                        context.State.BestFitness,
+                        context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                         threshold,
                         thresholdLevel,
                         transitionsInLevel,
@@ -302,12 +302,12 @@ public sealed class ThresholdAcceptingOptimizer<
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                {
+                { // Take the requested termination path before starting another search step.
                     return
                         context.Complete(
                             stop, // Attach the current termination decision when finalizing the run.
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
-                }
+                } // Keep the early return scoped to a positive stop decision.
 
                 continue;
             }
@@ -322,11 +322,11 @@ public sealed class ThresholdAcceptingOptimizer<
                 executor.Execute(
                     ref solution,
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     in move,
                     transitionIndex,
-                    problem.Sense,
-                    context.Random,
+                    problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
@@ -367,16 +367,16 @@ public sealed class ThresholdAcceptingOptimizer<
 
                 if (!double.IsFinite(nextThreshold) ||
                     nextThreshold < 0.0)
-                {
+                { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The Threshold Accepting schedule returned a non-finite or negative threshold.");
-                }
+                } // Keep the validation failure inside the guard condition.
 
                 if (nextThreshold > threshold)
-                {
+                { // Stop at the input or state boundary when the preceding guard fails.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The v0.33 monotone Threshold Accepting schedule returned a threshold larger than the current threshold. Non-monotone threshold control is reserved for dedicated acceptance methods.");
-                }
+                } // Continue into the operation only when the guard permits it.
 
                 threshold =
                     Math.Max(
@@ -386,19 +386,19 @@ public sealed class ThresholdAcceptingOptimizer<
                 transitionsInLevel = 0;
             }
 
-            state =
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
                     currentObjective,
-                    context.State.BestFitness,
+                    context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     threshold,
                     thresholdLevel,
                     transitionsInLevel,
                     in statistics,
                     consecutiveSamplingFailures);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             if (parameters.StopAtMinimumThreshold &&
                 threshold <=
@@ -417,12 +417,12 @@ public sealed class ThresholdAcceptingOptimizer<
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return
                     context.Complete(
                         stop, // Attach the current termination decision when finalizing the run.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 

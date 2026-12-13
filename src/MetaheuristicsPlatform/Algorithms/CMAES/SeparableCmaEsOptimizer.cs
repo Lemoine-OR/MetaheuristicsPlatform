@@ -16,7 +16,7 @@ public sealed class SeparableCmaEsOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SeparableCmaEs,
             Name = "Separable CMA-ES",
             Acronym = "sep-CMA-ES",

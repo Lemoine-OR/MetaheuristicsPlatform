@@ -20,7 +20,7 @@ public sealed class VariableNeighborhoodSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(10),
             new VariableNeighborhoodDescentParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumNeighborhoodRestarts = 10
             },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -39,7 +39,7 @@ public sealed class VariableNeighborhoodSearchTests
     { // Set up the input and exercise the contract under test.
         var vnd = new VariableNeighborhoodDescentProcedure<int>(
             new ILocalSearchProcedure<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new ConditionalLocalSearch(from: 6, to: 10),
                 new IdentityLocalSearch()
             });
@@ -47,7 +47,7 @@ public sealed class VariableNeighborhoodSearchTests
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 6)
             },
             vnd);
@@ -94,7 +94,7 @@ public sealed class VariableNeighborhoodSearchTests
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
             Initial(10),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 0)
             },
             new IdentityLocalSearch());
@@ -115,13 +115,13 @@ public sealed class VariableNeighborhoodSearchTests
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new VariableNeighborhoodDescentParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumNeighborhoodRestarts = 0
             }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new VariableNeighborhoodSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 0
             }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -145,7 +145,7 @@ public sealed class VariableNeighborhoodSearchTests
     public void CatalogContainsVariableNeighborhoodStableIds()
     { // Set up the input and exercise the contract under test.
         foreach (string id in new[]
-                 {
+                 { // List the values in the order expected by the receiving operation.
                      "variable-neighborhood-descent",
                      "variable-neighborhood-search-mladenovic-hansen"
                  })
@@ -174,7 +174,7 @@ public sealed class VariableNeighborhoodSearchTests
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int _) => { })
             },
             new IdentityLocalSearch());
@@ -234,7 +234,7 @@ public sealed class VariableNeighborhoodSearchTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             Calls++;
 
@@ -274,7 +274,7 @@ public sealed class VariableNeighborhoodSearchTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken) =>
+            CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
             new(
                 currentFitness,
                 acceptedMoves: 0,
@@ -289,7 +289,7 @@ public sealed class VariableNeighborhoodSearchTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             int localOptimum = solution >= 6 ? 10 : 0;
             if (solution == localOptimum)
@@ -318,7 +318,7 @@ public sealed class VariableNeighborhoodSearchTests
 
         public QuadraticProblem(int target) => _target = target;
 
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
             (solution - _target) * (double)(solution - _target);

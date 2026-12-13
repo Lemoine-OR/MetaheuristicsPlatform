@@ -516,7 +516,7 @@ public static class MetaheuristicFactory
     public static IReadOnlyCollection<string> RegisteredIds =>
         Registrations.Keys
             .OrderBy(static id => id, StringComparer.Ordinal)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     /// <summary>Associates an algorithm identifier with a factory and honors the replacement flag.</summary>
     /// <typeparam name="TAlgorithm">The type produced by the registered factory.</typeparam>
@@ -548,10 +548,10 @@ public static class MetaheuristicFactory
         if (!Registrations.TryAdd(
                 id,
                 boxedFactory))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"A factory is already registered for algorithm id '{id}'.");
-        }
+        } // Continue into the operation only when the guard permits it.
     }
 
     /// <summary>Instantiates the optimizer associated with the catalog identifier.</summary>
@@ -584,11 +584,11 @@ public static class MetaheuristicFactory
             factory();
 
         if (instance is not TAlgorithm typed)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Algorithm id '{id}' is registered as '{instance.GetType().FullName}', " +
                 $"which cannot be returned as '{typeof(TAlgorithm).FullName}'.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return typed;
     } // Finish construction before returning the requested component or value.

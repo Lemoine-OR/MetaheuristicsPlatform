@@ -58,7 +58,7 @@ public sealed class ParticleSwarmOptimizerTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void SphereFitnessImprovesFromFiniteInitialization()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             Run(
                 PsoExecutionMode.Sequential,
                 parallelObjective: false);
@@ -81,7 +81,7 @@ public sealed class ParticleSwarmOptimizerTests
     {
         var problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     5,
                     -5.12,
                     5.12),
@@ -105,7 +105,7 @@ public sealed class ParticleSwarmOptimizerTests
 
         var parameters =
             new PsoParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 24,
                 Topology =
                     new RingTopology(
@@ -125,11 +125,11 @@ public sealed class ParticleSwarmOptimizerTests
                     parallelObjective,
                 Execution =
                     new PsoExecutionOptions
-                    {
+                    { // Supply the configuration values before the constructed object is used.
                         Mode = executionMode,
                         MaxDegreeOfParallelism = 4,
                         MinimumParallelWork = 0
-                    }
+                    } // Finish setting the selected fields before passing the constructed object onward.
             };
 
         var optimizer =
@@ -140,8 +140,8 @@ public sealed class ParticleSwarmOptimizerTests
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(25),
-            new OptimizationOptions
-            {
+            new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+            { // Supply the configuration values before the constructed object is used.
                 Seed = 123456789UL // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.

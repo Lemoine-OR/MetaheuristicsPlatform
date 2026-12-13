@@ -7,7 +7,7 @@ public static class PsoInfluenceCatalog // Representative PSO influence-policy f
     /// <returns>The collection of default influence configurations.</returns>
     public static IReadOnlyList<IPsoInfluencePolicy> CreateRepresentativeDefaults() => // Builds representative configurations for the available influence policies.
         new IPsoInfluencePolicy[]
-        {
+        { // List the values in the order expected by the receiving operation.
             new CanonicalBestInfluencePolicy(
                 cognitiveCoefficient: 2.05,
                 socialCoefficient: 2.05),

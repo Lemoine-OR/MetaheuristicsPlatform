@@ -2,7 +2,7 @@ using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement 
 using MetaheuristicsPlatform.Algorithms.DE; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
@@ -27,7 +27,7 @@ public class DeEndToEndCalibrationBenchmarks
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem =
             new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension,
                     -5.12,
                     5.12),
@@ -74,7 +74,7 @@ public class DeEndToEndCalibrationBenchmarks
             _optimizer.Optimize(
                 _problem, // Supply the objective, search space, and optimization sense for this run.
                 new DifferentialEvolutionParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize =
                         PopulationSize,
                     DifferentialWeight = 0.7,
@@ -87,21 +87,21 @@ public class DeEndToEndCalibrationBenchmarks
                         DeBoundaryHandling.Reflect,
                     VariationExecution =
                         new DeExecutionOptions
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             Mode =
                                 variationMode
-                        },
+                        }, // Finish setting the selected fields before passing the constructed object onward.
                     EvaluationExecution =
                         new EvaluationExecutionOptions
-                        {
+                        { // Supply the configuration values before the constructed object is used.
                             Mode =
                                 evaluationMode
-                        }
+                        } // Finish setting the selected fields before passing the constructed object onward.
                 },
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(30),
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                 });
 

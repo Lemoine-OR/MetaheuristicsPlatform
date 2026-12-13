@@ -11,8 +11,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
-        throw "SGHS validation: missing '$Relative'."
-    }
+        throw "SGHS validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -23,9 +23,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version][string]$version.version -lt [version]"0.58.0") {
-    throw "SGHS validation requires repository version 0.58.0 or later."
-}
+if ([version][string]$version.version -lt [version]"0.58.0") { # Check the repository version against the guard used by this validator.
+    throw "SGHS validation requires repository version 0.58.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $requiredFiles =
     @(
@@ -38,9 +38,9 @@ $requiredFiles =
     )
 
 foreach ($relative in $requiredFiles) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) {
-        throw "SGHS validation: required file missing '$relative'."
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) { # Check that the required path exists before accessing it.
+        throw "SGHS validation: required file missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $optimizer =
@@ -75,21 +75,21 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 )) {
     if (-not $optimizer.Contains($marker) -and
         -not $parameters.Contains($marker)) {
-        throw "SGHS validation: implementation marker '$marker' is missing."
-    }
+        throw "SGHS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ($optimizer.Contains("globalBestCoordinate") -or
     $optimizer.Contains("harmonyMemory[bestIndex][globalBestCoordinate]")) {
-    throw "SGHS validation: GHS random cross-coordinate best assignment must not survive in SGHS."
-}
+    throw "SGHS validation: GHS random cross-coordinate best assignment must not survive in SGHS." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 if ($optimizer.IndexOf("value +=") -lt 0 -or
     $optimizer.IndexOf("harmonyMemory[bestIndex][coordinate]") -lt 0 -or
     $optimizer.IndexOf("value +=") -gt
         $optimizer.IndexOf("harmonyMemory[bestIndex][coordinate]")) {
-    throw "SGHS validation: memory perturbation must precede the corresponding-coordinate best overwrite."
-}
+    throw "SGHS validation: memory perturbation must precede the corresponding-coordinate best overwrite." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($constantMarker in @(
     "HarmonyMemoryConsiderationRateMinimum = 0.9",
@@ -104,9 +104,9 @@ foreach ($constantMarker in @(
     "MinimumPitchAdjustmentBandwidth { get; init; } = 0.0005",
     "MaximumPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.1"
 )) {
-    if (-not $parameters.Contains($constantMarker)) {
-        throw "SGHS validation: canonical setting marker '$constantMarker' is missing."
-    }
+    if (-not $parameters.Contains($constantMarker)) { # Check that this source or generated artifact contains the required marker.
+        throw "SGHS validation: canonical setting marker '$constantMarker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 foreach ($testMarker in @(
@@ -121,24 +121,24 @@ foreach ($testMarker in @(
     "SameSeedProducesSameResult",
     "FactoryCreatesFourDistinctHarmonySearchIdentities"
 )) {
-    if (-not $tests.Contains($testMarker)) {
-        throw "SGHS validation: focused test '$testMarker' is missing."
-    }
+    if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
+        throw "SGHS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 if ($tests.Contains("OptimizationCallbackEvents.All") -or
     -not $tests.Contains(
         "OptimizationCallbackEvents.IterationCompleted")) {
 
-    throw (
+    throw ( # Report the missing marker so the affected input can be identified.
         "SGHS validation: state-capture callback must subscribe only to " +
         "IterationCompleted so the final Completed lifecycle event cannot " +
         "duplicate the same algorithm state.")
-}
+} # Continue only after the expected content has been found.
 
-if (-not $references.Contains("10.1016/j.amc.2010.01.088")) {
-    throw "SGHS validation: Pan-Suganthan-Tasgetiren-Liang DOI is missing from source provenance."
-}
+if (-not $references.Contains("10.1016/j.amc.2010.01.088")) { # Check that this source or generated artifact contains the required marker.
+    throw "SGHS validation: Pan-Suganthan-Tasgetiren-Liang DOI is missing from source provenance." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -154,42 +154,42 @@ foreach ($identity in @(
     $matches =
         @(
             $catalog.algorithms |
-            Where-Object {
+            Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq $identity
-            }
+            } # Finish matching the requested catalog identity.
         )
 
-    if ($matches.Count -ne 1) {
-        throw "SGHS validation: identity '$identity' must occur exactly once."
-    }
+    if ($matches.Count -ne 1) { # Check the number of matching entries before using the result.
+        throw "SGHS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
 }
 
 $sghs =
     @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010"
-        }
+        } # Finish matching the requested catalog identity.
     )[0]
 
-if ([string]$sghs.doi -ne "10.1016/j.amc.2010.01.088") {
-    throw "SGHS validation: primary DOI mismatch."
-}
+if ([string]$sghs.doi -ne "10.1016/j.amc.2010.01.088") { # Check the stated validation precondition.
+    throw "SGHS validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ([string]$sghs.category -ne "other-metaheuristics") {
-    throw "SGHS validation: documentary family mismatch."
-}
+if ([string]$sghs.category -ne "other-metaheuristics") { # Check the stated validation precondition.
+    throw "SGHS validation: documentary family mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (-not ([string]$sghs.update).Contains("\begin{aligned}")) {
-    throw "SGHS validation: aligned mathematical update block is missing."
-}
+if (-not ([string]$sghs.update).Contains("\begin{aligned}")) { # Check that this source or generated artifact contains the required marker.
+    throw "SGHS validation: aligned mathematical update block is missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 if ($page.Contains('\\f') -or
     $page.Contains('\\begin') -or
     $page.Contains('\\end')) {
-    throw "SGHS validation: doubled Doxygen/TeX command escaping detected."
-}
+    throw "SGHS validation: doubled Doxygen/TeX command escaping detected." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "## General description", # Require an overview of the algorithm.
@@ -216,8 +216,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "defensive completion"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "SGHS validation: page marker '$marker' is missing."
-    }
+        throw "SGHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host `

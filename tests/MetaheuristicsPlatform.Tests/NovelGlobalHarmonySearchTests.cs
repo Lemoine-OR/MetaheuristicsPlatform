@@ -55,7 +55,7 @@ public sealed class NovelGlobalHarmonySearchTests
             typeof(NovelGlobalHarmonySearchParameters)
                 .GetProperties()
                 .Select(static property => property.Name)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.DoesNotContain(
             names,
@@ -89,7 +89,7 @@ public sealed class NovelGlobalHarmonySearchTests
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(2),
                 new NovelGlobalHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3,
                     MaximumImprovisations = 1,
                     MutationProbability = 0.0
@@ -107,7 +107,7 @@ public sealed class NovelGlobalHarmonySearchTests
         Assert.True( // Require the predicate below to hold for the resulting state.
             state.UnconditionallyReplacedWorstHarmony);
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             state.CandidateWasStrictlyBetterThanReplacedWorst);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -129,7 +129,7 @@ public sealed class NovelGlobalHarmonySearchTests
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 new NovelGlobalHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3,
                     MaximumImprovisations = 1,
                     MutationProbability = 1.0
@@ -152,11 +152,11 @@ public sealed class NovelGlobalHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new NovelGlobalHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4,
                     MaximumImprovisations = 1
                 },
@@ -182,11 +182,11 @@ public sealed class NovelGlobalHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2),
                 new NovelGlobalHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5,
                     MaximumImprovisations = 10
                 },
@@ -212,12 +212,12 @@ public sealed class NovelGlobalHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationIsSupported()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Maximize),
                 new NovelGlobalHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3,
                     MaximumImprovisations = 4
                 },
@@ -264,14 +264,14 @@ public sealed class NovelGlobalHarmonySearchTests
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new NovelGlobalHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MutationProbability = -0.01
                 }.Validate());
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new NovelGlobalHarmonySearchParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MutationProbability = 1.01
                 }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -313,7 +313,7 @@ public sealed class NovelGlobalHarmonySearchTests
         new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new NovelGlobalHarmonySearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 5,
                 MaximumImprovisations = 20,
                 MutationProbability = 0.005
@@ -325,9 +325,9 @@ public sealed class NovelGlobalHarmonySearchTests
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem CreateSphere(
-        int dimension) =>
+        int dimension) => // Size the constructed representation for this many coordinates.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -335,9 +335,9 @@ public sealed class NovelGlobalHarmonySearchTests
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateConstantProblem(
-        int dimension) =>
+        int dimension) => // Size the constructed representation for this many coordinates.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.0,
                 5.0),
@@ -345,9 +345,9 @@ public sealed class NovelGlobalHarmonySearchTests
             static _ => 0.0);
 
     private static ContinuousOptimizationProblem CreateLinearProblem(
-        OptimizationSense sense) =>
+        OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1,
                 -10.0,
                 10.0),
@@ -366,7 +366,7 @@ public sealed class NovelGlobalHarmonySearchTests
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private sealed class NeverStoppingCriterion :
@@ -377,7 +377,7 @@ public sealed class NovelGlobalHarmonySearchTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(
                 Name);
     } // End the fixture scope for NeverStoppingCriterion.

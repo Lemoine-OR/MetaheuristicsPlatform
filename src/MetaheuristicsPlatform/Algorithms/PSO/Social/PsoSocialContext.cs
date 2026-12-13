@@ -24,7 +24,7 @@ public sealed class PsoSocialContext
         int swarmSize,
         int dimension,
         NeighborhoodGraph graph,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PsoSocialContext.
         _positions = positions ??
             throw new ArgumentNullException(nameof(positions));
@@ -43,16 +43,16 @@ public sealed class PsoSocialContext
             throw new ArgumentNullException(nameof(graph));
 
         if (swarmSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int expectedVectorLength =
             checked(swarmSize * dimension);
@@ -62,10 +62,10 @@ public sealed class PsoSocialContext
                 expectedVectorLength ||
             _personalBestFitness.Length != swarmSize ||
             graph.NodeCount != swarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Flat particle buffers, fitness buffer and graph dimensions must agree.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         SwarmSize = swarmSize;
         Dimension = dimension;
@@ -82,7 +82,7 @@ public sealed class PsoSocialContext
         double[] personalBestFitness,
         int swarmSize,
         int dimension,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PsoSocialContext.
         _positions = positions ??
             throw new ArgumentNullException(nameof(positions));
@@ -98,16 +98,16 @@ public sealed class PsoSocialContext
                 nameof(personalBestFitness));
 
         if (swarmSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int expectedVectorLength =
             checked(swarmSize * dimension);
@@ -115,10 +115,10 @@ public sealed class PsoSocialContext
         if (_positions.Length != expectedVectorLength ||
             _personalBestPositions.Length != expectedVectorLength ||
             _personalBestFitness.Length != swarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Flat particle buffers and fitness buffer dimensions must agree.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         SwarmSize = swarmSize;
         Dimension = dimension;
@@ -134,7 +134,7 @@ public sealed class PsoSocialContext
         IReadOnlyList<double[]> personalBestPositions,
         double[] personalBestFitness,
         NeighborhoodGraph graph,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PsoSocialContext.
         ArgumentNullException.ThrowIfNull(positions);
         ArgumentNullException.ThrowIfNull(
@@ -144,21 +144,21 @@ public sealed class PsoSocialContext
         ArgumentNullException.ThrowIfNull(graph);
 
         if (positions.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one particle is required.",
                 nameof(positions));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (positions.Count !=
                 personalBestPositions.Count ||
             positions.Count !=
                 personalBestFitness.Length ||
             positions.Count != graph.NodeCount)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Particle state lengths and graph node count must agree.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double[] first =
             positions[0] ??
@@ -168,12 +168,12 @@ public sealed class PsoSocialContext
 
         int dimension = first.Length;
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Particle dimension must be strictly positive.",
                 nameof(positions));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         SwarmSize = positions.Count;
         Dimension = dimension;
@@ -212,10 +212,10 @@ public sealed class PsoSocialContext
 
             if (position.Length != Dimension ||
                 personalBest.Length != Dimension)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "All current and personal-best positions must share one dimension.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             position.CopyTo(
                 _positions,
@@ -293,9 +293,9 @@ public sealed class PsoSocialContext
     private void ValidateParticle(int particle)
     { // Check the preconditions handled by ValidateParticle.
         if ((uint)particle >= (uint)SwarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(particle));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PsoSocialContext.

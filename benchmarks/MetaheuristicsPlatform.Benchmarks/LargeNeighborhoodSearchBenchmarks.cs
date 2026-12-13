@@ -18,7 +18,7 @@ public class LargeNeighborhoodSearchBenchmarks
 
     private readonly LargeNeighborhoodSearchParameters _parameters =
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             DestructionSize = 16,
             MaximumIterations = 500
         };
@@ -30,7 +30,7 @@ public class LargeNeighborhoodSearchBenchmarks
             _parameters,
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(501),
-            new OptimizationOptions { Seed = 123456UL }).BestFitness;
+            new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
     private sealed class SyntheticProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for SyntheticProblem together.
@@ -48,7 +48,7 @@ public class LargeNeighborhoodSearchBenchmarks
     { // Keep scenario setup and checks for ConstantInitial together.
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             1000;
     } // End the fixture scope for ConstantInitial.
 
@@ -59,7 +59,7 @@ public class LargeNeighborhoodSearchBenchmarks
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             int removed =
                 destructionSize +
@@ -79,7 +79,7 @@ public class LargeNeighborhoodSearchBenchmarks
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution +=
                 removedComponents -

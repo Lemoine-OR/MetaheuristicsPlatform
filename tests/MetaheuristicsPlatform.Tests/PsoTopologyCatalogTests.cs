@@ -12,7 +12,7 @@ public sealed class PsoTopologyCatalogTests
 
         string[] ids = topologies
             .Select(static topology => topology.Descriptor.Id)
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.Equal(ids.Length, ids.Distinct().Count());
     } // End the scenario after all assertions have been evaluated.

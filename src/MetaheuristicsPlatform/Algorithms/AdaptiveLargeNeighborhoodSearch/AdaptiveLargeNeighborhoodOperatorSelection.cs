@@ -158,7 +158,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         public long SegmentUpdateCount { get; private set; }
 
         public AdaptiveLargeNeighborhoodOperatorSelection Select(
-            IRandomSource random,
+            IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration)
         {
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -169,12 +169,12 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             int destroyIndex =
                 AdaptiveLargeNeighborhoodAdaptation.SelectIndex(
                     _destroyWeights,
-                    random);
+                    random); // Continue sampling from the stream supplied by the caller.
 
             int repairIndex =
                 AdaptiveLargeNeighborhoodAdaptation.SelectIndex(
                     _repairWeights,
-                    random);
+                    random); // Continue sampling from the stream supplied by the caller.
 
             return new AdaptiveLargeNeighborhoodOperatorSelection(
                 destroyIndex,

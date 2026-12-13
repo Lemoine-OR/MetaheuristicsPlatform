@@ -24,7 +24,7 @@ public sealed class NeighborhoodContractsTests
             cursor.MoveNext(
                 out int second));
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             cursor.MoveNext(
                 out _));
 

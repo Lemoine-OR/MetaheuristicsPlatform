@@ -20,14 +20,14 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of ToroidalVonNeumannTopology.
         if (rows <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(rows));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (columns <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(columns));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         Rows = rows;
         Columns = columns;
@@ -43,23 +43,23 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "toroidal-von-neumann",
         Name = "Toroidal Von Neumann",
         Aliases = new[] { "von Neumann", "square (Mendes et al. 2004)" },
         Dynamics = PsoTopologyDynamics.Static,
         IsPublishedExactVariant = true,
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             PsoTopologyReferences.KennedyMendes2002,
             PsoTopologyReferences.MendesKennedyNeves2004
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
-        IRandomSource random)
+        IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -101,10 +101,10 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         if (Rows.HasValue && Columns.HasValue)
         {
             if (Rows.Value * Columns.Value != swarmSize)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "rows * columns must equal swarm size.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return (Rows.Value, Columns.Value);
         }
@@ -112,10 +112,10 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         if (Rows.HasValue)
         {
             if (swarmSize % Rows.Value != 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Swarm size must be divisible by rows.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return (Rows.Value, swarmSize / Rows.Value);
         }
@@ -123,10 +123,10 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         if (Columns.HasValue)
         {
             if (swarmSize % Columns.Value != 0)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Swarm size must be divisible by columns.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return (swarmSize / Columns.Value, Columns.Value);
         }

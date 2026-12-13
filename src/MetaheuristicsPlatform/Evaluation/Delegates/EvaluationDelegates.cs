@@ -19,14 +19,14 @@ public delegate TSolution SolutionDecoderDelegate<in TCandidate, out TSolution>(
 /// </remarks>
 public delegate bool SolutionMutationDelegate<in TSolution>(
     TSolution solution,
-    CancellationToken cancellationToken);
+    CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 
 /// <summary>
 /// Mutation delegate with correct replacement semantics for both classes and structs.
 /// </summary>
 public delegate bool RefSolutionMutationDelegate<TSolution>(
     ref TSolution solution,
-    CancellationToken cancellationToken);
+    CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 
 /// <summary>Computes the objective value of a decoded solution.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>

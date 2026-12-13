@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
 
@@ -84,12 +84,12 @@ public sealed class ContinuousOptimizationProblem :
     { // Keep the evaluation state and temporary results scoped to this call.
         if (solution.Length !=
             SearchSpace.Dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected solution dimension {SearchSpace.Dimension}, " +
                 $"received {solution.Length}.",
                 nameof(solution));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         // Forward the original span once its dimension matches the objective contract.
         return _objective(solution);

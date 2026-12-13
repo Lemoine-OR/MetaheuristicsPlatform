@@ -9,7 +9,7 @@ public sealed class PsoAutoExecutionPolicyTests
     { // Set up the input and exercise the contract under test.
         const int processors = 16;
 
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             PsoAutoExecutionPolicy.ShouldParallelize(
                 particleCount: 64,
                 dimension: 32,

@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Evaluation;
+using MetaheuristicsPlatform.Evaluation; // Use shared objective evaluation and result-handling services.
 using MetaheuristicsPlatform.Evaluation.Delegates;
-using MetaheuristicsPlatform.Execution;
+using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -12,7 +12,7 @@ public sealed class EvaluationPipelineBatchExecutorTests
         int[] candidates =
             Enumerable.Range(1, 64)
                 .Select(static value => value * 2)
-                .ToArray();
+                .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         double[] fitness =
             new double[candidates.Length];
@@ -43,7 +43,7 @@ public sealed class EvaluationPipelineBatchExecutorTests
                         static (
                             MutableSolution solution,
                             ref int candidate,
-                            CancellationToken _) =>
+                            CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
                             candidate =
                                 solution.Value;
@@ -55,7 +55,7 @@ public sealed class EvaluationPipelineBatchExecutorTests
             representationDimension: 1,
             pipeline,
             new EvaluationExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode =
                     EvaluationExecutionMode.Parallel,
                 MaxDegreeOfParallelism = 4

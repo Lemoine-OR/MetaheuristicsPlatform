@@ -9,9 +9,9 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class AdvancedParameterSettingFreeHarmonySearchObjectBenchmarks
 { // Keep scenario setup and checks for AdvancedParameterSettingFreeHarmonySearchObjectBenchmarks together.
-    private readonly ContinuousOptimizationProblem _problem =
+    private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 30,
                 -5.0,
                 5.0),
@@ -24,7 +24,7 @@ public class AdvancedParameterSettingFreeHarmonySearchObjectBenchmarks
     private readonly AdvancedParameterSettingFreeHarmonySearchObjectParameters
         _parameters =
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             HarmonyMemorySize = 50,
             MaximumImprovisations = 500,
             TargetObjective = 0.0,
@@ -56,6 +56,6 @@ public class AdvancedParameterSettingFreeHarmonySearchObjectBenchmarks
                 x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 } // End the fixture scope for AdvancedParameterSettingFreeHarmonySearchObjectBenchmarks.

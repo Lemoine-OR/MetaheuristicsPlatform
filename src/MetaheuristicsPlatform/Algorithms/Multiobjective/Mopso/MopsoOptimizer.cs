@@ -11,7 +11,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
 { // Keep the implementation and owned state for MopsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Mopso,
         Name = "Multiobjective Particle Swarm Optimizer",
         Acronym = "MOPSO",
@@ -38,8 +38,8 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
-        int evaluations = 0;
-        int dimension = problem.SearchSpace.Dimension;
+        int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
+        int dimension = problem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
         List<MoCandidate> swarm = MultiobjectiveToolkit.Initialize(problem, parameters.SwarmSize, random, ref evaluations);
         List<MoCandidate> personalBest = swarm.Select(MultiobjectiveToolkit.Clone).ToList();
         List<MoCandidate> archive = new();
@@ -83,7 +83,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
     private static void Mutate(
         double[] position,
         IBoundedContinuousSearchSpace space,
-        IRandomSource random,
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int iteration,
         int maximumIterations,
         double mutationRate)

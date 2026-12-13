@@ -51,7 +51,7 @@ public sealed class DeAutoExecutionPolicyTests
     public void OneOrInvalidProcessorCount_DoesNotParallelize(
         int processorCount)
     { // Set up the input and exercise the contract under test.
-        Assert.False(
+        Assert.False( // Require the scenario's rejection or negative predicate to hold.
             DeAutoExecutionPolicy.ShouldParallelize(
                 populationSize: 256,
                 dimension: 256,
@@ -63,7 +63,7 @@ public sealed class DeAutoExecutionPolicyTests
     { // Set up the input and exercise the contract under test.
         var options =
             new DeExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode =
                     DeExecutionMode.Auto,
                 MinimumParallelWork = 1

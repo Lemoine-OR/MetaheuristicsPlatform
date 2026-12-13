@@ -43,7 +43,7 @@ public sealed class MetropolisAcceptancePolicyTests
         13.0,
         0.0)]
     public void DegradationIsSenseAware(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double current,
         double candidate,
         double expected)

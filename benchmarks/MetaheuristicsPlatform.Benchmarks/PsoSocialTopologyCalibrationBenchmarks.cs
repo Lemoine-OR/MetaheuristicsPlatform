@@ -30,7 +30,7 @@ public class PsoSocialTopologyCalibrationBenchmarks
         _optimizer = new ParticleSwarmOptimizer();
 
         _problem = new ContinuousOptimizationProblem(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -5.12,
                 5.12),
@@ -49,7 +49,7 @@ public class PsoSocialTopologyCalibrationBenchmarks
             supportsParallelEvaluation: true);
 
         _runtime = new OptimizationOptions
-        {
+        { // Supply the configuration values before the constructed object is used.
             Seed = 0xC0FFEEUL,
             CallbackEvents = OptimizationCallbackEvents.None
         };
@@ -102,17 +102,17 @@ public class PsoSocialTopologyCalibrationBenchmarks
         IPsoInfluencePolicy influence)
     {
         var parameters = new PsoParameters
-        {
+        { // Supply the configuration values before the constructed object is used.
             SwarmSize = swarmSize,
             Topology = topology,
             InfluencePolicy = influence,
             VelocityDynamics =
                 new ClercKennedyConstrictionDynamics(4.10),
             Execution = new PsoExecutionOptions
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Parallel,
                 MinimumParallelWork = 0
-            },
+            }, // Finish setting the selected fields before passing the constructed object onward.
             EnableParallelObjectiveEvaluation = true
         };
 

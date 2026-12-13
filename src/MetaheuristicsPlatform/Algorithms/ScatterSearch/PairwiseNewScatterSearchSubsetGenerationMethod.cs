@@ -31,7 +31,7 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
                 subsets.Add(
                     new ScatterSearchSubset<TSolution>(
                         new[]
-                        {
+                        { // List the values in the order expected by the receiving operation.
                             referenceSet[i],
                             referenceSet[j]
                         }));

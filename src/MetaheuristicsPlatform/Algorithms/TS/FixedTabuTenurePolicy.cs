@@ -11,9 +11,9 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
     public FixedTabuTenurePolicy(int tenure) // Creates the policy with the supplied configuration.
     { // Establish the initial state of FixedTabuTenurePolicy.
         if (tenure <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(tenure));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         Tenure = tenure;
     } // Complete FixedTabuTenurePolicy construction after its initialization steps.

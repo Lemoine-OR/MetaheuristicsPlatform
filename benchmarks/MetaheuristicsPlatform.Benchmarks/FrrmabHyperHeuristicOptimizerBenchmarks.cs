@@ -12,17 +12,17 @@ public class FrrmabHyperHeuristicOptimizerBenchmarks
     private readonly BenchmarkDomain _domain = new();
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Optimize()
+    public double Optimize() // Run the configured optimizer as the workload measured by the benchmark.
     {
         return new FrrmabHyperHeuristicOptimizer()
             .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new FrrmabHyperHeuristicParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 40
                 },
-                new OptimizationOptions
-                {
+                new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
+                { // Supply the configuration values before the constructed object is used.
                     Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .BestObjective;
@@ -43,7 +43,7 @@ public class FrrmabHyperHeuristicOptimizerBenchmarks
 
         public void Apply(
             IHyperHeuristicSolution solution,
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             ((VectorSolution)solution).Value *= 0.5;
         }
@@ -56,7 +56,7 @@ public class FrrmabHyperHeuristicOptimizerBenchmarks
 
         public void Apply(
             IHyperHeuristicSolution solution,
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             VectorSolution vector = (VectorSolution)solution;
 
@@ -71,16 +71,16 @@ public class FrrmabHyperHeuristicOptimizerBenchmarks
     { // Keep scenario setup and checks for BenchmarkDomain together.
         private readonly ILowLevelHeuristic[] _heuristics =
             new ILowLevelHeuristic[]
-            {
+            { // List the values in the order expected by the receiving operation.
                 new ScaleHeuristic(),
                 new NudgeHeuristic()
             };
 
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public IReadOnlyList<ILowLevelHeuristic> Heuristics => _heuristics;
 
         public IHyperHeuristicSolution CreateInitial(
-            IRandomSource random) =>
+            IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             new VectorSolution(8.0);
 
         public double Evaluate(

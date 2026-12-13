@@ -41,7 +41,7 @@ public sealed class RestartIteratedLocalSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(10),
             new IteratedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumIterations = 1,
                 Acceptance = NeighborhoodAcceptanceKind.ImprovingOnly
             },
@@ -67,7 +67,7 @@ public sealed class RestartIteratedLocalSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(10),
             new IteratedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 MaximumIterations = 1,
                 Acceptance = NeighborhoodAcceptanceKind.Always
             },
@@ -90,7 +90,7 @@ public sealed class RestartIteratedLocalSearchTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new IteratedLocalSearchParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 Acceptance = (NeighborhoodAcceptanceKind)999
             }.Validate());
     } // End the scenario after all assertions have been evaluated.
@@ -165,7 +165,7 @@ public sealed class RestartIteratedLocalSearchTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken) =>
+            CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
             new(
                 currentFitness,
                 acceptedMoves: 0,
@@ -180,7 +180,7 @@ public sealed class RestartIteratedLocalSearchTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             int localOptimum = solution >= 6 ? 10 : 0;
             if (solution == localOptimum)
@@ -208,7 +208,7 @@ public sealed class RestartIteratedLocalSearchTests
 
         public QuadraticProblem(int target) => _target = target;
 
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
             (solution - _target) * (double)(solution - _target);

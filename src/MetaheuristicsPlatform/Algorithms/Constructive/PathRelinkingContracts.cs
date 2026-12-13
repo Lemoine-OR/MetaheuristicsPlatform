@@ -58,7 +58,7 @@ public interface IPathRelinkingProcedure<TSolution>
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up IPathRelinkingProcedure.
 
 /// <summary>
@@ -80,5 +80,5 @@ public interface IAdvancedPathRelinkingProcedure<TSolution> :
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up IAdvancedPathRelinkingProcedure.

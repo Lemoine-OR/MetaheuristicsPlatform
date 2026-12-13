@@ -44,10 +44,10 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 out Lazy<TValue>? lazy))
         {
             try
-            {
+            { // Enter the operation covered by the following error handling.
                 value = lazy.Value;
                 return true;
-            }
+            } // Leave the protected operation before applying its handlers.
             catch
             { // Enter the recovery path for the handled failure.
                 RemoveIfCurrent(
@@ -122,9 +122,9 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         Lazy<TValue> lazy)
     {
         try
-        {
+        { // Enter the operation covered by the following error handling.
             return lazy.Value;
-        }
+        } // Leave the protected operation before applying its handlers.
         catch
         { // Enter the recovery path for the handled failure.
             RemoveIfCurrent(

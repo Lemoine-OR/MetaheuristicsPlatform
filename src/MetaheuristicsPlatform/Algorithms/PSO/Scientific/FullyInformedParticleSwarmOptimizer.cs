@@ -16,7 +16,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.FullyInformedParticleSwarm,
             Name = "Fully Informed Particle Swarm",
             Acronym = "FIPS",
@@ -56,7 +56,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("FIPS requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
@@ -80,7 +80,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         for (int particle = 0; particle < n; particle++)
         { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
-            for (int d = 0; d < dimension; d++)
+            for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 double maxVelocity =
                     (upper[d] - lower[d]) * parameters.InitialVelocityRangeFraction;
@@ -119,7 +119,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
 
             for (int particle = 0; particle < n; particle++)
             { // Process the current item selected by the particle index.
-                for (int d = 0; d < dimension; d++)
+                for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     double attraction = 0.0;
                     double current = positions[particle][d];

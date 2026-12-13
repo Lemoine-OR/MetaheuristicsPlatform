@@ -19,9 +19,9 @@ $required = @(
 )
 
 foreach ($relative in $required) {
-    if (-not (Test-Path (Join-Path $Root $relative))) {
-        throw "Tabu Search foundation: missing '$relative'."
-    }
+    if (-not (Test-Path (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
+        throw "Tabu Search foundation: missing '$relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $version = # Read the repository version associated with the documentation.
@@ -34,9 +34,9 @@ $versionMatch =
         $versionText,
         '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
 
-if (-not $versionMatch.Success) {
-    throw "Tabu Search foundation: version.json contains unsupported version '$versionText'."
-}
+if (-not $versionMatch.Success) { # Check the repository version against the guard used by this validator.
+    throw "Tabu Search foundation: version.json contains unsupported version '$versionText'." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 $repositoryVersion =
     [System.Version]::new(
@@ -47,9 +47,9 @@ $repositoryVersion =
 $minimumSupportedVersion =
     [System.Version]::new(0, 21, 0)
 
-if ($repositoryVersion -lt $minimumSupportedVersion) {
-    throw "Tabu Search foundation: requires repository version 0.21.0 or later."
-}
+if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated validation precondition.
+    throw "Tabu Search foundation: requires repository version 0.21.0 or later." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $optimizer =
     Get-Content (
@@ -68,16 +68,16 @@ $optimizerMarkers = @(
 )
 
 foreach ($marker in $optimizerMarkers) { # Visit each required marker and report it precisely if absent.
-    if (-not $optimizer.Contains($marker)) {
-        throw "Tabu Search foundation: optimizer missing '$marker'."
-    }
+    if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Tabu Search foundation: optimizer missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
         $optimizer,
         '(?s)\?\?\s*static\s+')) {
-    throw "Tabu Search foundation: a static lambda used as the right operand of ?? must be parenthesized."
-}
+    throw "Tabu Search foundation: a static lambda used as the right operand of ?? must be parenthesized." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $context =
     Get-Content (
@@ -88,9 +88,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "RegisterExternalProbeEvaluation",
     "PromoteOwnedExternalProbeSnapshot"
 )) {
-    if (-not $context.Contains($marker)) {
-        throw "Tabu Search foundation: OptimizationContext missing '$marker'."
-    }
+    if (-not $context.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Tabu Search foundation: OptimizationContext missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $ids =
@@ -98,18 +98,18 @@ $ids =
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs"
     ) -Raw
 
-if (-not $ids.Contains('"tabu-search-glover"')) {
-    throw "Tabu Search foundation: stable algorithm ID missing."
-}
+if (-not $ids.Contains('"tabu-search-glover"')) { # Check that this source or generated artifact contains the required marker.
+    throw "Tabu Search foundation: stable algorithm ID missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $runtimeCatalog =
     Get-Content (
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs"
     ) -Raw
 
-if (-not $runtimeCatalog.Contains('"tabu-search-glover"')) {
-    throw "Tabu Search foundation: runtime catalog entry missing."
-}
+if (-not $runtimeCatalog.Contains('"tabu-search-glover"')) { # Check that this source or generated artifact contains the required marker.
+    throw "Tabu Search foundation: runtime catalog entry missing." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $docsCatalog =
     Get-Content (
@@ -124,12 +124,12 @@ $entry = # Select the catalog entry associated with this documentation target.
     )
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
-    throw "Tabu Search foundation: documentation catalog must contain exactly one TS entry."
-}
+    throw "Tabu Search foundation: documentation catalog must contain exactly one TS entry." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ([string]$entry[0].doi -ne "10.1287/ijoc.1.3.190") {
-    throw "Tabu Search foundation: canonical DOI mismatch."
-}
+if ([string]$entry[0].doi -ne "10.1287/ijoc.1.3.190") { # Check the stated validation precondition.
+    throw "Tabu Search foundation: canonical DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 $memory =
     Get-Content (
@@ -141,23 +141,23 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "TryPeek",
     "TabuUntilIteration"
 )) {
-    if (-not $memory.Contains($marker)) {
-        throw "Tabu Search foundation: expiration memory missing '$marker'."
-    }
+    if (-not $memory.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Tabu Search foundation: expiration memory missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ($memory.Contains("Queue<ExpirationEntry>")) {
-    throw "Tabu Search foundation: FIFO expiration queue is invalid for varying tenure."
-}
+if ($memory.Contains("Queue<ExpirationEntry>")) { # Check that this source or generated artifact contains the required marker.
+    throw "Tabu Search foundation: FIFO expiration queue is invalid for varying tenure." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $familyPage =
     Get-Content (
         Join-Path $Root "docs\pages\families\trajectory-based-methods.md"
     ) -Raw
 
-if (-not $familyPage.Contains("tabu-search-glover")) {
-    throw "Tabu Search foundation: trajectory family page does not list Tabu Search."
-}
+if (-not $familyPage.Contains("tabu-search-glover")) { # Check that this source or generated artifact contains the required marker.
+    throw "Tabu Search foundation: trajectory family page does not list Tabu Search." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
     Get-Content (
@@ -185,18 +185,18 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "implemented separately in v0.22"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "Tabu Search foundation: documentation page missing '$marker'."
-    }
+        throw "Tabu Search foundation: documentation page missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if ($page.Contains("\(") -or
     $page.Contains("\)")) {
-    throw "Tabu Search foundation: use Doxygen inline math delimiters instead of raw parenthesized LaTeX delimiters."
-}
+    throw "Tabu Search foundation: use Doxygen inline math delimiters instead of raw parenthesized LaTeX delimiters." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
-if ($page.Contains('\\f$')) {
-    throw "Tabu Search foundation: Doxygen inline math delimiter contains a doubled backslash."
-}
+if ($page.Contains('\\f$')) { # Check that this source or generated artifact contains the required marker.
+    throw "Tabu Search foundation: Doxygen inline math delimiter contains a doubled backslash." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
 $foundationTestsPath =
     Join-Path $Root "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs"
@@ -214,14 +214,14 @@ $testCancellationTokenCount =
         $foundationTests,
         'TestContext\.Current\.CancellationToken').Count
 
-if ($optimizeCallCount -eq 0) {
-    throw "Tabu Search foundation: no optimizer integration tests were found."
-}
+if ($optimizeCallCount -eq 0) { # Check the stated validation precondition.
+    throw "Tabu Search foundation: no optimizer integration tests were found." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ($optimizeCallCount -ne $testCancellationTokenCount) {
-    throw (
+if ($optimizeCallCount -ne $testCancellationTokenCount) { # Check the stated validation precondition.
+    throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Tabu Search foundation: every optimizer integration test must pass " +
         "TestContext.Current.CancellationToken (Optimize calls: $optimizeCallCount; tokens: $testCancellationTokenCount).")
-}
+} # Continue only if this validation guard passes.
 
 Write-Host "Tabu Search foundation validation passed." -ForegroundColor Green

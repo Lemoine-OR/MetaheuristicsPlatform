@@ -27,16 +27,16 @@ public sealed class EvaluationExecutionOptions
         // ParallelOptions accepts minus one as its runtime-defined limit and positive explicit caps.
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaxDegreeOfParallelism));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         // Coarse partitioning requires a positive range budget per available worker.
         if (RangesPerWorker <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RangesPerWorker));
-        }
+        } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up EvaluationExecutionOptions.

@@ -52,14 +52,14 @@ public class MissingConstructiveBenchmarks
         LocalSearch);
 
     private readonly GraspParameters _graspParameters = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         MaximumIterations = 12,
         MaximumConstructionSteps = SelectionSize,
         Alpha = 0.55
     };
 
     private readonly ReactiveGraspParameters _reactiveParameters = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         MaximumIterations = 32,
         MaximumConstructionSteps = SelectionSize,
         AlphaValues = [0.2, 0.6, 1.0],
@@ -67,7 +67,7 @@ public class MissingConstructiveBenchmarks
     };
 
     private readonly GraspPathRelinkingParameters _relinkingParameters = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         MaximumIterations = 12,
         MaximumConstructionSteps = SelectionSize,
         Alpha = 0.7,
@@ -77,7 +77,7 @@ public class MissingConstructiveBenchmarks
     };
 
     private readonly ScatterSearchParameters _scatterParameters = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         DiversificationPopulationSize = 24,
         ReferenceSetSize = 8,
         QualityReferenceSetSize = 4,
@@ -85,7 +85,7 @@ public class MissingConstructiveBenchmarks
     };
 
     private readonly IteratedGreedyParameters _iteratedParameters = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         DestructionSize = 3,
         MaximumIterations = 16
     };
@@ -178,14 +178,14 @@ public class MissingConstructiveBenchmarks
 
     private sealed class SubsetProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for SubsetProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int subset)
         {
             if (BitOperations.PopCount((uint)subset) != SelectionSize)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException("Only complete subsets can be evaluated.", nameof(subset));
-            }
+            } // Continue into the operation only when the guard permits it.
 
             return Cost(subset);
         }

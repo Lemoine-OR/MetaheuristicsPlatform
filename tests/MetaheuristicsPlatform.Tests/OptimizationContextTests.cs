@@ -10,7 +10,7 @@ public sealed class OptimizationContextTests
     public void Context_TracksEvaluationsIterationsAndBest()
     { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = "test",
             Name = "Test Algorithm",
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -50,7 +50,7 @@ public sealed class OptimizationContextTests
     public void EvaluationLimit_UsesCountBeforeReadingProblemSense()
     { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = "evaluation-limit-test",
             Name = "Evaluation limit test",
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -61,7 +61,7 @@ public sealed class OptimizationContextTests
 
         OptimizationContext<double>? context = null;
         var problem = new ScalarProblem
-        {
+        { // Supply the configuration values before the constructed object is used.
             OnSenseRead = () => context?.RegisterExternalProbeEvaluation(1.0)
         };
         context = new OptimizationContext<double>(
@@ -82,13 +82,13 @@ public sealed class OptimizationContextTests
         public Action? OnSenseRead { get; init; }
 
         public OptimizationSense Sense
-        {
+        { // Keep the property's read and write policies with its declaration.
             get
             {
                 OnSenseRead?.Invoke();
                 return OptimizationSense.Minimize;
             }
-        }
+        } // Close the access contract before the next type member.
 
         public double Evaluate(double solution) => solution;
     } // End the fixture scope for ScalarProblem.

@@ -556,7 +556,7 @@ public sealed class AdvancedGeneticAlgorithmTests
                     new GeneticPopulationMember<int>(
                         index,
                         objective))
-            .ToArray();
+            .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     private sealed class ArrayProblem<T> :
         IOptimizationProblem<T[]>
@@ -570,21 +570,21 @@ public sealed class AdvancedGeneticAlgorithmTests
     private sealed class IntArrayProblem :
         IOptimizationProblem<int[]>
     { // Keep scenario setup and checks for IntArrayProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int[] solution) => solution.Sum();
     } // End the fixture scope for IntArrayProblem.
 
     private sealed class BoolArrayProblem :
         IOptimizationProblem<bool[]>
     { // Keep scenario setup and checks for BoolArrayProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(bool[] solution) => solution.Count(value => value);
     } // End the fixture scope for BoolArrayProblem.
 
     private sealed class DoubleArrayProblem :
         IOptimizationProblem<double[]>
     { // Keep scenario setup and checks for DoubleArrayProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(double[] solution) => solution.Sum();
     } // End the fixture scope for DoubleArrayProblem.
 

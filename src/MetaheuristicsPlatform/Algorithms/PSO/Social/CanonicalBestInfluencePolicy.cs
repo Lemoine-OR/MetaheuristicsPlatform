@@ -17,17 +17,17 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
     { // Establish the initial state of CanonicalBestInfluencePolicy.
         if (!double.IsFinite(cognitiveCoefficient) ||
             cognitiveCoefficient < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(cognitiveCoefficient));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(socialCoefficient) ||
             socialCoefficient < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(socialCoefficient));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         CognitiveCoefficient = cognitiveCoefficient;
         SocialCoefficient = socialCoefficient;
@@ -40,7 +40,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
 
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     public PsoInfluenceDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "canonical-best-neighborhood",
         Name = "Canonical Cognitive + Best-Neighborhood Influence",
         UsesOwnPersonalBest = true,
@@ -48,10 +48,10 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
         UsesAllInformers = false,
         IsPublishedExactStructure = true,
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             PsoSocialReferences.KennedyEberhart1995,
             PsoSocialReferences.ClercKennedy2002
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <summary>Writes the social attraction contribution for a particle into caller-supplied storage.</summary>
@@ -69,12 +69,12 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (destination.Length != context.Dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected destination dimension {context.Dimension}, " +
                 $"received {destination.Length}.",
                 nameof(destination));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ReadOnlySpan<double> current =
             context.GetPosition(particle);

@@ -11,7 +11,7 @@ public sealed class CallbackTests
     public void ConvergenceTrace_RecordsOnlySelectedEvents()
     { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
-        {
+        { // Supply the configuration values before the constructed object is used.
             Id = "test",
             Name = "Test Algorithm",
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
@@ -49,7 +49,7 @@ public sealed class CallbackTests
 
     private sealed class ScalarProblem : IOptimizationProblem<double>
     { // Keep scenario setup and checks for ScalarProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(double solution) => solution;
     } // End the fixture scope for ScalarProblem.
 } // End the fixture scope for CallbackTests.

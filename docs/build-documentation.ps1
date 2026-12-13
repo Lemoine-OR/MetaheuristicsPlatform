@@ -27,8 +27,8 @@ function Get-MarkdownApiExample([string]$RelativePage) {
     $path = Join-Path $Root $RelativePage
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Canonical algorithm page not found: '$RelativePage'."
-    }
+        throw "Canonical algorithm page not found: '$RelativePage'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     $text =
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -40,18 +40,18 @@ function Get-MarkdownApiExample([string]$RelativePage) {
             $text,
             '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)')
 
-    if (-not $section.Success) {
-        throw "Canonical algorithm page '$RelativePage' has no API example section."
-    }
+    if (-not $section.Success) { # Check the stated validation precondition.
+        throw "Canonical algorithm page '$RelativePage' has no API example section." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $code =
         [regex]::Match(
             $section.Groups["body"].Value,
             '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$')
 
-    if (-not $code.Success) {
-        throw "Canonical algorithm page '$RelativePage' has no fenced C# API example."
-    }
+    if (-not $code.Success) { # Check the stated validation precondition.
+        throw "Canonical algorithm page '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     return $code.Groups["code"].Value.Trim()
 }
@@ -59,8 +59,8 @@ function Get-DoxygenPageFile([string]$RelativePage) {
     $path = Join-Path $Root $RelativePage
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Canonical algorithm page not found: '$RelativePage'."
-    }
+        throw "Canonical algorithm page not found: '$RelativePage'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     $text =
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -206,7 +206,7 @@ foreach ($family in @($catalog.families)) {
              @($_.additionalCategories) -contains $family.id)
         }
     )
-    $cards = New-Object System.Collections.Generic.List[string]
+    $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 
     foreach ($algorithm in $items) {
         $cards.Add(
@@ -279,9 +279,9 @@ $doxygen =
     Get-Command doxygen -ErrorAction SilentlyContinue
 
 if ($null -eq $doxygen) {
-    if (-not $SkipDoxygenIfUnavailable) {
-        throw "Doxygen is not installed. Run tools/Install-Doxygen.ps1 or pass -SkipDoxygenIfUnavailable."
-    }
+    if (-not $SkipDoxygenIfUnavailable) { # Check the stated validation precondition.
+        throw "Doxygen is not installed. Run tools/Install-Doxygen.ps1 or pass -SkipDoxygenIfUnavailable." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     New-Item -ItemType Directory -Force -Path (Join-Path $site "api") | Out-Null
     Write-Utf8 (Join-Path $site "api\index.html") (PageShell "API unavailable" "<h1>Generated API</h1><p>Doxygen was not available during this local build.</p>" "../")
@@ -325,25 +325,25 @@ else {
             }
         )
 
-    if ($doxygenExitCode -ne 0) {
-        throw (
+    if ($doxygenExitCode -ne 0) { # Check the stated validation precondition.
+        throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Doxygen build failed with exit code {0}. See {1}" -f
             $doxygenExitCode,
             $doxygenBuildLog)
-    }
+    } # Continue only if this validation guard passes.
 
-    if ($doxygenDiagnostics.Count -gt 0) {
-        throw (
+    if ($doxygenDiagnostics.Count -gt 0) { # Check the number of matching entries before using the result.
+        throw ( # Fail when the result count does not meet the contract.
             "Doxygen emitted diagnostics despite a zero exit code. See {0}" -f
             $doxygenBuildLog)
-    }
+    } # Continue only with the expected number of matches.
 
     $doxygenHtml =
         Join-Path $Root "Documentation\doxygen\html"
 
-    if (-not (Test-Path $doxygenHtml)) {
-        throw "Doxygen did not produce Documentation/doxygen/html."
-    }
+    if (-not (Test-Path $doxygenHtml)) { # Check that the required path exists before accessing it.
+        throw "Doxygen did not produce Documentation/doxygen/html." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     Copy-Item $doxygenHtml (Join-Path $site "api") -Recurse -Force
 }

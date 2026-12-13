@@ -49,14 +49,14 @@ public sealed class AdvancedCmaEsTests
     { // Set up the input and exercise the contract under test.
         var parameters =
             new CmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10,
                 ParentCount = 5,
                 MaximumGenerations = 50,
                 InitialStepSize = 1.0
             };
 
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             active
                 ? new ActiveCmaEsOptimizer().Optimize(
                     CreateSphere(4),
@@ -85,11 +85,11 @@ public sealed class AdvancedCmaEsTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ActiveDefaultOddPopulationCompletesOneGeneration()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new CmaEsParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     MaximumGenerations = 1,
                     InitialStepSize = 1.0
                 },
@@ -137,11 +137,11 @@ public sealed class AdvancedCmaEsTests
     public void AdvancedIdsAreRegisteredByFactory()
     { // Set up the input and exercise the contract under test.
         ActiveCmaEsOptimizer active =
-            MetaheuristicFactory.Create<ActiveCmaEsOptimizer>(
+            MetaheuristicFactory.Create<ActiveCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ActiveCmaEs);
 
         SeparableCmaEsOptimizer separable =
-            MetaheuristicFactory.Create<SeparableCmaEsOptimizer>(
+            MetaheuristicFactory.Create<SeparableCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.SeparableCmaEs);
 
         Assert.NotNull(active);
@@ -155,7 +155,7 @@ public sealed class AdvancedCmaEsTests
             () => new ActiveCmaEsOptimizer().Optimize(
                 CreateSphere(3),
                 new CmaEsParameters
-                {
+                { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4,
                     ParentCount = 4,
                     MaximumGenerations = 1,
@@ -172,7 +172,7 @@ public sealed class AdvancedCmaEsTests
         new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateRotatedLikeQuadratic(5),
             new CmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10,
                 ParentCount = 5,
                 MaximumGenerations = 6,
@@ -188,7 +188,7 @@ public sealed class AdvancedCmaEsTests
         new SeparableCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new CmaEsParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10,
                 ParentCount = 5,
                 MaximumGenerations = 6,
@@ -203,7 +203,7 @@ public sealed class AdvancedCmaEsTests
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -10.0,
                 10.0),
@@ -213,7 +213,7 @@ public sealed class AdvancedCmaEsTests
     private static ContinuousOptimizationProblem
         CreateRotatedLikeQuadratic(int dimension) =>
         new(
-            BoundedContinuousSearchSpace.Uniform(
+            BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension,
                 -10.0,
                 10.0),
@@ -230,7 +230,7 @@ public sealed class AdvancedCmaEsTests
             sum += x[i] * x[i];
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the contributions accumulated over the input coordinates.
     }
 
     private static double RotatedLikeQuadratic(
@@ -262,7 +262,7 @@ public sealed class AdvancedCmaEsTests
 
         public StoppingDecision Evaluate(
             in OptimizationState state, // Read the current run snapshot without modifying it.
-            OptimizationSense sense) =>
+            OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for AdvancedCmaEsTests.

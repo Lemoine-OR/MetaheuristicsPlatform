@@ -61,7 +61,7 @@ public sealed class IteratedGreedyTests
         var result = algorithm.Optimize(
             new MinProblem(),
             new IteratedGreedyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2,
                 MaximumIterations = 1
             },
@@ -86,7 +86,7 @@ public sealed class IteratedGreedyTests
         var result = algorithm.Optimize(
             new MinProblem(),
             new IteratedGreedyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2,
                 MaximumIterations = 1
             },
@@ -131,7 +131,7 @@ public sealed class IteratedGreedyTests
         var result = algorithm.Optimize(
             new MinProblem(),
             new IteratedGreedyParameters
-            {
+            { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2,
                 MaximumIterations = 1
             },
@@ -175,13 +175,13 @@ public sealed class IteratedGreedyTests
 
     private sealed class MinProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MinProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => solution;
     } // End the fixture scope for MinProblem.
 
     private sealed class RejectPartialProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for RejectPartialProblem together.
-        public OptimizationSense Sense => OptimizationSense.Minimize;
+        public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution)
         {
@@ -200,7 +200,7 @@ public sealed class IteratedGreedyTests
 
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random) => _value;
+            IRandomSource random) => _value; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     } // End the fixture scope for ConstantInitial.
 
     private sealed class RecordingDestruction : IIteratedGreedyDestruction<int,int>
@@ -213,7 +213,7 @@ public sealed class IteratedGreedyTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             _trace.Add($"destroy:{destructionSize}");
             partialSolution -= destructionSize;
@@ -231,7 +231,7 @@ public sealed class IteratedGreedyTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             _trace.Add($"construct:{removedComponents}");
             partialSolution += removedComponents - 1;
@@ -244,7 +244,7 @@ public sealed class IteratedGreedyTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution += removedComponents + 2;
         }
@@ -256,7 +256,7 @@ public sealed class IteratedGreedyTests
             ref int partialSolution,
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution = -999;
             return 9;
@@ -269,7 +269,7 @@ public sealed class IteratedGreedyTests
             ref int partialSolution,
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            IRandomSource random)
+            IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         {
             partialSolution = removedComponents;
         }
@@ -284,7 +284,7 @@ public sealed class IteratedGreedyTests
             double currentFitness,
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             Invocations++;

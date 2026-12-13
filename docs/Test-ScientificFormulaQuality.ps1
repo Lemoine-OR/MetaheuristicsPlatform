@@ -9,8 +9,8 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Scientific formula quality: missing '$Relative'."
-    }
+        throw "Scientific formula quality: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -30,15 +30,15 @@ function Assert-BalancedBraces(
         }
         elseif ($character -eq '}') {
             $depth--
-            if ($depth -lt 0) {
-                throw "Scientific formula quality: '$Id/$Field' has an unmatched closing brace."
-            }
+            if ($depth -lt 0) { # Check the stated validation precondition.
+                throw "Scientific formula quality: '$Id/$Field' has an unmatched closing brace." # Stop before proceeding with invalid or incomplete inputs.
+            } # Continue only if this validation guard passes.
         }
     }
 
-    if ($depth -ne 0) {
-        throw "Scientific formula quality: '$Id/$Field' has unbalanced braces."
-    }
+    if ($depth -ne 0) { # Check the stated validation precondition.
+        throw "Scientific formula quality: '$Id/$Field' has unbalanced braces." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 }
 
 function Assert-TeXContent(
@@ -46,17 +46,17 @@ function Assert-TeXContent(
     [string]$Field,
     [string]$Formula) {
 
-    if ([string]::IsNullOrWhiteSpace($Formula)) {
-        throw "Scientific formula quality: '$Id' has empty '$Field' mathematics."
-    }
+    if ([string]::IsNullOrWhiteSpace($Formula)) { # Check the stated validation precondition.
+        throw "Scientific formula quality: '$Id' has empty '$Field' mathematics." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     if ($Formula.Contains('\[') -or
         $Formula.Contains('\]') -or
         $Formula.Contains('\f[') -or
         $Formula.Contains('\f]') -or
         $Formula.Contains('$$')) {
-        throw "Scientific formula quality: '$Id/$Field' must contain TeX content only, without outer delimiters."
-    }
+        throw "Scientific formula quality: '$Id/$Field' must contain TeX content only, without outer delimiters." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     Assert-BalancedBraces -Id $Id -Field $Field -Formula $Formula
 
@@ -80,9 +80,9 @@ function Assert-TeXContent(
         '(?i)(?<!\\)\bln\s*\(',
         '(?i)(?<!\\)\bexp\s*\('
     )) {
-        if ([regex]::IsMatch($Formula, $rule)) {
-            throw "Scientific formula quality: '$Id/$Field' contains pseudo-mathematics: $Formula"
-        }
+        if ([regex]::IsMatch($Formula, $rule)) { # Check the stated validation precondition.
+            throw "Scientific formula quality: '$Id/$Field' contains pseudo-mathematics: $Formula" # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
     }
 }
 
@@ -93,17 +93,17 @@ function Get-MarkdownApiExample([string]$RelativePage) {
         $text,
         '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)')
 
-    if (-not $section.Success) {
-        throw "Scientific formula quality: '$RelativePage' has no API example section."
-    }
+    if (-not $section.Success) { # Check the stated validation precondition.
+        throw "Scientific formula quality: '$RelativePage' has no API example section." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $code = [regex]::Match(
         $section.Groups["body"].Value,
         '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$')
 
-    if (-not $code.Success) {
-        throw "Scientific formula quality: '$RelativePage' has no fenced C# API example."
-    }
+    if (-not $code.Success) { # Check the stated validation precondition.
+        throw "Scientific formula quality: '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     return $code.Groups["code"].Value.Trim()
 }
@@ -114,9 +114,9 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $algorithms = @($catalog.algorithms)
 
-if ($algorithms.Count -lt 44) {
-    throw "Scientific formula quality: expected at least 44 public algorithms."
-}
+if ($algorithms.Count -lt 44) { # Check the number of matching entries before using the result.
+    throw "Scientific formula quality: expected at least 44 public algorithms." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 foreach ($algorithm in $algorithms) {
     Assert-TeXContent `
@@ -129,15 +129,15 @@ foreach ($algorithm in $algorithms) {
         -Field "update" `
         -Formula ([string]$algorithm.update)
 
-    if (-not ([string]$algorithm.update).Contains('\begin{aligned}')) {
-        throw "Scientific formula quality: '$($algorithm.id)' update mathematics must use an aligned display layout."
-    }
+    if (-not ([string]$algorithm.update).Contains('\begin{aligned}')) { # Check that this source or generated artifact contains the required marker.
+        throw "Scientific formula quality: '$($algorithm.id)' update mathematics must use an aligned display layout." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 
     $apiExample = Get-MarkdownApiExample ([string]$algorithm.page)
 
-    if ($apiExample.Contains('MetaheuristicFactory.Create<...>')) {
-        throw "Scientific formula quality: '$($algorithm.id)' canonical API example still contains the generic placeholder."
-    }
+    if ($apiExample.Contains('MetaheuristicFactory.Create<...>')) { # Check that this source or generated artifact contains the required marker.
+        throw "Scientific formula quality: '$($algorithm.id)' canonical API example still contains the generic placeholder." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 }
 
 $componentMathCount = 0
@@ -166,9 +166,9 @@ foreach ($catalogRelative in @(
         $modeProperty =
             $entry.PSObject.Properties["formulaMode"]
 
-        if ($null -eq $modeProperty) {
-            throw "Scientific formula quality: '$($entry.id)' is missing formulaMode."
-        }
+        if ($null -eq $modeProperty) { # Check the stated validation precondition.
+            throw "Scientific formula quality: '$($entry.id)' is missing formulaMode." # Stop before proceeding with invalid or incomplete inputs.
+        } # Continue only if this validation guard passes.
 
         $mode = [string]$modeProperty.Value
         $formula = [string]$entry.formula
@@ -183,15 +183,15 @@ foreach ($catalogRelative in @(
             }
 
             "prose" {
-                if ([string]::IsNullOrWhiteSpace($formula)) {
-                    throw "Scientific formula quality: '$($entry.id)' has empty prose model description."
-                }
+                if ([string]::IsNullOrWhiteSpace($formula)) { # Check the stated validation precondition.
+                    throw "Scientific formula quality: '$($entry.id)' has empty prose model description." # Stop before proceeding with invalid or incomplete inputs.
+                } # Continue only if this validation guard passes.
 
                 if ($formula.Contains('\begin') -or
                     $formula.Contains('\frac') -or
                     $formula.Contains('\sum')) {
-                    throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics."
-                }
+                    throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics." # Report the missing marker so the affected input can be identified.
+                } # Continue only after the expected content has been found.
 
                 $componentProseCount++
             }
@@ -225,15 +225,15 @@ foreach ($entry in $pathRelinkingEntries) {
         }
 
         "prose" {
-            if ([string]::IsNullOrWhiteSpace($formula)) {
-                throw "Scientific formula quality: '$($entry.id)' has empty prose model description."
-            }
+            if ([string]::IsNullOrWhiteSpace($formula)) { # Check the stated validation precondition.
+                throw "Scientific formula quality: '$($entry.id)' has empty prose model description." # Stop before proceeding with invalid or incomplete inputs.
+            } # Continue only if this validation guard passes.
 
             if ($formula.Contains('\begin') -or
                 $formula.Contains('\frac') -or
                 $formula.Contains('\sum')) {
-                throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics."
-            }
+                throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics." # Report the missing marker so the affected input can be identified.
+            } # Continue only after the expected content has been found.
 
             $componentProseCount++
         }
@@ -254,9 +254,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'science-link',
     'mathjax@3.2.2/es5/tex-chtml.js'
 )) {
-    if (-not $builder.Contains($marker)) {
-        throw "Scientific formula quality: documentation builder is missing '$marker'."
-    }
+    if (-not $builder.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Scientific formula quality: documentation builder is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 $implementationCount =
@@ -264,9 +264,9 @@ $implementationCount =
         $builder,
         '\$algorithm\.implementation').Count
 
-if ($implementationCount -ne 1) {
-    throw "Scientific formula quality: portal builder must render the catalog implementation summary exactly once; found $implementationCount occurrences."
-}
+if ($implementationCount -ne 1) { # Check the stated validation precondition.
+    throw "Scientific formula quality: portal builder must render the catalog implementation summary exactly once; found $implementationCount occurrences." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
 foreach ($specialBuilder in @(
     "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1",
@@ -290,9 +290,9 @@ foreach ($specialBuilder in @(
         'formula-note',
         'mathjax@3.2.2/es5/tex-chtml.js'
     )) {
-        if (-not $specialSource.Contains($marker)) {
-            throw "Scientific formula quality: '$specialBuilder' is missing '$marker'."
-        }
+        if (-not $specialSource.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Scientific formula quality: '$specialBuilder' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 }
 
@@ -303,9 +303,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'MATHJAX_FORMAT         = chtml',
     'MATHJAX_RELPATH        = https://cdn.jsdelivr.net/npm/mathjax@3.2.2'
 )) {
-    if (-not $doxyfile.Contains($marker)) {
-        throw "Scientific formula quality: Doxyfile is missing pinned MathJax marker '$marker'."
-    }
+    if (-not $doxyfile.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Scientific formula quality: Doxyfile is missing pinned MathJax marker '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host (

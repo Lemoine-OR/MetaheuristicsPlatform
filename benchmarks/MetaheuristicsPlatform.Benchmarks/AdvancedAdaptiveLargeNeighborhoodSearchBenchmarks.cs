@@ -9,7 +9,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
 { // Keep scenario setup and checks for AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks together.
     private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters =
         new()
-        {
+        { // Supply the configuration values before the constructed object is used.
             SegmentLength = 100,
             ReactionFactor = 0.1,
             InitialOperatorWeight = 1.0
@@ -37,7 +37,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
         { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
-                    random,
+                    random, // Continue sampling from the stream supplied by the caller.
                     iteration);
 
             checksum +=
@@ -76,7 +76,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
         { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
-                    random,
+                    random, // Continue sampling from the stream supplied by the caller.
                     iteration);
 
             checksum +=

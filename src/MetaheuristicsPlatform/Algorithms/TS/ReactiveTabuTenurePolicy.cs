@@ -51,63 +51,63 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         int maximumDiversificationMoves = 10_000) // Upper bound on the number of moves in one diversification phase.
     { // Establish the initial state of ReactiveTabuTenurePolicy.
         if (minimumTenure <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(minimumTenure));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (maximumTenure < minimumTenure)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumTenure));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (initialTenure < minimumTenure || initialTenure > maximumTenure)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(initialTenure));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(increaseFactor) || increaseFactor <= 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(increaseFactor));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(decreaseFactor) ||
             decreaseFactor <= 0.0 ||
             decreaseFactor >= 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(decreaseFactor));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (decreaseAfterIterationsWithoutRepetition <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(decreaseAfterIterationsWithoutRepetition));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(cycleMovingAverageAlpha) ||
             cycleMovingAverageAlpha <= 0.0 ||
             cycleMovingAverageAlpha > 1.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(cycleMovingAverageAlpha));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (diversificationRepetitionThreshold <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(diversificationRepetitionThreshold));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(diversificationCycleMultiplier) ||
             diversificationCycleMultiplier <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(diversificationCycleMultiplier));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         if (maximumDiversificationMoves <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(maximumDiversificationMoves));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         CurrentTenure = initialTenure;
         _minimumTenure = minimumTenure;

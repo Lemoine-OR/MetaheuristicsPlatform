@@ -51,9 +51,9 @@ if ($InputFile.EndsWith(
             $nestedHelperPattern,
             "`n}")
 
-    if ($filtered -eq $text) {
-        throw "Doxygen C# filter could not isolate private GuidedDescentResult helper."
-    }
+    if ($filtered -eq $text) { # Check the stated validation precondition.
+        throw "Doxygen C# filter could not isolate private GuidedDescentResult helper." # Stop before proceeding with invalid or incomplete inputs.
+    } # Continue only if this validation guard passes.
 
     $text = $filtered
 }

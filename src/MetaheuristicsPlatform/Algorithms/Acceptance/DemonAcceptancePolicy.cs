@@ -59,7 +59,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CompleteTransition(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         in TrajectoryStepResult step)
     {
         if (!step.Accepted)
@@ -81,7 +81,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static double ComputeEnergyChange(
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective,
         double candidateObjective) =>
         sense switch

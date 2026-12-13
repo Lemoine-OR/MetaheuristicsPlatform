@@ -28,22 +28,22 @@ public sealed class PraisRibeiroReactiveAlphaController
     public PraisRibeiroReactiveAlphaController( // Creates one isolated controller for an optimization run.
         IReadOnlyList<double> alphaValues,
         int probabilityUpdatePeriod,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PraisRibeiroReactiveAlphaController.
         ArgumentNullException.ThrowIfNull(alphaValues);
 
         if (alphaValues.Count == 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reactive GRASP requires at least one alpha value.",
                 nameof(alphaValues));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (probabilityUpdatePeriod <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(probabilityUpdatePeriod));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         _alphas = new double[alphaValues.Count];
         _probabilities = new double[alphaValues.Count];
@@ -59,20 +59,20 @@ public sealed class PraisRibeiroReactiveAlphaController
             double alpha = alphaValues[i];
 
             if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(alphaValues),
                     "Every Reactive GRASP alpha value must be finite and lie in [0,1].");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             for (int j = 0; j < i; j++)
             { // Process the current item selected by the j index.
                 if (_alphas[j].Equals(alpha))
-                {
+                { // Stop at the input or state boundary when the preceding guard fails.
                     throw new ArgumentException( // Fail before using arguments that violate the input contract.
                         "Reactive GRASP alpha values must be unique.",
                         nameof(alphaValues));
-                }
+                } // Continue into the operation only when the guard permits it.
             } // Finish the current indexed update before advancing j.
 
             _alphas[i] = alpha;
@@ -128,16 +128,16 @@ public sealed class PraisRibeiroReactiveAlphaController
         double objective)
     {
         if ((uint)alphaIndex >= (uint)_alphas.Length)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(alphaIndex));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(objective))
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(objective),
                 "Reactive GRASP objective observations must be finite.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         long count = ++_counts[alphaIndex];
 
@@ -178,11 +178,11 @@ public sealed class PraisRibeiroReactiveAlphaController
         }
 
         if (!(_bestObjective > 0.0))
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The canonical Prais-Ribeiro ratio update requires strictly positive objective values. " +
                 "Use an objective transformation at the problem boundary when the natural objective can be zero or negative.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         double qualitySum = 0.0;
 
@@ -191,10 +191,10 @@ public sealed class PraisRibeiroReactiveAlphaController
             double average = _means[i];
 
             if (!(average > 0.0))
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The canonical Prais-Ribeiro ratio update requires strictly positive per-alpha average objective values.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             double quality =
                 _sense == OptimizationSense.Minimize
@@ -202,20 +202,20 @@ public sealed class PraisRibeiroReactiveAlphaController
                     : average / _bestObjective;
 
             if (!double.IsFinite(quality) || quality <= 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Reactive GRASP produced an invalid Prais-Ribeiro quality weight.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             _probabilities[i] = quality;
             qualitySum += quality;
         } // Finish the current indexed update before advancing i.
 
         if (!double.IsFinite(qualitySum) || qualitySum <= 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Reactive GRASP produced an invalid probability normalization constant.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         double inverse = 1.0 / qualitySum;
 

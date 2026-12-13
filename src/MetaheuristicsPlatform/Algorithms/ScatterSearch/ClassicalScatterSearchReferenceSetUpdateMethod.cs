@@ -18,10 +18,10 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     { // Establish the initial state of ClassicalScatterSearchReferenceSetUpdateMethod.
         if (!double.IsFinite(duplicateDistanceTolerance) ||
             duplicateDistanceTolerance < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(duplicateDistanceTolerance));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         DuplicateDistanceTolerance =
             duplicateDistanceTolerance;
@@ -57,17 +57,17 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (qualityReferenceSetSize <= 0 ||
             qualityReferenceSetSize >= referenceSetSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(qualityReferenceSetSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         if (population.Count < referenceSetSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The diversified population is smaller than the requested RefSet.",
                 nameof(population));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         referenceSet.Clear();
 
@@ -108,10 +108,10 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Finish the current candidate before advancing the sequence.
 
         if (referenceSet.Count < qualityReferenceSetSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The diversified population does not contain enough distinct solutions for the quality tier.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         while (referenceSet.Count < referenceSetSize)
         { // Perform one pass while the loop condition still permits progress.
@@ -157,10 +157,10 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             } // Finish the current candidate before advancing the sequence.
 
             if (selected is null)
-            {
+            { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The diversified population does not contain enough distinct solutions to fill the RefSet diversity tier.");
-            }
+            } // Continue into the operation only when the guard permits it.
 
             referenceSet.Add(
                 ClonePoint(
@@ -291,10 +291,10 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (!double.IsFinite(value) ||
             value < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Scatter Search distance functions must return a finite non-negative value.");
-        }
+        } // Keep the validation failure inside the guard condition.
 
         return value;
     }
@@ -302,7 +302,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     private static int CompareObjectives(
         double left,
         double right,
-        OptimizationSense sense)
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
         if (sense.IsBetter(left, right))
             return -1;

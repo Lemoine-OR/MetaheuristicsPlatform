@@ -10,8 +10,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
-        throw "Reactive GRASP validation: missing '$Relative'."
-    }
+        throw "Reactive GRASP validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
@@ -25,9 +25,9 @@ function Require-Contains(
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
-        if (-not $text.Contains($marker)) {
-            throw "Reactive GRASP validation: '$Relative' is missing '$marker'."
-        }
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "Reactive GRASP validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
@@ -35,9 +35,9 @@ $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([version]([string]$version.version) -lt [version]"0.29.0") {
-    throw "Reactive GRASP validation: expected repository version 0.29.0 or later."
-}
+if ([version]([string]$version.version) -lt [version]"0.29.0") { # Check the repository version against the guard used by this validator.
+    throw "Reactive GRASP validation: expected repository version 0.29.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
 Require-Contains `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\ReactiveGraspOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
@@ -124,9 +124,9 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\grasp-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if (@($catalog.executable).Count -lt 2) {
-    throw "Reactive GRASP validation: expected at least two executable GRASP algorithms."
-}
+if (@($catalog.executable).Count -lt 2) { # Check the number of matching entries before using the result.
+    throw "Reactive GRASP validation: expected at least two executable GRASP algorithms." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 $documentationCatalog =
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -138,17 +138,17 @@ $algorithms =
 $families =
     @($documentationCatalog.families)
 
-if ($algorithms.Count -lt 21) {
-    throw "Reactive GRASP validation: expected at least 21 public algorithms."
-}
+if ($algorithms.Count -lt 21) { # Check the number of matching entries before using the result.
+    throw "Reactive GRASP validation: expected at least 21 public algorithms." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if ($families.Count -lt 5) {
-    throw "Reactive GRASP validation: expected at least 5 family pages."
-}
+if ($families.Count -lt 5) { # Check the number of matching entries before using the result.
+    throw "Reactive GRASP validation: expected at least 5 family pages." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-if (@($algorithms | Where-Object id -eq "reactive-grasp-prais-ribeiro-2000").Count -ne 1) {
-    throw "Reactive GRASP validation: documentation catalog must expose exactly one Reactive GRASP entry."
-}
+if (@($algorithms | Where-Object id -eq "reactive-grasp-prais-ribeiro-2000").Count -ne 1) { # Check the number of matching entries before using the result.
+    throw "Reactive GRASP validation: documentation catalog must expose exactly one Reactive GRASP entry." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
 Require-Contains `
     "README.md" @( # Resolve this input relative to the repository before testing its content.

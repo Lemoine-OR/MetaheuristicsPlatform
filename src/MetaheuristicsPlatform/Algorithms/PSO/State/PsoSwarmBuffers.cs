@@ -23,14 +23,14 @@ public sealed class PsoSwarmBuffers
         int dimension) // Number of coordinates per solution or archived vector.
     { // Establish the initial state of PsoSwarmBuffers.
         if (swarmSize <= 0)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(swarmSize));
-        }
+        } // Continue into the operation only when the guard permits it.
 
-        if (dimension <= 0)
-        {
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(dimension));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         int vectorElementCount =
             checked(swarmSize * dimension);
@@ -155,10 +155,10 @@ public sealed class PsoSwarmBuffers
     private int Offset(int particle)
     {
         if ((uint)particle >= (uint)SwarmSize)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(particle));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         return particle * Dimension;
     }

@@ -9,8 +9,8 @@ $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\ReferenceGrade\Benchma
 
 foreach ($path in @($pagePath,$sourcePath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
-        throw "Reference-grade consolidation file missing: $path"
-    }
+        throw "Reference-grade consolidation file missing: $path" # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 }
 
 $page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Load the rendered page with explicit UTF-8 decoding.
@@ -28,17 +28,17 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "v0.169.0"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
-        throw "Reference-grade page marker missing: $marker"
-    }
+        throw "Reference-grade page marker missing: $marker" # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
         "public sealed record BenchmarkProtocol",
         "BenchmarkResultEnvelope"
 )) {
-    if (-not $source.Contains($marker)) {
-        throw "Reference-grade source marker missing: $marker"
-    }
+    if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Reference-grade source marker missing: $marker" # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host "Reference-grade contract GREEN: reference-grade-benchmark-protocol" -ForegroundColor Green

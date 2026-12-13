@@ -27,10 +27,10 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     { // Establish the initial state of FullyInformedInfluencePolicy.
         if (!double.IsFinite(totalAccelerationCoefficient) ||
             totalAccelerationCoefficient < 0.0)
-        {
+        { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(totalAccelerationCoefficient));
-        }
+        } // Keep the validation failure inside the guard condition.
 
         TotalAccelerationCoefficient =
             totalAccelerationCoefficient;
@@ -41,7 +41,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
 
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     public PsoInfluenceDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "fips-equal-informer",
         Name = "Fully Informed Particle Swarm (FIPS)",
         UsesOwnPersonalBest = false,
@@ -50,9 +50,9 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         IsPublishedExactStructure = true,
         Notes = "Equal coefficient allocation across topology-defined informers.",
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             PsoSocialReferences.MendesKennedyNeves2004
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <summary>Writes the social attraction contribution for a particle into caller-supplied storage.</summary>
@@ -70,21 +70,21 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (destination.Length != context.Dimension)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected destination dimension {context.Dimension}, " +
                 $"received {destination.Length}.",
                 nameof(destination));
-        }
+        } // Continue into the operation only when the guard permits it.
 
         ReadOnlySpan<int> informers =
             context.Graph.GetNeighbors(particle);
 
         if (informers.IsEmpty)
-        {
+        { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");
-        }
+        } // Continue into the operation only when the guard permits it.
 
         destination.Clear();
 
