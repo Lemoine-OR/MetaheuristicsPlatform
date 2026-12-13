@@ -137,7 +137,7 @@ public sealed class ReversibleTrajectoryStepExecutor< // Keep the state and oper
                     CandidateObjective: // Set the candidate objective input explicitly for TrajectoryStepResult.
                         deltaCandidateObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
-                        accepted
+                        accepted // Use the acceptance decision reached by this evaluation path.
                             ? deltaCandidateObjective // Use this value when the preceding condition holds.
                             : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
@@ -203,7 +203,7 @@ public sealed class ReversibleTrajectoryStepExecutor< // Keep the state and oper
                     CandidateObjective: // Pass the proposed candidate objective to TrajectoryStepResult.
                         candidateObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
-                        accepted
+                        accepted // Use the acceptance decision reached by this evaluation path.
                             ? candidateObjective // Use this value when the preceding condition holds.
                             : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.

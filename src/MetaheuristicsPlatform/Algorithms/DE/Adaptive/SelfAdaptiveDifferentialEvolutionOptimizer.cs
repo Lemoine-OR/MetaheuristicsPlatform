@@ -597,7 +597,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer : // Keep the sta
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Process only entries that survive this filter.
 
-                    buffers
+                    buffers // Use the current generation's buffer storage for this operation.
                         .GetTrialVectorReadOnly(target) // Read or invoke the get trial vector read only member on the value produced above.
                         .CopyTo( // Read or invoke the copy to member on the value produced above.
                             buffers.GetVector(target)); // Write the copied values into this destination while preserving source order.

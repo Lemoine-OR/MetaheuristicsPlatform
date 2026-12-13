@@ -138,7 +138,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer : // Kee
 
         for (int improvisation = 1; // Process the indexed range using improvisation to select the current entry.
              improvisation <= parameters.MaximumImprovisations && // Keep this pass within the range ending at nfe < maxNfe.
-             nfe < maxNfe;
+             nfe < maxNfe; // Permit another pass only while the evaluation budget allows it.
              improvisation++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the improvisation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.

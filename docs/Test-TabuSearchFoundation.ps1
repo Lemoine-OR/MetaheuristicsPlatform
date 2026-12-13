@@ -54,7 +54,7 @@ if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated valida
 $optimizer = # Set the optimizer for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchOptimizer.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw
+    ) -Raw # Apply the named option to the command started above.
 
 $optimizerMarkers = @( # Collect the optimizer markers for the next processing step.
     "IEnumeratedNeighborhood", # Keep this text entry in the order expected by its consumer.
@@ -82,7 +82,7 @@ if ([System.Text.RegularExpressions.Regex]::IsMatch( # Apply the following work 
 $context = # Retain the context for rendering or validation.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Core\OptimizationContext.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw
+    ) -Raw # Apply the named option to the command started above.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "RegisterExternalProbeEvaluation", # Keep this text entry in the order expected by its consumer.
@@ -96,7 +96,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $ids = # Set the ids for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw
+    ) -Raw # Apply the named option to the command started above.
 
 if (-not $ids.Contains('"tabu-search-glover"')) { # Check that this source or generated artifact contains the required marker.
     throw "Tabu Search foundation: stable algorithm ID missing." # Report the missing marker so the affected input can be identified.
@@ -105,7 +105,7 @@ if (-not $ids.Contains('"tabu-search-glover"')) { # Check that this source or ge
 $runtimeCatalog = # Set the runtime catalog for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw
+    ) -Raw # Apply the named option to the command started above.
 
 if (-not $runtimeCatalog.Contains('"tabu-search-glover"')) { # Check that this source or generated artifact contains the required marker.
     throw "Tabu Search foundation: runtime catalog entry missing." # Report the missing marker so the affected input can be identified.
@@ -114,7 +114,7 @@ if (-not $runtimeCatalog.Contains('"tabu-search-glover"')) { # Check that this s
 $docsCatalog = # Set the docs catalog for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "docs\algorithm-catalog.json" # Resolve the catalog relative to this checkout.
-    ) -Raw |
+    ) -Raw | # Forward the current output to the next processing stage.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
@@ -134,7 +134,7 @@ if ([string]$entry[0].doi -ne "10.1287/ijoc.1.3.190") { # Check the stated valid
 $memory = # Set the memory for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ExpirationTabuMemory.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw
+    ) -Raw # Apply the named option to the command started above.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "PriorityQueue<ExpirationEntry, long>", # Keep this text entry in the order expected by its consumer.
@@ -153,7 +153,7 @@ if ($memory.Contains("Queue<ExpirationEntry>")) { # Check that this source or ge
 $familyPage = # Retain the family page for rendering or validation.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "docs\pages\families\trajectory-based-methods.md" # Resolve the child location relative to the selected base path.
-    ) -Raw
+    ) -Raw # Apply the named option to the command started above.
 
 if (-not $familyPage.Contains("tabu-search-glover")) { # Check that this source or generated artifact contains the required marker.
     throw "Tabu Search foundation: trajectory family page does not list Tabu Search." # Report the missing marker so the affected input can be identified.
@@ -162,7 +162,7 @@ if (-not $familyPage.Contains("tabu-search-glover")) { # Check that this source 
 $page = # Hold the rendered page text for the checks or updates below.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "docs\pages\algorithms\tabu-search-glover.md" # Resolve the child location relative to the selected base path.
-    ) -Raw
+    ) -Raw # Apply the named option to the command started above.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "## General description", # Require an overview of the algorithm.
@@ -220,7 +220,7 @@ if ($optimizeCallCount -eq 0) { # Check the stated validation precondition.
 
 if ($optimizeCallCount -ne $testCancellationTokenCount) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "Tabu Search foundation: every optimizer integration test must pass " +
+        "Tabu Search foundation: every optimizer integration test must pass " + # Append this part to the expression assembled on the following line.
         "TestContext.Current.CancellationToken (Optimize calls: $optimizeCallCount; tokens: $testCancellationTokenCount).") # Add this contribution to the accumulated value or output.
 } # Continue only if this validation guard passes.
 

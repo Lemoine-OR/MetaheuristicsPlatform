@@ -104,12 +104,12 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         } # Continue only if this validation guard passes.
     } # Finish the per-entry work before advancing the enumeration.
 
-    $id = [string]$entry.id
+    $id = [string]$entry.id # Complete this operation using the specified value or member.
 
     if ($ids.ContainsKey($id)) { # Check the stated validation precondition.
         throw "SA cooling catalog validation: duplicate stable ID '$id'." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-    $ids[$id] = $true
+    $ids[$id] = $true # Supply the true value to the operation.
 
     if (-not $page.Contains($id)) { # Check that this source or generated artifact contains the required marker.
         throw "SA cooling catalog validation: scientific page is missing stable ID '$id'." # Report the missing marker so the affected input can be identified.
@@ -121,9 +121,9 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         throw "SA cooling catalog validation: scientific page is missing DOI '$doi' for '$id'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    switch ([string]$entry.availability) {
-        "implemented" {
-            $implemented++
+    switch ([string]$entry.availability) { # Begin the work controlled by the preceding condition or operation.
+        "implemented" { # Select the commands for this explicit case.
+            $implemented++ # Record one more occurrence in the running count.
 
             foreach ($field in @("kind","implementationClass","sourcePath")) { # Handle each entry in the supplied collection before moving to the next one.
                 $value = $entry.$field # Set the value for the operations that follow.
@@ -171,16 +171,16 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             } # Continue only after the expected content has been found.
         } # Finish producing the outcome of this selected case.
 
-        "reviewed-composite" {
-            $reviewedComposite++
+        "reviewed-composite" { # Select the commands for this explicit case.
+            $reviewedComposite++ # Record one more occurrence in the running count.
 
             if (-not [string]::IsNullOrWhiteSpace([string]$entry.sourcePath)) { # Check the stated validation precondition.
                 throw "SA cooling catalog validation: reviewed-composite entry '$id' must not pretend to have an implementation source path." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
         } # Finish producing the outcome of this selected case.
 
-        default {
-            throw "SA cooling catalog validation: unsupported availability '$($entry.availability)' for '$id'."
+        default { # Begin the work controlled by the preceding condition or operation.
+            throw "SA cooling catalog validation: unsupported availability '$($entry.availability)' for '$id'." # Supply the text value, expanding the interpolated fields as required.
         } # Finish producing the outcome of this selected case.
     } # Complete the work in this scope before continuing the enclosing operation.
 } # Complete the work for the current catalog entry before moving to the next item.
@@ -235,6 +235,6 @@ if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated valida
 
 Write-Host ( # Emit the operation status to the runner log.
     "SA cooling catalog validation passed: {0} implemented, {1} reviewed-composite, {2} total reviewed entries." -f # Fill the placeholders using the values supplied on the following lines.
-    $implemented,
-    $reviewedComposite,
-    $entries.Count) -ForegroundColor Green
+    $implemented, # Provide this entry in the order expected by the consumer.
+    $reviewedComposite, # Provide this entry in the order expected by the consumer.
+    $entries.Count) -ForegroundColor Green # Format the status message for console output.

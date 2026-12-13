@@ -245,7 +245,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                 int>( // Bind ThresholdAcceptingOptimizer's generic slot 3 to int.
                 new ConstantInitialSolutionGenerator(0), // Construct the value consumed as argument 1.
                 new ConstantMoveNeighborhood(+10), // Construct the value consumed as argument 2.
-                moveOperator,
+                moveOperator, // Supply the fixture's move implementation to exercise the real transition path.
                 new IntDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.

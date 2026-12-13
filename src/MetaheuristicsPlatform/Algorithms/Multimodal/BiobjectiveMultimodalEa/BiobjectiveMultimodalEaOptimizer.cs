@@ -209,7 +209,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             } // Finish the current i before advancing the sequence.
 
             foreach (int i in // Process each i from the supplied sequence.
-                front
+                front // Use the current nondominated front in the selection that follows.
                     .OrderBy(index => // Apply the stated ordering key to the sequence.
                         gradientNorm[index]) // Finish passing the inputs required by this operation.
                     .ThenBy(index => // Apply the stated ordering key to the sequence.

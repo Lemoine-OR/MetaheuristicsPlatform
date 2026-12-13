@@ -178,12 +178,12 @@ public sealed class ThresholdAcceptingOptimizer< // Keep the state and operation
                 TSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to TSolution.
                 TMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to TMove.
                 TUndo>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to TUndo.
-                _moveOperator,
+                _moveOperator, // Supply the operation that applies the proposed trajectory move.
                 ( // Provide the callback that supplies this argument's behavior when invoked.
                     in TSolution candidate) => // Use the candidate solution supplied by the caller.
                     problem.Evaluate( // Evaluate this input using the supplied objective contract.
                         candidate), // Supply the candidate solution to the evaluation operation.
-                acceptancePolicy,
+                acceptancePolicy, // Supply the policy that determines whether this evaluated move is retained.
                 _deltaEvaluator); // Finish establishing the local executor before using it below.
 
         var statistics = // Keep the statistics local to the operation that uses it below.

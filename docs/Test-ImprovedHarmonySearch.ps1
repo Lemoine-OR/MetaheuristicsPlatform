@@ -107,7 +107,7 @@ $ihs = # Set the ihs for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 "improved-harmony-search-mahdavi-fesanghary-damangir-2007" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
@@ -132,7 +132,7 @@ $canonical = # Set the canonical for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 "harmony-search-geem-kim-loganathan-2001" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
@@ -145,7 +145,7 @@ $ghs = # Set the ghs for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 "global-best-harmony-search-omran-mahdavi-2008" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.

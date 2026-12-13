@@ -122,7 +122,7 @@ $automaticPrerequisiteMatches = # Set the automatic prerequisite matches for the
 
 if ($automaticPrerequisiteMatches.Count -ne 1) { # Check the number of matching entries before using the result.
     throw ( # Fail when the result count does not meet the contract.
-        "Release workflow topology: expected exactly one automatic release prerequisite; " +
+        "Release workflow topology: expected exactly one automatic release prerequisite; " + # Append this part to the expression assembled on the following line.
         "found $($automaticPrerequisiteMatches.Count).") # Add this contribution to the accumulated value or output.
 } # Continue only with the expected number of matches.
 

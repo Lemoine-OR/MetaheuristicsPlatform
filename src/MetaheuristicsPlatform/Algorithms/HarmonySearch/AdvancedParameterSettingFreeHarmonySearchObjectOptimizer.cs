@@ -206,7 +206,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer : /
 
         for (int rehearsal = 1; // Process the indexed range using rehearsal to select the current entry.
              rehearsal <= hms && // Keep this pass within the range ending at totalImprovisations < parameters.MaximumImprovisations.
-             totalImprovisations < parameters.MaximumImprovisations;
+             totalImprovisations < parameters.MaximumImprovisations; // Limit improvisation to the configured total budget.
              rehearsal++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rehearsal index.
             totalImprovisations++; // Advance the total improvisations after processing the current value.
@@ -397,7 +397,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer : /
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static AdvancedParameterSettingFreeHarmonySearchObjectState
+    private static AdvancedParameterSettingFreeHarmonySearchObjectState // Build the state snapshot that exposes the object-level adaptation data.
         RunOneImprovisation( // Expose the result of run one improvisation through the AdvancedParameterSettingFreeHarmonySearchObjectState contract.
             OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
             IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
@@ -565,7 +565,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer : /
             destination); // Project this proposed value into the permitted interval.
     } // Return control to the caller after ImproviseHarmony completes.
 
-    private static AdvancedParameterSettingFreeHarmonySearchObjectState
+    private static AdvancedParameterSettingFreeHarmonySearchObjectState // Build the state snapshot that exposes the object-level adaptation data.
         BuildState( // Expose the result of build state through the AdvancedParameterSettingFreeHarmonySearchObjectState contract.
             int iteration, // Use the current iteration index supplied by the caller.
             HarmonySearchPhase phase, // Receive the phase through the HarmonySearchPhase contract.

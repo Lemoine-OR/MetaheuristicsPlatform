@@ -104,7 +104,7 @@ $matchItems = # Set the match items for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
             "harmony-search-geem-kim-loganathan-2001" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
@@ -137,7 +137,7 @@ if ($page.Contains('\\f') -or # Check the presence of the expected marker in the
     $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
 
     throw ( # Report the missing marker so the affected input can be identified.
-        "Harmony Search validation: scientific page contains doubled Doxygen/TeX " +
+        "Harmony Search validation: scientific page contains doubled Doxygen/TeX " + # Append this part to the expression assembled on the following line.
         "command escaping. PowerShell here-strings preserve backslashes literally.") # Add this contribution to the accumulated value or output.
 } # Continue only after the expected content has been found.
 

@@ -12,8 +12,8 @@ function Html([string]$Value) { # Encode data before inserting it into HTML.
 } # Keep the HTML encoding local to this helper.
 
 function Write-Utf8( # Declare the inputs for the Write-Utf8 helper.
-    [string]$Path,
-    [string]$Content) {
+    [string]$Path, # Provide this entry in the order expected by the consumer.
+    [string]$Content) { # Begin the work controlled by the preceding condition or operation.
 
     $directory = Split-Path -Parent $Path # Resolve the directory for the file operation that follows.
 
@@ -63,16 +63,16 @@ foreach ($entry in @($catalog.implemented)) { # Process the current catalog entr
 
     $formulaHtml = # Retain the formula html for rendering or validation.
         switch ($formulaMode) { # Compute the value assigned to the formula html.
-            "math" {
+            "math" { # Select the commands for this explicit case.
                 '<div class="math">\[' + $formula + '\]</div>' # Supply this markup fragment to the generated document.
             } # Finish producing the outcome of this selected case.
 
-            "prose" {
+            "prose" { # Select the commands for this explicit case.
                 '<div class="formula-note">' + $formula + '</div>' # Supply this markup fragment to the generated document.
             } # Finish producing the outcome of this selected case.
 
-            default {
-                throw "Path Relinking documentation: unsupported formulaMode '$formulaMode' for '$($entry.id)'."
+            default { # Begin the work controlled by the preceding condition or operation.
+                throw "Path Relinking documentation: unsupported formulaMode '$formulaMode' for '$($entry.id)'." # Supply the text value, expanding the interpolated fields as required.
             } # Finish producing the outcome of this selected case.
         } # Complete the work in this scope before continuing the enclosing operation.
 
@@ -80,6 +80,11 @@ foreach ($entry in @($catalog.implemented)) { # Process the current catalog entr
     # Markup line 1. Wrap the content associated with one catalog entry.
     # Markup line 2. Label the following section in the document outline.
     # Markup line 5. Display the stable catalog key alongside its description.
+    # The following notes describe lines inside the literal template.
+    # Template line 3. Wrap the generated content in the layout container used by this section.
+    # Template line 6. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 4. Insert the formula markup prepared for the selected entry.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.name)) <span class="badge">implemented</span></h3>
@@ -87,7 +92,7 @@ foreach ($entry in @($catalog.implemented)) { # Process the current catalog entr
 $formulaHtml
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
-"@)
+"@) # Finish evaluating the enclosed input before the next operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 foreach ($entry in @($catalog.reviewedDeferred)) { # Process the current catalog entry before advancing the input collection.
@@ -96,16 +101,16 @@ foreach ($entry in @($catalog.reviewedDeferred)) { # Process the current catalog
 
     $formulaHtml = # Retain the formula html for rendering or validation.
         switch ($formulaMode) { # Compute the value assigned to the formula html.
-            "math" {
+            "math" { # Select the commands for this explicit case.
                 '<div class="math">\[' + $formula + '\]</div>' # Supply this markup fragment to the generated document.
             } # Finish producing the outcome of this selected case.
 
-            "prose" {
+            "prose" { # Select the commands for this explicit case.
                 '<div class="formula-note">' + $formula + '</div>' # Supply this markup fragment to the generated document.
             } # Finish producing the outcome of this selected case.
 
-            default {
-                throw "Path Relinking documentation: unsupported formulaMode '$formulaMode' for '$($entry.id)'."
+            default { # Begin the work controlled by the preceding condition or operation.
+                throw "Path Relinking documentation: unsupported formulaMode '$formulaMode' for '$($entry.id)'." # Supply the text value, expanding the interpolated fields as required.
             } # Finish producing the outcome of this selected case.
         } # Complete the work in this scope before continuing the enclosing operation.
 
@@ -113,6 +118,11 @@ foreach ($entry in @($catalog.reviewedDeferred)) { # Process the current catalog
     # Markup line 1. Wrap the content associated with one catalog entry.
     # Markup line 2. Label the following section in the document outline.
     # Markup line 5. Display the stable catalog key alongside its description.
+    # The following notes describe lines inside the literal template.
+    # Template line 3. Wrap the generated content in the layout container used by this section.
+    # Template line 6. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 4. Insert the formula markup prepared for the selected entry.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.name)) <span class="badge">reviewed / deferred</span></h3>
@@ -120,7 +130,7 @@ foreach ($entry in @($catalog.reviewedDeferred)) { # Process the current catalog
 $formulaHtml
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
-"@)
+"@) # Finish evaluating the enclosed input before the next operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 $referenceLines = # Set the reference lines for the operations that follow.
@@ -128,7 +138,7 @@ $referenceLines = # Set the reference lines for the operations that follow.
 
 foreach ($reference in @($catalog.references)) { # Handle each entry in the supplied collection before moving to the next one.
     $referenceLines.Add( # Add the prepared entry to the accumulated results.
-        (Html ([string]$reference.publication)) +
+        (Html ([string]$reference.publication)) + # Append this part to the expression assembled on the following line.
         " &middot; DOI: <code>" + # Add this contribution to the accumulated value or output.
         (Html ([string]$reference.doi)) + # Add this contribution to the accumulated value or output.
         "</code>") # Supply this markup fragment to the generated document.
@@ -168,6 +178,17 @@ foreach ($reference in @($catalog.references)) { # Handle each entry in the supp
 # Markup line 39. Finish the main documentation sections.
 # Markup line 40. Add the shared site attribution after the documentation content.
 # Markup line 41. Close the visible page after its content has been emitted.
+# The following notes describe lines inside the literal template.
+# Template line 6. Set the document title presented by the browser.
+# Template line 26. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 29. Close the current content group before emitting the next section or entry.
+# Template line 32. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 33. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 34. Close the current content group before emitting the next section or entry.
+# Template line 37. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 38. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 42. Close the literal template without adding characters to its rendered content.
 $page = @"
 <!doctype html>
 <html lang="en">
@@ -233,6 +254,11 @@ $homeContent = # Hold the home page text while updating its navigation.
 # Markup line 1. Wrap the content associated with one catalog entry.
 # Markup line 2. Label the following section in the document outline.
 # Markup line 4. Display the stable catalog key alongside its description.
+# The following notes describe lines inside the literal template.
+# Template line 3. Wrap the generated content in the layout container used by this section.
+# Template line 5. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 6. Close the literal template without adding characters to its rendered content.
 $homeCard = @"
 <div class="card">
 <h3><a href="components/path-relinking-strategies.html">Advanced Path Relinking Strategies</a></h3>
@@ -274,6 +300,11 @@ else { # Use the fallback path when none of the preceding conditions holds.
     # The following notes describe lines inside the literal template.
     # Markup line 1. Label the following section in the document outline.
     # Markup line 2. Lay out the generated cards in the site grid.
+    # The following notes describe lines inside the literal template.
+    # Template line 4. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 3. Insert the prepared content fragment into the generated page.
+    # Template line 5. Close the literal template without adding characters to its rendered content.
     $newSection = @"
 <h2 id="components">Scientific components</h2>
 <div class="grid">
@@ -307,6 +338,11 @@ if (-not $algorithmContent.Contains( # Check the presence of the expected marker
     # The following notes describe lines inside the literal template.
     # Markup line 1. Begin a visually grouped documentation section.
     # Markup line 2. Label the following section in the document outline.
+    # The following notes describe lines inside the literal template.
+    # Template line 3. Provide the explanatory or navigation text associated with the surrounding section.
+    # Template line 4. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 5. Close the literal template without adding characters to its rendered content.
     $section = @"
 <div class="section">
 <h2>Advanced Path Relinking strategy catalog</h2>
@@ -328,6 +364,6 @@ if (-not $algorithmContent.Contains( # Check the presence of the expected marker
 
 Write-Host ( # Emit the operation status to the runner log.
     "Advanced Path Relinking component documentation generated: {0} executable, {1} reviewed/deferred." -f # Fill the placeholders using the values supplied on the following lines.
-    @($catalog.implemented).Count,
-    @($catalog.reviewedDeferred).Count
-) -ForegroundColor Green
+    @($catalog.implemented).Count, # Provide this entry in the order expected by the consumer.
+    @($catalog.reviewedDeferred).Count # Read the resulting count to check or report the collected entries.
+) -ForegroundColor Green # Format the status message for console output.

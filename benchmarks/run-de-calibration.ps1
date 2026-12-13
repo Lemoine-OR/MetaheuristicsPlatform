@@ -1,11 +1,11 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [ValidateSet( # Accept the suite input used by this script or helper.
-        "VariationCrossover",
-        "VariationShape",
-        "EndToEnd",
-        "All")]
-    [string]$Suite = "VariationCrossover"
+        "VariationCrossover", # Provide this entry in the order expected by the consumer.
+        "VariationShape", # Provide this entry in the order expected by the consumer.
+        "EndToEnd", # Provide this entry in the order expected by the consumer.
+        "All")] # Complete the type, attribute, or index expression used here.
+    [string]$Suite = "VariationCrossover" # Supply the text value, expanding the interpolated fields as required.
 ) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -36,19 +36,19 @@ New-Item <# Prepare the requested file or directory before consumers access it. 
 
 $filters = # Set the filters for the operations that follow.
     switch ($Suite) { # Compute the value assigned to the filters.
-        "VariationCrossover" {
-            @("*DeVariationCrossoverBenchmarks*")
+        "VariationCrossover" { # Select the commands for this explicit case.
+            @("*DeVariationCrossoverBenchmarks*") # Collect the listed values as a single input array.
         } # Finish producing the outcome of this selected case.
 
-        "VariationShape" {
-            @("*DeVariationShapeSensitivityBenchmarks*")
+        "VariationShape" { # Select the commands for this explicit case.
+            @("*DeVariationShapeSensitivityBenchmarks*") # Collect the listed values as a single input array.
         } # Finish producing the outcome of this selected case.
 
-        "EndToEnd" {
-            @("*DeEndToEndCalibrationBenchmarks*")
+        "EndToEnd" { # Select the commands for this explicit case.
+            @("*DeEndToEndCalibrationBenchmarks*") # Collect the listed values as a single input array.
         } # Finish producing the outcome of this selected case.
 
-        "All" {
+        "All" { # Select the commands for this explicit case.
             @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 "*DeVariationCrossoverBenchmarks*", # Keep this text entry in the order expected by its consumer.
                 "*DeVariationShapeSensitivityBenchmarks*", # Keep this text entry in the order expected by its consumer.
@@ -87,13 +87,20 @@ try { # Keep this operation under the cleanup that follows.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         (Join-Path $report "machine.txt"), # Pass this argument to WriteAllText as part of the current transformation.
+        # The following notes describe lines inside the literal template.
+        # Template line 1. Report this labeled configuration or environment value in the generated output.
+        # Template line 2. Report this labeled configuration or environment value in the generated output.
+        # Template line 3. Report this labeled configuration or environment value in the generated output.
+        # Template line 4. Report this labeled configuration or environment value in the generated output.
+        # Template line 5. Report this labeled configuration or environment value in the generated output.
+        # Template line 0. Start the literal template consumed by the page or report generator.
         @"
 Date: $(Get-Date -Format o)
 Suite: $Suite
 OS: $([System.Runtime.InteropServices.RuntimeInformation]::OSDescription)
 Framework: $([System.Runtime.InteropServices.RuntimeInformation]::FrameworkDescription)
 Processors: $([Environment]::ProcessorCount)
-"@,
+"@, # Close the literal result entry before supplying the next array item.
         [System.Text.UTF8Encoding]::new($false)) # Run the new operation using the supplied arguments.
 
     Write-Host "" # Emit the operation status to the runner log.

@@ -98,7 +98,7 @@ $ids = @( # Set the ids for the operations that follow.
 
 foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
     if (@($catalog.algorithms | Where-Object { # Check the number of matching entries before using the result.
-        [string]$_.id -eq $identity
+        [string]$_.id -eq $identity # Declare the identity input and its type.
     }).Count -ne 1) { # Finish the condition before entering the selected case.
         throw "Object APSF-HS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
@@ -106,9 +106,9 @@ foreach ($identity in $ids) { # Handle each entry in the supplied collection bef
 
 $entry = # Select the catalog entry associated with this documentation target.
     @($catalog.algorithms | Where-Object { # Compute the value assigned to the entry.
-        [string]$_.id -eq
+        [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
             "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020" # Use this comparison value for the selection.
-    })[0]
+    })[0] # Complete the type, attribute, or index expression used here.
 
 if ([string]$entry.doi -ne "10.3390/app10072586") { # Check the stated validation precondition.
     throw "Object APSF-HS validation: DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.

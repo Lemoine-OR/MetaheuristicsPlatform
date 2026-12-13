@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 
 if (Get-Command doxygen -ErrorAction SilentlyContinue) { # Apply this part of the workflow only when its input or state condition holds.
-    & doxygen --version
-    exit 0
+    & doxygen --version # Verify the selected executable and report its version.
+    exit 0 # Report success when the required Doxygen executable is available.
 } # Return to the common path after the condition-dependent work.
 
 if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { # Check the stated validation precondition.
@@ -20,8 +20,8 @@ if (-not (Get-Command doxygen -ErrorAction SilentlyContinue)) { # Apply this par
         throw "Doxygen installation completed but doxygen.exe could not be found." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $env:PATH =
-        "$($possible.Directory.FullName);$env:PATH"
+    $env:PATH = # Assign the result computed on the next line to the destination above.
+        "$($possible.Directory.FullName);$env:PATH" # Supply the text value, expanding the interpolated fields as required.
 } # Return to the common path after the condition-dependent work.
 
-& doxygen --version
+& doxygen --version # Verify the selected executable and report its version.

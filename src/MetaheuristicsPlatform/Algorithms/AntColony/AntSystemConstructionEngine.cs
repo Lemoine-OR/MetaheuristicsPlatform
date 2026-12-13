@@ -190,7 +190,7 @@ internal sealed class AntSystemConstructionEngine< // Keep the state and operati
                 problem); // Pass the problem definition to the update or repair operation.
 
             path.Add(selectedKey); // Retain the supplied entry in the destination collection.
-            selectedKeyUpdate?.Invoke(selectedKey);
+            selectedKeyUpdate?.Invoke(selectedKey); // Notify the optional observer of the selected key after recording the choice.
             steps++; // Advance the steps after processing the current value.
         } // Return to the condition before attempting another pass.
 

@@ -7,8 +7,8 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Require-Contains( # Declare the inputs for the Require-Contains helper.
-    [string]$Path,
-    [string[]]$Markers) {
+    [string]$Path, # Provide this entry in the order expected by the consumer.
+    [string[]]$Markers) { # Begin the work controlled by the preceding condition or operation.
 
     $fullPath = Join-Path $Root $Path # Resolve the full path for the file operation that follows.
     if (-not (Test-Path $fullPath)) { # Check that the required path exists before accessing it.

@@ -7,9 +7,9 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Html([string]$Value) { [System.Net.WebUtility]::HtmlEncode($Value) }
+function Html([string]$Value) { [System.Net.WebUtility]::HtmlEncode($Value) } # Complete this case before rejoining the enclosing operation.
 function Write-Utf8File([string]$p,[string]$c) { # Define how the script writes generated text to disk.
-    $d=Split-Path -Parent $p
+    $d=Split-Path -Parent $p # Resolve the parent directory before writing the generated file.
     if ($d -and -not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null } # Check whether the selected path is available before using it.
     [System.IO.File]::WriteAllText($p,$c,[System.Text.UTF8Encoding]::new($false)) # Write the entire prepared artifact using the supplied encoding.
 } # Finish the write before subsequent steps consume the generated artifact.
@@ -25,11 +25,11 @@ $deferredCount=@($catalog.entries|Where-Object { [string]$_.status -ne "implemen
 
 $cards=New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 foreach($entry in @($catalog.entries)){ # Process the current catalog entry before advancing the input collection.
-    $f=Html([string]$entry.formula)
-    $fh=switch([string]$entry.formulaMode){
-        "math" {'<div class="math">\['+$f+'\]</div>'}
-        "prose" {'<div class="formula-note">'+$f+'</div>'}
-        default {throw "Unsupported formulaMode '$($entry.formulaMode)'."}
+    $f=Html([string]$entry.formula) # Finish evaluating the enclosed input before the next operation.
+    $fh=switch([string]$entry.formulaMode){ # Begin the work controlled by the preceding condition or operation.
+        "math" {'<div class="math">\['+$f+'\]</div>'} # Complete this case before rejoining the enclosing operation.
+        "prose" {'<div class="formula-note">'+$f+'</div>'} # Complete this case before rejoining the enclosing operation.
+        default {throw "Unsupported formulaMode '$($entry.formulaMode)'."} # Report the failure of this validation case and stop that path.
     } # Complete the work in this scope before continuing the enclosing operation.
     $badge=if([string]$entry.status -eq "implemented"){"implemented"}else{"reviewed / deferred"} # Set the badge for the operations that follow.
     $cards.Add("<div class='card'><h3>$(Html([string]$entry.name)) <span class='badge'>$badge</span></h3><div class='meta'>$(Html([string]$entry.kind))</div>$fh<span class='id'>$(Html([string]$entry.id))</span></div>") # Add the prepared entry to the accumulated results.
@@ -46,6 +46,11 @@ foreach($entry in @($catalog.entries)){ # Process the current catalog entry befo
 # Markup line 10. Begin a visually grouped documentation section.
 # Markup line 11. Begin a visually grouped documentation section.
 # Markup line 12. Finish the main documentation sections.
+# The following notes describe lines inside the literal template.
+# Template line 2. Set the document title presented by the browser.
+# Template line 8. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 13. Close the literal template without adding characters to its rendered content.
 $page=@"
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Acceptance-Based Trajectory Methods &middot; MetaheuristicsPlatform</title><link rel="stylesheet" href="../assets/site.css">
@@ -67,12 +72,12 @@ $homeContent=[System.IO.File]::ReadAllText($homePath,[System.Text.Encoding]::UTF
 if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.html")){ # Choose this path based on the expected content check.
     $marker='<h2 id="components">Scientific components</h2>' # Set the marker for the operations that follow.
     if($homeContent.Contains($marker)){ # Choose this path based on the expected content check.
-        $g=$homeContent.IndexOf('<div class="grid">',$homeContent.IndexOf($marker))
-        if($g-lt 0){throw "Scientific-components grid missing."}
-        $at=$g+'<div class="grid">'.Length
+        $g=$homeContent.IndexOf('<div class="grid">',$homeContent.IndexOf($marker)) # Finish evaluating the enclosed input before the next operation.
+        if($g-lt 0){throw "Scientific-components grid missing."} # Report the failure of this validation case and stop that path.
+        $at=$g+'<div class="grid">'.Length # Read the resulting count to check or report the collected entries.
         $card='<div class="card"><h3><a href="components/acceptance-based-trajectory-methods.html">Acceptance-Based Trajectory Methods</a></h3><div class="meta">GDA + RRT + LAHC + Demon executable &middot; Extended/Flex Deluge + distinct Demon variants reviewed/deferred</div><span class="id">acceptance.*</span></div>' # Set the card for the operations that follow.
         $homeContent=$homeContent.Insert($at,"`n"+$card) # Retain the home content for rendering or validation.
-    }else{throw "Scientific components marker missing."}
+    }else{throw "Scientific components marker missing."} # Report the failure of this validation case and stop that path.
     Write-Utf8File $homePath $homeContent # Persist the prepared artifact using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.
 

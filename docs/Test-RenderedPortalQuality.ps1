@@ -120,7 +120,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
             throw "Rendered portal quality: '$($algorithm.id)' contains raw HTML markup inside a math block." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
 
-        $checkedFormulaBlocks++
+        $checkedFormulaBlocks++ # Record one more occurrence in the running count.
     } # Finish the per-entry work before advancing the enumeration.
 
     if ($html.Contains('MetaheuristicFactory.Create&lt;...&gt;')) { # Check that this source or generated artifact contains the required marker.
@@ -140,7 +140,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
         throw "Rendered portal quality: '$($algorithm.id)' portal API example is not synchronized with its canonical Markdown page." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $checkedApiExamples++
+    $checkedApiExamples++ # Record one more occurrence in the running count.
 
     $doxygenFile = # Set the doxygen file for the operations that follow.
         Get-DoxygenPageFile ([string]$algorithm.page) # Compute the value assigned to the doxygen file.
@@ -160,14 +160,14 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
         throw "Rendered portal quality: canonical Doxygen target is missing for '$($algorithm.id)': '$doxygenFile'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
-    $checkedScienceLinks++
+    $checkedScienceLinks++ # Record one more occurrence in the running count.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $componentChecks = @( # Set the component checks for the operations that follow.
     @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\sa-cooling-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\simulated-annealing-cooling-schedules.html" # Supply the page field for the record or options passed downstream.
-    },
+    }, # Provide this entry in the order expected by the consumer.
     @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\threshold-accepting-schedule-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\threshold-accepting-schedules.html" # Supply the page field for the record or options passed downstream.
@@ -177,27 +177,27 @@ $componentChecks = @( # Set the component checks for the operations that follow.
     },    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\ts-memory-control-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\tabu-search-memory-control-strategies.html" # Supply the page field for the record or options passed downstream.
-    },
+    }, # Provide this entry in the order expected by the consumer.
     @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\advanced-iterated-greedy-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\advanced-iterated-greedy-strategies.html" # Supply the page field for the record or options passed downstream.
-    },
+    }, # Provide this entry in the order expected by the consumer.
     @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\advanced-scatter-search-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\advanced-scatter-search-strategies.html" # Supply the page field for the record or options passed downstream.
-    },
+    }, # Provide this entry in the order expected by the consumer.
     @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\advanced-genetic-algorithm-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\advanced-genetic-algorithm-operators.html" # Supply the page field for the record or options passed downstream.
-    },
+    }, # Provide this entry in the order expected by the consumer.
     @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\memetic-algorithm-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\memetic-algorithm-components.html" # Supply the page field for the record or options passed downstream.
-    },
+    }, # Provide this entry in the order expected by the consumer.
     @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\advanced-ant-colony-optimization-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\advanced-ant-colony-optimization.html" # Supply the page field for the record or options passed downstream.
-    },
+    }, # Provide this entry in the order expected by the consumer.
     @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\cma-es-component-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\cma-es-components.html" # Supply the page field for the record or options passed downstream.
@@ -223,8 +223,8 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
         $encoded = # Set the encoded for the operations that follow.
             [System.Net.WebUtility]::HtmlEncode([string]$entry.formula) # Compute the value assigned to the encoded.
 
-        switch ([string]$entry.formulaMode) {
-            "math" {
+        switch ([string]$entry.formulaMode) { # Begin the work controlled by the preceding condition or operation.
+            "math" { # Select the commands for this explicit case.
                 $expected = # Set the expected for the operations that follow.
                     '<div class="math">\[' + # Compute the value assigned to the expected.
                     $encoded + # Add this contribution to the accumulated value or output.
@@ -234,10 +234,10 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
                     throw "Rendered portal quality: component '$($entry.id)' math formula is not rendered as display mathematics." # Report the missing marker so the affected input can be identified.
                 } # Continue only after the expected content has been found.
 
-                $componentMathBlocks++
+                $componentMathBlocks++ # Record one more occurrence in the running count.
             } # Finish producing the outcome of this selected case.
 
-            "prose" {
+            "prose" { # Select the commands for this explicit case.
                 if (-not $componentHtml.Contains('<div class="formula-note">') -or # Check the presence of the expected marker in the selected input.
                     -not $componentHtml.Contains($encoded)) { # Allow this alternative to satisfy the check.
                     throw "Rendered portal quality: component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
@@ -252,11 +252,11 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
                     throw "Rendered portal quality: prose component '$($entry.id)' is incorrectly wrapped in MathJax." # Report the missing marker so the affected input can be identified.
                 } # Continue only after the expected content has been found.
 
-                $componentProseModels++
+                $componentProseModels++ # Record one more occurrence in the running count.
             } # Finish producing the outcome of this selected case.
 
-            default {
-                throw "Rendered portal quality: unsupported formulaMode '$($entry.formulaMode)' for '$($entry.id)'."
+            default { # Begin the work controlled by the preceding condition or operation.
+                throw "Rendered portal quality: unsupported formulaMode '$($entry.formulaMode)' for '$($entry.id)'." # Supply the text value, expanding the interpolated fields as required.
             } # Finish producing the outcome of this selected case.
         } # Complete the work in this scope before continuing the enclosing operation.
     } # Complete the work for the current catalog entry before moving to the next item.
@@ -321,7 +321,7 @@ foreach ($entry in @($pathRelinkingCatalog.implemented)) { # Process the current
         throw "Rendered portal quality: Path Relinking component '$($entry.id)' math formula is not rendered as display mathematics." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $componentMathBlocks++
+    $componentMathBlocks++ # Record one more occurrence in the running count.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) { # Process the current catalog entry before advancing the input collection.
@@ -342,7 +342,7 @@ foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) { # Process the cu
         throw "Rendered portal quality: Path Relinking prose component '$($entry.id)' is incorrectly wrapped in MathJax." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $componentProseModels++
+    $componentProseModels++ # Record one more occurrence in the running count.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 $graspPathRelinkingPortal = # Set the grasp path relinking portal for the operations that follow.
@@ -412,7 +412,7 @@ foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collec
             [System.Text.RegularExpressions.RegexOptions]::IgnoreCase) # Pass this argument to Matches as part of the current transformation.
 
     if ($mathJaxScriptMatches.Count -gt 0) { # Choose this path based on the number of matches.
-        $mathJaxApiPages++
+        $mathJaxApiPages++ # Record one more occurrence in the running count.
 
         $validPinnedScript = $false # Set the valid pinned script for the operations that follow.
         $observedSources = # Set the observed sources for the operations that follow.
@@ -428,21 +428,21 @@ foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collec
             if ($src -match '(?i)/es5/es5/') { # Check the stated validation precondition.
                 throw ( # Stop before proceeding with invalid or incomplete inputs.
                     "Rendered portal quality: Doxygen page '{0}' contains a duplicated MathJax /es5/es5/ path: {1}" -f # Fill the placeholders using the values supplied on the following lines.
-                    $apiPage.Name,
-                    $src)
+                    $apiPage.Name, # Provide this entry in the order expected by the consumer.
+                    $src) # Finish evaluating the enclosed input before the next operation.
             } # Continue only if this validation guard passes.
 
             if ($src -match '(?i)https://cdn\.jsdelivr\.net/npm/mathjax@3\.2\.2/es5/tex(?:-mml)?-chtml(?:-full)?\.js(?:[?#].*)?$') { # Apply this part of the workflow only when its input or state condition holds.
                 $validPinnedScript = $true # Set the valid pinned script for the operations that follow.
-                break
+                break # Leave this loop or selector after resolving its result.
             } # Return to the common path after the condition-dependent work.
         } # Finish the per-entry work before advancing the enumeration.
 
         if (-not $validPinnedScript) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "Rendered portal quality: Doxygen page '{0}' does not use an accepted pinned MathJax 3.2.2 CHTML bundle. Observed: {1}" -f # Fill the placeholders using the values supplied on the following lines.
-                $apiPage.Name,
-                ($observedSources -join ', '))
+                $apiPage.Name, # Provide this entry in the order expected by the consumer.
+                ($observedSources -join ', ')) # Finish evaluating the enclosed input before the next operation.
         } # Continue only if this validation guard passes.
     } # Complete the actions selected by the number of matches.
 } # Finish the per-entry work before advancing the enumeration.
@@ -453,11 +453,11 @@ if ($mathJaxApiPages -eq 0) { # Check the stated validation precondition.
 
 Write-Host ( # Emit the operation status to the runner log.
     "Rendered portal quality validation passed: {0} algorithm pages, {1} algorithm formula blocks, {2} canonical API examples, {3} scientific links, {4} component math models, {5} prose composite models, {6} pinned-MathJax Doxygen pages." -f # Fill the placeholders using the values supplied on the following lines.
-    @($catalog.algorithms).Count,
-    $checkedFormulaBlocks,
-    $checkedApiExamples,
-    $checkedScienceLinks,
-    $componentMathBlocks,
-    $componentProseModels,
+    @($catalog.algorithms).Count, # Provide this entry in the order expected by the consumer.
+    $checkedFormulaBlocks, # Provide this entry in the order expected by the consumer.
+    $checkedApiExamples, # Provide this entry in the order expected by the consumer.
+    $checkedScienceLinks, # Provide this entry in the order expected by the consumer.
+    $componentMathBlocks, # Provide this entry in the order expected by the consumer.
+    $componentProseModels, # Provide this entry in the order expected by the consumer.
     $mathJaxApiPages # Supply the mathJaxApiPages value to the operation started above.
-) -ForegroundColor Green
+) -ForegroundColor Green # Format the status message for console output.

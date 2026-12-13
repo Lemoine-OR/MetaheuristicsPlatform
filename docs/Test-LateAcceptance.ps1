@@ -66,7 +66,7 @@ foreach($demonId in @( # Gather the selected values as an array, even when there
     "acceptance.demon.budget", # Keep this text entry in the order expected by its consumer.
     "acceptance.demon.zimmermann-salamon-1992" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
-    $d=@($catalog.entries|Where-Object { [string]$_.id -eq $demonId })
+    $d=@($catalog.entries|Where-Object { [string]$_.id -eq $demonId }) # Finish evaluating the enclosed input before the next operation.
     if($d.Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Late Acceptance validation: distinct Demon entry '$demonId' must remain cataloged." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.

@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [Parameter(Mandatory = $true, Position = 0)] # Accept the input file input used by this script or helper.
-    [string]$InputFile
+    [string]$InputFile # Receive the C# source path passed by the Doxygen filter.
 ) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -58,7 +58,7 @@ if ($InputFile.EndsWith( # Apply the following work only when this condition is 
     $text = $filtered # Retain the text for rendering or validation.
 } # Return to the common path after the condition-dependent work.
 
-[Console]::OutputEncoding =
+[Console]::OutputEncoding = # Encode the text sent back to Doxygen as UTF-8.
     [System.Text.UTF8Encoding]::new($false) # Run the new operation using the supplied arguments.
 
 [Console]::Write($text) # Run the Write operation using the supplied arguments.

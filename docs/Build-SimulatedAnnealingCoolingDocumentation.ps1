@@ -34,11 +34,11 @@ $entries = @($catalog.entries) # Collect the entries for the next processing ste
 $implementedCount = @( # Keep the count for the later report or validation condition.
     $entries | # Pass the selected output into the pipeline ending in Where-Object.
     Where-Object availability -eq "implemented" # Keep only the entries matching the following predicate.
-).Count
+).Count # Read the resulting count to check or report the collected entries.
 $reviewedCount = @( # Keep the count for the later report or validation condition.
     $entries | # Pass the selected output into the pipeline ending in Where-Object.
     Where-Object availability -eq "reviewed-composite" # Keep only the entries matching the following predicate.
-).Count
+).Count # Read the resulting count to check or report the collected entries.
 
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
@@ -54,18 +54,18 @@ $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendere
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     $status = # Set the status for the operations that follow.
         if ([string]$entry.availability -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
-            "implemented"
+            "implemented" # Supply the text value, expanding the interpolated fields as required.
         } # Return to the common path after the condition-dependent work.
         else { # Use the fallback path when none of the preceding conditions holds.
-            "reviewed composite"
+            "reviewed composite" # Supply the text value, expanding the interpolated fields as required.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     $doi = # Set the doi for the operations that follow.
         if ([string]::IsNullOrWhiteSpace([string]$entry.doi)) { # Choose this path based on whether the required text is present.
-            ""
+            "" # Supply the text value, expanding the interpolated fields as required.
         } # Complete the actions selected by whether the required text is present.
         else { # Use the fallback path when none of the preceding conditions holds.
-            "<br><strong>DOI:</strong> <code>$(Html ([string]$entry.doi))</code>"
+            "<br><strong>DOI:</strong> <code>$(Html ([string]$entry.doi))</code>" # Supply the text value, expanding the interpolated fields as required.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     $formulaMode = # Set the formula mode for the operations that follow.
@@ -73,26 +73,35 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 
     $formulaBlock = # Set the formula block for the operations that follow.
         switch ($formulaMode) { # Compute the value assigned to the formula block.
-            "math" {
+            "math" { # Select the commands for this explicit case.
                 '<div class="math">\[' + # Supply this markup fragment to the generated document.
                 (Html ([string]$entry.formula)) + # Add this contribution to the accumulated value or output.
                 '\]</div>' # Add this contribution to the accumulated value or output.
             } # Finish producing the outcome of this selected case.
 
-            "prose" {
+            "prose" { # Select the commands for this explicit case.
                 '<div class="formula-note"><strong>Scientific model:</strong> ' + # Supply this markup fragment to the generated document.
                 (Html ([string]$entry.formula)) + # Add this contribution to the accumulated value or output.
                 '</div>' # Supply this markup fragment to the generated document.
             } # Finish producing the outcome of this selected case.
 
-            default {
-                throw "Unsupported formulaMode '$formulaMode' for '$($entry.id)'."
+            default { # Begin the work controlled by the preceding condition or operation.
+                throw "Unsupported formulaMode '$formulaMode' for '$($entry.id)'." # Supply the text value, expanding the interpolated fields as required.
             } # Finish producing the outcome of this selected case.
         } # Complete the work in this scope before continuing the enclosing operation.
     # The following notes describe lines inside the literal template.
     # Markup line 1. Wrap the content associated with one catalog entry.
     # Markup line 2. Label the following section in the document outline.
     # Markup line 9. Display the stable catalog key alongside its description.
+    # The following notes describe lines inside the literal template.
+    # Template line 4. Wrap the generated content in the layout container used by this section.
+    # Template line 7. Insert the computed fragment at this location in the generated output.
+    # Template line 8. Close the current content group before emitting the next section or entry.
+    # Template line 10. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 3. Insert the formula markup prepared for the selected entry.
+    # Template line 5. Render the scope field alongside the associated catalog entry.
+    # Template line 6. Render the parameters field alongside the associated catalog entry.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.name)) <span class="badge">$(Html $status)</span></h3>
@@ -104,7 +113,7 @@ $(Html ([string]$entry.reference))$doi
 </div>
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
-"@)
+"@) # Finish evaluating the enclosed input before the next operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 # The following notes describe lines inside the literal template.
@@ -141,6 +150,16 @@ $(Html ([string]$entry.reference))$doi
 # Markup line 38. Finish the main documentation sections.
 # Markup line 39. Add the shared site attribution after the documentation content.
 # Markup line 40. Close the visible page after its content has been emitted.
+# The following notes describe lines inside the literal template.
+# Template line 6. Set the document title presented by the browser.
+# Template line 26. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 29. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 30. Close the current content group before emitting the next section or entry.
+# Template line 33. Close the current content group before emitting the next section or entry.
+# Template line 36. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 37. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 41. Close the literal template without adding characters to its rendered content.
 $page = @"
 <!doctype html>
 <html lang="en">
@@ -204,6 +223,12 @@ $homeContent = # Hold the home page text while updating its navigation.
 # Markup line 3. Wrap the content associated with one catalog entry.
 # Markup line 4. Label the following section in the document outline.
 # Markup line 6. Display the stable catalog key alongside its description.
+# The following notes describe lines inside the literal template.
+# Template line 5. Wrap the generated content in the layout container used by this section.
+# Template line 7. Close the current content group before emitting the next section or entry.
+# Template line 8. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 9. Close the literal template without adding characters to its rendered content.
 $homeSection = @"
 <h2 id="components">Scientific components</h2>
 <div class="grid">
@@ -238,6 +263,12 @@ $saPage = # Retain the sa page for rendering or validation.
 # The following notes describe lines inside the literal template.
 # Markup line 1. Begin a visually grouped documentation section.
 # Markup line 2. Label the following section in the document outline.
+# The following notes describe lines inside the literal template.
+# Template line 3. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 4. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 5. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 6. Close the literal template without adding characters to its rendered content.
 $saSection = @"
 <div class="section">
 <h2>Scientific cooling catalog</h2>
@@ -258,5 +289,5 @@ Write-Utf8 $saPath $saPage # Write the prepared text using the agreed UTF-8 enco
 
 Write-Host ( # Emit the operation status to the runner log.
     "SA cooling documentation generated: {0} executable schedules, {1} reviewed-composite controllers." -f # Fill the placeholders using the values supplied on the following lines.
-    $implementedCount,
-    $reviewedCount) -ForegroundColor Green
+    $implementedCount, # Provide this entry in the order expected by the consumer.
+    $reviewedCount) -ForegroundColor Green # Format the status message for console output.

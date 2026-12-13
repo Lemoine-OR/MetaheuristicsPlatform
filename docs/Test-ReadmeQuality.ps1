@@ -31,7 +31,7 @@ function Test-HasTrailingWhitespace([string]$Line) { # Keep the work and tempora
         $Line[$Line.Length - 1] # Compute the value assigned to the last.
 
     return ( # Return the stated value or end the helper on this control path.
-        $last -eq ' ' -or
+        $last -eq ' ' -or # Allow the next condition as an alternative to the preceding check.
         $last -eq [char]9) # Allow this alternative to satisfy the check.
 } # Return control to the caller after Test-HasTrailingWhitespace completes.
 
@@ -57,7 +57,7 @@ for ($index = 0; $index -lt $readmeLines.Count; $index++) { # Set the index for 
     if (Test-HasTrailingWhitespace $readmeLines[$index]) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README quality: trailing whitespace at line {0}." -f # Fill the placeholders using the values supplied on the following lines.
-            ($index + 1))
+            ($index + 1)) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Complete the work in this scope before continuing the enclosing operation.
 
@@ -82,7 +82,7 @@ if (-not $algorithmSection.Success) { # Check the stated validation precondition
     throw "README quality: All algorithms section is missing or malformed." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($cell in [regex]::Matches(
+foreach ($cell in [regex]::Matches( # Provide the inputs within this expression before evaluating its result.
     $algorithmSection.Groups["body"].Value, # Pass this argument to Matches as part of the current transformation.
     '(?is)<td\b[^>]*>(?<body>.*?)</td>')) { # Pass this argument to Matches as part of the current transformation.
 
@@ -100,7 +100,7 @@ if (-not $componentSection.Success) { # Check the stated validation precondition
     throw "README quality: Scientific components section is missing." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($cell in [regex]::Matches(
+foreach ($cell in [regex]::Matches( # Provide the inputs within this expression before evaluating its result.
     $componentSection.Groups["body"].Value, # Pass this argument to Matches as part of the current transformation.
     '(?is)<td\b[^>]*>(?<body>.*?)</td>')) { # Pass this argument to Matches as part of the current transformation.
 
@@ -129,7 +129,7 @@ foreach ($linkedTitle in @( # Gather the selected values as an array, even when 
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "artificial-bee-colony-karaboga-basturk-2007"
+    "artificial-bee-colony-karaboga-basturk-2007" # Supply the text value, expanding the interpolated fields as required.
 )) { # Finish establishing the input list before visiting its entries.
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "README quality: expected marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -156,9 +156,9 @@ $swarmCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
-            [string]$_.category -eq "swarm-intelligence"
+            [string]$_.category -eq "swarm-intelligence" # Supply the text value, expanding the interpolated fields as required.
         } # Complete the work in this scope before continuing the enclosing operation.
-    ).Count
+    ).Count # Read the resulting count to check or report the collected entries.
 
 $swarmCountMarker = # Set the swarm count marker for the operations that follow.
     "$swarmCount swarm methods" # Compute the value assigned to the swarm count marker.
@@ -171,9 +171,9 @@ $evolutionaryCount = # Keep the count for the later report or validation conditi
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
-            [string]$_.category -eq "evolutionary-methods"
+            [string]$_.category -eq "evolutionary-methods" # Supply the text value, expanding the interpolated fields as required.
         } # Complete the work in this scope before continuing the enclosing operation.
-    ).Count
+    ).Count # Read the resulting count to check or report the collected entries.
 
 $evolutionaryCountMarker = # Set the evolutionary count marker for the operations that follow.
     "$evolutionaryCount evolutionary methods" # Compute the value assigned to the evolutionary count marker.
@@ -186,9 +186,9 @@ $trajectoryCount = # Keep the count for the later report or validation condition
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
-            [string]$_.category -eq "trajectory-based-methods"
+            [string]$_.category -eq "trajectory-based-methods" # Supply the text value, expanding the interpolated fields as required.
         } # Complete the work in this scope before continuing the enclosing operation.
-    ).Count
+    ).Count # Read the resulting count to check or report the collected entries.
 
 $trajectoryCountMarker = # Set the trajectory count marker for the operations that follow.
     "$trajectoryCount trajectory methods" # Compute the value assigned to the trajectory count marker.
@@ -198,8 +198,8 @@ if (-not $readme.Contains($trajectoryCountMarker)) { # Check that this source or
 } # Continue only after the expected content has been found.
 
 foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
-    $id =
-        [string]$algorithm.id
+    $id = # Assign the result computed on the next line to the destination above.
+        [string]$algorithm.id # Complete this operation using the specified value or member.
 
     if (-not $readme.Contains($id)) { # Check that this source or generated artifact contains the required marker.
         throw "README quality: stable ID '$id' is missing." # Report the missing marker so the affected input can be identified.
@@ -218,7 +218,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
             $readme, # Pass this argument to IsMatch as part of the current transformation.
             $cardPattern)) { # Pass this argument to IsMatch as part of the current transformation.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README quality: stable ID '$id' is not contained " +
+            "README quality: stable ID '$id' is not contained " + # Append this part to the expression assembled on the following line.
             "in a table card with a clickable title.") # Add this contribution to the accumulated value or output.
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.

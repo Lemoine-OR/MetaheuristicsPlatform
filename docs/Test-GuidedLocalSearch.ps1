@@ -18,8 +18,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains( # Declare the inputs for the Require-Contains helper.
-    [string]$Relative,
-    [string[]]$Markers) {
+    [string]$Relative, # Provide this entry in the order expected by the consumer.
+    [string[]]$Markers) { # Begin the work controlled by the preceding condition or operation.
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
@@ -122,7 +122,7 @@ if (@($catalog.algorithms).Count -lt 16) { # Check the number of matching entrie
 
 $readme = Read-Utf8 "README.md" # Set the readme for the operations that follow.
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "guided-local-search-voudouris-tsang-1999"
+    "guided-local-search-voudouris-tsang-1999" # Supply the text value, expanding the interpolated fields as required.
 )) { # Finish establishing the input list before visiting its entries.
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "v0.26 GLS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.

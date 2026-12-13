@@ -751,7 +751,7 @@ public sealed class DifferentialEvolutionOptimizer : // Keep the state and opera
                         trialFitness == // Evaluate the comparison used by this decision.
                             currentFitness) // Compare the preceding value against this reference.
                     { // Enter the replacement path only for a better objective under the configured sense.
-                        buffers
+                        buffers // Use the current generation's buffer storage for this operation.
                             .GetTrialVectorReadOnly(target) // Read or invoke the get trial vector read only member on the value produced above.
                             .CopyTo( // Read or invoke the copy to member on the value produced above.
                                 buffers.GetVector(target)); // Write the copied values into this destination while preserving source order.

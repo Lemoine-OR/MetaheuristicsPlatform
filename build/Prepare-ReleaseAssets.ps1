@@ -9,8 +9,8 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Resolve-NativeExecutable( # Declare the inputs for the Resolve-NativeExecutable helper.
-    [Parameter(Mandatory = $true)]
-    [string]$CommandName
+    [Parameter(Mandatory = $true)] # Complete the type, attribute, or index expression used here.
+    [string]$CommandName # Declare the command name input and its type.
 ) { # Begin the scoped work associated with the preceding operation.
     $commandObjects = # Set the command objects for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -45,22 +45,22 @@ function Resolve-NativeExecutable( # Declare the inputs for the Resolve-NativeEx
         } # Complete the actions selected by the path existence check.
 
         if ($resolvedPaths -notcontains $fullPath) { # Apply this part of the workflow only when its input or state condition holds.
-            [void]$resolvedPaths.Add($fullPath)
+            [void]$resolvedPaths.Add($fullPath) # Finish evaluating the enclosed input before the next operation.
         } # Return to the common path after the condition-dependent work.
     } # Finish the per-entry work before advancing the enumeration.
 
     if ($resolvedPaths.Count -eq 0) { # Check the number of matching entries before using the result.
         throw ( # Fail when the result count does not meet the contract.
             "Unable to resolve native executable '{0}' to an existing file." -f # Fill the placeholders using the values supplied on the following lines.
-            $CommandName)
+            $CommandName) # Finish evaluating the enclosed input before the next operation.
     } # Continue only with the expected number of matches.
 
     return [string]$resolvedPaths[0] # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Resolve-NativeExecutable completes.
 
 function Resolve-RepositoryCommit( # Declare the inputs for the Resolve-RepositoryCommit helper.
-    [Parameter(Mandatory = $true)]
-    [string]$RepositoryRoot
+    [Parameter(Mandatory = $true)] # Complete the type, attribute, or index expression used here.
+    [string]$RepositoryRoot # Declare the repository root input and its type.
 ) { # Begin the scoped work associated with the preceding operation.
     $gitExe = # Set the git exe for the operations that follow.
         Resolve-NativeExecutable <# Compute the value assigned to the git exe. #> `
@@ -69,31 +69,31 @@ function Resolve-RepositoryCommit( # Declare the inputs for the Resolve-Reposito
     $gitStartInfo = # Set the git start info for the operations that follow.
         New-Object System.Diagnostics.ProcessStartInfo # Compute the value assigned to the git start info.
 
-    $gitStartInfo.FileName =
+    $gitStartInfo.FileName = # Assign the result computed on the next line to the destination above.
         $gitExe # Supply the gitExe value to the operation started above.
 
-    $gitStartInfo.Arguments =
-        "rev-parse HEAD"
+    $gitStartInfo.Arguments = # Assign the result computed on the next line to the destination above.
+        "rev-parse HEAD" # Supply the text value, expanding the interpolated fields as required.
 
-    $gitStartInfo.WorkingDirectory =
+    $gitStartInfo.WorkingDirectory = # Assign the result computed on the next line to the destination above.
         [System.IO.Path]::GetFullPath($RepositoryRoot) # Run the GetFullPath operation using the supplied arguments.
 
-    $gitStartInfo.UseShellExecute =
+    $gitStartInfo.UseShellExecute = # Assign the result computed on the next line to the destination above.
         $false # Supply the false value to the operation started above.
 
-    $gitStartInfo.RedirectStandardOutput =
+    $gitStartInfo.RedirectStandardOutput = # Assign the result computed on the next line to the destination above.
         $true # Supply the true value to the operation started above.
 
-    $gitStartInfo.RedirectStandardError =
+    $gitStartInfo.RedirectStandardError = # Assign the result computed on the next line to the destination above.
         $true # Supply the true value to the operation started above.
 
-    $gitStartInfo.CreateNoWindow =
+    $gitStartInfo.CreateNoWindow = # Assign the result computed on the next line to the destination above.
         $true # Supply the true value to the operation started above.
 
     $gitProcess = # Set the git process for the operations that follow.
         New-Object System.Diagnostics.Process # Compute the value assigned to the git process.
 
-    $gitProcess.StartInfo =
+    $gitProcess.StartInfo = # Assign the result computed on the next line to the destination above.
         $gitStartInfo # Supply the gitStartInfo value to the operation started above.
 
     try { # Keep this operation under the cleanup that follows.
@@ -118,9 +118,9 @@ function Resolve-RepositoryCommit( # Declare the inputs for the Resolve-Reposito
         if ($gitProcess.ExitCode -ne 0) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "Unable to prove release commit from repository root '{0}'. Exit={1}. {2}" -f # Fill the placeholders using the values supplied on the following lines.
-                $RepositoryRoot,
-                $gitProcess.ExitCode,
-                $gitError)
+                $RepositoryRoot, # Provide this entry in the order expected by the consumer.
+                $gitProcess.ExitCode, # Provide this entry in the order expected by the consumer.
+                $gitError) # Finish evaluating the enclosed input before the next operation.
         } # Continue only if this validation guard passes.
 
         if (-not [regex]::IsMatch( # Apply the following work only when this condition is satisfied.
@@ -129,7 +129,7 @@ function Resolve-RepositoryCommit( # Declare the inputs for the Resolve-Reposito
 
             throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "git rev-parse HEAD returned an invalid commit id: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-                $gitOutput)
+                $gitOutput) # Finish evaluating the enclosed input before the next operation.
         } # Continue only if this validation guard passes.
 
         return $gitOutput.ToLowerInvariant() # Return the stated value or end the helper on this control path.
@@ -211,7 +211,7 @@ else { # Use the fallback path when none of the preceding conditions holds.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Prepare-ReleaseAssets CommitId must be exactly 40 hexadecimal characters; found '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $CommitId)
+            $CommitId) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 
     $commit = # Set the commit for the operations that follow.

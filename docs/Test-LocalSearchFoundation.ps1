@@ -78,10 +78,10 @@ $catalogEntries = @($catalog.algorithms) # Collect the catalog entries for the n
 if ($catalogEntries.Count -ne 2) { throw "Local Search core: catalog must contain exactly 2 algorithms." } # Choose this case from the comparison with the expected value.
 $catalogIds = @{} # Set the catalog ids for the operations that follow.
 foreach ($entry in $catalogEntries) { # Process the current catalog entry before advancing the input collection.
-    $id = [string](Get-PropertyValue $entry "id")
+    $id = [string](Get-PropertyValue $entry "id") # Finish evaluating the enclosed input before the next operation.
     if ([string]::IsNullOrWhiteSpace($id)) { throw "Local Search core: catalog entry has no id." } # Apply the following work only when this condition is satisfied.
     if ($catalogIds.ContainsKey($id)) { throw "Local Search core: duplicate id '$id'." } # Apply the following work only when this condition is satisfied.
-    $catalogIds[$id] = $true
+    $catalogIds[$id] = $true # Supply the true value to the operation.
     foreach ($field in @("name","doi","sourcePath","page","class","publication")) { # Handle each entry in the supplied collection before moving to the next one.
         $value = Get-PropertyValue $entry $field # Set the value for the operations that follow.
         if ($null -eq $value -or [string]::IsNullOrWhiteSpace([string]$value)) { # Check the stated validation precondition.

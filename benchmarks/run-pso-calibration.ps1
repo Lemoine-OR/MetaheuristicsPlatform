@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [ValidateSet("Parallel", "Crossover", "Shape", "Objective", "Social", "All")] # Accept the suite input used by this script or helper.
-    [string]$Suite = "Parallel"
+    [string]$Suite = "Parallel" # Supply the text value, expanding the interpolated fields as required.
 ) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -29,22 +29,22 @@ try { # Keep this operation under the cleanup that follows.
     } # Proceed only when the external command completed successfully.
 
     $filters = switch ($Suite) { # Set the filters for the operations that follow.
-        "Parallel" {
-            @("*PsoParallelCalibrationBenchmarks*")
+        "Parallel" { # Select the commands for this explicit case.
+            @("*PsoParallelCalibrationBenchmarks*") # Collect the listed values as a single input array.
         } # Finish producing the outcome of this selected case.
-        "Crossover" {
-            @("*PsoParallelCrossoverBenchmarks*")
+        "Crossover" { # Select the commands for this explicit case.
+            @("*PsoParallelCrossoverBenchmarks*") # Collect the listed values as a single input array.
         } # Finish producing the outcome of this selected case.
-        "Shape" {
-            @("*PsoParallelShapeSensitivityBenchmarks*")
+        "Shape" { # Select the commands for this explicit case.
+            @("*PsoParallelShapeSensitivityBenchmarks*") # Collect the listed values as a single input array.
         } # Finish producing the outcome of this selected case.
-        "Objective" {
-            @("*PsoObjectiveCostCalibrationBenchmarks*")
+        "Objective" { # Select the commands for this explicit case.
+            @("*PsoObjectiveCostCalibrationBenchmarks*") # Collect the listed values as a single input array.
         } # Finish producing the outcome of this selected case.
-        "Social" {
-            @("*PsoSocialTopologyCalibrationBenchmarks*")
+        "Social" { # Select the commands for this explicit case.
+            @("*PsoSocialTopologyCalibrationBenchmarks*") # Collect the listed values as a single input array.
         } # Finish producing the outcome of this selected case.
-        "All" {
+        "All" { # Select the commands for this explicit case.
             @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 "*PsoParallelCalibrationBenchmarks*", # Keep this text entry in the order expected by its consumer.
                 "*PsoParallelCrossoverBenchmarks*", # Keep this text entry in the order expected by its consumer.

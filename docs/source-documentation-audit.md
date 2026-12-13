@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 66,635 |
-| Test C# | 224 | 30,341 | 30,314 |
-| Benchmark C# | 145 | 10,418 | 10,411 |
+| Library C# | 809 | 66,672 | 66,669 |
+| Test C# | 224 | 30,341 | 30,335 |
+| Benchmark C# | 145 | 10,418 | 10,416 |
 | Tool C# | 2 | 149 | 149 |
-| PowerShell | 196 | 19,470 | 17,530 |
-| **Total** | **1,376** | **127,050** | **125,039**** |
+| PowerShell | 196 | 19,470 | 18,474 |
+| **Total** | **1,376** | **127,050** | **126,043**** |
 
 ### Cross-cutting contracts
 
@@ -124,6 +124,12 @@ This batch adds 5,170 English same-line annotations in 938 C# and PowerShell fil
 
 The Doxygen compatibility filter now accepts a trailing comment on the private GuidedDescentResult declaration as well as on its closing braces. This retains the workaround for the containing Guided Local Search type without changing compiled optimizer code.
 
+### Final line-annotation audit
+
+All 127,050 measured C# and PowerShell code lines have an English annotation. The same-line audit counts 126,043 lines with inline comments. Adjacent notes cover the other 1,007 lines (11 C# and 996 PowerShell). This last batch adds 1,004 inline comments and 469 adjacent notes. The adjacent PowerShell notes identify the specific template or continuation line they describe. They preserve literal markup, shell continuation, and other syntax for which an inline edit is unsuitable. The audit matched each adjacent note to the corresponding code line. The three GitHub Actions workflows were reviewed separately, with annotations for all 463 nonblank original lines.
+
+Line annotation and the CS1591 check measure coverage. Detailed API-contract review and verification of the full catalog's scientific claims remain separate quality tasks.
+
 ## Source equivalence
 
 From the repository root, run `dotnet run --project tools/VerifySourceSyntax -- 6357e30010febf3eefc3f799f1b3d519c46d6c83`. This compares tracked library, test, and benchmark C# trees with Roslyn, ignoring comments and whitespace. It checks preprocessor directives and disabled source text separately. The check does not measure throughput, allocations, or scheduling, and does not compare caller-line metadata, PDBs, or generated version metadata. PowerShell and build configuration also fall outside this C# check.
@@ -134,7 +140,7 @@ The Release solution build succeeded with zero errors and zero warnings. All 887
 
 ## Remaining work
 
-This draft adds English documentation to 782 library C# files and selected test, benchmark, and PowerShell files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, detailed API contract review, test and script intent, and the literature and implementation review for the catalog remain open.
+This draft adds English documentation to 782 library C# files and selected test, benchmark, and PowerShell files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Detailed API contract review and the literature and implementation review for the catalog remain open.
 
 ### Public options, callbacks, and algorithm state
 

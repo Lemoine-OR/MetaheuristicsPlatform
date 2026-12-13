@@ -40,6 +40,7 @@ public sealed class MetropolisAcceptancePolicy : // Keep the state and operation
     public MetropolisAcceptancePolicy( // Initializes a policy with the effective temperature of the first level.
         double temperature) // Finite, positive temperature in objective units.
     { // Establish the initial state of MetropolisAcceptancePolicy.
+        // Set the annealing temperature used by the acceptance probability.
         SetTemperature(
             temperature); // Pass the current temperature to SetTemperature.
     } // Complete MetropolisAcceptancePolicy construction after its initialization steps.

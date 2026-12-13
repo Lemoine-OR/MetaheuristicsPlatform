@@ -70,7 +70,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
             { // Collect the related values in one object for the operation that consumes them.
                 x.StableId, // Collect the related values in one object for the operation that consumes them.
                 Doi = NormalizeDoi(x.PrimaryIdentifier), // Collect the related values in one object for the operation that consumes them.
-                x.Citation
+                x.Citation // Include the recorded citation in the scientific reference data being compared.
             }) // Finish supplying this expression's values before proceeding to its consumer.
             .OrderBy(x => x.StableId, StringComparer.Ordinal) // Apply the stated ordering key to the sequence.
             .Select(x => $"{x.StableId}|{x.Doi}|{x.Citation.Trim()}") // Project each input entry to the form consumed by the next stage.

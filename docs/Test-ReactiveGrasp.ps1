@@ -19,8 +19,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains( # Declare the inputs for the Require-Contains helper.
-    [string]$Relative,
-    [string[]]$Markers) {
+    [string]$Relative, # Provide this entry in the order expected by the consumer.
+    [string[]]$Markers) { # Begin the work controlled by the preceding condition or operation.
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 

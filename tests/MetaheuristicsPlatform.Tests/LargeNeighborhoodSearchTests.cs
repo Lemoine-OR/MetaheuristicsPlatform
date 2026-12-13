@@ -400,6 +400,7 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
         public ConstantInitial( // Initialize a ConstantInitial with the state supplied by its caller.
             int value) // Receive the value through the int contract.
         { // Establish the initial state of ConstantInitial.
+            // Store the value used by later fixture operations.
             _value =
                 value; // Use this value for the value update.
         } // Complete ConstantInitial construction after its initialization steps.
@@ -418,6 +419,7 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
         public RecordingDestroy( // Initialize a RecordingDestroy with the state supplied by its caller.
             List<string> trace) // Receive the trace through the List<string> contract.
         { // Establish the initial state of RecordingDestroy.
+            // Keep the shared trace used to check the order of fixture operations.
             _trace =
                 trace; // Use this value for the trace update.
         } // Complete RecordingDestroy construction after its initialization steps.
@@ -446,6 +448,7 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
         public ImprovingRepair( // Initialize a ImprovingRepair with the state supplied by its caller.
             List<string> trace) // Receive the trace through the List<string> contract.
         { // Establish the initial state of ImprovingRepair.
+            // Keep the shared trace used to check the order of fixture operations.
             _trace =
                 trace; // Use this value for the trace update.
         } // Complete ImprovingRepair construction after its initialization steps.
@@ -505,6 +508,7 @@ public sealed class LargeNeighborhoodSearchTests // Group the scenarios that exe
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Apply the proposed operation to the supplied candidate or state.
+            // Replace the partial solution with the value produced by this fixture.
             partialSolution =
                 9; // Use this value for the partial solution update.
         } // End the update before the surrounding search consumes the resulting state.

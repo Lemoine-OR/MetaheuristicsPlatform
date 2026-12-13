@@ -131,7 +131,7 @@ if ($tests.Contains("OptimizationCallbackEvents.All") -or # Check the presence o
         "OptimizationCallbackEvents.IterationCompleted")) { # Pass this argument to Contains as part of the current transformation.
 
     throw ( # Report the missing marker so the affected input can be identified.
-        "SGHS validation: state-capture callback must subscribe only to " +
+        "SGHS validation: state-capture callback must subscribe only to " + # Append this part to the expression assembled on the following line.
         "IterationCompleted so the final Completed lifecycle event cannot " + # Add this contribution to the accumulated value or output.
         "duplicate the same algorithm state.") # Add this contribution to the accumulated value or output.
 } # Continue only after the expected content has been found.
@@ -155,7 +155,7 @@ foreach ($identity in @( # Gather the selected values as an array, even when the
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
-                [string]$_.id -eq $identity
+                [string]$_.id -eq $identity # Declare the identity input and its type.
             } # Finish matching the requested catalog identity.
         ) # Finish collecting the inputs for the next operation.
 
@@ -168,10 +168,10 @@ $sghs = # Set the sghs for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
-    )[0]
+    )[0] # Complete the type, attribute, or index expression used here.
 
 if ([string]$sghs.doi -ne "10.1016/j.amc.2010.01.088") { # Check the stated validation precondition.
     throw "SGHS validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.

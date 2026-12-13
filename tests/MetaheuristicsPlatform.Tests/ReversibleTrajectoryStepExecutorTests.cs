@@ -19,10 +19,10 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 IntSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to IntSolution.
                 AddMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to AddMove.
                 int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
-                moveOperator,
+                moveOperator, // Supply the fixture's move implementation to exercise the real transition path.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
-                    solution.Value,
+                    solution.Value, // Pass the current scalar value used by the fixture objective.
                 new GreedyAcceptancePolicy(), // Construct the value consumed as argument 3.
                 new AddMoveDeltaEvaluator()); // Construct the value consumed as argument 4.
 
@@ -82,10 +82,10 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 IntSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to IntSolution.
                 AddMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to AddMove.
                 int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
-                moveOperator,
+                moveOperator, // Supply the fixture's move implementation to exercise the real transition path.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
-                    solution.Value,
+                    solution.Value, // Pass the current scalar value used by the fixture objective.
                 new GreedyAcceptancePolicy(), // Construct the value consumed as argument 3.
                 new AddMoveDeltaEvaluator()); // Construct the value consumed as argument 4.
 
@@ -136,10 +136,10 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 IntSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to IntSolution.
                 AddMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to AddMove.
                 int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
-                moveOperator,
+                moveOperator, // Supply the fixture's move implementation to exercise the real transition path.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
-                    solution.Value,
+                    solution.Value, // Pass the current scalar value used by the fixture objective.
                 new GreedyAcceptancePolicy()); // Construct the value consumed as argument 3.
 
         IntSolution solution = // Keep the solution local to the operation that uses it below.
@@ -198,7 +198,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 IntSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to IntSolution.
                 AddMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to AddMove.
                 int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
-                moveOperator,
+                moveOperator, // Supply the fixture's move implementation to exercise the real transition path.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution _) => // Provide the callback evaluated by the enclosing operation.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.

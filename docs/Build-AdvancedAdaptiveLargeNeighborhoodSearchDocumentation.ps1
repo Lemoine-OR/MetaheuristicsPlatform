@@ -68,6 +68,12 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
     # Markup line 1. Wrap the content associated with one catalog entry.
     # Markup line 2. Label the following section in the document outline.
     # Markup line 6. Display the stable catalog key alongside its description.
+    # The following notes describe lines inside the literal template.
+    # Template line 3. Wrap the generated content in the layout container used by this section.
+    # Template line 5. Wrap the generated content in the layout container used by this section.
+    # Template line 7. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 4. Insert the formula markup prepared for the selected entry.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.name)) <span class="badge">$(Html ([string]$entry.status))</span></h3>
@@ -76,7 +82,7 @@ $formulaBlock
 <div class="meta">DOI: <code>$(Html ([string]$entry.doi))</code></div>
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
-"@)
+"@) # Finish evaluating the enclosed input before the next operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 # The following notes describe lines inside the literal template.
@@ -111,6 +117,14 @@ $formulaBlock
 # Markup line 34. Finish the main documentation sections.
 # Markup line 35. Add the shared site attribution after the documentation content.
 # Markup line 36. Close the visible page after its content has been emitted.
+# The following notes describe lines inside the literal template.
+# Template line 6. Set the document title presented by the browser.
+# Template line 26. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 29. Close the current content group before emitting the next section or entry.
+# Template line 32. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 33. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 37. Close the literal template without adding characters to its rendered content.
 $page = @"
 <!doctype html>
 <html lang="en">
@@ -189,6 +203,11 @@ if (-not $homeContent.Contains( # Check the presence of the expected marker in t
     # Markup line 1. Wrap the content associated with one catalog entry.
     # Markup line 2. Label the following section in the document outline.
     # Markup line 4. Display the stable catalog key alongside its description.
+    # The following notes describe lines inside the literal template.
+    # Template line 3. Wrap the generated content in the layout container used by this section.
+    # Template line 5. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 6. Close the literal template without adding characters to its rendered content.
     $card = @"
 <div class="card">
 <h3><a href="components/advanced-adaptive-large-neighborhood-search-components.html">Advanced ALNS Components</a></h3>

@@ -1,5 +1,5 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
-param()
+param() # Finish evaluating the enclosed input before the next operation.
 
 $ErrorActionPreference = 'Stop' # Set the error action preference for the operations that follow.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -22,7 +22,7 @@ try { # Keep this operation under the cleanup that follows.
         $tokens = $null # Set the tokens for the operations that follow.
         $errors = $null # Set the errors for the operations that follow.
         $lines = [IO.File]::ReadAllLines((Join-Path $root $path)) # Set the lines for the operations that follow.
-        [void][System.Management.Automation.Language.Parser]::ParseFile(
+        [void][System.Management.Automation.Language.Parser]::ParseFile( # Provide the inputs within this expression before evaluating its result.
             (Join-Path $root $path), [ref]$tokens, [ref]$errors) # Pass this argument to ParseFile as part of the current transformation.
         if ($errors.Count -ne 0) { # Check the number of matching entries before using the result.
             throw "Could not parse '$path': $($errors[0].Message)" # Fail when the result count does not meet the contract.
@@ -42,11 +42,11 @@ try { # Keep this operation under the cleanup that follows.
 
                 if ($token.Kind -eq 'Comment') { # Apply this part of the workflow only when its input or state condition holds.
                     if ($token.Text.Trim('#', '<', '>', ' ', "`t", "`r", "`n").Length -ne 0) { # Apply this part of the workflow only when its input or state condition holds.
-                        [void]$comments.Add($line)
+                        [void]$comments.Add($line) # Finish evaluating the enclosed input before the next operation.
                     } # Return to the common path after the condition-dependent work.
                 } # Return to the common path after the condition-dependent work.
                 else { # Use the fallback path when none of the preceding conditions holds.
-                    [void]$code.Add($line)
+                    [void]$code.Add($line) # Finish evaluating the enclosed input before the next operation.
                 } # Finish the condition-dependent work before resuming the surrounding operation.
             } # Complete the work in this scope before continuing the enclosing operation.
         } # Finish the per-entry work before advancing the enumeration.
@@ -64,7 +64,7 @@ try { # Keep this operation under the cleanup that follows.
         CSharp = @($csharp | ConvertFrom-Json) # Supply the csharp field for the record or options passed downstream.
         PowerShell = @($scripts) # Supply the power shell field for the record or options passed downstream.
         WorkflowsForManualReview = @($files | Where-Object { $_ -like '*.yml' -or $_ -like '*.yaml' }) # Supply the workflows for manual review field for the record or options passed downstream.
-    } | ConvertTo-Json -Depth 4
+    } | ConvertTo-Json -Depth 4 # Serialize the complete measurement report for the caller.
 } # Finish this protected step before applying the associated handlers.
 finally { # Run cleanup after either success or failure.
     Pop-Location # Restore the calling location after the checkout-scoped operation.

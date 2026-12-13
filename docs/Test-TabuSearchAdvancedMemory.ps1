@@ -76,24 +76,24 @@ $reviewed = 0 # Set the reviewed for the operations that follow.
 $idsSource = # Set the ids source for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentIds.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 $runtimeCatalog = # Set the runtime catalog for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentCatalog.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 $page = # Hold the rendered page text for the checks or updates below.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "docs\pages\components\tabu-search-memory-control-strategies.md" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 if ($page.Contains("\(") -or $page.Contains("\)")) { # Check that this source or generated artifact contains the required marker.
     throw "Tabu Search advanced memory: component page must use Doxygen \f$...\f$ inline math delimiters." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
-    $id = [string]$entry.id
+    $id = [string]$entry.id # Complete this operation using the specified value or member.
 
     if ([string]::IsNullOrWhiteSpace($id)) { # Check the stated validation precondition.
         throw "Tabu Search advanced memory: component entry without stable ID." # Stop before proceeding with invalid or incomplete inputs.
@@ -103,7 +103,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         throw "Tabu Search advanced memory: duplicate component ID '$id'." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $ids[$id] = $true
+    $ids[$id] = $true # Supply the true value to the operation.
 
     foreach ($field in @( # Gather the selected values as an array, even when there are zero or one results.
         "name", # Keep this text entry in the order expected by its consumer.
@@ -130,10 +130,10 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
     $doiProperty = $entry.PSObject.Properties["doi"] # Set the doi property for the operations that follow.
     $doi = # Set the doi for the operations that follow.
         if ($null -eq $doiProperty) { # Choose this path based on whether the optional input is available.
-            ""
+            "" # Supply the text value, expanding the interpolated fields as required.
         } # Complete the actions selected by whether the optional input is available.
         else { # Use the fallback path when none of the preceding conditions holds.
-            [string]$doiProperty.Value
+            [string]$doiProperty.Value # Complete this operation using the specified value or member.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     if (-not [string]::IsNullOrWhiteSpace($doi) -and # Check the presence of the expected marker in the selected input.
@@ -141,9 +141,9 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         throw "Tabu Search advanced memory: component page is missing DOI '$doi'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    switch ([string]$entry.availability) {
-        "implemented" {
-            $implemented++
+    switch ([string]$entry.availability) { # Begin the work controlled by the preceding condition or operation.
+        "implemented" { # Select the commands for this explicit case.
+            $implemented++ # Record one more occurrence in the running count.
 
             foreach ($field in @("implementationClass", "sourcePath")) { # Handle each entry in the supplied collection before moving to the next one.
                 $property = $entry.PSObject.Properties[$field] # Set the property for the operations that follow.
@@ -175,8 +175,8 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             } # Continue only after the expected content has been found.
         } # Finish producing the outcome of this selected case.
 
-        "reviewed-composite" {
-            $reviewed++
+        "reviewed-composite" { # Select the commands for this explicit case.
+            $reviewed++ # Record one more occurrence in the running count.
 
             $sourcePathProperty = # Set the source path property for the operations that follow.
                 $entry.PSObject.Properties["sourcePath"] # Compute the value assigned to the source path property.
@@ -187,8 +187,8 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             } # Continue only if this validation guard passes.
         } # Finish producing the outcome of this selected case.
 
-        default {
-            throw "Tabu Search advanced memory: unsupported availability '$($entry.availability)' for '$id'."
+        default { # Begin the work controlled by the preceding condition or operation.
+            throw "Tabu Search advanced memory: unsupported availability '$($entry.availability)' for '$id'." # Supply the text value, expanding the interpolated fields as required.
         } # Finish producing the outcome of this selected case.
     } # Complete the work in this scope before continuing the enclosing operation.
 } # Complete the work for the current catalog entry before moving to the next item.
@@ -217,12 +217,12 @@ if ($null -eq $reviewedCountProperty -or # Choose this case from the comparison 
 $algorithmIds = # Set the algorithm ids for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 $metaCatalog = # Set the meta catalog for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 $rtsId = "reactive-tabu-search-battiti-tecchiolli-1994" # Set the rts id for the operations that follow.
 
@@ -255,7 +255,7 @@ if ([string]$rtsEntries[0].doi -ne "10.1287/ijoc.6.2.126") { # Check the stated 
 $rtsOptimizer = # Set the rts optimizer for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchOptimizer.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "ConfigurationRepetitionMemory", # Keep this text entry in the order expected by its consumer.
@@ -300,7 +300,7 @@ foreach ($fastPathMarker in @( # Gather the selected values as an array, even wh
 $reactivePolicy = # Set the reactive policy for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuTenurePolicy.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MovingAverageCycleLength", # Keep this text entry in the order expected by its consumer.
@@ -316,7 +316,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $reactiveReaction = # Set the reactive reaction for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuReaction.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "TabuTenure", # Keep this text entry in the order expected by its consumer.
@@ -332,7 +332,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $repetitionMemory = # Set the repetition memory for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ConfigurationRepetitionMemory.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 if (-not $repetitionMemory.Contains("Dictionary<ulong, Entry>")) { # Check that this source or generated artifact contains the required marker.
     throw "Tabu Search advanced memory: repetition memory must use hash-based signature lookup." # Report the missing marker so the affected input can be identified.
@@ -341,7 +341,7 @@ if (-not $repetitionMemory.Contains("Dictionary<ulong, Entry>")) { # Check that 
 $rtsPage = # Retain the rts page for rendering or validation.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "docs\pages\algorithms\reactive-tabu-search-battiti-tecchiolli-1994.md" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "## General description", # Require an overview of the algorithm.
@@ -373,7 +373,7 @@ if ($rtsPage.Contains("\(") -or $rtsPage.Contains("\)")) { # Check that this sou
 $builder = # Set the builder for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "docs\Build-TabuSearchAdvancedDocumentation.ps1" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $builder, # Pass this argument to IsMatch as part of the current transformation.
@@ -392,7 +392,7 @@ if (-not $builder.Contains("Get-OptionalPropertyString")) { # Check that this so
 $advancedTests = # Set the advanced tests for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "tests\MetaheuristicsPlatform.Tests\ReactiveTabuSearchAdvancedTests.cs" # Resolve the child location relative to the selected base path.
-    ) -Raw -Encoding UTF8
+    ) -Raw -Encoding UTF8 # Complete this operation using the specified value or member.
 
 $factCount = # Keep the count for the later report or validation condition.
     [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the fact count.
@@ -419,7 +419,7 @@ if ($optimizeCallCount -eq 0) { # Check the stated validation precondition.
 
 if ($optimizeCallCount -ne $testCancellationTokenCount) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "Tabu Search advanced memory: every RTS integration test must pass " +
+        "Tabu Search advanced memory: every RTS integration test must pass " + # Append this part to the expression assembled on the following line.
         "TestContext.Current.CancellationToken (Optimize calls: $optimizeCallCount; tokens: $testCancellationTokenCount).") # Add this contribution to the accumulated value or output.
 } # Continue only if this validation guard passes.
 
@@ -430,7 +430,7 @@ if (-not $advancedTests.Contains("TabuSearchComponentCatalog.All.Count >= 10")) 
 
 Write-Host ( # Emit the operation status to the runner log.
     "Tabu Search advanced memory validation passed: {0} executable, {1} reviewed, {2} total entries." -f # Fill the placeholders using the values supplied on the following lines.
-    $implemented,
-    $reviewed,
-    $entries.Count
-) -ForegroundColor Green
+    $implemented, # Provide this entry in the order expected by the consumer.
+    $reviewed, # Provide this entry in the order expected by the consumer.
+    $entries.Count # Read the resulting count to check or report the collected entries.
+) -ForegroundColor Green # Format the status message for console output.

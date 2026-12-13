@@ -282,6 +282,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
+            // Accumulate the reconstruction contribution into the fixture's partial solution.
             partialSolution +=
                 removedComponents + 2; // Compute the next partial solution from the following expression.
         } // Return control to the caller after Reconstruct completes.
@@ -296,6 +297,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
+            // Accumulate the reconstruction contribution into the fixture's partial solution.
             partialSolution +=
                 removedComponents - 1; // Compute the next partial solution from the following expression.
         } // Return control to the caller after Reconstruct completes.

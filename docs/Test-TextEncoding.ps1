@@ -9,21 +9,21 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 
 function Join-Chars([int[]]$Codes) { # Keep the work and temporary values for Join-Chars local to this helper.
     $builder = New-Object System.Text.StringBuilder # Set the builder for the operations that follow.
-    foreach ($code in $Codes) { [void]$builder.Append([char]$code) }
+    foreach ($code in $Codes) { [void]$builder.Append([char]$code) } # Complete this case before rejoining the enclosing operation.
     return $builder.ToString() # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Join-Chars completes.
 
 $badPatterns = @( # Set the bad patterns for the operations that follow.
-    (Join-Chars @(0x00C2,0x00B7)),
-    (Join-Chars @(0x00E2,0x20AC,0x201D)),
-    (Join-Chars @(0x00E2,0x20AC,0x201C)),
-    (Join-Chars @(0x00E2,0x20AC,0x2122)),
-    (Join-Chars @(0x00C3,0x00A7)),
-    (Join-Chars @(0x00C3,0x00BC)),
-    (Join-Chars @(0x00C3,0x00AD)),
-    (Join-Chars @(0x00C3,0x00A9)),
-    (Join-Chars @(0x00C3,0x00A8)),
-    (Join-Chars @(0x00C3,0x00A0))
+    (Join-Chars @(0x00C2,0x00B7)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00E2,0x20AC,0x201D)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00E2,0x20AC,0x201C)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00E2,0x20AC,0x2122)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00C3,0x00A7)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00C3,0x00BC)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00C3,0x00AD)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00C3,0x00A9)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00C3,0x00A8)), # Provide this entry in the order expected by the consumer.
+    (Join-Chars @(0x00C3,0x00A0)) # Finish evaluating the enclosed input before the next operation.
 ) # Finish collecting the inputs for the next operation.
 
 $extensions = @( # Set the extensions for the operations that follow.
@@ -32,16 +32,16 @@ $extensions = @( # Set the extensions for the operations that follow.
 ) # Finish collecting the inputs for the next operation.
 
 $roots = @( # Set the roots for the operations that follow.
-    (Join-Path $Root "README.md"),
-    (Join-Path $Root "CHANGELOG.md"),
-    (Join-Path $Root "CITATION.cff"),
-    (Join-Path $Root "docs"),
-    (Join-Path $Root "src"),
-    (Join-Path $Root "tests"),
-    (Join-Path $Root "build"),
-    (Join-Path $Root "tools"),
-    (Join-Path $Root ".github")
-) + $AdditionalPath
+    (Join-Path $Root "README.md"), # Provide this entry in the order expected by the consumer.
+    (Join-Path $Root "CHANGELOG.md"), # Provide this entry in the order expected by the consumer.
+    (Join-Path $Root "CITATION.cff"), # Provide this entry in the order expected by the consumer.
+    (Join-Path $Root "docs"), # Provide this entry in the order expected by the consumer.
+    (Join-Path $Root "src"), # Provide this entry in the order expected by the consumer.
+    (Join-Path $Root "tests"), # Provide this entry in the order expected by the consumer.
+    (Join-Path $Root "build"), # Provide this entry in the order expected by the consumer.
+    (Join-Path $Root "tools"), # Provide this entry in the order expected by the consumer.
+    (Join-Path $Root ".github") # Finish evaluating the enclosed input before the next operation.
+) + $AdditionalPath # Supply the additional path value to the operation.
 
 $files = New-Object System.Collections.Generic.List[System.IO.FileInfo] # Collect the files for the next processing step.
 foreach ($candidate in $roots) { # Handle each entry in the supplied collection before moving to the next one.
@@ -63,14 +63,14 @@ foreach ($file in $files) { # Process the current file before advancing the inpu
     foreach ($bad in $badPatterns) { # Handle each entry in the supplied collection before moving to the next one.
         if ($text.Contains($bad)) { # Choose this path based on the expected content check.
             $failures.Add($file.FullName) # Add the prepared entry to the accumulated results.
-            break
+            break # Leave this loop or selector after resolving its result.
         } # Complete the actions selected by the expected content check.
     } # Finish the per-entry work before advancing the enumeration.
 } # Complete the work for the current file before moving to the next item.
 
 if ($failures.Count -gt 0) { # Choose this path based on the number of matches.
     $unique = @($failures | Sort-Object -Unique) # Set the unique for the operations that follow.
-    throw "Text encoding validation failed; common mojibake markers found in: $($unique -join '; ')"
+    throw "Text encoding validation failed; common mojibake markers found in: $($unique -join '; ')" # Supply the text value, expanding the interpolated fields as required.
 } # Complete the actions selected by the number of matches.
 
 Write-Host "Text encoding validation passed: no common UTF-8 mojibake markers found." -ForegroundColor Green # Emit the operation status to the runner log.

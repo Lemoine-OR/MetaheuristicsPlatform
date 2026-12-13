@@ -18,18 +18,18 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 function Assert-BalancedBraces( # Declare the inputs for the Assert-BalancedBraces helper.
-    [string]$Id,
-    [string]$Field,
-    [string]$Formula) {
+    [string]$Id, # Provide this entry in the order expected by the consumer.
+    [string]$Field, # Provide this entry in the order expected by the consumer.
+    [string]$Formula) { # Begin the work controlled by the preceding condition or operation.
 
     $depth = 0 # Set the depth for the operations that follow.
 
     foreach ($character in $Formula.ToCharArray()) { # Handle each entry in the supplied collection before moving to the next one.
         if ($character -eq '{') { # Apply this part of the workflow only when its input or state condition holds.
-            $depth++
+            $depth++ # Record one more occurrence in the running count.
         } # Return to the common path after the condition-dependent work.
         elseif ($character -eq '}') { # Apply this part of the workflow only when its input or state condition holds.
-            $depth--
+            $depth-- # Reduce the tracked depth when leaving the current nested scope.
             if ($depth -lt 0) { # Check the stated validation precondition.
                 throw "Scientific formula quality: '$Id/$Field' has an unmatched closing brace." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
@@ -42,9 +42,9 @@ function Assert-BalancedBraces( # Declare the inputs for the Assert-BalancedBrac
 } # Return control to the caller after Assert-BalancedBraces completes.
 
 function Assert-TeXContent( # Declare the inputs for the Assert-TeXContent helper.
-    [string]$Id,
-    [string]$Field,
-    [string]$Formula) {
+    [string]$Id, # Provide this entry in the order expected by the consumer.
+    [string]$Field, # Provide this entry in the order expected by the consumer.
+    [string]$Formula) { # Begin the work controlled by the preceding condition or operation.
 
     if ([string]::IsNullOrWhiteSpace($Formula)) { # Check the stated validation precondition.
         throw "Scientific formula quality: '$Id' has empty '$Field' mathematics." # Stop before proceeding with invalid or incomplete inputs.
@@ -173,16 +173,16 @@ foreach ($catalogRelative in @( # Gather the selected values as an array, even w
         $mode = [string]$modeProperty.Value # Set the mode for the operations that follow.
         $formula = [string]$entry.formula # Set the formula for the operations that follow.
 
-        switch ($mode) {
-            "math" {
+        switch ($mode) { # Begin the work controlled by the preceding condition or operation.
+            "math" { # Select the commands for this explicit case.
                 Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
                     -Id ([string]$entry.id) <# Supply the id option for this command. #> `
                     -Field "formula" <# Supply the field option for this command. #> `
                     -Formula $formula # Supply the formula option for this command.
-                $componentMathCount++
+                $componentMathCount++ # Record one more occurrence in the running count.
             } # Finish producing the outcome of this selected case.
 
-            "prose" {
+            "prose" { # Select the commands for this explicit case.
                 if ([string]::IsNullOrWhiteSpace($formula)) { # Check the stated validation precondition.
                     throw "Scientific formula quality: '$($entry.id)' has empty prose model description." # Stop before proceeding with invalid or incomplete inputs.
                 } # Continue only if this validation guard passes.
@@ -193,11 +193,11 @@ foreach ($catalogRelative in @( # Gather the selected values as an array, even w
                     throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics." # Report the missing marker so the affected input can be identified.
                 } # Continue only after the expected content has been found.
 
-                $componentProseCount++
+                $componentProseCount++ # Record one more occurrence in the running count.
             } # Finish producing the outcome of this selected case.
 
-            default {
-                throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'."
+            default { # Begin the work controlled by the preceding condition or operation.
+                throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'." # Supply the text value, expanding the interpolated fields as required.
             } # Finish producing the outcome of this selected case.
         } # Complete the work in this scope before continuing the enclosing operation.
     } # Complete the work for the current catalog entry before moving to the next item.
@@ -215,16 +215,16 @@ foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry 
     $mode = [string]$entry.formulaMode # Set the mode for the operations that follow.
     $formula = [string]$entry.formula # Set the formula for the operations that follow.
 
-    switch ($mode) {
-        "math" {
+    switch ($mode) { # Begin the work controlled by the preceding condition or operation.
+        "math" { # Select the commands for this explicit case.
             Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
                 -Id ([string]$entry.id) <# Supply the id option for this command. #> `
                 -Field "formula" <# Supply the field option for this command. #> `
                 -Formula $formula # Supply the formula option for this command.
-            $componentMathCount++
+            $componentMathCount++ # Record one more occurrence in the running count.
         } # Finish producing the outcome of this selected case.
 
-        "prose" {
+        "prose" { # Select the commands for this explicit case.
             if ([string]::IsNullOrWhiteSpace($formula)) { # Check the stated validation precondition.
                 throw "Scientific formula quality: '$($entry.id)' has empty prose model description." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
@@ -235,11 +235,11 @@ foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry 
                 throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics." # Report the missing marker so the affected input can be identified.
             } # Continue only after the expected content has been found.
 
-            $componentProseCount++
+            $componentProseCount++ # Record one more occurrence in the running count.
         } # Finish producing the outcome of this selected case.
 
-        default {
-            throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'."
+        default { # Begin the work controlled by the preceding condition or operation.
+            throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'." # Supply the text value, expanding the interpolated fields as required.
         } # Finish producing the outcome of this selected case.
     } # Complete the work in this scope before continuing the enclosing operation.
 } # Complete the work for the current catalog entry before moving to the next item.
@@ -310,8 +310,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 Write-Host ( # Emit the operation status to the runner log.
     "Scientific formula quality validation passed: {0} algorithms, {1} aligned update blocks, {2} component math models, {3} prose-only composite models." -f # Fill the placeholders using the values supplied on the following lines.
-    $algorithms.Count,
-    $algorithms.Count,
-    $componentMathCount,
+    $algorithms.Count, # Provide this entry in the order expected by the consumer.
+    $algorithms.Count, # Provide this entry in the order expected by the consumer.
+    $componentMathCount, # Provide this entry in the order expected by the consumer.
     $componentProseCount # Supply the componentProseCount value to the operation started above.
-) -ForegroundColor Green
+) -ForegroundColor Green # Format the status message for console output.

@@ -35,7 +35,7 @@ function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and te
 
     $encoding = # Set the encoding for the operations that follow.
         New-Object System.Text.UTF8Encoding( # Compute the value assigned to the encoding.
-            $false)
+            $false) # Finish evaluating the enclosed input before the next operation.
 
     $bytes = # Set the bytes for the operations that follow.
         $encoding.GetBytes( # Compute the value assigned to the bytes.
@@ -56,10 +56,10 @@ function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and te
     return ( # Return the stated value or end the helper on this control path.
         [System.BitConverter]::ToString( # Run the ToLowerInvariant operation using the supplied arguments.
             $hashBytes # Pass this argument to ToString as part of the current transformation.
-        ).Replace(
+        ).Replace( # Provide the inputs within this expression before evaluating its result.
             "-", # Pass this argument to Replace as part of the current transformation.
             "" # Pass this argument to Replace as part of the current transformation.
-        ).ToLowerInvariant())
+        ).ToLowerInvariant()) # Finish evaluating the enclosed input before the next operation.
 } # Return control to the caller after Get-CanonicalTextSha256FromText completes.
 
 function Get-CanonicalTextSha256([string]$Path) { # Keep the work and temporary values for Get-CanonicalTextSha256 local to this helper.
@@ -181,34 +181,34 @@ if ([string]$manifest.publicApiBaselineSha256 -ne # Choose this case from the co
 
 $baselineAlgorithms = # Set the baseline algorithms for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalogBaseline.algorithms
+        $catalogBaseline.algorithms # Complete this operation using the specified value or member.
     ) # Finish collecting the inputs for the next operation.
 
 $baselineFamilies = # Set the baseline families for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalogBaseline.families
+        $catalogBaseline.families # Complete this operation using the specified value or member.
     ) # Finish collecting the inputs for the next operation.
 
 $currentAlgorithms = # Set the current algorithms for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $currentCatalog.algorithms
+        $currentCatalog.algorithms # Complete this operation using the specified value or member.
     ) # Finish collecting the inputs for the next operation.
 
 $currentFamilies = # Set the current families for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $currentCatalog.families
+        $currentCatalog.families # Complete this operation using the specified value or member.
     ) # Finish collecting the inputs for the next operation.
 
 if (@($baselineAlgorithms).Length -ne 155) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "The v1 scientific catalog baseline must contain exactly 155 algorithm identities; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
-        @($baselineAlgorithms).Length)
+        @($baselineAlgorithms).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 if (@($baselineFamilies).Length -ne 8) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "The v1 family baseline must contain exactly 8 families; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
-        @($baselineFamilies).Length)
+        @($baselineFamilies).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 if ([int]$manifest.algorithmCount -ne # Choose this case from the comparison with the expected value.
@@ -228,7 +228,7 @@ $duplicateCurrentIds = # Set the duplicate current ids for the operations that f
         $currentAlgorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Group-Object id | # Collect records by the selected key before reporting or rendering them.
         Where-Object { # Keep only the entries matching the following predicate.
-            @($_.Group).Length -ne 1
+            @($_.Group).Length -ne 1 # Identify API entries that do not have exactly one matching declaration.
         } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
@@ -241,7 +241,7 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $currentAlgorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
-                [string]$_.id -eq
+                [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 [string]$baseline.id # Use this comparison value for the selection.
             } # Finish matching the requested catalog identity.
         ) # Finish collecting the inputs for the next operation.
@@ -249,7 +249,7 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
     if (@($matches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Frozen v1 algorithm ID missing or ambiguous: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            [string]$baseline.id)
+            [string]$baseline.id) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 
     $current = # Set the current for the operations that follow.
@@ -273,10 +273,10 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
 
             throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "Frozen v1 scientific mapping changed for '{0}': property '{1}' expected '{2}', found '{3}'." -f # Fill the placeholders using the values supplied on the following lines.
-                [string]$baseline.id,
-                $propertyName,
-                $baselineValue,
-                $currentValue)
+                [string]$baseline.id, # Provide this entry in the order expected by the consumer.
+                $propertyName, # Provide this entry in the order expected by the consumer.
+                $baselineValue, # Provide this entry in the order expected by the consumer.
+                $currentValue) # Finish evaluating the enclosed input before the next operation.
         } # Continue only if this validation guard passes.
     } # Finish the per-entry work before advancing the enumeration.
 } # Finish the per-entry work before advancing the enumeration.
@@ -286,7 +286,7 @@ foreach ($baselineFamily in $baselineFamilies) { # Handle each entry in the supp
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $currentFamilies | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
-                [string]$_.id -eq
+                [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 [string]$baselineFamily.id # Use this comparison value for the selection.
             } # Finish matching the requested catalog identity.
         ) # Finish collecting the inputs for the next operation.
@@ -294,7 +294,7 @@ foreach ($baselineFamily in $baselineFamilies) { # Handle each entry in the supp
     if (@($matches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Frozen v1 family ID missing or ambiguous: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            [string]$baselineFamily.id)
+            [string]$baselineFamily.id) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 
     if ([string]$matches[0].name -ne # Choose this case from the comparison with the expected value.
@@ -302,13 +302,13 @@ foreach ($baselineFamily in $baselineFamilies) { # Handle each entry in the supp
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Frozen v1 family name changed for '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            [string]$baselineFamily.id)
+            [string]$baselineFamily.id) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
 $apiSignatures = # Set the api signatures for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $apiBaseline.signatures
+        $apiBaseline.signatures # Complete this operation using the specified value or member.
     ) # Finish collecting the inputs for the next operation.
 
 if (@($apiSignatures).Length -le 100) { # Check the stated validation precondition.
@@ -342,7 +342,7 @@ foreach ($markerText in @( # Gather the selected values as an array, even when t
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "API-STABILITY v1 marker missing: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $markerText)
+            $markerText) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -383,6 +383,6 @@ if ($documentationParity.IndexOf( # Apply the following work only when this cond
 
 Write-Host ( # Emit the operation status to the runner log.
     "V1 COMPATIBILITY FREEZE GREEN: {0} baseline public signatures preserved; {1} frozen scientific IDs and {2} family IDs remain stable; additive 1.x extensions remain allowed." -f # Fill the placeholders using the values supplied on the following lines.
-    @($apiSignatures).Length,
-    @($baselineAlgorithms).Length,
-    @($baselineFamilies).Length) -ForegroundColor Green
+    @($apiSignatures).Length, # Provide this entry in the order expected by the consumer.
+    @($baselineAlgorithms).Length, # Provide this entry in the order expected by the consumer.
+    @($baselineFamilies).Length) -ForegroundColor Green # Format the status message for console output.

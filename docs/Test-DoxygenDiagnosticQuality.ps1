@@ -144,13 +144,13 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
         $bareDisplayClose.IsMatch($text)) { # Run the IsMatch operation using the supplied arguments.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Doxygen quality validation: legacy display-math delimiter remains in '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $file.FullName)
+            $file.FullName) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 
     if ($legacyInline.IsMatch($text)) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Doxygen quality validation: legacy inline-math delimiter remains in '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $file.FullName)
+            $file.FullName) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Complete the work for the current file before moving to the next item.
 

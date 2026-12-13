@@ -948,7 +948,7 @@ public sealed class LShadeOptimizer : // Keep the state and operations for LShad
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Process only entries that survive this filter.
 
-                    buffers
+                    buffers // Use the current generation's buffer storage for this operation.
                         .GetTrialVectorReadOnly( // Read or invoke the get trial vector read only member on the value produced above.
                             target) // Pass the target candidate index to GetTrialVectorReadOnly.
                         .CopyTo( // Read or invoke the copy to member on the value produced above.
@@ -1040,7 +1040,7 @@ public sealed class LShadeOptimizer : // Keep the state and operations for LShad
 
             if (write != read) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                population
+                population // Use the active population as the source for this operation.
                     .GetVectorReadOnly(read) // Read or invoke the get vector read only member on the value produced above.
                     .CopyTo( // Read or invoke the copy to member on the value produced above.
                         population.GetVector(write)); // Write the copied values into this destination while preserving source order.

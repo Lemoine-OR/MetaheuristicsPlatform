@@ -41,7 +41,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     private readonly ScatterSearchOptimizer<int> _scatter = new( // Retain the fixture's scatter for use across its operations.
         new DelegateScatterSearchDiversificationGenerationMethod<int>(static (_, random) => RandomSubset(random)), // Construct the value consumed as input 1 to the enclosing constructor.
         new DelegateScatterSearchSolutionCombinationMethod<int>(static (subset, _, random) => // Construct the value consumed as input 2 to the enclosing constructor.
-            [GreedyComplete(subset.Members[0].Solution & subset.Members[1].Solution),
+            [GreedyComplete(subset.Members[0].Solution & subset.Members[1].Solution), // Complete the intersection of the first two reference members into a feasible starting solution.
                 CompleteFromMask(subset.Members[0].Solution | subset.Members[1].Solution, random)]), // Include this entry in the order expected by the collection's consumer.
         new DelegateScatterSearchDistance<int>(static (in int left, in int right) => Hamming(left, right))); // Construct the value consumed as input 3 to the enclosing constructor.
     private readonly IteratedGreedyOptimizer<int, int> _iterated = new( // Retain the fixture's iterated for use across its operations.

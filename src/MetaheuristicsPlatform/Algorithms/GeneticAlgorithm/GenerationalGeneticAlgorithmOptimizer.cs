@@ -386,7 +386,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> : // Keep t
                 improvementsBeforeGeneration; // Use the improvements before generation on the right side of the range comparison.
 
             _executionExtension?.CompleteGeneration( // Complete the nested call or constructor before passing its value to the enclosing operation.
-                improvedGlobalBest);
+                improvedGlobalBest); // Report whether this iteration improved the best recorded solution.
 
             object generationState = // Keep the generation state local to the operation that uses it below.
                 CreateAlgorithmState(state); // Use the result of CreateAlgorithmState as the generation state for subsequent work.

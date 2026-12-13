@@ -118,11 +118,11 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> : // K
 
         if (lookup.IsHit) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that requires this condition separate from its alternative.
-            _metricsSink?.RecordCacheHit();
+            _metricsSink?.RecordCacheHit(); // Record the cache hit when instrumentation is enabled.
         } // Finish the selected case before the common continuation.
         else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
-            _metricsSink?.RecordCacheMiss();
+            _metricsSink?.RecordCacheMiss(); // Record the cache miss when instrumentation is enabled.
         } // Finish the alternative path before continuing.
 
         EvaluationCacheEntry<TCandidate, TSolution> entry = // Keep the entry local to the operation that uses it below.

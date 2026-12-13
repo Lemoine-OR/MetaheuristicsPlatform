@@ -486,7 +486,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
                 new DelegateTabuSearchInitialSolutionGenerator<int>( // Construct the value consumed as argument 1.
                     (_, _) => 0), // Provide the callback that supplies this argument's behavior when invoked.
                 new LineNeighborhood(), // Construct the value consumed as argument 2.
-                moveOperator,
+                moveOperator, // Supply the fixture's move implementation to exercise the real transition path.
                 new LineAttributeProvider(), // Construct the value consumed as argument 4.
                 new DelegateTabuSearchSolutionSignatureProvider<int>( // Construct the value consumed as argument 5.
                     (in int value) => unchecked((ulong)(long)value)), // Provide the callback that supplies this argument's behavior when invoked.

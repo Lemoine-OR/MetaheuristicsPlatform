@@ -161,7 +161,7 @@ $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 "adaptive-large-neighborhood-search-ropke-pisinger-2006" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.

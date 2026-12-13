@@ -85,7 +85,7 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         { // Keep the property's read and write policies with its declaration.
             get // Read the value exposed by this property.
             { // Resolve the value exposed by this property.
-                OnSenseRead?.Invoke();
+                OnSenseRead?.Invoke(); // Notify the test observer when optimization sense is read.
                 return OptimizationSense.Minimize; // Expose the resulting minimize to the caller.
             } // Finish reading the property value.
         } // Close the access contract before the next type member.

@@ -125,7 +125,7 @@ $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 "large-neighborhood-search-shaw-1998" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
@@ -155,7 +155,7 @@ $ids = # Set the ids for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $components.entries | # Pass the selected output into the pipeline ending in ForEach-Object.
         ForEach-Object { # Apply the following mapping to each pipeline input.
-            [string]$_.id
+            [string]$_.id # Complete this operation using the specified value or member.
         } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 

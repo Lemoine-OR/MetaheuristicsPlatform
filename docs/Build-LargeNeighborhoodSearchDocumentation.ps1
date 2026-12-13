@@ -73,6 +73,12 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
     # Markup line 1. Wrap the content associated with one catalog entry.
     # Markup line 2. Label the following section in the document outline.
     # Markup line 6. Display the stable catalog key alongside its description.
+    # The following notes describe lines inside the literal template.
+    # Template line 3. Wrap the generated content in the layout container used by this section.
+    # Template line 5. Wrap the generated content in the layout container used by this section.
+    # Template line 7. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 4. Insert the rendered model description into the template.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.name)) <span class="badge">$(Html ([string]$entry.status))</span></h3>
@@ -81,7 +87,7 @@ $model
 <div class="meta">DOI: <code>$(Html ([string]$entry.doi))</code></div>
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
-"@)
+"@) # Finish evaluating the enclosed input before the next operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 $referenceLines = # Set the reference lines for the operations that follow.
@@ -89,7 +95,7 @@ $referenceLines = # Set the reference lines for the operations that follow.
 
 foreach ($reference in @($catalog.references)) { # Handle each entry in the supplied collection before moving to the next one.
     $referenceLines.Add( # Add the prepared entry to the accumulated results.
-        (Html ([string]$reference.publication)) +
+        (Html ([string]$reference.publication)) + # Append this part to the expression assembled on the following line.
         " &middot; DOI: <code>" + # Add this contribution to the accumulated value or output.
         (Html ([string]$reference.doi)) + # Add this contribution to the accumulated value or output.
         "</code>") # Supply this markup fragment to the generated document.
@@ -129,6 +135,16 @@ foreach ($reference in @($catalog.references)) { # Handle each entry in the supp
 # Markup line 38. Finish the main documentation sections.
 # Markup line 39. Add the shared site attribution after the documentation content.
 # Markup line 40. Close the visible page after its content has been emitted.
+# The following notes describe lines inside the literal template.
+# Template line 6. Set the document title presented by the browser.
+# Template line 26. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 29. Close the current content group before emitting the next section or entry.
+# Template line 32. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 33. Close the current content group before emitting the next section or entry.
+# Template line 36. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 37. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 41. Close the literal template without adding characters to its rendered content.
 $page = @"
 <!doctype html>
 <html lang="en">
@@ -193,6 +209,11 @@ $homeContent = # Hold the home page text while updating its navigation.
 # Markup line 1. Wrap the content associated with one catalog entry.
 # Markup line 2. Label the following section in the document outline.
 # Markup line 4. Display the stable catalog key alongside its description.
+# The following notes describe lines inside the literal template.
+# Template line 3. Wrap the generated content in the layout container used by this section.
+# Template line 5. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 6. Close the literal template without adding characters to its rendered content.
 $homeCard = @"
 <div class="card">
 <h3><a href="components/large-neighborhood-search-components.html">Large Neighborhood Search Components</a></h3>
@@ -228,7 +249,7 @@ elseif ($homeContent.Contains($componentsMarker)) { # Choose this path based on 
             "`n" + $homeCard) # Pass this argument to Insert as part of the current transformation.
 } # Complete the actions selected by the expected content check.
 else { # Use the fallback path when none of the preceding conditions holds.
-    throw "Large Neighborhood Search documentation: Scientific components section is missing."
+    throw "Large Neighborhood Search documentation: Scientific components section is missing." # Supply the text value, expanding the interpolated fields as required.
 } # Finish the condition-dependent work before resuming the surrounding operation.
 
 Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.

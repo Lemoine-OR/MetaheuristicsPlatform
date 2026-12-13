@@ -22,7 +22,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "deb-feasibility-rules-ga-2000", # Keep this text entry in the order expected by its consumer.
         "10.1016/S0045-7825(99)00389-8" # Provide the recorded publication DOI for the current documentation entry.
-)) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for deb-feasibility-rules-ga-2000: {0}" -f $marker) } }
+)) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for deb-feasibility-rules-ga-2000: {0}" -f $marker) } } # Report the failure of this validation case and stop that path.
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json # Set the catalog for the operations that follow.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "deb-feasibility-rules-ga-2000" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for deb-feasibility-rules-ga-2000." } # Choose this case from the comparison with the expected value.

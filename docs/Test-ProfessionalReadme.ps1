@@ -55,7 +55,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
         if (@($parseErrors).Length -ne 0) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "README compatibility extraction: validator '{0}' does not parse." -f # Fill the placeholders using the values supplied on the following lines.
-                [string]$testScript.Name)
+                [string]$testScript.Name) # Finish evaluating the enclosed input before the next operation.
         } # Continue only if this validation guard passes.
 
         # Primary contract form used by historical validators:
@@ -73,12 +73,12 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
             @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 $ast.FindAll( # Run the FindAll operation using the supplied arguments.
                     { # Begin the scoped work associated with the preceding operation.
-                        param($node)
+                        param($node) # Finish evaluating the enclosed input before the next operation.
 
                         return ( # Return the stated value or end the helper on this control path.
-                            $node -is
-                            [System.Management.Automation.Language.CommandAst])
-                    },
+                            $node -is # Choose the case based on the type tested below.
+                            [System.Management.Automation.Language.CommandAst]) # Finish evaluating the enclosed input before the next operation.
+                    }, # Provide this entry in the order expected by the consumer.
                     $true) # Pass this argument to FindAll as part of the current transformation.
             ) # Finish collecting the inputs for the next operation.
 
@@ -87,17 +87,17 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                 @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                     $command.FindAll( # Run the FindAll operation using the supplied arguments.
                         { # Begin the scoped work associated with the preceding operation.
-                            param($node)
+                            param($node) # Finish evaluating the enclosed input before the next operation.
 
                             return ( # Return the stated value or end the helper on this control path.
-                                $node -is
-                                [System.Management.Automation.Language.StringConstantExpressionAst] -or
+                                $node -is # Choose the case based on the type tested below.
+                                [System.Management.Automation.Language.StringConstantExpressionAst] -or # Allow the next condition as an alternative to the preceding check.
                                 $node -is # Allow this alternative to satisfy the check.
-                                [System.Management.Automation.Language.ExpandableStringExpressionAst])
-                        },
+                                [System.Management.Automation.Language.ExpandableStringExpressionAst]) # Finish evaluating the enclosed input before the next operation.
+                        }, # Provide this entry in the order expected by the consumer.
                         $true) | # Pass this argument to FindAll as part of the current transformation.
                     Sort-Object { # Make the result order deterministic for display or downstream comparison.
-                        $_.Extent.StartOffset
+                        $_.Extent.StartOffset # Complete this operation using the specified value or member.
                     } # Complete the work in this scope before continuing the enclosing operation.
                 ) # Finish collecting the inputs for the next operation.
 
@@ -150,12 +150,12 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
             @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 $ast.FindAll( # Run the FindAll operation using the supplied arguments.
                     { # Begin the scoped work associated with the preceding operation.
-                        param($node)
+                        param($node) # Finish evaluating the enclosed input before the next operation.
 
                         return ( # Return the stated value or end the helper on this control path.
-                            $node -is
-                            [System.Management.Automation.Language.HashtableAst])
-                    },
+                            $node -is # Choose the case based on the type tested below.
+                            [System.Management.Automation.Language.HashtableAst]) # Finish evaluating the enclosed input before the next operation.
+                    }, # Provide this entry in the order expected by the consumer.
                     $true) # Pass this argument to FindAll as part of the current transformation.
             ) # Finish collecting the inputs for the next operation.
 
@@ -172,7 +172,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     $keyValue = # Set the key value for the operations that follow.
                         [string]$keyAst.Value # Compute the value assigned to the key value.
                 } # Return to the common path after the condition-dependent work.
-                elseif ($keyAst -is
+                elseif ($keyAst -is # Choose the case based on the type tested below.
                     [System.Management.Automation.Language.ExpandableStringExpressionAst]) { # Finish the condition before entering the selected case.
 
                     $keyValue = # Set the key value for the operations that follow.
@@ -191,17 +191,17 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                         $pair.Item2.FindAll( # Run the FindAll operation using the supplied arguments.
                             { # Begin the scoped work associated with the preceding operation.
-                                param($node)
+                                param($node) # Finish evaluating the enclosed input before the next operation.
 
                                 return ( # Return the stated value or end the helper on this control path.
-                                    $node -is
-                                    [System.Management.Automation.Language.StringConstantExpressionAst] -or
+                                    $node -is # Choose the case based on the type tested below.
+                                    [System.Management.Automation.Language.StringConstantExpressionAst] -or # Allow the next condition as an alternative to the preceding check.
                                     $node -is # Allow this alternative to satisfy the check.
-                                    [System.Management.Automation.Language.ExpandableStringExpressionAst])
-                            },
+                                    [System.Management.Automation.Language.ExpandableStringExpressionAst]) # Finish evaluating the enclosed input before the next operation.
+                            }, # Provide this entry in the order expected by the consumer.
                             $true) | # Pass this argument to FindAll as part of the current transformation.
                         Sort-Object { # Make the result order deterministic for display or downstream comparison.
-                            $_.Extent.StartOffset
+                            $_.Extent.StartOffset # Complete this operation using the specified value or member.
                         } # Complete the work in this scope before continuing the enclosing operation.
                     ) # Finish collecting the inputs for the next operation.
 
@@ -231,6 +231,7 @@ $builderPath =$builderPath = # Resolve the builder path for the file operation t
         $Root <# Pass the root value to this command. #> `
         "docs\Build-ProfessionalReadme.ps1" # Identify the source or generated artifact consumed by this operation.
 
+# Template line 0. Run the selected documentation builder with the inputs that follow.
 & $builderPath `
     -Root $Root <# Supply the root option for this command. #> `
     -Check # Supply the check option for this command.
@@ -243,24 +244,24 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $algorithms = # Collect the records to inspect or render in the next stage.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms
+        $catalog.algorithms # Complete this operation using the specified value or member.
     ) # Finish collecting the inputs for the next operation.
 
 $families = # Collect the records to inspect or render in the next stage.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.families
+        $catalog.families # Complete this operation using the specified value or member.
     ) # Finish collecting the inputs for the next operation.
 
 if (@($algorithms).Length -ne 155) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected exactly 155 algorithms; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
-        @($algorithms).Length)
+        @($algorithms).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 if (@($families).Length -ne 8) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected exactly 8 families; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
-        @($families).Length)
+        @($families).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 $readme = # Set the readme for the operations that follow.
@@ -291,7 +292,7 @@ foreach ($forbidden in @( # Gather the selected values as an array, even when th
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: non-uniform table layout token is forbidden: {0}" -f # Fill the placeholders using the values supplied on the following lines.
-            $forbidden)
+            $forbidden) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -319,34 +320,34 @@ foreach ($section in $requiredSections) { # Handle each entry in the supplied co
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: missing section '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $section)
+            $section) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
 $requiredDynamicQualityMarkers = # Collect the required dynamic quality markers for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        ("{0} public algorithms" -f @($algorithms).Length),
+        ("{0} public algorithms" -f @($algorithms).Length), # Provide this entry in the order expected by the consumer.
         ("{0} swarm methods" -f @( # Gather the selected values as an array, even when there are zero or one results.
             $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Keep only the entries matching the following predicate.
-                [string]$_.category -eq
+                [string]$_.category -eq # Compare the selected value with the required value using case-insensitive equality.
                 "swarm-intelligence" # Use this comparison value for the selection.
             } # Complete the work in this scope before continuing the enclosing operation.
-        ).Length),
+        ).Length), # Provide this entry in the order expected by the consumer.
         ("{0} evolutionary methods" -f @( # Gather the selected values as an array, even when there are zero or one results.
             $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Keep only the entries matching the following predicate.
-                [string]$_.category -eq
+                [string]$_.category -eq # Compare the selected value with the required value using case-insensitive equality.
                 "evolutionary-methods" # Use this comparison value for the selection.
             } # Complete the work in this scope before continuing the enclosing operation.
-        ).Length),
+        ).Length), # Provide this entry in the order expected by the consumer.
         ("{0} trajectory methods" -f @( # Gather the selected values as an array, even when there are zero or one results.
             $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Keep only the entries matching the following predicate.
-                [string]$_.category -eq
+                [string]$_.category -eq # Compare the selected value with the required value using case-insensitive equality.
                 "trajectory-based-methods" # Use this comparison value for the selection.
             } # Complete the work in this scope before continuing the enclosing operation.
-        ).Length)
+        ).Length) # Finish evaluating the enclosed input before the next operation.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($dynamicQualityMarker in $requiredDynamicQualityMarkers) { # Handle each entry in the supplied collection before moving to the next one.
@@ -356,7 +357,7 @@ foreach ($dynamicQualityMarker in $requiredDynamicQualityMarkers) { # Handle eac
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: historical README-quality marker missing: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $dynamicQualityMarker)
+            $dynamicQualityMarker) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -410,7 +411,7 @@ foreach ($term in $requiredScientificTerms) { # Handle each entry in the supplie
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: missing scientific/discoverability term '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $term)
+            $term) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -452,8 +453,8 @@ if ($normalized.IndexOf( # Apply the following work only when this condition is 
 $catalogRegion = # Set the catalog region for the operations that follow.
     $normalized.Substring( # Compute the value assigned to the catalog region.
         $beginIndex, # Pass this argument to Substring as part of the current transformation.
-        ($endIndex + $endMarker.Length) -
-        $beginIndex)
+        ($endIndex + $endMarker.Length) - # Use the end marker position and length to determine the selected text span.
+        $beginIndex) # Finish evaluating the enclosed input before the next operation.
 
 $cardMatches = # Set the card matches for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -467,8 +468,8 @@ if (@($cardMatches).Length -ne # Choose this case from the comparison with the e
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected {0} catalog cards, found {1}." -f # Fill the placeholders using the values supplied on the following lines.
-        @($algorithms).Length,
-        @($cardMatches).Length)
+        @($algorithms).Length, # Provide this entry in the order expected by the consumer.
+        @($cardMatches).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
@@ -488,8 +489,8 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     if (@($matches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: stable ID '{0}' must appear exactly once as a catalog card; found {1}." -f # Fill the placeholders using the values supplied on the following lines.
-            [string]$algorithm.id,
-            @($matches).Length)
+            [string]$algorithm.id, # Provide this entry in the order expected by the consumer.
+            @($matches).Length) # Collect the listed values as a single input array.
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
@@ -501,7 +502,7 @@ foreach ($family in $families) { # Process the current scientific family before 
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Keep only the entries matching the following predicate.
-                [string]$_.category -eq
+                [string]$_.category -eq # Compare the selected value with the required value using case-insensitive equality.
                 [string]$family.id # Use this comparison value for the selection.
             } # Complete the work in this scope before continuing the enclosing operation.
         ) # Finish collecting the inputs for the next operation.
@@ -522,14 +523,14 @@ foreach ($family in $families) { # Process the current scientific family before 
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: family heading missing or count drifted: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $heading)
+            $heading) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 
     $rows = # Collect the rows for the next processing step.
         [int]( # Compute the value assigned to the rows.
             [Math]::Ceiling( # Run the Ceiling operation using the supplied arguments.
-                $count /
-                2.0))
+                $count / # Use the observed count as the numerator of the coverage ratio.
+                2.0)) # Finish evaluating the enclosed input before the next operation.
 
     $expectedRows += # Collect the expected rows for the next processing step.
         $rows # Compute the value assigned to the expected rows.
@@ -547,8 +548,8 @@ if (@($rowMatches).Length -ne # Choose this case from the comparison with the ex
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected {0} two-column catalog rows, found {1}." -f # Fill the placeholders using the values supplied on the following lines.
-        $expectedRows,
-        @($rowMatches).Length)
+        $expectedRows, # Provide this entry in the order expected by the consumer.
+        @($rowMatches).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 $catalogCellMatches = # Set the catalog cell matches for the operations that follow.
@@ -563,8 +564,8 @@ if (@($catalogCellMatches).Length -ne # Choose this case from the comparison wit
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected {0} 50%-width catalog cells, found {1}." -f # Fill the placeholders using the values supplied on the following lines.
-        (2 * $expectedRows),
-        @($catalogCellMatches).Length)
+        (2 * $expectedRows), # Provide this entry in the order expected by the consumer.
+        @($catalogCellMatches).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 $taxonomyStart = # Set the taxonomy start for the operations that follow.
@@ -586,8 +587,8 @@ if ($taxonomyStart -lt 0 -or # Apply the following work only when this condition
 $taxonomyRegion = # Set the taxonomy region for the operations that follow.
     $normalized.Substring( # Compute the value assigned to the taxonomy region.
         $taxonomyStart, # Pass this argument to Substring as part of the current transformation.
-        $taxonomyEnd -
-        $taxonomyStart)
+        $taxonomyEnd - # Use the taxonomy end position to calculate the section length.
+        $taxonomyStart) # Finish evaluating the enclosed input before the next operation.
 
 foreach ($family in $families) { # Process the current scientific family before advancing the input collection.
     $familyName = # Set the family name for the operations that follow.
@@ -599,7 +600,7 @@ foreach ($family in $families) { # Process the current scientific family before 
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: taxonomy does not expose family '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $familyName)
+            $familyName) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Complete the work for the current scientific family before moving to the next item.
 
@@ -646,9 +647,9 @@ if ($componentBegin -lt 0 -or # Apply the following work only when this conditio
 $componentRegion = # Set the component region for the operations that follow.
     $normalized.Substring( # Compute the value assigned to the component region.
         $componentBegin, # Pass this argument to Substring as part of the current transformation.
-        ($componentEnd +
+        ($componentEnd + # Append this part to the expression assembled on the following line.
             "<!-- SCIENTIFIC-COMPONENT-CATALOG-END -->".Length) - # Supply this markup fragment to the generated document.
-        $componentBegin)
+        $componentBegin) # Finish evaluating the enclosed input before the next operation.
 
 $componentCells = # Set the component cells for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -660,7 +661,7 @@ $componentCells = # Set the component cells for the operations that follow.
 if (@($componentCells).Length -ne 16) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected 16 uniform scientific-component cells; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
-        @($componentCells).Length)
+        @($componentCells).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 $componentRows = # Collect the component rows for the next processing step.
@@ -673,7 +674,7 @@ $componentRows = # Collect the component rows for the next processing step.
 if (@($componentRows).Length -ne 8) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: expected 8 two-column scientific-component rows; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
-        @($componentRows).Length)
+        @($componentRows).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 foreach ($componentUrl in $requiredComponentUrls) { # Handle each entry in the supplied collection before moving to the next one.
@@ -688,8 +689,8 @@ foreach ($componentUrl in $requiredComponentUrls) { # Handle each entry in the s
     if (@($urlMatches).Length -ne 2) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: component URL '{0}' must appear exactly twice in its component card (data attribute + href); found {1}." -f # Fill the placeholders using the values supplied on the following lines.
-            $componentUrl,
-            @($urlMatches).Length)
+            $componentUrl, # Provide this entry in the order expected by the consumer.
+            @($urlMatches).Length) # Collect the listed values as a single input array.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -724,7 +725,7 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) { # Handle e
     if (@($knownThresholdMatches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README parity: CommandAst extractor did not recover the known Threshold Accepting README contract '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-            $knownThresholdRequirement)
+            $knownThresholdRequirement) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -743,8 +744,8 @@ foreach ($requirement in $historicalReadmeRequirements) { # Handle each entry in
 if (@($missingHistoricalRequirements).Length -ne 0) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Professional README parity: {0} historical README validator requirement(s) are missing: {1}" -f # Fill the placeholders using the values supplied on the following lines.
-        @($missingHistoricalRequirements).Length,
-        (@($missingHistoricalRequirements) -join " | "))
+        @($missingHistoricalRequirements).Length, # Provide this entry in the order expected by the consumer.
+        (@($missingHistoricalRequirements) -join " | ")) # Finish evaluating the enclosed input before the next operation.
 } # Continue only if this validation guard passes.
 
 if ($normalized.IndexOf( # Apply the following work only when this condition is satisfied.
@@ -756,18 +757,19 @@ if ($normalized.IndexOf( # Apply the following work only when this condition is 
 
 Write-Host ( # Emit the operation status to the runner log.
     "HISTORICAL README CONTRACT GREEN: {0} unique README requirement token(s) extracted from CommandAst/HashtableAst in docs/Test-*.ps1; all are preserved, including both Threshold Accepting sentinels and 16 scientific component catalogs." -f # Fill the placeholders using the values supplied on the following lines.
-    @($historicalReadmeRequirements).Length) -ForegroundColor Green
+    @($historicalReadmeRequirements).Length) -ForegroundColor Green # Format the status message for console output.
 
 $historicalQualityPath = # Resolve the historical quality path for the file operation that follows.
     Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $Root <# Pass the root value to this command. #> `
         "docs\Test-ReadmeQuality.ps1" # Identify the source or generated artifact consumed by this operation.
 
+# Template line 0. Run the quality checks for the historical documentation artifact.
 & $historicalQualityPath `
     -Root $Root # Supply the root option for this command.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "HISTORICAL README QUALITY CONTRACT GREEN: exact Test-ReadmeQuality.ps1 passed before Build-Validated.") -ForegroundColor Green
+    "HISTORICAL README QUALITY CONTRACT GREEN: exact Test-ReadmeQuality.ps1 passed before Build-Validated.") -ForegroundColor Green # Format the status message for console output.
 
 $historicalValidatorCandidates = # Set the historical validator candidates for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -776,6 +778,7 @@ $historicalValidatorCandidates = # Set the historical validator candidates for t
                 Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
                     $Root <# Pass the root value to this command. #> `
                     "docs" # Supply this input to Join-Path before the downstream operation.
+            # Template line 0. Finish the parenthesized argument while continuing the command on the next line.
             ) `
             -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> `
             -File | # Consider only regular files in this enumeration.
@@ -809,14 +812,14 @@ foreach ($historicalValidator in $historicalValidatorCandidates) { # Handle each
     if (@($validatorParseErrors).Length -ne 0) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README historical-validator preflight: '{0}' does not parse." -f # Fill the placeholders using the values supplied on the following lines.
-            [string]$historicalValidator.Name)
+            [string]$historicalValidator.Name) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 
     $readmeLiteralNodes = # Set the readme literal nodes for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $validatorAst.FindAll( # Run the FindAll operation using the supplied arguments.
                 { # Begin the scoped work associated with the preceding operation.
-                    param($node)
+                    param($node) # Finish evaluating the enclosed input before the next operation.
 
                     if ($node -is # Apply the following work only when this condition is satisfied.
                         [System.Management.Automation.Language.StringConstantExpressionAst]) { # Finish the condition before entering the selected case.
@@ -837,7 +840,7 @@ foreach ($historicalValidator in $historicalValidatorCandidates) { # Handle each
                     } # Return to the common path after the condition-dependent work.
 
                     return $false # Return the stated value or end the helper on this control path.
-                },
+                }, # Provide this entry in the order expected by the consumer.
                 $true) # Pass this argument to FindAll as part of the current transformation.
         ) # Finish collecting the inputs for the next operation.
 
@@ -849,7 +852,7 @@ foreach ($historicalValidator in $historicalValidatorCandidates) { # Handle each
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $validatorAst.ParamBlock.Parameters | # Pass the selected output into the pipeline ending in ForEach-Object.
             ForEach-Object { # Apply the following mapping to each pipeline input.
-                [string]$_.Name.VariablePath.UserPath
+                [string]$_.Name.VariablePath.UserPath # Complete this operation using the specified value or member.
             } # Complete the work in this scope before continuing the enclosing operation.
         ) # Finish collecting the inputs for the next operation.
 
@@ -867,8 +870,8 @@ foreach ($historicalValidator in $historicalValidatorCandidates) { # Handle each
     if (@($rootParameters).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Professional README historical-validator preflight: README-owning validator '{0}' must expose exactly one Root parameter; found parameters: {1}" -f # Fill the placeholders using the values supplied on the following lines.
-            [string]$historicalValidator.Name,
-            (@($parameterNames) -join " | "))
+            [string]$historicalValidator.Name, # Provide this entry in the order expected by the consumer.
+            (@($parameterNames) -join " | ")) # Finish evaluating the enclosed input before the next operation.
     } # Continue only if this validation guard passes.
 
     $historicalReadmeValidators += # Accumulate this contribution in the historical readme validators.
@@ -880,18 +883,19 @@ if (@($historicalReadmeValidators).Length -eq 0) { # Check the stated validation
 } # Continue only if this validation guard passes.
 
 foreach ($historicalValidator in $historicalReadmeValidators) { # Handle each entry in the supplied collection before moving to the next one.
+    # Template line 0. Invoke the validator associated with the historical checkout.
     & $historicalValidator.FullName `
         -Root $Root # Supply the root option for this command.
 
     Write-Host ( # Emit the operation status to the runner log.
         "HISTORICAL README VALIDATOR GREEN: {0}" -f # Fill the placeholders using the values supplied on the following lines.
-        [string]$historicalValidator.Name) -ForegroundColor Green
+        [string]$historicalValidator.Name) -ForegroundColor Green # Format the status message for console output.
 } # Finish the per-entry work before advancing the enumeration.
 
 Write-Host ( # Emit the operation status to the runner log.
     "ALL HISTORICAL README VALIDATORS GREEN: {0} README-owning Test-*.ps1 validator(s) executed successfully before Build-Validated." -f # Fill the placeholders using the values supplied on the following lines.
-    @($historicalReadmeValidators).Length) -ForegroundColor Green
+    @($historicalReadmeValidators).Length) -ForegroundColor Green # Format the status message for console output.
 
 Write-Host ( # Emit the operation status to the runner log.
     "PROFESSIONAL README PARITY GREEN: 155 catalog cards, 8 visible scientific families, {0} uniform two-column algorithm rows, 8 uniform two-column component rows, zero colspan/full-width cards, complete multi-/many-objective, constrained, multimodal, hyper-heuristic, matheuristic, historical-validator, historical-quality and keyword coverage." -f # Fill the placeholders using the values supplied on the following lines.
-    $expectedRows) -ForegroundColor Green
+    $expectedRows) -ForegroundColor Green # Format the status message for console output.

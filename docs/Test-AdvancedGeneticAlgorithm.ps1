@@ -146,12 +146,12 @@ if($implemented.Count -ne 18) { # Check the number of matching entries before us
     throw "Advanced Genetic Algorithm validation: expected exactly 18 implemented component entries." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-if($deferred.Count -ne 1 -or
+if($deferred.Count -ne 1 -or # Allow the next condition as an alternative to the preceding check.
    [string]$deferred[0].id -ne "ga.replacement.steady-state") { # Allow this alternative to satisfy the check.
     throw "Advanced Genetic Algorithm validation: steady-state must be the unique reviewed/deferred entry." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-if([string]$catalog.algorithmId -ne "genetic-algorithm-generational" -or
+if([string]$catalog.algorithmId -ne "genetic-algorithm-generational" -or # Allow the next condition as an alternative to the preceding check.
    [int]$catalog.publicAlgorithmCountDelta -ne 0) { # Allow this alternative to satisfy the check.
     throw "Advanced Genetic Algorithm validation: canonical public GA identity changed." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -171,7 +171,7 @@ foreach($id in $ids) { # Process the current stable identifier before advancing 
 $fitnessProportionate = # Set the fitness proportionate for the operations that follow.
     @($entries | Where-Object id -eq "ga.selection.fitness-proportionate-explicit-weights") # Compute the value assigned to the fitness proportionate.
 
-if($fitnessProportionate.Count -ne 1 -or
+if($fitnessProportionate.Count -ne 1 -or # Allow the next condition as an alternative to the preceding check.
    [string]$fitnessProportionate[0].reference -ne "Goldberg & Deb (1991)" -or # Allow this alternative to satisfy the check.
    [string]$fitnessProportionate[0].doi -ne "10.1016/B978-0-08-050684-5.50008-2") { # Allow this alternative to satisfy the check.
     throw "Advanced Genetic Algorithm validation: fitness-proportionate selection provenance mismatch." # Fail when the result count does not meet the contract.
@@ -180,7 +180,7 @@ if($fitnessProportionate.Count -ne 1 -or
 $steadyState = # Set the steady state for the operations that follow.
     @($entries | Where-Object id -eq "ga.replacement.steady-state") # Compute the value assigned to the steady state.
 
-if($steadyState.Count -ne 1 -or
+if($steadyState.Count -ne 1 -or # Allow the next condition as an alternative to the preceding check.
    [string]$steadyState[0].reference -ne "Syswerda (1991)" -or # Allow this alternative to satisfy the check.
    [string]$steadyState[0].doi -ne "10.1016/B978-0-08-050684-5.50009-4") { # Allow this alternative to satisfy the check.
     throw "Advanced Genetic Algorithm validation: steady-state lifecycle provenance mismatch." # Fail when the result count does not meet the contract.

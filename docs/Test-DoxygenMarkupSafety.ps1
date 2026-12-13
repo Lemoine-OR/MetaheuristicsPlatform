@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Get-DocumentationTextWithoutCodeFences( # Declare the inputs for the Get-DocumentationTextWithoutCodeFences helper.
-    [string]$Path) {
+    [string]$Path) { # Begin the work controlled by the preceding condition or operation.
 
     $text = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -21,7 +21,7 @@ function Get-DocumentationTextWithoutCodeFences( # Declare the inputs for the Ge
 } # Return control to the caller after Get-DocumentationTextWithoutCodeFences completes.
 
 function Get-InvalidDoxygenMathEscapes( # Declare the inputs for the Get-InvalidDoxygenMathEscapes helper.
-    [string]$Text) {
+    [string]$Text) { # Begin the work controlled by the preceding condition or operation.
 
     $patterns = # Set the patterns for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -38,7 +38,7 @@ function Get-InvalidDoxygenMathEscapes( # Declare the inputs for the Get-Invalid
         New-Object System.Collections.Generic.List[string] # Compute the value assigned to the found.
 
     foreach ($pattern in $patterns) { # Handle each entry in the supplied collection before moving to the next one.
-        foreach ($match in [regex]::Matches(
+        foreach ($match in [regex]::Matches( # Provide the inputs within this expression before evaluating its result.
             $Text, # Pass this argument to Matches as part of the current transformation.
             $pattern)) { # Pass this argument to Matches as part of the current transformation.
 
@@ -69,7 +69,7 @@ if (@(Get-InvalidDoxygenMathEscapes $invalidFixture).Count -lt 2) { # Check the 
 $files = # Collect the files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Join-Path $Root "docs\mainpage.md" # Resolve the child location relative to the selected base path.
-    ) +
+    ) + # Append this part to the expression assembled on the following line.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
             -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
@@ -77,7 +77,7 @@ $files = # Collect the files for the next processing step.
             -File <# Consider only regular files in this enumeration. #> `
             -Filter "*.md" | # Limit the enumerated inputs to files matching this filter.
         ForEach-Object { # Apply the following mapping to each pipeline input.
-            $_.FullName
+            $_.FullName # Complete this operation using the specified value or member.
         } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
@@ -97,14 +97,14 @@ foreach ($path in $files) { # Process the current source or artifact path before
         $relative = # Set the relative for the operations that follow.
             $path.Substring($Root.Length).TrimStart('\') # Compute the value assigned to the relative.
 
-        throw (
-            (
-                "Doxygen markup safety: '{0}' contains doubled Doxygen/TeX command escaping: {1}. " +
+        throw ( # Provide the inputs within this expression before evaluating its result.
+            ( # Provide the inputs within this expression before evaluating its result.
+                "Doxygen markup safety: '{0}' contains doubled Doxygen/TeX command escaping: {1}. " + # Append this part to the expression assembled on the following line.
                 "PowerShell here-strings preserve backslashes literally; use one backslash for commands " + # Add this contribution to the accumulated value or output.
                 "and two only for TeX line breaks." # Add this contribution to the accumulated value or output.
             ) -f # Fill the placeholders using the values supplied on the following lines.
-            $relative,
-            (($invalid | Sort-Object -Unique) -join ", "))
+            $relative, # Provide this entry in the order expected by the consumer.
+            (($invalid | Sort-Object -Unique) -join ", ")) # Finish evaluating the enclosed input before the next operation.
     } # Complete the actions selected by the number of matches.
 } # Complete the work for the current source or artifact path before moving to the next item.
 

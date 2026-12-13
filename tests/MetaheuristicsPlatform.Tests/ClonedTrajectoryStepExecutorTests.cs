@@ -26,7 +26,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 }, // Finish the fixture input before running or checking the operation.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
-                    solution.Value,
+                    solution.Value, // Pass the current scalar value used by the fixture objective.
                 new GreedyAcceptancePolicy(), // Construct the value consumed as argument 4.
                 new AddMoveDeltaEvaluator()); // Construct the value consumed as argument 5.
 
@@ -72,10 +72,10 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 new AddMoveOperator(), // Construct the value consumed as argument 1.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
-                    solution,
+                    solution, // Pass the fixture solution whose transition is being checked.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
-                    solution.Value,
+                    solution.Value, // Pass the current scalar value used by the fixture objective.
                 new GreedyAcceptancePolicy()); // Construct the value consumed as argument 4.
 
         IntSolution solution = // Keep the solution local to the operation that uses it below.

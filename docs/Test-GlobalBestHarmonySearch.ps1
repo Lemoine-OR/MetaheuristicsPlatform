@@ -113,7 +113,7 @@ foreach ($identity in @( # Gather the selected values as an array, even when the
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
-                [string]$_.id -eq $identity
+                [string]$_.id -eq $identity # Declare the identity input and its type.
             } # Finish matching the requested catalog identity.
         ) # Finish collecting the inputs for the next operation.
 
@@ -126,10 +126,10 @@ $ghs = # Set the ghs for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 "global-best-harmony-search-omran-mahdavi-2008" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
-    )[0]
+    )[0] # Complete the type, attribute, or index expression used here.
 
 if ([string]$ghs.doi -ne "10.1016/j.amc.2007.09.004") { # Check the stated validation precondition.
     throw "Global-best Harmony Search validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.

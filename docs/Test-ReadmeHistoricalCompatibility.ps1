@@ -72,7 +72,7 @@ $readmeAssertionPattern = # Set the readme assertion pattern for the operations 
     '(?ms)(?:C|Require-Contains)\s+(?:`\s*)?"README\.md"\s+@\((?<markers>.*?)\)' # Compute the value assigned to the readme assertion pattern.
 
 function Get-FrozenReadmeAggregateCounts( # Declare the inputs for the Get-FrozenReadmeAggregateCounts helper.
-    [string]$ValidatorText) {
+    [string]$ValidatorText) { # Begin the work controlled by the preceding condition or operation.
 
     $found = # Set the found for the operations that follow.
         New-Object System.Collections.Generic.List[string] # Compute the value assigned to the found.
@@ -107,7 +107,7 @@ $validGuardFixture = # Set the valid guard fixture for the operations that follo
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         'if ($algorithms.Count -lt 20) { throw "expected at least 20 public algorithms." }', # Keep this text entry in the order expected by its consumer.
         'Require-Contains "README.md" @("grasp-feo-resende-1995")' # Keep this text entry in the order expected by its consumer.
-    ) -join [Environment]::NewLine
+    ) -join [Environment]::NewLine # Complete this operation using the specified value or member.
 
 if (@(Get-FrozenReadmeAggregateCounts $validGuardFixture).Count -ne 0) { # Check the number of matching entries before using the result.
     throw "README historical compatibility self-test: catalog lower bound produced a false-positive README aggregate count." # Fail when the result count does not meet the contract.
@@ -155,7 +155,7 @@ foreach ($validator in $algorithmValidators) { # Handle each entry in the suppli
         $message = # Set the message for the operations that follow.
             "README historical compatibility: algorithm validator '$($validator.Name)' freezes aggregate README count '$frozenCount'. Aggregate counts belong only to Test-ReadmeQuality.ps1." # Compute the value assigned to the message.
 
-        throw $message
+        throw $message # Supply the message value to the operation.
     } # Finish the per-entry work before advancing the enumeration.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -164,7 +164,7 @@ foreach ($validator in $algorithmValidators) { # Handle each entry in the suppli
 # its own public IDs and its own component counts, but it must not freeze the repository-wide
 # public algorithm catalog at an exact historical size.
 function Get-FrozenPublicCatalogExactCounts( # Declare the inputs for the Get-FrozenPublicCatalogExactCounts helper.
-    [string]$ValidatorText) {
+    [string]$ValidatorText) { # Begin the work controlled by the preceding condition or operation.
 
     $pattern = # Set the pattern for the operations that follow.
         '(?is)@\(\s*\$[A-Za-z_][A-Za-z0-9_]*\.algorithms\s*\)\.Count\s*-(?:eq|ne)\s*\d+' # Compute the value assigned to the pattern.
@@ -174,7 +174,7 @@ function Get-FrozenPublicCatalogExactCounts( # Declare the inputs for the Get-Fr
             $ValidatorText, # Pass this argument to Matches as part of the current transformation.
             $pattern) | # Pass this argument to Matches as part of the current transformation.
         ForEach-Object { # Apply the following mapping to each pipeline input.
-            [string]$_.Value
+            [string]$_.Value # Complete this operation using the specified value or member.
         } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 } # Return control to the caller after Get-FrozenPublicCatalogExactCounts completes.
@@ -210,8 +210,8 @@ foreach ($validator in $algorithmValidators) { # Handle each entry in the suppli
         @(Get-FrozenPublicCatalogExactCounts $validatorText) # Compute the value assigned to the frozen public counts.
 
     foreach ($frozenPublicCount in $frozenPublicCounts) { # Handle each entry in the supplied collection before moving to the next one.
-        throw (
-            "Historical validator forward compatibility: algorithm/component validator " +
+        throw ( # Provide the inputs within this expression before evaluating its result.
+            "Historical validator forward compatibility: algorithm/component validator " + # Append this part to the expression assembled on the following line.
             "'$($validator.Name)' freezes the repository-wide public algorithm catalog " + # Add this contribution to the accumulated value or output.
             "with '$frozenPublicCount'. Use a historical lower bound plus method-specific " + # Add this contribution to the accumulated value or output.
             "identity/component invariants instead.") # Add this contribution to the accumulated value or output.

@@ -455,7 +455,7 @@ public sealed class ParticleSwarmOptimizer : // Keep the state and operations fo
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
-    private static EvaluationExecutionOptions
+    private static EvaluationExecutionOptions // Resolve the policy that controls how objective evaluations are dispatched.
         ResolveEvaluationExecution( // Expose the result of resolve evaluation execution through the EvaluationExecutionOptions contract.
             PsoParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
@@ -471,7 +471,7 @@ public sealed class ParticleSwarmOptimizer : // Keep the state and operations fo
         }; // Complete the initialized value before exposing it to subsequent work.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static EvaluationCharacteristics
+    private static EvaluationCharacteristics // Resolve the evaluation hints used to select the execution policy.
         ResolveEvaluationCharacteristics( // Expose the result of resolve evaluation characteristics through the EvaluationCharacteristics contract.
             ISpanContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
             PsoParameters parameters) // Use the method-specific settings supplied by the caller.

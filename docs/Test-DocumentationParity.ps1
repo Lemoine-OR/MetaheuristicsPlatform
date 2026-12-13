@@ -20,201 +20,201 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $algorithms = @($catalog.algorithms) # Set the algorithms for the operations that follow.
 $families = @($catalog.families) # Set the families for the operations that follow.
 
-& (Join-Path $Root "docs\Test-KernelPumpMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-KernelPumpMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-CmsaMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-CmsaMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ProximitySearchMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ProximitySearchMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-RensMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-RensMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-MipAdaptiveLargeNeighborhoodSearch.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-MipAdaptiveLargeNeighborhoodSearch.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-KernelSearchMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-KernelSearchMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-DinsMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-DinsMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ImprovedFeasibilityPump.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ImprovedFeasibilityPump.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-GeneralMipFeasibilityPump.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-GeneralMipFeasibilityPump.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-FeasibilityPumpMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-FeasibilityPumpMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-RinsMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-RinsMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-LocalBranchingMatheuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-LocalBranchingMatheuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-FuzzyAdaptiveLateAcceptanceHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-FuzzyAdaptiveLateAcceptanceHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-LateAcceptanceCrossDomainHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-LateAcceptanceCrossDomainHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-IlsBanditHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-IlsBanditHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ReinforcementLearningGreatDelugeHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ReinforcementLearningGreatDelugeHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-FrrmabHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-FrrmabHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-BanditAosHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-BanditAosHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ExtremeValueMabHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ExtremeValueMabHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-DynamicMabHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-DynamicMabHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-LateAcceptanceHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-LateAcceptanceHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-GraphBasedHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-GraphBasedHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-CaseBasedHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-CaseBasedHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-TabuSearchHyperHeuristic.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-TabuSearchHyperHeuristic.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-AdaptiveRestrictedTournamentGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-AdaptiveRestrictedTournamentGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-FuzzyClusteringNichingGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-FuzzyClusteringNichingGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-DynamicNicheSharingGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-DynamicNicheSharingGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-BiobjectiveMultimodalEa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-BiobjectiveMultimodalEa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-LocallyInformedPso.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-LocallyInformedPso.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-NeighborhoodMutationDe.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-NeighborhoodMutationDe.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-AdaptiveNichingPso.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-AdaptiveNichingPso.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-VectorNichePso.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-VectorNichePso.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-SpeciesBasedPso.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-SpeciesBasedPso.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-CrowdingDe.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-CrowdingDe.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-SpeciesConservingGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-SpeciesConservingGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ClearingGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ClearingGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-InfeasibilityDrivenEa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-InfeasibilityDrivenEa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-EnsembleConstraintHandling.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-EnsembleConstraintHandling.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-HomomorphousMappingEa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-HomomorphousMappingEa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-GenocopIII.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-GenocopIII.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-EpsilonConstrainedDe.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-EpsilonConstrainedDe.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-TessemaYenPenaltyGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-TessemaYenPenaltyGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-AdaptivePenaltyGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-AdaptivePenaltyGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-HomaifarPenaltyGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-HomaifarPenaltyGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-JoinesHouckPenaltyGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-JoinesHouckPenaltyGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-DominanceTournamentGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-DominanceTournamentGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-StochasticRankingEs.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-StochasticRankingEs.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-DebConstraintGa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-DebConstraintGa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Vaea.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Vaea.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Knea.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Knea.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ThetaDea.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ThetaDea.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Moeadd.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Moeadd.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-TwoArch2.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-TwoArch2.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Hype.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Hype.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-MoeadDe.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-MoeadDe.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-MoCmaEs.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-MoCmaEs.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Grea.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Grea.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Nsga.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Nsga.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Spea2.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Spea2.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Spea.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Spea.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Rvea.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Rvea.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-SmsEmoa.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-SmsEmoa.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-NsgaIII.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-NsgaIII.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Smpso.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Smpso.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Mopso.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Mopso.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Moead.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Moead.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Ibea.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Ibea.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-PesaII.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-PesaII.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Paes.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Paes.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-NsgaII.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-NsgaII.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-SpeciesBasedParticleSwarm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-SpeciesBasedParticleSwarm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-StandardParticleSwarm2007.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-StandardParticleSwarm2007.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-CooperativeParticleSwarm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-CooperativeParticleSwarm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ComprehensiveLearningParticleSwarm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ComprehensiveLearningParticleSwarm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-FullyInformedParticleSwarm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-FullyInformedParticleSwarm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-BareBonesParticleSwarm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-BareBonesParticleSwarm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ConstrictionParticleSwarm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ConstrictionParticleSwarm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-InertiaWeightParticleSwarm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-InertiaWeightParticleSwarm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-EquilibriumOptimizer.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-EquilibriumOptimizer.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-MultiVerseOptimizer.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-MultiVerseOptimizer.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-SymbioticOrganismsSearch.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-SymbioticOrganismsSearch.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-BlackHole.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-BlackHole.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-ImperialistCompetitiveAlgorithm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-ImperialistCompetitiveAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-Jaya.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-Jaya.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-CrowSearch.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-CrowSearch.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-TeachingLearningBasedOptimization.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-TeachingLearningBasedOptimization.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-GravitationalSearch.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-GravitationalSearch.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-BigBangBigCrunch.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-BigBangBigCrunch.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-HarrisHawksOptimization.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-HarrisHawksOptimization.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-SalpSwarmAlgorithm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-SalpSwarmAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-SineCosineAlgorithm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-SineCosineAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-WhaleOptimizationAlgorithm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-WhaleOptimizationAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-MothFlameOptimization.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-MothFlameOptimization.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-GreyWolfOptimizer.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-GreyWolfOptimizer.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-FlowerPollinationAlgorithm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-FlowerPollinationAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-BatAlgorithm.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-BatAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-CuckooSearch.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-CuckooSearch.ps1") -Root $Root # Supply the root value to the operation.
 
-& (Join-Path $Root "docs\Test-BiogeographyBasedOptimization.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-BiogeographyBasedOptimization.ps1") -Root $Root # Supply the root value to the operation.
 
 if ($algorithms.Count -lt 155) { # Check the number of matching entries before using the result.
     throw "Documentation parity: expected at least 57 currently public algorithms." # Fail when the result count does not meet the contract.
@@ -242,7 +242,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
         throw "Documentation parity: duplicate stable ID '$($algorithm.id)'." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $ids[$algorithm.id] = $true
+    $ids[$algorithm.id] = $true # Supply the true value to the operation.
 
     $pagePath = # Resolve the documentation page in the configured checkout.
         Join-Path $Root $algorithm.page # Resolve the child location relative to the selected base path.
@@ -269,8 +269,8 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        $algorithm.id,
-        $algorithm.doi
+        $algorithm.id, # Provide this entry in the order expected by the consumer.
+        $algorithm.doi # Complete this operation using the specified value or member.
     ) # Finish collecting the inputs for the next operation.
 
     foreach ($marker in $requiredPageMarkers) { # Visit each required marker and report it precisely if absent.
@@ -308,7 +308,7 @@ foreach ($family in $families) { # Process the current scientific family before 
 
         if ($subpageCount -gt 1) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
-                "Documentation parity: family page '$($family.id)' contains multiple @subpage directives on one line.")
+                "Documentation parity: family page '$($family.id)' contains multiple @subpage directives on one line.") # Finish evaluating the enclosed input before the next operation.
         } # Continue only if this validation guard passes.
     } # Finish the per-entry work before advancing the enumeration.
 } # Complete the work for the current scientific family before moving to the next item.
@@ -735,7 +735,7 @@ if ([string]::IsNullOrWhiteSpace($currentVersion) -or # Apply the following work
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: version.json contains an invalid semantic version '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-        $currentVersion)
+        $currentVersion) # Finish evaluating the enclosed input before the next operation.
 } # Continue only if this validation guard passes.
 
 $citationPath = # Resolve the citation path for the file operation that follows.
@@ -756,7 +756,7 @@ $citationVersionMatches = # Set the citation version matches for the operations 
 if (@($citationVersionMatches).Length -ne 1) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: CITATION.cff must contain exactly one version key; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
-        @($citationVersionMatches).Length)
+        @($citationVersionMatches).Length) # Collect the listed values as a single input array.
 } # Continue only if this validation guard passes.
 
 $citationVersion = # Set the citation version for the operations that follow.
@@ -769,8 +769,8 @@ if (-not [string]::Equals( # Apply the following work only when this condition i
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: CITATION.cff version '{0}' does not match version.json '{1}'." -f # Fill the placeholders using the values supplied on the following lines.
-        $citationVersion,
-        $currentVersion)
+        $citationVersion, # Provide this entry in the order expected by the consumer.
+        $currentVersion) # Finish evaluating the enclosed input before the next operation.
 } # Continue only if this validation guard passes.
 
 $changelogVersionMarker = # Set the changelog version marker for the operations that follow.
@@ -789,7 +789,7 @@ if ($changelogText.IndexOf( # Apply the following work only when this condition 
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: CHANGELOG.md does not contain the current version marker '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-        $changelogVersionMarker)
+        $changelogVersionMarker) # Finish evaluating the enclosed input before the next operation.
 } # Continue only if this validation guard passes.
 
 $apiVersionMarker = # Set the api version marker for the operations that follow.
@@ -807,67 +807,67 @@ if ($apiStabilityText.IndexOf( # Apply the following work only when this conditi
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: API-STABILITY.md does not contain the current version marker '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
-        $apiVersionMarker)
+        $apiVersionMarker) # Finish evaluating the enclosed input before the next operation.
 } # Continue only if this validation guard passes.
 
 Write-Host ( # Emit the operation status to the runner log.
     "CURRENT RELEASE VERSION CONTRACT GREEN: version.json, CITATION.cff, CHANGELOG.md and API-STABILITY.md agree on {0}." -f # Fill the placeholders using the values supplied on the following lines.
-    $currentVersion) -ForegroundColor Green
+    $currentVersion) -ForegroundColor Green # Format the status message for console output.
 
-& (Join-Path $Root "docs\Test-TextEncoding.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-SimulatedAnnealingCoolingCatalog.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ThresholdAccepting.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-DueckAcceptanceMethods.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-LateAcceptance.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-DemonBasedAcceptance.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-IteratedGreedy.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedIteratedGreedy.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ScatterSearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedScatterSearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-GeneticAlgorithm.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedGeneticAlgorithm.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-MemeticAlgorithm.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AntSystem.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedAntColony.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ArtificialBeeColony.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-FireflyAlgorithm.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-HarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ImprovedHarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-GlobalBestHarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-SelfAdaptiveGlobalBestHarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-NovelGlobalHarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ParameterSettingFreeHarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedParameterSettingFreeHarmonySearchIteration.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedParameterSettingFreeHarmonySearchObject.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-DifferentialHarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ExploratoryHarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ImprovedHarmonySearchDifferentialMutation.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-NovelSelfAdaptiveHarmonySearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdaptiveHarmonySearchDifferentialEvolution.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-DoxygenMarkupSafety.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ContinuousCrossEntropy.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-LargeNeighborhoodSearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdaptiveLargeNeighborhoodSearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedAdaptiveLargeNeighborhoodSearch.ps1") -Root $Root
-& (Join-Path $Root "tools\Test-ReleaseWorkflowTopology.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ReadmeQuality.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ReadmeHistoricalCompatibility.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-CmaEs.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedCmaEs.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-RestartCmaEs.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-TabuSearchFoundation.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-TabuSearchAdvancedMemory.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-LocalSearchFoundation.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-RestartIteratedLocalSearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-VariableNeighborhoodSearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-GuidedLocalSearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-AdvancedVariableNeighborhoodSearch.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-Grasp.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ReactiveGrasp.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-GraspPathRelinking.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ScientificComponentDocumentationParity.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-ScientificFormulaQuality.ps1") -Root $Root
-& (Join-Path $Root "docs\Test-DoxygenDiagnosticQuality.ps1") -Root $Root
+& (Join-Path $Root "docs\Test-TextEncoding.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-SimulatedAnnealingCoolingCatalog.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ThresholdAccepting.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-DueckAcceptanceMethods.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-LateAcceptance.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-DemonBasedAcceptance.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-IteratedGreedy.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedIteratedGreedy.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ScatterSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedScatterSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-GeneticAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedGeneticAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-MemeticAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AntSystem.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedAntColony.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ArtificialBeeColony.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-FireflyAlgorithm.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-HarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ImprovedHarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-GlobalBestHarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-SelfAdaptiveGlobalBestHarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-NovelGlobalHarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ParameterSettingFreeHarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedParameterSettingFreeHarmonySearchIteration.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedParameterSettingFreeHarmonySearchObject.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-DifferentialHarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ExploratoryHarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ImprovedHarmonySearchDifferentialMutation.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-NovelSelfAdaptiveHarmonySearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdaptiveHarmonySearchDifferentialEvolution.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-DoxygenMarkupSafety.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ContinuousCrossEntropy.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-LargeNeighborhoodSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdaptiveLargeNeighborhoodSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedAdaptiveLargeNeighborhoodSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "tools\Test-ReleaseWorkflowTopology.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ReadmeQuality.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ReadmeHistoricalCompatibility.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-CmaEs.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedCmaEs.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-RestartCmaEs.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-TabuSearchFoundation.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-TabuSearchAdvancedMemory.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-LocalSearchFoundation.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-RestartIteratedLocalSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-VariableNeighborhoodSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-GuidedLocalSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-AdvancedVariableNeighborhoodSearch.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-Grasp.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ReactiveGrasp.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-GraspPathRelinking.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ScientificComponentDocumentationParity.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-ScientificFormulaQuality.ps1") -Root $Root # Supply the root value to the operation.
+& (Join-Path $Root "docs\Test-DoxygenDiagnosticQuality.ps1") -Root $Root # Supply the root value to the operation.
 
 Write-Host "Documentation parity validation passed: $($algorithms.Count) algorithms, $($families.Count) family pages." -ForegroundColor Green # Emit the operation status to the runner log.
 
@@ -903,7 +903,7 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path b
 
     if ($xunit2031Violations.Count -gt 0) { # Check the number of matching entries before using the result.
         throw ( # Fail when the result count does not meet the contract.
-            "Documentation parity: xUnit2031 safety violation(s): {0}. " +
+            "Documentation parity: xUnit2031 safety violation(s): {0}. " + # Append this part to the expression assembled on the following line.
             "Replace Assert.Single(collection.Where(predicate)) with " + # Add this contribution to the accumulated value or output.
             "Assert.Single(collection, predicate)." -f # Add this contribution to the accumulated value or output.
             (($xunit2031Violations | # Pass the selected output into the pipeline ending in ForEach-Object.

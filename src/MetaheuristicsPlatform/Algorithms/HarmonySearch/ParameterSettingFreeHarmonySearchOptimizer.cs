@@ -140,10 +140,10 @@ public sealed class ParameterSettingFreeHarmonySearchOptimizer : // Keep the sta
                 rehearsalImprovisations, // Carry the computed rehearsal improvisations into BuildState.
                 operationTypeMemory, // Carry the computed operation type memory into BuildState.
                 fixedHmcr: // Set the fixed hmcr input explicitly for BuildState.
-                    ParameterSettingFreeHarmonySearchParameters
+                    ParameterSettingFreeHarmonySearchParameters // Use the parameter-setting-free harmony search configuration for this operation.
                         .RehearsalHarmonyMemoryConsiderationRate, // Read or invoke the rehearsal harmony memory consideration rate member on the value produced above.
                 fixedPar: // Set the fixed par input explicitly for BuildState.
-                    ParameterSettingFreeHarmonySearchParameters
+                    ParameterSettingFreeHarmonySearchParameters // Use the parameter-setting-free harmony search configuration for this operation.
                         .RehearsalPitchAdjustmentRate, // Read or invoke the rehearsal pitch adjustment rate member on the value produced above.
                 replacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for BuildState.
                 memoryBestFitness: null, // Set the memory best fitness input explicitly for BuildState.

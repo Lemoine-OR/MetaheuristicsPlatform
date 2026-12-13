@@ -224,7 +224,7 @@ public interface IConstrainedOptimizer<in TParameters> where TParameters : IMeta
 
 internal sealed class ConstrainedCandidate // Keep the state and operations for ConstrainedCandidate together.
 { // Keep the implementation and owned state for ConstrainedCandidate within this type.
-    public ConstrainedCandidate(double[] position, double objective, ConstraintEvaluation constraints) { Position = position; Objective = objective; Constraints = constraints; }
+    public ConstrainedCandidate(double[] position, double objective, ConstraintEvaluation constraints) { Position = position; Objective = objective; Constraints = constraints; } // Store the candidate coordinates, objective, and constraint evaluation together.
     public double[] Position { get; } // Expose the position through this member.
     public double Objective { get; } // Expose the objective through this member.
     public ConstraintEvaluation Constraints { get; } // Expose the constraints through this member.

@@ -33,7 +33,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                 schemaVersion = 1, // Collect the related values in one object for the operation that consumes them.
                 baselineRelease = "1.0.0", // Collect the related values in one object for the operation that consumes them.
                 sourceCommit = "7ac478247fc88052296565f22a2eb2d2809f0b5f", // Collect the related values in one object for the operation that consumes them.
-                signatures
+                signatures // Use the collected signatures to compare against the expected public API.
             }; // Finish preparing the payload for subsequent use.
 
             var json = // Keep the json local to the operation that uses it below.

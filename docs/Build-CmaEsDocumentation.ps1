@@ -47,10 +47,10 @@ $cards = # Accumulate rendered cards before composing the page.
 foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
     $badge = # Set the badge for the operations that follow.
         if ([string]$entry.status -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
-            "implemented"
+            "implemented" # Supply the text value, expanding the interpolated fields as required.
         } # Return to the common path after the condition-dependent work.
         else { # Use the fallback path when none of the preceding conditions holds.
-            "reviewed / deferred"
+            "reviewed / deferred" # Supply the text value, expanding the interpolated fields as required.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     $formulaEncoded = # Set the formula encoded for the operations that follow.
@@ -83,6 +83,26 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
 } # Complete the work for the current catalog entry before moving to the next item.
 
 $page = # Hold the rendered page text for the checks or updates below.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 1. Open the generated HTML document and declare its language.
+# Template line 2. Begin the page metadata and renderer dependencies.
+# Template line 3. Declare the encoding or display metadata used by the browser.
+# Template line 4. Declare the encoding or display metadata used by the browser.
+# Template line 5. Set the title shown for this algorithm documentation page.
+# Template line 6. Load the shared stylesheet used by the documentation site.
+# Template line 7. Begin the inline configuration for the math renderer.
+# Template line 8. Set the delimiter pairs recognized by the math renderer.
+# Template line 9. Finish the inline renderer configuration.
+# Template line 10. Load the math renderer without blocking parsing of the document.
+# Template line 11. Finish the metadata before visible page content.
+# Template line 12. Begin the visible page content after the metadata.
+# Template line 13. Begin the page metadata and renderer dependencies.
+# Template line 14. Provide the branded link back to the documentation home page.
+# Template line 15. Expose links to the main site, catalog sections, API index, and repository.
+# Template line 16. Close the navigation wrapper before the primary content.
+# Template line 17. Begin the primary algorithm documentation.
+# Template line 18. Label the page or section with its visible documentation heading.
+# Template line 19. Give readers the scope and implementation status of the algorithms on this page.
 '<!doctype html>
 <html lang="en">
 <head>
@@ -103,8 +123,14 @@ window.MathJax = { tex: { inlineMath: [["\\(","\\)"]], displayMath: [["\\[","\\]
 <main class="wrap">
 <h1>CMA-ES Components</h1>
 <p>CMA-ES components in v0.47.0: canonical full covariance, weighted Active CMA-ES and sep-CMA-ES are executable; IPOP/BIPOP remain reviewed/deferred.</p>
-<div class="grid">' +
+<div class="grid">' + # Append this part to the expression assembled on the following line.
 ($cards -join [Environment]::NewLine) + # Add this contribution to the accumulated value or output.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 1. Link to the detailed scientific documentation or related catalog data.
+# Template line 2. Finish the algorithm documentation before the footer.
+# Template line 3. Add the shared site attribution after the documentation content.
+# Template line 4. Close the visible page after the generated documentation.
+# Template line 5. Close the literal template without adding characters to its rendered content.
 '</div>
 <div class="section"><h2>Scientific documentation</h2><p><a href="../api/cma_es_components.html"><strong>Open the complete Doxygen page</strong></a></p></div>
 </main>

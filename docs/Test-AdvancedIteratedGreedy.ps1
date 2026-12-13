@@ -88,7 +88,7 @@ foreach($marker in @( # Check each required content marker against the generated
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if($references.Contains("Reviewed advanced Iterated Greedy lineage") -or
+if($references.Contains("Reviewed advanced Iterated Greedy lineage") -or # Allow the next condition as an alternative to the preceding check.
    $references.Contains("Reviewed adaptive Iterated Greedy lineage")) { # Look for the expected text or key in the selected input.
     throw "Advanced Iterated Greedy validation: placeholder bibliographic authors remain." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -100,7 +100,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entries = # Collect the records to inspect or render in the next stage.
     @($catalog.entries) # Compute the value assigned to the entries.
 
-if([int]$catalog.implementedCount -ne 5 -or
+if([int]$catalog.implementedCount -ne 5 -or # Allow the next condition as an alternative to the preceding check.
    [int]$catalog.reviewedDeferredCount -ne 9 -or # Allow this alternative to satisfy the check.
    $entries.Count -ne 14) { # Allow this alternative to satisfy the check.
     throw "Advanced Iterated Greedy validation: expected 5 implemented + 9 reviewed/deferred = 14 entries." # Fail when the result count does not meet the contract.

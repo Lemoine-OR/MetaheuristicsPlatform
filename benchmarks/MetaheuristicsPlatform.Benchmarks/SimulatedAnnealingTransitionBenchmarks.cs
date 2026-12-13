@@ -52,8 +52,8 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
                 double[], // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to double[].
                 SetComponentMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to SetComponentMove.
                 double>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to double.
-                moveOperator,
-                EvaluateSphere,
+                moveOperator, // Supply the fixture's move implementation to exercise the real transition path.
+                EvaluateSphere, // Use the sphere objective when scoring the changed candidate.
                 new MetropolisAcceptancePolicy( // Construct the value consumed as argument 3.
                     temperature: 1e-9), // Supply this fixed value at argument 1 of MetropolisAcceptancePolicy.
                 new SphereSetDeltaEvaluator()); // Construct the value consumed as argument 4.
@@ -63,8 +63,8 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
                 double[], // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to double[].
                 SetComponentMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to SetComponentMove.
                 double>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to double.
-                moveOperator,
-                EvaluateSphere,
+                moveOperator, // Supply the fixture's move implementation to exercise the real transition path.
+                EvaluateSphere, // Use the sphere objective when scoring the changed candidate.
                 new MetropolisAcceptancePolicy( // Construct the value consumed as argument 3.
                     temperature: 1e-9)); // Supply this fixed value at argument 1 of MetropolisAcceptancePolicy.
 
@@ -149,6 +149,7 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
             ref double[] solution, // Allow this operation to update the solution representation in the caller.
             in SetComponentMove move) // Receive the move through the SetComponentMove contract.
         { // Limit intermediate state for Apply to the current operation.
+            // Write the changed coordinate identified by the move.
             solution[move.Index] =
                 move.NewValue; // Store the updated value for later work in this operation.
         } // Return control to the caller after Apply completes.
@@ -158,6 +159,7 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
             in SetComponentMove move, // Receive the move through the SetComponentMove contract.
             in double undo) // Receive the undo through the double contract.
         { // Limit intermediate state for Undo to the current operation.
+            // Write the changed coordinate identified by the move.
             solution[move.Index] =
                 undo; // Store the updated value for later work in this operation.
         } // Return control to the caller after Undo completes.

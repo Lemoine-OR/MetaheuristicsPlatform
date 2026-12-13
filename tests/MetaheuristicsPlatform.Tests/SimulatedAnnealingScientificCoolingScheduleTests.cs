@@ -339,7 +339,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 int>( // Bind SimulatedAnnealingOptimizer's generic slot 3 to int.
                 new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>( // Construct the value consumed as argument 1.
                     static (_, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new IntSolution(4)),
+                        new IntSolution(4)), // Start the fixture from the fixed integer solution with value four.
                 new TowardZeroNeighborhood(), // Construct the value consumed as argument 2.
                 new AddMoveOperator(), // Construct the value consumed as argument 3.
                 new QuadraticDeltaEvaluator()); // Construct the value consumed as argument 4.

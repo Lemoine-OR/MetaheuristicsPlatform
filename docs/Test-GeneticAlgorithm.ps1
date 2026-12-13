@@ -19,8 +19,8 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 function Require-Contains( # Declare the inputs for the Require-Contains helper.
-    [string]$Relative,
-    [string[]]$Markers) {
+    [string]$Relative, # Provide this entry in the order expected by the consumer.
+    [string[]]$Markers) { # Begin the work controlled by the preceding condition or operation.
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
@@ -108,7 +108,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$ga =
+$ga = # Assign the result computed on the next line to the destination above.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object id -eq "genetic-algorithm-generational" # Keep only the entries matching the following predicate.

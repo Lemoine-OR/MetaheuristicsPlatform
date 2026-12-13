@@ -135,14 +135,14 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entry = # Select the catalog entry associated with this documentation target.
     @($catalog.algorithms | # Compute the value assigned to the entry.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq "scatter-search-marti-laguna-glover-2006"
+            [string]$_.id -eq "scatter-search-marti-laguna-glover-2006" # Supply the text value, expanding the interpolated fields as required.
         }) # Finish assembling the assigned value before the subsequent operations use it.
 
 if($entry.Count -ne 1) { # Check the number of matching entries before using the result.
     throw "Scatter Search validation: expected exactly one algorithm-catalog entry." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-if([string]$entry[0].category -ne "evolutionary-methods" -or
+if([string]$entry[0].category -ne "evolutionary-methods" -or # Allow the next condition as an alternative to the preceding check.
    [string]$entry[0].factoryMode -ne "registration" -or # Allow this alternative to satisfy the check.
    -not [bool]$entry[0].requiresComposition) { # Allow this alternative to satisfy the check.
     throw "Scatter Search validation: catalog classification/factory mode is incorrect." # Report an implementation registration mode that differs from the expected contract.

@@ -12,8 +12,8 @@ function Html([string]$Value) { # Encode data before inserting it into HTML.
 } # Keep the HTML encoding local to this helper.
 
 function Write-Utf8( # Declare the inputs for the Write-Utf8 helper.
-    [string]$Path,
-    [string]$Content) {
+    [string]$Path, # Provide this entry in the order expected by the consumer.
+    [string]$Content) { # Begin the work controlled by the preceding condition or operation.
 
     $directory = Split-Path -Parent $Path # Resolve the directory for the file operation that follows.
 
@@ -66,10 +66,10 @@ $cards = # Accumulate rendered cards before composing the page.
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     $status = # Set the status for the operations that follow.
         switch ([string]$entry.publishedStatus) { # Compute the value assigned to the status.
-            "published-exact" { "published exact" }
-            "generic-inspired" { "generic / literature-inspired" }
-            "extension-point" { "extension point" }
-            default { [string]$entry.publishedStatus }
+            "published-exact" { "published exact" } # Complete this case before rejoining the enclosing operation.
+            "generic-inspired" { "generic / literature-inspired" } # Complete this case before rejoining the enclosing operation.
+            "extension-point" { "extension point" } # Complete this case before rejoining the enclosing operation.
+            default { [string]$entry.publishedStatus } # Complete this case before rejoining the enclosing operation.
         } # Complete the work in this scope before continuing the enclosing operation.
 
     $defaultBadge = # Set the default badge for the operations that follow.
@@ -80,7 +80,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             "<span class='badge'>default catalog</span>" # Supply this markup fragment to the generated document.
         } # Return to the common path after the condition-dependent work.
         else { # Use the fallback path when none of the preceding conditions holds.
-            ""
+            "" # Supply the text value, expanding the interpolated fields as required.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     $dynamicBadge = # Set the dynamic badge for the operations that follow.
@@ -91,7 +91,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             "<span class='badge'>random-static</span>" # Supply this markup fragment to the generated document.
         } # Return to the common path after the condition-dependent work.
         else { # Use the fallback path when none of the preceding conditions holds.
-            ""
+            "" # Supply the text value, expanding the interpolated fields as required.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     $referenceLines = # Set the reference lines for the operations that follow.
@@ -114,16 +114,29 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 
     $references = # Set the references for the operations that follow.
         if ($referenceLines.Count -eq 0) { # Choose this path based on the number of matches.
-            "User-defined extension; no publication identity is claimed."
+            "User-defined extension; no publication identity is claimed." # Supply the text value, expanding the interpolated fields as required.
         } # Complete the actions selected by the number of matches.
         else { # Use the fallback path when none of the preceding conditions holds.
-            $referenceLines -join "<br>"
+            $referenceLines -join "<br>" # Supply the text value, expanding the interpolated fields as required.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     # The following notes describe lines inside the literal template.
     # Markup line 1. Wrap the content associated with one catalog entry.
     # Markup line 2. Label the following section in the document outline.
     # Markup line 13. Display the stable catalog key alongside its description.
+    # The following notes describe lines inside the literal template.
+    # Template line 3. Wrap the generated content in the layout container used by this section.
+    # Template line 8. Close the current content group before emitting the next section or entry.
+    # Template line 9. Provide the explanatory or navigation text associated with the surrounding section.
+    # Template line 10. Provide the explanatory or navigation text associated with the surrounding section.
+    # Template line 11. Provide the explanatory or navigation text associated with the surrounding section.
+    # Template line 12. Wrap the generated content in the layout container used by this section.
+    # Template line 14. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 4. Render the class field alongside the associated catalog entry.
+    # Template line 5. Render the dynamics field alongside the associated catalog entry.
+    # Template line 6. Render the required state field alongside the associated catalog entry.
+    # Template line 7. Render the parameters field alongside the associated catalog entry.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.name)) <span class="badge">$(Html $status)</span>$defaultBadge$dynamicBadge</h3>
@@ -139,7 +152,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 <div class="meta"><strong>Scientific provenance.</strong><br>$references</div>
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
-"@)
+"@) # Finish evaluating the enclosed input before the next operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 # The following notes describe lines inside the literal template.
@@ -174,6 +187,19 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 # Markup line 43. Finish the main documentation sections.
 # Markup line 44. Add the shared site attribution after the documentation content.
 # Markup line 45. Close the visible page after its content has been emitted.
+# The following notes describe lines inside the literal template.
+# Template line 6. Set the document title presented by the browser.
+# Template line 22. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 26. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 27. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 28. Close the current content group before emitting the next section or entry.
+# Template line 32. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 33. Close the current content group before emitting the next section or entry.
+# Template line 37. Close the current content group before emitting the next section or entry.
+# Template line 41. Provide the explanatory or navigation text associated with the surrounding section.
+# Template line 42. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 46. Close the literal template without adding characters to its rendered content.
 $page = @"
 <!doctype html>
 <html lang="en">
@@ -243,6 +269,11 @@ $homeContent = # Hold the home page text while updating its navigation.
 # Markup line 1. Wrap the content associated with one catalog entry.
 # Markup line 2. Label the following section in the document outline.
 # Markup line 4. Display the stable catalog key alongside its description.
+# The following notes describe lines inside the literal template.
+# Template line 3. Wrap the generated content in the layout container used by this section.
+# Template line 5. Close the current content group before emitting the next section or entry.
+# Template line 0. Start the literal template consumed by the page or report generator.
+# Template line 6. Close the literal template without adding characters to its rendered content.
 $homeCard = @"
 <div class="card">
 <h3><a href="components/pso-communication-topologies.html">PSO Communication Topology Catalog</a></h3>
@@ -284,6 +315,11 @@ else { # Use the fallback path when none of the preceding conditions holds.
     # The following notes describe lines inside the literal template.
     # Markup line 1. Label the following section in the document outline.
     # Markup line 2. Lay out the generated cards in the site grid.
+    # The following notes describe lines inside the literal template.
+    # Template line 4. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 3. Insert the prepared content fragment into the generated page.
+    # Template line 5. Close the literal template without adding characters to its rendered content.
     $newSection = @"
 <h2 id="components">Scientific components</h2>
 <div class="grid">
@@ -317,6 +353,12 @@ if (-not $psoContent.Contains( # Check the presence of the expected marker in th
     # The following notes describe lines inside the literal template.
     # Markup line 1. Begin a visually grouped documentation section.
     # Markup line 2. Label the following section in the document outline.
+    # The following notes describe lines inside the literal template.
+    # Template line 3. Provide the explanatory or navigation text associated with the surrounding section.
+    # Template line 4. Provide the explanatory or navigation text associated with the surrounding section.
+    # Template line 5. Close the current content group before emitting the next section or entry.
+    # Template line 0. Start the literal template consumed by the page or report generator.
+    # Template line 6. Close the literal template without adding characters to its rendered content.
     $psoSection = @"
 <div class="section">
 <h2>Implemented communication topologies</h2>
@@ -339,4 +381,4 @@ if (-not $psoContent.Contains( # Check the presence of the expected marker in th
 
 Write-Host ( # Emit the operation status to the runner log.
     "PSO topology documentation generated: {0} implemented topology classes." -f # Fill the placeholders using the values supplied on the following lines.
-    $entries.Count) -ForegroundColor Green
+    $entries.Count) -ForegroundColor Green # Format the status message for console output.

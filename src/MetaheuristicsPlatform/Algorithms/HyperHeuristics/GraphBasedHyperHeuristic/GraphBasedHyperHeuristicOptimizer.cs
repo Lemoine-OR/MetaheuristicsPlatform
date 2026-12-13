@@ -90,7 +90,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                 bool aspiration=HyperHeuristicToolkit.Better(candidate.Objective,best.Objective,domain.Sense); // Keep the aspiration local to the operation that uses it below.
                 if(tabu && !aspiration) continue; // Require all the stated predicates before taking this branch.
                 if(chosen is null || HyperHeuristicToolkit.Better(candidate.Objective,chosen.Objective,domain.Sense)) // Take this branch when any of the stated alternatives holds.
-                { chosen=candidate; chosenMove=move; }
+                { chosen=candidate; chosenMove=move; } // Keep the selected candidate and the move that produced it together.
             } // Finish the current indexed update before advancing trial.
 
             if(chosen is null || chosenMove is null) continue; // Take this branch when any of the stated alternatives holds.

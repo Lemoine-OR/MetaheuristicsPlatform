@@ -4,8 +4,8 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8File([string]$Relative) { # Keep the work and temporary values for Read-Utf8File local to this helper.
-    $p=Join-Path $Root $Relative
-    if(-not(Test-Path -LiteralPath $p -PathType Leaf)){throw "IHSDE validation: missing '$Relative'."}
+    $p=Join-Path $Root $Relative # Supply the relative value to the operation.
+    if(-not(Test-Path -LiteralPath $p -PathType Leaf)){throw "IHSDE validation: missing '$Relative'."} # Report the failure of this validation case and stop that path.
     return [System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8) # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Read-Utf8File completes.
 $optimizer=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\ImprovedHarmonySearchDifferentialMutationOptimizer.cs" # Set the optimizer for the operations that follow.

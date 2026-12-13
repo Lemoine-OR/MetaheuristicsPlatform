@@ -35,7 +35,7 @@ $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq "cuckoo-search-yang-deb-2009"
+            [string]$_.id -eq "cuckoo-search-yang-deb-2009" # Supply the text value, expanding the interpolated fields as required.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 

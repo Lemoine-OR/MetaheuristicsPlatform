@@ -105,7 +105,7 @@ foreach ($identity in $ids) { # Handle each entry in the supplied collection bef
     if (@( # Choose this case from the comparison with the expected value.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq $identity
+            [string]$_.id -eq $identity # Declare the identity input and its type.
         } # Finish matching the requested catalog identity.
     ).Count -ne 1) { # Finish the condition before entering the selected case.
         throw "PSF-HS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
@@ -116,10 +116,10 @@ $psf = # Set the psf for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq
+            [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
                 "parameter-setting-free-harmony-search-geem-sim-2010" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
-    )[0]
+    )[0] # Complete the type, attribute, or index expression used here.
 
 if ([string]$psf.doi -ne "10.1016/j.amc.2010.09.049") { # Check the stated validation precondition.
     throw "PSF-HS validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.

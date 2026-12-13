@@ -149,7 +149,7 @@ public sealed class ClonedTrajectoryStepExecutor< // Keep the state and operatio
                     CandidateObjective: // Set the candidate objective input explicitly for TrajectoryStepResult.
                         deltaCandidateObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
-                        accepted
+                        accepted // Use the acceptance decision reached by this evaluation path.
                             ? deltaCandidateObjective // Use this value when the preceding condition holds.
                             : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
@@ -200,7 +200,7 @@ public sealed class ClonedTrajectoryStepExecutor< // Keep the state and operatio
                 CandidateObjective: // Pass the proposed candidate objective to TrajectoryStepResult.
                     candidateObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                 ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
-                    fullAccepted
+                    fullAccepted // Use the acceptance decision after the complete objective evaluation.
                         ? candidateObjective // Use this value when the preceding condition holds.
                         : currentObjective, // Use this alternative when the preceding condition fails.
                 Quality: // Set the quality input explicitly for TrajectoryStepResult.

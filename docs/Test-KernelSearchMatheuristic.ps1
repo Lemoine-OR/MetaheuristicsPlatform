@@ -43,7 +43,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw ( # Report the missing marker so the affected input can be identified.
             "Matheuristic page marker missing for kernel-search-angelelli-mansini-speranza-2010: {0}" -f # Fill the placeholders using the values supplied on the following lines.
-            $marker)
+            $marker) # Finish evaluating the enclosed input before the next operation.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 

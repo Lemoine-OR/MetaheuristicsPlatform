@@ -6,7 +6,7 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$gh = Get-Command gh -ErrorAction SilentlyContinue
+$gh = Get-Command gh -ErrorAction SilentlyContinue # Complete this operation using the specified value or member.
 if ($null -eq $gh) { # Check the stated validation precondition.
     throw "GitHub CLI (gh) is required for repository metadata configuration." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.

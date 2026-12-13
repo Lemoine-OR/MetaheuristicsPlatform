@@ -239,6 +239,7 @@ internal static class HyperHeuristicToolkit // Keep the state and operations for
         double right, // Receive the right through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of Better.
+        // Compare the candidates according to the configured objective direction.
         return Key(left, sense) <
                Key(right, sense); // Use this value on the right side of the range comparison.
     } // End Better after resolving its result or failure path.

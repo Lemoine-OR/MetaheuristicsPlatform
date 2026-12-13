@@ -40,7 +40,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw ( # Report the missing marker so the affected input can be identified.
             "Scientific page marker missing for species-conserving-ga-li-balazs-parks-clarkson-2002: {0}" -f # Fill the placeholders using the values supplied on the following lines.
-            $marker)
+            $marker) # Finish evaluating the enclosed input before the next operation.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
@@ -54,7 +54,7 @@ $entries = # Collect the records to inspect or render in the next stage.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
-            [string]$_.id -eq "species-conserving-ga-li-balazs-parks-clarkson-2002"
+            [string]$_.id -eq "species-conserving-ga-li-balazs-parks-clarkson-2002" # Supply the text value, expanding the interpolated fields as required.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 

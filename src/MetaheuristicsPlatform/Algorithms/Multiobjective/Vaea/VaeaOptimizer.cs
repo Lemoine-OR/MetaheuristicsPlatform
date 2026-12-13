@@ -193,7 +193,7 @@ public sealed class VaeaOptimizer : // Keep the state and operations for VaeaOpt
 
         for (int objective = 0; // Process the indexed range using objective to select the current entry.
              objective < objectives && // Keep this pass within the range ending at chosen.Count < needed.
-             chosen.Count < needed;
+             chosen.Count < needed; // Continue filling survivor slots until the required count is reached.
              objective++) // Advance the objective value after accounting for the current item.
         { // Process the current item selected by the objective index.
             int index = objective; // Keep the index local to the operation that uses it below.

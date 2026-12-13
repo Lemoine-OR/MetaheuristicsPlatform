@@ -21,6 +21,7 @@ public sealed class ThresholdAcceptancePolicy : // Keep the state and operations
     public ThresholdAcceptancePolicy( // Creates the policy with the supplied configuration.
         double threshold) // Acceptance threshold used when the policy starts.
     { // Establish the initial state of ThresholdAcceptancePolicy.
+        // Set the deterioration limit used for the next acceptance check.
         SetThreshold(
             threshold); // Pass the decision threshold to SetThreshold.
     } // Complete ThresholdAcceptancePolicy construction after its initialization steps.

@@ -50,10 +50,10 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 int, // Bind CachedEvaluationPipeline's generic slot 1 to int.
                 MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                 int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
-                inner,
+                inner, // Pass the underlying evaluator whose calls the fixture measures.
                 new DelegateEvaluationCacheKeySelector<int, int>( // Construct the value consumed as argument 2.
                     static candidate => candidate), // Provide the callback that supplies this argument's behavior when invoked.
-                cache,
+                cache, // Pass the cache whose reuse the test is checking.
                 new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                     static solution => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution( // Construct the MutableSolution value consumed at this point.
@@ -131,7 +131,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 int, // Bind CachedEvaluationPipeline's generic slot 1 to int.
                 MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                 int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
-                inner,
+                inner, // Pass the underlying evaluator whose calls the fixture measures.
                 new DelegateEvaluationCacheKeySelector<int, int>( // Construct the value consumed as argument 2.
                     static candidate => candidate), // Provide the callback that supplies this argument's behavior when invoked.
                 new ConcurrentEvaluationCache< // Construct the value consumed as argument 3.
@@ -184,7 +184,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 int, // Bind CachedEvaluationPipeline's generic slot 1 to int.
                 MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                 int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
-                inner,
+                inner, // Pass the underlying evaluator whose calls the fixture measures.
                 new DelegateEvaluationCacheKeySelector<int, int>( // Construct the value consumed as argument 2.
                     static candidate => candidate), // Provide the callback that supplies this argument's behavior when invoked.
                 new ConcurrentEvaluationCache< // Construct the value consumed as argument 3.
@@ -194,7 +194,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                     static solution => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution( // Construct the MutableSolution value consumed at this point.
                             solution.Value)), // Read the value value for MutableSolution.
-                metricsSink:
+                metricsSink: // Attach the collector used to verify evaluation and cache metrics.
                     metrics); // Finish establishing the local cached before using it below.
 
         int candidate = 42; // Keep the candidate local to the operation that uses it below.
@@ -251,7 +251,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                     int, // Bind CachedEvaluationPipeline's generic slot 1 to int.
                     MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                     int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
-                    inner,
+                    inner, // Pass the underlying evaluator whose calls the fixture measures.
                     new DelegateEvaluationCacheKeySelector<int, int>( // Construct the value consumed as argument 2.
                         static candidate => candidate), // Provide the callback that supplies this argument's behavior when invoked.
                     new ConcurrentEvaluationCache< // Construct the value consumed as argument 3.
