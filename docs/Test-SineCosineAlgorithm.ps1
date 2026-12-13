@@ -1,37 +1,37 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
-)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
+) # Finish declaring the input parameters before running the script.
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$catalogPath = Join-Path $Root "docs\algorithm-catalog.json"
-$pagePath = Join-Path $Root "docs\pages\algorithms\sine-cosine-algorithm-mirjalili-2016.md"
-$sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SineCosine\SineCosineAlgorithmOptimizer.cs"
+$catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
+$pagePath = Join-Path $Root "docs\pages\algorithms\sine-cosine-algorithm-mirjalili-2016.md" # Resolve the input path used for the subsequent read or validation.
+$sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SineCosine\SineCosineAlgorithmOptimizer.cs" # Resolve the input path used for the subsequent read or validation.
 
-foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) {
-    if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
-        throw "Scientific contract missing required file '$requiredPath'."
-    }
-}
+foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check that the catalog, rendered page and implementation source are all available.
+    if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
+        throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
+    } # Continue only after the required path has been found.
+} # Finish the per-entry work before advancing the enumeration.
 
-$catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
-$entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "sine-cosine-algorithm-mirjalili-2016" })
+$catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json # Set the catalog for the operations that follow.
+$entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "sine-cosine-algorithm-mirjalili-2016" }) # Set the entry for the operations that follow.
 
-if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for sine-cosine-algorithm-mirjalili-2016." }
-if ([string]$entry[0].doi -ne "10.1016/j.knosys.2015.12.022") { throw "Scientific contract DOI mismatch for sine-cosine-algorithm-mirjalili-2016." }
-if ([string]$entry[0].class -ne "SineCosineAlgorithmOptimizer") { throw "Scientific contract runtime class mismatch for sine-cosine-algorithm-mirjalili-2016." }
-if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for sine-cosine-algorithm-mirjalili-2016." }
+if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for sine-cosine-algorithm-mirjalili-2016." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].doi -ne "10.1016/j.knosys.2015.12.022") { throw "Scientific contract DOI mismatch for sine-cosine-algorithm-mirjalili-2016." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].class -ne "SineCosineAlgorithmOptimizer") { throw "Scientific contract runtime class mismatch for sine-cosine-algorithm-mirjalili-2016." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for sine-cosine-algorithm-mirjalili-2016." } # Choose this case from the comparison with the expected value.
 
-$page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8)
-if (-not $page.Contains("10.1016/j.knosys.2015.12.022") -or -not $page.Contains("sine-cosine-algorithm-mirjalili-2016") -or -not $page.Contains("### Update equations / iterations")) {
-    throw "Scientific contract page lacks structured identity/equation sections."
-}
+$page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8) # Retain the page for rendering or validation.
+if (-not $page.Contains("10.1016/j.knosys.2015.12.022") -or -not $page.Contains("sine-cosine-algorithm-mirjalili-2016") -or -not $page.Contains("### Update equations / iterations")) { # Check that this source or generated artifact contains the required marker.
+    throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
-$source = [System.IO.File]::ReadAllText($sourcePath, [System.Text.Encoding]::UTF8)
-if (-not $source.Contains("MetaheuristicAlgorithmIds.SineCosineAlgorithm") -or -not $source.Contains("SineCosineAlgorithmReferences")) {
-    throw "Scientific contract source is not bound to the canonical ID/reference object."
-}
+$source = [System.IO.File]::ReadAllText($sourcePath, [System.Text.Encoding]::UTF8) # Set the source for the operations that follow.
+if (-not $source.Contains("MetaheuristicAlgorithmIds.SineCosineAlgorithm") -or -not $source.Contains("SineCosineAlgorithmReferences")) { # Check that this source or generated artifact contains the required marker.
+    throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
-Write-Host "Scientific structured contract GREEN: sine-cosine-algorithm-mirjalili-2016" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: sine-cosine-algorithm-mirjalili-2016" -ForegroundColor Green # Emit the operation status to the runner log.

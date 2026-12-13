@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Core;
+namespace MetaheuristicsPlatform.Core; // Keep the following types in the MetaheuristicsPlatform.Core namespace.
 
 /// <summary>
 /// Immutable common state exposed to stopping criteria and callbacks.
@@ -13,14 +13,14 @@ namespace MetaheuristicsPlatform.Core;
 /// <param name="ImprovementCount">Number of strict best-so-far improvements.</param>
 /// <param name="AlgorithmState">Optional algorithm-specific read-only state.</param>
 /// <param name="LastImprovementElapsed">Elapsed time at the last strict improvement.</param>
-public readonly record struct OptimizationState(
-    long Iteration,
-    long Evaluations,
-    TimeSpan Elapsed,
-    bool HasBestSolution,
-    double BestFitness,
-    long LastImprovementIteration,
-    long LastImprovementEvaluation,
-    long ImprovementCount,
-    object? AlgorithmState = null,
-    TimeSpan LastImprovementElapsed = default);
+public readonly record struct OptimizationState( // Keep the supplied values together in the OptimizationState record.
+    long Iteration, // Number of completed iterations.
+    long Evaluations, // Number of objective evaluations.
+    TimeSpan Elapsed, // Elapsed wall-clock time.
+    bool HasBestSolution, // Whether a best-so-far solution exists.
+    double BestFitness, // Best-so-far fitness when available.
+    long LastImprovementIteration, // Iteration index of the last improvement.
+    long LastImprovementEvaluation, // Evaluation index of the last improvement.
+    long ImprovementCount, // Number of strict best-so-far improvements.
+    object? AlgorithmState = null, // Optional algorithm-specific read-only state.
+    TimeSpan LastImprovementElapsed = default); // Elapsed time at the last strict improvement.

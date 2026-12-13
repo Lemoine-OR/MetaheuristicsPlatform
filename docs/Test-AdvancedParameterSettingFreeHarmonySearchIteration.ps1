@@ -1,130 +1,130 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
-)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
+) # Finish declaring the input parameters before running the script.
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
-    $path = Join-Path $Root $Relative
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
-        throw "Iteration APSF-HS validation: missing '$Relative'."
-    }
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
+        throw "Iteration APSF-HS validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
-    return [System.IO.File]::ReadAllText(
-        $path,
-        [System.Text.Encoding]::UTF8)
-}
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
+        $path, # Supply the already resolved file path to the read operation.
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
+} # Return to the caller after decoding the requested file.
 
-$version = (Read-Utf8 "version.json") | ConvertFrom-Json
-if ([version][string]$version.version -lt [version]"0.61.0") {
-    throw "Iteration APSF-HS validation requires repository version 0.61.0 or later."
-}
+$version = (Read-Utf8 "version.json") | ConvertFrom-Json # Set the version for the operations that follow.
+if ([version][string]$version.version -lt [version]"0.61.0") { # Check the repository version against the guard used by this validator.
+    throw "Iteration APSF-HS validation requires repository version 0.61.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchIterationOptimizer.cs"
-$parameters =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchIterationParameters.cs"
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedParameterSettingFreeHarmonySearchIterationTests.cs"
-$page =
-    Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020.md"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchIterationOptimizer.cs" # Compute the value assigned to the optimizer.
+$parameters = # Set the parameters for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchIterationParameters.cs" # Compute the value assigned to the parameters.
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedParameterSettingFreeHarmonySearchIterationTests.cs" # Compute the value assigned to the tests.
+$page = # Hold the rendered page text for the checks or updates below.
+    Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020.md" # Compute the value assigned to the page.
 
-foreach ($marker in @(
-    "10.0 * improvisation /",
-    "5.0 / Math.Log(dimension)",
-    "0.5 +",
-    "GetPitchAdjustmentRate(",
-    "(4.0 / dimension) -",
-    "dimension == 1",
-    "return 0.5",
-    "searchSpace.Clamp(",
-    "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations"
-)) {
-    if (-not $optimizer.Contains($marker) -and
-        -not $parameters.Contains($marker)) {
-        throw "Iteration APSF-HS validation: implementation marker '$marker' is missing."
-    }
-}
+foreach ($marker in @( # Check the required documentation markers one at a time.
+    "10.0 * improvisation /", # Keep this text entry in the order expected by its consumer.
+    "5.0 / Math.Log(dimension)", # Keep this text entry in the order expected by its consumer.
+    "0.5 +", # Keep this text entry in the order expected by its consumer.
+    "GetPitchAdjustmentRate(", # Keep this text entry in the order expected by its consumer.
+    "(4.0 / dimension) -", # Keep this text entry in the order expected by its consumer.
+    "dimension == 1", # Keep this text entry in the order expected by its consumer.
+    "return 0.5", # Keep this text entry in the order expected by its consumer.
+    "searchSpace.Clamp(", # Keep this text entry in the order expected by its consumer.
+    "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations" # Keep this text entry in the order expected by its consumer.
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $optimizer.Contains($marker) -and # Check the presence of the expected marker in the selected input.
+        -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
+        throw "Iteration APSF-HS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
+} # Finish checking this marker before advancing the required list.
 
-foreach ($forbidden in @(
-    "ParameterSettingFreeHarmonySearchOperationType",
-    "operationTypeMemory",
-    "TargetObjective",
-    "LossStart",
-    "LossObjective"
-)) {
-    if ($optimizer.Contains($forbidden) -or
-        $parameters.Contains($forbidden)) {
-        throw "Iteration APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected."
-    }
-}
+foreach ($forbidden in @( # Gather the selected values as an array, even when there are zero or one results.
+    "ParameterSettingFreeHarmonySearchOperationType", # Keep this text entry in the order expected by its consumer.
+    "operationTypeMemory", # Keep this text entry in the order expected by its consumer.
+    "TargetObjective", # Keep this text entry in the order expected by its consumer.
+    "LossStart", # Keep this text entry in the order expected by its consumer.
+    "LossObjective" # Keep this text entry in the order expected by its consumer.
+)) { # Finish collecting the input list before processing its entries.
+    if ($optimizer.Contains($forbidden) -or # Check the presence of the expected marker in the selected input.
+        $parameters.Contains($forbidden)) { # Look for the expected text or key in the selected input.
+        throw "Iteration APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
+} # Finish the per-entry work before advancing the enumeration.
 
-foreach ($testMarker in @(
-    "PublishedHmcrEquationIsMatched",
-    "PublishedParEquationIsMatched",
-    "HmcrIncreasesWithIteration",
-    "OneDimensionUsesDocumentedRightHandLimit",
-    "PublicParametersDoNotExposeHmcrParOrOperationTypeMemory",
-    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization",
-    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization",
-    "MaximizationIsSupported",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesSevenDistinctHarmonySearchIdentities"
-)) {
-    if (-not $tests.Contains($testMarker)) {
-        throw "Iteration APSF-HS validation: focused test '$testMarker' is missing."
-    }
-}
+foreach ($testMarker in @( # Gather the selected values as an array, even when there are zero or one results.
+    "PublishedHmcrEquationIsMatched", # Keep this text entry in the order expected by its consumer.
+    "PublishedParEquationIsMatched", # Keep this text entry in the order expected by its consumer.
+    "HmcrIncreasesWithIteration", # Keep this text entry in the order expected by its consumer.
+    "OneDimensionUsesDocumentedRightHandLimit", # Keep this text entry in the order expected by its consumer.
+    "PublicParametersDoNotExposeHmcrParOrOperationTypeMemory", # Keep this text entry in the order expected by its consumer.
+    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "MaximizationIsSupported", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesSevenDistinctHarmonySearchIdentities" # Keep this text entry in the order expected by its consumer.
+)) { # Finish collecting the input list before processing its entries.
+    if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
+        throw "Iteration APSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
+} # Finish the per-entry work before advancing the enumeration.
 
-$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json
-$ids = @(
-    "harmony-search-geem-kim-loganathan-2001",
-    "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
-    "global-best-harmony-search-omran-mahdavi-2008",
-    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
-    "novel-global-harmony-search-zou-gao-wu-li-2010",
-    "parameter-setting-free-harmony-search-geem-sim-2010",
-    "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020"
-)
+$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
+$ids = @( # Set the ids for the operations that follow.
+    "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
+    "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
+    "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
+    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010", # Keep this text entry in the order expected by its consumer.
+    "novel-global-harmony-search-zou-gao-wu-li-2010", # Keep this text entry in the order expected by its consumer.
+    "parameter-setting-free-harmony-search-geem-sim-2010", # Keep this text entry in the order expected by its consumer.
+    "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020" # Keep this text entry in the order expected by its consumer.
+) # Finish collecting the inputs for the next operation.
 
-foreach ($identity in $ids) {
-    if (@($catalog.algorithms | Where-Object { [string]$_.id -eq $identity }).Count -ne 1) {
-        throw "Iteration APSF-HS validation: identity '$identity' must occur exactly once."
-    }
-}
+foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
+    if (@($catalog.algorithms | Where-Object { [string]$_.id -eq $identity }).Count -ne 1) { # Check the number of matching entries before using the result.
+        throw "Iteration APSF-HS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
+    } # Continue only with the expected number of matches.
+} # Finish the per-entry work before advancing the enumeration.
 
-$entry =
-    @($catalog.algorithms | Where-Object {
-        [string]$_.id -eq
-            "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020"
-    })[0]
+$entry = # Select the catalog entry associated with this documentation target.
+    @($catalog.algorithms | Where-Object { # Compute the value assigned to the entry.
+        [string]$_.id -eq # Compare the selected value with the required value using case-insensitive equality.
+            "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020" # Use this comparison value for the selection.
+    })[0] # Complete the type, attribute, or index expression used here.
 
-if ([string]$entry.doi -ne "10.3390/app10072586") {
-    throw "Iteration APSF-HS validation: DOI mismatch."
-}
+if ([string]$entry.doi -ne "10.3390/app10072586") { # Check the stated validation precondition.
+    throw "Iteration APSF-HS validation: DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if ($page.Contains('\\f') -or
-    $page.Contains('\\begin') -or
-    $page.Contains('\\end')) {
-    throw "Iteration APSF-HS validation: doubled Doxygen/TeX escaping detected."
-}
+if ($page.Contains('\\f') -or # Check the presence of the expected marker in the selected input.
+    $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
+    $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
+    throw "Iteration APSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
+} # Continue only after the expected content has been found.
 
-foreach ($marker in @(
-    "iteration PSF scheme",
-    "10.3390/app10072586",
-    "HMCR(t)",
-    "PAR(t)",
-    "right-hand dimensional limit",
-    "object-dependent adaptive bandwidth method is possible only",
-    "no Operation Type Matrix"
-)) {
-    if (-not $page.Contains($marker)) {
-        throw "Iteration APSF-HS validation: page marker '$marker' is missing."
-    }
-}
+foreach ($marker in @( # Check the required documentation markers one at a time.
+    "iteration PSF scheme", # Keep this text entry in the order expected by its consumer.
+    "10.3390/app10072586", # Provide the recorded publication DOI for the current documentation entry.
+    "HMCR(t)", # Keep this text entry in the order expected by its consumer.
+    "PAR(t)", # Keep this text entry in the order expected by its consumer.
+    "right-hand dimensional limit", # Keep this text entry in the order expected by its consumer.
+    "object-dependent adaptive bandwidth method is possible only", # Keep this text entry in the order expected by its consumer.
+    "no Operation Type Matrix" # Keep this text entry in the order expected by its consumer.
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
+        throw "Iteration APSF-HS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
+} # Finish checking this marker before advancing the required list.
 
-Write-Host `
-    "Iteration APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (5),(6),(8) executable; object scheme excluded." `
-    -ForegroundColor Green
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Iteration APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (5),(6),(8) executable; object scheme excluded." <# Supply this input to Write-Host before the downstream operation. #> `
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

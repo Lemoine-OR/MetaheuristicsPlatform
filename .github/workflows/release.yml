@@ -1,81 +1,91 @@
-name: Create Release
+name: Create Release # Keep the release workflow identity stable.
 
-run-name: Release MetaheuristicsPlatform from ${{ github.event.workflow_run.head_sha || github.sha }}
+run-name: Release MetaheuristicsPlatform from ${{ github.event.workflow_run.head_sha || github.sha }} # Label the release run with the selected source commit.
 
-on:
-  workflow_dispatch:
-  workflow_run:
-    workflows:
+on: # Declare the manual and downstream release triggers.
+  workflow_dispatch: # Allow a maintainer to request the release gate for a selected commit.
+  workflow_run: # Evaluate release eligibility after the documentation workflow completes.
+    workflows: # Match the upstream documentation workflow by registered name.
+      # Require documentation as the upstream release stage.
       - Build Documentation
-    types:
-      - completed
-    branches:
-      - main
+    types: # Filter the upstream lifecycle events.
+      - completed # Wait for the final conclusion of the documentation run.
+    branches: # Filter upstream runs by their source branch.
+      - main # Allow the automated release chain only for the integration branch.
 
-permissions:
-  contents: write
-  actions: read
+permissions: # Grant access to observe prerequisite runs and publish the release.
+  contents: write # Permit tag and release publication.
+  actions: read # Permit lookup of the validated workflow runs and their artifacts.
 
-concurrency:
-  group: metaheuristicsplatform-release-${{ github.event.workflow_run.head_sha || github.sha }}
-  cancel-in-progress: false
+concurrency: # Serialize releases for the same selected commit.
+  group: metaheuristicsplatform-release-${{ github.event.workflow_run.head_sha || github.sha }} # Use the source commit to make duplicate publication attempts share a queue.
+  cancel-in-progress: false # Let an in-progress publication finish before the next attempt.
 
-jobs:
-  gate:
-    name: Verify exact-SHA release prerequisites
-    runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.gate.outputs.ready }}
-      target_sha: ${{ steps.gate.outputs.target_sha }}
-      build_run_id: ${{ steps.gate.outputs.build_run_id }}
-      docs_run_id: ${{ steps.gate.outputs.docs_run_id }}
+jobs: # Separate release eligibility from artifact download and publication.
+  gate: # Compute and validate the exact commit and prerequisite run identifiers.
+    name: Verify exact-SHA release prerequisites # Expose the purpose of the gating job in the run list.
+    runs-on: ubuntu-latest # Run the eligibility check in the hosted Linux environment.
+    outputs: # Make the gate decision and selected inputs available to the release job.
+      ready: ${{ steps.gate.outputs.ready }} # Expose whether publication is permitted.
+      target_sha: ${{ steps.gate.outputs.target_sha }} # Expose the exact source SHA to check out.
+      build_run_id: ${{ steps.gate.outputs.build_run_id }} # Expose the validated binary-producing run identifier.
+      docs_run_id: ${{ steps.gate.outputs.docs_run_id }} # Expose the validated documentation-producing run identifier.
 
-    steps:
-      - id: gate
-        name: Require main HEAD and both prerequisite workflows
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
-          WORKFLOW_SHA: ${{ github.event.workflow_run.head_sha }}
-          WORKFLOW_BRANCH: ${{ github.event.workflow_run.head_branch }}
-          WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
-          DISPATCH_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
+    steps: # Run the eligibility check as one step with shared outputs.
+      - id: gate # Identify the step that exports the gate's outputs.
+        name: Require main HEAD and both prerequisite workflows # Show the publication prerequisites in the runner UI.
+        shell: bash # Use Bash for the GitHub CLI and JSON checks.
+        env: # Pass trigger metadata explicitly to the gate script.
+          GH_TOKEN: ${{ github.token }} # Authenticate GitHub CLI lookups with the workflow token.
+          EVENT_NAME: ${{ github.event_name }} # Distinguish downstream triggers from manual requests.
+          WORKFLOW_SHA: ${{ github.event.workflow_run.head_sha }} # Supply the exact source SHA from the upstream run.
+          WORKFLOW_BRANCH: ${{ github.event.workflow_run.head_branch }} # Supply the branch from the upstream run.
+          WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion }} # Supply the upstream documentation conclusion.
+          WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }} # Supply the upstream documentation run identifier.
+          DISPATCH_SHA: ${{ github.sha }} # Supply the event commit for a manual request.
+        run: | # Evaluate all publication prerequisites in one shell context.
+          set -euo pipefail # Fail on command errors, unset variables, and failed pipeline components.
 
-          if [[ "$EVENT_NAME" == "workflow_run" ]]; then
-            target_sha="$WORKFLOW_SHA"
+          if [[ "$EVENT_NAME" == "workflow_run" ]]; then # Select the source according to the kind of trigger.
+            target_sha="$WORKFLOW_SHA" # Use the documentation run's checked commit.
 
-            if [[ "$WORKFLOW_BRANCH" != "main" ]]; then
-              echo "ready=false" >> "$GITHUB_OUTPUT"
-              echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
+            if [[ "$WORKFLOW_BRANCH" != "main" ]]; then # Skip automated release for upstream work outside the integration branch.
+              echo "ready=false" >> "$GITHUB_OUTPUT" # Expose the negative gate decision to the next job.
+              echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT" # Keep the evaluated SHA visible in the gate outputs.
+              exit 0 # End this ineligible run without reporting a deployment failure.
+            fi # Continue the automated branch only for main.
 
-            if [[ "$WORKFLOW_CONCLUSION" != "success" ]]; then
-              echo "Release trigger workflow did not succeed; release skipped."
-              echo "ready=false" >> "$GITHUB_OUTPUT"
-              echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          else
-            target_sha="$DISPATCH_SHA"
-          fi
+            if [[ "$WORKFLOW_CONCLUSION" != "success" ]]; then # Require the trigger workflow to have succeeded.
+              echo "Release trigger workflow did not succeed; release skipped." # Explain why the failed prerequisite blocks publication.
+              echo "ready=false" >> "$GITHUB_OUTPUT" # Expose the unsuccessful gate decision.
+              echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT" # Keep the rejected SHA available for diagnostics.
+              exit 0 # Treat the failed prerequisite as a skipped release.
+            fi # Continue only after a successful documentation trigger.
+          else # Use the manual dispatch path for events without upstream workflow results.
+            target_sha="$DISPATCH_SHA" # Take the manual event's selected SHA.
+          fi # Finish resolving the candidate commit.
 
-          echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT"
+          echo "target_sha=$target_sha" >> "$GITHUB_OUTPUT" # Expose the selected commit before checking the remaining prerequisites.
 
-          main_sha="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')"
+          main_sha="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')" # Read the current integration branch commit from GitHub.
 
-          if [[ "$target_sha" != "$main_sha" ]]; then
-            echo "Target SHA is not current main HEAD; release skipped."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          if [[ "$target_sha" != "$main_sha" ]]; then # Reject attempts to release an older or unrelated commit.
+            echo "Target SHA is not current main HEAD; release skipped." # Explain why this commit cannot publish.
+            echo "ready=false" >> "$GITHUB_OUTPUT" # Keep the release job disabled for a stale SHA.
+            exit 0 # End eligibility checking without publishing.
+          fi # Continue only with the current main commit.
 
-          runs_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$target_sha&branch=main&per_page=100")"
+          runs_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$target_sha&branch=main&per_page=100")" # Retrieve prerequisite run metadata restricted to the candidate commit on main.
 
+          # Find the identifier of the most recent validated-build candidate run.
+          # Ask jq to return the run ID as plain text.
+          # Inspect workflow runs returned for the candidate commit.
+          # Identify the build workflow by its stable path.
+          # Order matching runs so a newer attempt supersedes an older one.
+          # Select the highest-numbered matching run.
+          # Return its identifier or an empty result.
+          # Supply the workflow API response to jq.
+          # Store the resulting build run identifier.
           build_run_id="$(
             jq -r '
               [.workflow_runs[]
@@ -86,6 +96,15 @@ jobs:
             ' <<<"$runs_json"
           )"
 
+          # Find the conclusion of the same selected build attempt.
+          # Ask jq for the latest matching build run's conclusion as text.
+          # Inspect the runs returned for the candidate commit.
+          # Identify build runs by workflow file path.
+          # Order by run number for consistency with the ID lookup.
+          # Select the highest-numbered build attempt.
+          # Return the final conclusion or an empty result when absent.
+          # Read the same run list used for the identifier lookup.
+          # Store the build conclusion for eligibility checking.
           build_conclusion="$(
             jq -r '
               [.workflow_runs[]
@@ -96,10 +115,19 @@ jobs:
             ' <<<"$runs_json"
           )"
 
-          if [[ "$EVENT_NAME" == "workflow_run" ]]; then
-            docs_run_id="$WORKFLOW_RUN_ID"
-            docs_conclusion="$WORKFLOW_CONCLUSION"
-          else
+          if [[ "$EVENT_NAME" == "workflow_run" ]]; then # Use the exact upstream documentation run when the event already identifies it.
+            docs_run_id="$WORKFLOW_RUN_ID" # Preserve the trigger's validated documentation run identifier.
+            docs_conclusion="$WORKFLOW_CONCLUSION" # Preserve the conclusion associated with that same run.
+          else # Resolve a documentation run explicitly for manual dispatch.
+            # Find the latest documentation run identifier for the selected SHA.
+            # Ask jq to emit the match as plain text.
+            # Inspect runs returned for the selected commit.
+            # Identify documentation runs by the stable workflow path.
+            # Order attempts by run number.
+            # Select the newest matching documentation run.
+            # Use an empty result when no run identifier is available.
+            # Supply the API response for the selected SHA.
+            # Store the corresponding documentation run identifier.
             docs_run_id="$(
               jq -r '
                 [.workflow_runs[]
@@ -110,6 +138,15 @@ jobs:
               ' <<<"$runs_json"
             )"
 
+            # Find the conclusion of the same documentation attempt.
+            # Ask jq to emit the conclusion as plain text.
+            # Inspect the same list of exact-commit runs.
+            # Filter by the documentation workflow file path.
+            # Order attempts the same way as for the identifier lookup.
+            # Select the newest matching attempt.
+            # Return its conclusion or an empty result.
+            # Provide the shared API response to the query.
+            # Store the conclusion for final prerequisite checking.
             docs_conclusion="$(
               jq -r '
                 [.workflow_runs[]
@@ -119,23 +156,34 @@ jobs:
                 | .conclusion // ""
               ' <<<"$runs_json"
             )"
-          fi
+          fi # Finish selecting documentation provenance for either event type.
 
-          echo "Build and Test: $build_conclusion | run=$build_run_id"
-          echo "Build Documentation: $docs_conclusion | run=$docs_run_id"
+          echo "Build and Test: $build_conclusion | run=$build_run_id" # Record the validated build candidate's conclusion and identifier.
+          echo "Build Documentation: $docs_conclusion | run=$docs_run_id" # Record the documented candidate's conclusion and identifier.
 
+          # Require the build prerequisite to be successful.
+          # Require the documentation prerequisite to be successful.
+          # Require a build run identifier for downloading binaries.
+          # Require a documentation run identifier for downloading the site.
           if [[ "$build_conclusion" != "success" ||
                 "$docs_conclusion" != "success" ||
                 -z "$build_run_id" ||
                 -z "$docs_run_id" ]]; then
-            echo "Both exact-SHA prerequisite workflows and run ids are required."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+            echo "Both exact-SHA prerequisite workflows and run ids are required." # Explain why the prerequisites could not be established.
+            echo "ready=false" >> "$GITHUB_OUTPUT" # Keep publication disabled for incomplete prerequisite evidence.
+            exit 0 # End the gate without scheduling the publish job.
+          fi # Continue only with two successful runs and their identifiers.
 
-          echo "build_run_id=$build_run_id" >> "$GITHUB_OUTPUT"
-          echo "docs_run_id=$docs_run_id" >> "$GITHUB_OUTPUT"
+          echo "build_run_id=$build_run_id" >> "$GITHUB_OUTPUT" # Export the validated binary source run for the release job.
+          echo "docs_run_id=$docs_run_id" >> "$GITHUB_OUTPUT" # Export the validated documentation source run for the release job.
 
+          # Resolve the package version from the exact selected commit.
+          # Read version metadata from the candidate SHA rather than the mutable branch.
+          # Select the encoded contents field from the API response.
+          # Remove newline separators before decoding.
+          # Decode the repository file content.
+          # Read the version value from the decoded JSON.
+          # Store the parsed version used in the tag name.
           version="$(
             gh api "repos/$GITHUB_REPOSITORY/contents/version.json?ref=$target_sha" \
               --jq '.content' |
@@ -144,193 +192,193 @@ jobs:
             jq -r '.version'
           )"
 
-          tag="v$version"
+          tag="v$version" # Apply the repository's version tag prefix.
 
-          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" >/dev/null 2>&1; then
-            echo "Release $tag already exists; duplicate publication skipped."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" >/dev/null 2>&1; then # Check whether a release already exists for the intended tag.
+            echo "Release $tag already exists; duplicate publication skipped." # Record that an existing release makes another publication unnecessary.
+            echo "ready=false" >> "$GITHUB_OUTPUT" # Keep the publishing job disabled for an existing release.
+            exit 0 # End the duplicate attempt successfully.
+          fi # Continue only when no release has the intended tag.
 
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
-            echo "Tag $tag already exists without a release; refusing ambiguous publication."
-            exit 1
-          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then # Detect an existing tag without a corresponding release.
+            echo "Tag $tag already exists without a release; refusing ambiguous publication." # Explain the conflict instead of publishing under an ambiguous state.
+            exit 1 # Fail the gate so the conflicting tag can be investigated.
+          fi # Continue only with a previously unused tag.
 
-          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT" # Enable the release job after every prerequisite passes.
 
-  release:
-    name: Assemble validated artifacts and publish release
-    needs: gate
-    if: needs.gate.outputs.ready == 'true'
-    runs-on: windows-latest
-    timeout-minutes: 20
-    env:
-      PublicRelease: 'true'
-      GH_TOKEN: ${{ github.token }}
-      TARGET_SHA: ${{ needs.gate.outputs.target_sha }}
-      BUILD_RUN_ID: ${{ needs.gate.outputs.build_run_id }}
-      DOCS_RUN_ID: ${{ needs.gate.outputs.docs_run_id }}
+  release: # Consume validated artifacts and publish the versioned release.
+    name: Assemble validated artifacts and publish release # Make artifact assembly and publication visible in the job title.
+    needs: gate # Wait for the exact-commit prerequisite check.
+    if: needs.gate.outputs.ready == 'true' # Start only when the gate explicitly allows publication.
+    runs-on: windows-latest # Use the Windows environment expected by the PowerShell packaging tools.
+    timeout-minutes: 20 # Bound the time available for download and publication.
+    env: # Share the validated identifiers with the artifact and release steps.
+      PublicRelease: 'true' # Select public-release packaging settings.
+      GH_TOKEN: ${{ github.token }} # Authenticate downloads and publication through the workflow token.
+      TARGET_SHA: ${{ needs.gate.outputs.target_sha }} # Keep the validated commit SHA for checkout and packaging.
+      BUILD_RUN_ID: ${{ needs.gate.outputs.build_run_id }} # Carry the successful build run identifier into the downloader.
+      DOCS_RUN_ID: ${{ needs.gate.outputs.docs_run_id }} # Carry the successful documentation run identifier into the downloader.
 
-    steps:
-      - name: Checkout exact validated commit
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ env.TARGET_SHA }}
-          fetch-depth: 0
+    steps: # Run checkout, artifact staging, preparation, and publication in order.
+      - name: Checkout exact validated commit # Pin checkout to the commit validated by the gate.
+        uses: actions/checkout@v6 # Prepare the exact source tree using the checkout action.
+        with: # Pass the source selection and history settings to checkout.
+          ref: ${{ env.TARGET_SHA }} # Use the validated SHA instead of resolving a moving branch.
+          fetch-depth: 0 # Keep commit history available for release metadata.
 
-      - name: Verify checked-out SHA
-        shell: pwsh
-        run: |
-          $head = (& git rev-parse HEAD).Trim()
+      - name: Verify checked-out SHA # Confirm the actual checkout before consuming artifacts.
+        shell: pwsh # Use PowerShell Core for repository validation.
+        run: | # Perform the equality check as a runner script.
+          $head = (& git rev-parse HEAD).Trim() # Read the actual checkout commit with Git.
 
-          if ($head -ne $env:TARGET_SHA) {
-              throw "Release checkout SHA mismatch."
-          }
+          if ($head -ne $env:TARGET_SHA) { # Require an exact match to the validated source SHA.
+              throw "Release checkout SHA mismatch." # Stop release assembly on a mismatched checkout.
+          } # Proceed only with the validated source tree.
 
-      - name: Download exact-SHA validated binaries
-        shell: pwsh
-        run: |
-          $binaryRoot =
-              Join-Path `
-                  (Get-Location).Path `
-                  "src\MetaheuristicsPlatform\bin\Release\net10.0"
+      - name: Download exact-SHA validated binaries # Stage the binaries produced by the successful build.
+        shell: pwsh # Use PowerShell Core to create and check the staging directory.
+        run: | # Download and verify the binary artifact.
+          $binaryRoot = # Resolve the staging path expected by the release tools.
+              Join-Path <# Construct the path from the checked-out workspace. #> `
+                  (Get-Location).Path <# Use the runner's current checkout as the base. #> `
+                  "src\MetaheuristicsPlatform\bin\Release\net10.0" # Select the Release output directory for the library target framework.
 
-          New-Item `
-              -ItemType Directory `
-              -Force `
-              -Path $binaryRoot |
-              Out-Null
+          New-Item <# Prepare the expected binary directory before downloading. #> `
+              -ItemType Directory <# Create a directory rather than a file. #> `
+              -Force <# Accept a directory that already exists. #> `
+              -Path $binaryRoot | # Use the resolved path as the staging directory.
+              Out-Null # Discard the directory object after creating it.
 
-          & gh run download `
-              $env:BUILD_RUN_ID `
-              --repo $env:GITHUB_REPOSITORY `
-              --name "MetaheuristicsPlatform-Binaries" `
-              --dir $binaryRoot
+          & gh run download <# Download the binary artifact from its proven run. #> `
+              $env:BUILD_RUN_ID <# Select the successful build run identified by the gate. #> `
+              --repo $env:GITHUB_REPOSITORY <# Download within the current repository. #> `
+              --name "MetaheuristicsPlatform-Binaries" <# Select the artifact name published by the build workflow. #> `
+              --dir $binaryRoot # Place the artifact in the binary staging directory.
 
-          if ($LASTEXITCODE -ne 0) {
-              throw "Unable to download exact-SHA validated binaries."
-          }
+          if ($LASTEXITCODE -ne 0) { # Check the GitHub CLI result before proceeding.
+              throw "Unable to download exact-SHA validated binaries." # Stop if exact-commit binary staging failed.
+          } # Continue with a successful download only.
 
-          $dll =
-              Join-Path `
-                  $binaryRoot `
-                  "MetaheuristicsPlatform.dll"
+          $dll = # Resolve the expected library file within the staged artifact.
+              Join-Path <# Build the path from the staged binary directory. #> `
+                  $binaryRoot <# Use the target framework's binary directory. #> `
+                  "MetaheuristicsPlatform.dll" # Require the library assembly by its expected filename.
 
-          if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) {
-              throw "Validated binary artifact is incomplete."
-          }
+          if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { # Check that the required binary exists as a file.
+              throw "Validated binary artifact is incomplete." # Reject an incomplete or unexpected artifact.
+          } # Continue only when the library assembly is present.
 
-      - name: Download exact-SHA validated documentation
-        shell: pwsh
-        run: |
-          $siteRoot =
-              Join-Path `
-                  (Get-Location).Path `
-                  "Documentation\site"
+      - name: Download exact-SHA validated documentation # Stage the site produced by the successful documentation run.
+        shell: pwsh # Use PowerShell Core to stage and inspect the site.
+        run: | # Download and verify the documentation artifact.
+          $siteRoot = # Resolve the destination for the rendered site.
+              Join-Path <# Construct the path from the checkout. #> `
+                  (Get-Location).Path <# Use the runner's workspace as the base. #> `
+                  "Documentation\site" # Select the site directory expected by release packaging.
 
-          New-Item `
-              -ItemType Directory `
-              -Force `
-              -Path $siteRoot |
-              Out-Null
+          New-Item <# Prepare the destination directory before download. #> `
+              -ItemType Directory <# Create the site destination as a directory. #> `
+              -Force <# Accept an existing site destination. #> `
+              -Path $siteRoot | # Use the resolved site directory.
+              Out-Null # Discard the directory object after creating it.
 
-          & gh run download `
-              $env:DOCS_RUN_ID `
-              --repo $env:GITHUB_REPOSITORY `
-              --name "MetaheuristicsPlatform-Documentation" `
-              --dir $siteRoot
+          & gh run download <# Download the documentation artifact from its proven run. #> `
+              $env:DOCS_RUN_ID <# Select the successful documentation run identified by the gate. #> `
+              --repo $env:GITHUB_REPOSITORY <# Download within the current repository. #> `
+              --name "MetaheuristicsPlatform-Documentation" <# Select the artifact name published by the documentation workflow. #> `
+              --dir $siteRoot # Stage the downloaded contents in the site directory.
 
-          if ($LASTEXITCODE -ne 0) {
-              throw "Unable to download exact-SHA validated documentation."
-          }
+          if ($LASTEXITCODE -ne 0) { # Check the downloader result before inspecting files.
+              throw "Unable to download exact-SHA validated documentation." # Stop if exact-commit documentation staging failed.
+          } # Continue only when the download succeeded.
 
-          $index =
-              Join-Path `
-                  $siteRoot `
-                  "index.html"
+          $index = # Resolve the site's expected entry page.
+              Join-Path <# Build the entry page path from the staging directory. #> `
+                  $siteRoot <# Use the verified download destination. #> `
+                  "index.html" # Select the site home page.
 
-          if (-not (Test-Path -LiteralPath $index -PathType Leaf)) {
-              throw "Validated documentation artifact is incomplete."
-          }
+          if (-not (Test-Path -LiteralPath $index -PathType Leaf)) { # Check that the entry page exists as a regular file.
+              throw "Validated documentation artifact is incomplete." # Reject a documentation artifact without the site's home page.
+          } # Proceed only when the site is present.
 
-      - name: Prepare and validate release assets
-        id: release_info
-        shell: pwsh
-        run: |
-          $release = ./build/Prepare-ReleaseAssets.ps1 -CommitId $env:TARGET_SHA
+      - name: Prepare and validate release assets # Package the staged artifacts and validate the resulting release bundle.
+        id: release_info # Identify the step that exports the release metadata.
+        shell: pwsh # Run the packaging tool using PowerShell Core.
+        run: | # Build the release bundle from the validated inputs.
+          $release = ./build/Prepare-ReleaseAssets.ps1 -CommitId $env:TARGET_SHA # Associate the prepared assets with the exact commit used by upstream validation.
 
-          "version=$($release.ReleaseVersion)" |
-              Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "version=$($release.ReleaseVersion)" | # Serialize the validated package version as a step output.
+              Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8 # Append the version to the runner output file using UTF-8.
 
-          "tag=$($release.Tag)" |
-              Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "tag=$($release.Tag)" | # Serialize the validated release tag as a step output.
+              Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8 # Append the tag to the runner output file using UTF-8.
 
-          "prerelease=$($release.Prerelease.ToString().ToLowerInvariant())" |
-              Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "prerelease=$($release.Prerelease.ToString().ToLowerInvariant())" | # Serialize the prerelease flag with the expected lowercase spelling.
+              Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8 # Append the prerelease flag to the runner output file using UTF-8.
 
-      - name: Upload release bundle as workflow artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: MetaheuristicsPlatform-${{ steps.release_info.outputs.version }}-release-bundle
-          path: Documentation/release
-          if-no-files-found: error
-          retention-days: 90
+      - name: Upload release bundle as workflow artifact # Preserve the packaged bundle as a downloadable artifact.
+        uses: actions/upload-artifact@v7 # Upload the release files independently of their final publication.
+        with: # Pass the artifact identity, source folder, and retention.
+          name: MetaheuristicsPlatform-${{ steps.release_info.outputs.version }}-release-bundle # Include the package version in the artifact name.
+          path: Documentation/release # Upload the directory containing the prepared release assets.
+          if-no-files-found: error # Fail if the packaging step did not produce any files.
+          retention-days: 90 # Keep the bundle available for later review.
 
-      - name: Publish GitHub Release
-        shell: pwsh
-        env:
-          RELEASE_TAG: ${{ steps.release_info.outputs.tag }}
-          RELEASE_VERSION: ${{ steps.release_info.outputs.version }}
-          RELEASE_PRERELEASE: ${{ steps.release_info.outputs.prerelease }}
-        run: |
-          $assets =
-              @(
-                  Get-ChildItem -LiteralPath "Documentation\release" -File |
-                  Sort-Object Name |
-                  ForEach-Object { $_.FullName }
-              )
+      - name: Publish GitHub Release # Publish the verified assets through the GitHub CLI.
+        shell: pwsh # Use PowerShell Core to construct the release command.
+        env: # Pass the validated release metadata as runner environment values.
+          RELEASE_TAG: ${{ steps.release_info.outputs.tag }} # Supply the exact tag produced by packaging.
+          RELEASE_VERSION: ${{ steps.release_info.outputs.version }} # Supply the version used when creating the release notes.
+          RELEASE_PRERELEASE: ${{ steps.release_info.outputs.prerelease }} # Supply the packaging decision about prerelease status.
+        run: | # Collect the assets and publish through one runner script.
+          $assets = # Capture the asset paths before building CLI arguments.
+              @( # Materialize the result as an array, even for one asset.
+                  Get-ChildItem -LiteralPath "Documentation\release" -File | # Read regular files from the prepared release directory.
+                  Sort-Object Name | # Make the asset order stable by sorting on name.
+                  ForEach-Object { $_.FullName } # Pass absolute paths to the CLI.
+              ) # Close the collected list of absolute asset paths.
 
-          if ($assets.Count -eq 0) {
-              throw "No release assets were prepared."
-          }
+          if ($assets.Count -eq 0) { # Require at least one prepared file for publication.
+              throw "No release assets were prepared." # Abort before calling GitHub when packaging produced nothing.
+          } # Proceed only when at least one asset is present.
 
-          $notesPath =
-              Join-Path $env:RUNNER_TEMP "MetaheuristicsPlatform-release-notes.md"
+          $notesPath = # Resolve the temporary file for generated release notes.
+              Join-Path $env:RUNNER_TEMP "MetaheuristicsPlatform-release-notes.md" # Use the runner's temporary directory for the notes.
 
-          ./build/Get-ReleaseNotes.ps1 `
-              -Root (Get-Location).Path `
-              -Version $env:RELEASE_VERSION `
-              -OutputPath $notesPath
+          ./build/Get-ReleaseNotes.ps1 <# Generate notes for the validated version. #> `
+              -Root (Get-Location).Path <# Read the notes source from the checked-out repository. #> `
+              -Version $env:RELEASE_VERSION <# Select the same version used to prepare the bundle. #> `
+              -OutputPath $notesPath # Write the notes to the temporary path passed later to GitHub.
 
-          $arguments =
-              @(
-                  "release",
-                  "create",
-                  $env:RELEASE_TAG
-              )
+          $arguments = # Start assembling the GitHub CLI argument array.
+              @( # Collect the positional arguments in invocation order.
+                  "release", # Select the release command group.
+                  "create", # Select the creation operation.
+                  $env:RELEASE_TAG # Pass the validated release tag as the positional target.
+              ) # Finish collecting the fixed positional arguments.
 
-          $arguments += $assets
+          $arguments += $assets # Append the prepared files as upload arguments.
 
-          $arguments +=
-              @(
-                  "--repo",
-                  $env:GITHUB_REPOSITORY,
-                  "--target",
-                  $env:TARGET_SHA,
-                  "--title",
-                  "MetaheuristicsPlatform $env:RELEASE_VERSION",
-                  "--notes-file",
-                  $notesPath
-              )
+          $arguments += # Append options that bind publication to the repository and commit.
+              @( # Keep each option and value as a separate argument.
+                  "--repo", # Begin specifying the destination repository.
+                  $env:GITHUB_REPOSITORY, # Supply the repository for the current workflow run.
+                  "--target", # Begin specifying the commit at which to publish the tag.
+                  $env:TARGET_SHA, # Use the exact validated commit SHA.
+                  "--title", # Begin specifying the public release title.
+                  "MetaheuristicsPlatform $env:RELEASE_VERSION", # Label the release with the validated version.
+                  "--notes-file", # Begin specifying the file containing the release notes.
+                  $notesPath # Supply the temporary notes file produced by the notes tool.
+              ) # Finish setting the common options.
 
-          if ($env:RELEASE_PRERELEASE -eq "true") {
-              $arguments += "--prerelease"
-              $arguments += "--latest=false"
-          }
+          if ($env:RELEASE_PRERELEASE -eq "true") { # Set explicit prerelease options only for a prerelease build.
+              $arguments += "--prerelease" # Mark the published release as a prerelease.
+              $arguments += "--latest=false" # Avoid pointing the repository's latest release at this prerelease.
+          } # Use the ordinary default publication options for stable releases.
 
-          & gh @arguments
+          & gh @arguments # Send the assembled arguments to GitHub CLI without shell reparsing.
 
-          if ($LASTEXITCODE -ne 0) {
-              throw "GitHub Release publication failed."
-          }
+          if ($LASTEXITCODE -ne 0) { # Check the GitHub CLI result before reporting success.
+              throw "GitHub Release publication failed." # Fail the job if GitHub rejects the publication.
+          } # Finish the runner script after the publication check.

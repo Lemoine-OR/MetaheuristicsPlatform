@@ -1,51 +1,51 @@
-name: Build and Test
+name: Build and Test # Keep the workflow name stable for the downstream documentation trigger.
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
+on: # Declare the events that should run the validated build.
+  push: # Validate commits after they reach the integration branch.
+    branches: # Limit push validation to the protected integration branch.
+      - main # Use the integration branch as the push filter.
+  pull_request: # Build proposed changes before they enter the integration branch.
+    branches: # Filter by the pull request's destination branch.
+      - main # Require this run for changes targeting the integration branch.
+  workflow_dispatch: # Allow maintainers to request the same validation manually.
 
-permissions:
-  contents: read
+permissions: # Limit the token scope for the workflow.
+  contents: read # Read repository contents for checkout without requesting write access.
 
-jobs:
-  build:
-    name: Version, build, test and validate binaries
-    runs-on: windows-latest
+jobs: # Group build and artifact work in the same runner job.
+  build: # Use one job so validation and its artifacts share the same workspace.
+    name: Version, build, test and validate binaries # Make the validation stages visible in the job list.
+    runs-on: windows-latest # Use the Windows environment expected by the PowerShell build scripts.
 
-    steps:
-      - name: Checkout full Git history
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
+    steps: # Run checkout, SDK setup, validation, and artifact publication in order.
+      - name: Checkout full Git history # Include Git history needed by version calculation.
+        uses: actions/checkout@v6 # Use the checkout action to prepare the runner workspace.
+        with: # Configure checkout before subsequent steps consume the repository.
+          fetch-depth: 0 # A zero depth requests full history instead of a shallow checkout.
 
-      - name: Setup .NET 10
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '10.0.x'
+      - name: Setup .NET 10 # Install the SDK line used by the projects.
+        uses: actions/setup-dotnet@v6 # Use the SDK setup action on the hosted runner.
+        with: # Pass the repository's SDK version selection to the action.
+          dotnet-version: '10.0.x' # Use an available servicing release in the .NET 10 line.
 
-      - name: Build, test and validate
-        shell: pwsh
-        run: |
-          ./build/Build-Validated.ps1
+      - name: Build, test and validate # Run the repository's validated build entry point.
+        shell: pwsh # Evaluate the build script using PowerShell Core.
+        run: | # Pass the script invocation as the step's multiline command.
+          ./build/Build-Validated.ps1 # Restore, compile, test, and run the repository validation checks.
 
-      - name: Upload validated binaries
-        uses: actions/upload-artifact@v7
-        with:
-          name: MetaheuristicsPlatform-Binaries
-          path: src/MetaheuristicsPlatform/bin/Release/net10.0
-          if-no-files-found: error
-          retention-days: 30
+      - name: Upload validated binaries # Publish binaries only after validation reaches this step.
+        uses: actions/upload-artifact@v7 # Use the artifact upload action to preserve build output from this run.
+        with: # Supply the bundle identity, source folder, and retention policy.
+          name: MetaheuristicsPlatform-Binaries # Keep the artifact name expected by the downstream release workflow.
+          path: src/MetaheuristicsPlatform/bin/Release/net10.0 # Upload the library's Release binaries for the target framework.
+          if-no-files-found: error # Fail if the build reports success without producing binaries.
+          retention-days: 30 # Keep the binary bundle available for downstream jobs and review.
 
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: MetaheuristicsPlatform-TestResults
-          path: Documentation/test-results
-          if-no-files-found: ignore
-          retention-days: 30
+      - name: Upload test results # Publish the test diagnostics independently of the binary artifact.
+        if: always() # Attempt to preserve diagnostics even when an earlier step fails.
+        uses: actions/upload-artifact@v7 # Use the artifact upload action to capture available test results.
+        with: # Supply the test bundle settings separately from the binary bundle.
+          name: MetaheuristicsPlatform-TestResults # Give test diagnostics their own artifact identity.
+          path: Documentation/test-results # Collect the repository's test result directory.
+          if-no-files-found: ignore # Allow failures before tests start to leave this directory absent.
+          retention-days: 30 # Keep diagnostics available for the same review window as the binaries.

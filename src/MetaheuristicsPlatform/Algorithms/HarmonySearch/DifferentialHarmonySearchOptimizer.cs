@@ -1,281 +1,295 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
-public sealed class DifferentialHarmonySearchOptimizer :
-    IMetaheuristic<double[], DifferentialHarmonySearchParameters>
-{
-    public MetaheuristicDescriptor Descriptor { get; } =
-        new()
-        {
-            Id = MetaheuristicAlgorithmIds.DifferentialHarmonySearch,
-            Name = "Differential Harmony Search",
-            Acronym = "DHS",
-            SolutionModel = MetaheuristicSolutionModel.Population,
-            Families = MetaheuristicFamily.Other,
-            Mechanisms = MetaheuristicMechanism.MemoryBased | MetaheuristicMechanism.Hybrid,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
-            References = [ HarmonySearchReferences.ChakrabortyRoyDasJainAbraham2009 ]
-        };
+/// <summary>Implements Differential Harmony Search for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free minimization or maximization.</remarks>
+public sealed class DifferentialHarmonySearchOptimizer : // Keep the state and operations for DifferentialHarmonySearchOptimizer together.
+    IMetaheuristic<double[], DifferentialHarmonySearchParameters> // Provide the IMetaheuristic<double[], DifferentialHarmonySearchParameters> contract through this implementation.
+{ // Keep the implementation and owned state for DifferentialHarmonySearchOptimizer within this type.
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
+        new() // Construct the target-typed value before applying the settings below.
+        { // Supply the configuration values before the constructed object is used.
+            Id = MetaheuristicAlgorithmIds.DifferentialHarmonySearch, // Set the id for later work on this path.
+            Name = "Differential Harmony Search", // Set the constructed object's name before using it.
+            Acronym = "DHS", // Set the constructed object's acronym before using it.
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            Mechanisms = MetaheuristicMechanism.MemoryBased | MetaheuristicMechanism.Hybrid, // Set the constructed object's mechanisms before using it.
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
+            References = [ HarmonySearchReferences.ChakrabortyRoyDasJainAbraham2009 ] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
-    public DifferentialHarmonySearchParameters CreateDefaultParameters() => new();
+    /// <summary>Creates the default configuration for this optimizer.</summary>
+    /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
+    public DifferentialHarmonySearchParameters CreateDefaultParameters() => new(); // Expose the default configuration separately from the active run.
 
-    public OptimizationResult<double[]> Optimize(
-        IOptimizationProblem<double[]> problem,
-        DifferentialHarmonySearchParameters parameters,
-        ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
-        IOptimizationCallback<double[]>? callback = null,
-        CancellationToken cancellationToken = default)
-    {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+    /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
+    /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="solutionCloner">Cloner used to capture independent solution snapshots.</param>
+    /// <param name="stoppingCriterion">Criterion evaluated at the checkpoints defined by the implementation.</param>
+    /// <param name="options">Optional run-wide settings such as the random seed.</param>
+    /// <param name="callback">Optional observer of the optimization lifecycle.</param>
+    /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
+    /// <returns>The optimization result, including the best solution tracked by the run.</returns>
+    public OptimizationResult<double[]> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
+        IOptimizationProblem<double[]> problem, // Problem that supplies the objective and its optimization direction.
+        DifferentialHarmonySearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<double[]> solutionCloner, // Cloner used to capture independent solution snapshots.
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
+    { // Enter the optimization pipeline for the supplied problem and controls.
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
-        {
-            throw new NotSupportedException(
-                "Differential Harmony Search requires ISpanContinuousOptimizationProblem.");
-        }
+        if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
+                "Differential Harmony Search requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
+        } // Continue into the operation only when the guard permits it.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
-        if (dimension <= 0)
-        {
-            throw new InvalidOperationException("Positive dimension required.");
-        }
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
+        if (dimension <= 0) // Reject a representation with no usable decision coordinates.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new InvalidOperationException("Positive dimension required."); // Stop this path and report the exception instead of returning a partial result.
+        } // Continue into the operation only when the guard permits it.
 
-        int harmonyMemorySize = parameters.HarmonyMemorySize;
-        double[][] harmonyMemory = new double[harmonyMemorySize][];
-        double[] objectiveValues = new double[harmonyMemorySize];
-        for (int i = 0; i < harmonyMemorySize; i++)
-        {
-            harmonyMemory[i] = new double[dimension];
-        }
+        int harmonyMemorySize = parameters.HarmonyMemorySize; // Keep the harmony memory size local to the operation that uses it below.
+        double[][] harmonyMemory = new double[harmonyMemorySize][]; // Keep the harmony memory local to the operation that uses it below.
+        double[] objectiveValues = new double[harmonyMemorySize]; // Allocate storage for the objective coordinates before filling its entries.
+        for (int i = 0; i < harmonyMemorySize; i++) // Process the indexed range using i to select the current entry.
+        { // Process the current item selected by the i index.
+            harmonyMemory[i] = new double[dimension]; // Store this step's value in the selected entry of harmonyMemory.
+        } // Finish the current indexed update before advancing i.
 
-        var context =
-            new OptimizationContext<double[]>(
-                Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
-                cancellationToken);
+        var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
+            new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
+                Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+                options, // Pass the configured execution controls to OptimizationContext<double[]>.
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        HarmonySearchState state =
-            new(
-                Iteration: 0,
-                Phase: HarmonySearchPhase.Initialization,
-                HarmonyMemorySize: harmonyMemorySize,
-                TotalImprovisations: 0,
-                ReplacedWorstHarmony: false,
-                HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
-                PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate,
-                PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth,
-                MemoryBestFitness: null,
-                MemoryWorstFitness: null);
+        HarmonySearchState state = // Keep the state local to the operation that uses it below.
+            new( // Construct the value that holds the current algorithm state.
+                Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
+                Phase: HarmonySearchPhase.Initialization, // Set the phase input explicitly for the target-typed constructor.
+                HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for the target-typed constructor.
+                TotalImprovisations: 0, // Set the total improvisations input explicitly for the target-typed constructor.
+                ReplacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for the target-typed constructor.
+                HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
+                PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate, // Use the configured reported pitch adjustment rate for this operation.
+                PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth, // Use the configured reported pitch adjustment bandwidth for this operation.
+                MemoryBestFitness: null, // Set the memory best fitness input explicitly for the target-typed constructor.
+                MemoryWorstFitness: null); // Set the memory worst fitness input explicitly for the target-typed constructor.
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
-        for (int i = 0; i < harmonyMemorySize; i++)
-        {
-            searchSpace.Sample(context.Random, harmonyMemory[i]);
-            objectiveValues[i] = context.Evaluate(harmonyMemory[i], state);
-            RequireFiniteObjective(objectiveValues[i]);
+        for (int i = 0; i < harmonyMemorySize; i++) // Process the indexed range using i to select the current entry.
+        { // Process the current item selected by the i index.
+            searchSpace.Sample(context.Random, harmonyMemory[i]); // Perform the sample operation before continuing with this path.
+            objectiveValues[i] = context.Evaluate(harmonyMemory[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
+            RequireFiniteObjective(objectiveValues[i]); // Enforce the constraint checked by RequireFiniteObjective before using the value below.
 
-            StoppingDecision initializationStop = context.EvaluateStopping(state);
-            if (initializationStop.ShouldStop)
-            {
-                return context.Complete(initializationStop, state);
-            }
-        }
+            StoppingDecision initializationStop = context.EvaluateStopping(state); // Keep the initialization stop local to the operation that uses it below.
+            if (initializationStop.ShouldStop) // Honor the stopping decision from initialization before attempting a search update.
+            { // Honor the current stop decision before attempting more search work.
+                return context.Complete(initializationStop, state); // Finalize optimization through the shared context so its accounting is retained.
+            } // Keep the termination handling within the positive stop branch.
+        } // Finish the current indexed update before advancing i.
 
-        double[] candidate = new double[dimension];
+        double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
-        for (int improvisation = 1;
-             improvisation <= parameters.MaximumImprovisations;
-             improvisation++)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
+        for (int improvisation = 1; // Process the indexed range using improvisation to select the current entry.
+             improvisation <= parameters.MaximumImprovisations; // Keep this pass within the range ending at parameters.MaximumImprovisations.
+             improvisation++) // Advance the traversal index only after processing the current entry.
+        { // Process the current item selected by the improvisation index.
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
-            int bestIndex = FindBestIndex(objectiveValues, problem.Sense);
+            int worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Record the worst index for later lookup or update.
+            int bestIndex = FindBestIndex(objectiveValues, problem.Sense); // Keep the best index available while comparing subsequent candidates.
 
-            state =
-                new HarmonySearchState(
-                    Iteration: improvisation - 1,
-                    Phase: HarmonySearchPhase.Improvisation,
-                    HarmonyMemorySize: harmonyMemory.Length,
-                    TotalImprovisations: improvisation - 1,
-                    ReplacedWorstHarmony: false,
-                    HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
-                    PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate,
-                    PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth,
-                    MemoryBestFitness: objectiveValues[bestIndex],
-                    MemoryWorstFitness: objectiveValues[worstIndex]);
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
+                new HarmonySearchState( // Capture the state of the harmony memory and search progress for this checkpoint.
+                    Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
+                    Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for HarmonySearchState.
+                    HarmonyMemorySize: harmonyMemory.Length, // Set the harmony memory size input explicitly for HarmonySearchState.
+                    TotalImprovisations: improvisation - 1, // Set the total improvisations input explicitly for HarmonySearchState.
+                    ReplacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for HarmonySearchState.
+                    HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
+                    PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate, // Use the configured reported pitch adjustment rate for this operation.
+                    PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth, // Use the configured reported pitch adjustment bandwidth for this operation.
+                    MemoryBestFitness: objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                    MemoryWorstFitness: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-            ImproviseHarmony(
-                harmonyMemory,
-                objectiveValues,
-                candidate,
-                parameters,
-                searchSpace,
-                context.Random,
-                improvisation);
+            ImproviseHarmony( // Construct a new harmony from the configured memory and variation rules.
+                harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
+                objectiveValues, // Pass the objective coordinates to ImproviseHarmony.
+                candidate, // Pass the candidate solution to ImproviseHarmony.
+                parameters, // Pass the method-specific settings to ImproviseHarmony.
+                searchSpace, // Pass the search-space representation and bounds to ImproviseHarmony.
+                context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
+                improvisation); // Supply improvisation as input 7 to ImproviseHarmony.
 
-            double candidateObjective = context.Evaluate(candidate, state);
-            RequireFiniteObjective(candidateObjective);
+            double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
+            RequireFiniteObjective(candidateObjective); // Enforce the constraint checked by RequireFiniteObjective before using the value below.
 
-            worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
-            double replacedObjective = objectiveValues[worstIndex];
-            bool replacedWorst =
-                problem.Sense.IsBetter(candidateObjective, replacedObjective);
+            worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
+            double replacedObjective = objectiveValues[worstIndex]; // Keep the replaced objective local to the operation that uses it below.
+            bool replacedWorst = // Keep the replaced worst local to the operation that uses it below.
+                problem.Sense.IsBetter(candidateObjective, replacedObjective); // Use the result of IsBetter as the replaced worst for subsequent work.
 
-            if (replacedWorst)
-            {
-                candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]);
-                objectiveValues[worstIndex] = candidateObjective;
-            }
+            if (replacedWorst) // Use the replaced worst flag to select this path.
+            { // Keep the work that depends on this condition within the guarded path.
+                candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]); // Apply CopyTo at this point before continuing.
+                objectiveValues[worstIndex] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
+            } // Rejoin the enclosing operation after handling this condition.
 
-            bestIndex = FindBestIndex(objectiveValues, problem.Sense);
-            worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
+            bestIndex = FindBestIndex(objectiveValues, problem.Sense); // Refresh the best index before downstream comparisons or updates.
+            worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
 
-            state =
-                new HarmonySearchState(
-                    Iteration: improvisation,
-                    Phase: HarmonySearchPhase.CompletedImprovisation,
-                    HarmonyMemorySize: harmonyMemory.Length,
-                    TotalImprovisations: improvisation,
-                    ReplacedWorstHarmony: replacedWorst,
-                    HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
-                    PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate,
-                    PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth,
-                    MemoryBestFitness: objectiveValues[bestIndex],
-                    MemoryWorstFitness: objectiveValues[worstIndex]);
+            state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
+                new HarmonySearchState( // Capture the state of the harmony memory and search progress for this checkpoint.
+                    Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
+                    Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for HarmonySearchState.
+                    HarmonyMemorySize: harmonyMemory.Length, // Set the harmony memory size input explicitly for HarmonySearchState.
+                    TotalImprovisations: improvisation, // Set the total improvisations input explicitly for HarmonySearchState.
+                    ReplacedWorstHarmony: replacedWorst, // Set the replaced worst harmony input explicitly for HarmonySearchState.
+                    HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
+                    PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate, // Use the configured reported pitch adjustment rate for this operation.
+                    PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth, // Use the configured reported pitch adjustment bandwidth for this operation.
+                    MemoryBestFitness: objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                    MemoryWorstFitness: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-            context.CompleteIteration(objectiveValues[bestIndex], state);
+            context.CompleteIteration(objectiveValues[bestIndex], state); // Perform the complete iteration operation before continuing with this path.
 
-            StoppingDecision stop = context.EvaluateStopping(state);
-            if (stop.ShouldStop)
-            {
-                return context.Complete(stop, state);
-            }
-        }
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+            { // Take the requested termination path before starting another search step.
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
+            } // Keep the early return scoped to a positive stop decision.
+        } // Finish the current indexed update before advancing improvisation.
 
-        return context.Complete(
-            StoppingDecision.Stop(
-                "MaximumDifferentialHarmonySearchImprovisations",
-                "The configured scientific Harmony Search improvisation limit was reached."),
-            state);
-    }
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
+                "MaximumDifferentialHarmonySearchImprovisations", // Supply the literal text used by Stop on this path.
+                "The configured scientific Harmony Search improvisation limit was reached."), // Supply the literal text used by Stop on this path.
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
 
-    private static void ImproviseHarmony(
-        double[][] harmonyMemory,
-        double[] objectiveValues,
-        Span<double> destination,
-        DifferentialHarmonySearchParameters parameters,
-        IBoundedContinuousSearchSpace searchSpace,
-        IRandomSource random,
-        int improvisation)
-    {
-        _ = objectiveValues;
-        _ = improvisation;
+    private static void ImproviseHarmony( // Construct a new harmony using the current memory and candidate-generation rules.
+        double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
+        double[] objectiveValues, // Use the objective coordinates supplied by the caller.
+        Span<double> destination, // Receive the destination through the Span<double> contract.
+        DifferentialHarmonySearchParameters parameters, // Use the method-specific settings supplied by the caller.
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
+        IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
+        int improvisation) // Receive the improvisation through the int contract.
+    { // Limit intermediate state for ImproviseHarmony to the current operation.
+        _ = objectiveValues; // Set the  for later work on this path.
+        _ = improvisation; // Set the  for later work on this path.
 
-        if (harmonyMemory.Length < 2)
-        {
-            throw new InvalidOperationException(
-                "DHS requires at least two harmonies for differential mutation.");
-        }
+        if (harmonyMemory.Length < 2) // Reject the invalid input or state before the remaining operation can use it.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
+                "DHS requires at least two harmonies for differential mutation."); // Supply this fixed value at argument 1 of InvalidOperationException.
+        } // Continue into the operation only when the guard permits it.
 
-        ReadOnlySpan<double> lower = searchSpace.LowerBounds;
-        ReadOnlySpan<double> upper = searchSpace.UpperBounds;
+        ReadOnlySpan<double> lower = searchSpace.LowerBounds; // Keep the lower local to the operation that uses it below.
+        ReadOnlySpan<double> upper = searchSpace.UpperBounds; // Keep the upper local to the operation that uses it below.
 
         // Chakraborty et al. (2009), Eq. (5): y is first produced by
         // memory consideration/random selection, then z=y+F(x_r1-x_r2).
-        for (int i = 0; i < destination.Length; i++)
-        {
-            if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate)
-            {
-                destination[i] =
-                    harmonyMemory[random.NextInt32(harmonyMemory.Length)][i];
-            }
-            else
-            {
-                destination[i] =
-                    lower[i] + random.NextDouble() * (upper[i] - lower[i]);
-            }
-        }
+        for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.
+        { // Process the current item selected by the i index.
+            if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that requires this condition separate from its alternative.
+                destination[i] = // Store this step's value in the selected entry of destination.
+                    harmonyMemory[random.NextInt32(harmonyMemory.Length)][i]; // Read the selected indexed value into the selected buffer entry.
+            } // Finish the selected case before the common continuation.
+            else // Select the alternative path when the preceding guard does not hold.
+            { // Handle the complementary case after the preceding condition failed.
+                destination[i] = // Store this step's value in the selected entry of destination.
+                    lower[i] + random.NextDouble() * (upper[i] - lower[i]); // Include the indexed entry from the lower bound as an additive contribution.
+            } // Finish the alternative path before continuing.
+        } // Finish the current indexed update before advancing i.
 
-        int r1 = random.NextInt32(harmonyMemory.Length);
-        int r2;
-        do
-        {
-            r2 = random.NextInt32(harmonyMemory.Length);
-        }
-        while (r2 == r1);
+        int r1 = random.NextInt32(harmonyMemory.Length); // Keep the r1 local to the operation that uses it below.
+        int r2; // Reserve the local r2 for the value established below.
+        do // Run the search or sampling step once before checking whether it must repeat.
+        { // Attempt the work before checking whether another pass is needed.
+            r2 = random.NextInt32(harmonyMemory.Length); // Replace the r2 with the value returned by NextInt32.
+        } // Evaluate the continuation rule after completing this attempt.
+        while (r2 == r1); // Use the condition to decide whether to repeat after the completed pass.
 
-        double scaleFactor = random.NextDouble();
+        double scaleFactor = random.NextDouble(); // Keep the scale factor local to the operation that uses it below.
 
-        for (int i = 0; i < destination.Length; i++)
-        {
-            destination[i] +=
-                scaleFactor *
-                (harmonyMemory[r1][i] - harmonyMemory[r2][i]);
-        }
+        for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.
+        { // Process the current item selected by the i index.
+            destination[i] += // Accumulate the contribution in the selected entry of destination.
+                scaleFactor * // Use the scale factor as a factor in the product.
+                (harmonyMemory[r1][i] - harmonyMemory[r2][i]); // Use this value as a factor in the product.
+        } // Finish the current indexed update before advancing i.
 
-        searchSpace.Clamp(destination);
-    }
+        searchSpace.Clamp(destination); // Perform the clamp operation before continuing with this path.
+    } // Return control to the caller after ImproviseHarmony completes.
 
 
-    private static int FindBestIndex(
-        ReadOnlySpan<double> values,
-        OptimizationSense sense)
-    {
-        int index = 0;
-        for (int i = 1; i < values.Length; i++)
-        {
-            if (sense.IsBetter(values[i], values[index]))
-            {
-                index = i;
-            }
-        }
-        return index;
-    }
+    private static int FindBestIndex( // Locate the candidate with the best score under the requested objective direction.
+        ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
+    { // Prepare the local state needed to produce the result of FindBestIndex.
+        int index = 0; // Keep the index local to the operation that uses it below.
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+        { // Process the current item selected by the i index.
+            if (sense.IsBetter(values[i], values[index])) // Use the predicate's outcome to decide whether to enter the guarded work.
+            { // Enter the replacement path only for a better objective under the configured sense.
+                index = i; // Set the index for later work on this path.
+            } // Keep the improvement update within the successful comparison branch.
+        } // Finish the current indexed update before advancing i.
+        return index; // Pass the resulting index back to the caller.
+    } // End FindBestIndex after resolving its result or failure path.
 
-    private static int FindWorstIndex(
-        ReadOnlySpan<double> values,
-        OptimizationSense sense)
-    {
-        int index = 0;
-        for (int i = 1; i < values.Length; i++)
-        {
-            if (sense.IsBetter(values[index], values[i]))
-            {
-                index = i;
-            }
-        }
-        return index;
-    }
+    private static int FindWorstIndex( // Locate the candidate with the worst score under the requested objective direction.
+        ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
+    { // Prepare the local state needed to produce the result of FindWorstIndex.
+        int index = 0; // Keep the index local to the operation that uses it below.
+        for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
+        { // Process the current item selected by the i index.
+            if (sense.IsBetter(values[index], values[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
+            { // Enter the replacement path only for a better objective under the configured sense.
+                index = i; // Set the index for later work on this path.
+            } // Keep the improvement update within the successful comparison branch.
+        } // Finish the current indexed update before advancing i.
+        return index; // Pass the resulting index back to the caller.
+    } // End FindWorstIndex after resolving its result or failure path.
 
-    private static void RequireFiniteObjective(double value)
-    {
-        if (!double.IsFinite(value))
-        {
-            throw new InvalidOperationException(
-                "Harmony Search variant requires finite objective values.");
-        }
-    }
+    private static void RequireFiniteObjective(double value) // Perform require finite objective using the supplied inputs.
+    { // Limit intermediate state for RequireFiniteObjective to the current operation.
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
+        { // Reject values that fail the numeric validity check before further arithmetic.
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
+                "Harmony Search variant requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
+        } // Keep the validation failure inside the guard condition.
+    } // Return control to the caller after RequireFiniteObjective completes.
 
-}
+} // End the scope of the members that make up DifferentialHarmonySearchOptimizer.

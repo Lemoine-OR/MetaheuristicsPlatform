@@ -1,134 +1,134 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
-)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
+) # Finish declaring the input parameters before running the script.
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
-    $path = Join-Path $Root $Relative
-    if (-not (Test-Path -LiteralPath $path)) {
-        throw "v0.26 GLS validation: missing '$Relative'."
-    }
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
+        throw "v0.26 GLS validation: missing '$Relative'." # Report the missing path as a validation failure.
+    } # Continue only after the required path has been found.
 
-    return [System.IO.File]::ReadAllText(
-        $path,
-        [System.Text.Encoding]::UTF8)
-}
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
+        $path, # Supply the already resolved file path to the read operation.
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
+} # Return to the caller after decoding the requested file.
 
-function Require-Contains(
-    [string]$Relative,
-    [string[]]$Markers) {
+function Require-Contains( # Declare the inputs for the Require-Contains helper.
+    [string]$Relative, # Provide this entry in the order expected by the consumer.
+    [string[]]$Markers) { # Begin the work controlled by the preceding condition or operation.
 
-    $text = Read-Utf8 $Relative
+    $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
-    foreach ($marker in $Markers) {
-        if (-not $text.Contains($marker)) {
-            throw "v0.26 GLS validation: '$Relative' is missing '$marker'."
-        }
-    }
-}
+    foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
+        if (-not $text.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+            throw "v0.26 GLS validation: '$Relative' is missing '$marker'." # Report the missing marker so the affected input can be identified.
+        } # Continue only after the expected content has been found.
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
-$version = (Read-Utf8 "version.json") | ConvertFrom-Json
-$versionText = [version]([string]$version.version)
-if ($versionText -lt [version]"0.26.0") {
-    throw "v0.26 GLS validation: expected repository version 0.26.0 or later."
-}
+$version = (Read-Utf8 "version.json") | ConvertFrom-Json # Set the version for the operations that follow.
+$versionText = [version]([string]$version.version) # Retain the version text for rendering or validation.
+if ($versionText -lt [version]"0.26.0") { # Check the repository version against the guard used by this validator.
+    throw "v0.26 GLS validation: expected repository version 0.26.0 or later." # Report that the repository version does not meet the validation requirement.
+} # Continue only for a repository version supported by this check.
 
-Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchContracts.cs" @(
-        "IGuidedLocalSearchFeatureEnumerator",
-        "IGuidedLocalSearchFeatureModel",
-        "IGuidedLocalSearchPenaltyDeltaEvaluator",
-        "GuidedLocalSearchState"
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
+        "IGuidedLocalSearchFeatureEnumerator", # Require this specific source or documentation marker in the checked file.
+        "IGuidedLocalSearchFeatureModel", # Require this specific source or documentation marker in the checked file.
+        "IGuidedLocalSearchPenaltyDeltaEvaluator", # Require this specific source or documentation marker in the checked file.
+        "GuidedLocalSearchState" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchParameters.cs" @(
-        "GuidedLocalSearchParameters",
-        "PenaltyWeight",
-        "MaximumPenaltyUpdates",
-        "MaximumAcceptedMovesPerPenaltyPhase",
-        "SelectionPolicy"
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchParameters.cs" @( # Resolve this input relative to the repository before testing its content.
+        "GuidedLocalSearchParameters", # Require this specific source or documentation marker in the checked file.
+        "PenaltyWeight", # Require this specific source or documentation marker in the checked file.
+        "MaximumPenaltyUpdates", # Require this specific source or documentation marker in the checked file.
+        "MaximumAcceptedMovesPerPenaltyPhase", # Require this specific source or documentation marker in the checked file.
+        "SelectionPolicy" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchReferences.cs" @(
-        "TsangVoudouris1997",
-        "VoudourisTsang1999",
-        "10.1016/S0167-6377(96)00042-9",
-        "10.1016/S0377-2217(98)00099-X"
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchReferences.cs" @( # Resolve this input relative to the repository before testing its content.
+        "TsangVoudouris1997", # Require this specific source or documentation marker in the checked file.
+        "VoudourisTsang1999", # Require this specific source or documentation marker in the checked file.
+        "10.1016/S0167-6377(96)00042-9", # Require the recorded publication DOI to remain present.
+        "10.1016/S0377-2217(98)00099-X" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchOptimizer.cs" @(
-        "GuidedLocalSearchOptimizer",
-        'Id = "guided-local-search-voudouris-tsang-1999"',
-        "FindMaximumUtilityFeatures",
-        "TryEvaluateCandidatePenaltySum",
-        "RegisterExternalProbeEvaluation",
-        "PromoteOwnedExternalProbeSnapshot"
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        "GuidedLocalSearchOptimizer", # Require this specific source or documentation marker in the checked file.
+        'Id = "guided-local-search-voudouris-tsang-1999"', # Require this specific source or documentation marker in the checked file.
+        "FindMaximumUtilityFeatures", # Require this specific source or documentation marker in the checked file.
+        "TryEvaluateCandidatePenaltySum", # Require this specific source or documentation marker in the checked file.
+        "RegisterExternalProbeEvaluation", # Require this specific source or documentation marker in the checked file.
+        "PromoteOwnedExternalProbeSnapshot" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\GuidedLocalSearchTests.cs" @(
-        "GlsPenalizationEscapesOriginalLocalOptimum",
-        "GlsPenalizesAllMaximumUtilityTies",
-        "GlsGeneralizesPenaltyDirectionToMaximization",
-        "ExactObjectiveAndPenaltyDeltasAvoidFullCandidateEvaluation",
-        "DescriptorCarriesCanonicalGuidedLocalSearchReferences"
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "tests\MetaheuristicsPlatform.Tests\GuidedLocalSearchTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "GlsPenalizationEscapesOriginalLocalOptimum", # Require this specific source or documentation marker in the checked file.
+        "GlsPenalizesAllMaximumUtilityTies", # Require this specific source or documentation marker in the checked file.
+        "GlsGeneralizesPenaltyDirectionToMaximization", # Require this specific source or documentation marker in the checked file.
+        "ExactObjectiveAndPenaltyDeltasAvoidFullCandidateEvaluation", # Require this specific source or documentation marker in the checked file.
+        "DescriptorCarriesCanonicalGuidedLocalSearchReferences" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
-    "docs\pages\algorithms\guided-local-search-voudouris-tsang-1999.md" @(
-        "## Mathematical details",
-        "u_i",
-        "10.1016/S0167-6377(96)00042-9",
-        "10.1016/S0377-2217(98)00099-X"
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "docs\pages\algorithms\guided-local-search-voudouris-tsang-1999.md" @( # Resolve this input relative to the repository before testing its content.
+        "## Mathematical details", # Require a section for the method's mathematical formulation.
+        "u_i", # Require this specific source or documentation marker in the checked file.
+        "10.1016/S0167-6377(96)00042-9", # Require the recorded publication DOI to remain present.
+        "10.1016/S0377-2217(98)00099-X" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
-    "docs\guided-local-search-catalog.json" @(
-        '"guided-local-search-voudouris-tsang-1999"'
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "docs\guided-local-search-catalog.json" @( # Resolve this input relative to the repository before testing its content.
+        '"guided-local-search-voudouris-tsang-1999"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-        '"guided-local-search-voudouris-tsang-1999"'
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
+        '"guided-local-search-voudouris-tsang-1999"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
-        '"guided-local-search-voudouris-tsang-1999"'
-    )
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
+        '"guided-local-search-voudouris-tsang-1999"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
-$catalog =
-    (Read-Utf8 "docs\algorithm-catalog.json") |
-    ConvertFrom-Json
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$ids =
-    @($catalog.algorithms |
-      ForEach-Object { [string]$_.id })
+$ids = # Set the ids for the operations that follow.
+    @($catalog.algorithms | # Compute the value assigned to the ids.
+      ForEach-Object { [string]$_.id }) # Apply the following mapping to each pipeline input.
 
-if ($ids -notcontains
-    "guided-local-search-voudouris-tsang-1999") {
-    throw "v0.26 GLS validation: documentation catalog is missing GLS."
-}
+if ($ids -notcontains # Apply the following work only when this condition is satisfied.
+    "guided-local-search-voudouris-tsang-1999") { # Finish the condition before entering the selected case.
+    throw "v0.26 GLS validation: documentation catalog is missing GLS." # Stop before proceeding with invalid or incomplete inputs.
+} # Continue only if this validation guard passes.
 
-if (@($catalog.algorithms).Count -lt 16) {
-    throw "v0.26 GLS validation: expected at least sixteen public algorithms."
-}
+if (@($catalog.algorithms).Count -lt 16) { # Check the number of matching entries before using the result.
+    throw "v0.26 GLS validation: expected at least sixteen public algorithms." # Fail when the result count does not meet the contract.
+} # Continue only with the expected number of matches.
 
-$readme = Read-Utf8 "README.md"
-foreach ($marker in @(
-    "guided-local-search-voudouris-tsang-1999"
-)) {
-    if (-not $readme.Contains($marker)) {
-        throw "v0.26 GLS validation: README is missing '$marker'."
-    }
-}
+$readme = Read-Utf8 "README.md" # Set the readme for the operations that follow.
+foreach ($marker in @( # Check the required documentation markers one at a time.
+    "guided-local-search-voudouris-tsang-1999" # Supply the text value, expanding the interpolated fields as required.
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
+        throw "v0.26 GLS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.
+    } # Continue only after the expected content has been found.
+} # Finish checking this marker before advancing the required list.
 
-Write-Host `
-    "Guided Local Search validation passed: canonical feature penalties + exact-delta fast paths." `
-    -ForegroundColor Green
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Guided Local Search validation passed: canonical feature penalties + exact-delta fast paths." <# Supply this input to Write-Host before the downstream operation. #> `
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -1,12 +1,14 @@
-using MetaheuristicsPlatform.Classification;
-namespace MetaheuristicsPlatform.Algorithms.MothFlame;
-public static class MothFlameOptimizerReferences
-{
-    public static ScientificReference Mirjalili2015 { get; } =
-        new(
-            "Mirjalili",
-            2015,
-            "Moth-flame optimization algorithm: A novel nature-inspired heuristic paradigm",
-            "Knowledge-Based Systems 89, 228-249",
-            "10.1016/j.knosys.2015.07.006");
-}
+using MetaheuristicsPlatform.Classification; // Use the platform-wide bibliographic record type.
+namespace MetaheuristicsPlatform.Algorithms.MothFlame; // Keep the citations next to the algorithm or component that uses them.
+/// <summary>Provides the bibliographic records associated with Moth Flame.</summary>
+public static class MothFlameOptimizerReferences // Expose the citation records shared by scientific descriptors.
+{ // Keep the bibliography separate from executable search state.
+    /// <summary>Gets the catalog reference for <i>Moth-flame optimization algorithm: A novel nature-inspired heuristic paradigm</i> (2015).</summary>
+    public static ScientificReference Mirjalili2015 { get; } = // Expose the shared bibliographic record under a stable member name.
+        new( // Construct a complete citation once for reuse by descriptors.
+            "Mirjalili", // Preserve the author attribution and order used by this catalog record.
+            2015, // Store the year as a bibliographic field independently of the title.
+            "Moth-flame optimization algorithm: A novel nature-inspired heuristic paradigm", // Use the publication title for human-readable provenance.
+            "Knowledge-Based Systems 89, 228-249", // Carry the recorded venue or edition details for citation rendering.
+            "10.1016/j.knosys.2015.07.006"); // Carry the DOI field used to identify the publication when supplied.
+} // These records can be reused across runs of the associated method.

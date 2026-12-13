@@ -1,100 +1,100 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.PSO;
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.PSO; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
-public class PsoParallelCrossoverBenchmarks
-{
-    private ParticleSwarmOptimizer _optimizer = null!;
-    private ContinuousOptimizationProblem _problem = null!;
-    private OptimizationOptions _runtime = null!;
-    private IStoppingCriterion _stopping = null!;
-    private PsoParameters _sequential = null!;
-    private PsoParameters _parallel = null!;
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
+public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
+{ // Keep scenario setup and checks for PsoParallelCrossoverBenchmarks together.
+    private ParticleSwarmOptimizer _optimizer = null!; // Retain the fixture's optimizer for use across its operations.
+    private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
+    private OptimizationOptions _runtime = null!; // Retain the fixture's runtime for use across its operations.
+    private IStoppingCriterion _stopping = null!; // Retain the fixture's stopping for use across its operations.
+    private PsoParameters _sequential = null!; // Retain the fixture's sequential for use across its operations.
+    private PsoParameters _parallel = null!; // Retain the fixture's parallel for use across its operations.
 
-    [Params(48, 56, 64, 80, 96, 112, 128)]
-    public int SwarmSize { get; set; }
+    [Params(48, 56, 64, 80, 96, 112, 128)] // Measure separate cases for the supplied parameter values.
+    public int SwarmSize { get; set; } // Expose the swarm size through the declared property accessors.
 
-    public int Dimension => 32;
+    public int Dimension => 32; // Expose the dimension through this member.
 
-    [GlobalSetup]
-    public void Setup()
-    {
-        _optimizer = new ParticleSwarmOptimizer();
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
+    public void Setup() // Prepare reusable input outside the measured workload.
+    { // Prepare reusable inputs outside the timed benchmark iterations.
+        _optimizer = new ParticleSwarmOptimizer(); // Set the optimizer for later work on this path.
 
-        _problem =
-            new ContinuousOptimizationProblem(
-                BoundedContinuousSearchSpace.Uniform(
-                    Dimension,
-                    -5.12,
-                    5.12),
-                OptimizationSense.Minimize,
-                static position =>
-                {
-                    double sum = 0.0;
+        _problem = // Update the problem definition for the current search step.
+            new ContinuousOptimizationProblem( // Use this value for the problem update.
+                BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
+                    Dimension, // Size this bounded fixture to the required number of coordinates.
+                    -5.12, // Apply the same lower endpoint to every decision coordinate.
+                    5.12), // Apply the same upper endpoint to every decision coordinate.
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
+                static position => // Supply a callback that the enclosing operation invokes with its current input.
+                { // Keep the callback's work scoped to the current invocation.
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int i = 0; i < position.Length; i++)
-                    {
-                        sum += position[i] * position[i];
-                    }
+                    for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
+                    { // Process the current item selected by the i index.
+                        sum += position[i] * position[i]; // Accumulate this contribution in the running sum.
+                    } // Finish the current indexed update before advancing i.
 
-                    return sum;
-                },
-                supportsParallelEvaluation: true);
+                    return sum; // Return the running sum to the caller.
+                }, // Finish the fixture input before running or checking the operation.
+                supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
-        _sequential = Create(PsoExecutionMode.Sequential);
-        _parallel = Create(PsoExecutionMode.Parallel);
+        _sequential = Create(PsoExecutionMode.Sequential); // Replace the sequential with the value returned by Create.
+        _parallel = Create(PsoExecutionMode.Parallel); // Replace the parallel with the value returned by Create.
 
-        _runtime = new OptimizationOptions
-        {
-            Seed = 0x13579BDF2468ACE0UL,
-            CallbackEvents = OptimizationCallbackEvents.None
-        };
+        _runtime = new OptimizationOptions // Set the runtime for later work on this path.
+        { // Supply the configuration values before the constructed object is used.
+            Seed = 0x13579BDF2468ACE0UL, // Set the constructed object's seed before using it.
+            CallbackEvents = OptimizationCallbackEvents.None // Set the constructed object's callback events before using it.
+        }; // Keep the completed fixture settings together as one input.
 
-        _stopping = new MaxIterationsStoppingCriterion(30);
-    }
+        _stopping = new MaxIterationsStoppingCriterion(30); // Set the stopping for later work on this path.
+    } // Leave the timed benchmark with its prepared inputs.
 
-    [Benchmark(Baseline = true)]
-    public OptimizationResult<double[]> Sequential() =>
-        Run(_sequential);
+    [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
+    public OptimizationResult<double[]> Sequential() => // Expose the result of sequential through the OptimizationResult<double[]> contract.
+        Run(_sequential); // Execute the configured operation with the inputs provided here.
 
-    [Benchmark]
-    public OptimizationResult<double[]> Parallel() =>
-        Run(_parallel);
+    [Benchmark] // Include this operation in the benchmark workload.
+    public OptimizationResult<double[]> Parallel() => // Expose the result of parallel through the OptimizationResult<double[]> contract.
+        Run(_parallel); // Execute the configured operation with the inputs provided here.
 
-    private PsoParameters Create(PsoExecutionMode mode) =>
-        new()
-        {
-            SwarmSize = SwarmSize,
-            Topology = new FullyConnectedTopology(),
-            InfluencePolicy =
-                new CanonicalBestInfluencePolicy(2.05, 2.05),
-            VelocityDynamics =
-                new ClercKennedyConstrictionDynamics(4.10),
-            BoundaryHandling = PsoBoundaryHandling.Clamp,
-            VelocityLimitRangeFraction = 1.0,
-            EnableParallelObjectiveEvaluation = true,
-            Execution = new PsoExecutionOptions
-            {
-                Mode = mode,
-                MinimumParallelWork = 0
-            }
-        };
+    private PsoParameters Create(PsoExecutionMode mode) => // Construct the  consumed by the caller.
+        new() // Construct the target-typed value before applying the settings below.
+        { // Supply the configuration values before the constructed object is used.
+            SwarmSize = SwarmSize, // Set the constructed object's swarm size before using it.
+            Topology = new FullyConnectedTopology(), // Set the constructed object's topology before using it.
+            InfluencePolicy = // Set the constructed object's influence policy before using it.
+                new CanonicalBestInfluencePolicy(2.05, 2.05), // Use this value for the influence policy update.
+            VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
+                new ClercKennedyConstrictionDynamics(4.10), // Use this value for the velocity dynamics update.
+            BoundaryHandling = PsoBoundaryHandling.Clamp, // Set the constructed object's boundary handling before using it.
+            VelocityLimitRangeFraction = 1.0, // Set the constructed object's velocity limit range fraction before using it.
+            EnableParallelObjectiveEvaluation = true, // Set the constructed object's enable parallel objective evaluation before using it.
+            Execution = new PsoExecutionOptions // Select the execution policy used by this test or benchmark.
+            { // Supply the configuration values before the constructed object is used.
+                Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
+                MinimumParallelWork = 0 // Set the constructed object's minimum parallel work before using it.
+            } // Finish setting the selected fields before passing the constructed object onward.
+        }; // Keep the completed fixture settings together as one input.
 
-    private OptimizationResult<double[]> Run(PsoParameters parameters) =>
-        _optimizer.Optimize(
-            _problem,
-            parameters,
-            new ArraySolutionCloner<double>(),
-            _stopping,
-            _runtime);
-}
+    private OptimizationResult<double[]> Run(PsoParameters parameters) => // Run the scenario with the fixture inputs and report its observed result.
+        _optimizer.Optimize( // Run the configured optimizer against the supplied problem.
+            _problem, // Supply the objective, search space, and optimization sense for this run.
+            parameters, // Apply the method-specific configuration selected by the caller.
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            _stopping, // Supply _stopping as input 4 to Optimize.
+            _runtime); // Supply _runtime as input 5 to Optimize.
+} // End the fixture scope for PsoParallelCrossoverBenchmarks.

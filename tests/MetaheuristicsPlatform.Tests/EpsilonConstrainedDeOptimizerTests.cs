@@ -1,18 +1,18 @@
-using MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Constraints;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Constraints; // Use the constraint evaluation contracts shared by optimization methods.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Tests;
-public sealed class EpsilonConstrainedDeOptimizerTests
-{
- [Fact] public void Optimize_UsesNativeConstraintContract_AndFactoryCreatesCanonicalType()
- {
-   var problem=CreateProblem();
-   ConstrainedOptimizationResult result=new EpsilonConstrainedDeOptimizer().Optimize(problem,new EpsilonConstrainedDeParameters { MaximumGenerations = 4, PopulationSize = 24, EpsilonControlGenerations = 3 },new OptimizationOptions{Seed=11223344UL},cancellationToken: TestContext.Current.CancellationToken);
-   Assert.True(result.Evaluations>0);Assert.True(double.IsFinite(result.Best.Objective));Assert.True(result.Best.Constraints.TotalViolation>=0.0);
-   Assert.IsType<EpsilonConstrainedDeOptimizer>(MetaheuristicFactory.Create<EpsilonConstrainedDeOptimizer>(MetaheuristicAlgorithmIds.EpsilonConstrainedDe));
- }
- private static ContinuousConstrainedOptimizationProblem CreateProblem()=>new(BoundedContinuousSearchSpace.Uniform(2,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];});
-}
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
+public sealed class EpsilonConstrainedDeOptimizerTests // Group the scenarios that exercise this feature or implementation.
+{ // Keep scenario setup and checks for EpsilonConstrainedDeOptimizerTests together.
+ [Fact] public void Optimize_UsesNativeConstraintContract_AndFactoryCreatesCanonicalType() // Exercise the optimize uses native constraint contract and factory creates canonical type scenario with the fixture below.
+ { // Set up the input and exercise the contract under test.
+   var problem=CreateProblem(); // Compute the problem definition once for the operations that follow.
+   ConstrainedOptimizationResult result=new EpsilonConstrainedDeOptimizer().Optimize(problem,new EpsilonConstrainedDeParameters { MaximumGenerations = 4, PopulationSize = 24, EpsilonControlGenerations = 3 },new OptimizationOptions{Seed=11223344UL},cancellationToken: TestContext.Current.CancellationToken); // Keep the result local to the operation that uses it below.
+   Assert.True(result.Evaluations>0);Assert.True(double.IsFinite(result.Best.Objective));Assert.True(result.Best.Constraints.TotalViolation>=0.0); // Require the predicate for this scenario to hold.
+   Assert.IsType<EpsilonConstrainedDeOptimizer>(MetaheuristicFactory.Create<EpsilonConstrainedDeOptimizer>(MetaheuristicAlgorithmIds.EpsilonConstrainedDe)); // Verify that the returned instance has the expected concrete implementation type.
+ } // End the scenario after all assertions have been evaluated.
+ private static ContinuousConstrainedOptimizationProblem CreateProblem()=>new(BoundedContinuousSearchSpace.Uniform(2,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];}); // Construct the problem consumed by the caller.
+} // End the fixture scope for EpsilonConstrainedDeOptimizerTests.

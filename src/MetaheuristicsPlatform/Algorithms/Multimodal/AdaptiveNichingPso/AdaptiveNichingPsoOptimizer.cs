@@ -1,184 +1,193 @@
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multimodal;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso;
+namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso namespace.
 
-public sealed class AdaptiveNichingPsoOptimizer :
-    IMultimodalOptimizer<AdaptiveNichingPsoParameters>
-{
-    public MetaheuristicDescriptor Descriptor { get; } =
-        new()
-        {
-            Id = MetaheuristicAlgorithmIds.AdaptiveNichingPso,
-            Name = "Adaptive Niching Particle Swarm Optimization",
-            Acronym = "ANPSO",
-            SolutionModel = MetaheuristicSolutionModel.Population,
-            Families = MetaheuristicFamily.SwarmIntelligence,
-            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
-            References =
-                new[]
-                {
-                    AdaptiveNichingPsoOptimizerReferences.Primary
-                }
-        };
+/// <summary>Implements Adaptive Niching Particle Swarm Optimization for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
+public sealed class AdaptiveNichingPsoOptimizer : // Keep the state and operations for AdaptiveNichingPsoOptimizer together.
+    IMultimodalOptimizer<AdaptiveNichingPsoParameters> // Provide the IMultimodalOptimizer<AdaptiveNichingPsoParameters> contract through this implementation.
+{ // Keep the implementation and owned state for AdaptiveNichingPsoOptimizer within this type.
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
+        new() // Construct the target-typed value before applying the settings below.
+        { // Supply the configuration values before the constructed object is used.
+            Id = MetaheuristicAlgorithmIds.AdaptiveNichingPso, // Set the id for later work on this path.
+            Name = "Adaptive Niching Particle Swarm Optimization", // Set the constructed object's name before using it.
+            Acronym = "ANPSO", // Set the constructed object's acronym before using it.
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
+            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
+            References = // Associate the descriptor with its existing scientific reference records.
+                new[] // Build the sequence from the typed elements supplied below.
+                { // List the values in the order expected by the receiving operation.
+                    AdaptiveNichingPsoOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
+                } // Keep the array entries together as one ordered input.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
-public MultimodalOptimizationResult Optimize(
-    IContinuousMultimodalOptimizationProblem problem,
-    AdaptiveNichingPsoParameters parameters,
-    OptimizationOptions? options = null,
-    CancellationToken cancellationToken = default)
-{
-    ArgumentNullException.ThrowIfNull(problem);
-    ArgumentNullException.ThrowIfNull(parameters);
-    parameters.Validate();
+/// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+/// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+/// <param name="parameters">Algorithm-specific configuration for this run.</param>
+/// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+/// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+/// <returns>The recorded optimization outcome.</returns>
+public MultimodalOptimizationResult Optimize( // Runs this optimizer for the supplied problem and algorithm configuration.
+    IContinuousMultimodalOptimizationProblem problem, // Problem that supplies the objective and any domain-specific constraints.
+    AdaptiveNichingPsoParameters parameters, // Algorithm-specific configuration for this run.
+    OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+    CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
+{ // Enter the optimization pipeline for the supplied problem and controls.
+    ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+    ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+    parameters.Validate(); // Reject inconsistent search settings before using them.
 
-    IRandomSource random =
-        MultimodalToolkit.CreateRandom(
-            options,
-            out ulong seed);
+    IRandomSource random = // Resolve the random source used by the operations that follow.
+        MultimodalToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+            options, // Use the configured execution controls when building the requested state or component.
+            out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
-    int evaluations = 0;
-    List<MultimodalCandidate> swarm =
-        MultimodalToolkit.Initialize(
-            problem,
-            parameters.SwarmSize,
-            random,
-            ref evaluations);
+    int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
+    List<MultimodalCandidate> swarm = // Keep the swarm local to the operation that uses it below.
+        MultimodalToolkit.Initialize( // Compute swarm from the inputs supplied in the following call.
+            problem, // Provide the objective and representation used to prepare the algorithm state.
+            parameters.SwarmSize, // Use the configured swarm size for this operation.
+            random, // Use the caller's random stream when building the requested state or component.
+            ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-    ReadOnlySpan<double> lower =
-        problem.SearchSpace.LowerBounds;
+    ReadOnlySpan<double> lower = // Read the lower endpoints through a non-owning view of the configured bounds.
+        problem.SearchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
-    ReadOnlySpan<double> upper =
-        problem.SearchSpace.UpperBounds;
+    ReadOnlySpan<double> upper = // Read the upper endpoints through a non-owning view of the configured bounds.
+        problem.SearchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
-    for (int iteration = 0;
-         iteration < parameters.MaximumIterations;
-         iteration++)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
+    for (int iteration = 0; // Index this pass using the configured iteration limit as its boundary.
+         iteration < parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
+         iteration++) // Advance the current iteration index after accounting for the current item.
+    { // Process the current item selected by the iteration index.
+        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-        double adaptiveRadius =
-        AdaptiveNicheRadius(swarm);
+        double adaptiveRadius = // Keep the adaptive radius local to the operation that uses it below.
+        AdaptiveNicheRadius(swarm); // Use the result of AdaptiveNicheRadius as the adaptive radius for subsequent work.
 
-        for (int i = 0; i < swarm.Count; i++)
-        {
-            double[] leaderPosition =
-                swarm[AdaptiveLeader(swarm, i, adaptiveRadius, problem.Sense)].PersonalBest;
+        for (int i = 0; i < swarm.Count; i++) // Process the indexed range using i to select the current entry.
+        { // Process the current item selected by the i index.
+            double[] leaderPosition = // Keep the leader position local to the operation that uses it below.
+                swarm[AdaptiveLeader(swarm, i, adaptiveRadius, problem.Sense)].PersonalBest; // Read the current personal best into the local leader position.
 
-            for (int d = 0;
-                 d < swarm[i].Position.Length;
-                 d++)
-            {
-                swarm[i].Velocity[d] =
-                    parameters.Inertia *
-                    swarm[i].Velocity[d] +
-                    parameters.Cognitive *
-                    random.NextDouble() *
-                    (swarm[i].PersonalBest[d] -
-                     swarm[i].Position[d]) +
-                    parameters.Social *
-                    random.NextDouble() *
-                    (leaderPosition[d] -
-                     swarm[i].Position[d]);
+            for (int d = 0; // Process the indexed range using d to select the current entry.
+                 d < swarm[i].Position.Length; // Keep this pass within the range ending at swarm[i].Position.Length.
+                 d++) // Advance the traversal index only after processing the current entry.
+            { // Process the current item selected by the d index.
+                swarm[i].Velocity[d] = // Store this step's value in the selected entry of swarm[i].Velocity.
+                    parameters.Inertia * // Use this value as a factor in the product.
+                    swarm[i].Velocity[d] + // Use this value as a factor in the product.
+                    parameters.Cognitive * // Use this value as a factor in the product.
+                    random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (swarm[i].PersonalBest[d] - // Use this value as a factor in the product.
+                     swarm[i].Position[d]) + // Subtract this value from the first term.
+                    parameters.Social * // Use this value as a factor in the product.
+                    random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (leaderPosition[d] - // Use this value as a factor in the product.
+                     swarm[i].Position[d]); // Subtract this value from the first term.
 
-                swarm[i].Position[d] =
-                    Math.Clamp(
-                        swarm[i].Position[d] +
-                        swarm[i].Velocity[d],
-                        lower[d],
-                        upper[d]);
-            }
+                swarm[i].Position[d] = // Store this step's value in the selected entry of swarm[i].Position.
+                    Math.Clamp( // Project the value into the lower and upper limits supplied below.
+                        swarm[i].Position[d] + // Project this proposed value into the permitted interval.
+                        swarm[i].Velocity[d], // Include this value in the accumulated sum.
+                        lower[d], // Supply the smallest value admitted by the projection.
+                        upper[d]); // Supply the largest value admitted by the projection.
+            } // Finish the current indexed update before advancing d.
 
-            swarm[i].Objective =
-                problem.Evaluate(
-                    swarm[i].Position);
+            swarm[i].Objective = // Update the objective on the existing instance.
+                problem.Evaluate( // Use the result of Evaluate to refresh the objective.
+                    swarm[i].Position); // Read the position value for Evaluate.
 
-            evaluations++;
+            evaluations++; // Advance the objective-evaluation count after accounting for the current item.
 
-            if (MultimodalToolkit.Better(
-                    swarm[i].Objective,
-                    swarm[i].PersonalBestObjective,
-                    problem.Sense))
-            {
-                swarm[i].PersonalBestObjective =
-                    swarm[i].Objective;
+            if (MultimodalToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
+                    swarm[i].Objective, // Read the objective value for Better.
+                    swarm[i].PersonalBestObjective, // Read the personal best objective value for Better.
+                    problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
+            { // Keep the work that depends on this condition within the guarded path.
+                swarm[i].PersonalBestObjective = // Update the personal best objective on the existing instance.
+                    swarm[i].Objective; // Use this value for the personal best objective update.
 
-                Array.Copy(
-                    swarm[i].Position,
-                    swarm[i].PersonalBest,
-                    swarm[i].Position.Length);
-            }
-        }
-    }
+                Array.Copy( // Perform the copy operation before continuing with this path.
+                    swarm[i].Position, // Read the position value for Copy.
+                    swarm[i].PersonalBest, // Read the personal best value for Copy.
+                    swarm[i].Position.Length); // Read the length value for Copy.
+            } // Rejoin the enclosing operation after handling this condition.
+        } // Finish the current indexed update before advancing i.
+    } // Finish the current indexed update before advancing iteration.
 
-    List<MultimodalCandidate> archive =
-        swarm
-            .Select(candidate =>
-                new MultimodalCandidate(
-                    (double[])candidate.PersonalBest.Clone(),
-                    candidate.PersonalBestObjective))
-            .ToList();
+    List<MultimodalCandidate> archive = // Compute the donor or solution archive once for the operations that follow.
+        swarm // Compute the donor or solution archive using the operation and inputs below.
+            .Select(candidate => // Project each input entry to the form consumed by the next stage.
+                new MultimodalCandidate( // Construct the MultimodalCandidate value consumed at this point.
+                    (double[])candidate.PersonalBest.Clone(), // Pass the value using the double[] representation expected at this point.
+                    candidate.PersonalBestObjective)) // Read the personal best objective value for MultimodalCandidate.
+            .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
-    double resultRadius =
-        Math.Max(AdaptiveNicheRadius(swarm), parameters.NicheRadius);
+    double resultRadius = // Keep the result radius local to the operation that uses it below.
+        Math.Max(AdaptiveNicheRadius(swarm), parameters.NicheRadius); // Use the result of Max as the result radius for subsequent work.
 
-    return new MultimodalOptimizationResult(
-        MultimodalToolkit.ExtractDistinctOptima(
-            archive,
-            problem.Sense,
-            resultRadius,
-            parameters.MaximumOptima),
-        evaluations,
-        parameters.MaximumIterations,
-        seed);
-}
+    return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
+        MultimodalToolkit.ExtractDistinctOptima( // Use the value computed by ExtractDistinctOptima as an input to MultimodalOptimizationResult.
+            archive, // Pass the donor or solution archive to ExtractDistinctOptima.
+            problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
+            resultRadius, // Supply resultRadius as input 3 to ExtractDistinctOptima.
+            parameters.MaximumOptima), // Use the configured maximum optima for this operation.
+        evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
+        parameters.MaximumIterations, // Pass the configured iteration limit to MultimodalOptimizationResult.
+        seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
+} // End the run after its result or stopping path has been resolved.
 
-    private static double AdaptiveNicheRadius(
-        IReadOnlyList<MultimodalCandidate> swarm)
-    {
-        return Math.Max(
-            MultimodalToolkit.MedianNearestNeighborDistance(
-                swarm),
-            1e-12);
-    }
+    private static double AdaptiveNicheRadius( // Expose the result of adaptive niche radius through the double contract.
+        IReadOnlyList<MultimodalCandidate> swarm) // Receive the swarm through the IReadOnlyList<MultimodalCandidate> contract.
+    { // Prepare the local state needed to produce the result of AdaptiveNicheRadius.
+        return Math.Max( // Return the result of the operation configured by the following arguments.
+            MultimodalToolkit.MedianNearestNeighborDistance( // Use this as the first value in the max comparison.
+                swarm), // Supply swarm as input 1 to MedianNearestNeighborDistance.
+            1e-12); // Compare against this second value before choosing the max.
+    } // End AdaptiveNicheRadius after resolving its result or failure path.
 
-    private static int AdaptiveLeader(
-        IReadOnlyList<MultimodalCandidate> swarm,
-        int index,
-        double radius,
-        OptimizationSense sense)
-    {
-        int best = index;
-        double bestKey =
-            MultimodalToolkit.Key(
-                swarm[index].PersonalBestObjective,
-                sense);
+    private static int AdaptiveLeader( // Expose the result of adaptive leader through the int contract.
+        IReadOnlyList<MultimodalCandidate> swarm, // Receive the swarm through the IReadOnlyList<MultimodalCandidate> contract.
+        int index, // Receive the index through the int contract.
+        double radius, // Receive the radius through the double contract.
+        OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
+    { // Prepare the local state needed to produce the result of AdaptiveLeader.
+        int best = index; // Keep the best available while comparing subsequent candidates.
+        double bestKey = // Keep the best key available while comparing subsequent candidates.
+            MultimodalToolkit.Key( // Compute best key from the inputs supplied in the following call.
+                swarm[index].PersonalBestObjective, // Read the personal best objective value for Key.
+                sense); // Pass the objective direction to Key.
 
-        for (int j = 0; j < swarm.Count; j++)
-        {
-            if (MultimodalToolkit.Distance(
-                    swarm[index].Position,
-                    swarm[j].Position) > radius)
-                continue;
+        for (int j = 0; j < swarm.Count; j++) // Process the indexed range using j to select the current entry.
+        { // Process the current item selected by the j index.
+            if (MultimodalToolkit.Distance( // Enter this case when the value reaches the upper side of the comparison boundary.
+                    swarm[index].Position, // Read the position value for Distance.
+                    swarm[j].Position) > radius) // Read the position value for Distance.
+                continue; // Leave this entry out of the remaining work for the current pass.
 
-            double key =
-                MultimodalToolkit.Key(
-                    swarm[j].PersonalBestObjective,
-                    sense);
+            double key = // Keep the key local to the operation that uses it below.
+                MultimodalToolkit.Key( // Compute key from the inputs supplied in the following call.
+                    swarm[j].PersonalBestObjective, // Read the personal best objective value for Key.
+                    sense); // Pass the objective direction to Key.
 
-            if (key < bestKey)
-            {
-                best = j;
-                bestKey = key;
-            }
-        }
+            if (key < bestKey) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
+                best = j; // Update the best solution retained so far for the current search step.
+                bestKey = key; // Set the best key for later work on this path.
+            } // Rejoin the enclosing operation after handling this condition.
+        } // Finish the current indexed update before advancing j.
 
-        return best;
-    }
+        return best; // Return the best solution retained so far to the caller.
+    } // End AdaptiveLeader after resolving its result or failure path.
 
-}
+} // End the scope of the members that make up AdaptiveNichingPsoOptimizer.

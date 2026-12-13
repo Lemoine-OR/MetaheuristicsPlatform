@@ -1,200 +1,200 @@
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the MetaheuristicsPlatform.Algorithms.Neighborhood contracts into scope for this file.
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.Constructive;
+namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>
 /// Canonical Greedy Randomized Adaptive Search Procedure (GRASP) of Feo and Resende.
 /// Each outer iteration constructs one randomized greedy solution, then improves it by
 /// a reusable local-search procedure. Best-so-far ownership remains in OptimizationContext.
 /// </summary>
-public sealed class GraspOptimizer<TSolution> :
-    IMetaheuristic<TSolution, GraspParameters>
-{
-    private readonly IGraspConstructionProcedure<TSolution> _construction;
-    private readonly ILocalSearchProcedure<TSolution> _localSearch;
+public sealed class GraspOptimizer<TSolution> : // Keep the state and operations for GraspOptimizer together.
+    IMetaheuristic<TSolution, GraspParameters> // Provide the IMetaheuristic<TSolution, GraspParameters> contract through this implementation.
+{ // Keep the implementation and owned state for GraspOptimizer within this type.
+    private readonly IGraspConstructionProcedure<TSolution> _construction; // Keep the construction as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
 
     /// <summary>Creates a canonical GRASP composition.</summary>
-    public GraspOptimizer(
-        IGraspConstructionProcedure<TSolution> construction,
-        ILocalSearchProcedure<TSolution> localSearch)
-    {
-        _construction =
-            construction ?? throw new ArgumentNullException(nameof(construction));
-        _localSearch =
-            localSearch ?? throw new ArgumentNullException(nameof(localSearch));
-    }
+    public GraspOptimizer( // Creates a canonical GRASP composition.
+        IGraspConstructionProcedure<TSolution> construction, // Receive the construction through the IGraspConstructionProcedure<TSolution> contract.
+        ILocalSearchProcedure<TSolution> localSearch) // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
+    { // Establish the initial state of GraspOptimizer.
+        _construction = // Set the construction for later work on this path.
+            construction ?? throw new ArgumentNullException(nameof(construction)); // Compute the next construction from the following expression.
+        _localSearch = // Set the local search for later work on this path.
+            localSearch ?? throw new ArgumentNullException(nameof(localSearch)); // Compute the next local search from the following expression.
+    } // Complete GraspOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
-    public MetaheuristicDescriptor Descriptor { get; } = new()
-    {
-        Id = "grasp-feo-resende-1995",
-        Name = "GRASP - Feo-Resende",
-        Acronym = "GRASP",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
-        Families =
-            MetaheuristicFamily.Constructive |
-            MetaheuristicFamily.LocalSearch,
-        Mechanisms =
-            MetaheuristicMechanism.Constructive |
-            MetaheuristicMechanism.Neighborhood,
-        SearchSpaces =
-            SearchSpaceKind.Binary |
-            SearchSpaceKind.Integer |
-            SearchSpaceKind.Permutation |
-            SearchSpaceKind.Combinatorial |
-            SearchSpaceKind.Mixed |
-            SearchSpaceKind.Continuous,
-        IsStochastic = true,
-        References =
-        [
-            GraspReferences.FeoResende1989,
-            GraspReferences.FeoResende1995
-        ]
-    };
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
+    { // Supply the configuration values before the constructed object is used.
+        Id = "grasp-feo-resende-1995", // Set the id for later work on this path.
+        Name = "GRASP - Feo-Resende", // Set the constructed object's name before using it.
+        Acronym = "GRASP", // Set the constructed object's acronym before using it.
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
+        Families = // Group the implementation under the scientific families listed below.
+            MetaheuristicFamily.Constructive | // Compute the next families from the following expression.
+            MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
+        Mechanisms = // Record the operational mechanisms exposed in the descriptor.
+            MetaheuristicMechanism.Constructive | // Compute the next mechanisms from the following expression.
+            MetaheuristicMechanism.Neighborhood, // Include this flag alongside the other capabilities described by the mask.
+        SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
+            SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Mixed | // Include this representation in the descriptor's supported-space mask.
+            SearchSpaceKind.Continuous, // Include this flag alongside the other capabilities described by the mask.
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
+        References = // Associate the descriptor with its existing scientific reference records.
+        [ // Provide the following sequence in the order expected by its consumer.
+            GraspReferences.FeoResende1989, // Include this entry in the order expected by the collection's consumer.
+            GraspReferences.FeoResende1995 // Include this entry in the order expected by the collection's consumer.
+        ] // Complete the sequence before passing its elements to the next operation.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
-    public GraspParameters CreateDefaultParameters() => new();
+    public GraspParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
-    public OptimizationResult<TSolution> Optimize(
-        IOptimizationProblem<TSolution> problem,
-        GraspParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
-        IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
-    {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+    public OptimizationResult<TSolution> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
+        GraspParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        IOptimizationCallback<TSolution>? callback = null, // Use the progress observer supplied by the caller.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
+    { // Enter the optimization pipeline for the supplied problem and controls.
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
-            Descriptor,
-            problem,
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
-            cancellationToken);
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
+            Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
+            problem, // Pass the problem definition to OptimizationContext<TSolution>.
+            solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
+            stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
+            options, // Pass the configured execution controls to OptimizationContext<TSolution>.
+            callback, // Pass the progress observer to OptimizationContext<TSolution>.
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var state = new GraspState(
-            OuterIterationsCompleted: 0,
-            ConstructionSteps: 0,
-            GreedyScoreEvaluations: 0,
-            AcceptedLocalMoves: 0,
-            Alpha: parameters.Alpha);
+        var state = new GraspState( // Keep the state local to the operation that uses it below.
+            OuterIterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
+            ConstructionSteps: 0, // Set the construction steps input explicitly for GraspState.
+            GreedyScoreEvaluations: 0, // Supply the objective-call accounting for this operation or result.
+            AcceptedLocalMoves: 0, // Set the accepted local moves input explicitly for GraspState.
+            Alpha: parameters.Alpha); // Use the configured alpha for this operation.
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
-        long totalConstructionSteps = 0;
-        long totalGreedyScoreEvaluations = 0;
-        long totalAcceptedLocalMoves = 0;
+        long totalConstructionSteps = 0; // Keep the total construction steps local to the operation that uses it below.
+        long totalGreedyScoreEvaluations = 0; // Keep the total greedy score evaluations local to the operation that uses it below.
+        long totalAcceptedLocalMoves = 0; // Keep the total accepted local moves local to the operation that uses it below.
 
-        for (int outerIteration = 1;
-             outerIteration <= parameters.MaximumIterations;
-             outerIteration++)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
+        for (int outerIteration = 1; // Index this pass using the configured iteration limit as its boundary.
+             outerIteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
+             outerIteration++) // Advance the traversal index only after processing the current entry.
+        { // Process the current item selected by the outerIteration index.
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            GraspConstructionResult<TSolution> constructionResult =
-                _construction.Construct(
-                    problem,
-                    context.Random,
-                    parameters.Alpha,
-                    parameters.MaximumConstructionSteps,
-                    cancellationToken);
+            GraspConstructionResult<TSolution> constructionResult = // Keep the construction result local to the operation that uses it below.
+                _construction.Construct( // Compute construction result from the inputs supplied in the following call.
+                    problem, // Pass the problem definition to Construct.
+                    context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
+                    parameters.Alpha, // Use the configured alpha for this operation.
+                    parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            totalConstructionSteps +=
-                constructionResult.ConstructionSteps;
-            totalGreedyScoreEvaluations +=
-                constructionResult.GreedyScoreEvaluations;
+            totalConstructionSteps += // Accumulate this contribution in the total construction steps.
+                constructionResult.ConstructionSteps; // Use this value for the total construction steps update.
+            totalGreedyScoreEvaluations += // Accumulate this contribution in the total greedy score evaluations.
+                constructionResult.GreedyScoreEvaluations; // Use this value for the total greedy score evaluations update.
 
-            state = new GraspState(
-                outerIteration - 1,
-                totalConstructionSteps,
-                totalGreedyScoreEvaluations,
-                totalAcceptedLocalMoves,
-                parameters.Alpha);
+            state = new GraspState( // Update the current algorithm state for the current search step.
+                outerIteration - 1, // Pass the difference of these values to GraspState.
+                totalConstructionSteps, // Carry the computed total construction steps into GraspState.
+                totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into GraspState.
+                totalAcceptedLocalMoves, // Carry the computed total accepted local moves into GraspState.
+                parameters.Alpha); // Use the configured alpha for this operation.
 
-            TSolution solution =
-                constructionResult.Solution;
+            TSolution solution = // Keep the solution local to the operation that uses it below.
+                constructionResult.Solution; // Read the current solution into the local solution.
 
-            double fitness =
-                context.Evaluate(
-                    solution,
-                    state);
+            double fitness = // Compute the fitness data once for the operations that follow.
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                    solution, // Supply the solution representation to the evaluation operation.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            StoppingDecision stop =
-                context.EvaluateStopping(state);
+            StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (stop.ShouldStop)
-            {
-                return context.Complete(stop, state);
-            }
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+            { // Take the requested termination path before starting another search step.
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
+            } // Keep the early return scoped to a positive stop decision.
 
-            LocalSearchProcedureResult localResult =
-                _localSearch.Improve(
-                    ref solution,
-                    fitness,
-                    context,
-                    solutionCloner,
-                    cancellationToken);
+            LocalSearchProcedureResult localResult = // Keep the local result local to the operation that uses it below.
+                _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
+                    ref solution, // Pass the solution representation to Improve.
+                    fitness, // Pass the fitness data to Improve.
+                    context, // Pass the context carrying run state and services to Improve.
+                    solutionCloner, // Pass the solution snapshot policy to Improve.
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            totalAcceptedLocalMoves +=
-                localResult.AcceptedMoves;
+            totalAcceptedLocalMoves += // Accumulate this contribution in the total accepted local moves.
+                localResult.AcceptedMoves; // Use this value for the total accepted local moves update.
 
-            state = new GraspState(
-                outerIteration,
-                totalConstructionSteps,
-                totalGreedyScoreEvaluations,
-                totalAcceptedLocalMoves,
-                parameters.Alpha);
+            state = new GraspState( // Update the current algorithm state for the current search step.
+                outerIteration, // Carry the computed outer iteration into GraspState.
+                totalConstructionSteps, // Carry the computed total construction steps into GraspState.
+                totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into GraspState.
+                totalAcceptedLocalMoves, // Carry the computed total accepted local moves into GraspState.
+                parameters.Alpha); // Use the configured alpha for this operation.
 
-            if (localResult.StoppingDecision.ShouldStop)
-            {
-                return context.Complete(
-                    localResult.StoppingDecision,
-                    state);
-            }
+            if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
+            { // Honor the current stop decision before attempting more search work.
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
+                    localResult.StoppingDecision, // Use localResult's stopping decision as an input to Complete.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
+            } // Keep the termination handling within the positive stop branch.
 
-            context.CompleteIteration(
-                localResult.Fitness,
-                state);
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
+                localResult.Fitness, // Use localResult's fitness as an input to CompleteIteration.
+                state); // Publish the algorithm-specific state after completing this iteration.
 
-            stop =
-                context.EvaluateStopping(state);
+            stop = // Update the checkpoint decision for the current search step.
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (stop.ShouldStop)
-            {
-                return context.Complete(stop, state);
-            }
-        }
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+            { // Take the requested termination path before starting another search step.
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
+            } // Keep the early return scoped to a positive stop decision.
+        } // Finish the current indexed update before advancing outerIteration.
 
-        return context.Complete(
-            StoppingDecision.Stop(
-                "MaximumGraspIterations",
-                "The configured GRASP outer-iteration limit was reached."),
-            new GraspState(
-                parameters.MaximumIterations,
-                totalConstructionSteps,
-                totalGreedyScoreEvaluations,
-                totalAcceptedLocalMoves,
-                parameters.Alpha));
-    }
-}
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
+                "MaximumGraspIterations", // Supply the literal text used by Stop on this path.
+                "The configured GRASP outer-iteration limit was reached."), // Supply the literal text used by Stop on this path.
+            new GraspState( // Construct the value consumed as input 2 to Complete.
+                parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
+                totalConstructionSteps, // Carry the computed total construction steps into GraspState.
+                totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into GraspState.
+                totalAcceptedLocalMoves, // Carry the computed total accepted local moves into GraspState.
+                parameters.Alpha)); // Use the configured alpha for this operation.
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up GraspOptimizer.
 
 /// <summary>Observable GRASP state for callbacks and custom stopping criteria.</summary>
-public readonly record struct GraspState(
-    int OuterIterationsCompleted,
-    long ConstructionSteps,
-    long GreedyScoreEvaluations,
-    long AcceptedLocalMoves,
-    double Alpha);
+public readonly record struct GraspState( // Keep the supplied values together in the GraspState record.
+    int OuterIterationsCompleted, // Receive the outer iterations completed through the int contract.
+    long ConstructionSteps, // Receive the construction steps through the long contract.
+    long GreedyScoreEvaluations, // Receive the greedy score evaluations through the long contract.
+    long AcceptedLocalMoves, // Receive the accepted local moves through the long contract.
+    double Alpha); // Receive the alpha through the double contract.
