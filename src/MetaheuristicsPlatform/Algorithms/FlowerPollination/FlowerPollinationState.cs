@@ -1,9 +1,12 @@
 namespace MetaheuristicsPlatform.Algorithms.FlowerPollination;
 
+/// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum FlowerPollinationPhase
 {
+    /// <summary>Initializes the search state before the main search loop.</summary>
     Initialization = 0,
     Search = 1,
+    /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2
 }
 

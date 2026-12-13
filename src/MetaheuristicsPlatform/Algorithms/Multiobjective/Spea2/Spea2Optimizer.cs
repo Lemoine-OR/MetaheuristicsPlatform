@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea2;
 
+/// <summary>Implements SPEA2 for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class Spea2Optimizer :
     IMultiobjectiveOptimizer<Spea2Parameters>
 {
@@ -25,6 +27,12 @@ public sealed class Spea2Optimizer :
             References = new[] { Spea2References.ZitzlerLaumannsThiele2001 }
         };
 
+    /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+    /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+    /// <returns>The recorded optimization outcome.</returns>
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         Spea2Parameters parameters,

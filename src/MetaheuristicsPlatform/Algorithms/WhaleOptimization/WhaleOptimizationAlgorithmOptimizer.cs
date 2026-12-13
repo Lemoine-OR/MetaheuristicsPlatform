@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.WhaleOptimization;
 
+/// <summary>Implements Whale Optimization Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with encircling, random-prey exploration and logarithmic bubble-net spirals</remarks>
 public sealed class WhaleOptimizationAlgorithmOptimizer :
     IMetaheuristic<double[], WhaleOptimizationAlgorithmParameters>
 {

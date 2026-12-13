@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.BlackHole;
 
+/// <summary>Implements Black Hole Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Positive-cost bounded continuous minimization using attraction to the current black hole and event-horizon replacement</remarks>
 public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParameters>
 {
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

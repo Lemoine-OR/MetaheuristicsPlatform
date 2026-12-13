@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.CuckooSearch;
 
+/// <summary>Implements Cuckoo Search via Levy Flights for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with Levy-flight exploration and nest abandonment</remarks>
 public sealed class CuckooSearchOptimizer :
     IMetaheuristic<double[], CuckooSearchParameters>
 {

@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump;
 
+/// <summary>Implements Kernel Pump for the platform.</summary>
+/// <remarks>Catalog applicability: Generic MILP feasibility search with binary variables, relaxation values/reduced costs and restricted pump subproblems.</remarks>
 public sealed class KernelPumpMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<KernelPumpMatheuristicParameters>
 {

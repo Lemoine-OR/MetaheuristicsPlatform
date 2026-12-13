@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.FlowerPollination;
 
+/// <summary>Implements Flower Pollination Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization mixing global Levy pollination and local flower constancy</remarks>
 public sealed class FlowerPollinationOptimizer :
     IMetaheuristic<double[], FlowerPollinationParameters>
 {

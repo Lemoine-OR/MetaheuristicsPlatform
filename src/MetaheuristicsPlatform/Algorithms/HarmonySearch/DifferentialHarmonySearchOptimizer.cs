@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
+/// <summary>Implements Differential Harmony Search for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free minimization or maximization.</remarks>
 public sealed class DifferentialHarmonySearchOptimizer :
     IMetaheuristic<double[], DifferentialHarmonySearchParameters>
 {

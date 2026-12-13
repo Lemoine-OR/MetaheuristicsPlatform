@@ -10,6 +10,7 @@ public sealed class LateAcceptanceParameters : IMetaheuristicParameters
     /// </summary>
     public int HistoryLength { get; init; } = 100;
 
+    /// <summary>Limit on consecutive samples that produce no move.</summary>
     public int MaximumConsecutiveSamplingFailures { get; init; } = 64;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

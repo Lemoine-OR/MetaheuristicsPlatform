@@ -5,6 +5,7 @@ public enum CrossEntropyPhase
 {
     Sampling = 0,
     DistributionUpdate = 1,
+    /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2
 }
 

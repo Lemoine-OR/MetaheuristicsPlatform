@@ -39,9 +39,11 @@ public sealed class JadeParameters :
     public JadeBoundaryHandling BoundaryHandling { get; init; } =
         JadeBoundaryHandling.MidpointToTarget;
 
+    /// <summary>Execution options for candidate generation.</summary>
     public DeExecutionOptions VariationExecution { get; init; } =
         new();
 
+    /// <summary>Scheduling options for candidate evaluations.</summary>
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
         new();
 

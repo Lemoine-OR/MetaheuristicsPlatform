@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
 
+/// <summary>Implements Comprehensive Learning Particle Swarm Optimizer for the platform.</summary>
+/// <remarks>Catalog applicability: Multimodal bounded continuous global optimization using dimension-wise exemplars learned from different particles</remarks>
 public sealed class ComprehensiveLearningParticleSwarmOptimizer :
     IMetaheuristic<double[], ComprehensiveLearningPsoParameters>
 {

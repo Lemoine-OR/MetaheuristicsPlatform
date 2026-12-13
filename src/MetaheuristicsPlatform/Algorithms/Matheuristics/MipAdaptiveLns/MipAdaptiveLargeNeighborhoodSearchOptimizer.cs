@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns;
 
+/// <summary>Implements MIP-based Adaptive Large Neighborhood Search for the platform.</summary>
+/// <remarks>Catalog applicability: Combinatorial/MIP problems where exact reoptimization is an effective repair mechanism for large destroyed neighborhoods.</remarks>
 public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
     IExactRepairMatheuristicOptimizer<MipAdaptiveLargeNeighborhoodSearchParameters>
 {

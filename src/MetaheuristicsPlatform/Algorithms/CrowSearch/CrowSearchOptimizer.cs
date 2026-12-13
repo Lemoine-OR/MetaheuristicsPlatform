@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.CrowSearch;
 
+/// <summary>Implements Crow Search Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using personal hiding-place memory, crow following, flight length and awareness-controlled random relocation</remarks>
 public sealed class CrowSearchOptimizer :
     IMetaheuristic<double[], CrowSearchParameters>
 {

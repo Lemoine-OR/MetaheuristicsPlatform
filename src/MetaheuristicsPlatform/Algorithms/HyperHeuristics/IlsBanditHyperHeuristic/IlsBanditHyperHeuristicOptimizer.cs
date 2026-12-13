@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.IlsBanditHyperHeuristic;
 
+/// <summary>Implements ILS Hyper-Heuristic with Effective Heuristic Subset for the platform.</summary>
+/// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class IlsBanditHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<IlsBanditHyperHeuristicParameters>
 {

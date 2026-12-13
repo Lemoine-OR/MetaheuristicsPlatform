@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching;
 
+/// <summary>Implements Local Branching for the platform.</summary>
+/// <remarks>Catalog applicability: Generic binary or mixed-integer improvement when an incumbent and exact restricted solve are available.</remarks>
 public sealed class LocalBranchingMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<LocalBranchingMatheuristicParameters>
 {

@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA;
 
+/// <summary>Implements Construct, Merge, Solve &amp; Adapt for the platform.</summary>
+/// <remarks>Catalog applicability: Component-based combinatorial optimization where candidate solutions identify active binary components and a reduced instance can be solved exactly.</remarks>
 public sealed class CmsaMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<CmsaMatheuristicParameters>
 {

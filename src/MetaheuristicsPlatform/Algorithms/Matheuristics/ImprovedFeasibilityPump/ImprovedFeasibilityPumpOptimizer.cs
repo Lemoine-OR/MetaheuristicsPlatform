@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump;
 
+/// <summary>Implements Improved Feasibility Pump for the platform.</summary>
+/// <remarks>Catalog applicability: MIP feasibility search where objective quality matters in addition to attaining integrality.</remarks>
 public sealed class ImprovedFeasibilityPumpOptimizer :
     IExactRepairMatheuristicOptimizer<ImprovedFeasibilityPumpParameters>
 {

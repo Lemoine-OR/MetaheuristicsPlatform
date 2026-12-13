@@ -8,9 +8,12 @@ public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
+    /// <summary>Coefficient weighting attraction toward a particle's own best position.</summary>
     public double CognitiveCoefficient { get; init; } = 2.05;
+    /// <summary>Coefficient weighting attraction toward the social guide.</summary>
     public double SocialCoefficient { get; init; } = 2.05;
     public double Kappa { get; init; } = 1.0;
+    /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = 0.5;
     public double Phi => CognitiveCoefficient + SocialCoefficient;
 

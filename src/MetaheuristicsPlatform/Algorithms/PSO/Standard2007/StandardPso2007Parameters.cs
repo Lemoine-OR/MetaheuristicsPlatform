@@ -4,10 +4,12 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007;
 
 public sealed class StandardPso2007Parameters : IMetaheuristicParameters
 {
+    /// <summary>Configured number of particles in the swarm.</summary>
     public int? SwarmSize { get; init; }
     public int ExpectedInformerCount { get; init; } = 3;
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
+    /// <summary>Multiplier applied to the particle's previous velocity.</summary>
     public double InertiaWeight { get; init; } = 1.0 / (2.0 * Math.Log(2.0));
     public double AccelerationCoefficient { get; init; } = 0.5 + Math.Log(2.0);
 

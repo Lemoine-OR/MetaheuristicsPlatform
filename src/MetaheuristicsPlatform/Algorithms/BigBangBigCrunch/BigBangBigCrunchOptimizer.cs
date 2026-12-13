@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch;
 
+/// <summary>Implements Big Bang-Big Crunch for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using alternating random expansion and a shrinking Big-Crunch representative</remarks>
 public sealed class BigBangBigCrunchOptimizer :
     IMetaheuristic<double[], BigBangBigCrunchParameters>
 {

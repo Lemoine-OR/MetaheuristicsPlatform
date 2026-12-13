@@ -6,6 +6,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
 {
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
+    /// <summary>Configured limit on newly improvised harmonies.</summary>
     public int MaximumImprovisations { get; init; } = 50000;
     public double FitnessStandardDeviationThreshold { get; init; } = 0.0001;
 

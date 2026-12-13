@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer;
 
+/// <summary>Implements Equilibrium Optimizer for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using an equilibrium pool, exponential turnover and generation-rate control</remarks>
 public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumOptimizerParameters>
 {
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RINS;
 
+/// <summary>Implements Relaxation Induced Neighborhood Search for the platform.</summary>
+/// <remarks>Catalog applicability: Generic MIP improvement with an incumbent, a relaxation solution and an exact subsolver.</remarks>
 public sealed class RinsMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<RinsMatheuristicParameters>
 {

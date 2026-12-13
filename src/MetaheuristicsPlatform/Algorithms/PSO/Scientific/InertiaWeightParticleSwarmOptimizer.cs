@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
+/// <summary>Implements Inertia Weight Particle Swarm Optimization for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using the 1998 constant inertia-weight PSO mechanism</remarks>
 public sealed class InertiaWeightParticleSwarmOptimizer :
     IMetaheuristic<double[], InertiaWeightPsoParameters>
 {

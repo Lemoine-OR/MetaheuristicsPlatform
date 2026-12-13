@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization;
 
+/// <summary>Implements Biogeography-Based Optimization for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using rank-based immigration, emigration, mutation and elitism</remarks>
 public sealed class BiogeographyBasedOptimizationOptimizer :
     IMetaheuristic<double[], BiogeographyBasedOptimizationParameters>
 {

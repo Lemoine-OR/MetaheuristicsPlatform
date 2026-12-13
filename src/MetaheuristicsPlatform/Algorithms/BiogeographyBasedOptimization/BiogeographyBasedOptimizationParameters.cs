@@ -8,6 +8,7 @@ public sealed class BiogeographyBasedOptimizationParameters : IMetaheuristicPara
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
+    /// <summary>Number of leading candidates designated as elite.</summary>
     public int EliteCount { get; init; } = 2;
     public double MaximumImmigrationRate { get; init; } = 1.0;
     public double MaximumEmigrationRate { get; init; } = 1.0;

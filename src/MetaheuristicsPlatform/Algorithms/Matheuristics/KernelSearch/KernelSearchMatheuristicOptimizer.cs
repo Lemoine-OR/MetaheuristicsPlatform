@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelSearch;
 
+/// <summary>Implements Kernel Search for the platform.</summary>
+/// <remarks>Catalog applicability: Binary-selection MILPs where relaxation values/reduced costs can rank promising active variables.</remarks>
 public sealed class KernelSearchMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<KernelSearchMatheuristicParameters>
 {

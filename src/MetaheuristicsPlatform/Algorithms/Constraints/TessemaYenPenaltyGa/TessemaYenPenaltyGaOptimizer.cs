@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa;
 
+/// <summary>Implements Tessema-Yen Adaptive Penalty Genetic Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
 public sealed class TessemaYenPenaltyGaOptimizer : IConstrainedOptimizer<TessemaYenPenaltyGaParameters>
 {
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -16,6 +18,12 @@ public sealed class TessemaYenPenaltyGaOptimizer : IConstrainedOptimizer<Tessema
         Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true,
         References = new[] { TessemaYenPenaltyGaOptimizerReferences.Primary }
     };
+/// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+/// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+/// <param name="parameters">Algorithm-specific configuration for this run.</param>
+/// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+/// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+/// <returns>The recorded optimization outcome.</returns>
 public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, TessemaYenPenaltyGaParameters parameters, OptimizationOptions? options=null, CancellationToken cancellationToken=default)
 { ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);parameters.Validate();IRandomSource random=ConstraintToolkit.CreateRandom(options,out ulong seed);int evaluations=0;List<ConstrainedCandidate> population=ConstraintToolkit.Initialize(problem,parameters.PopulationSize,random,ref evaluations);double mutationProbability=parameters.MutationProbability<0.0?1.0/problem.SearchSpace.Dimension:parameters.MutationProbability;
   for(int generation=0;generation<parameters.MaximumGenerations;generation++){cancellationToken.ThrowIfCancellationRequested();AssignScores(population,problem,parameters,generation);List<ConstrainedCandidate> offspring=new(parameters.PopulationSize);while(offspring.Count<parameters.PopulationSize){var first=ConstraintToolkit.Tournament(population,random,static(left,right)=>left.Score.CompareTo(right.Score));var second=ConstraintToolkit.Tournament(population,random,static(left,right)=>left.Score.CompareTo(right.Score));double[] child=ConstraintToolkit.SbxChild(first.Position,second.Position,problem.SearchSpace,random,parameters.CrossoverProbability,parameters.DistributionIndex);ConstraintToolkit.PolynomialMutate(child,problem.SearchSpace,random,mutationProbability,parameters.DistributionIndex);offspring.Add(ConstraintToolkit.Evaluate(problem,child,ref evaluations));}List<ConstrainedCandidate> union=new(population.Count+offspring.Count);union.AddRange(population);union.AddRange(offspring);AssignScores(union,problem,parameters,generation);population=ConstraintToolkit.Select(union,parameters.PopulationSize,static(left,right)=>left.Score.CompareTo(right.Score));}

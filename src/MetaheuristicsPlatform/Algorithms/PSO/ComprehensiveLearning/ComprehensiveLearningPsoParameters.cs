@@ -12,6 +12,7 @@ public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameter
     public double FinalInertiaWeight { get; init; } = 0.4;
     public double AccelerationCoefficient { get; init; } = 1.49445;
     public int RefreshingGap { get; init; } = 7;
+    /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = 0.2;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

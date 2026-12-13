@@ -19,6 +19,7 @@ public sealed class LShadeParameters :
     public double InitialPopulationSizeMultiplier { get; init; } =
         18.0;
 
+    /// <summary>Configured lower bound on population size.</summary>
     public int MinimumPopulationSize { get; init; } =
         4;
 
@@ -52,9 +53,11 @@ public sealed class LShadeParameters :
     public JadeBoundaryHandling BoundaryHandling { get; init; } =
         JadeBoundaryHandling.MidpointToTarget;
 
+    /// <summary>Execution options for candidate generation.</summary>
     public DeExecutionOptions VariationExecution { get; init; } =
         new();
 
+    /// <summary>Scheduling options for candidate evaluations.</summary>
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
         new();
 

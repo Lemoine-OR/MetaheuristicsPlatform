@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.FeasibilityPump;
 
+/// <summary>Implements Feasibility Pump for the platform.</summary>
+/// <remarks>Catalog applicability: Generic MIP feasibility search when the domain can solve relaxation projections and test integer feasibility.</remarks>
 public sealed class FeasibilityPumpMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<FeasibilityPumpMatheuristicParameters>
 {

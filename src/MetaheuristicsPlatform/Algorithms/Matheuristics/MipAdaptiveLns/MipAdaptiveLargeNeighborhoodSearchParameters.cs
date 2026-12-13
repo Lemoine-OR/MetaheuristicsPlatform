@@ -7,6 +7,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchParameters : IMetaheuristi
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 16; // Expose the iteration budget used by the search loop.
     public double DestroyFraction { get; init; } = 0.5;
+    /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

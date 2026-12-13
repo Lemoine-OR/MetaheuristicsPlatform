@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS;
 
+/// <summary>Implements Distance Induced Neighborhood Search for the platform.</summary>
+/// <remarks>Catalog applicability: Generic MIP incumbent improvement using a relaxation-guided distance neighborhood.</remarks>
 public sealed class DinsMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<DinsMatheuristicParameters>
 {

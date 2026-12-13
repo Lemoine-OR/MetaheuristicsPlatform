@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic;
 
+/// <summary>Implements Tabu-Search Hyper-Heuristic for the platform.</summary>
+/// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class TabuSearchHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<TabuSearchHyperHeuristicParameters>
 {

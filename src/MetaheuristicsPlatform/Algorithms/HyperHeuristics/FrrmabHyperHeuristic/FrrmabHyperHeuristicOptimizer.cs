@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic;
 
+/// <summary>Implements Fitness-Rate-Rank Multi-Armed Bandit for the platform.</summary>
+/// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class FrrmabHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<FrrmabHyperHeuristicParameters>
 {

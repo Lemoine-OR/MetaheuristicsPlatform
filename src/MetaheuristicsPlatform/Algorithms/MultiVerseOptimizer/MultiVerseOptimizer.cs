@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer;
 
+/// <summary>Implements Multi-Verse Optimizer for the platform.</summary>
+/// <remarks>Catalog applicability: Non-negative-cost bounded continuous minimization using white-hole exchange and best-universe wormholes</remarks>
 public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOptimizerParameters>
 {
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

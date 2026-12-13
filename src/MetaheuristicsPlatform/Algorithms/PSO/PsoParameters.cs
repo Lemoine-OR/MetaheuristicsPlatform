@@ -31,6 +31,7 @@ public sealed class PsoParameters :
         new ClercKennedyConstrictionDynamics(
             phi: 4.10);
 
+    /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } =
         0.5;
 

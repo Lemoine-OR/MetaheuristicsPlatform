@@ -4,6 +4,8 @@ using MetaheuristicsPlatform.Core;
 using MetaheuristicsPlatform.Multiobjective;
 using MetaheuristicsPlatform.Random;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII;
+/// <summary>Implements PESA-II for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
 {
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -19,6 +21,12 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
         IsStochastic = true,
         References = new[] { PesaIIReferences.CorneJerramKnowlesOates2001 }
     };
+    /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+    /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+    /// <returns>The recorded optimization outcome.</returns>
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         PesaIIParameters parameters,

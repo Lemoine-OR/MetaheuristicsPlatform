@@ -3,6 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
 /// <summary>Canonical ABC lifecycle phase.</summary>
 public enum ArtificialBeeColonyPhase
 {
+    /// <summary>Initializes the search state before the main search loop.</summary>
     Initialization = 0,
     EmployedBees = 1,
     OnlookerBees = 2,

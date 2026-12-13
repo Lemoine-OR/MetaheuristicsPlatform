@@ -5,6 +5,8 @@ using MetaheuristicsPlatform.Multiobjective;
 using MetaheuristicsPlatform.Random;
 using MetaheuristicsPlatform.SearchSpaces.Continuous;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso;
+/// <summary>Implements Multiobjective Particle Swarm Optimizer for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
 {
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -20,6 +22,12 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         IsStochastic = true,
         References = new[] { MopsoReferences.CoelloPulidoLechuga2004 }
     };
+    /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+    /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+    /// <returns>The recorded optimization outcome.</returns>
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         MopsoParameters parameters,

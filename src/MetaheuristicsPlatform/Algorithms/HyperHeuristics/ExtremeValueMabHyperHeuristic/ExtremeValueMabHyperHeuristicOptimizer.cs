@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic;
 
+/// <summary>Implements Extreme-Value Dynamic Multi-Armed Bandit AOS for the platform.</summary>
+/// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class ExtremeValueMabHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<ExtremeValueMabHyperHeuristicParameters>
 {

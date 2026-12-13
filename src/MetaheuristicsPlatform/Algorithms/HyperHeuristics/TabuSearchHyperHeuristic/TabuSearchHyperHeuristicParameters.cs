@@ -6,8 +6,10 @@ public sealed class TabuSearchHyperHeuristicParameters : IMetaheuristicParameter
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
+    /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
     public double LearningRate { get; init; } = 0.2;
     public double Exploration { get; init; } = 1.0;
+    /// <summary>Configured duration of a tabu restriction.</summary>
     public int TabuTenure { get; init; } = 5;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

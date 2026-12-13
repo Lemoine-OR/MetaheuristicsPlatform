@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.SalpSwarm;
 
+/// <summary>Implements Salp Swarm Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with food-directed leaders and chain-following salps</remarks>
 public sealed class SalpSwarmAlgorithmOptimizer :
     IMetaheuristic<double[], SalpSwarmAlgorithmParameters>
 {

@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
+/// <summary>Implements Clerc-Kennedy Constriction Particle Swarm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous optimization using the Clerc-Kennedy constriction analysis with phi &gt; 4</remarks>
 public sealed class ConstrictionParticleSwarmOptimizer :
     IMetaheuristic<double[], ConstrictionPsoParameters>
 {

@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch;
 
+/// <summary>Implements Proximity Search for the platform.</summary>
+/// <remarks>Catalog applicability: 0-1 mixed-integer optimization with an incumbent and exact solver supporting objective cutoffs.</remarks>
 public sealed class ProximitySearchMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<ProximitySearchMatheuristicParameters>
 {

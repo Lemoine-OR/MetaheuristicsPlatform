@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
+/// <summary>Implements Fully Informed Particle Swarm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous optimization where every particle is influenced by all informers rather than a single neighborhood best</remarks>
 public sealed class FullyInformedParticleSwarmOptimizer :
     IMetaheuristic<double[], FullyInformedPsoParameters>
 {

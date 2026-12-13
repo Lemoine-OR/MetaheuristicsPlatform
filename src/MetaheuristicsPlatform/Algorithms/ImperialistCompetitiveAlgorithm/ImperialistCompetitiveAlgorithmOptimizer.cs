@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm;
 
+/// <summary>Implements Imperialist Competitive Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using countries, empires, assimilation, revolution and imperialistic competition</remarks>
 public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     IMetaheuristic<double[], ImperialistCompetitiveAlgorithmParameters>
 {

@@ -13,6 +13,7 @@ public sealed class VectorNichePsoParameters : IMetaheuristicParameters
     public double Social { get; init; } = 1.5;
     /// <summary>Gets the configured radius used by the niching policy.</summary>
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
+    /// <summary>Configured upper bound on the number of optima retained.</summary>
     public int MaximumOptima { get; init; } = 20;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

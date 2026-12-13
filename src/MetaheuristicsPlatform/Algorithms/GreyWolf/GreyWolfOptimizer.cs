@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.GreyWolf;
 
+/// <summary>Implements Grey Wolf Optimizer for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using alpha/beta/delta leadership and encircling dynamics</remarks>
 public sealed class GreyWolfOptimizer :
     IMetaheuristic<double[], GreyWolfOptimizerParameters>
 {

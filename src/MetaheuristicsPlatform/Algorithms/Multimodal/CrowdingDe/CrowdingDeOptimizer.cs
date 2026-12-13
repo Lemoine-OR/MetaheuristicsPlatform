@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe;
 
+/// <summary>Implements Crowding Differential Evolution for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class CrowdingDeOptimizer :
     IMultimodalOptimizer<CrowdingDeParameters>
 {
@@ -28,6 +30,12 @@ public sealed class CrowdingDeOptimizer :
                 }
         };
 
+/// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+/// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+/// <param name="parameters">Algorithm-specific configuration for this run.</param>
+/// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+/// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+/// <returns>The recorded optimization outcome.</returns>
 public MultimodalOptimizationResult Optimize(
         IContinuousMultimodalOptimizationProblem problem,
         CrowdingDeParameters parameters,

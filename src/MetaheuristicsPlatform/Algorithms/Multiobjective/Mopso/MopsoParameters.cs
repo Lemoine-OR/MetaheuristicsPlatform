@@ -9,6 +9,7 @@ public sealed class MopsoParameters : IMetaheuristicParameters
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 100; // Expose the iteration budget used by the search loop.
     public int GridDivisions { get; init; } = 30;
+    /// <summary>Multiplier applied to the particle's previous velocity.</summary>
     public double InertiaWeight { get; init; } = 0.4;
     public double MutationRate { get; init; } = 0.5;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

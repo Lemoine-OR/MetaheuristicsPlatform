@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceHyperHeuristic;
 
+/// <summary>Implements Late Acceptance Hyper-Heuristic for the platform.</summary>
+/// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class LateAcceptanceHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<LateAcceptanceHyperHeuristicParameters>
 {

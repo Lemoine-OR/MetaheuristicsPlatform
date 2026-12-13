@@ -13,6 +13,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicPa
     public double GlobalBestReward { get; init; } = 33.0;
     public double ImprovingReward { get; init; } = 9.0;
     public double AcceptedReward { get; init; } = 13.0;
+    /// <summary>Effective temperature supplied at the start of cooling.</summary>
     public double InitialTemperature { get; init; } = 1.0;
     public double CoolingRate { get; init; } = 0.99975;
 

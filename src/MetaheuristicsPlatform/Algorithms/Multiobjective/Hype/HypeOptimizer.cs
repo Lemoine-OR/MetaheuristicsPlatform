@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Hype;
 
+/// <summary>Implements HypE for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class HypeOptimizer :
     IMultiobjectiveOptimizer<HypeParameters>
 {
@@ -25,6 +27,12 @@ public sealed class HypeOptimizer :
             References = new[] { HypeReferences.BaderZitzler2011 }
         };
 
+    /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+    /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+    /// <returns>The recorded optimization outcome.</returns>
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         HypeParameters parameters,

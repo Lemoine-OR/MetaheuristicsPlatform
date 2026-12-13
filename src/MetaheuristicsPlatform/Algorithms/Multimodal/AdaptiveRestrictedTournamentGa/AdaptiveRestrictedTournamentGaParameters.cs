@@ -12,9 +12,11 @@ public sealed class AdaptiveRestrictedTournamentGaParameters : IMetaheuristicPar
     public double CrossoverProbability { get; init; } = 0.9; // Supply the probability used by the recombination decision.
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
+    /// <summary>Distribution index controlling the spread of simulated-binary or polynomial variation.</summary>
     public double DistributionIndex { get; init; } = 20.0;
     /// <summary>Gets the configured radius used by the niching policy.</summary>
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
+    /// <summary>Configured upper bound on the number of optima retained.</summary>
     public int MaximumOptima { get; init; } = 20;
     public int MinimumTournamentWindow { get; init; } = 3;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

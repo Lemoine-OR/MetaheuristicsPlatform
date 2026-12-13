@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.MothFlame;
 
+/// <summary>Implements Moth-Flame Optimization for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with logarithmic moth-to-flame spirals and a linearly decreasing flame count</remarks>
 public sealed class MothFlameOptimizer :
     IMetaheuristic<double[], MothFlameOptimizerParameters>
 {

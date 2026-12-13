@@ -5,6 +5,8 @@ using MetaheuristicsPlatform.Core;
 using MetaheuristicsPlatform.Multiobjective;
 using MetaheuristicsPlatform.Random;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea;
+/// <summary>Implements Indicator-Based Evolutionary Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
 {
     private const int MaximumCachedPopulation = 256;
@@ -22,6 +24,12 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         IsStochastic = true,
         References = new[] { IbeaReferences.ZitzlerKunzli2004 }
     };
+    /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+    /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+    /// <returns>The recorded optimization outcome.</returns>
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         IbeaParameters parameters,

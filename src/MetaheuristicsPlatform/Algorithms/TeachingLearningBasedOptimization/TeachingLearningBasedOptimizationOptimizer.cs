@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization;
 
+/// <summary>Implements Teaching-Learning-Based Optimization for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using teacher-phase mean displacement and learner-to-learner interaction without algorithm-specific tuning parameters</remarks>
 public sealed class TeachingLearningBasedOptimizationOptimizer :
     IMetaheuristic<double[], TeachingLearningBasedOptimizationParameters>
 {

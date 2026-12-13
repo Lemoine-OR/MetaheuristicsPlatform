@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones;
 
+/// <summary>Implements Bare Bones Particle Swarm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous optimization using velocity-free Gaussian sampling around personal/global best positions</remarks>
 public sealed class BareBonesParticleSwarmOptimizer :
     IMetaheuristic<double[], BareBonesPsoParameters>
 {

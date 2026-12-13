@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.SineCosine;
 
+/// <summary>Implements Sine Cosine Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with sine/cosine oscillation around the best destination</remarks>
 public sealed class SineCosineAlgorithmOptimizer :
     IMetaheuristic<double[], SineCosineAlgorithmParameters>
 {

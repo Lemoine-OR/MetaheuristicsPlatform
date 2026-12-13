@@ -7,6 +7,7 @@ public sealed class RinsMatheuristicParameters : IMetaheuristicParameters
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 4; // Expose the iteration budget used by the search loop.
     public double AgreementTolerance { get; init; } = 1e-6;
+    /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

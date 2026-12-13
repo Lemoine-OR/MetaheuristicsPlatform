@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch;
 
+/// <summary>Implements Symbiotic Organisms Search for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with parameter-free mutualism, commensalism and parasitism phases</remarks>
 public sealed class SymbioticOrganismsSearchOptimizer : IMetaheuristic<double[], SymbioticOrganismsSearchParameters>
 {
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

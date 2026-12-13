@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS;
 
+/// <summary>Implements Relaxation Enforced Neighborhood Search for the platform.</summary>
+/// <remarks>Catalog applicability: MIP/MINLP-style domains exposing a relaxation and exact restricted solve.</remarks>
 public sealed class RensMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<RensMatheuristicParameters>
 {

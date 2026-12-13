@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch;
 
+/// <summary>Implements Gravitational Search Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using fitness-dependent masses, decaying gravitational attraction and velocity updates</remarks>
 public sealed class GravitationalSearchOptimizer :
     IMetaheuristic<double[], GravitationalSearchParameters>
 {

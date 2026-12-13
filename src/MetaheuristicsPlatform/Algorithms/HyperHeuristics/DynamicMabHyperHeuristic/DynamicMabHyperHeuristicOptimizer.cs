@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.DynamicMabHyperHeuristic;
 
+/// <summary>Implements Dynamic Multi-Armed Bandit Adaptive Operator Selection for the platform.</summary>
+/// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class DynamicMabHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<DynamicMabHyperHeuristicParameters>
 {

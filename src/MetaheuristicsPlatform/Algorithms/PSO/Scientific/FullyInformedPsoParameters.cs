@@ -10,6 +10,7 @@ public sealed class FullyInformedPsoParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     public double TotalAccelerationCoefficient { get; init; } = 4.10;
     public double Kappa { get; init; } = 1.0;
+    /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = 0.5;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

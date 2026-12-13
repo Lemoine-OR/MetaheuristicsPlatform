@@ -6,6 +6,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa;
 
+/// <summary>Implements Deb Feasibility Rules Genetic Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
 public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstraintGaParameters>
 {
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -16,6 +18,12 @@ public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstrai
         Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true,
         References = new[] { DebConstraintGaOptimizerReferences.Primary }
     };
+/// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+/// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+/// <param name="parameters">Algorithm-specific configuration for this run.</param>
+/// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+/// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+/// <returns>The recorded optimization outcome.</returns>
 public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, DebConstraintGaParameters parameters, OptimizationOptions? options=null, CancellationToken cancellationToken=default)
 {
     ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);parameters.Validate();

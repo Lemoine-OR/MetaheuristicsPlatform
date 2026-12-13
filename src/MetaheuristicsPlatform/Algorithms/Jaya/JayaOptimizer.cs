@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.Jaya;
 
+/// <summary>Implements Jaya Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free population optimization that moves every variable toward the current best and away from the current worst without algorithm-specific control parameters</remarks>
 public sealed class JayaOptimizer :
     IMetaheuristic<double[], JayaParameters>
 {

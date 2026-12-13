@@ -6,6 +6,7 @@ public sealed class ReinforcementLearningGreatDelugeHyperHeuristicParameters : I
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
+    /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
     public double LearningRate { get; init; } = 0.2;
     public double Exploration { get; init; } = 1.0;
     public double RainSpeed { get; init; } = 0.001;

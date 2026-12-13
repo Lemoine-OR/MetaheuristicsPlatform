@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Knea;
 
+/// <summary>Implements Knee Point Driven Evolutionary Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class KneaOptimizer :
     IMultiobjectiveOptimizer<KneaParameters>
 {
@@ -25,6 +27,12 @@ public sealed class KneaOptimizer :
             References = new[] { KneaReferences.ZhangTianJin2015 }
         };
 
+    /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
+    /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
+    /// <returns>The recorded optimization outcome.</returns>
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         KneaParameters parameters,

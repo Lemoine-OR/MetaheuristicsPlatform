@@ -8,9 +8,13 @@ public sealed class CooperativePsoParameters : IMetaheuristicParameters
     public int SubswarmSize { get; init; } = 20;
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
+    /// <summary>Multiplier applied to the particle's previous velocity.</summary>
     public double InertiaWeight { get; init; } = 0.729844;
+    /// <summary>Coefficient weighting attraction toward a particle's own best position.</summary>
     public double CognitiveCoefficient { get; init; } = 1.49618;
+    /// <summary>Coefficient weighting attraction toward the social guide.</summary>
     public double SocialCoefficient { get; init; } = 1.49618;
+    /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = 0.5;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

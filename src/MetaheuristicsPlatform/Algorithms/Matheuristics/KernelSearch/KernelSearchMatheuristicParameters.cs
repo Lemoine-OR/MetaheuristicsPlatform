@@ -6,6 +6,7 @@ public sealed class KernelSearchMatheuristicParameters : IMetaheuristicParameter
 {
     public int KernelSize { get; init; } = 2;
     public int BucketSize { get; init; } = 2;
+    /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

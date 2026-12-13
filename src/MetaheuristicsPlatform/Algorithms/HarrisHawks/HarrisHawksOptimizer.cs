@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.HarrisHawks;
 
+/// <summary>Implements Harris Hawks Optimization for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using surprise-pounce exploration, besiege modes and Levy rapid dives</remarks>
 public sealed class HarrisHawksOptimizer :
     IMetaheuristic<double[], HarrisHawksOptimizerParameters>
 {

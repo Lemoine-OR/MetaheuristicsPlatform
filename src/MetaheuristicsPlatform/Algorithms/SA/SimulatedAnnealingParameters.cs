@@ -5,9 +5,11 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class SimulatedAnnealingParameters :
     IMetaheuristicParameters
 {
+    /// <summary>Effective temperature supplied at the start of cooling.</summary>
     public double InitialTemperature { get; init; } =
         1.0;
 
+    /// <summary>Configured lower bound on temperature.</summary>
     public double MinimumTemperature { get; init; } =
         1e-9;
 
@@ -53,6 +55,7 @@ public sealed class SimulatedAnnealingParameters :
     public bool StopAtMinimumTemperature { get; init; } =
         true;
 
+    /// <summary>Limit on consecutive samples that produce no move.</summary>
     public int MaximumConsecutiveSamplingFailures { get; init; } =
         64;
 

@@ -8,6 +8,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
+/// <summary>Implements Exploratory Harmony Search for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free global numerical optimization.</remarks>
 public sealed class ExploratoryHarmonySearchOptimizer :
     IMetaheuristic<double[], ExploratoryHarmonySearchParameters>
 {

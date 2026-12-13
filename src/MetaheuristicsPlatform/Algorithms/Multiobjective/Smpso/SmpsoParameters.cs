@@ -8,6 +8,7 @@ public sealed class SmpsoParameters : IMetaheuristicParameters
     public int ArchiveSize { get; init; } = 100; // Expose the archive size used by the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 250; // Expose the iteration budget used by the search loop.
+    /// <summary>Multiplier applied to the particle's previous velocity.</summary>
     public double InertiaWeight { get; init; } = 0.2;
     public double MinAcceleration { get; init; } = 1.0;
     public double MaxAcceleration { get; init; } = 2.5;

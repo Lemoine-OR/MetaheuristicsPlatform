@@ -7,6 +7,8 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm;
 
+/// <summary>Implements Bat Algorithm for the platform.</summary>
+/// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with frequency-tuned motion, pulse-rate local search and loudness acceptance</remarks>
 public sealed class BatAlgorithmOptimizer :
     IMetaheuristic<double[], BatAlgorithmParameters>
 {
