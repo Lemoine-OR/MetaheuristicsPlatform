@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for LargeNeighborhoodSearchBenchmarks together.
     private readonly LargeNeighborhoodSearchOptimizer<int,int> _optimizer =
-        new(
+        new( // Construct the value used for optimizer before invoking its consumers.
             new ConstantInitial(),
             new SyntheticDestroy(),
             new SyntheticRepair());
@@ -19,7 +19,7 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
     private readonly LargeNeighborhoodSearchParameters _parameters =
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
-            DestructionSize = 16,
+            DestructionSize = 16, // Set the constructed object's destruction size before using it.
             MaximumIterations = 500 // Bound the number of search updates this fixture can run.
         }; // Keep the completed fixture settings together as one input.
 
@@ -38,7 +38,7 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
             OptimizationSense.Minimize;
 
         public double Evaluate(
-            int solution) =>
+            int solution) => // Use the solution representation supplied by the caller.
             Math.Abs(
                 solution); // Pass the solution representation to Abs.
     } // End the fixture scope for SyntheticProblem.
@@ -57,7 +57,7 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
     { // Keep scenario setup and checks for SyntheticDestroy together.
         public int Destroy(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            int destructionSize,
+            int destructionSize, // Use the caller's destruction size to scope this operation.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
@@ -68,7 +68,7 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
             partialSolution -=
                 removed;
 
-            return removed;
+            return removed; // Pass the resulting removed back to the caller.
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for SyntheticDestroy.
 

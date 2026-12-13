@@ -25,10 +25,10 @@ public class HarmonySearchBenchmarks // Keep the benchmark operation with the re
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             HarmonyMemorySize = 20, // Fix the number of retained harmonies in the fixture.
-            MaximumImprovisations = 200,
-            HarmonyMemoryConsiderationRate = 0.9,
-            PitchAdjustmentRate = 0.3,
-            PitchAdjustmentBandwidth = 0.1
+            MaximumImprovisations = 200, // Set the constructed object's maximum improvisations before using it.
+            HarmonyMemoryConsiderationRate = 0.9, // Set the constructed object's harmony memory consideration rate before using it.
+            PitchAdjustmentRate = 0.3, // Set the constructed object's pitch adjustment rate before using it.
+            PitchAdjustmentBandwidth = 0.1 // Set the constructed object's pitch adjustment bandwidth before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.

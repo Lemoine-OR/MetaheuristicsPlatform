@@ -46,7 +46,7 @@ public sealed class FullyInformedPsoScientificTests // Group the scenarios that 
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.

@@ -42,17 +42,17 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
     public PsoInfluenceDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "canonical-best-neighborhood",
-        Name = "Canonical Cognitive + Best-Neighborhood Influence",
-        UsesOwnPersonalBest = true,
-        UsesSingleNeighborhoodGuide = true,
-        UsesAllInformers = false,
-        IsPublishedExactStructure = true,
-        References = new[]
+        Name = "Canonical Cognitive + Best-Neighborhood Influence", // Set the constructed object's name before using it.
+        UsesOwnPersonalBest = true, // Set the constructed object's uses own personal best before using it.
+        UsesSingleNeighborhoodGuide = true, // Set the constructed object's uses single neighborhood guide before using it.
+        UsesAllInformers = false, // Set the constructed object's uses all informers before using it.
+        IsPublishedExactStructure = true, // Set the constructed object's is published exact structure before using it.
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             PsoSocialReferences.KennedyEberhart1995,
             PsoSocialReferences.ClercKennedy2002
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Writes the social attraction contribution for a particle into caller-supplied storage.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
@@ -83,7 +83,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
             context.GetPersonalBestPosition(particle); // Compute the particle's historical best state using the operation and inputs below.
 
         int guide =
-            BestNeighborhoodGuideSelector.Select(
+            BestNeighborhoodGuideSelector.Select( // Compute guide from the inputs supplied in the following call.
                 particle, // Use the index of the particle being processed when determining the next selection.
                 context); // Use the context carrying run state and services when determining the next selection.
 
@@ -102,7 +102,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
                 random.NextDouble() *
                 (guideBest[d] - current[d]);
 
-            destination[d] = cognitive + social;
+            destination[d] = cognitive + social; // Store this step's value in the selected entry of destination.
         } // Finish the current indexed update before advancing d.
     } // Complete the calculation before returning to the surrounding algorithm.
 } // End the scope of the members that make up CanonicalBestInfluencePolicy.

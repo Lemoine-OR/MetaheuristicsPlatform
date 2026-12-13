@@ -75,8 +75,8 @@ public sealed class PraisRibeiroReactiveAlphaController
                 } // Continue into the operation only when the guard permits it.
             } // Finish the current indexed update before advancing j.
 
-            _alphas[i] = alpha;
-            _probabilities[i] = uniform;
+            _alphas[i] = alpha; // Store this step's value in the selected entry of _alphas.
+            _probabilities[i] = uniform; // Store this step's value in the selected entry of _probabilities.
         } // Finish the current indexed update before advancing i.
 
         _bestObjective = sense.WorstValue(); // Update the best objective recorded so far for the current search step.
@@ -124,8 +124,8 @@ public sealed class PraisRibeiroReactiveAlphaController
     /// been observed at least once.
     /// </summary>
     public void Observe(
-        int alphaIndex,
-        double objective)
+        int alphaIndex, // Use the caller's alpha index to scope this operation.
+        double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for Observe to the current operation.
         if ((uint)alphaIndex >= (uint)_alphas.Length)
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -144,11 +144,11 @@ public sealed class PraisRibeiroReactiveAlphaController
         if (count == 1)
         { // Keep the work that requires this condition separate from its alternative.
             _distinctObserved++;
-            _means[alphaIndex] = objective;
+            _means[alphaIndex] = objective; // Store this step's value in the selected entry of _means.
         } // Finish the selected case before the common continuation.
-        else
+        else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
-            _means[alphaIndex] +=
+            _means[alphaIndex] += // Accumulate the contribution in the selected entry of _means.
                 (objective - _means[alphaIndex]) / count;
         } // Finish the alternative path before continuing.
 
@@ -174,7 +174,7 @@ public sealed class PraisRibeiroReactiveAlphaController
     { // Limit intermediate state for RecomputeProbabilities to the current operation.
         if (!_hasBest)
         {
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         if (!(_bestObjective > 0.0))
@@ -197,7 +197,7 @@ public sealed class PraisRibeiroReactiveAlphaController
             } // Continue into the operation only when the guard permits it.
 
             double quality =
-                _sense == OptimizationSense.Minimize
+                _sense == OptimizationSense.Minimize // Resolve quality using the condition that selects the appropriate value.
                     ? _bestObjective / average
                     : average / _bestObjective;
 
@@ -207,7 +207,7 @@ public sealed class PraisRibeiroReactiveAlphaController
                     "Reactive GRASP produced an invalid Prais-Ribeiro quality weight.");
             } // Keep the validation failure inside the guard condition.
 
-            _probabilities[i] = quality;
+            _probabilities[i] = quality; // Store this step's value in the selected entry of _probabilities.
             qualitySum += quality;
         } // Finish the current indexed update before advancing i.
 
@@ -221,7 +221,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         for (int i = 0; i < _probabilities.Length; i++) // Visit each element of _probabilities in index order.
         { // Process the current item selected by the i index.
-            _probabilities[i] *= inverse;
+            _probabilities[i] *= inverse; // Scale the selected entry of _probabilities in place.
         } // Finish the current indexed update before advancing i.
 
         _probabilityUpdates++;

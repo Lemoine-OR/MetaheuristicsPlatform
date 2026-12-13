@@ -15,29 +15,29 @@ internal enum RestartCmaEsStrategy
 internal static class RestartCmaEsKernel
 { // Keep the implementation and owned state for RestartCmaEsKernel within this type.
     private readonly record struct RunPlan(
-        int RestartIndex,
+        int RestartIndex, // Use the caller's restart index to scope this operation.
         RestartCmaEsRegime Regime,
-        int PopulationSize,
-        double InitialStepSize,
+        int PopulationSize, // Use the caller's population size to scope this operation.
+        double InitialStepSize, // Use the caller's initial step size to scope this operation.
         double[] InitialMean);
 
     private readonly record struct RunOutcome(
         bool GlobalStop,
         StoppingDecision StopDecision,
-        long EvaluationCount,
+        long EvaluationCount, // Use the caller's evaluation count to scope this operation.
         int CompleteGenerations,
         double LastSigma,
         double LastConditionNumber);
 
     public static OptimizationResult<double[]> Optimize(
-        MetaheuristicDescriptor descriptor,
+        MetaheuristicDescriptor descriptor, // Use the implementation descriptor supplied by the caller.
         RestartCmaEsStrategy strategy,
-        IOptimizationProblem<double[]> problem,
-        RestartCmaEsParameters parameters,
-        ISolutionCloner<double[]> solutionCloner,
+        IOptimizationProblem<double[]> problem, // Use the problem definition supplied by the caller.
+        RestartCmaEsParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<double[]> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
-        OptimizationOptions? options,
-        IOptimizationCallback<double[]>? callback,
+        OptimizationOptions? options, // Use the configured execution controls supplied by the caller.
+        IOptimizationCallback<double[]>? callback, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
@@ -67,22 +67,22 @@ internal static class RestartCmaEsKernel
         } // Continue into the operation only when the guard permits it.
 
         int lambda0 =
-            parameters.InitialPopulationSize > 0
+            parameters.InitialPopulationSize > 0 // Resolve lambda0 using the condition that selects the appropriate value.
                 ? parameters.InitialPopulationSize
                 : Math.Max(
-                    2,
-                    4 +
+                    2, // Use this as the first value in the max comparison.
+                    4 + // Compare against this second value before choosing the max.
                     (int)Math.Floor(
                         3.0 *
                         Math.Log(dimension)));
 
         double sigma0 =
-            ResolveInitialStepSize(
+            ResolveInitialStepSize( // Compute sigma0 from the inputs supplied in the following call.
                 searchSpace, // Pass the search-space representation and bounds to ResolveInitialStepSize.
                 parameters.InitialStepSize); // Use the configured initial step size for this operation.
 
         double[] firstMean =
-            ResolveFirstMean(
+            ResolveFirstMean( // Compute first mean from the inputs supplied in the following call.
                 searchSpace, // Pass the search-space representation and bounds to ResolveFirstMean.
                 parameters.InitialMean); // Use the configured initial mean for this operation.
 
@@ -103,36 +103,36 @@ internal static class RestartCmaEsKernel
             parameters.MaximumRestarts + 1;
 
         RunPlan lastPlan =
-            new(
-                RestartIndex: 0,
-                Regime: RestartCmaEsRegime.Initial,
-                PopulationSize: lambda0,
-                InitialStepSize: sigma0,
-                InitialMean: firstMean);
+            new( // Construct the value used for last plan before invoking its consumers.
+                RestartIndex: 0, // Set the restart index input explicitly for the target-typed constructor.
+                Regime: RestartCmaEsRegime.Initial, // Set the regime input explicitly for the target-typed constructor.
+                PopulationSize: lambda0, // Set the population size input explicitly for the target-typed constructor.
+                InitialStepSize: sigma0, // Set the initial step size input explicitly for the target-typed constructor.
+                InitialMean: firstMean); // Set the initial mean input explicitly for the target-typed constructor.
 
         RunOutcome lastOutcome =
-            new(
-                GlobalStop: false,
-                StopDecision:
+            new( // Construct the value used for last outcome before invoking its consumers.
+                GlobalStop: false, // Set the global stop input explicitly for the target-typed constructor.
+                StopDecision: // Set the stop decision input explicitly for the target-typed constructor.
                     StoppingDecision.Continue(
                         "NotStarted"),
-                EvaluationCount: 0,
-                CompleteGenerations: 0,
-                LastSigma: sigma0,
-                LastConditionNumber: 1.0);
+                EvaluationCount: 0, // Set the evaluation count input explicitly for the target-typed constructor.
+                CompleteGenerations: 0, // Set the complete generations input explicitly for the target-typed constructor.
+                LastSigma: sigma0, // Set the last sigma input explicitly for the target-typed constructor.
+                LastConditionNumber: 1.0); // Set the last condition number input explicitly for the target-typed constructor.
 
         RestartCmaEsState initialState =
-            new(
-                RestartIndex: 0,
-                Regime: RestartCmaEsRegime.Initial,
-                GenerationInRestart: 0,
-                PopulationSize: lambda0,
-                ParentCount: Math.Max(1, lambda0 / 2),
-                StepSize: sigma0,
-                ConditionNumberEstimate: 1.0,
-                LargePopulationEvaluationBudget: 0,
-                SmallPopulationEvaluationBudget: 0,
-                GenerationBestFitness: null);
+            new( // Construct the value used for initial state before invoking its consumers.
+                RestartIndex: 0, // Set the restart index input explicitly for the target-typed constructor.
+                Regime: RestartCmaEsRegime.Initial, // Set the regime input explicitly for the target-typed constructor.
+                GenerationInRestart: 0, // Set the generation in restart input explicitly for the target-typed constructor.
+                PopulationSize: lambda0, // Set the population size input explicitly for the target-typed constructor.
+                ParentCount: Math.Max(1, lambda0 / 2), // Set the parent count input explicitly for the target-typed constructor.
+                StepSize: sigma0, // Set the step size input explicitly for the target-typed constructor.
+                ConditionNumberEstimate: 1.0, // Set the condition number estimate input explicitly for the target-typed constructor.
+                LargePopulationEvaluationBudget: 0, // Set the large population evaluation budget input explicitly for the target-typed constructor.
+                SmallPopulationEvaluationBudget: 0, // Set the small population evaluation budget input explicitly for the target-typed constructor.
+                GenerationBestFitness: null); // Set the generation best fitness input explicitly for the target-typed constructor.
 
         context.Start(initialState);
 
@@ -146,11 +146,11 @@ internal static class RestartCmaEsKernel
             { // Keep the work that requires this condition separate from its alternative.
                 plan =
                     new RunPlan(
-                        RestartIndex: 0,
-                        Regime: RestartCmaEsRegime.Initial,
-                        PopulationSize: lambda0,
-                        InitialStepSize: sigma0,
-                        InitialMean: firstMean);
+                        RestartIndex: 0, // Set the restart index input explicitly for RunPlan.
+                        Regime: RestartCmaEsRegime.Initial, // Set the regime input explicitly for RunPlan.
+                        PopulationSize: lambda0, // Set the population size input explicitly for RunPlan.
+                        InitialStepSize: sigma0, // Set the initial step size input explicitly for RunPlan.
+                        InitialMean: firstMean); // Set the initial mean input explicitly for RunPlan.
             } // Finish the selected case before the common continuation.
             else if (strategy == RestartCmaEsStrategy.Ipop)
             { // Keep the work that requires this condition separate from its alternative.
@@ -158,20 +158,20 @@ internal static class RestartCmaEsKernel
 
                 plan =
                     new RunPlan(
-                        RestartIndex: run,
-                        Regime: RestartCmaEsRegime.LargePopulation,
-                        PopulationSize:
+                        RestartIndex: run, // Set the restart index input explicitly for RunPlan.
+                        Regime: RestartCmaEsRegime.LargePopulation, // Set the regime input explicitly for RunPlan.
+                        PopulationSize: // Set the population size input explicitly for RunPlan.
                             ResolveLargePopulation(
                                 lambda0,
-                                largeRestartIndex,
+                                largeRestartIndex, // Use the current large restart index for ResolveLargePopulation.
                                 parameters.PopulationMultiplier), // Use the configured population multiplier for this operation.
-                        InitialStepSize: sigma0,
-                        InitialMean:
+                        InitialStepSize: sigma0, // Set the initial step size input explicitly for RunPlan.
+                        InitialMean: // Set the initial mean input explicitly for RunPlan.
                             SampleUniformMean(
                                 searchSpace, // Use the search-space representation and bounds when determining the next selection.
                                 context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 bool chooseLarge =
                     largeBudget <= smallBudget;
@@ -182,43 +182,43 @@ internal static class RestartCmaEsKernel
 
                     plan =
                         new RunPlan(
-                            RestartIndex: run,
-                            Regime: RestartCmaEsRegime.LargePopulation,
-                            PopulationSize:
+                            RestartIndex: run, // Set the restart index input explicitly for RunPlan.
+                            Regime: RestartCmaEsRegime.LargePopulation, // Set the regime input explicitly for RunPlan.
+                            PopulationSize: // Set the population size input explicitly for RunPlan.
                                 ResolveLargePopulation(
                                     lambda0,
-                                    largeRestartIndex,
+                                    largeRestartIndex, // Use the current large restart index for ResolveLargePopulation.
                                     parameters.PopulationMultiplier), // Use the configured population multiplier for this operation.
-                            InitialStepSize: sigma0,
-                            InitialMean:
+                            InitialStepSize: sigma0, // Set the initial step size input explicitly for RunPlan.
+                            InitialMean: // Set the initial mean input explicitly for RunPlan.
                                 SampleUniformMean(
                                     searchSpace, // Use the search-space representation and bounds when determining the next selection.
                                     context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
                 } // Finish the selected case before the common continuation.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     int currentLargePopulation =
-                        ResolveLargePopulation(
+                        ResolveLargePopulation( // Compute current large population from the inputs supplied in the following call.
                             lambda0,
                             Math.Max(1, largeRestartIndex),
                             parameters.PopulationMultiplier); // Use the configured population multiplier for this operation.
 
                     plan =
                         new RunPlan(
-                            RestartIndex: run,
-                            Regime: RestartCmaEsRegime.SmallPopulation,
-                            PopulationSize:
+                            RestartIndex: run, // Set the restart index input explicitly for RunPlan.
+                            Regime: RestartCmaEsRegime.SmallPopulation, // Set the regime input explicitly for RunPlan.
+                            PopulationSize: // Set the population size input explicitly for RunPlan.
                                 ResolveBipopSmallPopulation(
                                     lambda0,
                                     currentLargePopulation,
                                     context.Random.NextDouble()),
-                            InitialStepSize:
+                            InitialStepSize: // Set the initial step size input explicitly for RunPlan.
                                 sigma0 *
                                 Math.Pow( // Apply the specified exponent to the supplied base.
                                     10.0,
                                     -2.0 *
                                     context.Random.NextDouble()),
-                            InitialMean:
+                            InitialMean: // Set the initial mean input explicitly for RunPlan.
                                 SampleUniformMean(
                                     searchSpace, // Use the search-space representation and bounds when determining the next selection.
                                     context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
@@ -229,7 +229,7 @@ internal static class RestartCmaEsKernel
                 context.State.Evaluations;
 
             RunOutcome outcome =
-                RunOne(
+                RunOne( // Compute outcome from the inputs supplied in the following call.
                     context, // Pass the context carrying run state and services to RunOne.
                     continuousProblem, // Pass the problem definition to RunOne.
                     parameters, // Pass the method-specific settings to RunOne.
@@ -253,7 +253,7 @@ internal static class RestartCmaEsKernel
             { // Keep the work that requires this condition separate from its alternative.
                 largeBudget += evaluationsUsed;
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 // In BIPOP, the initial run is accounted on the small-budget
                 // side. This guarantees that the first actual restart enters
@@ -264,21 +264,21 @@ internal static class RestartCmaEsKernel
             if (outcome.GlobalStop)
             {
                 RestartCmaEsState finalState =
-                    new(
-                        RestartIndex: plan.RestartIndex,
-                        Regime: plan.Regime,
-                        GenerationInRestart: outcome.CompleteGenerations,
+                    new( // Construct the value used for final state before invoking its consumers.
+                        RestartIndex: plan.RestartIndex, // Set the restart index input explicitly for the target-typed constructor.
+                        Regime: plan.Regime, // Set the regime input explicitly for the target-typed constructor.
+                        GenerationInRestart: outcome.CompleteGenerations, // Set the generation in restart input explicitly for the target-typed constructor.
                         PopulationSize: plan.PopulationSize, // Initialize the constructed value using the configured population size.
-                        ParentCount:
+                        ParentCount: // Set the parent count input explicitly for the target-typed constructor.
                             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                                1,
-                                plan.PopulationSize / 2),
-                        StepSize: outcome.LastSigma,
-                        ConditionNumberEstimate:
+                                1, // Use this as the first value in the max comparison.
+                                plan.PopulationSize / 2), // Compare against this second value before choosing the max.
+                        StepSize: outcome.LastSigma, // Set the step size input explicitly for the target-typed constructor.
+                        ConditionNumberEstimate: // Set the condition number estimate input explicitly for the target-typed constructor.
                             outcome.LastConditionNumber,
-                        LargePopulationEvaluationBudget: largeBudget,
-                        SmallPopulationEvaluationBudget: smallBudget,
-                        GenerationBestFitness: null);
+                        LargePopulationEvaluationBudget: largeBudget, // Set the large population evaluation budget input explicitly for the target-typed constructor.
+                        SmallPopulationEvaluationBudget: smallBudget, // Set the small population evaluation budget input explicitly for the target-typed constructor.
+                        GenerationBestFitness: null); // Set the generation best fitness input explicitly for the target-typed constructor.
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     outcome.StopDecision,
@@ -287,31 +287,31 @@ internal static class RestartCmaEsKernel
         } // Finish the current indexed update before advancing run.
 
         string criterion =
-            strategy == RestartCmaEsStrategy.Ipop
+            strategy == RestartCmaEsStrategy.Ipop // Resolve criterion using the condition that selects the appropriate value.
                 ? "MaximumIpopCmaEsRestarts"
                 : "MaximumBipopCmaEsRestarts";
 
         string message =
-            strategy == RestartCmaEsStrategy.Ipop
+            strategy == RestartCmaEsStrategy.Ipop // Resolve message using the condition that selects the appropriate value.
                 ? "The configured IPOP-CMA-ES restart limit was reached."
                 : "The configured BIPOP-CMA-ES restart limit was reached.";
 
         RestartCmaEsState completedState =
-            new(
-                RestartIndex: lastPlan.RestartIndex,
-                Regime: lastPlan.Regime,
-                GenerationInRestart: lastOutcome.CompleteGenerations,
+            new( // Construct the value used for completed state before invoking its consumers.
+                RestartIndex: lastPlan.RestartIndex, // Set the restart index input explicitly for the target-typed constructor.
+                Regime: lastPlan.Regime, // Set the regime input explicitly for the target-typed constructor.
+                GenerationInRestart: lastOutcome.CompleteGenerations, // Set the generation in restart input explicitly for the target-typed constructor.
                 PopulationSize: lastPlan.PopulationSize, // Initialize the constructed value using the configured population size.
-                ParentCount:
+                ParentCount: // Set the parent count input explicitly for the target-typed constructor.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                        1,
-                        lastPlan.PopulationSize / 2),
-                StepSize: lastOutcome.LastSigma,
-                ConditionNumberEstimate:
+                        1, // Use this as the first value in the max comparison.
+                        lastPlan.PopulationSize / 2), // Compare against this second value before choosing the max.
+                StepSize: lastOutcome.LastSigma, // Set the step size input explicitly for the target-typed constructor.
+                ConditionNumberEstimate: // Set the condition number estimate input explicitly for the target-typed constructor.
                     lastOutcome.LastConditionNumber,
-                LargePopulationEvaluationBudget: largeBudget,
-                SmallPopulationEvaluationBudget: smallBudget,
-                GenerationBestFitness: null);
+                LargePopulationEvaluationBudget: largeBudget, // Set the large population evaluation budget input explicitly for the target-typed constructor.
+                SmallPopulationEvaluationBudget: smallBudget, // Set the small population evaluation budget input explicitly for the target-typed constructor.
+                GenerationBestFitness: null); // Set the generation best fitness input explicitly for the target-typed constructor.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
@@ -321,9 +321,9 @@ internal static class RestartCmaEsKernel
     } // End the run after its result or stopping path has been resolved.
 
     private static RunOutcome RunOne(
-        OptimizationContext<double[]> context,
-        ISpanContinuousOptimizationProblem continuousProblem,
-        RestartCmaEsParameters parameters,
+        OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
+        ISpanContinuousOptimizationProblem continuousProblem, // Use the problem definition supplied by the caller.
+        RestartCmaEsParameters parameters, // Use the method-specific settings supplied by the caller.
         RunPlan plan,
         long largeBudget,
         long smallBudget,
@@ -337,8 +337,8 @@ internal static class RestartCmaEsKernel
 
         int mu =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                1,
-                lambda / 2);
+                1, // Use this as the first value in the max comparison.
+                lambda / 2); // Compare against this second value before choosing the max.
 
         double[] weights = // Compute the configured weight data once for the operations that follow.
             BuildPositiveWeights(mu); // Compute the configured weight data using the operation and inputs below.
@@ -367,7 +367,7 @@ internal static class RestartCmaEsKernel
             1.0 +
             (2.0 *
              Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                 0.0,
+                 0.0, // Use this as the first value in the max comparison.
                  Math.Sqrt( // Take the square root of the expression assembled below.
                      (muEffective - 1.0) /
                      (n + 1.0)) -
@@ -386,8 +386,8 @@ internal static class RestartCmaEsKernel
 
         double cMu =
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                1.0 - c1,
-                (2.0 *
+                1.0 - c1, // Use this as the first value in the min comparison.
+                (2.0 * // Compare against this second value before choosing the min.
                  (muEffective -
                   2.0 +
                   (1.0 / muEffective))) /
@@ -407,10 +407,10 @@ internal static class RestartCmaEsKernel
             plan.InitialStepSize;
 
         double[] covariance =
-            new double[dimension * dimension];
+            new double[dimension * dimension]; // Reserve the ordered storage for covariance before its entries are used.
 
         double[] eigenvectors =
-            new double[dimension * dimension];
+            new double[dimension * dimension]; // Reserve the ordered storage for eigenvectors before its entries are used.
 
         double[] axisScales =
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
@@ -423,9 +423,9 @@ internal static class RestartCmaEsKernel
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            covariance[(i * dimension) + i] = 1.0;
-            eigenvectors[(i * dimension) + i] = 1.0;
-            axisScales[i] = 1.0;
+            covariance[(i * dimension) + i] = 1.0; // Store this step's value in the selected entry of covariance.
+            eigenvectors[(i * dimension) + i] = 1.0; // Store this step's value in the selected entry of eigenvectors.
+            axisScales[i] = 1.0; // Store this step's value in the selected entry of axisScales.
         } // Finish the current indexed update before advancing i.
 
         double conditionNumber = 1.0;
@@ -434,23 +434,23 @@ internal static class RestartCmaEsKernel
             new double[lambda][]; // Allocate the array that will hold the parent population.
 
         double[][] normalizedSteps =
-            new double[lambda][];
+            new double[lambda][]; // Reserve the ordered storage for normalized steps before its entries are used.
 
         double[] fitness = // Allocate storage for the fitness data before filling its entries.
             new double[lambda]; // Allocate the array that will hold the fitness data.
 
         int[] order =
-            new int[lambda];
+            new int[lambda]; // Reserve the ordered storage for order before its entries are used.
 
         for (int k = 0; k < lambda; k++)
         { // Process the current item selected by the k index.
             population[k] = // Write the indexed entry from the parent population into its indexed slot.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-            normalizedSteps[k] =
+            normalizedSteps[k] = // Store this step's value in the selected entry of normalizedSteps.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-            order[k] = k;
+            order[k] = k; // Store this step's value in the selected entry of order.
         } // Finish the current indexed update before advancing k.
 
         double[] z =
@@ -466,13 +466,13 @@ internal static class RestartCmaEsKernel
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         var gaussian =
-            new CmaEsGaussianSampler();
+            new CmaEsGaussianSampler(); // Construct the value used for gaussian before invoking its consumers.
 
         long evaluationsBefore =
             context.State.Evaluations;
 
         for (int generation = 1;
-             generation <= parameters.MaximumGenerationsPerRestart;
+             generation <= parameters.MaximumGenerationsPerRestart; // Keep this pass within the range ending at parameters.MaximumGenerationsPerRestart.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -506,7 +506,7 @@ internal static class RestartCmaEsKernel
                 } // Finish the current indexed update before advancing i.
 
                 continuousProblem.SearchSpace.Clamp(
-                    candidate.AsSpan());
+                    candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double[] step = // Read the size of the proposed update from the relevant indexed position.
                     normalizedSteps[k];
@@ -521,16 +521,16 @@ internal static class RestartCmaEsKernel
 
                 RestartCmaEsState state =
                     new( // Construct the value that holds the current algorithm state.
-                        RestartIndex: plan.RestartIndex,
-                        Regime: plan.Regime,
-                        GenerationInRestart: generation - 1,
-                        PopulationSize: lambda,
-                        ParentCount: mu,
-                        StepSize: sigma,
-                        ConditionNumberEstimate: conditionNumber,
-                        LargePopulationEvaluationBudget: largeBudget,
-                        SmallPopulationEvaluationBudget: smallBudget,
-                        GenerationBestFitness: generationBest);
+                        RestartIndex: plan.RestartIndex, // Set the restart index input explicitly for the target-typed constructor.
+                        Regime: plan.Regime, // Set the regime input explicitly for the target-typed constructor.
+                        GenerationInRestart: generation - 1, // Set the generation in restart input explicitly for the target-typed constructor.
+                        PopulationSize: lambda, // Set the population size input explicitly for the target-typed constructor.
+                        ParentCount: mu, // Set the parent count input explicitly for the target-typed constructor.
+                        StepSize: sigma, // Set the step size input explicitly for the target-typed constructor.
+                        ConditionNumberEstimate: conditionNumber, // Set the condition number estimate input explicitly for the target-typed constructor.
+                        LargePopulationEvaluationBudget: largeBudget, // Set the large population evaluation budget input explicitly for the target-typed constructor.
+                        SmallPopulationEvaluationBudget: smallBudget, // Set the small population evaluation budget input explicitly for the target-typed constructor.
+                        GenerationBestFitness: generationBest); // Set the generation best fitness input explicitly for the target-typed constructor.
 
                 double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -562,15 +562,15 @@ internal static class RestartCmaEsKernel
                 { // Honor the current stop decision before attempting more search work.
                     return // Package this path's result using RunOutcome.
                         new RunOutcome(
-                            GlobalStop: true,
-                            StopDecision: partialStop,
-                            EvaluationCount:
+                            GlobalStop: true, // Set the global stop input explicitly for RunOutcome.
+                            StopDecision: partialStop, // Set the stop decision input explicitly for RunOutcome.
+                            EvaluationCount: // Set the evaluation count input explicitly for RunOutcome.
                                 context.State.Evaluations -
                                 evaluationsBefore,
-                            CompleteGenerations:
+                            CompleteGenerations: // Set the complete generations input explicitly for RunOutcome.
                                 generation - 1,
-                            LastSigma: sigma,
-                            LastConditionNumber: conditionNumber);
+                            LastSigma: sigma, // Set the last sigma input explicitly for RunOutcome.
+                            LastConditionNumber: conditionNumber); // Set the last condition number input explicitly for RunOutcome.
                 } // Keep the termination handling within the positive stop branch.
             } // Finish the current indexed update before advancing k.
 
@@ -608,7 +608,7 @@ internal static class RestartCmaEsKernel
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                deltaMean[i] =
+                deltaMean[i] = // Store this step's value in the selected entry of deltaMean.
                     (mean[i] -
                      oldMean[i]) /
                     sigma;
@@ -628,7 +628,7 @@ internal static class RestartCmaEsKernel
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                pSigma[i] =
+                pSigma[i] = // Store this step's value in the selected entry of pSigma.
                     ((1.0 - cSigma) *
                      pSigma[i]) +
                     (sigmaPathScale *
@@ -655,7 +655,7 @@ internal static class RestartCmaEsKernel
                  (2.0 / (n + 1.0)));
 
             double covariancePathScale =
-                hSigma
+                hSigma // Resolve covariance path scale using the condition that selects the appropriate value.
                     ? Math.Sqrt(
                           cC *
                           (2.0 - cC) *
@@ -664,7 +664,7 @@ internal static class RestartCmaEsKernel
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                pC[i] =
+                pC[i] = // Store this step's value in the selected entry of pC.
                     ((1.0 - cC) *
                      pC[i]) +
                     (covariancePathScale *
@@ -682,12 +682,12 @@ internal static class RestartCmaEsKernel
                       (2.0 - cC));
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
-                 row < dimension;
-                 row++)
+                 row < dimension; // Keep this pass within the range ending at dimension.
+                 row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
                 for (int column = 0;
-                     column <= row;
-                     column++)
+                     column <= row; // Keep this pass within the range ending at row.
+                     column++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the column index.
                     int rc =
                         (row * dimension) +
@@ -705,8 +705,8 @@ internal static class RestartCmaEsKernel
                     double rankMu = 0.0;
 
                     for (int rank = 0;
-                         rank < mu;
-                         rank++)
+                         rank < mu; // Keep this pass within the range ending at mu.
+                         rank++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the rank index.
                         int index =
                             order[rank];
@@ -730,10 +730,10 @@ internal static class RestartCmaEsKernel
                             "Restart CMA-ES covariance update became non-finite.");
                     } // Keep the validation failure inside the guard condition.
 
-                    covariance[rc] =
+                    covariance[rc] = // Store this step's value in the selected entry of covariance.
                         updated;
 
-                    covariance[
+                    covariance[ // Store this step's value in the selected entry of covariance.
                         (column * dimension) +
                         row] =
                         updated;
@@ -774,17 +774,17 @@ internal static class RestartCmaEsKernel
             } // Keep the validation failure inside the guard condition.
 
             RestartCmaEsState completed =
-                new(
-                    RestartIndex: plan.RestartIndex,
-                    Regime: plan.Regime,
+                new( // Construct the value used for completed before invoking its consumers.
+                    RestartIndex: plan.RestartIndex, // Set the restart index input explicitly for the target-typed constructor.
+                    Regime: plan.Regime, // Set the regime input explicitly for the target-typed constructor.
                     GenerationInRestart: generation, // Initialize the constructed value using the current generation index.
-                    PopulationSize: lambda,
-                    ParentCount: mu,
-                    StepSize: sigma,
-                    ConditionNumberEstimate: conditionNumber,
-                    LargePopulationEvaluationBudget: largeBudget,
-                    SmallPopulationEvaluationBudget: smallBudget,
-                    GenerationBestFitness: generationBest);
+                    PopulationSize: lambda, // Set the population size input explicitly for the target-typed constructor.
+                    ParentCount: mu, // Set the parent count input explicitly for the target-typed constructor.
+                    StepSize: sigma, // Set the step size input explicitly for the target-typed constructor.
+                    ConditionNumberEstimate: conditionNumber, // Set the condition number estimate input explicitly for the target-typed constructor.
+                    LargePopulationEvaluationBudget: largeBudget, // Set the large population evaluation budget input explicitly for the target-typed constructor.
+                    SmallPopulationEvaluationBudget: smallBudget, // Set the small population evaluation budget input explicitly for the target-typed constructor.
+                    GenerationBestFitness: generationBest); // Set the generation best fitness input explicitly for the target-typed constructor.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 generationBest,
@@ -797,14 +797,14 @@ internal static class RestartCmaEsKernel
             { // Honor the current stop decision before attempting more search work.
                 return // Package this path's result using RunOutcome.
                     new RunOutcome(
-                        GlobalStop: true,
-                        StopDecision: globalStop,
-                        EvaluationCount:
+                        GlobalStop: true, // Set the global stop input explicitly for RunOutcome.
+                        StopDecision: globalStop, // Set the stop decision input explicitly for RunOutcome.
+                        EvaluationCount: // Set the evaluation count input explicitly for RunOutcome.
                             context.State.Evaluations -
                             evaluationsBefore,
                         CompleteGenerations: generation, // Pass the current generation index to RunOutcome.
-                        LastSigma: sigma,
-                        LastConditionNumber: conditionNumber);
+                        LastSigma: sigma, // Set the last sigma input explicitly for RunOutcome.
+                        LastConditionNumber: conditionNumber); // Set the last condition number input explicitly for RunOutcome.
             } // Keep the termination handling within the positive stop branch.
 
             if (conditionNumber >=
@@ -812,44 +812,44 @@ internal static class RestartCmaEsKernel
             {
                 return // Package this path's result using RunOutcome.
                     new RunOutcome(
-                        GlobalStop: false,
-                        StopDecision:
+                        GlobalStop: false, // Set the global stop input explicitly for RunOutcome.
+                        StopDecision: // Set the stop decision input explicitly for RunOutcome.
                             StoppingDecision.Continue(
                                 "RestartConditionNumber"),
-                        EvaluationCount:
+                        EvaluationCount: // Set the evaluation count input explicitly for RunOutcome.
                             context.State.Evaluations -
                             evaluationsBefore,
                         CompleteGenerations: generation, // Pass the current generation index to RunOutcome.
-                        LastSigma: sigma,
-                        LastConditionNumber: conditionNumber);
+                        LastSigma: sigma, // Set the last sigma input explicitly for RunOutcome.
+                        LastConditionNumber: conditionNumber); // Set the last condition number input explicitly for RunOutcome.
             }
         } // Finish the current indexed update before advancing generation.
 
         return // Package this path's result using RunOutcome.
             new RunOutcome(
-                GlobalStop: false,
-                StopDecision:
+                GlobalStop: false, // Set the global stop input explicitly for RunOutcome.
+                StopDecision: // Set the stop decision input explicitly for RunOutcome.
                     StoppingDecision.Continue(
                         "RestartGenerationLimit"),
-                EvaluationCount:
+                EvaluationCount: // Set the evaluation count input explicitly for RunOutcome.
                     context.State.Evaluations -
                     evaluationsBefore,
                 CompleteGenerations: // Use the configured maximum generations per restart for this operation.
                     parameters.MaximumGenerationsPerRestart,
-                LastSigma: sigma,
-                LastConditionNumber: conditionNumber);
+                LastSigma: sigma, // Set the last sigma input explicitly for RunOutcome.
+                LastConditionNumber: conditionNumber); // Set the last condition number input explicitly for RunOutcome.
     } // End RunOne after resolving its result or failure path.
 
     private static int ResolveLargePopulation(
         int initialPopulation,
-        int largeRestartIndex,
+        int largeRestartIndex, // Use the caller's large restart index to scope this operation.
         double multiplier)
     { // Resolve the requested value from the available inputs and state.
         double resolved =
             initialPopulation *
             Math.Pow( // Apply the specified exponent to the supplied base.
                 multiplier,
-                largeRestartIndex);
+                largeRestartIndex); // Use the current large restart index for Pow.
 
         if (!double.IsFinite(resolved) ||
             resolved > int.MaxValue)
@@ -860,8 +860,8 @@ internal static class RestartCmaEsKernel
 
         return
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                2,
-                checked((int)Math.Round(
+                2, // Use this as the first value in the max comparison.
+                checked((int)Math.Round( // Compare against this second value before choosing the max.
                     resolved,
                     MidpointRounding.AwayFromZero)));
     } // End the lookup after resolving the requested value or its failure path.
@@ -891,13 +891,13 @@ internal static class RestartCmaEsKernel
 
         int upper = // Compute the upper bound once for the operations that follow.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                lambda0,
-                lambdaLarge / 2);
+                lambda0, // Use this as the first value in the max comparison.
+                lambdaLarge / 2); // Compare against this second value before choosing the max.
 
         return
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 population, // Pass the parent population to Clamp.
-                lambda0,
+                lambda0, // Supply the smallest value admitted by the projection.
                 upper); // Pass the upper bound to Clamp.
     } // End the lookup after resolving the requested value or its failure path.
 
@@ -941,17 +941,17 @@ internal static class RestartCmaEsKernel
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            center[i] =
+            center[i] = // Store this step's value in the selected entry of center.
                 0.5 *
                 (lower[i] + upper[i]);
         } // Finish the current indexed update before advancing i.
 
-        return center;
+        return center; // Pass the resulting center back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double[] SampleUniformMean(
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        MetaheuristicsPlatform.Random.IRandomSource random)
+        MetaheuristicsPlatform.Random.IRandomSource random) // Use the caller's random stream supplied by the caller.
     { // Draw the values required by the sampling operation.
         double[] mean = // Allocate storage for the current mean before filling its entries.
             new double[searchSpace.Dimension]; // Allocate the array that will hold the current mean.
@@ -1017,11 +1017,11 @@ internal static class RestartCmaEsKernel
                 "Unable to derive a valid Restart CMA-ES initial step size.");
         } // Keep the validation failure inside the guard condition.
 
-        return sigma;
+        return sigma; // Pass the resulting sigma back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double[] BuildPositiveWeights(
-        int parentCount)
+        int parentCount) // Use the caller's parent count to scope this operation.
     { // Prepare the local state needed to produce the result of BuildPositiveWeights.
         double[] weights = // Allocate storage for the configured weight data before filling its entries.
             new double[parentCount]; // Allocate the array that will hold the configured weight data.
@@ -1029,8 +1029,8 @@ internal static class RestartCmaEsKernel
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int rank = 0;
-             rank < parentCount;
-             rank++)
+             rank < parentCount; // Keep this pass within the range ending at parentCount.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             double weight =
                 Math.Log( // Compute the configured weight data using the operation and inputs below.
@@ -1045,8 +1045,8 @@ internal static class RestartCmaEsKernel
         } // Finish the current indexed update before advancing rank.
 
         for (int rank = 0;
-             rank < parentCount;
-             rank++)
+             rank < parentCount; // Keep this pass within the range ending at parentCount.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             weights[rank] /= // Normalize the indexed entry from the configured weight data by the supplied divisor.
                 sum;

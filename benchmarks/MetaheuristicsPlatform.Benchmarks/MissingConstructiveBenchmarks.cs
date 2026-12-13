@@ -24,11 +24,11 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     private static readonly OptimizationOptions Options = new() { Seed = 123456UL };
     private static readonly MaxEvaluationsStoppingCriterion Stop = new(8_192);
     private static readonly CanonicalGraspConstructionProcedure<int, int, BitEnumerator> Construction =
-        new(new SubsetConstruction());
+        new(new SubsetConstruction()); // Construct the value used for construction before invoking its consumers.
     private static readonly ExchangeNeighborhood Neighborhood = new();
     private static readonly ExchangeOperator MoveOperator = new();
     private static readonly MoveLocalSearchProcedure<int, int, int, ExchangeEnumerator> LocalSearch =
-        new(Neighborhood, MoveOperator, LocalSearchSelectionPolicy.BestImprovement, maximumAcceptedMoves: 2);
+        new(Neighborhood, MoveOperator, LocalSearchSelectionPolicy.BestImprovement, maximumAcceptedMoves: 2); // Construct the value used for local search before invoking its consumers.
 
     private readonly GraspOptimizer<int> _grasp = new(Construction, LocalSearch);
     private readonly ReactiveGraspOptimizer<int> _reactive = new(Construction, LocalSearch);
@@ -54,39 +54,39 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     private readonly GraspParameters _graspParameters = new()
     { // Supply the configuration values before the constructed object is used.
         MaximumIterations = 12, // Bound the number of search updates this fixture can run.
-        MaximumConstructionSteps = SelectionSize,
-        Alpha = 0.55
+        MaximumConstructionSteps = SelectionSize, // Set the constructed object's maximum construction steps before using it.
+        Alpha = 0.55 // Set the constructed object's alpha before using it.
     }; // Keep the completed fixture settings together as one input.
 
     private readonly ReactiveGraspParameters _reactiveParameters = new()
     { // Supply the configuration values before the constructed object is used.
         MaximumIterations = 32, // Bound the number of search updates this fixture can run.
-        MaximumConstructionSteps = SelectionSize,
-        AlphaValues = [0.2, 0.6, 1.0],
-        ProbabilityUpdatePeriod = 4
+        MaximumConstructionSteps = SelectionSize, // Set the constructed object's maximum construction steps before using it.
+        AlphaValues = [0.2, 0.6, 1.0], // Set the constructed object's alpha values before using it.
+        ProbabilityUpdatePeriod = 4 // Set the constructed object's probability update period before using it.
     }; // Keep the completed fixture settings together as one input.
 
     private readonly GraspPathRelinkingParameters _relinkingParameters = new()
     { // Supply the configuration values before the constructed object is used.
         MaximumIterations = 12, // Bound the number of search updates this fixture can run.
-        MaximumConstructionSteps = SelectionSize,
-        Alpha = 0.7,
-        ElitePoolSize = 5,
-        MinimumEliteDistance = 2,
-        MaximumPathSteps = SelectionSize
+        MaximumConstructionSteps = SelectionSize, // Set the constructed object's maximum construction steps before using it.
+        Alpha = 0.7, // Set the constructed object's alpha before using it.
+        ElitePoolSize = 5, // Set the constructed object's elite pool size before using it.
+        MinimumEliteDistance = 2, // Set the constructed object's minimum elite distance before using it.
+        MaximumPathSteps = SelectionSize // Set the constructed object's maximum path steps before using it.
     }; // Keep the completed fixture settings together as one input.
 
     private readonly ScatterSearchParameters _scatterParameters = new()
     { // Supply the configuration values before the constructed object is used.
-        DiversificationPopulationSize = 24,
-        ReferenceSetSize = 8,
-        QualityReferenceSetSize = 4,
+        DiversificationPopulationSize = 24, // Set the constructed object's diversification population size before using it.
+        ReferenceSetSize = 8, // Set the constructed object's reference set size before using it.
+        QualityReferenceSetSize = 4, // Set the constructed object's quality reference set size before using it.
         MaximumIterations = 12 // Bound the number of search updates this fixture can run.
     }; // Keep the completed fixture settings together as one input.
 
     private readonly IteratedGreedyParameters _iteratedParameters = new()
     { // Supply the configuration values before the constructed object is used.
-        DestructionSize = 3,
+        DestructionSize = 3, // Set the constructed object's destruction size before using it.
         MaximumIterations = 16 // Bound the number of search updates this fixture can run.
     }; // Keep the completed fixture settings together as one input.
 
@@ -124,7 +124,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
             pool ^= bit;
         } // Return to the condition before attempting another pass.
 
-        return subset;
+        return subset; // Pass the resulting subset back to the caller.
     } // Finish publication of this operation's outcome.
 
     private static int PickBit(int mask, IRandomSource random)
@@ -158,7 +158,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
             partial |= bestBit;
         } // Return to the condition before attempting another pass.
 
-        return partial;
+        return partial; // Pass the resulting partial back to the caller.
     } // End GreedyComplete after resolving its result or failure path.
 
     private static int DestroySubset(
@@ -169,7 +169,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
             subset ^= PickBit(subset, random);
         } // Finish the current indexed update before advancing i.
 
-        return destructionSize;
+        return destructionSize; // Pass the resulting destruction size back to the caller.
     } // End DestroySubset after resolving its result or failure path.
 
     private static void ReconstructSubset(
@@ -201,7 +201,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
                 cost += 1 + (11 * index) % 19;
             } // Return to the condition before attempting another pass.
 
-            return cost;
+            return cost; // Pass the resulting cost back to the caller.
         } // End Cost after resolving its result or failure path.
     } // End the fixture scope for SubsetProblem.
 

@@ -26,9 +26,9 @@ public class FireflyAlgorithmBenchmarks // Keep the benchmark operation with the
         { // Supply the configuration values before the constructed object is used.
             PopulationSize = 20, // Fix the initial population size for this scenario.
             MaximumIterations = 20, // Bound the number of search updates this fixture can run.
-            BaseAttractiveness = 1.0,
-            LightAbsorptionCoefficient = 0.5,
-            RandomizationAmplitude = 0.2
+            BaseAttractiveness = 1.0, // Set the constructed object's base attractiveness before using it.
+            LightAbsorptionCoefficient = 0.5, // Set the constructed object's light absorption coefficient before using it.
+            RandomizationAmplitude = 0.2 // Set the constructed object's randomization amplitude before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.

@@ -12,15 +12,15 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Smpso,
-        Name = "Speed-Constrained Multiobjective PSO",
-        Acronym = "SMPSO",
+        Name = "Speed-Constrained Multiobjective PSO", // Set the constructed object's name before using it.
+        Acronym = "SMPSO", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { SmpsoReferences.NebroEtAl2009 }
-    };
+        References = new[] { SmpsoReferences.NebroEtAl2009 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>
@@ -71,7 +71,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                         c1 * random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) +
                         c2 * random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]));
                     velocity[coordinate] = Math.Clamp(velocity[coordinate], -delta, delta); // Write the indexed entry from the particle velocity data into its indexed slot.
-                    swarm[i].Position[coordinate] += velocity[coordinate];
+                    swarm[i].Position[coordinate] += velocity[coordinate]; // Accumulate the contribution in the selected entry of swarm[i].Position.
                 } // Finish the current indexed update before advancing coordinate.
                 if (i % 3 == 0)
                     MultiobjectiveToolkit.PolynomialMutate(
@@ -81,7 +81,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                 MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(
                     problem, (double[])swarm[i].Position.Clone(), ref evaluations); // Supply the problem definition to the evaluation operation.
                 evaluated.Velocity = velocity;
-                swarm[i] = evaluated;
+                swarm[i] = evaluated; // Store this step's value in the selected entry of swarm.
                 int comparison = ParetoDominance.Compare(
                     evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses);
                 if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5))
@@ -97,7 +97,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int first = random.NextInt32(archive.Count);
         int second = random.NextInt32(archive.Count);
-        return archive[first].Crowding >= archive[second].Crowding
+        return archive[first].Crowding >= archive[second].Crowding // Choose the caller-visible result according to the condition below.
             ? archive[first]
             : archive[second];
     } // Return the selected item or outcome before the caller applies the next update.

@@ -43,17 +43,17 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     public PsoInfluenceDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "fips-equal-informer",
-        Name = "Fully Informed Particle Swarm (FIPS)",
-        UsesOwnPersonalBest = false,
-        UsesSingleNeighborhoodGuide = false,
-        UsesAllInformers = true,
-        IsPublishedExactStructure = true,
-        Notes = "Equal coefficient allocation across topology-defined informers.",
-        References = new[]
+        Name = "Fully Informed Particle Swarm (FIPS)", // Set the constructed object's name before using it.
+        UsesOwnPersonalBest = false, // Set the constructed object's uses own personal best before using it.
+        UsesSingleNeighborhoodGuide = false, // Set the constructed object's uses single neighborhood guide before using it.
+        UsesAllInformers = true, // Set the constructed object's uses all informers before using it.
+        IsPublishedExactStructure = true, // Set the constructed object's is published exact structure before using it.
+        Notes = "Equal coefficient allocation across topology-defined informers.", // Set the constructed object's notes before using it.
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             PsoSocialReferences.MendesKennedyNeves2004
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Writes the social attraction contribution for a particle into caller-supplied storage.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
@@ -101,7 +101,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
 
             for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
             { // Process the current item selected by the d index.
-                destination[d] +=
+                destination[d] += // Accumulate the contribution in the selected entry of destination.
                     coefficientPerInformer *
                     random.NextDouble() *
                     (informerBest[d] - current[d]);

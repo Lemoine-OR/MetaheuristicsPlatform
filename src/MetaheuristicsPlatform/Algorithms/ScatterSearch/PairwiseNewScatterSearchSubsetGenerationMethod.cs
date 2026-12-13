@@ -16,7 +16,7 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
         ArgumentNullException.ThrowIfNull(referenceSet);
 
         var subsets =
-            new List<ScatterSearchSubset<TSolution>>();
+            new List<ScatterSearchSubset<TSolution>>(); // Construct the value used for subsets before invoking its consumers.
 
         for (int i = 0; i < referenceSet.Count; i++)
         { // Process the current item selected by the i index.
@@ -25,7 +25,7 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
                 if (!referenceSet[i].IsNew &&
                     !referenceSet[j].IsNew)
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 subsets.Add(
@@ -38,6 +38,6 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
-        return subsets;
+        return subsets; // Pass the resulting subsets back to the caller.
     } // End Generate after resolving its result or failure path.
 } // End the scope of the members that make up PairwiseNewScatterSearchSubsetGenerationMethod.

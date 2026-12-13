@@ -45,18 +45,18 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
     public PsoInfluenceDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "weighted-fully-informed-generic",
-        Name = "Weighted Fully Informed (Generic)",
-        UsesOwnPersonalBest = false,
-        UsesSingleNeighborhoodGuide = false,
-        UsesAllInformers = true,
-        IsPublishedExactStructure = false,
-        Notes = "Reusable weighted informer mechanism. Not the exact SFIPSO algorithm.",
-        References = new[]
+        Name = "Weighted Fully Informed (Generic)", // Set the constructed object's name before using it.
+        UsesOwnPersonalBest = false, // Set the constructed object's uses own personal best before using it.
+        UsesSingleNeighborhoodGuide = false, // Set the constructed object's uses single neighborhood guide before using it.
+        UsesAllInformers = true, // Set the constructed object's uses all informers before using it.
+        IsPublishedExactStructure = false, // Set the constructed object's is published exact structure before using it.
+        Notes = "Reusable weighted informer mechanism. Not the exact SFIPSO algorithm.", // Set the constructed object's notes before using it.
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             PsoSocialReferences.MendesKennedyNeves2004,
             PsoSocialReferences.ZhangYi2011
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Writes the social attraction contribution for a particle into caller-supplied storage.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
@@ -90,7 +90,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         } // Continue into the operation only when the guard permits it.
 
         Span<double> weights =
-            informers.Length <= 128
+            informers.Length <= 128 // Resolve the configured weight data using the condition that selects the appropriate value.
                 ? stackalloc double[informers.Length]
                 : new double[informers.Length];
 
@@ -129,7 +129,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
             context.GetPosition(particle); // Compute the incumbent solution using the operation and inputs below.
 
         for (int informerIndex = 0;
-             informerIndex < informers.Length;
+             informerIndex < informers.Length; // Keep this pass within the range ending at informers.Length.
              informerIndex++) // Advance the informer index before processing the next candidate.
         { // Process the current item selected by the informerIndex index.
             double normalizedCoefficient =
@@ -138,18 +138,18 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 
             if (normalizedCoefficient == 0.0)
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             ReadOnlySpan<double> informerBest =
-                context.GetPersonalBestPosition(
+                context.GetPersonalBestPosition( // Compute informer best from the inputs supplied in the following call.
                     informers[informerIndex]);
 
             for (int d = 0;
-                 d < destination.Length;
-                 d++)
+                 d < destination.Length; // Keep this pass within the range ending at destination.Length.
+                 d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
-                destination[d] +=
+                destination[d] += // Accumulate the contribution in the selected entry of destination.
                     normalizedCoefficient *
                     random.NextDouble() *
                     (informerBest[d] - current[d]);

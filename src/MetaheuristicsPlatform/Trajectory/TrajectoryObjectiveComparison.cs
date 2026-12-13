@@ -47,7 +47,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
     public static double ComputeDegradation(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
-        double candidateObjective)
+        double candidateObjective) // Use the proposed candidate objective supplied by the caller.
     { // Perform this calculation using local intermediate values.
         double degradation =
             sense switch
@@ -65,9 +65,9 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
                         nameof(sense))
             };
 
-        return Math.Max(
-            0.0,
-            degradation);
+        return Math.Max( // Return the result of the operation configured by the following arguments.
+            0.0, // Use this as the first value in the max comparison.
+            degradation); // Compare against this second value before choosing the max.
     } // Complete the calculation before returning to the surrounding algorithm.
 
     /// <summary>Classifies a candidate objective relative to the incumbent.</summary>

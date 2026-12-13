@@ -83,18 +83,18 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 GetValueOrRemove(
                     key,
                     existing),
-                IsHit: true);
+                IsHit: true); // Set the is hit input explicitly for EvaluationCacheLookup<TValue>.
         } // Finish handling the existing entry before leaving the lookup branch.
 
         // Competing callers can create wrappers, but each wrapper defers evaluation until its value is requested.
         var created =
-            new Lazy<TValue>(
+            new Lazy<TValue>( // Construct the value used for created before invoking its consumers.
                 () =>
                     valueFactory(key),
                 LazyThreadSafetyMode.ExecutionAndPublication);
 
         Lazy<TValue> selected =
-            _entries.GetOrAdd(
+            _entries.GetOrAdd( // Compute selected from the inputs supplied in the following call.
                 key,
                 created);
 

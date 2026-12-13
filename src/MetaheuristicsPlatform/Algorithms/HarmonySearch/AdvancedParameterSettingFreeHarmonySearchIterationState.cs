@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 public readonly record struct AdvancedParameterSettingFreeHarmonySearchIterationState(
     int Iteration,
     HarmonySearchPhase Phase,
-    int HarmonyMemorySize,
+    int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.
     int TotalImprovisations,
     double HarmonyMemoryConsiderationRate,
     double PitchAdjustmentRate,

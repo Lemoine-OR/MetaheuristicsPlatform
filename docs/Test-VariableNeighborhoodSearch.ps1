@@ -120,8 +120,8 @@ $futureTokens = @(
 
 ) # Finish collecting the inputs for the next operation.
 $neighborhoodFiles = Get-ChildItem `
-    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-    -Filter "*.cs" -File
+    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    -Filter "*.cs" -File # Limit the enumerated inputs to files matching this filter.
 
 foreach ($file in $neighborhoodFiles) { # Process the current file before advancing the input collection.
     $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)

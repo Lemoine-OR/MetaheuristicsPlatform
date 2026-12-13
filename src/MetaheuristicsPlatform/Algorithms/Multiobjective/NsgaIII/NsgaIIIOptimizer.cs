@@ -12,15 +12,15 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.NsgaIII,
-        Name = "NSGA-III",
-        Acronym = "NSGA-III",
+        Name = "NSGA-III", // Set the constructed object's name before using it.
+        Acronym = "NSGA-III", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { NsgaIIIReferences.DebJain2014 }
-    };
+        References = new[] { NsgaIIIReferences.DebJain2014 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>
@@ -78,10 +78,10 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         { // Handle the current front from the input sequence.
             if (selected.Count + front.Count <= size)
                 selected.AddRange(front);
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 lastFront = front;
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
             } // Finish the alternative path before continuing.
         } // Finish the current front before advancing the sequence.
         if (lastFront is null || selected.Count == size)
@@ -94,7 +94,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         for (int i = 0; i < pool.Count; i++)
         { // Process the current item selected by the i index.
             var item = ReferenceDirectionUtilities.Associate(normalized[i], references);
-            association[pool[i]] = item;
+            association[pool[i]] = item; // Store this step's value in the selected entry of association.
         } // Finish the current indexed update before advancing i.
         int[] nicheCount = new int[references.Length]; // Track the niche count separately from the candidate data.
         foreach (MoCandidate candidate in selected)
@@ -119,6 +119,6 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             remaining.Remove(chosen);
             nicheCount[reference]++;
         } // Return to the condition before attempting another pass.
-        return selected;
+        return selected; // Pass the resulting selected back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up NsgaIIIOptimizer.

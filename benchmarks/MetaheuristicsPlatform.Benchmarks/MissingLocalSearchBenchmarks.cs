@@ -98,8 +98,8 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
             moveApplicability: _bounds) // Pass the applicable variable bounds to GuidedLocalSearchOptimizer<int, int, int, StepEnumerator, int, FeatureEnumerator>.
             .Optimize(_problem, new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumPenaltyUpdates = 24,
-                PenaltyWeight = 2.0
+                MaximumPenaltyUpdates = 24, // Set the constructed object's maximum penalty updates before using it.
+                PenaltyWeight = 2.0 // Set the constructed object's penalty weight before using it.
             }, Cloner, Budget, Options);
 
     [Benchmark(Description = "reduced-variable-neighborhood-search")]
@@ -121,8 +121,8 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
             _starts, _shakingNeighborhoods, _descent, new AbsoluteDistance())
             .Optimize(_problem, new SkewedVariableNeighborhoodSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumCycles = 32,
-                Alpha = 1.5
+                MaximumCycles = 32, // Set the constructed object's maximum cycles before using it.
+                Alpha = 1.5 // Set the constructed object's alpha before using it.
             }, Cloner, Budget, Options);
 
     private sealed class MultiBasinProblem(int target) : IOptimizationProblem<int>

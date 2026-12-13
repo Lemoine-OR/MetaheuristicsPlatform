@@ -28,11 +28,11 @@ public interface IMetaheuristic<TSolution, TParameters> : IMetaheuristic<TSoluti
 
     /// <summary>Runs the metaheuristic using the common platform lifecycle.</summary>
     OptimizationResult<TSolution> Optimize( // Runs the metaheuristic using the common platform lifecycle.
-        IOptimizationProblem<TSolution> problem,
-        TParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
+        TParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken = default); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up IMetaheuristic.

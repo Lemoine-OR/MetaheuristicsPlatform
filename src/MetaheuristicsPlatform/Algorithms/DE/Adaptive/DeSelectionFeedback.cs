@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// independent of minimization/maximization direction.
 /// </summary>
 public readonly record struct DeSelectionFeedback(
-    int TargetIndex,
+    int TargetIndex, // Use the caller's target index to scope this operation.
     bool Accepted,
     double ParentFitness,
     double TrialFitness,

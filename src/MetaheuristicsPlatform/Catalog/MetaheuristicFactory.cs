@@ -15,7 +15,7 @@ public static class MetaheuristicFactory
 { // Keep the implementation and owned state for MetaheuristicFactory within this type.
     private static readonly ConcurrentDictionary<string, Func<object>>
         Registrations =
-        new(StringComparer.Ordinal);
+        new(StringComparer.Ordinal); // Construct the value used for registrations before invoking its consumers.
 
     static MetaheuristicFactory()
     { // Establish the initial state of MetaheuristicFactory.
@@ -539,10 +539,10 @@ public static class MetaheuristicFactory
 
         if (replace)
         {
-            Registrations[id] =
+            Registrations[id] = // Store this step's value in the selected entry of Registrations.
                 boxedFactory;
 
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         if (!Registrations.TryAdd(
@@ -572,7 +572,7 @@ public static class MetaheuristicFactory
                 out Func<object>? factory))
         {
             string compositionHint =
-                metadata.RequiresComposition
+                metadata.RequiresComposition // Resolve composition hint using the condition that selects the appropriate value.
                     ? " Register a typed factory after supplying the required neighborhood/move/domain components."
                     : string.Empty;
 
@@ -590,7 +590,7 @@ public static class MetaheuristicFactory
                 $"which cannot be returned as '{typeof(TAlgorithm).FullName}'.");
         } // Continue into the operation only when the guard permits it.
 
-        return typed;
+        return typed; // Pass the resulting typed back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static void RegisterAssemblyType(
@@ -602,14 +602,14 @@ public static class MetaheuristicFactory
                 .Assembly
                 .GetType(
                     fullTypeName,
-                    throwOnError: false,
-                    ignoreCase: false);
+                    throwOnError: false, // Set the throw on error input explicitly for GetType.
+                    ignoreCase: false); // Set the ignore case input explicitly for GetType.
 
         if (type is null ||
             type.IsAbstract ||
             type.GetConstructor(Type.EmptyTypes) is null)
         { // Handle the path where no optional value is available.
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         } // Keep the missing-value handling separate from the common path.
 
         Registrations.TryAdd(

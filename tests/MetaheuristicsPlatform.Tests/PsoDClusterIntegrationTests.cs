@@ -15,7 +15,7 @@ public sealed class PsoDClusterIntegrationTests // Group the scenarios that exer
     public void ExactDCluster_RunsInsideOptimizer()
     { // Set up the input and exercise the contract under test.
         var problem =
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     3, // Size this bounded fixture to the required number of coordinates.
                     -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -26,8 +26,8 @@ public sealed class PsoDClusterIntegrationTests // Group the scenarios that exer
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
-                         i < position.Length;
-                         i++)
+                         i < position.Length; // Keep this pass within the range ending at position.Length.
+                         i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
                             position[i] *
@@ -38,16 +38,16 @@ public sealed class PsoDClusterIntegrationTests // Group the scenarios that exer
                 });
 
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new PsoParameters
+            new PsoParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                SwarmSize = 20,
-                Topology =
+                SwarmSize = 20, // Set the constructed object's swarm size before using it.
+                Topology = // Set the constructed object's topology before using it.
                     new DClusterTopology(
-                        clusterSize: 4),
-                InfluencePolicy =
+                        clusterSize: 4), // Set the cluster size input explicitly for DClusterTopology.
+                InfluencePolicy = // Set the constructed object's influence policy before using it.
                     new FullyInformedInfluencePolicy(
                         4.10),
-                VelocityDynamics =
+                VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                     new ClercKennedyConstrictionDynamics(
                         4.10),
                 Execution = // Select the execution policy used by this test or benchmark.
@@ -59,7 +59,7 @@ public sealed class PsoDClusterIntegrationTests // Group the scenarios that exer
             }; // Keep the completed fixture settings together as one input.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ParticleSwarmOptimizer();
+            new ParticleSwarmOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.

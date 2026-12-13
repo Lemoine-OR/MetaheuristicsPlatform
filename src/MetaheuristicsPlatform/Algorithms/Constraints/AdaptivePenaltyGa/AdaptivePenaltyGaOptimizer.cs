@@ -14,10 +14,10 @@ public sealed class AdaptivePenaltyGaOptimizer : IConstrainedOptimizer<AdaptiveP
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.AdaptivePenaltyGa, Name = "Lemonge-Barbosa Adaptive Penalty Genetic Algorithm", Acronym = "APM-GA",
-        SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,
-        Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true,
-        References = new[] { AdaptivePenaltyGaOptimizerReferences.Primary }
-    };
+        SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary, // Set the constructed object's solution model before using it.
+        Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true, // Set the constructed object's mechanisms before using it.
+        References = new[] { AdaptivePenaltyGaOptimizerReferences.Primary } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
 /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
 /// <param name="parameters">Algorithm-specific configuration for this run.</param>

@@ -16,7 +16,7 @@ internal static class V1PublicApiSurface
         { // Handle the current type from the input sequence.
             var typeName = FormatType(type);
             var kind =
-                type.IsInterface ? "interface" :
+                type.IsInterface ? "interface" : // Resolve kind using the condition that selects the appropriate value.
                 type.IsEnum ? "enum" :
                 typeof(MulticastDelegate).IsAssignableFrom(type.BaseType) ? "delegate" :
                 type.IsValueType ? "struct" :
@@ -56,7 +56,7 @@ internal static class V1PublicApiSurface
                      method.Name.StartsWith("add_", StringComparison.Ordinal) ||
                      method.Name.StartsWith("remove_", StringComparison.Ordinal)))
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 var methodKey = FormatMethod(method);
@@ -66,7 +66,7 @@ internal static class V1PublicApiSurface
                 { // Keep the work that requires this condition separate from its alternative.
                     signatures.Add("METHODSTATIC|" + typeName + "|" + methodKey);
                 } // Finish the selected case before the common continuation.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     signatures.Add("METHODINSTANCE|" + typeName + "|" + methodKey);
                 } // Finish the alternative path before continuing.
@@ -95,7 +95,7 @@ internal static class V1PublicApiSurface
                 if ((getter is null || !getter.IsPublic) &&
                     (setter is null || !setter.IsPublic))
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 var propertyKey = FormatProperty(property);
@@ -120,7 +120,7 @@ internal static class V1PublicApiSurface
                 if ((add is null || !add.IsPublic) &&
                     (remove is null || !remove.IsPublic))
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 signatures.Add(
@@ -146,7 +146,7 @@ internal static class V1PublicApiSurface
                 { // Keep the work that requires this condition separate from its alternative.
                     signatures.Add("FIELDREADONLY|" + typeName + "|" + fieldKey);
                 } // Finish the selected case before the common continuation.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     signatures.Add("FIELDMUTABLE|" + typeName + "|" + fieldKey);
                 } // Finish the alternative path before continuing.
@@ -169,7 +169,7 @@ internal static class V1PublicApiSurface
     private static string FormatMethod(MethodInfo method)
     { // Prepare the local state needed to produce the result of FormatMethod.
         var generic =
-            method.IsGenericMethodDefinition
+            method.IsGenericMethodDefinition // Resolve generic using the condition that selects the appropriate value.
                 ? "<" + string.Join(",", method.GetGenericArguments().Select(argument => argument.Name)) + ">"
                 : "";
 
@@ -185,7 +185,7 @@ internal static class V1PublicApiSurface
     { // Prepare the local state needed to produce the result of FormatProperty.
         var indexParameters = property.GetIndexParameters();
         var index =
-            indexParameters.Length == 0
+            indexParameters.Length == 0 // Resolve index using the condition that selects the appropriate value.
                 ? ""
                 : "[" + string.Join(",", indexParameters.Select(FormatParameter)) + "]";
 
@@ -207,7 +207,7 @@ internal static class V1PublicApiSurface
             { // Keep the work that requires this condition separate from its alternative.
                 modifier = "in ";
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 modifier = "ref ";
             } // Finish the alternative path before continuing.
@@ -216,7 +216,7 @@ internal static class V1PublicApiSurface
         }
 
         var optional =
-            parameter.IsOptional
+            parameter.IsOptional // Resolve optional using the condition that selects the appropriate value.
                 ? "=optional:" + EscapeValue(parameter.DefaultValue)
                 : "";
 
@@ -286,7 +286,7 @@ internal static class V1PublicApiSurface
         if (type.IsGenericType)
         {
             var definition =
-                type.IsGenericTypeDefinition
+                type.IsGenericTypeDefinition // Resolve definition using the condition that selects the appropriate value.
                     ? type
                     : type.GetGenericTypeDefinition();
 

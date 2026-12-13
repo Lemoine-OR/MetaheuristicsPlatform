@@ -42,8 +42,8 @@ public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
 /// <summary>Delegate signature for a domain-defined LNS destruction operator.</summary>
 public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>(
     ref TSolution partialSolution,
-    int destructionSize,
-    IOptimizationProblem<TSolution> problem,
+    int destructionSize, // Use the caller's destruction size to scope this operation.
+    IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
     IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
 /// <summary>Delegate-backed LNS destruction operator.</summary>
@@ -75,8 +75,8 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
         _destroy(
-            ref partialSolution,
-            destructionSize,
+            ref partialSolution, // Allow _destroy to update partialSolution in the caller's storage.
+            destructionSize, // Use the current destruction size for _destroy.
             problem, // Pass the problem definition to _destroy.
             random); // Pass the caller's random stream to _destroy.
 } // End the scope of the members that make up DelegateLargeNeighborhoodDestroyOperator.
@@ -85,7 +85,7 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>(
     ref TSolution partialSolution,
     in TRemoved removedComponents,
-    IOptimizationProblem<TSolution> problem,
+    IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
     IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
 /// <summary>Delegate-backed LNS repair operator.</summary>
@@ -116,8 +116,8 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
         _repair(
-            ref partialSolution,
-            in removedComponents,
+            ref partialSolution, // Allow _repair to update partialSolution in the caller's storage.
+            in removedComponents, // Pass removedComponents by read-only reference to _repair.
             problem, // Pass the problem definition to _repair.
             random); // Pass the caller's random stream to _repair.
 } // End the scope of the members that make up DelegateLargeNeighborhoodRepairOperator.
@@ -153,7 +153,7 @@ public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
 { // Keep the implementation and owned state for ImprovingOnlyLargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static ImprovingOnlyLargeNeighborhoodAcceptancePolicy Instance { get; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     private ImprovingOnlyLargeNeighborhoodAcceptancePolicy()
     { // Establish the initial state of ImprovingOnlyLargeNeighborhoodAcceptancePolicy.
@@ -169,7 +169,7 @@ public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        return context.Sense.IsBetter(
+        return context.Sense.IsBetter( // Return the result of the operation configured by the following arguments.
             context.CandidateObjective,
             context.CurrentObjective);
     } // End ShouldAccept after resolving its result or failure path.

@@ -13,7 +13,7 @@ public sealed class NsgaIIOptimizerTests // Group the scenarios that exercise th
     public void ParetoDominance_RespectsMixedObjectiveSenses()
     { // Set up the input and exercise the contract under test.
         OptimizationSense[] senses = // Allocate storage for the directions for the objective coordinates before filling its entries.
-            new[] { OptimizationSense.Minimize, OptimizationSense.Maximize };
+            new[] { OptimizationSense.Minimize, OptimizationSense.Maximize }; // Reserve the ordered storage for the directions for the objective coordinates before its entries are used.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             -1, // Supply the expected value from the fixture's contract.

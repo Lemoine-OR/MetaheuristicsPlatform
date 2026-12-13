@@ -18,10 +18,10 @@ public sealed class PsoSocialContext
     /// Initializes a no-copy social view over flat particle-major buffers.
     /// </summary>
     public PsoSocialContext( // Initializes a no-copy social view over flat particle-major buffers.
-        double[] positions,
+        double[] positions, // Use the particle coordinates supplied by the caller.
         double[] personalBestPositions,
         double[] personalBestFitness,
-        int swarmSize,
+        int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int dimension, // Use the coordinate count of the representation processed by this operation.
         NeighborhoodGraph graph,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -77,10 +77,10 @@ public sealed class PsoSocialContext
     /// a specialized fast path and therefore does not require a materialized graph.
     /// </summary>
     public PsoSocialContext(
-        double[] positions,
+        double[] positions, // Use the particle coordinates supplied by the caller.
         double[] personalBestPositions,
         double[] personalBestFitness,
-        int swarmSize,
+        int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int dimension, // Use the coordinate count of the representation processed by this operation.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PsoSocialContext.
@@ -130,7 +130,7 @@ public sealed class PsoSocialContext
     /// Arrays are flattened once. Production PSO execution should use the flat constructor.
     /// </summary>
     public PsoSocialContext(
-        IReadOnlyList<double[]> positions,
+        IReadOnlyList<double[]> positions, // Use the particle coordinates supplied by the caller.
         IReadOnlyList<double[]> personalBestPositions,
         double[] personalBestFitness,
         NeighborhoodGraph graph,
@@ -195,7 +195,7 @@ public sealed class PsoSocialContext
             (double[])personalBestFitness.Clone();
 
         for (int particle = 0; // Process the particle at the current swarm index.
-             particle < SwarmSize;
+             particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             double[] position =
@@ -222,7 +222,7 @@ public sealed class PsoSocialContext
                 particle * Dimension);
 
             personalBest.CopyTo(
-                _personalBestPositions,
+                _personalBestPositions, // Write the copied values into this destination while preserving source order.
                 particle * Dimension);
         } // Finish the current indexed update before advancing particle.
     } // Complete PsoSocialContext construction after its initialization steps.

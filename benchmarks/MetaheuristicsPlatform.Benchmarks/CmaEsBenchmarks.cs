@@ -27,14 +27,14 @@ public class CmaEsBenchmarks // Keep the benchmark operation with the reusable i
     public double CanonicalFullCovarianceCmaEs()
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result =
-            _optimizer.Optimize(
+            _optimizer.Optimize( // Compute result from the inputs supplied in the following call.
                 _problem, // Supply the objective, search space, and optimization sense for this run.
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 16, // Fix the initial population size for this scenario.
-                    ParentCount = 8,
+                    ParentCount = 8, // Set the constructed object's parent count before using it.
                     MaximumGenerations = 20, // Bound the number of generations used by this verification workload.
-                    InitialStepSize = 1.0
+                    InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
                 new MaxEvaluationsStoppingCriterion(320),

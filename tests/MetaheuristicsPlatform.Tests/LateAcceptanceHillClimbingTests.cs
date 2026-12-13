@@ -183,7 +183,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = solution + move; // Update the proposed candidate objective for the current search step.
             return true; // Report that the attempted operation succeeded.

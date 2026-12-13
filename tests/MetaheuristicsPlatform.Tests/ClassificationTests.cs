@@ -10,13 +10,13 @@ public sealed class ClassificationTests // Group the scenarios that exercise thi
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
             Id = "pso",
-            Name = "Particle Swarm Optimization",
-            Acronym = "PSO",
+            Name = "Particle Swarm Optimization", // Set the constructed object's name before using it.
+            Acronym = "PSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
-            SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary,
-            IsStochastic = true
+            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
+            SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary, // Set the constructed object's search spaces before using it.
+            IsStochastic = true // Set the constructed object's is stochastic before using it.
         }; // Keep the completed fixture settings together as one input.
 
         Assert.True(descriptor.Mechanisms.HasFlag(MetaheuristicMechanism.Swarm));

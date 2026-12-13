@@ -15,10 +15,10 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.BlackHoleAlgorithm, Name = "Black Hole Algorithm", Acronym = "BH",
-        SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Other,
-        Mechanisms = MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true,
-        References = [BlackHoleReferences.Hatamlou2013]
-    };
+        SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Other, // Set the constructed object's solution model before using it.
+        Mechanisms = MetaheuristicMechanism.Adaptive, SearchSpaces = SearchSpaceKind.Continuous, IsStochastic = true, // Set the constructed object's mechanisms before using it.
+        References = [BlackHoleReferences.Hatamlou2013] // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public BlackHoleParameters CreateDefaultParameters() => new(); // Expose the default configuration separately from the active run.

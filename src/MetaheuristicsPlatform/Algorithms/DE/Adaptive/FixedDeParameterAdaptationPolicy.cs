@@ -44,10 +44,10 @@ public sealed class FixedDeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            activePopulationSize);
+            activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < activePopulationSize;
+             target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             buffers.SetParent(
@@ -77,7 +77,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
             context.ActivePopulationSize);
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < context.ActivePopulationSize;
+             target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             buffers.SetTrial(
@@ -113,8 +113,8 @@ public sealed class FixedDeParameterAdaptationPolicy :
     } // Finish publication of this operation's outcome.
 
     private static void ValidateActivePopulation(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+        DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
+        int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)

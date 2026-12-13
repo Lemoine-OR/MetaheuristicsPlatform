@@ -33,7 +33,7 @@ internal sealed class AntSystemConstructionEngine<
     } // Complete AntSystemConstructionEngine construction after its initialization steps.
 
     public AntColonyConstructionResult<TSolution, TPheromoneKey> Construct(
-        IOptimizationProblem<TSolution> problem,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         AntSystemPheromoneMemory<TPheromoneKey> pheromones,
         double alpha,
@@ -54,7 +54,7 @@ internal sealed class AntSystemConstructionEngine<
             _model.CreateInitialSolution(problem, random); // Compute the solution representation using the operation and inputs below.
 
         var path =
-            new List<TPheromoneKey>();
+            new List<TPheromoneKey>(); // Construct the value used for path before invoking its consumers.
 
         int steps = 0;
         long transitionEvaluations = 0;
@@ -81,9 +81,9 @@ internal sealed class AntSystemConstructionEngine<
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 TPheromoneKey key =
-                    _model.GetPheromoneKey(
+                    _model.GetPheromoneKey( // Compute key from the inputs supplied in the following call.
                         in solution, // Pass the solution representation to GetPheromoneKey.
-                        in component,
+                        in component, // Pass component by read-only reference to GetPheromoneKey.
                         problem); // Pass the problem definition to GetPheromoneKey.
 
                 double tau =
@@ -96,16 +96,16 @@ internal sealed class AntSystemConstructionEngine<
                 } // Keep the validation failure inside the guard condition.
 
                 double logWeight =
-                    alpha == 0.0
+                    alpha == 0.0 // Resolve log weight using the condition that selects the appropriate value.
                         ? 0.0
                         : alpha * Math.Log(tau);
 
                 if (beta > 0.0)
                 {
                     double eta =
-                        _model.EvaluateHeuristic(
+                        _model.EvaluateHeuristic( // Compute eta from the inputs supplied in the following call.
                             in solution, // Supply the solution representation to the evaluation operation.
-                            in component,
+                            in component, // Pass component by read-only reference to EvaluateHeuristic.
                             problem); // Supply the problem definition to the evaluation operation.
 
                     if (!double.IsFinite(eta) || eta <= 0.0)
@@ -145,7 +145,7 @@ internal sealed class AntSystemConstructionEngine<
                     }
                 } // Finish the current indexed update before advancing i.
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 // Gumbel-max is exactly equivalent to proportional categorical
                 // sampling while remaining numerically stable in log space.
@@ -186,7 +186,7 @@ internal sealed class AntSystemConstructionEngine<
 
             _model.ApplyComponent(
                 ref solution, // Pass the solution representation to the update or repair operation.
-                in selectedComponent,
+                in selectedComponent, // Pass selectedComponent by read-only reference to ApplyComponent.
                 problem); // Pass the problem definition to the update or repair operation.
 
             path.Add(selectedKey);

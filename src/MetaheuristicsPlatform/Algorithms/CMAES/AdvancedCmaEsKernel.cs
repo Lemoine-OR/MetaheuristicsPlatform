@@ -15,14 +15,14 @@ internal enum AdvancedCmaEsMode
 internal static class AdvancedCmaEsKernel
 { // Keep the implementation and owned state for AdvancedCmaEsKernel within this type.
     public static OptimizationResult<double[]> Optimize(
-        MetaheuristicDescriptor descriptor,
+        MetaheuristicDescriptor descriptor, // Use the implementation descriptor supplied by the caller.
         AdvancedCmaEsMode mode,
-        IOptimizationProblem<double[]> problem,
-        CmaEsParameters parameters,
-        ISolutionCloner<double[]> solutionCloner,
+        IOptimizationProblem<double[]> problem, // Use the problem definition supplied by the caller.
+        CmaEsParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<double[]> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
-        OptimizationOptions? options,
-        IOptimizationCallback<double[]>? callback,
+        OptimizationOptions? options, // Use the configured execution controls supplied by the caller.
+        IOptimizationCallback<double[]>? callback, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
@@ -48,7 +48,7 @@ internal static class AdvancedCmaEsKernel
         } // Continue into the operation only when the guard permits it.
 
         int lambda =
-            parameters.PopulationSize > 0
+            parameters.PopulationSize > 0 // Resolve lambda using the condition that selects the appropriate value.
                 ? parameters.PopulationSize
                 : 4 + (int)Math.Floor(3.0 * Math.Log(dimension));
 
@@ -90,7 +90,7 @@ internal static class AdvancedCmaEsKernel
         double n = dimension;
 
         double cSigma =
-            mode == AdvancedCmaEsMode.SeparableCovariance
+            mode == AdvancedCmaEsMode.SeparableCovariance // Resolve c sigma using the condition that selects the appropriate value.
                 ? (muEffective + 2.0) /
                   (n + muEffective + 3.0)
                 : (muEffective + 2.0) /
@@ -101,7 +101,7 @@ internal static class AdvancedCmaEsKernel
             cSigma +
             (2.0 *
              Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                 0.0,
+                 0.0, // Use this as the first value in the max comparison.
                  Math.Sqrt( // Take the square root of the expression assembled below.
                      (muEffective - 1.0) /
                      (n + 1.0)) -
@@ -120,8 +120,8 @@ internal static class AdvancedCmaEsKernel
 
         double cMu =
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                1.0 - c1,
-                (2.0 *
+                1.0 - c1, // Use this as the first value in the min comparison.
+                (2.0 * // Compare against this second value before choosing the min.
                  (muEffective -
                   2.0 +
                   (1.0 / muEffective))) /
@@ -129,12 +129,12 @@ internal static class AdvancedCmaEsKernel
                  muEffective));
 
         double cCovSeparable =
-            ResolveSeparableCovarianceLearningRate(
+            ResolveSeparableCovarianceLearningRate( // Compute c cov separable from the inputs supplied in the following call.
                 n,
                 muEffective);
 
         double[] activeWeights =
-            mode == AdvancedCmaEsMode.ActiveFullCovariance
+            mode == AdvancedCmaEsMode.ActiveFullCovariance // Resolve active weights using the condition that selects the appropriate value.
                 ? BuildActiveWeights(
                     lambda,
                     mu,
@@ -157,7 +157,7 @@ internal static class AdvancedCmaEsKernel
                 parameters); // Pass the method-specific settings to ResolveInitialMean.
 
         double sigma =
-            ResolveInitialStepSize(
+            ResolveInitialStepSize( // Compute sigma from the inputs supplied in the following call.
                 continuousProblem.SearchSpace, // Use the dimension and bounds from the checked continuous problem contract.
                 parameters); // Pass the method-specific settings to ResolveInitialStepSize.
 
@@ -165,12 +165,12 @@ internal static class AdvancedCmaEsKernel
         double[] pC = new double[dimension];
 
         double[] covariance =
-            mode == AdvancedCmaEsMode.ActiveFullCovariance
+            mode == AdvancedCmaEsMode.ActiveFullCovariance // Resolve covariance using the condition that selects the appropriate value.
                 ? new double[dimension * dimension]
                 : Array.Empty<double>();
 
         double[] eigenvectors =
-            mode == AdvancedCmaEsMode.ActiveFullCovariance
+            mode == AdvancedCmaEsMode.ActiveFullCovariance // Resolve eigenvectors using the condition that selects the appropriate value.
                 ? new double[dimension * dimension]
                 : Array.Empty<double>();
 
@@ -178,22 +178,22 @@ internal static class AdvancedCmaEsKernel
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[] variances =
-            mode == AdvancedCmaEsMode.SeparableCovariance
+            mode == AdvancedCmaEsMode.SeparableCovariance // Resolve variances using the condition that selects the appropriate value.
                 ? new double[dimension]
                 : Array.Empty<double>();
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            axisScales[i] = 1.0;
+            axisScales[i] = 1.0; // Store this step's value in the selected entry of axisScales.
 
             if (mode == AdvancedCmaEsMode.ActiveFullCovariance)
             { // Keep the work that requires this condition separate from its alternative.
-                covariance[(i * dimension) + i] = 1.0;
-                eigenvectors[(i * dimension) + i] = 1.0;
+                covariance[(i * dimension) + i] = 1.0; // Store this step's value in the selected entry of covariance.
+                eigenvectors[(i * dimension) + i] = 1.0; // Store this step's value in the selected entry of eigenvectors.
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                variances[i] = 1.0;
+                variances[i] = 1.0; // Store this step's value in the selected entry of variances.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing i.
 
@@ -203,19 +203,19 @@ internal static class AdvancedCmaEsKernel
             new double[lambda][]; // Allocate the array that will hold the parent population.
 
         double[][] normalizedSteps =
-            new double[lambda][];
+            new double[lambda][]; // Reserve the ordered storage for normalized steps before its entries are used.
 
         double[] fitness = // Allocate storage for the fitness data before filling its entries.
             new double[lambda]; // Allocate the array that will hold the fitness data.
 
         int[] order =
-            new int[lambda];
+            new int[lambda]; // Reserve the ordered storage for order before its entries are used.
 
         for (int k = 0; k < lambda; k++)
         { // Process the current item selected by the k index.
             population[k] = new double[dimension]; // Write the indexed entry from the parent population into its indexed slot.
-            normalizedSteps[k] = new double[dimension];
-            order[k] = k;
+            normalizedSteps[k] = new double[dimension]; // Store this step's value in the selected entry of normalizedSteps.
+            order[k] = k; // Store this step's value in the selected entry of order.
         } // Finish the current indexed update before advancing k.
 
         double[] z = new double[dimension];
@@ -226,7 +226,7 @@ internal static class AdvancedCmaEsKernel
         double[] activeStepScale = new double[lambda];
 
         var gaussian =
-            new CmaEsGaussianSampler();
+            new CmaEsGaussianSampler(); // Construct the value used for gaussian before invoking its consumers.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
@@ -240,17 +240,17 @@ internal static class AdvancedCmaEsKernel
 
         CmaEsState state =
             new( // Construct the value that holds the current algorithm state.
-                Generation: 0,
-                PopulationSize: lambda,
-                ParentCount: mu,
-                StepSize: sigma,
-                ConditionNumberEstimate: conditionNumber,
-                GenerationBestFitness: null);
+                Generation: 0, // Set the generation input explicitly for the target-typed constructor.
+                PopulationSize: lambda, // Set the population size input explicitly for the target-typed constructor.
+                ParentCount: mu, // Set the parent count input explicitly for the target-typed constructor.
+                StepSize: sigma, // Set the step size input explicitly for the target-typed constructor.
+                ConditionNumberEstimate: conditionNumber, // Set the condition number estimate input explicitly for the target-typed constructor.
+                GenerationBestFitness: null); // Set the generation best fitness input explicitly for the target-typed constructor.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int generation = 1; // Index this pass using the configured generation limit as its boundary.
-             generation <= parameters.MaximumGenerations;
+             generation <= parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -274,11 +274,11 @@ internal static class AdvancedCmaEsKernel
                         z,
                         transformed);
                 } // Finish the selected case before the common continuation.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
                     { // Process the current item selected by the i index.
-                        transformed[i] =
+                        transformed[i] = // Store this step's value in the selected entry of transformed.
                             axisScales[i] *
                             z[i];
                     } // Finish the current indexed update before advancing i.
@@ -295,7 +295,7 @@ internal static class AdvancedCmaEsKernel
                 } // Finish the current indexed update before advancing i.
 
                 continuousProblem.SearchSpace.Clamp(
-                    candidate.AsSpan());
+                    candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double[] step = // Read the size of the proposed update from the relevant indexed position.
                     normalizedSteps[k];
@@ -310,12 +310,12 @@ internal static class AdvancedCmaEsKernel
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new CmaEsState(
-                        Generation: generation - 1,
-                        PopulationSize: lambda,
-                        ParentCount: mu,
-                        StepSize: sigma,
-                        ConditionNumberEstimate: conditionNumber,
-                        GenerationBestFitness: generationBest);
+                        Generation: generation - 1, // Set the generation input explicitly for CmaEsState.
+                        PopulationSize: lambda, // Set the population size input explicitly for CmaEsState.
+                        ParentCount: mu, // Set the parent count input explicitly for CmaEsState.
+                        StepSize: sigma, // Set the step size input explicitly for CmaEsState.
+                        ConditionNumberEstimate: conditionNumber, // Set the condition number estimate input explicitly for CmaEsState.
+                        GenerationBestFitness: generationBest); // Set the generation best fitness input explicitly for CmaEsState.
 
                 double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -379,7 +379,7 @@ internal static class AdvancedCmaEsKernel
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                deltaMean[i] =
+                deltaMean[i] = // Store this step's value in the selected entry of deltaMean.
                     (mean[i] -
                      oldMean[i]) /
                     sigma;
@@ -393,11 +393,11 @@ internal static class AdvancedCmaEsKernel
                     deltaMean,
                     whitenedDelta);
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the i index.
-                    whitenedDelta[i] =
+                    whitenedDelta[i] = // Store this step's value in the selected entry of whitenedDelta.
                         deltaMean[i] /
                         axisScales[i];
                 } // Finish the current indexed update before advancing i.
@@ -411,7 +411,7 @@ internal static class AdvancedCmaEsKernel
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                pSigma[i] =
+                pSigma[i] = // Store this step's value in the selected entry of pSigma.
                     ((1.0 - cSigma) *
                      pSigma[i]) +
                     (sigmaPathScale *
@@ -438,7 +438,7 @@ internal static class AdvancedCmaEsKernel
                  (2.0 / (n + 1.0)));
 
             double covariancePathScale =
-                hSigma
+                hSigma // Resolve covariance path scale using the condition that selects the appropriate value.
                     ? Math.Sqrt(
                         cC *
                         (2.0 - cC) *
@@ -447,7 +447,7 @@ internal static class AdvancedCmaEsKernel
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                pC[i] =
+                pC[i] = // Store this step's value in the selected entry of pC.
                     ((1.0 - cC) *
                      pC[i]) +
                     (covariancePathScale *
@@ -457,20 +457,20 @@ internal static class AdvancedCmaEsKernel
             if (mode == AdvancedCmaEsMode.ActiveFullCovariance)
             { // Keep the work that requires this condition separate from its alternative.
                 UpdateActiveFullCovariance(
-                    covariance,
-                    eigenvectors,
-                    axisScales,
-                    normalizedSteps,
-                    order,
-                    activeWeights,
-                    activeStepScale,
-                    negativeWhitened,
+                    covariance, // Carry the computed covariance into UpdateActiveFullCovariance.
+                    eigenvectors, // Carry the computed eigenvectors into UpdateActiveFullCovariance.
+                    axisScales, // Carry the computed axis scales into UpdateActiveFullCovariance.
+                    normalizedSteps, // Carry the computed normalized steps into UpdateActiveFullCovariance.
+                    order, // Carry the computed order into UpdateActiveFullCovariance.
+                    activeWeights, // Carry the computed active weights into UpdateActiveFullCovariance.
+                    activeStepScale, // Carry the computed active step scale into UpdateActiveFullCovariance.
+                    negativeWhitened, // Carry the computed negative whitened into UpdateActiveFullCovariance.
                     dimension, // Pass the number of decision coordinates to UpdateActiveFullCovariance.
                     mu,
                     c1,
-                    cMu,
+                    cMu, // Carry the computed c mu into UpdateActiveFullCovariance.
                     cC,
-                    hSigma,
+                    hSigma, // Carry the computed h sigma into UpdateActiveFullCovariance.
                     pC);
 
                 conditionNumber =
@@ -486,20 +486,20 @@ internal static class AdvancedCmaEsKernel
                     axisScales,
                     covariance);
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 conditionNumber =
                     UpdateSeparableCovariance(
-                        variances,
-                        axisScales,
-                        normalizedSteps,
-                        order,
-                        positiveWeights,
+                        variances, // Carry the computed variances into UpdateSeparableCovariance.
+                        axisScales, // Carry the computed axis scales into UpdateSeparableCovariance.
+                        normalizedSteps, // Carry the computed normalized steps into UpdateSeparableCovariance.
+                        order, // Carry the computed order into UpdateSeparableCovariance.
+                        positiveWeights, // Carry the computed positive weights into UpdateSeparableCovariance.
                         dimension, // Pass the number of decision coordinates to UpdateSeparableCovariance.
-                        muEffective,
-                        cCovSeparable,
+                        muEffective, // Carry the computed mu effective into UpdateSeparableCovariance.
+                        cCovSeparable, // Carry the computed c cov separable into UpdateSeparableCovariance.
                         cC,
-                        hSigma,
+                        hSigma, // Carry the computed h sigma into UpdateSeparableCovariance.
                         pC,
                         parameters.MinimumCovarianceEigenvalue); // Use the configured minimum covariance eigenvalue for this operation.
             } // Finish the alternative path before continuing.
@@ -527,11 +527,11 @@ internal static class AdvancedCmaEsKernel
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new CmaEsState(
                     Generation: generation, // Capture the current generation index in the state snapshot.
-                    PopulationSize: lambda,
-                    ParentCount: mu,
-                    StepSize: sigma,
-                    ConditionNumberEstimate: conditionNumber,
-                    GenerationBestFitness: generationBest);
+                    PopulationSize: lambda, // Set the population size input explicitly for CmaEsState.
+                    ParentCount: mu, // Set the parent count input explicitly for CmaEsState.
+                    StepSize: sigma, // Set the step size input explicitly for CmaEsState.
+                    ConditionNumberEstimate: conditionNumber, // Set the condition number estimate input explicitly for CmaEsState.
+                    GenerationBestFitness: generationBest); // Set the generation best fitness input explicitly for CmaEsState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 generationBest,
@@ -549,12 +549,12 @@ internal static class AdvancedCmaEsKernel
         } // Finish the current indexed update before advancing generation.
 
         string criterion =
-            mode == AdvancedCmaEsMode.ActiveFullCovariance
+            mode == AdvancedCmaEsMode.ActiveFullCovariance // Resolve criterion using the condition that selects the appropriate value.
                 ? "MaximumActiveCmaEsGenerations"
                 : "MaximumSeparableCmaEsGenerations";
 
         string message =
-            mode == AdvancedCmaEsMode.ActiveFullCovariance
+            mode == AdvancedCmaEsMode.ActiveFullCovariance // Resolve message using the condition that selects the appropriate value.
                 ? "The configured Active CMA-ES generation limit was reached."
                 : "The configured sep-CMA-ES generation limit was reached.";
 
@@ -575,7 +575,7 @@ internal static class AdvancedCmaEsKernel
         double[] activeStepScale,
         double[] negativeWhitened,
         int dimension, // Use the coordinate count of the representation processed by this operation.
-        int parentCount,
+        int parentCount, // Use the caller's parent count to scope this operation.
         double c1,
         double cMu,
         double cC,
@@ -587,12 +587,12 @@ internal static class AdvancedCmaEsKernel
         for (int rank = 0; rank < activeWeights.Length; rank++) // Visit each element of activeWeights in index order.
         { // Process the current item selected by the rank index.
             weightSum += activeWeights[rank];
-            activeStepScale[rank] = 1.0;
+            activeStepScale[rank] = 1.0; // Store this step's value in the selected entry of activeStepScale.
         } // Finish the current indexed update before advancing rank.
 
         for (int rank = parentCount;
-             rank < activeWeights.Length;
-             rank++)
+             rank < activeWeights.Length; // Keep this pass within the range ending at activeWeights.Length.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             int index = order[rank];
 
@@ -611,11 +611,11 @@ internal static class AdvancedCmaEsKernel
                     negativeWhitened[i];
             } // Finish the current indexed update before advancing i.
 
-            activeStepScale[rank] =
+            activeStepScale[rank] = // Store this step's value in the selected entry of activeStepScale.
                 dimension /
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    double.Epsilon,
-                    normSquared);
+                    double.Epsilon, // Use this as the first value in the max comparison.
+                    normSquared); // Compare against this second value before choosing the max.
         } // Finish the current indexed update before advancing rank.
 
         double oldCovarianceFactor =
@@ -648,8 +648,8 @@ internal static class AdvancedCmaEsKernel
                 double rankUpdate = 0.0;
 
                 for (int rank = 0;
-                     rank < activeWeights.Length;
-                     rank++)
+                     rank < activeWeights.Length; // Keep this pass within the range ending at activeWeights.Length.
+                     rank++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the rank index.
                     int index = order[rank];
                     double[] step = normalizedSteps[index]; // Read the size of the proposed update from the relevant indexed position.
@@ -671,10 +671,10 @@ internal static class AdvancedCmaEsKernel
                         "Active CMA-ES covariance update became non-finite.");
                 } // Keep the validation failure inside the guard condition.
 
-                covariance[rc] =
+                covariance[rc] = // Store this step's value in the selected entry of covariance.
                     updated;
 
-                covariance[
+                covariance[ // Store this step's value in the selected entry of covariance.
                     (column * dimension) +
                     row] =
                     updated;
@@ -704,14 +704,14 @@ internal static class AdvancedCmaEsKernel
             0.0;
 
         for (int coordinate = 0; // Index this pass using the number of decision coordinates as its boundary.
-             coordinate < dimension;
-             coordinate++)
+             coordinate < dimension; // Keep this pass within the range ending at dimension.
+             coordinate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the coordinate index.
             double rankMu = 0.0;
 
             for (int rank = 0;
-                 rank < positiveWeights.Length;
-                 rank++)
+                 rank < positiveWeights.Length; // Keep this pass within the range ending at positiveWeights.Length.
+                 rank++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the rank index.
                 double step = // Read the size of the proposed update from the relevant indexed position.
                     normalizedSteps[
@@ -750,24 +750,24 @@ internal static class AdvancedCmaEsKernel
 
             updated =
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    minimumEigenvalue,
-                    updated);
+                    minimumEigenvalue, // Use this as the first value in the max comparison.
+                    updated); // Compare against this second value before choosing the max.
 
-            variances[coordinate] =
+            variances[coordinate] = // Store this step's value in the selected entry of variances.
                 updated;
 
-            axisScales[coordinate] =
+            axisScales[coordinate] = // Store this step's value in the selected entry of axisScales.
                 Math.Sqrt(updated);
 
             minVariance =
                 Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                    minVariance,
-                    updated);
+                    minVariance, // Use this as the first value in the min comparison.
+                    updated); // Compare against this second value before choosing the min.
 
             maxVariance =
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    maxVariance,
-                    updated);
+                    maxVariance, // Use this as the first value in the max comparison.
+                    updated); // Compare against this second value before choosing the max.
         } // Finish the current indexed update before advancing coordinate.
 
         return
@@ -776,7 +776,7 @@ internal static class AdvancedCmaEsKernel
     } // Finish the update before the next search step observes the resulting state.
 
     private static double[] BuildPositiveWeights(
-        int parentCount)
+        int parentCount) // Use the caller's parent count to scope this operation.
     { // Prepare the local state needed to produce the result of BuildPositiveWeights.
         double[] weights = // Allocate storage for the configured weight data before filling its entries.
             new double[parentCount]; // Allocate the array that will hold the configured weight data.
@@ -784,8 +784,8 @@ internal static class AdvancedCmaEsKernel
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int rank = 0;
-             rank < parentCount;
-             rank++)
+             rank < parentCount; // Keep this pass within the range ending at parentCount.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             double weight =
                 Math.Log( // Compute the configured weight data using the operation and inputs below.
@@ -797,8 +797,8 @@ internal static class AdvancedCmaEsKernel
         } // Finish the current indexed update before advancing rank.
 
         for (int rank = 0;
-             rank < parentCount;
-             rank++)
+             rank < parentCount; // Keep this pass within the range ending at parentCount.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             weights[rank] /= sum; // Normalize the indexed entry from the configured weight data by the supplied divisor.
         } // Finish the current indexed update before advancing rank.
@@ -808,9 +808,9 @@ internal static class AdvancedCmaEsKernel
 
     private static double[] BuildActiveWeights(
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
-        int parentCount,
+        int parentCount, // Use the caller's parent count to scope this operation.
         double[] positiveWeights,
-        double dimension,
+        double dimension, // Use the number of decision coordinates supplied by the caller.
         double muEffectivePositive,
         double c1,
         double cMu)
@@ -838,8 +838,8 @@ internal static class AdvancedCmaEsKernel
             2.0;
 
         for (int rank = parentCount; // Index this pass using the active population size as its boundary.
-             rank < populationSize;
-             rank++)
+             rank < populationSize; // Keep this pass within the range ending at populationSize.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             double rawWeight =
                 Math.Log(zeroCrossing) -
@@ -852,7 +852,7 @@ internal static class AdvancedCmaEsKernel
                 // contribute zero rather than being reinterpreted as
                 // negative covariance information.
                 weights[rank] = 0.0; // Write the indexed entry from the configured weight data into its indexed slot.
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             double magnitude =
@@ -895,16 +895,16 @@ internal static class AdvancedCmaEsKernel
 
         double negativeMass =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                0.0,
+                0.0, // Use this as the first value in the max comparison.
                 Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                    alphaMu,
+                    alphaMu, // Use this as the first value in the min comparison.
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                        alphaMuEffective,
-                        alphaPositiveDefinite)));
+                        alphaMuEffective, // Use this as the first value in the min comparison.
+                        alphaPositiveDefinite))); // Compare against this second value before choosing the min.
 
         for (int rank = parentCount; // Index this pass using the active population size as its boundary.
-             rank < populationSize;
-             rank++)
+             rank < populationSize; // Keep this pass within the range ending at populationSize.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
                 (weights[rank] /
@@ -916,7 +916,7 @@ internal static class AdvancedCmaEsKernel
     } // End BuildActiveWeights after resolving its result or failure path.
 
     private static double ResolveSeparableCovarianceLearningRate(
-        double dimension,
+        double dimension, // Use the number of decision coordinates supplied by the caller.
         double muEffective)
     { // Resolve the requested value from the available inputs and state.
         double defaultRate =
@@ -929,21 +929,21 @@ internal static class AdvancedCmaEsKernel
         defaultRate +=
             (1.0 - (1.0 / muEffective)) *
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                1.0,
-                ((2.0 * muEffective) - 1.0) /
+                1.0, // Use this as the first value in the min comparison.
+                ((2.0 * muEffective) - 1.0) / // Compare against this second value before choosing the min.
                 (Math.Pow(dimension + 2.0, 2.0) +
                  muEffective));
 
         return
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                1.0,
-                ((dimension + 2.0) / 3.0) *
+                1.0, // Use this as the first value in the min comparison.
+                ((dimension + 2.0) / 3.0) * // Compare against this second value before choosing the min.
                 defaultRate);
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double[] ResolveInitialMean(
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        CmaEsParameters parameters)
+        CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         int dimension = searchSpace.Dimension;
 
@@ -980,17 +980,17 @@ internal static class AdvancedCmaEsKernel
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            center[i] =
+            center[i] = // Store this step's value in the selected entry of center.
                 0.5 *
                 (lower[i] + upper[i]);
         } // Finish the current indexed update before advancing i.
 
-        return center;
+        return center; // Pass the resulting center back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double ResolveInitialStepSize(
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        CmaEsParameters parameters)
+        CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         if (parameters.InitialStepSize.HasValue)
         {
@@ -1032,7 +1032,7 @@ internal static class AdvancedCmaEsKernel
                 "Unable to derive a valid default Advanced CMA-ES initial step size.");
         } // Keep the validation failure inside the guard condition.
 
-        return sigma;
+        return sigma; // Pass the resulting sigma back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double EuclideanNorm(

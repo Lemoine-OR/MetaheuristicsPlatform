@@ -236,7 +236,7 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int>
     { // Keep scenario setup and checks for IntDelta together.
         public bool TryEvaluateCandidateObjective(
-            in int solution,double currentObjective,in int move,out double candidateObjective)
+            in int solution,double currentObjective,in int move,out double candidateObjective) // Use the solution representation supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = solution + move; // Update the proposed candidate objective for the current search step.
             return true; // Report that the attempted operation succeeded.

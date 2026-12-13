@@ -14,15 +14,15 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
     public void AlphaZeroKeepsOnlyGreedyBestCandidateForMinimizationScore()
     { // Set up the input and exercise the contract under test.
         var procedure =
-            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
+            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>( // Construct the value used for procedure before invoking its consumers.
                 new OneStepConstructionModel(GraspGreedyScoreSense.Minimize));
 
         GraspConstructionResult<int> result =
-            procedure.Construct(
+            procedure.Construct( // Compute result from the inputs supplied in the following call.
                 new DistanceProblem(),
                 new AlwaysReplaceRandomSource(),
-                alpha: 0.0,
-                maximumConstructionSteps: 10,
+                alpha: 0.0, // Set the alpha input explicitly for Construct.
+                maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(1, result.Solution);
@@ -34,15 +34,15 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
     public void AlphaOneAdmitsEntireCandidateListAndUsesUniformReservoirSelection()
     { // Set up the input and exercise the contract under test.
         var procedure =
-            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
+            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>( // Construct the value used for procedure before invoking its consumers.
                 new OneStepConstructionModel(GraspGreedyScoreSense.Minimize));
 
         GraspConstructionResult<int> result =
-            procedure.Construct(
+            procedure.Construct( // Compute result from the inputs supplied in the following call.
                 new DistanceProblem(),
                 new AlwaysReplaceRandomSource(),
-                alpha: 1.0,
-                maximumConstructionSteps: 10,
+                alpha: 1.0, // Set the alpha input explicitly for Construct.
+                maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(3, result.Solution);
@@ -52,15 +52,15 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
     public void AlphaZeroRespectsMaximizationGreedyScore()
     { // Set up the input and exercise the contract under test.
         var procedure =
-            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
+            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>( // Construct the value used for procedure before invoking its consumers.
                 new OneStepConstructionModel(GraspGreedyScoreSense.Maximize));
 
         GraspConstructionResult<int> result =
-            procedure.Construct(
+            procedure.Construct( // Compute result from the inputs supplied in the following call.
                 new DistanceProblem(),
                 new AlwaysReplaceRandomSource(),
-                alpha: 0.0,
-                maximumConstructionSteps: 10,
+                alpha: 0.0, // Set the alpha input explicitly for Construct.
+                maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(3, result.Solution);
@@ -72,15 +72,15 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         var model = new AdaptiveTargetConstructionModel();
 
         var procedure =
-            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
+            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>( // Construct the value used for procedure before invoking its consumers.
                 model);
 
         GraspConstructionResult<int> result =
-            procedure.Construct(
+            procedure.Construct( // Compute result from the inputs supplied in the following call.
                 new DistanceProblem(),
                 new AlwaysReplaceRandomSource(),
-                alpha: 0.0,
-                maximumConstructionSteps: 10,
+                alpha: 0.0, // Set the alpha input explicitly for Construct.
+                maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(5, result.Solution);
@@ -93,15 +93,15 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
     public void ConstructionRejectsNonFiniteGreedyScores()
     { // Set up the input and exercise the contract under test.
         var procedure =
-            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
+            new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>( // Construct the value used for procedure before invoking its consumers.
                 new NonFiniteConstructionModel());
 
         Assert.Throws<InvalidOperationException>(() =>
             procedure.Construct(
                 new DistanceProblem(),
                 new AlwaysReplaceRandomSource(),
-                alpha: 0.2,
-                maximumConstructionSteps: 10,
+                alpha: 0.2, // Set the alpha input explicitly for Construct.
+                maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken)); // Pass the caller's cancellation signal to Construct.
     } // End the scenario after all assertions have been evaluated.
 
@@ -109,15 +109,15 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
     public void ConstructionRejectsIncompleteSolutionWithNoCandidates()
     { // Set up the input and exercise the contract under test.
         var procedure =
-            new CanonicalGraspConstructionProcedure<int, int, EmptyCandidateEnumerator>(
+            new CanonicalGraspConstructionProcedure<int, int, EmptyCandidateEnumerator>( // Construct the value used for procedure before invoking its consumers.
                 new EmptyConstructionModel());
 
         Assert.Throws<InvalidOperationException>(() =>
             procedure.Construct(
                 new DistanceProblem(),
                 new AlwaysReplaceRandomSource(),
-                alpha: 0.2,
-                maximumConstructionSteps: 10,
+                alpha: 0.2, // Set the alpha input explicitly for Construct.
+                maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken)); // Pass the caller's cancellation signal to Construct.
     } // End the scenario after all assertions have been evaluated.
 
@@ -125,7 +125,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
     public void GraspOptimizerComposesConstructionAndReusableLocalSearch()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new GraspOptimizer<int>(
+            new GraspOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new FixedConstructionProcedure(5),
                 new TargetLocalSearchProcedure());
 
@@ -135,7 +135,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 new GraspParameters
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 3, // Bound the number of search updates this fixture can run.
-                    Alpha = 0.2
+                    Alpha = 0.2 // Set the constructed object's alpha before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -170,7 +170,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             MetaheuristicAlgorithmIds.Grasp); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
-            MetaheuristicCatalog.GetRequired(
+            MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
                 MetaheuristicAlgorithmIds.Grasp);
 
         Assert.Equal("constructive-methods", entry.Category);
@@ -181,7 +181,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
     public void DescriptorCarriesCanonicalFeoResendeReference()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new GraspOptimizer<int>(
+            new GraspOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new FixedConstructionProcedure(5),
                 new TargetLocalSearchProcedure());
 
@@ -260,17 +260,17 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public double EvaluateGreedyScore(
             in int solution, // Read the integer fixture state without replacing it.
-            in int candidate,
+            in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             candidate;
 
         public void ApplyCandidate(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int candidate,
+            in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution = candidate; // Update the solution representation for the current search step.
     } // End the fixture scope for OneStepConstructionModel.
@@ -295,11 +295,11 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public double EvaluateGreedyScore(
             in int solution, // Read the integer fixture state without replacing it.
-            in int candidate,
+            in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
         { // Prepare the local state needed to produce the result of EvaluateGreedyScore.
             ScoreCalls++;
@@ -308,7 +308,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
 
         public void ApplyCandidate(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int candidate,
+            in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution += candidate; // Accumulate this contribution in the solution representation.
     } // End the fixture scope for AdaptiveTargetConstructionModel.
@@ -331,17 +331,17 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public double EvaluateGreedyScore(
             in int solution, // Read the integer fixture state without replacing it.
-            in int candidate,
+            in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             double.NaN;
 
         public void ApplyCandidate(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int candidate,
+            in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
         { // Apply the proposed operation to the supplied candidate or state.
         } // End the update before the surrounding search consumes the resulting state.
@@ -365,17 +365,17 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public EmptyCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public double EvaluateGreedyScore(
             in int solution, // Read the integer fixture state without replacing it.
-            in int candidate,
+            in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             0.0;
 
         public void ApplyCandidate(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int candidate,
+            in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
         { // Apply the proposed operation to the supplied candidate or state.
         } // End the update before the surrounding search consumes the resulting state.
@@ -406,8 +406,8 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public LocalSearchProcedureResult Improve(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-            OptimizationContext<int> context,
-            ISolutionCloner<int> solutionCloner,
+            OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
+            ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             solution = 10;
@@ -415,7 +415,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 fitness, // Pass the fitness data to LocalSearchProcedureResult.
-                acceptedMoves: 1,
+                acceptedMoves: 1, // Set the accepted moves input explicitly for LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("TargetLocalSearch"));
         } // End Improve after resolving its result or failure path.

@@ -9,9 +9,9 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
     public void TrimToCountShrinksWithoutChangingStorageCapacity()
     { // Set up the input and exercise the contract under test.
         var archive =
-            new DeExternalArchive(
-                capacity: 10,
-                dimension: 2);
+            new DeExternalArchive( // Construct the value used for the donor or solution archive before invoking its consumers.
+                capacity: 10, // Set the capacity input explicitly for DeExternalArchive.
+                dimension: 2); // Set the dimension input explicitly for DeExternalArchive.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
@@ -19,8 +19,8 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
                 .Create(123UL);
 
         for (int i = 0;
-             i < 10;
-             i++)
+             i < 10; // Keep this pass within the range ending at 10.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             double[] vector =
                 new[] // Build the sequence from the typed elements supplied below.
@@ -35,7 +35,7 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
         } // Finish the current indexed update before advancing i.
 
         archive.TrimToCount(
-            maxCount: 4,
+            maxCount: 4, // Set the max count input explicitly for TrimToCount.
             random); // Pass the caller's random stream to TrimToCount.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

@@ -8,37 +8,37 @@ public sealed class TrajectoryStatisticsAccumulatorTests // Group the scenarios 
     public void StatisticsSeparateEvaluationAndTransitionKinds()
     { // Set up the input and exercise the contract under test.
         var statistics =
-            new TrajectoryStatisticsAccumulator();
+            new TrajectoryStatisticsAccumulator(); // Construct the value used for statistics before invoking its consumers.
 
         var improving =
-            new TrajectoryStepResult(
-                Accepted: true,
-                UsedDeltaEvaluation: true,
-                MoveApplied: true,
-                MoveUndone: false,
-                PreviousObjective: 10.0,
-                CandidateObjective: 8.0,
-                ResultingObjective: 8.0,
-                Quality:
+            new TrajectoryStepResult( // Construct the value used for improving before invoking its consumers.
+                Accepted: true, // Set the accepted input explicitly for TrajectoryStepResult.
+                UsedDeltaEvaluation: true, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
+                MoveApplied: true, // Set the move applied input explicitly for TrajectoryStepResult.
+                MoveUndone: false, // Set the move undone input explicitly for TrajectoryStepResult.
+                PreviousObjective: 10.0, // Set the previous objective input explicitly for TrajectoryStepResult.
+                CandidateObjective: 8.0, // Set the candidate objective input explicitly for TrajectoryStepResult.
+                ResultingObjective: 8.0, // Set the resulting objective input explicitly for TrajectoryStepResult.
+                Quality: // Set the quality input explicitly for TrajectoryStepResult.
                     TrajectoryTransitionQuality.Improving);
 
         var worsening =
-            new TrajectoryStepResult(
-                Accepted: false,
-                UsedDeltaEvaluation: false,
-                MoveApplied: true,
-                MoveUndone: true,
-                PreviousObjective: 8.0,
-                CandidateObjective: 9.0,
-                ResultingObjective: 8.0,
-                Quality:
+            new TrajectoryStepResult( // Construct the value used for worsening before invoking its consumers.
+                Accepted: false, // Set the accepted input explicitly for TrajectoryStepResult.
+                UsedDeltaEvaluation: false, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
+                MoveApplied: true, // Set the move applied input explicitly for TrajectoryStepResult.
+                MoveUndone: true, // Set the move undone input explicitly for TrajectoryStepResult.
+                PreviousObjective: 8.0, // Set the previous objective input explicitly for TrajectoryStepResult.
+                CandidateObjective: 9.0, // Set the candidate objective input explicitly for TrajectoryStepResult.
+                ResultingObjective: 8.0, // Set the resulting objective input explicitly for TrajectoryStepResult.
+                Quality: // Set the quality input explicitly for TrajectoryStepResult.
                     TrajectoryTransitionQuality.Worsening);
 
         statistics.Record(
-            in improving);
+            in improving); // Pass improving by read-only reference to Record.
 
         statistics.Record(
-            in worsening);
+            in worsening); // Pass worsening by read-only reference to Record.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             2, // Supply the expected value from the fixture's contract.

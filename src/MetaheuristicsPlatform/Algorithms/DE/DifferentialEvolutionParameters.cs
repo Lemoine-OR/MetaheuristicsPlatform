@@ -38,11 +38,11 @@ public sealed class DifferentialEvolutionParameters :
 
     /// <summary>Execution options for candidate generation.</summary>
     public DeExecutionOptions VariationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -72,7 +72,7 @@ public sealed class DifferentialEvolutionParameters :
         } // Keep the validation failure inside the guard condition.
 
         int minimum =
-            MinimumPopulationSizeFor(
+            MinimumPopulationSizeFor( // Compute minimum from the inputs supplied in the following call.
                 MutationStrategy);
 
         if (PopulationSize < minimum)

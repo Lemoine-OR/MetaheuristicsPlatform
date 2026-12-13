@@ -20,15 +20,15 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm,
-            Name = "Species-Based Particle Swarm Optimization",
-            Acronym = "SPSO-Species",
+            Name = "Species-Based Particle Swarm Optimization", // Set the constructed object's name before using it.
+            Acronym = "SPSO-Species", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [SpeciesBasedPsoReferences.ParrottLi2006]
-        };
+            References = [SpeciesBasedPsoReferences.ParrottLi2006] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -103,7 +103,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
             RequireFinite(fitness);
-            personalBestFitness[particle] = fitness;
+            personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -115,7 +115,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int[] seedForParticle =
-                SpeciesPartitioner.AssignSpeciesSeeds(
+                SpeciesPartitioner.AssignSpeciesSeeds( // Compute seed for particle from the inputs supplied in the following call.
                     personalBest, // Pass the particle's historical best state to AssignSpeciesSeeds.
                     personalBestFitness,
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
@@ -152,7 +152,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    personalBestFitness[particle] = fitness;
+                    personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
                     Array.Copy(positions[particle], personalBest[particle], dimension);
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -180,8 +180,8 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++)
-            result[row] = new double[columns];
-        return result;
+            result[row] = new double[columns]; // Store this step's value in the selected entry of result.
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)

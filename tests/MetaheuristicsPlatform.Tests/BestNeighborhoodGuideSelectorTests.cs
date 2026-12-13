@@ -16,7 +16,7 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
             new[] { 5.0, 2.0, 7.0 });
 
         int selected =
-            BestNeighborhoodGuideSelector.Select(
+            BestNeighborhoodGuideSelector.Select( // Compute selected from the inputs supplied in the following call.
                 0,
                 context); // Use the context carrying run state and services when determining the next selection.
 
@@ -31,7 +31,7 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
             new[] { 5.0, 2.0, 7.0 });
 
         int selected =
-            BestNeighborhoodGuideSelector.Select(
+            BestNeighborhoodGuideSelector.Select( // Compute selected from the inputs supplied in the following call.
                 0,
                 context); // Use the context carrying run state and services when determining the next selection.
 
@@ -40,7 +40,7 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
 
     private static PsoSocialContext CreateContext(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double[] fitness)
+        double[] fitness) // Use the fitness data supplied by the caller.
     { // Assemble the fixture supplied by CreateContext.
         double[][] positions =
         { // Initialize array storage in representation order.
@@ -57,11 +57,11 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
         }; // Complete the ordered fixture data before the next operation.
 
         var topology =
-            new FullyConnectedTopology(
-                includeSelf: true);
+            new FullyConnectedTopology( // Construct the value used for topology before invoking its consumers.
+                includeSelf: true); // Set the include self input explicitly for FullyConnectedTopology.
 
         NeighborhoodGraph graph =
-            topology.CreateGraph(
+            topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
                     3,
                     0,

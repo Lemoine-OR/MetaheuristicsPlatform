@@ -49,8 +49,8 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
 
         int right =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                left + 1,
-                firstParent.Length + 1);
+                left + 1, // Set the inclusive lower endpoint of the integer draw.
+                firstParent.Length + 1); // Set the exclusive upper endpoint of the integer draw.
 
         T[] firstChild = new T[firstParent.Length];
         T[] secondChild = new T[firstParent.Length];
@@ -59,35 +59,35 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         Array.Copy(secondParent, left, secondChild, left, right - left);
 
         var firstSegment =
-            new HashSet<T>(
+            new HashSet<T>( // Construct the value used for first segment before invoking its consumers.
                 firstParent[left..right],
                 _comparer);
 
         var secondSegment =
-            new HashSet<T>(
+            new HashSet<T>( // Construct the value used for second segment before invoking its consumers.
                 secondParent[left..right],
                 _comparer);
 
         var firstToSecond =
-            new Dictionary<T,T>(_comparer);
+            new Dictionary<T,T>(_comparer); // Construct the value used for first to second before invoking its consumers.
 
         var secondToFirst =
-            new Dictionary<T,T>(_comparer);
+            new Dictionary<T,T>(_comparer); // Construct the value used for second to first before invoking its consumers.
 
         for (int index = left;
-             index < right;
-             index++)
+             index < right; // Keep this pass within the range ending at right.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            firstToSecond[firstParent[index]] = secondParent[index];
-            secondToFirst[secondParent[index]] = firstParent[index];
+            firstToSecond[firstParent[index]] = secondParent[index]; // Store this step's value in the selected entry of firstToSecond.
+            secondToFirst[secondParent[index]] = firstParent[index]; // Store this step's value in the selected entry of secondToFirst.
         } // Finish the current indexed update before advancing index.
 
         for (int index = 0;
-             index < firstParent.Length;
-             index++)
+             index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (index >= left && index < right)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             T firstCandidate = secondParent[index];
             int firstGuard = 0;
@@ -103,7 +103,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
                 } // Continue into the operation only when the guard permits it.
             } // Return to the condition before attempting another pass.
 
-            firstChild[index] = firstCandidate;
+            firstChild[index] = firstCandidate; // Store this step's value in the selected entry of firstChild.
 
             T secondCandidate = firstParent[index];
             int secondGuard = 0;
@@ -119,7 +119,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
                 } // Continue into the operation only when the guard permits it.
             } // Return to the condition before attempting another pass.
 
-            secondChild[index] = secondCandidate;
+            secondChild[index] = secondCandidate; // Store this step's value in the selected entry of secondChild.
         } // Finish the current indexed update before advancing index.
 
         return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
@@ -172,22 +172,22 @@ public sealed class OrderGeneticCrossoverMethod<T> :
 
         int right =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                left + 1,
-                firstParent.Length + 1);
+                left + 1, // Set the inclusive lower endpoint of the integer draw.
+                firstParent.Length + 1); // Set the exclusive upper endpoint of the integer draw.
 
         T[] firstChild =
-            CreateChild(
-                firstParent,
-                secondParent,
-                left,
-                right);
+            CreateChild( // Compute first child from the inputs supplied in the following call.
+                firstParent, // Carry the computed first parent into CreateChild.
+                secondParent, // Carry the computed second parent into CreateChild.
+                left, // Carry the computed left into CreateChild.
+                right); // Carry the computed right into CreateChild.
 
         T[] secondChild =
-            CreateChild(
-                secondParent,
-                firstParent,
-                left,
-                right);
+            CreateChild( // Compute second child from the inputs supplied in the following call.
+                secondParent, // Carry the computed second parent into CreateChild.
+                firstParent, // Carry the computed first parent into CreateChild.
+                left, // Carry the computed left into CreateChild.
+                right); // Carry the computed right into CreateChild.
 
         return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
     } // End Crossover after resolving its result or failure path.
@@ -203,22 +203,22 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         bool[] assigned = new bool[length];
 
         var used =
-            new HashSet<T>(_comparer);
+            new HashSet<T>(_comparer); // Construct the value used for used before invoking its consumers.
 
         for (int index = left;
-             index < right;
-             index++)
+             index < right; // Keep this pass within the range ending at right.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            child[index] = segmentParent[index];
-            assigned[index] = true;
+            child[index] = segmentParent[index]; // Store this step's value in the selected entry of child.
+            assigned[index] = true; // Store this step's value in the selected entry of assigned.
             used.Add(segmentParent[index]);
         } // Finish the current indexed update before advancing index.
 
         int write = right % length;
 
         for (int offset = 0;
-             offset < length;
-             offset++)
+             offset < length; // Keep this pass within the range ending at length.
+             offset++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the offset index.
             T candidate = // Read the candidate solution from the relevant indexed position.
                 orderParent[(right + offset) % length];
@@ -229,13 +229,13 @@ public sealed class OrderGeneticCrossoverMethod<T> :
             while (assigned[write])
                 write = (write + 1) % length;
 
-            child[write] = candidate;
-            assigned[write] = true;
+            child[write] = candidate; // Store this step's value in the selected entry of child.
+            assigned[write] = true; // Store this step's value in the selected entry of assigned.
             used.Add(candidate);
             write = (write + 1) % length;
         } // Finish the current indexed update before advancing offset.
 
-        return child;
+        return child; // Pass the resulting child back to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up OrderGeneticCrossoverMethod.
 
@@ -260,10 +260,10 @@ internal static class PermutationGeneticCrossoverUtilities
         } // Continue into the operation only when the guard permits it.
 
         var firstSet =
-            new HashSet<T>(firstParent, comparer);
+            new HashSet<T>(firstParent, comparer); // Construct the value used for first set before invoking its consumers.
 
         var secondSet =
-            new HashSet<T>(secondParent, comparer);
+            new HashSet<T>(secondParent, comparer); // Construct the value used for second set before invoking its consumers.
 
         if (firstSet.Count != firstParent.Length ||
             secondSet.Count != secondParent.Length)

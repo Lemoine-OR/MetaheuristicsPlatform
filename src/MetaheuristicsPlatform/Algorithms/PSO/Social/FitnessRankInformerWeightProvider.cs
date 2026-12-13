@@ -34,17 +34,17 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
 
         if (informers.IsEmpty)
         {
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         Span<int> order =
-            informers.Length <= 128
+            informers.Length <= 128 // Resolve order using the condition that selects the appropriate value.
                 ? stackalloc int[informers.Length]
                 : new int[informers.Length];
 
         for (int i = 0; i < order.Length; i++) // Visit each element of order in index order.
         { // Process the current item selected by the i index.
-            order[i] = i;
+            order[i] = i; // Store this step's value in the selected entry of order.
         } // Finish the current indexed update before advancing i.
 
         // Stable insertion sort avoids capturing ReadOnlySpan<int> in a lambda
@@ -61,11 +61,11 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
                        informers,
                        context)) // Pass the context carrying run state and services to ComesBefore.
             { // Perform one pass while the loop condition still permits progress.
-                order[j + 1] = order[j];
+                order[j + 1] = order[j]; // Store this step's value in the selected entry of order.
                 j--;
             } // Return to the condition before attempting another pass.
 
-            order[j + 1] = key;
+            order[j + 1] = key; // Store this step's value in the selected entry of order.
         } // Finish the current indexed update before advancing i.
 
         weights.Clear();
@@ -78,10 +78,10 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
     } // End the lookup after resolving the requested value or its failure path.
 
     private static bool ComesBefore(
-        int leftOrderIndex,
-        int rightOrderIndex,
+        int leftOrderIndex, // Use the caller's left order index to scope this operation.
+        int rightOrderIndex, // Use the caller's right order index to scope this operation.
         ReadOnlySpan<int> informers,
-        PsoSocialContext context)
+        PsoSocialContext context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of ComesBefore.
         int leftInformer = informers[leftOrderIndex];
         int rightInformer = informers[rightOrderIndex];

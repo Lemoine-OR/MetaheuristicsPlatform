@@ -39,17 +39,17 @@ internal static class CmaEsSymmetricEigenSolver
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            eigenvectors[(i * dimension) + i] = 1.0;
+            eigenvectors[(i * dimension) + i] = 1.0; // Store this step's value in the selected entry of eigenvectors.
         } // Finish the current indexed update before advancing i.
 
         int maximumSweeps =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                32,
-                8 * dimension * dimension);
+                32, // Use this as the first value in the max comparison.
+                8 * dimension * dimension); // Compare against this second value before choosing the max.
 
         for (int sweep = 0;
-             sweep < maximumSweeps;
-             sweep++)
+             sweep < maximumSweeps; // Keep this pass within the range ending at maximumSweeps.
+             sweep++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the sweep index.
             double offDiagonalMax = 0.0;
 
@@ -67,8 +67,8 @@ internal static class CmaEsSymmetricEigenSolver
 
                     offDiagonalMax =
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                            offDiagonalMax,
-                            Math.Abs(apq));
+                            offDiagonalMax, // Use this as the first value in the max comparison.
+                            Math.Abs(apq)); // Compare against this second value before choosing the max.
 
                     double app = a[pp];
                     double aqq = a[qq];
@@ -76,13 +76,13 @@ internal static class CmaEsSymmetricEigenSolver
                     double scale =
                         Math.Sqrt( // Take the square root of the expression assembled below.
                             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                                minimumEigenvalue,
-                                Math.Abs(app * aqq)));
+                                minimumEigenvalue, // Use this as the first value in the max comparison.
+                                Math.Abs(app * aqq))); // Compare against this second value before choosing the max.
 
                     if (Math.Abs(apq) <=
                         1e-14 * Math.Max(1.0, scale))
                     {
-                        continue;
+                        continue; // Leave this entry out of the remaining work for the current pass.
                     }
 
                     double tau =
@@ -111,19 +111,19 @@ internal static class CmaEsSymmetricEigenSolver
                     double newAqq =
                         aqq + (t * apq);
 
-                    a[pp] = newApp;
-                    a[qq] = newAqq;
+                    a[pp] = newApp; // Store this step's value in the selected entry of a.
+                    a[qq] = newAqq; // Store this step's value in the selected entry of a.
 
-                    a[pq] = 0.0;
-                    a[qOffset + p] = 0.0;
+                    a[pq] = 0.0; // Store this step's value in the selected entry of a.
+                    a[qOffset + p] = 0.0; // Store this step's value in the selected entry of a.
 
                     for (int r = 0, rowOffset = 0; // Index this pass using the number of decision coordinates as its boundary.
-                         r < dimension;
-                         r++, rowOffset += dimension)
+                         r < dimension; // Keep this pass within the range ending at dimension.
+                         r++, rowOffset += dimension) // Advance the traversal index only after processing the current entry.
                     {
                         if (r == p || r == q)
                         {
-                            continue;
+                            continue; // Leave this entry out of the remaining work for the current pass.
                         }
 
                         int rp = rowOffset + p;
@@ -137,30 +137,30 @@ internal static class CmaEsSymmetricEigenSolver
                         double rotatedQ =
                             (s * arp) + (c * arq);
 
-                        a[rp] = rotatedP;
-                        a[pOffset + r] = rotatedP;
-                        a[rq] = rotatedQ;
-                        a[qOffset + r] = rotatedQ;
+                        a[rp] = rotatedP; // Store this step's value in the selected entry of a.
+                        a[pOffset + r] = rotatedP; // Store this step's value in the selected entry of a.
+                        a[rq] = rotatedQ; // Store this step's value in the selected entry of a.
+                        a[qOffset + r] = rotatedQ; // Store this step's value in the selected entry of a.
                     }
 
                     for (int r = 0, rowOffset = 0; // Index this pass using the number of decision coordinates as its boundary.
-                         r < dimension;
-                         r++, rowOffset += dimension)
+                         r < dimension; // Keep this pass within the range ending at dimension.
+                         r++, rowOffset += dimension) // Advance the traversal index only after processing the current entry.
                     {
                         int rp = rowOffset + p;
                         int rq = rowOffset + q;
                         double vrp = eigenvectors[rp];
                         double vrq = eigenvectors[rq];
 
-                        eigenvectors[rp] = (c * vrp) - (s * vrq);
-                        eigenvectors[rq] = (s * vrp) + (c * vrq);
+                        eigenvectors[rp] = (c * vrp) - (s * vrq); // Store this step's value in the selected entry of eigenvectors.
+                        eigenvectors[rq] = (s * vrp) + (c * vrq); // Store this step's value in the selected entry of eigenvectors.
                     }
                 } // Finish the current indexed update before advancing q.
             } // Finish the current indexed update before advancing p.
 
             if (offDiagonalMax <= 1e-14)
             {
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
             }
         } // Finish the current indexed update before advancing sweep.
 
@@ -183,20 +183,20 @@ internal static class CmaEsSymmetricEigenSolver
 
             eigenvalue =
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    minimumEigenvalue,
-                    eigenvalue);
+                    minimumEigenvalue, // Use this as the first value in the max comparison.
+                    eigenvalue); // Compare against this second value before choosing the max.
 
             minEigenvalue =
                 Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                    minEigenvalue,
-                    eigenvalue);
+                    minEigenvalue, // Use this as the first value in the min comparison.
+                    eigenvalue); // Compare against this second value before choosing the min.
 
             maxEigenvalue =
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    maxEigenvalue,
-                    eigenvalue);
+                    maxEigenvalue, // Use this as the first value in the max comparison.
+                    eigenvalue); // Compare against this second value before choosing the max.
 
-            axisScales[i] =
+            axisScales[i] = // Store this step's value in the selected entry of axisScales.
                 Math.Sqrt(eigenvalue);
         } // Finish the current indexed update before advancing i.
 
@@ -223,16 +223,16 @@ internal static class CmaEsSymmetricEigenSolver
         matrix.Clear();
 
         for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
-             column < dimension;
-             column++)
+             column < dimension; // Keep this pass within the range ending at dimension.
+             column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
             double eigenvalue =
                 axisScales[column] *
                 axisScales[column];
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
-                 row < dimension;
-                 row++)
+                 row < dimension; // Keep this pass within the range ending at dimension.
+                 row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
                 double vr =
                     eigenvectors[
@@ -240,8 +240,8 @@ internal static class CmaEsSymmetricEigenSolver
                         column];
 
                 for (int other = 0;
-                     other <= row;
-                     other++)
+                     other <= row; // Keep this pass within the range ending at row.
+                     other++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the other index.
                     double value =
                         matrix[
@@ -253,12 +253,12 @@ internal static class CmaEsSymmetricEigenSolver
                              (other * dimension) +
                              column]);
 
-                    matrix[
+                    matrix[ // Store this step's value in the selected entry of matrix.
                         (row * dimension) +
                         other] =
                         value;
 
-                    matrix[
+                    matrix[ // Store this step's value in the selected entry of matrix.
                         (other * dimension) +
                         row] =
                         value;
@@ -287,18 +287,18 @@ internal static class CmaEsSymmetricEigenSolver
         destination.Clear();
 
         for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
-             column < dimension;
-             column++)
+             column < dimension; // Keep this pass within the range ending at dimension.
+             column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
             double scaled =
                 axisScales[column] *
                 standardNormal[column];
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
-                 row < dimension;
-                 row++)
+                 row < dimension; // Keep this pass within the range ending at dimension.
+                 row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
-                destination[row] +=
+                destination[row] += // Accumulate the contribution in the selected entry of destination.
                     eigenvectors[
                         (row * dimension) +
                         column] *
@@ -328,14 +328,14 @@ internal static class CmaEsSymmetricEigenSolver
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
-             column < dimension;
-             column++)
+             column < dimension; // Keep this pass within the range ending at dimension.
+             column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
             double dot = 0.0;
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
-                 row < dimension;
-                 row++)
+                 row < dimension; // Keep this pass within the range ending at dimension.
+                 row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
                 dot +=
                     eigenvectors[
@@ -344,7 +344,7 @@ internal static class CmaEsSymmetricEigenSolver
                     vector[row];
             } // Finish the current indexed update before advancing row.
 
-            projected[column] =
+            projected[column] = // Store this step's value in the selected entry of projected.
                 dot /
                 axisScales[column];
         } // Finish the current indexed update before advancing column.
@@ -352,17 +352,17 @@ internal static class CmaEsSymmetricEigenSolver
         destination.Clear();
 
         for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
-             column < dimension;
-             column++)
+             column < dimension; // Keep this pass within the range ending at dimension.
+             column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
             double coefficient =
                 projected[column];
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
-                 row < dimension;
-                 row++)
+                 row < dimension; // Keep this pass within the range ending at dimension.
+                 row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
-                destination[row] +=
+                destination[row] += // Accumulate the contribution in the selected entry of destination.
                     eigenvectors[
                         (row * dimension) +
                         column] *

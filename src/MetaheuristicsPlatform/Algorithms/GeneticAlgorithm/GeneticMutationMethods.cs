@@ -36,8 +36,8 @@ public sealed class BitFlipGeneticMutationMethod :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         for (int index = 0;
-             index < solution.Length;
-             index++)
+             index < solution.Length; // Keep this pass within the range ending at solution.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (random.NextDouble() < PerBitProbability)
                 solution[index] = !solution[index]; // Write the indexed entry from the solution representation into its indexed slot.
@@ -96,8 +96,8 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         _exclusiveUpperBounds = exclusiveUpperBounds.ToArray();
 
         for (int index = 0;
-             index < _inclusiveLowerBounds.Length;
-             index++)
+             index < _inclusiveLowerBounds.Length; // Keep this pass within the range ending at _inclusiveLowerBounds.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (_exclusiveUpperBounds[index] <=
                 _inclusiveLowerBounds[index])
@@ -144,8 +144,8 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         } // Continue into the operation only when the guard permits it.
 
         for (int index = 0;
-             index < solution.Length;
-             index++)
+             index < solution.Length; // Keep this pass within the range ending at solution.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             int lower = _inclusiveLowerBounds[index]; // Read the lower bound from the relevant indexed position.
             int upper = _exclusiveUpperBounds[index]; // Read the upper bound from the relevant indexed position.
@@ -159,17 +159,17 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
             } // Continue into the operation only when the guard permits it.
 
             if (random.NextDouble() >= PerGeneProbability)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             int range = checked(upper - lower);
 
             if (range <= 1)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             int currentOffset = current - lower;
             int sampled = random.NextInt32(range - 1);
             int newOffset =
-                sampled >= currentOffset
+                sampled >= currentOffset // Resolve new offset using the condition that selects the appropriate value.
                     ? sampled + 1
                     : sampled;
 
@@ -236,8 +236,8 @@ public sealed class InversionGeneticMutationMethod<T> :
         int left = random.NextInt32(solution.Length - 1);
         int right =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                left + 1,
-                solution.Length + 1);
+                left + 1, // Set the inclusive lower endpoint of the integer draw.
+                solution.Length + 1); // Set the exclusive upper endpoint of the integer draw.
 
         int low = left;
         int high = right - 1;
@@ -313,16 +313,16 @@ public sealed class BoundedGaussianGeneticMutationMethod :
             random); // Pass the caller's random stream to ValidateSolution.
 
         for (int index = 0;
-             index < solution.Length;
-             index++)
+             index < solution.Length; // Keep this pass within the range ending at solution.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (random.NextDouble() >= PerGeneProbability)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             if (_lowerBounds[index] == _upperBounds[index])
             {
                 solution[index] = _lowerBounds[index]; // Load the indexed entry from the solution representation from the selected buffer position.
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             double z =
@@ -331,8 +331,8 @@ public sealed class BoundedGaussianGeneticMutationMethod :
             solution[index] = // Write the indexed entry from the solution representation into its indexed slot.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     solution[index] + StandardDeviation * z, // Include the indexed entry from the solution representation as an additive contribution.
-                    _lowerBounds[index],
-                    _upperBounds[index]);
+                    _lowerBounds[index], // Supply the smallest value admitted by the projection.
+                    _upperBounds[index]); // Supply the largest value admitted by the projection.
         } // Finish the current indexed update before advancing index.
 
         return solution; // Return the solution representation to the caller.
@@ -399,11 +399,11 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
             1.0 / (DistributionIndex + 1.0);
 
         for (int index = 0;
-             index < solution.Length;
-             index++)
+             index < solution.Length; // Keep this pass within the range ending at solution.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (random.NextDouble() >= PerGeneProbability)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             double lower = _lowerBounds[index]; // Read the lower bound from the relevant indexed position.
             double upper = _upperBounds[index]; // Read the upper bound from the relevant indexed position.
@@ -411,7 +411,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
             if (lower == upper)
             {
                 solution[index] = lower; // Write the indexed entry from the solution representation into its indexed slot.
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             double value = solution[index];
@@ -432,7 +432,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
                 deltaQ =
                     Math.Pow(term, mutationPower) - 1.0;
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 double xy = 1.0 - delta2;
                 double term =
@@ -446,7 +446,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
 
             solution[index] = // Write the indexed entry from the solution representation into its indexed slot.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                    value + deltaQ * range,
+                    value + deltaQ * range, // Project this proposed value into the permitted interval.
                     lower, // Pass the lower bound to Clamp.
                     upper); // Pass the upper bound to Clamp.
         } // Finish the current indexed update before advancing index.
@@ -474,8 +474,8 @@ internal static class RealMutationUtilities
         double[] upper = upperBounds.ToArray(); // Compute the upper bound once for the operations that follow.
 
         for (int index = 0;
-             index < lower.Length;
-             index++)
+             index < lower.Length; // Keep this pass within the range ending at lower.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (!double.IsFinite(lower[index]) ||
                 !double.IsFinite(upper[index]) ||
@@ -490,7 +490,7 @@ internal static class RealMutationUtilities
     } // Finish the transfer before its destination is used by subsequent operations.
 
     public static void ValidateSolution(
-        double[] solution,
+        double[] solution, // Use the solution representation supplied by the caller.
         IReadOnlyList<double> lowerBounds,
         IReadOnlyList<double> upperBounds,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -506,8 +506,8 @@ internal static class RealMutationUtilities
         } // Continue into the operation only when the guard permits it.
 
         for (int index = 0;
-             index < solution.Length;
-             index++)
+             index < solution.Length; // Keep this pass within the range ending at solution.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (!double.IsFinite(solution[index]) ||
                 solution[index] < lowerBounds[index] ||

@@ -22,15 +22,15 @@ public sealed class CuckooSearchOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CuckooSearch,
-            Name = "Cuckoo Search via Levy Flights",
-            Acronym = "CS",
+            Name = "Cuckoo Search via Levy Flights", // Set the constructed object's name before using it.
+            Acronym = "CS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [CuckooSearchReferences.YangDeb2009]
-        };
+            References = [CuckooSearchReferences.YangDeb2009] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -78,13 +78,13 @@ public sealed class CuckooSearchOptimizer :
             parameters.NestCount;
 
         double[][] nests =
-            new double[n][];
+            new double[n][]; // Reserve the ordered storage for nests before its entries are used.
 
         double[] objectives = // Allocate storage for the objective coordinates before filling its entries.
             new double[n]; // Allocate the array that will hold the objective coordinates.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
-            nests[i] = new double[dimension];
+            nests[i] = new double[dimension]; // Store this step's value in the selected entry of nests.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
@@ -97,10 +97,10 @@ public sealed class CuckooSearchOptimizer :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state =
-            new CuckooSearchState(
+            new CuckooSearchState( // Construct the value used for the current algorithm state before invoking its consumers.
                 0,
                 CuckooSearchPhase.Initialization,
-                n,
+                n, // Carry the computed n into CuckooSearchState.
                 0,
                 0,
                 null);
@@ -134,7 +134,7 @@ public sealed class CuckooSearchOptimizer :
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
-             iteration <= parameters.MaximumIterations;
+             iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
              iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -143,9 +143,9 @@ public sealed class CuckooSearchOptimizer :
                 new CuckooSearchState(
                     iteration - 1,
                     CuckooSearchPhase.Search,
-                    n,
-                    levyFlights,
-                    abandonedNests,
+                    n, // Carry the computed n into CuckooSearchState.
+                    levyFlights, // Carry the computed levy flights into CuckooSearchState.
+                    abandonedNests, // Carry the computed abandoned nests into CuckooSearchState.
                     BestObjective(objectives, problem.Sense));
 
             int cuckoo =
@@ -160,7 +160,7 @@ public sealed class CuckooSearchOptimizer :
             } // Finish the current indexed update before advancing d.
 
             searchSpace.Clamp(
-                candidate.AsSpan());
+                candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
             double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -176,7 +176,7 @@ public sealed class CuckooSearchOptimizer :
 
             if (problem.Sense.IsBetter(
                     candidateObjective, // Pass the proposed candidate objective to IsBetter.
-                    objectives[target]))
+                    objectives[target])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
                 Array.Copy(
                     candidate, // Pass the candidate solution to Copy.
@@ -190,8 +190,8 @@ public sealed class CuckooSearchOptimizer :
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 state with
                 {
-                    LevyFlights = levyFlights
-                };
+                    LevyFlights = levyFlights // Set the constructed object's levy flights before using it.
+                }; // Complete the initialized value before exposing it to subsequent work.
 
             StoppingDecision cuckooStop =
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -201,12 +201,12 @@ public sealed class CuckooSearchOptimizer :
 
             int abandonCount = // Track the abandon count separately from the candidate data.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    1,
-                    (int)Math.Ceiling(
+                    1, // Use this as the first value in the max comparison.
+                    (int)Math.Ceiling( // Compare against this second value before choosing the max.
                         parameters.DiscoveryProbability * n));
 
             int[] worstFirst =
-                RankWorstFirst(
+                RankWorstFirst( // Compute worst first from the inputs supplied in the following call.
                     objectives, // Pass the objective coordinates to RankWorstFirst.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
@@ -231,8 +231,8 @@ public sealed class CuckooSearchOptimizer :
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with
                     {
-                        AbandonedNests = abandonedNests
-                    };
+                        AbandonedNests = abandonedNests // Set the constructed object's abandoned nests before using it.
+                    }; // Complete the initialized value before exposing it to subsequent work.
 
                 StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                     context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -245,9 +245,9 @@ public sealed class CuckooSearchOptimizer :
                 new CuckooSearchState(
                     iteration, // Capture the current iteration index in the state snapshot.
                     CuckooSearchPhase.CompletedIteration,
-                    n,
-                    levyFlights,
-                    abandonedNests,
+                    n, // Carry the computed n into CuckooSearchState.
+                    levyFlights, // Carry the computed levy flights into CuckooSearchState.
+                    abandonedNests, // Carry the computed abandoned nests into CuckooSearchState.
                     BestObjective(objectives, problem.Sense));
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
@@ -294,8 +294,8 @@ public sealed class CuckooSearchOptimizer :
     { // Prepare the local state needed to produce the result of StandardNormal.
         double u1 =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                random.NextDouble(),
-                1e-15);
+                random.NextDouble(), // Use this as the first value in the max comparison.
+                1e-15); // Compare against this second value before choosing the max.
 
         double u2 =
             random.NextDouble();
@@ -308,11 +308,11 @@ public sealed class CuckooSearchOptimizer :
     } // End StandardNormal after resolving its result or failure path.
 
     private static int[] RankWorstFirst(
-        ReadOnlySpan<double> values,
+        ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of RankWorstFirst.
         int[] order =
-            Enumerable.Range(
+            Enumerable.Range( // Compute order from the inputs supplied in the following call.
                 0,
                 values.Length).ToArray();
 
@@ -326,18 +326,18 @@ public sealed class CuckooSearchOptimizer :
                 if (snapshot[left] == snapshot[right])
                     return left.CompareTo(right);
 
-                return sense.IsBetter(
+                return sense.IsBetter( // Choose the caller-visible result according to the condition below.
                     snapshot[left],
                     snapshot[right])
                     ? 1
                     : -1;
             });
 
-        return order;
+        return order; // Pass the resulting order back to the caller.
     } // End RankWorstFirst after resolving its result or failure path.
 
     private static double BestObjective(
-        ReadOnlySpan<double> values,
+        ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestObjective.
         double best = // Read the best solution retained so far from the relevant indexed position.

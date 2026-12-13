@@ -16,8 +16,8 @@ public sealed class GraphBasedHyperHeuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.GraphBasedHyperHeuristic,
-            Name = "Graph-Based Hyper-Heuristic",
-            Acronym = "GB-HH",
+            Name = "Graph-Based Hyper-Heuristic", // Set the constructed object's name before using it.
+            Acronym = "GB-HH", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -39,7 +39,7 @@ public sealed class GraphBasedHyperHeuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     GraphBasedHyperHeuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
 /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
 /// <param name="domain">Domain that supplies objective evaluation and low-level heuristics.</param>
@@ -96,7 +96,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             if(chosen is null || chosenMove is null) continue;
             current=chosen; // Update the incumbent solution for the current search step.
             permutation=(int[])chosen.Permutation.Clone();
-            tabuUntil[chosenMove]=iteration+parameters.TabuTenure;
+            tabuUntil[chosenMove]=iteration+parameters.TabuTenure; // Store this step's value in the selected entry of tabuUntil.
             if(HyperHeuristicToolkit.Better(current.Objective,best.Objective,domain.Sense)) best=current;
             foreach(int index in permutation) trace.Add(domain.Heuristics[index].Id);
         } // Finish the current indexed update before advancing iteration.
@@ -109,7 +109,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         IHyperHeuristicDomain domain,
         IReadOnlyList<int> permutation,
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        ref int evaluations)
+        ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         IHyperHeuristicSolution solution=domain.CreateInitial(random); // Compute the solution representation once for the operations that follow.
         foreach(int index in permutation) domain.Heuristics[index].Apply(solution,random);

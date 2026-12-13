@@ -25,9 +25,9 @@ public class AdvancedCmaEsBenchmarks // Keep the benchmark operation with the re
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             PopulationSize = 20, // Fix the initial population size for this scenario.
-            ParentCount = 10,
+            ParentCount = 10, // Set the constructed object's parent count before using it.
             MaximumGenerations = 15, // Bound the number of generations used by this verification workload.
-            InitialStepSize = 1.0
+            InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.

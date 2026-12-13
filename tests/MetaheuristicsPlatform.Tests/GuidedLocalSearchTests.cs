@@ -14,16 +14,16 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
             new SingleFeatureModel(),
-            penaltyDeltaEvaluator: null,
-            objectiveDeltaEvaluator: null);
+            penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
+            objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new PiecewiseMinProblem(),
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                PenaltyWeight = 2.0,
-                MaximumPenaltyUpdates = 1,
-                SelectionPolicy = LocalSearchSelectionPolicy.BestImprovement
+                PenaltyWeight = 2.0, // Set the constructed object's penalty weight before using it.
+                MaximumPenaltyUpdates = 1, // Set the constructed object's maximum penalty updates before using it.
+                SelectionPolicy = LocalSearchSelectionPolicy.BestImprovement // Set the constructed object's selection policy before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
@@ -41,15 +41,15 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
             new TiedFeatureModel(),
-            penaltyDeltaEvaluator: null,
-            objectiveDeltaEvaluator: null);
+            penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
+            objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new PiecewiseMinProblem(),
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                PenaltyWeight = 1.0,
-                MaximumPenaltyUpdates = 1
+                PenaltyWeight = 1.0, // Set the constructed object's penalty weight before using it.
+                MaximumPenaltyUpdates = 1 // Set the constructed object's maximum penalty updates before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
@@ -67,15 +67,15 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
             new SingleFeatureModel(),
-            penaltyDeltaEvaluator: null,
-            objectiveDeltaEvaluator: null);
+            penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
+            objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new PiecewiseMaxProblem(),
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                PenaltyWeight = 2.0,
-                MaximumPenaltyUpdates = 1
+                PenaltyWeight = 2.0, // Set the constructed object's penalty weight before using it.
+                MaximumPenaltyUpdates = 1 // Set the constructed object's maximum penalty updates before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
@@ -98,8 +98,8 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             problem, // Supply the objective, search space, and optimization sense for this run.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                PenaltyWeight = 2.0,
-                MaximumPenaltyUpdates = 1
+                PenaltyWeight = 2.0, // Set the constructed object's penalty weight before using it.
+                MaximumPenaltyUpdates = 1 // Set the constructed object's maximum penalty updates before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
@@ -116,25 +116,25 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                PenaltyWeight = 0.0
+                PenaltyWeight = 0.0 // Set the constructed object's penalty weight before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumPenaltyUpdates = 0
+                MaximumPenaltyUpdates = 0 // Set the constructed object's maximum penalty updates before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumAcceptedMovesPerPenaltyPhase = 0
+                MaximumAcceptedMovesPerPenaltyPhase = 0 // Set the constructed object's maximum accepted moves per penalty phase before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                SelectionPolicy = (LocalSearchSelectionPolicy)999
+                SelectionPolicy = (LocalSearchSelectionPolicy)999 // Set the constructed object's selection policy before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -142,7 +142,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     public void CatalogContainsGuidedLocalSearchStableId()
     { // Set up the input and exercise the contract under test.
         MetaheuristicCatalogEntry entry =
-            MetaheuristicCatalog.GetRequired(
+            MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
                 "guided-local-search-voudouris-tsang-1999");
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -164,8 +164,8 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateOptimizer(
             new SingleFeatureModel(),
-            penaltyDeltaEvaluator: null,
-            objectiveDeltaEvaluator: null);
+            penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
+            objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -194,7 +194,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
                 int,
                 int>? penaltyDeltaEvaluator,
             IMoveObjectiveDeltaEvaluator<int, int>? objectiveDeltaEvaluator) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(
                 static (_, _) => 0),
             new StepNeighborhood(),
@@ -274,7 +274,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             SingleFeatureEnumerator>
     { // Keep scenario setup and checks for SingleFeatureModel together.
         public SingleFeatureEnumerator GetEnumerator(
-            in int solution) =>
+            in int solution) => // Use the solution representation supplied by the caller.
             new(FeatureFor(solution));
 
         public double GetFeatureCost(
@@ -290,7 +290,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             SingleFeatureEnumerator>
     { // Keep scenario setup and checks for TiedFeatureModel together.
         public SingleFeatureEnumerator GetEnumerator(
-            in int solution) =>
+            in int solution) => // Use the solution representation supplied by the caller.
             solution == 0
                 ? new SingleFeatureEnumerator(0, 1)
                 : new SingleFeatureEnumerator(2);
@@ -348,7 +348,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 PiecewiseMinProblem.Value(solution + move);
@@ -366,8 +366,8 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             in int solution, // Read the integer fixture state without replacing it.
             long currentPenaltySum,
             in int move,
-            IReadOnlyDictionary<int, int> penalties,
-            out long candidatePenaltySum)
+            IReadOnlyDictionary<int, int> penalties, // Use the penalties tracked by the search supplied by the caller.
+            out long candidatePenaltySum) // Return the candidate penalty sum through this output parameter.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int candidate = solution + move;
             int feature = FeatureFor(candidate);

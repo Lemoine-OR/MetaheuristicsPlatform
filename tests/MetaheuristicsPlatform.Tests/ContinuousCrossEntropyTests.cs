@@ -13,7 +13,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     public void DescriptorUsesContinuousCeStableIdAndScientificDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ContinuousCrossEntropyOptimizer();
+            new ContinuousCrossEntropyOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "cross-entropy-continuous-kroese-porotsky-rubinstein-2006", // Supply the expected value from the fixture's contract.
@@ -34,10 +34,10 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 new ContinuousCrossEntropyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    SampleCount = 10,
-                    EliteFraction = 0.2,
+                    SampleCount = 10, // Set the constructed object's sample count before using it.
+                    EliteFraction = 0.2, // Set the constructed object's elite fraction before using it.
                     MaximumIterations = 2, // Bound the number of search updates this fixture can run.
-                    MinimumStandardDeviation = 1e-14
+                    MinimumStandardDeviation = 1e-14 // Set the constructed object's minimum standard deviation before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -60,10 +60,10 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 new ContinuousCrossEntropyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    SampleCount = 10,
-                    EliteFraction = 0.2,
+                    SampleCount = 10, // Set the constructed object's sample count before using it.
+                    EliteFraction = 0.2, // Set the constructed object's elite fraction before using it.
                     MaximumIterations = 20, // Bound the number of search updates this fixture can run.
-                    MinimumStandardDeviation = 1e-14
+                    MinimumStandardDeviation = 1e-14 // Set the constructed object's minimum standard deviation before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(13),
@@ -99,21 +99,21 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ContinuousCrossEntropyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    SampleCount = 1
+                    SampleCount = 1 // Set the constructed object's sample count before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ContinuousCrossEntropyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    EliteFraction = 1.0
+                    EliteFraction = 1.0 // Set the constructed object's elite fraction before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ContinuousCrossEntropyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    StandardDeviationSmoothingBase = 1.0
+                    StandardDeviationSmoothingBase = 1.0 // Set the constructed object's standard deviation smoothing base before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -126,9 +126,9 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
                     CreateSphere(2),
                     new ContinuousCrossEntropyParameters
                     { // Supply the configuration values before the constructed object is used.
-                        SampleCount = 8,
+                        SampleCount = 8, // Set the constructed object's sample count before using it.
                         MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                        InitialMean = [50.0, 0.0]
+                        InitialMean = [50.0, 0.0] // Set the constructed object's initial mean before using it.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -152,10 +152,10 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
             CreateSphere(6),
             new ContinuousCrossEntropyParameters
             { // Supply the configuration values before the constructed object is used.
-                SampleCount = 30,
-                EliteFraction = 0.2,
+                SampleCount = 30, // Set the constructed object's sample count before using it.
+                EliteFraction = 0.2, // Set the constructed object's elite fraction before using it.
                 MaximumIterations = 8, // Bound the number of search updates this fixture can run.
-                MinimumStandardDeviation = 1e-14
+                MinimumStandardDeviation = 1e-14 // Set the constructed object's minimum standard deviation before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -165,7 +165,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.

@@ -8,7 +8,7 @@ public sealed class PsoSocialDescriptorTests // Group the scenarios that exercis
     public void FipsDescriptor_ContainsOriginalDoi()
     { // Set up the input and exercise the contract under test.
         var fips =
-            new FullyInformedInfluencePolicy(4.1);
+            new FullyInformedInfluencePolicy(4.1); // Construct the value used for fips before invoking its consumers.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             fips.Descriptor.IsPublishedExactStructure);
@@ -24,7 +24,7 @@ public sealed class PsoSocialDescriptorTests // Group the scenarios that exercis
     public void GenericWeightedPolicy_IsNotClaimedAsExactSfipso()
     { // Set up the input and exercise the contract under test.
         var policy =
-            new WeightedFullyInformedInfluencePolicy(
+            new WeightedFullyInformedInfluencePolicy( // Construct the value used for policy before invoking its consumers.
                 4.1,
                 EqualInformerWeightProvider.Instance);
 

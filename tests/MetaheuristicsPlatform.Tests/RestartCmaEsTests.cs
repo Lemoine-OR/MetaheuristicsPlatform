@@ -49,11 +49,11 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
                 CreateSphere(3),
                 new RestartCmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
-                    InitialPopulationSize = 4,
-                    MaximumRestarts = 2,
-                    MaximumGenerationsPerRestart = 1,
-                    PopulationMultiplier = 2.0,
-                    InitialStepSize = 1.0
+                    InitialPopulationSize = 4, // Set the constructed object's initial population size before using it.
+                    MaximumRestarts = 2, // Set the constructed object's maximum restarts before using it.
+                    MaximumGenerationsPerRestart = 1, // Set the constructed object's maximum generations per restart before using it.
+                    PopulationMultiplier = 2.0, // Set the constructed object's population multiplier before using it.
+                    InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -77,11 +77,11 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
                 CreateSphere(3),
                 new RestartCmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
-                    InitialPopulationSize = 4,
-                    MaximumRestarts = 3,
-                    MaximumGenerationsPerRestart = 1,
-                    PopulationMultiplier = 2.0,
-                    InitialStepSize = 1.0
+                    InitialPopulationSize = 4, // Set the constructed object's initial population size before using it.
+                    MaximumRestarts = 3, // Set the constructed object's maximum restarts before using it.
+                    MaximumGenerationsPerRestart = 1, // Set the constructed object's maximum generations per restart before using it.
+                    PopulationMultiplier = 2.0, // Set the constructed object's population multiplier before using it.
+                    InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -108,14 +108,14 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
         RestartCmaEsParameters parameters =
             new() // Construct the value that holds the method-specific settings.
             { // Supply the configuration values before the constructed object is used.
-                InitialPopulationSize = 4,
-                MaximumRestarts = 5,
-                MaximumGenerationsPerRestart = 2,
-                InitialStepSize = 1.0
+                InitialPopulationSize = 4, // Set the constructed object's initial population size before using it.
+                MaximumRestarts = 5, // Set the constructed object's maximum restarts before using it.
+                MaximumGenerationsPerRestart = 2, // Set the constructed object's maximum generations per restart before using it.
+                InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
             }; // Keep the completed fixture settings together as one input.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            bipop
+            bipop // Resolve result using the condition that selects the appropriate value.
                 ? new BipopCmaEsOptimizer().Optimize(
                     CreateSphere(3),
                     parameters, // Apply the method-specific configuration selected by the caller.
@@ -173,10 +173,10 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new RestartCmaEsParameters
             { // Supply the configuration values before the constructed object is used.
-                InitialPopulationSize = 6,
-                MaximumRestarts = 3,
-                MaximumGenerationsPerRestart = 2,
-                InitialStepSize = 1.0
+                InitialPopulationSize = 6, // Set the constructed object's initial population size before using it.
+                MaximumRestarts = 3, // Set the constructed object's maximum restarts before using it.
+                MaximumGenerationsPerRestart = 2, // Set the constructed object's maximum generations per restart before using it.
+                InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -186,7 +186,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.

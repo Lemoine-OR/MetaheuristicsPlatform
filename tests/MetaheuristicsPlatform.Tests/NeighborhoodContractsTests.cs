@@ -8,12 +8,12 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
     public void EnumeratedNeighborhoodCanUseStructCursor()
     { // Set up the input and exercise the contract under test.
         var neighborhood =
-            new IntegerNeighborhood();
+            new IntegerNeighborhood(); // Construct the value used for neighborhood before invoking its consumers.
 
         int solution = 3;
 
         IntegerMoveEnumerator cursor =
-            neighborhood.GetEnumerator(
+            neighborhood.GetEnumerator( // Compute cursor from the inputs supplied in the following call.
                 in solution); // Pass the solution representation to GetEnumerator.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
@@ -44,8 +44,8 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
             IntegerMoveEnumerator>
     { // Keep scenario setup and checks for IntegerNeighborhood together.
         public IntegerMoveEnumerator GetEnumerator(
-            in int solution) =>
-            new();
+            in int solution) => // Use the solution representation supplied by the caller.
+            new(); // Start with a freshly constructed value using its default configuration.
     } // End the fixture scope for IntegerNeighborhood.
 
     private struct IntegerMoveEnumerator :
@@ -54,7 +54,7 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
         private int _position;
 
         public bool MoveNext(
-            out int move)
+            out int move) // Return the move through this output parameter.
         { // Prepare the local state needed to produce the result of MoveNext.
             switch (_position++)
             { // Dispatch the work using the requested mode or representation.

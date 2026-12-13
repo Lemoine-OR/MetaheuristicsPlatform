@@ -29,10 +29,10 @@ public sealed class LShadeOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "lshade-2014",
-            Name =
+            Name = // Set the constructed object's name before using it.
                 "L-SHADE: SHADE with Linear Population Size Reduction",
-            Acronym = "L-SHADE",
-            SolutionModel =
+            Acronym = "L-SHADE", // Set the constructed object's acronym before using it.
+            SolutionModel = // Set the constructed object's solution model before using it.
                 MetaheuristicSolutionModel.VariablePopulation,
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Evolutionary,
@@ -48,12 +48,12 @@ public sealed class LShadeOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     DeAdaptiveReferences.TanabeFukunaga2014
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public LShadeParameters CreateDefaultParameters() => // Expose the default configuration separately from the active run.
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
     /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
@@ -98,11 +98,11 @@ public sealed class LShadeOptimizer :
             continuousProblem.SearchSpace.Dimension;
 
         int initialPopulationSize =
-            parameters.ResolveInitialPopulationSize(
+            parameters.ResolveInitialPopulationSize( // Compute initial population size from the inputs supplied in the following call.
                 dimension); // Pass the number of decision coordinates to ResolveInitialPopulationSize.
 
         long maximumFunctionEvaluations =
-            parameters.ResolveMaximumFunctionEvaluations(
+            parameters.ResolveMaximumFunctionEvaluations( // Compute maximum function evaluations from the inputs supplied in the following call.
                 dimension); // Pass the number of decision coordinates to ResolveMaximumFunctionEvaluations.
 
         if (maximumFunctionEvaluations <
@@ -114,72 +114,72 @@ public sealed class LShadeOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         int maximumArchiveCapacity =
-            parameters.ResolveArchiveCapacity(
-                initialPopulationSize);
+            parameters.ResolveArchiveCapacity( // Compute maximum archive capacity from the inputs supplied in the following call.
+                initialPopulationSize); // Use the current initial population size for ResolveArchiveCapacity.
 
         var population =
-            new DePopulationBuffers(
-                initialPopulationSize,
+            new DePopulationBuffers( // Construct the value used for the parent population before invoking its consumers.
+                initialPopulationSize, // Use the current initial population size for DePopulationBuffers.
                 dimension); // Pass the number of decision coordinates to DePopulationBuffers.
 
         var parameterBuffers =
-            new DeParameterBuffers(
-                initialPopulationSize);
+            new DeParameterBuffers( // Construct the value used for parameter buffers before invoking its consumers.
+                initialPopulationSize); // Use the current initial population size for DeParameterBuffers.
 
         var adaptation =
-            new LShadeParameterAdaptationPolicy(
+            new LShadeParameterAdaptationPolicy( // Construct the value used for adaptation before invoking its consumers.
                 parameters.MemorySize, // Use the configured memory size for this operation.
                 parameters.InitialMemoryValue, // Use the configured initial memory value for this operation.
                 parameters.DistributionScale); // Use the configured distribution scale for this operation.
 
         adaptation.Initialize(
             parameterBuffers,
-            initialPopulationSize);
+            initialPopulationSize); // Use the current initial population size for Initialize.
 
         var randomStreams =
-            new DeTargetRandomStreams(
-                initialPopulationSize,
+            new DeTargetRandomStreams( // Construct the value used for the indexed random streams for this run before invoking its consumers.
+                initialPopulationSize, // Use the current initial population size for DeTargetRandomStreams.
                 runtimeOptions.Seed,
                 runtimeOptions.RandomSourceFactory);
 
         IRandomSource archiveRandom =
-            runtimeOptions.RandomSourceFactory.Create(
+            runtimeOptions.RandomSourceFactory.Create( // Compute archive random from the inputs supplied in the following call.
                 runtimeOptions.Seed ^
                 0xD1B54A32D192ED03UL);
 
         DeExternalArchive? archive =
-            parameters.UseExternalArchive
+            parameters.UseExternalArchive // Resolve the donor or solution archive using the condition that selects the appropriate value.
                 ? new DeExternalArchive(
                     maximumArchiveCapacity,
                     dimension) // Pass the number of decision coordinates to DeExternalArchive.
                 : null;
 
         var ranking =
-            new int[
+            new int[ // Reserve the ordered storage for ranking before its entries are used.
                 initialPopulationSize];
 
         var survivorIndices =
-            new int[
+            new int[ // Reserve the ordered storage for survivor indices before its entries are used.
                 initialPopulationSize];
 
         var feedback =
-            GC.AllocateUninitializedArray<DeSelectionFeedback>(
-                initialPopulationSize);
+            GC.AllocateUninitializedArray<DeSelectionFeedback>( // Compute feedback from the inputs supplied in the following call.
+                initialPopulationSize); // Use the current initial population size for AllocateUninitializedArray.
 
         var selected =
-            GC.AllocateUninitializedArray<bool>(
-                initialPopulationSize);
+            GC.AllocateUninitializedArray<bool>( // Compute selected from the inputs supplied in the following call.
+                initialPopulationSize); // Use the current initial population size for AllocateUninitializedArray.
 
         var successful =
-            GC.AllocateUninitializedArray<bool>(
-                initialPopulationSize);
+            GC.AllocateUninitializedArray<bool>( // Compute successful from the inputs supplied in the following call.
+                initialPopulationSize); // Use the current initial population size for AllocateUninitializedArray.
 
         OptimizationSense rankingSense = problem.Sense;
         var rankingComparer = new DeFitnessIndexComparer(population, rankingSense);
         double[] rankingKeys = new double[initialPopulationSize];
 
         var schedule =
-            new LShadePopulationSchedule();
+            new LShadePopulationSchedule(); // Construct the value used for schedule before invoking its consumers.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
@@ -195,29 +195,29 @@ public sealed class LShadeOptimizer :
             initialPopulationSize;
 
         int archiveLimit =
-            parameters.ResolveArchiveCapacity(
-                activePopulationSize);
+            parameters.ResolveArchiveCapacity( // Compute archive limit from the inputs supplied in the following call.
+                activePopulationSize); // Use the current active population size for ResolveArchiveCapacity.
 
         long functionEvaluations = 0; // Initialize the objective-evaluation count before accumulating contributions.
 
         var state = // Compute the current algorithm state once for the operations that follow.
             CreateState( // Compute the current algorithm state using the operation and inputs below.
-                initialPopulationSize,
-                activePopulationSize,
+                initialPopulationSize, // Use the current initial population size for CreateState.
+                activePopulationSize, // Use the current active population size for CreateState.
                 parameters.MinimumPopulationSize, // Use the configured minimum population size for this operation.
                 dimension, // Capture the number of decision coordinates in the state snapshot.
-                successfulTrials: 0,
+                successfulTrials: 0, // Set the successful trials input explicitly for CreateState.
                 archive?.Count ?? 0,
-                archiveLimit,
+                archiveLimit, // Carry the computed archive limit into CreateState.
                 adaptation.MemoryPosition,
                 functionEvaluations, // Capture the objective-evaluation count in the state snapshot.
-                maximumFunctionEvaluations);
+                maximumFunctionEvaluations); // Carry the computed maximum function evaluations into CreateState.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
         InitializePopulation(
             population, // Use the parent population when building the requested state or component.
-            activePopulationSize,
+            activePopulationSize, // Use the current active population size for InitializePopulation.
             continuousProblem.SearchSpace, // Use the dimension and bounds from the checked continuous problem contract.
             parameters.VariationExecution, // Use the caller's variation scheduling policy for movement or selection.
             randomStreams, // Use the indexed random streams for this run when building the requested state or component.
@@ -227,7 +227,7 @@ public sealed class LShadeOptimizer :
             continuousProblem, // Supply the problem definition to the evaluation operation.
             parameters.EvaluationExecution, // Use the caller's scheduling policy for objective evaluation.
             population, // Supply the parent population to the evaluation operation.
-            activePopulationSize,
+            activePopulationSize, // Use the current active population size for EvaluatePopulation.
             useTrialPopulation: false, // Select the parent buffer for initial evaluation or publication.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
@@ -237,15 +237,15 @@ public sealed class LShadeOptimizer :
         CommitPopulationEvaluations( // Publish the evaluated fitness values to shared run accounting.
             context, // Pass the context carrying run state and services to CommitPopulationEvaluations.
             population, // Pass the parent population to CommitPopulationEvaluations.
-            activePopulationSize,
+            activePopulationSize, // Use the current active population size for CommitPopulationEvaluations.
             useTrialPopulation: false); // Select the parent buffer for initial evaluation or publication.
 
         state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
             state with
             {
-                FunctionEvaluations =
+                FunctionEvaluations = // Set the constructed object's function evaluations before using it.
                     functionEvaluations
-            };
+            }; // Complete the initialized value before exposing it to subsequent work.
 
         StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
             context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -277,7 +277,7 @@ public sealed class LShadeOptimizer :
             var adaptationContext = // Collect generation and budget information before sampling adaptive control parameters.
                 new DeGenerationAdaptationContext( // Package the information the adaptation policy needs at its generation boundary.
                     Generation: generation, // Expose the current generation number to the adaptation policy.
-                    ActivePopulationSize:
+                    ActivePopulationSize: // Set the active population size input explicitly for DeGenerationAdaptationContext.
                         activePopulationSize,
                     FunctionEvaluations: // Carry the objective-evaluation count across the search step boundary.
                         functionEvaluations,
@@ -294,7 +294,7 @@ public sealed class LShadeOptimizer :
                 parameterBuffers,
                 archive, // Pass the donor or solution archive to BuildTrialPopulation.
                 ranking,
-                activePopulationSize,
+                activePopulationSize, // Use the current active population size for BuildTrialPopulation.
                 continuousProblem.SearchSpace, // Use the dimension and bounds from the checked continuous problem contract.
                 parameters, // Pass the method-specific settings to BuildTrialPopulation.
                 randomStreams, // Pass the indexed random streams for this run to BuildTrialPopulation.
@@ -304,7 +304,7 @@ public sealed class LShadeOptimizer :
                 continuousProblem, // Supply the problem definition to the evaluation operation.
                 parameters.EvaluationExecution, // Use the caller's scheduling policy for objective evaluation.
                 population, // Supply the parent population to the evaluation operation.
-                activePopulationSize,
+                activePopulationSize, // Use the current active population size for EvaluatePopulation.
                 useTrialPopulation: true, // Select the trial buffer rather than the incumbent parents.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
@@ -314,13 +314,13 @@ public sealed class LShadeOptimizer :
             CommitPopulationEvaluations( // Publish the evaluated fitness values to shared run accounting.
                 context, // Pass the context carrying run state and services to CommitPopulationEvaluations.
                 population, // Pass the parent population to CommitPopulationEvaluations.
-                activePopulationSize,
+                activePopulationSize, // Use the current active population size for CommitPopulationEvaluations.
                 useTrialPopulation: true); // Select the trial buffer rather than the incumbent parents.
 
             int successes =
                 CompareGeneration( // Compare trial and parent scores before overwriting either generation.
                     population, // Provide the population from which this generation reads or selects candidates.
-                    activePopulationSize,
+                    activePopulationSize, // Use the current active population size for CompareGeneration.
                     feedback,
                     selected,
                     successful,
@@ -332,7 +332,7 @@ public sealed class LShadeOptimizer :
             { // Use the optional donor archive only when the variant maintains one.
                 ArchiveSuccessfulParents( // Preserve displaced parents for use as donor vectors in later generations.
                     population, // Pass the parent population to ArchiveSuccessfulParents.
-                    activePopulationSize,
+                    activePopulationSize, // Use the current active population size for ArchiveSuccessfulParents.
                     archive, // Pass the donor or solution archive to ArchiveSuccessfulParents.
                     successful,
                     archiveRandom);
@@ -344,7 +344,7 @@ public sealed class LShadeOptimizer :
 
             CommitSelectedTrials( // Promote accepted trials after comparisons and archive handling are complete.
                 population, // Provide the population from which this generation reads or selects candidates.
-                activePopulationSize,
+                activePopulationSize, // Use the current active population size for CommitSelectedTrials.
                 selected,
                 parameters.VariationExecution, // Use the caller's variation scheduling policy for movement or selection.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
@@ -355,9 +355,9 @@ public sealed class LShadeOptimizer :
                 feedback);
 
             int targetPopulationSize =
-                schedule.GetTargetPopulationSize(
-                    initialPopulationSize,
-                    activePopulationSize,
+                schedule.GetTargetPopulationSize( // Compute target population size from the inputs supplied in the following call.
+                    initialPopulationSize, // Use the current initial population size for GetTargetPopulationSize.
+                    activePopulationSize, // Use the current active population size for GetTargetPopulationSize.
                     parameters.MinimumPopulationSize, // Use the configured minimum population size for this operation.
                     functionEvaluations, // Pass the objective-evaluation count to GetTargetPopulationSize.
                     maximumFunctionEvaluations);
@@ -374,14 +374,14 @@ public sealed class LShadeOptimizer :
                         rankingKeys,
                         rankingSense,
                         rankingComparer,
-                        activePopulationSize,
-                        targetPopulationSize);
+                        activePopulationSize, // Use the current active population size for ReducePopulation.
+                        targetPopulationSize); // Use the current target population size for ReducePopulation.
                 rankingIsCurrent = true;
             }
 
             archiveLimit =
                 parameters.ResolveArchiveCapacity(
-                    activePopulationSize);
+                    activePopulationSize); // Use the current active population size for ResolveArchiveCapacity.
 
             if (archive is not null) // Use the donor or solution archive only when available.
             { // Use the optional donor archive only when the variant maintains one.
@@ -392,16 +392,16 @@ public sealed class LShadeOptimizer :
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
-                    initialPopulationSize,
-                    activePopulationSize,
+                    initialPopulationSize, // Use the current initial population size for CreateState.
+                    activePopulationSize, // Use the current active population size for CreateState.
                     parameters.MinimumPopulationSize, // Use the configured minimum population size for this operation.
                     dimension, // Capture the number of decision coordinates in the state snapshot.
-                    successes,
+                    successes, // Carry the computed successes into CreateState.
                     archive?.Count ?? 0,
-                    archiveLimit,
+                    archiveLimit, // Carry the computed archive limit into CreateState.
                     adaptation.MemoryPosition,
                     functionEvaluations, // Capture the objective-evaluation count in the state snapshot.
-                    maximumFunctionEvaluations);
+                    maximumFunctionEvaluations); // Carry the computed maximum function evaluations into CreateState.
 
             context.CompleteIteration( // Publish the completed generation before checking the stopping policy.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
@@ -421,23 +421,23 @@ public sealed class LShadeOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static LShadeIterationState CreateState(
-        int initialPopulationSize,
-        int activePopulationSize,
-        int minimumPopulationSize,
+        int initialPopulationSize, // Use the caller's initial population size to scope this operation.
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
+        int minimumPopulationSize, // Use the caller's minimum population size to scope this operation.
         int dimension, // Size the constructed representation for this many coordinates.
         int successfulTrials,
-        int archiveCount,
-        int archiveLimit,
+        int archiveCount, // Use the caller's archive count to scope this operation.
+        int archiveLimit, // Use the caller's archive limit to scope this operation.
         int memoryPosition,
-        long functionEvaluations,
+        long functionEvaluations, // Use the objective-evaluation count supplied by the caller.
         long maximumFunctionEvaluations) =>
-        new(
-            initialPopulationSize,
-            activePopulationSize,
-            minimumPopulationSize,
+        new( // Assemble the target-typed result using the ordered inputs below.
+            initialPopulationSize, // Use the current initial population size for the target-typed constructor.
+            activePopulationSize, // Use the current active population size for the target-typed constructor.
+            minimumPopulationSize, // Use the current minimum population size for the target-typed constructor.
             dimension, // Initialize the constructed value using the number of decision coordinates.
             successfulTrials,
-            archiveCount,
+            archiveCount, // Use the current archive count for the target-typed constructor.
             archiveLimit,
             memoryPosition,
             functionEvaluations, // Initialize the constructed value using the objective-evaluation count.
@@ -445,32 +445,32 @@ public sealed class LShadeOptimizer :
 
     private static void PrepareRanking(
         int[] ranking,
-        int activePopulationSize)
+        int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Limit intermediate state for PrepareRanking to the current operation.
         for (int i = 0;
-             i < activePopulationSize;
-             i++)
+             i < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            ranking[i] = i;
+            ranking[i] = i; // Store this step's value in the selected entry of ranking.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after PrepareRanking completes.
 
     private static void InitializePopulation(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        int activePopulationSize,
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         DeExecutionOptions execution,
-        DeTargetRandomStreams randomStreams,
+        DeTargetRandomStreams randomStreams, // Use the indexed random streams for this run supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the state consumed by the first search update.
         DeRangeExecutor.ForTargets(
-            activePopulationSize,
+            activePopulationSize, // Use the current active population size for ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
             (start, end) =>
             { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
-                     target < end;
+                     target < end; // Keep this pass within the range ending at end.
                      target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     searchSpace.Sample(
@@ -482,26 +482,26 @@ public sealed class LShadeOptimizer :
     } // End initialization after setting up the initial search state.
 
     private static void EvaluatePopulation(
-        ISpanContinuousOptimizationProblem problem,
+        ISpanContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
         EvaluationExecutionOptions execution,
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        int activePopulationSize,
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
         bool useTrialPopulation,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         EvaluationExecutor.ForCandidates(
-            activePopulationSize,
+            activePopulationSize, // Use the current active population size for ForCandidates.
             buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
             problem.EvaluationCharacteristics,
             execution,
             (start, end) =>
             { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
-                     target < end;
+                     target < end; // Keep this pass within the range ending at end.
                      target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     ReadOnlySpan<double> vector =
-                        useTrialPopulation
+                        useTrialPopulation // Resolve vector using the condition that selects the appropriate value.
                             ? buffers.GetTrialVectorReadOnly(
                                 target) // Pass the target candidate index to GetTrialVectorReadOnly.
                             : buffers.GetVectorReadOnly(
@@ -517,7 +517,7 @@ public sealed class LShadeOptimizer :
                             target, // Supply the target candidate index to the evaluation operation.
                             fitness); // Supply the fitness data to the evaluation operation.
                     } // Finish the selected case before the common continuation.
-                    else
+                    else // Select the alternative path when the preceding guard does not hold.
                     { // Handle the complementary case after the preceding condition failed.
                         buffers.SetFitness(
                             target, // Supply the target candidate index to the evaluation operation.
@@ -529,17 +529,17 @@ public sealed class LShadeOptimizer :
     } // Finish this evaluation path before returning control to the caller.
 
     private static void CommitPopulationEvaluations(
-        OptimizationContext<double[]> context,
+        OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        int activePopulationSize,
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
         bool useTrialPopulation)
     { // Limit intermediate state for CommitPopulationEvaluations to the current operation.
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < activePopulationSize;
+             target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             double value =
-                useTrialPopulation
+                useTrialPopulation // Resolve value using the condition that selects the appropriate value.
                     ? buffers.GetTrialFitness(
                         target) // Supply the target candidate index to the evaluation operation.
                     : buffers.GetFitness(
@@ -559,7 +559,7 @@ public sealed class LShadeOptimizer :
                     snapshot,
                     value);
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 context.RegisterExternalEvaluation(
                     value);
@@ -570,27 +570,27 @@ public sealed class LShadeOptimizer :
     private static void BuildTrialPopulation(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         DeParameterBuffers parameterBuffers,
-        DeExternalArchive? archive,
+        DeExternalArchive? archive, // Use the donor or solution archive supplied by the caller.
         int[] ranking,
-        int activePopulationSize,
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        LShadeParameters parameters,
-        DeTargetRandomStreams randomStreams,
+        LShadeParameters parameters, // Use the method-specific settings supplied by the caller.
+        DeTargetRandomStreams randomStreams, // Use the indexed random streams for this run supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Limit intermediate state for BuildTrialPopulation to the current operation.
         int pBestCount = // Track the p best count separately from the candidate data.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    2,
-                    (int)Math.Round(
+                    2, // Use this as the first value in the max comparison.
+                    (int)Math.Round( // Compare against this second value before choosing the max.
                         parameters.PBestFraction *
                         activePopulationSize,
                         MidpointRounding.AwayFromZero)),
-                1,
-                activePopulationSize);
+                1, // Supply the smallest value admitted by the projection.
+                activePopulationSize); // Supply the largest value admitted by the projection.
 
         DeRangeExecutor.ForTargets(
-            activePopulationSize,
+            activePopulationSize, // Use the current active population size for ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             parameters.VariationExecution, // Use the caller's variation scheduling policy for movement or selection.
             (start, end) =>
@@ -602,7 +602,7 @@ public sealed class LShadeOptimizer :
                     searchSpace.UpperBounds;
 
                 for (int target = start; // Process one target candidate per pass of this generation loop.
-                     target < end;
+                     target < end; // Keep this pass within the range ending at end.
                      target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     IRandomSource random = // Resolve the random source used by the operations that follow.
@@ -611,7 +611,7 @@ public sealed class LShadeOptimizer :
                     int pBest =
                         ranking[
                             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                                pBestCount)];
+                                pBestCount)]; // Set the exclusive upper endpoint of the integer draw.
 
                     int r1;
 
@@ -619,7 +619,7 @@ public sealed class LShadeOptimizer :
                     { // Attempt the work before checking whether another pass is needed.
                         r1 =
                             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                                activePopulationSize);
+                                activePopulationSize); // Set the exclusive upper endpoint of the integer draw.
                     } // Evaluate the continuation rule after completing this attempt.
                     while (r1 == target);
 
@@ -628,15 +628,15 @@ public sealed class LShadeOptimizer :
 
                     SelectR2(
                         random, // Continue sampling from the stream supplied by the caller.
-                        activePopulationSize,
+                        activePopulationSize, // Use the current active population size for SelectR2.
                         archive?.Count ?? 0,
                         target, // Use the target candidate index when determining the next selection.
                         r1,
-                        out r2FromArchive,
-                        out r2Index);
+                        out r2FromArchive, // Receive r2FromArchive as an output of SelectR2.
+                        out r2Index); // Receive r2Index as an output of SelectR2.
 
                     DeControlParameters control =
-                        parameterBuffers.GetTrial(
+                        parameterBuffers.GetTrial( // Compute control from the inputs supplied in the following call.
                             target); // Pass the target candidate index to GetTrial.
 
                     ReadOnlySpan<double> current = // Compute the incumbent solution once for the operations that follow.
@@ -644,19 +644,19 @@ public sealed class LShadeOptimizer :
                             target); // Pass the target candidate index to GetVectorReadOnly.
 
                     ReadOnlySpan<double> pBestVector =
-                        buffers.GetVectorReadOnly(
+                        buffers.GetVectorReadOnly( // Compute p best vector from the inputs supplied in the following call.
                             pBest);
 
                     ReadOnlySpan<double> r1Vector =
-                        buffers.GetVectorReadOnly(
+                        buffers.GetVectorReadOnly( // Compute r1 vector from the inputs supplied in the following call.
                             r1);
 
                     ReadOnlySpan<double> r2Vector =
-                        r2FromArchive
+                        r2FromArchive // Resolve r2 vector using the condition that selects the appropriate value.
                             ? archive!.GetVectorReadOnly(
-                                r2Index)
+                                r2Index) // Use the current r2 index for GetVectorReadOnly.
                             : buffers.GetVectorReadOnly(
-                                r2Index);
+                                r2Index); // Use the current r2 index for GetVectorReadOnly.
 
                     Span<double> trial = // Compute the proposed trial representation once for the operations that follow.
                         buffers.GetTrialVector( // Compute the proposed trial representation using the operation and inputs below.
@@ -667,8 +667,8 @@ public sealed class LShadeOptimizer :
                             buffers.Dimension); // Pass the number of decision coordinates to NextInt32.
 
                     for (int d = 0; // Index this pass using the number of decision coordinates as its boundary.
-                         d < buffers.Dimension;
-                         d++)
+                         d < buffers.Dimension; // Keep this pass within the range ending at buffers.Dimension.
+                         d++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the d index.
                         bool fromMutant =
                             d == forcedDimension ||
@@ -680,7 +680,7 @@ public sealed class LShadeOptimizer :
                             trial[d] = // Load the indexed entry from the proposed trial representation from the selected buffer position.
                                 current[d];
 
-                            continue;
+                            continue; // Leave this entry out of the remaining work for the current pass.
                         }
 
                         double mutant =
@@ -707,12 +707,12 @@ public sealed class LShadeOptimizer :
 
     private static void SelectR2(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        int activePopulationSize,
-        int archiveCount,
-        int target,
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
+        int archiveCount, // Use the caller's archive count to scope this operation.
+        int target, // Use the target candidate index supplied by the caller.
         int r1,
-        out bool fromArchive,
-        out int index)
+        out bool fromArchive, // Return the from archive through this output parameter.
+        out int index) // Return the index through this output parameter.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int unionCount = // Track the union count separately from the candidate data.
             activePopulationSize +
@@ -722,7 +722,7 @@ public sealed class LShadeOptimizer :
         { // Perform one pass while the loop condition still permits progress.
             int selected =
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                    unionCount);
+                    unionCount); // Set the exclusive upper endpoint of the integer draw.
 
             if (selected <
                 activePopulationSize)
@@ -735,7 +735,7 @@ public sealed class LShadeOptimizer :
 
                 fromArchive = false;
                 index = selected;
-                return;
+                return; // Exit this path before performing the remaining work of the operation.
             }
 
             fromArchive = true;
@@ -750,14 +750,14 @@ public sealed class LShadeOptimizer :
     private static double HandleBoundary(
         double value,
         double targetValue,
-        double lower,
-        double upper,
+        double lower, // Use the lower bound supplied by the caller.
+        double upper, // Use the upper bound supplied by the caller.
         JadeBoundaryHandling handling)
     { // Prepare the local state needed to produce the result of HandleBoundary.
         if (value >= lower &&
             value <= upper)
         {
-            return value;
+            return value; // Pass the resulting value back to the caller.
         }
 
         return handling switch
@@ -771,7 +771,7 @@ public sealed class LShadeOptimizer :
 
             JadeBoundaryHandling.Clamp =>
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                    value,
+                    value, // Project this proposed value into the permitted interval.
                     lower, // Pass the lower bound to Clamp.
                     upper), // Pass the upper bound to Clamp.
 
@@ -789,8 +789,8 @@ public sealed class LShadeOptimizer :
 
     private static double Reflect(
         double value,
-        double lower,
-        double upper)
+        double lower, // Use the lower bound supplied by the caller.
+        double upper) // Use the upper bound supplied by the caller.
     { // Prepare the local state needed to produce the result of Reflect.
         double width =
             upper - lower;
@@ -809,7 +809,7 @@ public sealed class LShadeOptimizer :
             modulo += period;
         }
 
-        return modulo <= width
+        return modulo <= width // Choose the caller-visible result according to the condition below.
             ? lower + modulo
             : upper -
                 (modulo - width);
@@ -817,7 +817,7 @@ public sealed class LShadeOptimizer :
 
     private static int CompareGeneration(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        int activePopulationSize,
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
         DeSelectionFeedback[] feedback,
         bool[] selected,
         bool[] successful,
@@ -828,17 +828,17 @@ public sealed class LShadeOptimizer :
         Array.Clear(
             selected,
             0,
-            activePopulationSize);
+            activePopulationSize); // Use the current active population size for Clear.
 
         Array.Clear(
             successful,
             0,
-            activePopulationSize);
+            activePopulationSize); // Use the current active population size for Clear.
 
         int successCount = 0; // Track the success count separately from the candidate data.
 
         DeRangeExecutor.ForTargets(
-            activePopulationSize,
+            activePopulationSize, // Use the current active population size for ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
             (start, end) =>
@@ -846,11 +846,11 @@ public sealed class LShadeOptimizer :
                 int localSuccesses = 0;
 
                 for (int target = start; // Process one target candidate per pass of this generation loop.
-                     target < end;
+                     target < end; // Keep this pass within the range ending at end.
                      target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     double parentFitness =
-                        buffers.GetFitness(
+                        buffers.GetFitness( // Compute parent fitness from the inputs supplied in the following call.
                             target); // Supply the target candidate index to the evaluation operation.
 
                     double trialFitness = // Compute the proposed fitness once for the operations that follow.
@@ -858,7 +858,7 @@ public sealed class LShadeOptimizer :
                             target); // Supply the target candidate index to the evaluation operation.
 
                     bool strictlyBetter =
-                        sense.IsBetter(
+                        sense.IsBetter( // Compute strictly better from the inputs supplied in the following call.
                             trialFitness, // Pass the proposed fitness to IsBetter.
                             parentFitness);
 
@@ -866,14 +866,14 @@ public sealed class LShadeOptimizer :
                         trialFitness ==
                         parentFitness;
 
-                    selected[target] =
+                    selected[target] = // Store this step's value in the selected entry of selected.
                         strictlyBetter ||
                         equal;
 
-                    successful[target] =
+                    successful[target] = // Store this step's value in the selected entry of successful.
                         strictlyBetter;
 
-                    feedback[target] =
+                    feedback[target] = // Store this step's value in the selected entry of feedback.
                         new DeSelectionFeedback(
                             target, // Use the target candidate index when determining the next selection.
                             strictlyBetter,
@@ -894,29 +894,29 @@ public sealed class LShadeOptimizer :
                 if (localSuccesses != 0)
                 {
                     Interlocked.Add(
-                        ref successCount,
+                        ref successCount, // Allow Add to update successCount in the caller's storage.
                         localSuccesses);
                 }
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        return successCount;
+        return successCount; // Pass the resulting success count back to the caller.
     } // End CompareGeneration after resolving its result or failure path.
 
     private static void ArchiveSuccessfulParents(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        int activePopulationSize,
-        DeExternalArchive archive,
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
+        DeExternalArchive archive, // Use the donor or solution archive supplied by the caller.
         bool[] successful,
         IRandomSource archiveRandom) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for ArchiveSuccessfulParents to the current operation.
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < activePopulationSize;
+             target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             if (!successful[target])
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             archive.Add(
@@ -928,31 +928,31 @@ public sealed class LShadeOptimizer :
 
     private static void CommitSelectedTrials(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        int activePopulationSize,
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
         bool[] selected,
         DeExecutionOptions execution,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Limit intermediate state for CommitSelectedTrials to the current operation.
         DeRangeExecutor.ForTargets(
-            activePopulationSize,
+            activePopulationSize, // Use the current active population size for ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
             (start, end) =>
             { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
-                     target < end;
+                     target < end; // Keep this pass within the range ending at end.
                      target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     if (!selected[target])
                     {
-                        continue;
+                        continue; // Leave this entry out of the remaining work for the current pass.
                     }
 
                     buffers
                         .GetTrialVectorReadOnly(
                             target) // Pass the target candidate index to GetTrialVectorReadOnly.
                         .CopyTo(
-                            buffers.GetVector(
+                            buffers.GetVector( // Write the copied values into this destination while preserving source order.
                                 target)); // Pass the target candidate index to GetVector.
 
                     buffers.SetFitness(
@@ -965,7 +965,7 @@ public sealed class LShadeOptimizer :
     } // Return control to the caller after CommitSelectedTrials completes.
 
     private static void RankPopulation(
-        DePopulationBuffers population,
+        DePopulationBuffers population, // Use the parent population supplied by the caller.
         int[] ranking,
         double[] keys,
         int count,
@@ -976,7 +976,7 @@ public sealed class LShadeOptimizer :
         if (sense is not (OptimizationSense.Minimize or OptimizationSense.Maximize))
         {
             Array.Sort(ranking, 0, count, rankingComparer);
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         ReadOnlySpan<double> fitness = population.FitnessReadOnly;
@@ -984,7 +984,7 @@ public sealed class LShadeOptimizer :
         for (int i = 0; i < count; i++)
         { // Process the current item selected by the i index.
             double value = fitness[i];
-            keys[i] = double.IsNaN(value) ? double.PositiveInfinity : maximize ? -value : value;
+            keys[i] = double.IsNaN(value) ? double.PositiveInfinity : maximize ? -value : value; // Store this step's value in the selected entry of keys.
         } // Finish the current indexed update before advancing i.
 
         Array.Sort(keys, ranking, 0, count);
@@ -1006,20 +1006,20 @@ public sealed class LShadeOptimizer :
 
 
     private static int ReducePopulation(
-        DePopulationBuffers population,
+        DePopulationBuffers population, // Use the parent population supplied by the caller.
         DeParameterBuffers parameterBuffers,
         int[] ranking,
         int[] survivorIndices,
         double[] rankingKeys,
         OptimizationSense rankingSense, // Interpret objective comparisons using the caller's direction.
         DeFitnessIndexComparer rankingComparer,
-        int activePopulationSize,
-        int targetPopulationSize)
+        int activePopulationSize, // Use the caller's active population size to scope this operation.
+        int targetPopulationSize) // Use the caller's target population size to scope this operation.
     { // Prepare the local state needed to produce the result of ReducePopulation.
         if (targetPopulationSize >=
             activePopulationSize)
         {
-            return activePopulationSize;
+            return activePopulationSize; // Pass the resulting active population size back to the caller.
         }
 
         RankPopulation(population, ranking, rankingKeys, activePopulationSize, rankingSense, rankingComparer);
@@ -1028,22 +1028,22 @@ public sealed class LShadeOptimizer :
         // A missing index is marked until the new position is known.
         Array.Fill(survivorIndices, -1, 0, activePopulationSize);
         for (int rank = 0; rank < targetPopulationSize; rank++)
-            survivorIndices[ranking[rank]] = 0;
+            survivorIndices[ranking[rank]] = 0; // Store this step's value in the selected entry of survivorIndices.
 
         int write = 0;
         for (int read = 0; read < activePopulationSize; read++)
         { // Process the current item selected by the read index.
             if (survivorIndices[read] < 0)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
-            survivorIndices[read] = write;
+            survivorIndices[read] = write; // Store this step's value in the selected entry of survivorIndices.
 
             if (write != read)
             {
                 population
                     .GetVectorReadOnly(read)
                     .CopyTo(
-                        population.GetVector(write));
+                        population.GetVector(write)); // Write the copied values into this destination while preserving source order.
 
                 population.SetFitness(
                     write,
@@ -1057,11 +1057,11 @@ public sealed class LShadeOptimizer :
 
                 parameterBuffers.SetParent(
                     write,
-                    in parentParameters);
+                    in parentParameters); // Pass parentParameters by read-only reference to SetParent.
 
                 parameterBuffers.SetTrial(
                     write,
-                    in trialParameters);
+                    in trialParameters); // Pass trialParameters by read-only reference to SetTrial.
             }
 
             write++;
@@ -1074,8 +1074,8 @@ public sealed class LShadeOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         for (int rank = 0; rank < targetPopulationSize; rank++)
-            ranking[rank] = survivorIndices[ranking[rank]];
+            ranking[rank] = survivorIndices[ranking[rank]]; // Store this step's value in the selected entry of ranking.
 
-        return targetPopulationSize;
+        return targetPopulationSize; // Pass the resulting target population size back to the caller.
     } // End ReducePopulation after resolving its result or failure path.
 } // End the scope of the members that make up LShadeOptimizer.

@@ -42,17 +42,17 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = "record-to-record-travel-dueck-1993",
-        Name = "Record-to-Record Travel",
-        Acronym = "RRT",
+        Name = "Record-to-Record Travel", // Set the constructed object's name before using it.
+        Acronym = "RRT", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = [ DueckAcceptanceReferences.Dueck1993 ]
-    };
+        References = [ DueckAcceptanceReferences.Dueck1993 ] // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -129,7 +129,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
 
                 stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) return context.Complete(stop,state);
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             failures = 0;
@@ -161,12 +161,12 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
     } // End the run after its result or stopping path has been resolved.
 
     private static RecordToRecordTravelState CreateState(
-        double current,
+        double current, // Use the incumbent solution supplied by the caller.
         double record,
         double deviation,
         in TrajectoryStatisticsAccumulator statistics,
         int failures) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             current,record,deviation, // Initialize the constructed value using the incumbent solution.
             statistics.Attempts,statistics.Accepted,statistics.Improving,statistics.Equal,
             statistics.Worsening,statistics.DeltaEvaluations,statistics.FullEvaluations,failures);

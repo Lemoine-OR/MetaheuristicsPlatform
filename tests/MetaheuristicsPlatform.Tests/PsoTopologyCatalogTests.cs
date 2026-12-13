@@ -25,7 +25,7 @@ public sealed class PsoTopologyCatalogTests // Group the scenarios that exercise
         { // Handle the current topology from the input sequence.
             if (topology is CustomGraphTopology)
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             Assert.NotEmpty(topology.Descriptor.References);

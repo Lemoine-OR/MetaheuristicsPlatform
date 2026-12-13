@@ -18,8 +18,8 @@ public sealed class SeparableCmaEsOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SeparableCmaEs,
-            Name = "Separable CMA-ES",
-            Acronym = "sep-CMA-ES",
+            Name = "Separable CMA-ES", // Set the constructed object's name before using it.
+            Acronym = "sep-CMA-ES", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
@@ -33,12 +33,12 @@ public sealed class SeparableCmaEsOptimizer :
                 CmaEsReferences.RosHansen2008,
                 CmaEsReferences.HansenOstermeier2001
             ] // Complete the sequence before passing its elements to the next operation.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public CmaEsParameters CreateDefaultParameters() => // Expose the default configuration separately from the active run.
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
     /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>

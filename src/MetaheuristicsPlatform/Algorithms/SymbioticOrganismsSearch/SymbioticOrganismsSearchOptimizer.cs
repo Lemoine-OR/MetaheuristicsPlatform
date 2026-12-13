@@ -15,10 +15,10 @@ public sealed class SymbioticOrganismsSearchOptimizer : IMetaheuristic<double[],
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id=MetaheuristicAlgorithmIds.SymbioticOrganismsSearch, Name="Symbiotic Organisms Search", Acronym="SOS",
-        SolutionModel=MetaheuristicSolutionModel.Population, Families=MetaheuristicFamily.SwarmIntelligence,
-        Mechanisms=MetaheuristicMechanism.Swarm, SearchSpaces=SearchSpaceKind.Continuous, IsStochastic=true,
-        References=[SymbioticOrganismsSearchReferences.ChengPrayogo2014]
-    };
+        SolutionModel=MetaheuristicSolutionModel.Population, Families=MetaheuristicFamily.SwarmIntelligence, // Set the constructed object's solution model before using it.
+        Mechanisms=MetaheuristicMechanism.Swarm, SearchSpaces=SearchSpaceKind.Continuous, IsStochastic=true, // Set the constructed object's mechanisms before using it.
+        References=[SymbioticOrganismsSearchReferences.ChengPrayogo2014] // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public SymbioticOrganismsSearchParameters CreateDefaultParameters()=>new(); // Expose the default configuration separately from the active run.

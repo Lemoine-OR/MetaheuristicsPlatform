@@ -155,7 +155,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 
             $sourcePathValue =
                 [string]$entry.PSObject.Properties["sourcePath"].Value
-            $sourcePath =
+            $sourcePath = # Resolve the input path used for the subsequent read or validation.
                 Join-Path $Root $sourcePathValue
 
             if (-not (Test-Path -LiteralPath $sourcePath)) { # Check that the required path exists before accessing it.

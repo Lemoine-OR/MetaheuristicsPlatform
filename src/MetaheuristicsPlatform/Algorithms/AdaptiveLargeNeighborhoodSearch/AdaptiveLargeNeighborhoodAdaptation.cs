@@ -67,7 +67,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
             throw new ArgumentOutOfRangeException(nameof(reactionFactor));
 
         if (usageCount == 0)
-            return currentWeight;
+            return currentWeight; // Pass the resulting current weight back to the caller.
 
         double averageScore = accumulatedScore / usageCount;
 

@@ -31,13 +31,13 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
     private readonly RingTabuAttributes _attributes = new();
     private readonly SimulatedAnnealingParameters _annealing = new()
     { // Supply the configuration values before the constructed object is used.
-        InitialTemperature = 100,
-        StopAtMinimumTemperature = false
+        InitialTemperature = 100, // Set the constructed object's initial temperature before using it.
+        StopAtMinimumTemperature = false // Set the constructed object's stop at minimum temperature before using it.
     }; // Keep the completed fixture settings together as one input.
     private readonly ThresholdAcceptingParameters _threshold = new()
     { // Supply the configuration values before the constructed object is used.
-        InitialThreshold = 80,
-        StopAtMinimumThreshold = false
+        InitialThreshold = 80, // Set the constructed object's initial threshold before using it.
+        StopAtMinimumThreshold = false // Set the constructed object's stop at minimum threshold before using it.
     }; // Keep the completed fixture settings together as one input.
     private readonly GreatDelugeParameters _deluge = new();
     private readonly RecordToRecordTravelParameters _record = new() { Deviation = 80 };
@@ -105,7 +105,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
 
     private OptimizationResult<int> Run<TParameters>(
         IMetaheuristic<int, TParameters> optimizer,
-        TParameters parameters)
+        TParameters parameters) // Use the method-specific settings supplied by the caller.
         where TParameters : IMetaheuristicParameters
     { // Prepare the local state needed to produce the result of Run.
         return optimizer.Optimize(_problem, parameters, _cloner, _stopping, _options);
@@ -172,7 +172,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         public void Undo(ref int solution, in int move, in int undo) => solution = undo;
 
         public bool TryEvaluateCandidateObjective(in int solution, double currentObjective, in int move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = RuggedRingProblem.Objective(Candidate(solution, move)); // Update the proposed candidate objective for the current search step.
             return true; // Report that the attempted operation succeeded.

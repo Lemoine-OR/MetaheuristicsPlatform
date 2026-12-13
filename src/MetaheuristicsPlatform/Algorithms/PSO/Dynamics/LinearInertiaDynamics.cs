@@ -60,10 +60,10 @@ public sealed class LinearInertiaDynamics :
     { // Resolve the requested value from the available inputs and state.
         double progress =
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                iteration /
+                iteration / // Project this proposed value into the permitted interval.
                     (double)TransitionIterations,
-                0.0,
-                1.0);
+                0.0, // Supply the smallest value admitted by the projection.
+                1.0); // Supply the largest value admitted by the projection.
 
         double weight =
             InitialWeight +

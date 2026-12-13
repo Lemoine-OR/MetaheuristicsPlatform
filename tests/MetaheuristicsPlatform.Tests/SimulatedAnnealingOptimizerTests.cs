@@ -20,10 +20,10 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
                 new QuadraticProblem(),
                 new SimulatedAnnealingParameters
                 { // Supply the configuration values before the constructed object is used.
-                    InitialTemperature = 10.0,
-                    MinimumTemperature = 1e-12,
-                    TransitionsPerTemperatureLevel = 100,
-                    StopAtMinimumTemperature = false
+                    InitialTemperature = 10.0, // Set the constructed object's initial temperature before using it.
+                    MinimumTemperature = 1e-12, // Set the constructed object's minimum temperature before using it.
+                    TransitionsPerTemperatureLevel = 100, // Set the constructed object's transitions per temperature level before using it.
+                    StopAtMinimumTemperature = false // Set the constructed object's stop at minimum temperature before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<IntSolution>(),
                 new MaxIterationsStoppingCriterion(20),
@@ -106,10 +106,10 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
                 new QuadraticProblem(),
                 new SimulatedAnnealingParameters
                 { // Supply the configuration values before the constructed object is used.
-                    InitialTemperature = 5.0,
-                    MinimumTemperature = 1e-12,
-                    TransitionsPerTemperatureLevel = 10,
-                    StopAtMinimumTemperature = false
+                    InitialTemperature = 5.0, // Set the constructed object's initial temperature before using it.
+                    MinimumTemperature = 1e-12, // Set the constructed object's minimum temperature before using it.
+                    TransitionsPerTemperatureLevel = 10, // Set the constructed object's transitions per temperature level before using it.
+                    StopAtMinimumTemperature = false // Set the constructed object's stop at minimum temperature before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<IntSolution>(),
                 new MaxIterationsStoppingCriterion(30),
@@ -124,7 +124,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         IntSolution,
         AddMove,
         int> CreateOptimizer() =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>(
                 static (_, _) =>
                     new IntSolution(10)),
@@ -145,7 +145,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
             OptimizationSense.Minimize;
 
         public double Evaluate(
-            IntSolution solution) =>
+            IntSolution solution) => // Use the solution representation supplied by the caller.
             (double)solution.Value *
             solution.Value;
     } // End the fixture scope for QuadraticProblem.
@@ -156,9 +156,9 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
             AddMove>
     { // Keep scenario setup and checks for TowardZeroNeighborhood together.
         public bool TrySampleMove(
-            in IntSolution solution,
+            in IntSolution solution, // Use the solution representation supplied by the caller.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            out AddMove move)
+            out AddMove move) // Return the move through this output parameter.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -178,12 +178,12 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
             int>
     { // Keep scenario setup and checks for AddMoveOperator together.
         public int CaptureUndo(
-            in IntSolution solution,
+            in IntSolution solution, // Use the solution representation supplied by the caller.
             in AddMove move) =>
             solution.Value;
 
         public void Apply(
-            ref IntSolution solution,
+            ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move)
         { // Apply the proposed operation to the supplied candidate or state.
             solution = // Update the solution representation for the current search step.
@@ -193,7 +193,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
-            ref IntSolution solution,
+            ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move,
             in int undo)
         { // Limit intermediate state for Undo to the current operation.
@@ -209,10 +209,10 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
             AddMove>
     { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
-            in IntSolution solution,
+            in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int value =
                 solution.Value +

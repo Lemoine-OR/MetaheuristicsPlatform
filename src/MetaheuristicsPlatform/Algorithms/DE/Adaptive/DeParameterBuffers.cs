@@ -99,10 +99,10 @@ public sealed class DeParameterBuffers
     { // Limit intermediate state for SetParent to the current operation.
         ValidateTarget(target);
 
-        _parentF[target] =
+        _parentF[target] = // Store this step's value in the selected entry of _parentF.
             parameters.DifferentialWeight;
 
-        _parentCr[target] =
+        _parentCr[target] = // Store this step's value in the selected entry of _parentCr.
             parameters.CrossoverProbability;
     } // Return control to the caller after SetParent completes.
 
@@ -116,10 +116,10 @@ public sealed class DeParameterBuffers
     { // Limit intermediate state for SetTrial to the current operation.
         ValidateTarget(target);
 
-        _trialF[target] =
+        _trialF[target] = // Store this step's value in the selected entry of _trialF.
             parameters.DifferentialWeight;
 
-        _trialCr[target] =
+        _trialCr[target] = // Store this step's value in the selected entry of _trialCr.
             parameters.CrossoverProbability;
     } // Return control to the caller after SetTrial completes.
 
@@ -130,10 +130,10 @@ public sealed class DeParameterBuffers
     { // Limit intermediate state for AcceptTrial to the current operation.
         ValidateTarget(target);
 
-        _parentF[target] =
+        _parentF[target] = // Store this step's value in the selected entry of _parentF.
             _trialF[target];
 
-        _parentCr[target] =
+        _parentCr[target] = // Store this step's value in the selected entry of _parentCr.
             _trialCr[target];
     } // Return control to the caller after AcceptTrial completes.
 

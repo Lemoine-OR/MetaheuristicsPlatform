@@ -9,7 +9,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
 { // Keep the implementation and owned state for SimulatedAnnealingCoolingScheduleCatalog within this type.
     private static readonly ReadOnlyCollection<
         SimulatedAnnealingCoolingScheduleDescriptor> Entries =
-        Array.AsReadOnly(
+        Array.AsReadOnly( // Compute entries from the inputs supplied in the following call.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -17,11 +17,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Geometric cooling",
                     SimulatedAnnealingCoolingScheduleKind.Geometric,
                     typeof(GeometricCoolingSchedule),
-                    isAdaptive: false,
-                    requiresLevelObjectiveStatistics: false,
-                    isComponentOfBroaderAnnealingAlgorithm: false,
-                    reference: SimulatedAnnealingReferences.KirkpatrickGelattVecchi1983,
-                    scientificScope:
+                    isAdaptive: false, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: false, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: false, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.KirkpatrickGelattVecchi1983, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Practical multiplicative baseline T_(k+1)=alpha T_k; no general Hajek-style convergence theorem is claimed for a fixed alpha."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -29,11 +29,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Lundy-Mees cooling",
                     SimulatedAnnealingCoolingScheduleKind.LundyMees,
                     typeof(LundyMeesCoolingSchedule),
-                    isAdaptive: false,
-                    requiresLevelObjectiveStatistics: false,
-                    isComponentOfBroaderAnnealingAlgorithm: false,
-                    reference: SimulatedAnnealingReferences.LundyMees1986,
-                    scientificScope:
+                    isAdaptive: false, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: false, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: false, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.LundyMees1986, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Published rational recurrence T_(k+1)=T_k/(1+beta T_k)."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -41,11 +41,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Linear cooling",
                     SimulatedAnnealingCoolingScheduleKind.Linear,
                     typeof(LinearCoolingSchedule),
-                    isAdaptive: false,
-                    requiresLevelObjectiveStatistics: false,
-                    isComponentOfBroaderAnnealingAlgorithm: false,
-                    reference: SimulatedAnnealingReferences.StrenskiKirkpatrick1991,
-                    scientificScope:
+                    isAdaptive: false, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: false, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: false, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.StrenskiKirkpatrick1991, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Classical finite-length additive cooling T_(k+1)=max(0,T_k-beta); no logarithmic asymptotic guarantee is claimed."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -53,11 +53,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Hajek logarithmic cooling",
                     SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic,
                     typeof(HajekLogarithmicCoolingSchedule),
-                    isAdaptive: false,
-                    requiresLevelObjectiveStatistics: false,
-                    isComponentOfBroaderAnnealingAlgorithm: false,
-                    reference: SimulatedAnnealingReferences.Hajek1988,
-                    scientificScope:
+                    isAdaptive: false, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: false, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: false, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.Hajek1988, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Normalized member of the c/log(1+t) family used in Hajek's necessary-and-sufficient convergence analysis."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -65,11 +65,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Szu-Hartley fast Cauchy cooling",
                     SimulatedAnnealingCoolingScheduleKind.SzuHartleyFastCauchy,
                     typeof(SzuHartleyFastCauchyCoolingSchedule),
-                    isAdaptive: false,
-                    requiresLevelObjectiveStatistics: false,
-                    isComponentOfBroaderAnnealingAlgorithm: true,
-                    reference: SimulatedAnnealingReferences.SzuHartley1987,
-                    scientificScope:
+                    isAdaptive: false, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: false, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: true, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.SzuHartley1987, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Implements the inverse-linear temperature law only; full FSA also requires the Cauchy visiting distribution."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -77,11 +77,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Ingber very-fast cooling",
                     SimulatedAnnealingCoolingScheduleKind.IngberVeryFast,
                     typeof(IngberVeryFastCoolingSchedule),
-                    isAdaptive: false,
-                    requiresLevelObjectiveStatistics: false,
-                    isComponentOfBroaderAnnealingAlgorithm: true,
-                    reference: SimulatedAnnealingReferences.Ingber1989,
-                    scientificScope:
+                    isAdaptive: false, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: false, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: true, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.Ingber1989, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Implements T_k=T_0 exp(-c k^(1/D)); full VFSR/ASA includes generating-temperature adaptation and re-annealing."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -89,11 +89,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Tsallis-Stariolo generalized cooling",
                     SimulatedAnnealingCoolingScheduleKind.TsallisStarioloGeneralized,
                     typeof(TsallisStarioloGeneralizedCoolingSchedule),
-                    isAdaptive: false,
-                    requiresLevelObjectiveStatistics: false,
-                    isComponentOfBroaderAnnealingAlgorithm: true,
-                    reference: SimulatedAnnealingReferences.TsallisStariolo1996,
-                    scientificScope:
+                    isAdaptive: false, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: false, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: true, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.TsallisStariolo1996, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Implements the GSA visiting-temperature law; full GSA also changes visiting and acceptance distributions."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -101,11 +101,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Aarts-van Laarhoven statistical cooling",
                     SimulatedAnnealingCoolingScheduleKind.AartsVanLaarhovenStatistical,
                     typeof(AartsVanLaarhovenStatisticalCoolingSchedule),
-                    isAdaptive: true,
-                    requiresLevelObjectiveStatistics: true,
-                    isComponentOfBroaderAnnealingAlgorithm: false,
-                    reference: SimulatedAnnealingReferences.AartsVanLaarhoven1985,
-                    scientificScope:
+                    isAdaptive: true, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: true, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: false, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.AartsVanLaarhoven1985, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Temperature decrement adapts to the empirical objective standard deviation at the current level."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -113,11 +113,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Huang-Romeo-Sangiovanni statistical cooling",
                     SimulatedAnnealingCoolingScheduleKind.HuangStatistical,
                     typeof(HuangStatisticalCoolingSchedule),
-                    isAdaptive: true,
-                    requiresLevelObjectiveStatistics: true,
-                    isComponentOfBroaderAnnealingAlgorithm: true,
-                    reference: SimulatedAnnealingReferences.HuangRomeoSangiovanniVincentelli1986,
-                    scientificScope:
+                    isAdaptive: true, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: true, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: true, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.HuangRomeoSangiovanniVincentelli1986, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Implements the adaptive temperature decrement; the complete 1986 schedule also adapts Markov-chain length and detects freezing."),
 
                 new SimulatedAnnealingCoolingScheduleDescriptor(
@@ -125,11 +125,11 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     "Triki-Collette-Siarry adaptive cooling",
                     SimulatedAnnealingCoolingScheduleKind.TrikiAdaptive,
                     typeof(TrikiAdaptiveCoolingSchedule),
-                    isAdaptive: true,
-                    requiresLevelObjectiveStatistics: true,
-                    isComponentOfBroaderAnnealingAlgorithm: false,
-                    reference: SimulatedAnnealingReferences.TrikiColletteSiarry2005,
-                    scientificScope:
+                    isAdaptive: true, // Set the is adaptive input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    requiresLevelObjectiveStatistics: true, // Set the requires level objective statistics input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    isComponentOfBroaderAnnealingAlgorithm: false, // Set the is component of broader annealing algorithm input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    reference: SimulatedAnnealingReferences.TrikiColletteSiarry2005, // Set the reference input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
+                    scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Variance-driven decrement with explicit target mean-objective decrease Delta.")
             });
 
@@ -149,7 +149,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
         { // Handle the current entry from the input sequence.
             if (entry.Kind == kind)
             {
-                return entry;
+                return entry; // Pass the resulting entry back to the caller.
             }
         } // Finish the current entry before advancing the sequence.
 
@@ -178,7 +178,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     id,
                     StringComparison.Ordinal))
             {
-                return entry;
+                return entry; // Pass the resulting entry back to the caller.
             }
         } // Finish the current entry before advancing the sequence.
 

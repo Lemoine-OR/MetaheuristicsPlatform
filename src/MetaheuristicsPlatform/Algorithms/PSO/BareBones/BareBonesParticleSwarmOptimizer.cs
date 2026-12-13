@@ -17,15 +17,15 @@ public sealed class BareBonesParticleSwarmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.BareBonesParticleSwarm,
-            Name = "Bare Bones Particle Swarm",
-            Acronym = "BBPSO",
+            Name = "Bare Bones Particle Swarm", // Set the constructed object's name before using it.
+            Acronym = "BBPSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [BareBonesPsoReferences.Kennedy2003]
-        };
+            References = [BareBonesPsoReferences.Kennedy2003] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -80,7 +80,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
             searchSpace.Sample(context.Random, positions[particle]);
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
             RequireFinite(fitness);
-            personalBestFitness[particle] = fitness;
+            personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -102,7 +102,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     BareBonesPsoDistribution distribution =
-                        BareBonesPsoDistribution.From(
+                        BareBonesPsoDistribution.From( // Compute distribution from the inputs supplied in the following call.
                             personalBest[particle][d],
                             globalBest[d]);
 
@@ -120,7 +120,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    personalBestFitness[particle] = fitness;
+                    personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
                     Array.Copy(positions[particle], personalBest[particle], dimension);
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -128,7 +128,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
                 if (stop.ShouldStop) return context.Complete(stop, state);
             } // Finish the current indexed update before advancing particle.
 
-            globalBestIndex = BestIndex(personalBestFitness, problem.Sense);
+            globalBestIndex = BestIndex(personalBestFitness, problem.Sense); // Refresh the global best index before downstream comparisons or updates.
             state = new BareBonesPsoState( // Update the current algorithm state for the current search step.
                 iteration, n, personalBestFitness[globalBestIndex]); // Capture the current iteration index in the state snapshot.
             context.CompleteIteration(personalBestFitness[globalBestIndex], state);
@@ -152,7 +152,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++) result[row] = new double[columns];
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)

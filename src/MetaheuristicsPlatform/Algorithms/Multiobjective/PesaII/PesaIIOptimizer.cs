@@ -12,15 +12,15 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.PesaII,
-        Name = "PESA-II",
-        Acronym = "PESA-II",
+        Name = "PESA-II", // Set the constructed object's name before using it.
+        Acronym = "PESA-II", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { PesaIIReferences.CorneJerramKnowlesOates2001 }
-    };
+        References = new[] { PesaIIReferences.CorneJerramKnowlesOates2001 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>

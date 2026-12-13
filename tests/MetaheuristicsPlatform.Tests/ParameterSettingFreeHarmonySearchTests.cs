@@ -15,7 +15,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     public void DescriptorUsesGeemSimStableIdAndPrimaryDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ParameterSettingFreeHarmonySearchOptimizer();
+            new ParameterSettingFreeHarmonySearchOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "parameter-setting-free-harmony-search-geem-sim-2010", // Supply the expected value from the fixture's contract.
@@ -36,7 +36,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     public void DefaultsPreserveConventionalRehearsalSettings()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new ParameterSettingFreeHarmonySearchParameters();
+            new ParameterSettingFreeHarmonySearchParameters(); // Construct the value used for the method-specific settings before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             30, // Supply the expected value from the fixture's contract.
@@ -67,8 +67,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             new ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
-                RehearsalMemoryCycles = 3,
-                MaximumImprovisations = 20
+                RehearsalMemoryCycles = 3, // Set the constructed object's rehearsal memory cycles before using it.
+                MaximumImprovisations = 20 // Set the constructed object's maximum improvisations before using it.
             }.GetRehearsalImprovisations());
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -76,8 +76,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             new ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
-                RehearsalMemoryCycles = 3,
-                MaximumImprovisations = 5
+                RehearsalMemoryCycles = 3, // Set the constructed object's rehearsal memory cycles before using it.
+                MaximumImprovisations = 5 // Set the constructed object's maximum improvisations before using it.
             }.GetRehearsalImprovisations());
     } // End the scenario after all assertions have been evaluated.
 
@@ -85,7 +85,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     public void ConstantProblemLeavesInitialRandomOtmAndYieldsZeroAdaptiveRates()
     { // Set up the input and exercise the contract under test.
         var callback =
-            new StateCaptureCallback();
+            new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ =
             new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -93,9 +93,9 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 4,
-                    RehearsalMemoryCycles = 1,
-                    PitchAdjustmentBandwidthFractionOfRange = 0.001
+                    MaximumImprovisations = 4, // Set the constructed object's maximum improvisations before using it.
+                    RehearsalMemoryCycles = 1, // Set the constructed object's rehearsal memory cycles before using it.
+                    PitchAdjustmentBandwidthFractionOfRange = 0.001 // Set the constructed object's pitch adjustment bandwidth fraction of range before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -156,8 +156,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 1,
-                    RehearsalMemoryCycles = 1
+                    MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
+                    RehearsalMemoryCycles = 1 // Set the constructed object's rehearsal memory cycles before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -187,7 +187,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 10
+                    MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(3),
@@ -214,8 +214,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 4,
-                    RehearsalMemoryCycles = 1
+                    MaximumImprovisations = 4, // Set the constructed object's maximum improvisations before using it.
+                    RehearsalMemoryCycles = 1 // Set the constructed object's rehearsal memory cycles before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -257,14 +257,14 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    RehearsalMemoryCycles = 0
+                    RehearsalMemoryCycles = 0 // Set the constructed object's rehearsal memory cycles before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PitchAdjustmentBandwidthFractionOfRange =
+                    PitchAdjustmentBandwidthFractionOfRange = // Set the constructed object's pitch adjustment bandwidth fraction of range before using it.
                         double.NaN
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
@@ -312,9 +312,9 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             new ParameterSettingFreeHarmonySearchParameters
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 10, // Fix the number of retained harmonies in the fixture.
-                MaximumImprovisations = 40,
-                RehearsalMemoryCycles = 1,
-                PitchAdjustmentBandwidthFractionOfRange = 0.001
+                MaximumImprovisations = 40, // Set the constructed object's maximum improvisations before using it.
+                RehearsalMemoryCycles = 1, // Set the constructed object's rehearsal memory cycles before using it.
+                PitchAdjustmentBandwidthFractionOfRange = 0.001 // Set the constructed object's pitch adjustment bandwidth fraction of range before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -324,7 +324,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
 
     private static ContinuousOptimizationProblem CreateSphere(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -334,7 +334,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
 
     private static ContinuousOptimizationProblem CreateConstantProblem(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -344,7 +344,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
 
     private static ContinuousOptimizationProblem CreateLinearProblem(
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1, // Size this bounded fixture to the required number of coordinates.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
@@ -358,8 +358,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0;
-             i < x.Length;
-             i++)
+             i < x.Length; // Keep this pass within the range ending at x.Length.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
                 x[i] *

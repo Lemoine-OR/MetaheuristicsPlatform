@@ -29,32 +29,32 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "multi-start-local-search",
-        Name = "Multi-Start Local Search",
-        Acronym = "MSLS",
+        Name = "Multi-Start Local Search", // Set the constructed object's name before using it.
+        Acronym = "MSLS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[]
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             NeighborhoodSearchReferences.Marti2003,
             NeighborhoodSearchReferences.Talbi2009
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
     public MultiStartLocalSearchParameters CreateDefaultParameters() => new();
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
-        IOptimizationProblem<TSolution> problem,
-        MultiStartLocalSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
+        MultiStartLocalSearchParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -148,32 +148,32 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "iterated-local-search-lourenco-martin-stutzle",
-        Name = "Iterated Local Search - Lourenço-Martin-Stützle",
-        Acronym = "ILS",
+        Name = "Iterated Local Search - Lourenço-Martin-Stützle", // Set the constructed object's name before using it.
+        Acronym = "ILS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[]
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             NeighborhoodSearchReferences.LourencoMartinStutzle2003,
             NeighborhoodSearchReferences.Talbi2009
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
     public IteratedLocalSearchParameters CreateDefaultParameters() => new();
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
-        IOptimizationProblem<TSolution> problem,
-        IteratedLocalSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
+        IteratedLocalSearchParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -227,8 +227,8 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
             var state = new IteratedLocalSearchState(
                 iteration, // Capture the current iteration index in the state snapshot.
-                acceptedCandidates,
-                acceptedLocalMoves,
+                acceptedCandidates, // Carry the computed accepted candidates into IteratedLocalSearchState.
+                acceptedLocalMoves, // Carry the computed accepted local moves into IteratedLocalSearchState.
                 parameters.Acceptance); // Use the configured acceptance for this operation.
 
             double candidateFitness = context.Evaluate(candidate, state); // Compute the proposed fitness once for the operations that follow.
@@ -266,8 +266,8 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
             state = new IteratedLocalSearchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                acceptedCandidates,
-                acceptedLocalMoves,
+                acceptedCandidates, // Carry the computed accepted candidates into IteratedLocalSearchState.
+                acceptedLocalMoves, // Carry the computed accepted local moves into IteratedLocalSearchState.
                 parameters.Acceptance); // Use the configured acceptance for this operation.
 
             stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
@@ -283,14 +283,14 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                 "The configured iterated-local-search cycle limit was reached."),
             new IteratedLocalSearchState(
                 parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
-                acceptedCandidates,
-                acceptedLocalMoves,
+                acceptedCandidates, // Carry the computed accepted candidates into IteratedLocalSearchState.
+                acceptedLocalMoves, // Carry the computed accepted local moves into IteratedLocalSearchState.
                 parameters.Acceptance)); // Use the configured acceptance for this operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static bool ShouldAccept(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double candidateFitness,
+        double candidateFitness, // Use the proposed fitness supplied by the caller.
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         NeighborhoodAcceptanceKind acceptance)
     { // Prepare the local state needed to produce the result of ShouldAccept.

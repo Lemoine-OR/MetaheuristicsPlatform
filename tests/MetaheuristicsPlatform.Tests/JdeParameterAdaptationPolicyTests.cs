@@ -10,7 +10,7 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
     public void DefaultsMatchCanonicalJdeSettings()
     { // Set up the input and exercise the contract under test.
         var policy =
-            new JdeParameterAdaptationPolicy();
+            new JdeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new DeControlParameters(0.5, 0.9), // Supply the expected value from the fixture's contract.
@@ -39,25 +39,25 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
         const int populationSize = 256;
 
         var buffers =
-            new DeParameterBuffers(
+            new DeParameterBuffers( // Construct the value used for the search workspace before invoking its consumers.
                 populationSize); // Pass the active population size to DeParameterBuffers.
 
         var policy =
-            new JdeParameterAdaptationPolicy();
+            new JdeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
             populationSize); // Use the active population size when building the requested state or component.
 
         var streams =
-            new DeTargetRandomStreams(
+            new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new DeGenerationAdaptationContext(
-                Generation: 1,
+            new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                Generation: 1, // Set the generation input explicitly for DeGenerationAdaptationContext.
                 ActivePopulationSize: populationSize, // Carry the active population size across the search step boundary.
                 FunctionEvaluations: populationSize, // Carry the active population size across the search step boundary.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
@@ -71,7 +71,7 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
         bool observedChangedCr = false;
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
-             target < populationSize;
+             target < populationSize; // Keep this pass within the range ending at populationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             DeControlParameters trial = // Compute the proposed trial representation once for the operations that follow.
@@ -106,37 +106,37 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
     public void CompleteGeneration_CommitsOnlyAcceptedTrialParameters()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new DeParameterBuffers(2);
+            new DeParameterBuffers(2); // Construct the value used for the search workspace before invoking its consumers.
 
         var policy =
-            new JdeParameterAdaptationPolicy();
+            new JdeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
-            activePopulationSize: 2);
+            activePopulationSize: 2); // Set the active population size input explicitly for Initialize.
 
         var acceptedTrial =
-            new DeControlParameters(
+            new DeControlParameters( // Construct the value used for accepted trial before invoking its consumers.
                 0.25,
                 0.35);
 
         var rejectedTrial =
-            new DeControlParameters(
+            new DeControlParameters( // Construct the value used for rejected trial before invoking its consumers.
                 0.75,
                 0.15);
 
         buffers.SetTrial(
             0,
-            in acceptedTrial);
+            in acceptedTrial); // Pass acceptedTrial by read-only reference to SetTrial.
 
         buffers.SetTrial(
             1,
-            in rejectedTrial);
+            in rejectedTrial); // Pass rejectedTrial by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new DeGenerationAdaptationContext(
-                Generation: 1,
-                ActivePopulationSize: 2,
+            new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                Generation: 1, // Set the generation input explicitly for DeGenerationAdaptationContext.
+                ActivePopulationSize: 2, // Set the active population size input explicitly for DeGenerationAdaptationContext.
                 FunctionEvaluations: 4, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
@@ -145,16 +145,16 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
-                    Accepted: true,
-                    ParentFitness: 10.0,
-                    TrialFitness: 9.0,
-                    Improvement: 1.0),
+                    Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
+                    ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
+                    TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
+                    Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
                 new DeSelectionFeedback(
                     1,
-                    Accepted: false,
-                    ParentFitness: 10.0,
-                    TrialFitness: 11.0,
-                    Improvement: 0.0)
+                    Accepted: false, // Set the accepted input explicitly for DeSelectionFeedback.
+                    ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
+                    TrialFitness: 11.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
+                    Improvement: 0.0) // Set the improvement input explicitly for DeSelectionFeedback.
             }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(

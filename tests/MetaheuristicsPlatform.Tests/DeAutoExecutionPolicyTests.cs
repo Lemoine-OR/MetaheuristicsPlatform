@@ -20,10 +20,10 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
         bool expected)
     { // Set up the input and exercise the contract under test.
         bool actual =
-            DeAutoExecutionPolicy.ShouldParallelize(
+            DeAutoExecutionPolicy.ShouldParallelize( // Compute actual from the inputs supplied in the following call.
                 populationSize, // Pass the active population size to ShouldParallelize.
                 dimension, // Pass the number of decision coordinates to ShouldParallelize.
-                processorCount: 16);
+                processorCount: 16); // Set the processor count input explicitly for ShouldParallelize.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
@@ -36,12 +36,12 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             32, // Supply the expected value from the fixture's contract.
             DeAutoExecutionPolicy.GetMinimumPopulation( // Read the observed result to compare against the expectation.
-                processorCount: 16));
+                processorCount: 16)); // Set the processor count input explicitly for GetMinimumPopulation.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             1536, // Supply the expected value from the fixture's contract.
             DeAutoExecutionPolicy.GetMinimumWork( // Read the observed result to compare against the expectation.
-                processorCount: 16));
+                processorCount: 16)); // Set the processor count input explicitly for GetMinimumWork.
     } // End the scenario after all assertions have been evaluated.
 
     [Theory] // Run the scenario for each supplied input case.
@@ -49,32 +49,32 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
     [InlineData(0)]
     [InlineData(-1)]
     public void OneOrInvalidProcessorCount_DoesNotParallelize(
-        int processorCount)
+        int processorCount) // Use the caller's processor count to scope this operation.
     { // Set up the input and exercise the contract under test.
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             DeAutoExecutionPolicy.ShouldParallelize(
-                populationSize: 256,
-                dimension: 256,
-                processorCount));
+                populationSize: 256, // Set the population size input explicitly for ShouldParallelize.
+                dimension: 256, // Set the dimension input explicitly for ShouldParallelize.
+                processorCount)); // Use the current processor count for ShouldParallelize.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ExplicitMinimumParallelWork_RemainsAnOverride()
     { // Set up the input and exercise the contract under test.
         var options =
-            new DeExecutionOptions
+            new DeExecutionOptions // Construct the value used for the configured execution controls before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Mode = // Select the behavior branch that this fixture is intended to exercise.
                     DeExecutionMode.Auto,
-                MinimumParallelWork = 1
+                MinimumParallelWork = 1 // Set the constructed object's minimum parallel work before using it.
             }; // Keep the completed fixture settings together as one input.
 
         if (Environment.ProcessorCount > 1)
         { // Apply the case selected by the size of the inputs or current state.
             Assert.True( // Require the predicate below to hold for the resulting state.
                 options.ShouldParallelize(
-                    populationSize: 2,
-                    dimension: 1));
+                    populationSize: 2, // Set the population size input explicitly for ShouldParallelize.
+                    dimension: 1)); // Set the dimension input explicitly for ShouldParallelize.
         } // Finish processing the size-dependent case.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DeAutoExecutionPolicyTests.

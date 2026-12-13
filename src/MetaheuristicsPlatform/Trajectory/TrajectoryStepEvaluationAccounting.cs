@@ -40,10 +40,10 @@ public static class TrajectoryStepEvaluationAccounting
             context.PromoteOwnedExternalProbeSnapshot(
                 snapshot,
                 step.CandidateObjective,
-                evaluationIndex,
+                evaluationIndex, // Use the current evaluation index for PromoteOwnedExternalProbeSnapshot.
                 step); // Pass the size of the proposed update to PromoteOwnedExternalProbeSnapshot.
         }
 
-        return evaluationIndex;
+        return evaluationIndex; // Pass the resulting evaluation index back to the caller.
     } // End RegisterVisitedStep after resolving its result or failure path.
 } // End the scope of the members that make up TrajectoryStepEvaluationAccounting.

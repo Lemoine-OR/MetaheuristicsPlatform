@@ -145,16 +145,16 @@ public sealed class BestImprovementLocalSearchOptimizer<
     public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = "local-search-best-improvement",
-        Name = "Local Search - Best Improvement",
-        Acronym = "LS-BI",
+        Name = "Local Search - Best Improvement", // Set the constructed object's name before using it.
+        Acronym = "LS-BI", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
-        IsStochastic = false,
-        References = new[] { NeighborhoodSearchReferences.Talbi2009 }
-    };
+        IsStochastic = false, // Set the constructed object's is stochastic before using it.
+        References = new[] { NeighborhoodSearchReferences.Talbi2009 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up BestImprovementLocalSearchOptimizer.
 
 /// <summary>First-descent / first-improvement local search.</summary>
@@ -185,14 +185,14 @@ public sealed class FirstImprovementLocalSearchOptimizer<
     public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = "local-search-first-improvement",
-        Name = "Local Search - First Improvement",
-        Acronym = "LS-FI",
+        Name = "Local Search - First Improvement", // Set the constructed object's name before using it.
+        Acronym = "LS-FI", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
-        IsStochastic = false,
-        References = new[] { NeighborhoodSearchReferences.Talbi2009 }
-    };
+        IsStochastic = false, // Set the constructed object's is stochastic before using it.
+        References = new[] { NeighborhoodSearchReferences.Talbi2009 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up FirstImprovementLocalSearchOptimizer.

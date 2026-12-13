@@ -17,15 +17,15 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm,
-            Name = "Comprehensive Learning Particle Swarm Optimizer",
-            Acronym = "CLPSO",
+            Name = "Comprehensive Learning Particle Swarm Optimizer", // Set the constructed object's name before using it.
+            Acronym = "CLPSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [ComprehensiveLearningPsoReferences.LiangQinSuganthanBaskar2006]
-        };
+            References = [ComprehensiveLearningPsoReferences.LiangQinSuganthanBaskar2006] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -95,7 +95,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
             RequireFinite(fitness);
-            personalBestFitness[particle] = fitness;
+            personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -112,7 +112,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double inertia =
-                ComprehensiveLearningPsoSchedule.InertiaWeight(
+                ComprehensiveLearningPsoSchedule.InertiaWeight( // Compute inertia from the inputs supplied in the following call.
                     iteration - 1,
                     parameters.MaximumIterations, // Pass the configured iteration limit to InertiaWeight.
                     parameters.InitialInertiaWeight, // Use the configured initial inertia weight for this operation.
@@ -129,7 +129,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                     RefreshExemplars(
                         particle, exemplar[particle], personalBestFitness, // Pass the index of the particle being processed to RefreshExemplars.
                         problem.Sense, context, n, dimension); // Carry the problem's minimize or maximize direction into this operation.
-                    stagnation[particle] = 0;
+                    stagnation[particle] = 0; // Store this step's value in the selected entry of stagnation.
                 }
 
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
@@ -150,11 +150,11 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    personalBestFitness[particle] = fitness;
+                    personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
                     Array.Copy(positions[particle], personalBest[particle], dimension);
-                    stagnation[particle] = 0;
+                    stagnation[particle] = 0; // Store this step's value in the selected entry of stagnation.
                 } // Keep the improvement update within the successful comparison branch.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     stagnation[particle]++;
                 } // Finish the alternative path before continuing.
@@ -163,7 +163,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                 if (stop.ShouldStop) return context.Complete(stop, state);
             } // Finish the current indexed update before advancing particle.
 
-            bestIndex = BestIndex(personalBestFitness, problem.Sense);
+            bestIndex = BestIndex(personalBestFitness, problem.Sense); // Refresh the best index before downstream comparisons or updates.
             state = new ComprehensiveLearningPsoState(iteration, n, personalBestFitness[bestIndex]); // Update the current algorithm state for the current search step.
             context.CompleteIteration(personalBestFitness[bestIndex], state);
 
@@ -177,12 +177,12 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static void RefreshExemplars(
-        int particle,
+        int particle, // Use the index of the particle being processed supplied by the caller.
         int[] destination,
         ReadOnlySpan<double> personalBestFitness,
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        OptimizationContext<double[]> context,
-        int swarmSize,
+        OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
+        int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Limit intermediate state for RefreshExemplars to the current operation.
         double pc =
@@ -200,7 +200,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                 while (second == first)
                     second = RandomOtherParticle(particle, swarmSize, context);
 
-                destination[d] =
+                destination[d] = // Store this step's value in the selected entry of destination.
                     sense.IsBetter(
                         personalBestFitness[first],
                         personalBestFitness[second])
@@ -209,9 +209,9 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
                 learnsFromOther = true;
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                destination[d] = particle;
+                destination[d] = particle; // Store this step's value in the selected entry of destination.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing d.
 
@@ -225,7 +225,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
             while (second == first)
                 second = RandomOtherParticle(particle, swarmSize, context);
 
-            destination[d] =
+            destination[d] = // Store this step's value in the selected entry of destination.
                 sense.IsBetter(
                     personalBestFitness[first],
                     personalBestFitness[second])
@@ -235,9 +235,9 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
     } // Return control to the caller after RefreshExemplars completes.
 
     private static int RandomOtherParticle(
-        int particle,
-        int swarmSize,
-        OptimizationContext<double[]> context)
+        int particle, // Use the index of the particle being processed supplied by the caller.
+        int swarmSize, // Use the number of particles in the swarm supplied by the caller.
+        OptimizationContext<double[]> context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of RandomOtherParticle.
         int candidate;
         do
@@ -254,14 +254,14 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++) result[row] = new double[columns];
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int[][] CreateIndexMatrix(int rows, int columns)
     { // Prepare the inputs and configuration assembled by CreateIndexMatrix.
         int[][] result = new int[rows][];
         for (int row = 0; row < rows; row++) result[row] = new int[columns];
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)

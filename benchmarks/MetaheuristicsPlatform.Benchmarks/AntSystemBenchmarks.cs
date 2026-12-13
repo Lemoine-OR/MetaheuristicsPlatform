@@ -11,7 +11,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
 { // Keep scenario setup and checks for AntSystemBenchmarks together.
     private readonly AntSystemOptimizer<int, int, int, CandidateEnumerator>
         _optimizer =
-        new(
+        new( // Construct the value used for optimizer before invoking its consumers.
             new ConstructionModel(),
             new ConstantAntSystemDepositPolicy<int>());
 
@@ -25,11 +25,11 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new AntSystemParameters
             { // Supply the configuration values before the constructed object is used.
-                AntCount = 32,
+                AntCount = 32, // Set the constructed object's ant count before using it.
                 MaximumIterations = 10, // Bound the number of search updates this fixture can run.
-                Alpha = 1.0,
-                Beta = 2.0,
-                EvaporationRate = 0.5
+                Alpha = 1.0, // Set the constructed object's alpha before using it.
+                Beta = 2.0, // Set the constructed object's beta before using it.
+                EvaporationRate = 0.5 // Set the constructed object's evaporation rate before using it.
             }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
@@ -79,7 +79,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
         public CandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.

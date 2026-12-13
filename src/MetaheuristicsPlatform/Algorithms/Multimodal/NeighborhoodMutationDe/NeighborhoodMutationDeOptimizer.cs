@@ -16,11 +16,11 @@ public sealed class NeighborhoodMutationDeOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.NeighborhoodMutationDe,
-            Name = "Neighborhood-Mutation Differential Evolution",
-            Acronym = "NMDE",
+            Name = "Neighborhood-Mutation Differential Evolution", // Set the constructed object's name before using it.
+            Acronym = "NMDE", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-            Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -28,7 +28,7 @@ public sealed class NeighborhoodMutationDeOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     NeighborhoodMutationDeOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
 /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -58,26 +58,26 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
-             generation < parameters.MaximumGenerations;
+             generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             List<MultimodalCandidate> next =
-                new(population);
+                new(population); // Construct the value used for next before invoking its consumers.
 
             for (int i = 0; i < population.Count; i++)
             { // Process the current item selected by the i index.
                 int[] neighborhood =
-                    MultimodalToolkit.NearestIndices(
+                    MultimodalToolkit.NearestIndices( // Compute neighborhood from the inputs supplied in the following call.
                         population, // Pass the parent population to NearestIndices.
                         i,
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                            3,
+                            3, // Use this as the first value in the max comparison.
                             parameters.NeighborhoodSize)); // Use the configured neighborhood size for this operation.
 
                 double[] trialPosition =
-                    NeighborhoodMutation(
+                    NeighborhoodMutation( // Compute trial position from the inputs supplied in the following call.
                         population, // Pass the parent population to NeighborhoodMutation.
                         i,
                         neighborhood,
@@ -95,7 +95,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         trial.Objective,
                         population[i].Objective,
                         problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
-                    next[i] = trial;
+                    next[i] = trial; // Store this step's value in the selected entry of next.
             } // Finish the current indexed update before advancing i.
 
             population = next; // Update the parent population for the current search step.
@@ -113,14 +113,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     } // End the run after its result or stopping path has been resolved.
 
     private static double[] NeighborhoodMutation(
-        IReadOnlyList<MultimodalCandidate> population,
-        int targetIndex,
+        IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
+        int targetIndex, // Use the target candidate index supplied by the caller.
         IReadOnlyList<int> neighborhood,
-        IContinuousMultimodalOptimizationProblem problem,
+        IContinuousMultimodalOptimizationProblem problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        NeighborhoodMutationDeParameters parameters)
+        NeighborhoodMutationDeParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Prepare the local state needed to produce the result of NeighborhoodMutation.
-        return MultimodalToolkit.DifferentialTrial(
+        return MultimodalToolkit.DifferentialTrial( // Return the result of the operation configured by the following arguments.
             population, // Provide the population from which this generation reads or selects candidates.
             targetIndex, // Pass the target candidate index to DifferentialTrial.
             neighborhood,

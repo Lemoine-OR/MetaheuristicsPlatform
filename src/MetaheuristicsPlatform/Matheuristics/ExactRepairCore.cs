@@ -271,7 +271,7 @@ internal static class ExactRepairToolkit
     { // Prepare the state consumed by the first search update.
         MatheuristicPoint initial = domain.CreateInitial(random);
         ValidatePoint(domain, initial, requireIntegerFeasible: true);
-        return initial;
+        return initial; // Pass the resulting initial back to the caller.
     } // End initialization after setting up the initial search state.
 
     public static MatheuristicSolveResult SolveRelaxation(
@@ -302,7 +302,7 @@ internal static class ExactRepairToolkit
                     "Relaxation reduced costs must be empty or match the variable count.");
         }
 
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // End SolveRelaxation after resolving its result or failure path.
 
     public static MatheuristicSolveResult SolveExact(
@@ -328,7 +328,7 @@ internal static class ExactRepairToolkit
             ValidatePoint(domain, result.Point, requireIntegerFeasible: true);
         }
 
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // End SolveExact after resolving its result or failure path.
 
     public static MatheuristicPoint RoundRelaxation(
@@ -365,15 +365,15 @@ internal static class ExactRepairToolkit
     } // End RoundRelaxation after resolving its result or failure path.
 
     public static bool Better(
-        MatheuristicPoint candidate,
-        MatheuristicPoint incumbent,
+        MatheuristicPoint candidate, // Use the candidate solution supplied by the caller.
+        MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         sense == OptimizationSense.Minimize
             ? candidate.Objective < incumbent.Objective
             : candidate.Objective > incumbent.Objective;
 
     public static double ImprovementCutoff(
-        MatheuristicPoint incumbent,
+        MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double amount) =>
         sense == OptimizationSense.Minimize
@@ -411,7 +411,7 @@ internal static class ExactRepairToolkit
         for (int index = 0; index < first.Count; index++) // Pair coordinates by index while comparing the two inputs.
         { // Process the current item selected by the index index.
             if (kinds[index] != MatheuristicVariableKind.Binary)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             if ((first[index] >= 0.5) != (second[index] >= 0.5))
                 distance++; // Advance the computed distance after accounting for the current item.
@@ -433,13 +433,13 @@ internal static class ExactRepairToolkit
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     public static MatheuristicOptimizationResult Result(
-        MatheuristicPoint best,
+        MatheuristicPoint best, // Use the best solution retained so far supplied by the caller.
         IReadOnlyList<string> trace,
         int exactSolves,
         int relaxationSolves,
-        int iterations,
-        ulong seed) =>
-        new(
+        int iterations, // Use the iteration count supplied by the caller.
+        ulong seed) => // Use the seed controlling the stochastic sequence supplied by the caller.
+        new( // Assemble the target-typed result using the ordered inputs below.
             best, // Initialize the constructed value using the best solution retained so far.
             trace,
             exactSolves,

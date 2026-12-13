@@ -29,8 +29,8 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
-                         i < position.Length;
-                         i++)
+                         i < position.Length; // Keep this pass within the range ending at position.Length.
+                         i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
                             position[i] *
@@ -39,7 +39,7 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
 
                     return sum; // Return the running sum to the caller.
                 },
-                supportsParallelEvaluation: true);
+                supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
@@ -53,8 +53,8 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
                             18 * Dimension,
-                        MemorySize = 6,
-                        PBestFraction = 0.11
+                        MemorySize = 6, // Set the constructed object's memory size before using it.
+                        PBestFraction = 0.11 // Set the constructed object's pbest fraction before using it.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(20),
@@ -75,7 +75,7 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
                     _problem, // Supply the objective, search space, and optimization sense for this run.
                     new LShadeParameters
                     { // Supply the configuration values before the constructed object is used.
-                        MaximumFunctionEvaluations =
+                        MaximumFunctionEvaluations = // Set the constructed object's maximum function evaluations before using it.
                             10_000L * Dimension
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

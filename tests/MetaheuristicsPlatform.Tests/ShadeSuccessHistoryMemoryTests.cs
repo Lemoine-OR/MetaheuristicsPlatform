@@ -8,8 +8,8 @@ public sealed class ShadeSuccessHistoryMemoryTests // Group the scenarios that e
     public void MemoryInitializesEveryEntryToHalf()
     { // Set up the input and exercise the contract under test.
         var memory =
-            new ShadeSuccessHistoryMemory(
-                capacity: 100);
+            new ShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
+                capacity: 100); // Set the capacity input explicitly for ShadeSuccessHistoryMemory.
 
         Assert.All( // Apply the property being tested to every returned element.
             memory.DifferentialWeights.ToArray(),
@@ -34,12 +34,12 @@ public sealed class ShadeSuccessHistoryMemoryTests // Group the scenarios that e
     public void UpdateWritesCurrentSlotAndWrapsCircularly()
     { // Set up the input and exercise the contract under test.
         var memory =
-            new ShadeSuccessHistoryMemory(
-                capacity: 2);
+            new ShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
+                capacity: 2); // Set the capacity input explicitly for ShadeSuccessHistoryMemory.
 
         memory.Update(
-            weightedArithmeticMeanCr: 0.3,
-            weightedLehmerMeanF: 0.7);
+            weightedArithmeticMeanCr: 0.3, // Set the weighted arithmetic mean cr input explicitly for Update.
+            weightedLehmerMeanF: 0.7); // Set the weighted lehmer mean f input explicitly for Update.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.3, // Supply the expected value from the fixture's contract.
@@ -54,16 +54,16 @@ public sealed class ShadeSuccessHistoryMemoryTests // Group the scenarios that e
             memory.Position); // Read the observed result to compare against the expectation.
 
         memory.Update(
-            weightedArithmeticMeanCr: 0.4,
-            weightedLehmerMeanF: 0.8);
+            weightedArithmeticMeanCr: 0.4, // Set the weighted arithmetic mean cr input explicitly for Update.
+            weightedLehmerMeanF: 0.8); // Set the weighted lehmer mean f input explicitly for Update.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0, // Supply the expected value from the fixture's contract.
             memory.Position); // Read the observed result to compare against the expectation.
 
         memory.Update(
-            weightedArithmeticMeanCr: 0.6,
-            weightedLehmerMeanF: 0.9);
+            weightedArithmeticMeanCr: 0.6, // Set the weighted arithmetic mean cr input explicitly for Update.
+            weightedLehmerMeanF: 0.9); // Set the weighted lehmer mean f input explicitly for Update.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.6, // Supply the expected value from the fixture's contract.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class CSAScientificBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for CSAScientificBenchmarks together.
     private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
-        new(BoundedContinuousSearchSpace.Uniform(30, -5.0, 5.0), OptimizationSense.Minimize, Sphere);
+        new(BoundedContinuousSearchSpace.Uniform(30, -5.0, 5.0), OptimizationSense.Minimize, Sphere); // Construct the value used for the problem definition before invoking its consumers.
     private readonly ArraySolutionCloner<double> _cloner = new(); // Reuse the snapshot policy that copies mutable decision vectors.
     private readonly CrowSearchParameters _parameters = new() { PopulationSize = 20, MaximumIterations = 10 };
 

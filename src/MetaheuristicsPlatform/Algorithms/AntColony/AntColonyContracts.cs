@@ -25,18 +25,18 @@ public interface IAntColonyConstructionModel<
 { // Keep the implementation and owned state for IAntColonyConstructionModel within this type.
     /// <summary>Creates a fresh empty/partial solution for one ant.</summary>
     TSolution CreateInitialSolution( // Creates a fresh empty/partial solution for one ant.
-        IOptimizationProblem<TSolution> problem,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
     /// <summary>Returns whether the partial solution is complete.</summary>
     bool IsComplete( // Returns whether the partial solution is complete.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>Creates a fresh cursor over feasible next components.</summary>
     TEnumerator GetCandidateEnumerator( // Creates a fresh cursor over feasible next components.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>
     /// Maps one feasible decision to the pheromone-memory key reinforced when that
@@ -45,7 +45,7 @@ public interface IAntColonyConstructionModel<
     TPheromoneKey GetPheromoneKey(
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         in TComponent component,
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>
     /// Returns the strictly-positive domain heuristic information eta for this
@@ -54,13 +54,13 @@ public interface IAntColonyConstructionModel<
     double EvaluateHeuristic(
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         in TComponent component,
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>Applies the selected construction component to the owned partial solution.</summary>
     void ApplyComponent( // Applies the selected construction component to the owned partial solution.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         in TComponent component,
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 } // End the scope of the members that make up IAntColonyConstructionModel.
 
 /// <summary>Result of one ant construction.</summary>
@@ -80,8 +80,8 @@ public interface IAntSystemDepositPolicy<TSolution>
     /// <summary>Returns the deposit multiplier applied to every used pheromone key.</summary>
     double GetDeposit( // Returns the deposit multiplier applied to every used pheromone key.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        double objective,
-        int antIndex,
-        int antCount,
-        IOptimizationProblem<TSolution> problem);
+        double objective, // Use the objective value supplied by the caller.
+        int antIndex, // Use the caller's ant index to scope this operation.
+        int antCount, // Use the caller's ant count to scope this operation.
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 } // End the scope of the members that make up IAntSystemDepositPolicy.

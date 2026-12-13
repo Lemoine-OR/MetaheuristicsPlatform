@@ -116,6 +116,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 }
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Restart CMA-ES validation passed: IPOP + BIPOP executable under one exact global OptimizationContext and evaluation lifecycle." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

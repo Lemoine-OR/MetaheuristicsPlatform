@@ -13,7 +13,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     public void DescriptorUsesCanonicalStableIdAndReference()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new CmaEsOptimizer();
+            new CmaEsOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "cma-es-hansen-ostermeier-2001", // Supply the expected value from the fixture's contract.
@@ -50,13 +50,13 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
-                InitialStepSize = 0.0
+                InitialStepSize = 0.0 // Set the constructed object's initial step size before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
-                MinimumCovarianceEigenvalue = 0.0
+                MinimumCovarianceEigenvalue = 0.0 // Set the constructed object's minimum covariance eigenvalue before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -64,7 +64,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     public void CompleteGenerationsUseExactlyLambdaEvaluations()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new CmaEsOptimizer();
+            new CmaEsOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
@@ -72,9 +72,9 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 8, // Fix the initial population size for this scenario.
-                    ParentCount = 4,
+                    ParentCount = 4, // Set the constructed object's parent count before using it.
                     MaximumGenerations = 3, // Bound the number of generations used by this verification workload.
-                    InitialStepSize = 1.0
+                    InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -93,7 +93,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new CmaEsOptimizer();
+            new CmaEsOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
@@ -101,9 +101,9 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 10, // Fix the initial population size for this scenario.
-                    ParentCount = 5,
+                    ParentCount = 5, // Set the constructed object's parent count before using it.
                     MaximumGenerations = 100, // Bound the number of generations used by this verification workload.
-                    InitialStepSize = 1.0
+                    InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(5),
@@ -148,7 +148,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     public void InitialMeanMustBelongToBoundedSearchSpace()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new CmaEsOptimizer();
+            new CmaEsOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
@@ -156,10 +156,10 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
-                    ParentCount = 2,
+                    ParentCount = 2, // Set the constructed object's parent count before using it.
                     MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
-                    InitialMean = [100.0, 100.0],
-                    InitialStepSize = 1.0
+                    InitialMean = [100.0, 100.0], // Set the constructed object's initial mean before using it.
+                    InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -174,9 +174,9 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
-                ParentCount = 5,
+                ParentCount = 5, // Set the constructed object's parent count before using it.
                 MaximumGenerations = 7, // Bound the number of generations used by this verification workload.
-                InitialStepSize = 1.5
+                InitialStepSize = 1.5 // Set the constructed object's initial step size before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -186,7 +186,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.

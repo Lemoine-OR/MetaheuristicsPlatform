@@ -16,8 +16,8 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ImprovedFeasibilityPump,
-            Name = "Improved Feasibility Pump",
-            Acronym = "IFP",
+            Name = "Improved Feasibility Pump", // Set the constructed object's name before using it.
+            Acronym = "IFP", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     ImprovedFeasibilityPumpOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -68,14 +68,14 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         List<string> trace = new(parameters.MaximumIterations + 1);
 
         MatheuristicSolveResult relaxationResult =
-            ExactRepairToolkit.SolveRelaxation(
+            ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain,
                 new ExactRepairRequest(),
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                ref relaxationSolves);
+                ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
         MatheuristicPoint? relaxation =
-            relaxationResult.HasSolution
+            relaxationResult.HasSolution // Resolve relaxation using the condition that selects the appropriate value.
                 ? relaxationResult.Point
                 : null;
 
@@ -85,7 +85,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                iteration < parameters.MaximumIterations)
         { // Perform one pass while the loop condition still permits progress.
             MatheuristicPoint rounded =
-                ExactRepairToolkit.RoundRelaxation(
+                ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
                     domain,
                     relaxation);
 
@@ -99,11 +99,11 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
 
                 trace.Add("improved-feasibility-pump-feasible");
                 iteration++; // Advance the current iteration index after accounting for the current item.
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
             }
 
             ExactRepairRequest request =
-                WeightedPumpStep(
+                WeightedPumpStep( // Compute request from the inputs supplied in the following call.
                     rounded.Values,
                     parameters.ObjectiveWeight, // Use the configured objective weight for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
@@ -113,7 +113,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                     domain,
                     request,
                     cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                    ref relaxationSolves);
+                    ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
             trace.Add("improved-feasibility-pump-weighted-projection");
 
@@ -125,7 +125,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
             iteration++; // Advance the current iteration index after accounting for the current item.
         } // Return to the condition before attempting another pass.
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -135,14 +135,14 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest WeightedPumpStep(
-        IReadOnlyList<double> target,
+        IReadOnlyList<double> target, // Use the target candidate index supplied by the caller.
         double objectiveWeight,
-        int nodeLimit) =>
+        int nodeLimit) => // Use the caller's node limit to scope this operation.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Mode = MatheuristicSolveMode.WeightedDistanceAndObjective,
-            TargetValues = target,
-            OriginalObjectiveWeight = objectiveWeight,
-            NodeLimit = nodeLimit
-        };
+            Mode = MatheuristicSolveMode.WeightedDistanceAndObjective, // Set the constructed object's mode before using it.
+            TargetValues = target, // Set the constructed object's target values before using it.
+            OriginalObjectiveWeight = objectiveWeight, // Set the constructed object's original objective weight before using it.
+            NodeLimit = nodeLimit // Set the constructed object's node limit before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up ImprovedFeasibilityPumpOptimizer.

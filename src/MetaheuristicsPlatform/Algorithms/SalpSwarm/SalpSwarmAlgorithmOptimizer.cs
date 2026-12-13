@@ -17,15 +17,15 @@ public sealed class SalpSwarmAlgorithmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SalpSwarmAlgorithm,
-            Name = "Salp Swarm Algorithm",
-            Acronym = "SSA",
+            Name = "Salp Swarm Algorithm", // Set the constructed object's name before using it.
+            Acronym = "SSA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [SalpSwarmAlgorithmReferences.MirjaliliGandomiMirjaliliSaremiFarisMirjalili2017]
-        };
+            References = [SalpSwarmAlgorithmReferences.MirjaliliGandomiMirjaliliSaremiFarisMirjalili2017] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -82,7 +82,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
         var state = new SalpSwarmAlgorithmState(
             0,
             SalpSwarmAlgorithmPhase.Initialization,
-            n,
+            n, // Carry the computed n into SalpSwarmAlgorithmState.
             2.0,
             null);
 
@@ -104,7 +104,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
         double foodFitness = objectives[foodIndex];
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
-             iteration <= parameters.MaximumIterations;
+             iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
              iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -124,9 +124,9 @@ public sealed class SalpSwarmAlgorithmOptimizer :
             state = new SalpSwarmAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 SalpSwarmAlgorithmPhase.Search,
-                n,
+                n, // Carry the computed n into SalpSwarmAlgorithmState.
                 c1,
-                foodFitness);
+                foodFitness); // Carry the computed food fitness into SalpSwarmAlgorithmState.
 
             int leaderCount = n / 2; // Track the leader count separately from the candidate data.
 
@@ -147,17 +147,17 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                                 lowerBounds[d]
                             );
 
-                        salps[i][d] =
+                        salps[i][d] = // Store this step's value in the selected entry of salps[i].
                             c3 < 0.5
                                 ? food[d] + displacement
                                 : food[d] - displacement;
                     } // Finish the current indexed update before advancing d.
                 } // Finish processing the size-dependent case.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
-                        salps[i][d] =
+                        salps[i][d] = // Store this step's value in the selected entry of salps[i].
                             0.5 *
                             (
                                 salps[i][d] +
@@ -189,9 +189,9 @@ public sealed class SalpSwarmAlgorithmOptimizer :
             state = new SalpSwarmAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 SalpSwarmAlgorithmPhase.CompletedIteration,
-                n,
+                n, // Carry the computed n into SalpSwarmAlgorithmState.
                 c1,
-                foodFitness);
+                foodFitness); // Carry the computed food fitness into SalpSwarmAlgorithmState.
 
             context.CompleteIteration(state.FoodFitness, state);
 

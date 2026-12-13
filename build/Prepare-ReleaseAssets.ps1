@@ -175,14 +175,14 @@ $documentationZip =
     Join-Path $release "MetaheuristicsPlatform-$releaseVersion-documentation.zip"
 
 Compress-Archive `
-    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
     -DestinationPath $binaryZip `
-    -Force
+    -Force # Allow this operation to proceed when the expected destination already exists.
 
 Compress-Archive `
-    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
     -DestinationPath $documentationZip `
-    -Force
+    -Force # Allow this operation to proceed when the expected destination already exists.
 
 $files =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -195,8 +195,8 @@ foreach ($file in $files) { # Process the current file before advancing the inpu
 
     "$hash  $($file.Name)" |
         Set-Content `
-            -Path "$($file.FullName).sha256" `
-            -Encoding utf8
+            -Path "$($file.FullName).sha256" <# Use this path as the location for the file operation. #> `
+            -Encoding utf8 # Use the selected text encoding for this transfer.
 } # Complete the work for the current file before moving to the next item.
 
 if ([string]::IsNullOrWhiteSpace($CommitId)) { # Choose this path based on whether the required text is present.

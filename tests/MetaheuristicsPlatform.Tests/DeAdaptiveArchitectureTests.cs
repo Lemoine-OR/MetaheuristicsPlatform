@@ -10,17 +10,17 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     public void ParameterBuffers_AcceptTrialCopiesTrialToParent()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new DeParameterBuffers(4);
+            new DeParameterBuffers(4); // Construct the value used for the search workspace before invoking its consumers.
 
         var parent =
-            new DeControlParameters(0.5, 0.2);
+            new DeControlParameters(0.5, 0.2); // Construct the value used for parent before invoking its consumers.
 
         var trial =
-            new DeControlParameters(0.8, 0.9);
+            new DeControlParameters(0.8, 0.9); // Construct the value used for the proposed trial representation before invoking its consumers.
 
         buffers.SetParent(
             1,
-            in parent);
+            in parent); // Pass parent by read-only reference to SetParent.
 
         buffers.SetTrial(
             1,
@@ -37,19 +37,19 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     public void FixedPolicy_FillsParentAndTrialParameters()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new DeParameterBuffers(8);
+            new DeParameterBuffers(8); // Construct the value used for the search workspace before invoking its consumers.
 
         var policy =
-            new FixedDeParameterAdaptationPolicy(
+            new FixedDeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 0.7,
                 0.9);
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
-            activePopulationSize: 8);
+            activePopulationSize: 8); // Set the active population size input explicitly for Initialize.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < 8;
+             target < 8; // Keep this pass within the range ending at 8.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -66,34 +66,34 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     public void FixedPolicy_IsGenerationStable()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new DeParameterBuffers(4);
+            new DeParameterBuffers(4); // Construct the value used for the search workspace before invoking its consumers.
 
         var policy =
-            new FixedDeParameterAdaptationPolicy(
+            new FixedDeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 0.6,
                 0.4);
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
-            activePopulationSize: 4);
+            activePopulationSize: 4); // Set the active population size input explicitly for Initialize.
 
         var changed =
-            new DeControlParameters(1.5, 0.1);
+            new DeControlParameters(1.5, 0.1); // Construct the value used for changed before invoking its consumers.
 
         buffers.SetTrial(
             0,
-            in changed);
+            in changed); // Pass changed by read-only reference to SetTrial.
 
         var streams =
-            new DeTargetRandomStreams(
+            new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 4,
                 123UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new DeGenerationAdaptationContext(
-                Generation: 1,
-                ActivePopulationSize: 4,
+            new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                Generation: 1, // Set the generation input explicitly for DeGenerationAdaptationContext.
+                ActivePopulationSize: 4, // Set the active population size input explicitly for DeGenerationAdaptationContext.
                 FunctionEvaluations: 8, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
@@ -111,51 +111,51 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     public void LinearPopulationReduction_HitsEndpointsAndMidpoint()
     { // Set up the input and exercise the contract under test.
         var policy =
-            new LinearDePopulationSizeReductionPolicy();
+            new LinearDePopulationSizeReductionPolicy(); // Construct the value used for policy before invoking its consumers.
 
         var start =
-            new DePopulationSizeContext(
-                InitialPopulationSize: 100,
-                CurrentPopulationSize: 100,
-                MinimumPopulationSize: 4,
+            new DePopulationSizeContext( // Construct the value used for start before invoking its consumers.
+                InitialPopulationSize: 100, // Set the initial population size input explicitly for DePopulationSizeContext.
+                CurrentPopulationSize: 100, // Set the current population size input explicitly for DePopulationSizeContext.
+                MinimumPopulationSize: 4, // Set the minimum population size input explicitly for DePopulationSizeContext.
                 FunctionEvaluations: 0, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: 1000); // Supply the objective-call accounting for this operation or result.
 
         var middle =
             start with
             {
-                FunctionEvaluations = 500
-            };
+                FunctionEvaluations = 500 // Set the constructed object's function evaluations before using it.
+            }; // Complete the initialized value before exposing it to subsequent work.
 
         var end =
             start with
             {
-                FunctionEvaluations = 1000
-            };
+                FunctionEvaluations = 1000 // Set the constructed object's function evaluations before using it.
+            }; // Complete the initialized value before exposing it to subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             100, // Supply the expected value from the fixture's contract.
             policy.GetTargetPopulationSize( // Read the observed result to compare against the expectation.
-                in start));
+                in start)); // Pass start by read-only reference to GetTargetPopulationSize.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             52, // Supply the expected value from the fixture's contract.
             policy.GetTargetPopulationSize( // Read the observed result to compare against the expectation.
-                in middle));
+                in middle)); // Pass middle by read-only reference to GetTargetPopulationSize.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             4, // Supply the expected value from the fixture's contract.
             policy.GetTargetPopulationSize( // Read the observed result to compare against the expectation.
-                in end));
+                in end)); // Pass end by read-only reference to GetTargetPopulationSize.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ExternalArchive_CopiesVectorsAndDoesNotAliasCaller()
     { // Set up the input and exercise the contract under test.
         var archive =
-            new DeExternalArchive(
-                capacity: 3,
-                dimension: 2);
+            new DeExternalArchive( // Construct the value used for the donor or solution archive before invoking its consumers.
+                capacity: 3, // Set the capacity input explicitly for DeExternalArchive.
+                dimension: 2); // Set the dimension input explicitly for DeExternalArchive.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
@@ -163,16 +163,16 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 .Create(99UL);
 
         double[] source =
-            new[] { 1.0, 2.0 };
+            new[] { 1.0, 2.0 }; // Reserve the ordered storage for source before its entries are used.
 
         archive.Add(
             source,
             random); // Pass the caller's random stream to Add.
 
-        source[0] = 999.0;
+        source[0] = 999.0; // Store this step's value in the selected entry of source.
 
         double[] sampled =
-            new double[2];
+            new double[2]; // Reserve the ordered storage for sampled before its entries are used.
 
         archive.CopyRandomTo(
             random, // Pass the caller's random stream to CopyRandomTo.
@@ -187,9 +187,9 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     public void ExternalArchive_NeverExceedsCapacity()
     { // Set up the input and exercise the contract under test.
         var archive =
-            new DeExternalArchive(
-                capacity: 4,
-                dimension: 3);
+            new DeExternalArchive( // Construct the value used for the donor or solution archive before invoking its consumers.
+                capacity: 4, // Set the capacity input explicitly for DeExternalArchive.
+                dimension: 3); // Set the dimension input explicitly for DeExternalArchive.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
@@ -197,8 +197,8 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 .Create(1234UL);
 
         for (int i = 0;
-             i < 100;
-             i++)
+             i < 100; // Keep this pass within the range ending at 100.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             double[] vector =
                 new[] // Build the sequence from the typed elements supplied below.

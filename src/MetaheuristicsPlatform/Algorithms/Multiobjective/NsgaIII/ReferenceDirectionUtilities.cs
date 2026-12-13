@@ -21,29 +21,29 @@ internal static class ReferenceDirectionUtilities
         double[] ideal = new double[m];
         for (int objective = 0; objective < m; objective++)
         { // Process the current item selected by the objective index.
-            ideal[objective] = double.PositiveInfinity;
+            ideal[objective] = double.PositiveInfinity; // Store this step's value in the selected entry of ideal.
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
-                ideal[objective] = Math.Min(
-                    ideal[objective],
-                    MultiobjectiveToolkit.Normalize(candidates[i].Objectives[objective], senses[objective]));
+                ideal[objective] = Math.Min( // Store this step's value in the selected entry of ideal.
+                    ideal[objective], // Use this as the first value in the min comparison.
+                    MultiobjectiveToolkit.Normalize(candidates[i].Objectives[objective], senses[objective])); // Compare against this second value before choosing the min.
         } // Finish the current indexed update before advancing objective.
         double[][] translated = new double[n][];
         double[] maxima = new double[m];
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            translated[i] = new double[m];
+            translated[i] = new double[m]; // Store this step's value in the selected entry of translated.
             for (int objective = 0; objective < m; objective++)
             { // Process the current item selected by the objective index.
-                translated[i][objective] =
+                translated[i][objective] = // Store this step's value in the selected entry of translated[i].
                     MultiobjectiveToolkit.Normalize(candidates[i].Objectives[objective], senses[objective]) -
                     ideal[objective];
-                maxima[objective] = Math.Max(maxima[objective], translated[i][objective]);
+                maxima[objective] = Math.Max(maxima[objective], translated[i][objective]); // Store this step's value in the selected entry of maxima.
             } // Finish the current indexed update before advancing objective.
         } // Finish the current indexed update before advancing i.
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
             for (int objective = 0; objective < m; objective++)
                 translated[i][objective] /= Math.Max(maxima[objective], 1e-12);
-        return translated;
+        return translated; // Pass the resulting translated back to the caller.
     } // End NormalizeObjectives after resolving its result or failure path.
     public static (int Reference, double Distance) Associate(
         ReadOnlySpan<double> point,
@@ -78,7 +78,7 @@ internal static class ReferenceDirectionUtilities
     } // End Associate after resolving its result or failure path.
     private static void Generate(
         List<double[]> output,
-        int[] current,
+        int[] current, // Use the incumbent solution supplied by the caller.
         int index,
         int remaining,
         int divisions)
@@ -88,9 +88,9 @@ internal static class ReferenceDirectionUtilities
             current[index] = remaining; // Write the indexed entry from the incumbent solution into its indexed slot.
             double[] vector = new double[current.Length];
             for (int objective = 0; objective < current.Length; objective++) // Visit each element of current in index order.
-                vector[objective] = current[objective] / (double)divisions;
+                vector[objective] = current[objective] / (double)divisions; // Store this step's value in the selected entry of vector.
             output.Add(vector);
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
         for (int value = 0; value <= remaining; value++)
         { // Process the current item selected by the value index.

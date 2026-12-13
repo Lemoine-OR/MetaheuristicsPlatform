@@ -35,16 +35,16 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     public void TwoTierUpdateImprovesQualityTier()
     { // Set up the input and exercise the contract under test.
         var updater =
-            new TwoTierScatterSearchReferenceSetUpdateMethod<int>(
-                qualityTierSize: 2);
+            new TwoTierScatterSearchReferenceSetUpdateMethod<int>( // Construct the value used for updater before invoking its consumers.
+                qualityTierSize: 2); // Set the quality tier size input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
 
         var referenceSet =
-            BuildReferenceSet(
+            BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
                 updater,
                 0, 10, 100, 200);
 
         bool accepted =
-            updater.TryUpdate(
+            updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet,
                 Point(5),
                 new AbsoluteDistance(),
@@ -60,16 +60,16 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     public void TwoTierUpdateCanImproveDiversityTierWithoutImprovingQuality()
     { // Set up the input and exercise the contract under test.
         var updater =
-            new TwoTierScatterSearchReferenceSetUpdateMethod<int>(
-                qualityTierSize: 2);
+            new TwoTierScatterSearchReferenceSetUpdateMethod<int>( // Construct the value used for updater before invoking its consumers.
+                qualityTierSize: 2); // Set the quality tier size input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
 
         var referenceSet =
-            BuildReferenceSet(
+            BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
                 updater,
                 0, 10, 100, 200);
 
         bool accepted =
-            updater.TryUpdate(
+            updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet,
                 Point(500),
                 new AbsoluteDistance(),
@@ -86,12 +86,12 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     public void MinimumDiversityThresholdFiltersQualityTier()
     { // Set up the input and exercise the contract under test.
         var updater =
-            new TwoTierScatterSearchReferenceSetUpdateMethod<int>(
-                qualityTierSize: 2,
-                minimumQualityDistance: 5.0);
+            new TwoTierScatterSearchReferenceSetUpdateMethod<int>( // Construct the value used for updater before invoking its consumers.
+                qualityTierSize: 2, // Set the quality tier size input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
+                minimumQualityDistance: 5.0); // Set the minimum quality distance input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
 
         var referenceSet =
-            new List<ScatterSearchReferencePoint<int>>();
+            new List<ScatterSearchReferencePoint<int>>(); // Construct the value used for reference set before invoking its consumers.
 
         updater.Initialize(
             referenceSet,
@@ -102,8 +102,8 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                 Point(10),
                 Point(20)
             }, // Complete the ordered fixture data before the next operation.
-            referenceSetSize: 3,
-            qualityReferenceSetSize: 2,
+            referenceSetSize: 3, // Set the reference set size input explicitly for Initialize.
+            qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for Initialize.
             new AbsoluteDistance(),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             new ImmutableSolutionCloner<int>());
@@ -116,7 +116,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     public void GloverSubsetFamiliesGenerateRepresentativeTypesOneToFour()
     { // Set up the input and exercise the contract under test.
         var generator =
-            new GloverScatterSearchSubsetGenerationMethod<int>(
+            new GloverScatterSearchSubsetGenerationMethod<int>( // Construct the value used for generator before invoking its consumers.
                 OptimizationSense.Minimize);
 
         var referenceSet =
@@ -140,19 +140,19 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     public void MaxMinRebuildPreservesQualityTierAndRefreshesDiversityTier()
     { // Set up the input and exercise the contract under test.
         var rebuilder =
-            new MaxMinScatterSearchReferenceSetRebuildingMethod<int>();
+            new MaxMinScatterSearchReferenceSetRebuildingMethod<int>(); // Construct the value used for rebuilder before invoking its consumers.
 
         var referenceSet =
-            new List<ScatterSearchReferencePoint<int>>
+            new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Point(0),
                 Point(1),
                 Point(10),
                 Point(20)
-            };
+            }; // Complete the initialized value before exposing it to subsequent work.
 
         bool rebuilt =
-            rebuilder.TryRebuild(
+            rebuilder.TryRebuild( // Compute rebuilt from the inputs supplied in the following call.
                 referenceSet,
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
@@ -160,7 +160,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                     Point(100),
                     Point(200)
                 }, // Complete the ordered fixture data before the next operation.
-                qualityReferenceSetSize: 2,
+                qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for TryRebuild.
                 new AbsoluteDistance(),
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
@@ -177,12 +177,12 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     public void DynamicRefreshCombinesNewReferenceSolutionBeforeStaleScheduleContinues()
     { // Set up the input and exercise the contract under test.
         var combinationCalls =
-            new List<int[]>();
+            new List<int[]>(); // Construct the value used for combination calls before invoking its consumers.
 
         int combinationCall = 0;
 
         var combination =
-            new DelegateScatterSearchSolutionCombinationMethod<int>(
+            new DelegateScatterSearchSolutionCombinationMethod<int>( // Construct the value used for combination before invoking its consumers.
                 (subset, problem, random) =>
                 { // Keep the callback's work scoped to the current invocation.
                     combinationCalls.Add(
@@ -192,30 +192,30 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
                     combinationCall++;
 
-                    return combinationCall == 1
+                    return combinationCall == 1 // Choose the caller-visible result according to the condition below.
                         ? new[] { -1 }
                         : new[] { 1000 };
                 });
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ScatterSearchOptimizer<int>(
+            new ScatterSearchOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new QueueDiversification(0, 10, 20, 30),
-                improvement: null,
+                improvement: null, // Set the improvement input explicitly for ScatterSearchOptimizer<int>.
                 new ClassicalScatterSearchReferenceSetUpdateMethod<int>(),
                 new PairwiseNewScatterSearchSubsetGenerationMethod<int>(),
                 combination,
                 new AbsoluteDistance(),
-                referenceSetRebuilding: null);
+                referenceSetRebuilding: null); // Set the reference set rebuilding input explicitly for ScatterSearchOptimizer<int>.
 
         _ = optimizer.Optimize(
             new MinProblem(),
             new ScatterSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                DiversificationPopulationSize = 4,
-                ReferenceSetSize = 3,
-                QualityReferenceSetSize = 2,
+                DiversificationPopulationSize = 4, // Set the constructed object's diversification population size before using it.
+                ReferenceSetSize = 3, // Set the constructed object's reference set size before using it.
+                QualityReferenceSetSize = 2, // Set the constructed object's quality reference set size before using it.
                 MaximumIterations = 5, // Bound the number of search updates this fixture can run.
-                ReferenceSetRefreshMode =
+                ReferenceSetRefreshMode = // Set the constructed object's reference set refresh mode before using it.
                     ScatterSearchReferenceSetRefreshMode.DynamicImmediate
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -230,16 +230,16 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     public void DiversityReplacementExcludesTheMemberBeingReplaced()
     { // Set up the input and exercise the contract under test.
         var updater =
-            new TwoTierScatterSearchReferenceSetUpdateMethod<int>(
-                qualityTierSize: 2);
+            new TwoTierScatterSearchReferenceSetUpdateMethod<int>( // Construct the value used for updater before invoking its consumers.
+                qualityTierSize: 2); // Set the quality tier size input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
 
         var referenceSet =
-            BuildReferenceSet(
+            BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
                 updater,
                 0, 10, 100, 200);
 
         bool accepted =
-            updater.TryUpdate(
+            updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet,
                 Point(105),
                 new AbsoluteDistance(),
@@ -259,19 +259,19 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     public void RebuildPreservesBestQualityMembersRegardlessOfStorageOrder()
     { // Set up the input and exercise the contract under test.
         var rebuilder =
-            new MaxMinScatterSearchReferenceSetRebuildingMethod<int>();
+            new MaxMinScatterSearchReferenceSetRebuildingMethod<int>(); // Construct the value used for rebuilder before invoking its consumers.
 
         var referenceSet =
-            new List<ScatterSearchReferencePoint<int>>
+            new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Point(50),
                 Point(0),
                 Point(100),
                 Point(10)
-            };
+            }; // Complete the initialized value before exposing it to subsequent work.
 
         bool rebuilt =
-            rebuilder.TryRebuild(
+            rebuilder.TryRebuild( // Compute rebuilt from the inputs supplied in the following call.
                 referenceSet,
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
@@ -279,7 +279,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                     Point(300),
                     Point(400)
                 }, // Complete the ordered fixture data before the next operation.
-                qualityReferenceSetSize: 2,
+                qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for TryRebuild.
                 new AbsoluteDistance(),
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
@@ -293,29 +293,29 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
     private static List<ScatterSearchReferencePoint<int>> BuildReferenceSet(
         IScatterSearchReferenceSetUpdateMethod<int> updater,
-        params int[] values)
+        params int[] values) // Use the coordinate values supplied by the caller.
     { // Prepare the local state needed to produce the result of BuildReferenceSet.
         var referenceSet =
-            new List<ScatterSearchReferencePoint<int>>();
+            new List<ScatterSearchReferencePoint<int>>(); // Construct the value used for reference set before invoking its consumers.
 
         updater.Initialize(
             referenceSet,
             values.Select(Point).ToArray(),
-            referenceSetSize: values.Length,
-            qualityReferenceSetSize: 2,
+            referenceSetSize: values.Length, // Set the reference set size input explicitly for Initialize.
+            qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for Initialize.
             new AbsoluteDistance(),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             new ImmutableSolutionCloner<int>());
 
-        return referenceSet;
+        return referenceSet; // Pass the resulting reference set back to the caller.
     } // End BuildReferenceSet after resolving its result or failure path.
 
     private static ScatterSearchReferencePoint<int> Point(
         int value) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             value,
             value,
-            isNew: true);
+            isNew: true); // Set the is new input explicitly for the target-typed constructor.
 
     private sealed class AbsoluteDistance :
         IScatterSearchDistance<int>
@@ -333,7 +333,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
             OptimizationSense.Minimize;
 
         public double Evaluate(
-            int solution) =>
+            int solution) => // Use the solution representation supplied by the caller.
             solution;
     } // End the fixture scope for MinProblem.
 
@@ -343,7 +343,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         private readonly Queue<int> _values;
 
         public QueueDiversification(
-            params int[] values) =>
+            params int[] values) => // Use the coordinate values supplied by the caller.
             _values = // Update the coordinate values for the current search step.
                 new Queue<int>(values);
 

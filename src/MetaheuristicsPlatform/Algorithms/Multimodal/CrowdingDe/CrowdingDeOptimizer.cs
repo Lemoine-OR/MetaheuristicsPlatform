@@ -16,11 +16,11 @@ public sealed class CrowdingDeOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CrowdingDe,
-            Name = "Crowding Differential Evolution",
-            Acronym = "CrowdingDE",
+            Name = "Crowding Differential Evolution", // Set the constructed object's name before using it.
+            Acronym = "CrowdingDE", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-            Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -28,7 +28,7 @@ public sealed class CrowdingDeOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     CrowdingDeOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
 /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -62,7 +62,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
-             generation < parameters.MaximumGenerations;
+             generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -70,7 +70,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             for (int i = 0; i < population.Count; i++)
             { // Process the current item selected by the i index.
                 double[] trialPosition =
-                    MultimodalToolkit.DifferentialTrial(
+                    MultimodalToolkit.DifferentialTrial( // Compute trial position from the inputs supplied in the following call.
                         population, // Provide the population from which this generation reads or selects candidates.
                         i,
                         fullPool,
@@ -86,7 +86,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
                 int competitor =
-                    ClosestCompetitorIndex(
+                    ClosestCompetitorIndex( // Compute competitor from the inputs supplied in the following call.
                         population, // Pass the parent population to ClosestCompetitorIndex.
                         trial.Position);
 
@@ -110,10 +110,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     } // End the run after its result or stopping path has been resolved.
 
     private static int ClosestCompetitorIndex(
-        IReadOnlyList<MultimodalCandidate> population,
+        IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         ReadOnlySpan<double> position)
     { // Prepare the local state needed to produce the result of ClosestCompetitorIndex.
-        return MultimodalToolkit.ClosestIndex(
+        return MultimodalToolkit.ClosestIndex( // Return the result of the operation configured by the following arguments.
             population, // Pass the parent population to ClosestIndex.
             position);
     } // End ClosestCompetitorIndex after resolving its result or failure path.

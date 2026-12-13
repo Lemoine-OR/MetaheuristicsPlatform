@@ -50,11 +50,11 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
     public void AcsUsesExactlyOneObjectiveEvaluationPerConstructedAnt()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
-            CreateAcs().Optimize(
+            CreateAcs().Optimize( // Compute result from the inputs supplied in the following call.
                 new TargetProblem(),
                 new AntColonySystemParameters
                 { // Supply the configuration values before the constructed object is used.
-                    AntCount = 4,
+                    AntCount = 4, // Set the constructed object's ant count before using it.
                     MaximumIterations = 3 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -70,11 +70,11 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
     public void MmasBudgetStopsInsideColonyWithoutOvershoot()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
-            CreateMmas().Optimize(
+            CreateMmas().Optimize( // Compute result from the inputs supplied in the following call.
                 new TargetProblem(),
                 new MaxMinAntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
-                    AntCount = 10,
+                    AntCount = 10, // Set the constructed object's ant count before using it.
                     MaximumIterations = 10 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -94,7 +94,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
             new TargetProblem(),
             new AntColonySystemParameters
             { // Supply the configuration values before the constructed object is used.
-                AntCount = 6,
+                AntCount = 6, // Set the constructed object's ant count before using it.
                 MaximumIterations = 4 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -106,7 +106,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
             new TargetProblem(),
             new AntColonySystemParameters
             { // Supply the configuration values before the constructed object is used.
-                AntCount = 6,
+                AntCount = 6, // Set the constructed object's ant count before using it.
                 MaximumIterations = 4 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -128,12 +128,12 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.AntColonySystem,
             () => acs,
-            replace: true);
+            replace: true); // Set the replace input explicitly for Register.
 
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.MaxMinAntSystem,
             () => mmas,
-            replace: true);
+            replace: true); // Set the replace input explicitly for Register.
 
         Assert.Same(
             acs,
@@ -150,13 +150,13 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
 
     private static AntColonySystemOptimizer<
         int,int,int,ThreeCandidateEnumerator> CreateAcs() =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             new SumToTargetConstructionModel(),
             new ConstantAntSystemDepositPolicy<int>(1.0));
 
     private static MaxMinAntSystemOptimizer<
         int,int,int,ThreeCandidateEnumerator> CreateMmas() =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             new SumToTargetConstructionModel(),
             new ConstantAntSystemDepositPolicy<int>(0.1));
 
@@ -203,7 +203,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.

@@ -41,14 +41,14 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
         int[] ranked =
-            GeneticSelectionUtilities.RankBestFirst(
+            GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
                 population, // Pass the parent population to RankBestFirst.
                 sense); // Pass the objective direction to RankBestFirst.
 
         int eligible =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                1,
-                (int)Math.Ceiling(
+                1, // Use this as the first value in the max comparison.
+                (int)Math.Ceiling( // Compare against this second value before choosing the max.
                     population.Count * SelectedFraction));
 
         return ranked[random.NextInt32(eligible)];
@@ -97,7 +97,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
             return 0;
 
         int[] ranked =
-            GeneticSelectionUtilities.RankBestFirst(
+            GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
                 population, // Pass the parent population to RankBestFirst.
                 sense); // Pass the objective direction to RankBestFirst.
 
@@ -105,8 +105,8 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
             new double[population.Count]; // Allocate the array that will hold the configured weight data.
 
         for (int rank = 0;
-             rank < weights.Length;
-             rank++)
+             rank < weights.Length; // Keep this pass within the range ending at weights.Length.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
                 SelectivePressure -
@@ -115,7 +115,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         } // Finish the current indexed update before advancing rank.
 
         int rankedIndex = // Record the ranked index for later lookup or update.
-            GeneticSelectionUtilities.SampleWeights(
+            GeneticSelectionUtilities.SampleWeights( // Compute ranked index from the inputs supplied in the following call.
                 weights, // Use the configured weight data when determining the next selection.
                 random); // Continue sampling from the stream supplied by the caller.
 
@@ -157,7 +157,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
         int[] ranked =
-            GeneticSelectionUtilities.RankBestFirst(
+            GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
                 population, // Pass the parent population to RankBestFirst.
                 sense); // Pass the objective direction to RankBestFirst.
 
@@ -165,15 +165,15 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
             new double[population.Count]; // Allocate the array that will hold the configured weight data.
 
         for (int rank = 0;
-             rank < weights.Length;
-             rank++)
+             rank < weights.Length; // Keep this pass within the range ending at weights.Length.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
                 Math.Exp(-Decay * rank);
         } // Finish the current indexed update before advancing rank.
 
         int rankedIndex = // Record the ranked index for later lookup or update.
-            GeneticSelectionUtilities.SampleWeights(
+            GeneticSelectionUtilities.SampleWeights( // Compute ranked index from the inputs supplied in the following call.
                 weights, // Use the configured weight data when determining the next selection.
                 random); // Continue sampling from the stream supplied by the caller.
 
@@ -217,8 +217,8 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
             new double[population.Count]; // Allocate the array that will hold the configured weight data.
 
         for (int index = 0;
-             index < population.Count;
-             index++)
+             index < population.Count; // Keep this pass within the range ending at population.Count.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             double weight = // Compute the configured weight data once for the operations that follow.
                 _weightSelector( // Compute the configured weight data using the operation and inputs below.
@@ -234,7 +234,7 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
             weights[index] = weight; // Write the indexed entry from the configured weight data into its indexed slot.
         } // Finish the current indexed update before advancing index.
 
-        return GeneticSelectionUtilities.SampleWeights(
+        return GeneticSelectionUtilities.SampleWeights( // Return the result of the operation configured by the following arguments.
             weights, // Use the configured weight data when determining the next selection.
             random); // Continue sampling from the stream supplied by the caller.
     } // Return the selected item or outcome before the caller applies the next update.
@@ -243,7 +243,7 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
 internal static class GeneticSelectionUtilities
 { // Keep the implementation and owned state for GeneticSelectionUtilities within this type.
     public static void ValidatePopulation<TSolution>(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Use the parent population supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Check the preconditions handled by ValidatePopulation.
         ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
@@ -258,7 +258,7 @@ internal static class GeneticSelectionUtilities
     } // Return normally once the applicable validation checks have passed.
 
     public static int[] RankBestFirst<TSolution>(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Use the parent population supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of RankBestFirst.
         int[] indices = // Compute the selected indices once for the operations that follow.
@@ -288,14 +288,14 @@ internal static class GeneticSelectionUtilities
     } // End RankBestFirst after resolving its result or failure path.
 
     public static int SampleWeights(
-        IReadOnlyList<double> weights,
+        IReadOnlyList<double> weights, // Use the configured weight data supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Draw the values required by the sampling operation.
         double total = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int index = 0;
-             index < weights.Count;
-             index++)
+             index < weights.Count; // Keep this pass within the range ending at weights.Count.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             double weight = weights[index]; // Read the configured weight data from the relevant indexed position.
 
@@ -321,8 +321,8 @@ internal static class GeneticSelectionUtilities
         int lastPositive = -1;
 
         for (int index = 0;
-             index < weights.Count;
-             index++)
+             index < weights.Count; // Keep this pass within the range ending at weights.Count.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             double weight = weights[index]; // Read the configured weight data from the relevant indexed position.
 
@@ -332,11 +332,11 @@ internal static class GeneticSelectionUtilities
             cumulative += weight;
 
             if (threshold < cumulative)
-                return index;
+                return index; // Pass the resulting index back to the caller.
         } // Finish the current indexed update before advancing index.
 
         if (lastPositive >= 0)
-            return lastPositive;
+            return lastPositive; // Pass the resulting last positive back to the caller.
 
         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "Weighted selection failed despite a positive total weight.");

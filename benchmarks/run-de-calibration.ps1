@@ -16,7 +16,7 @@ $root =
         $PSScriptRoot
 
 $project =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $PSScriptRoot `
         "MetaheuristicsPlatform.Benchmarks\MetaheuristicsPlatform.Benchmarks.csproj"
 
@@ -24,15 +24,15 @@ $timestamp =
     Get-Date -Format "yyyyMMdd-HHmmss"
 
 $report =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $PSScriptRoot `
         "Reports\DeCalibration\$timestamp"
 
 New-Item `
     -ItemType Directory `
-    -Force `
-    -Path $report |
-    Out-Null
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> `
+    -Path $report | # Use this path as the location for the file operation.
+    Out-Null # Discard the success output so only the operation side effect remains.
 
 $filters =
     switch ($Suite) {
@@ -73,15 +73,15 @@ try { # Keep this operation under the cleanup that follows.
     }
 
     $artifacts =
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             $root `
             "BenchmarkDotNet.Artifacts\results"
 
     if (Test-Path $artifacts) { # Choose this path based on the path existence check.
-        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-            -Destination $report `
-            -Force `
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+            -Destination $report <# Place the output in this explicit destination. #> `
+            -Force <# Allow this operation to proceed when the expected destination already exists. #> `
             -ErrorAction SilentlyContinue
     } # Complete the actions selected by the path existence check.
 

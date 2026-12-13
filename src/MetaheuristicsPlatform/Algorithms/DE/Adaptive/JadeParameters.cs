@@ -49,11 +49,11 @@ public sealed class JadeParameters :
 
     /// <summary>Execution options for candidate generation.</summary>
     public DeExecutionOptions VariationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -92,9 +92,9 @@ public sealed class JadeParameters :
     } // Return normally once the applicable validation checks have passed.
 
     internal JadeParameterAdaptationPolicy CreateAdaptationPolicy() =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             InitialMeanDifferentialWeight,
             InitialMeanCrossoverProbability,
-            AdaptationRate,
+            AdaptationRate, // Use the current adaptation rate for the target-typed constructor.
             DistributionScale);
 } // End the scope of the members that make up JadeParameters.

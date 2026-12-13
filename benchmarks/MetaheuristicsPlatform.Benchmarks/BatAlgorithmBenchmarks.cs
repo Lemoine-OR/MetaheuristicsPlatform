@@ -22,7 +22,7 @@ public class BAScientificBenchmarks // Keep the benchmark operation with the reu
         new(); // Construct the value that holds the solution snapshot policy.
 
     private readonly BatAlgorithmParameters _parameters =
-        new() { PopulationSize = 20, MaximumIterations = 10 };
+        new() { PopulationSize = 20, MaximumIterations = 10 }; // Construct the value used for the method-specific settings before invoking its consumers.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize() =>

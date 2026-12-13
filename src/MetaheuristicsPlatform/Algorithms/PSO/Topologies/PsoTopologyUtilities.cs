@@ -16,14 +16,14 @@ internal static class PsoTopologyUtilities
     } // Return control to the caller after AddOptionalSelfLoops completes.
 
     internal static void ValidateSwarm(
-        PsoTopologyContext context,
-        IRandomSource? random = null)
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
+        IRandomSource? random = null) // Use the caller's random stream supplied by the caller.
     { // Check the preconditions handled by ValidateSwarm.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (random is null) // Handle missing the caller's random stream.
         { // Handle the path where no optional value is available.
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         } // Keep the missing-value handling separate from the common path.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PsoTopologyUtilities.

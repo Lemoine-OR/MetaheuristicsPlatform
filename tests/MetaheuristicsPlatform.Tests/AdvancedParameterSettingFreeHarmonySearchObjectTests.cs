@@ -13,7 +13,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     public void DescriptorUsesObjectStableIdAndJeongParkGeemSimDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer();
+            new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020", // Supply the expected value from the fixture's contract.
@@ -30,9 +30,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     public void PublishedObjectHmcrEquationIsMatched()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new AdvancedParameterSettingFreeHarmonySearchObjectParameters
+            new AdvancedParameterSettingFreeHarmonySearchObjectParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                TargetObjective = 0.0
+                TargetObjective = 0.0 // Set the constructed object's target objective before using it.
             }; // Keep the completed fixture settings together as one input.
 
         const double lossStart = 10.0;
@@ -83,17 +83,17 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     public void EquationNineUsesImprovementBranchAtThreshold()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new AdvancedParameterSettingFreeHarmonySearchObjectParameters
+            new AdvancedParameterSettingFreeHarmonySearchObjectParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                TargetObjective = 0.0
+                TargetObjective = 0.0 // Set the constructed object's target objective before using it.
             }; // Keep the completed fixture settings together as one input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.01, // Supply the expected value from the fixture's contract.
             parameters.GetAdaptiveBandwidthFraction( // Read the observed result to compare against the expectation.
-                previousBlockMean: 8.0,
-                currentBlockMean: 7.9,
-                lossStart: 10.0),
+                previousBlockMean: 8.0, // Set the previous block mean input explicitly for GetAdaptiveBandwidthFraction.
+                currentBlockMean: 7.9, // Set the current block mean input explicitly for GetAdaptiveBandwidthFraction.
+                lossStart: 10.0), // Set the loss start input explicitly for GetAdaptiveBandwidthFraction.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -101,9 +101,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     public void EquationNineUsesFallbackWhenImprovementIsTooSmall()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new AdvancedParameterSettingFreeHarmonySearchObjectParameters
+            new AdvancedParameterSettingFreeHarmonySearchObjectParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                TargetObjective = 0.0
+                TargetObjective = 0.0 // Set the constructed object's target objective before using it.
             }; // Keep the completed fixture settings together as one input.
 
         double expected =
@@ -115,9 +115,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
             parameters.GetAdaptiveBandwidthFraction( // Read the observed result to compare against the expectation.
-                previousBlockMean: 8.00001,
-                currentBlockMean: 8.0,
-                lossStart: 10.0),
+                previousBlockMean: 8.00001, // Set the previous block mean input explicitly for GetAdaptiveBandwidthFraction.
+                currentBlockMean: 8.0, // Set the current block mean input explicitly for GetAdaptiveBandwidthFraction.
+                lossStart: 10.0), // Set the loss start input explicitly for GetAdaptiveBandwidthFraction.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -125,17 +125,17 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     public void OneDimensionUsesDocumentedRightHandLimit()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new AdvancedParameterSettingFreeHarmonySearchObjectParameters
+            new AdvancedParameterSettingFreeHarmonySearchObjectParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                TargetObjective = 0.0
+                TargetObjective = 0.0 // Set the constructed object's target objective before using it.
             }; // Keep the completed fixture settings together as one input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.5, // Supply the expected value from the fixture's contract.
             parameters.GetObjectHarmonyMemoryConsiderationRate( // Read the observed result to compare against the expectation.
-                lossMean: 5.0,
-                lossStart: 10.0,
-                dimension: 1),
+                lossMean: 5.0, // Set the loss mean input explicitly for GetObjectHarmonyMemoryConsiderationRate.
+                lossStart: 10.0, // Set the loss start input explicitly for GetObjectHarmonyMemoryConsiderationRate.
+                dimension: 1), // Set the dimension input explicitly for GetObjectHarmonyMemoryConsiderationRate.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -150,9 +150,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                             OptimizationSense.Maximize),
                         new AdvancedParameterSettingFreeHarmonySearchObjectParameters
                         { // Supply the configuration values before the constructed object is used.
-                            TargetObjective = 0.0,
+                            TargetObjective = 0.0, // Set the constructed object's target objective before using it.
                             HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
-                            MaximumImprovisations = 5
+                            MaximumImprovisations = 5 // Set the constructed object's maximum improvisations before using it.
                         }, // Keep the completed fixture settings together as one input.
                         new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                         new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -168,12 +168,12 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
             new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     CreateConstantProblem(
-                        value: 0.0),
+                        value: 0.0), // Set the value input explicitly for CreateConstantProblem.
                     new AdvancedParameterSettingFreeHarmonySearchObjectParameters
                     { // Supply the configuration values before the constructed object is used.
-                        TargetObjective = 0.0,
+                        TargetObjective = 0.0, // Set the constructed object's target objective before using it.
                         HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-                        MaximumImprovisations = 20
+                        MaximumImprovisations = 20 // Set the constructed object's maximum improvisations before using it.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -245,14 +245,14 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
         new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateShiftedSphere(
-                    dimension: 5,
-                    offset: 100.0),
+                    dimension: 5, // Set the dimension input explicitly for CreateShiftedSphere.
+                    offset: 100.0), // Set the offset input explicitly for CreateShiftedSphere.
                 new AdvancedParameterSettingFreeHarmonySearchObjectParameters
                 { // Supply the configuration values before the constructed object is used.
-                    TargetObjective = 100.0,
+                    TargetObjective = 100.0, // Set the constructed object's target objective before using it.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 30,
-                    InitialPitchAdjustmentBandwidthFractionOfRange = 0.001
+                    MaximumImprovisations = 30, // Set the constructed object's maximum improvisations before using it.
+                    InitialPitchAdjustmentBandwidthFractionOfRange = 0.001 // Set the constructed object's initial pitch adjustment bandwidth fraction of range before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -263,7 +263,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     private static ContinuousOptimizationProblem CreateShiftedSphere(
         int dimension, // Size the constructed representation for this many coordinates.
         double offset) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -275,7 +275,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
 
     private static ContinuousOptimizationProblem CreateConstantProblem(
         double value) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 2, // Size this bounded fixture to the required number of coordinates.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -285,7 +285,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
 
     private static ContinuousOptimizationProblem CreateLinearProblem(
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1, // Size this bounded fixture to the required number of coordinates.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
@@ -299,8 +299,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0;
-             i < x.Length;
-             i++)
+             i < x.Length; // Keep this pass within the range ending at x.Length.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
                 x[i] *

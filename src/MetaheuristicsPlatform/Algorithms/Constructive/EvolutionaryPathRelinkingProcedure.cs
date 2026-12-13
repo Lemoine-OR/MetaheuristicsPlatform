@@ -49,9 +49,9 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
     public EvolutionaryPathRelinkingResult<TSolution> Evolve( // Evolves the supplied elite population through exhaustive unordered-pair relinking.
         EliteSolutionPool<TSolution> initialPopulation,
         PathRelinkingExecutionOptions pathRelinkingOptions,
-        OptimizationContext<TSolution> context,
-        ISolutionCloner<TSolution> solutionCloner,
-        int maximumGenerations,
+        OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
+        int maximumGenerations, // Use the generation limit supplied by the caller.
         int maximumPathSteps,
         bool improveOffspring,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -96,12 +96,12 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             return new EvolutionaryPathRelinkingResult<TSolution>( // Package this path's result using EvolutionaryPathRelinkingResult<TSolution>.
                 bestSolution, // Pass the best solution retained so far to EvolutionaryPathRelinkingResult<TSolution>.
                 bestFitness, // Pass the best objective recorded so far to EvolutionaryPathRelinkingResult<TSolution>.
-                GenerationsCompleted: 0,
-                PairRelinkings: 0,
-                PathSteps: 0,
+                GenerationsCompleted: 0, // Set the generations completed input explicitly for EvolutionaryPathRelinkingResult<TSolution>.
+                PairRelinkings: 0, // Set the pair relinkings input explicitly for EvolutionaryPathRelinkingResult<TSolution>.
+                PathSteps: 0, // Set the path steps input explicitly for EvolutionaryPathRelinkingResult<TSolution>.
                 CandidateEvaluations: 0, // Supply the objective-call accounting for this operation or result.
-                AcceptedLocalMoves: 0,
-                ElitePoolUpdates: 0,
+                AcceptedLocalMoves: 0, // Set the accepted local moves input explicitly for EvolutionaryPathRelinkingResult<TSolution>.
+                ElitePoolUpdates: 0, // Set the elite pool updates input explicitly for EvolutionaryPathRelinkingResult<TSolution>.
                 StoppingDecision.Continue(
                     "EvolutionaryPathRelinkingInsufficientPopulation"));
         } // Finish processing the size-dependent case.
@@ -117,7 +117,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
         long elitePoolUpdates = 0;
 
         for (int generation = 1; // Index this pass using the generation limit as its boundary.
-             generation <= maximumGenerations;
+             generation <= maximumGenerations; // Keep this pass within the range ending at maximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -135,15 +135,15 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
 
             if (populationCount < 2)
             { // Apply the case selected by the size of the inputs or current state.
-                return CreateResult(
+                return CreateResult( // Return the result of the operation configured by the following arguments.
                     bestSolution, // Use the best solution retained so far when building the requested state or component.
                     bestFitness, // Use the best objective recorded so far when building the requested state or component.
-                    generationsCompleted,
-                    pairRelinkings,
-                    pathSteps,
+                    generationsCompleted, // Carry the computed generations completed into CreateResult.
+                    pairRelinkings, // Carry the computed pair relinkings into CreateResult.
+                    pathSteps, // Carry the computed path steps into CreateResult.
                     candidateEvaluations, // Use the number of candidate objective calls when building the requested state or component.
-                    acceptedLocalMoves,
-                    elitePoolUpdates,
+                    acceptedLocalMoves, // Carry the computed accepted local moves into CreateResult.
+                    elitePoolUpdates, // Carry the computed elite pool updates into CreateResult.
                     "EvolutionaryPathRelinkingPopulationCollapsed");
             } // Finish processing the size-dependent case.
 
@@ -151,22 +151,22 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                 population.CreateEmptySibling();
 
             for (int firstIndex = 0;
-                 firstIndex < populationCount - 1;
+                 firstIndex < populationCount - 1; // Keep this pass within the range ending at populationCount - 1.
                  firstIndex++) // Advance the first index before processing the next candidate.
             { // Process the current item selected by the firstIndex index.
                 population.GetAt(
-                    firstIndex,
+                    firstIndex, // Use the current first index for GetAt.
                     out TSolution first,
                     out double firstFitness);
 
                 for (int secondIndex = firstIndex + 1;
-                     secondIndex < populationCount;
+                     secondIndex < populationCount; // Keep this pass within the range ending at populationCount.
                      secondIndex++) // Advance the second index before processing the next candidate.
                 { // Process the current item selected by the secondIndex index.
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                     population.GetAt(
-                        secondIndex,
+                        secondIndex, // Use the current second index for GetAt.
                         out TSolution second,
                         out double secondFitness);
 
@@ -179,9 +179,9 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     { // Keep the work that requires this condition separate from its alternative.
                         relinkingResult =
                             advancedPathRelinking.RelinkAdvanced(
-                                in first,
+                                in first, // Pass first by read-only reference to RelinkAdvanced.
                                 firstFitness,
-                                in second,
+                                in second, // Pass second by read-only reference to RelinkAdvanced.
                                 secondFitness,
                                 pathRelinkingOptions,
                                 context, // Pass the context carrying run state and services to RelinkAdvanced.
@@ -189,13 +189,13 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                                 maximumPathSteps,
                                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
                     } // Finish the selected case before the common continuation.
-                    else
+                    else // Select the alternative path when the preceding guard does not hold.
                     { // Handle the complementary case after the preceding condition failed.
                         relinkingResult =
                             _pathRelinking.Relink(
-                                in first,
+                                in first, // Pass first by read-only reference to Relink.
                                 firstFitness,
-                                in second,
+                                in second, // Pass second by read-only reference to Relink.
                                 context, // Pass the context carrying run state and services to Relink.
                                 solutionCloner, // Pass the solution snapshot policy to Relink.
                                 maximumPathSteps,
@@ -229,8 +229,8 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     if (improveOffspring)
                     {
                         LocalSearchProcedureResult localResult =
-                            _localSearch.Improve(
-                                ref offspring,
+                            _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
+                                ref offspring, // Allow Improve to update offspring in the caller's storage.
                                 offspringFitness,
                                 context, // Pass the context carrying run state and services to Improve.
                                 solutionCloner, // Pass the solution snapshot policy to Improve.
@@ -267,7 +267,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     } // Keep the improvement update within the successful comparison branch.
 
                     if (nextPopulation.TryAddEvolutionary(
-                            in offspring,
+                            in offspring, // Pass offspring by read-only reference to TryAddEvolutionary.
                             offspringFitness,
                             out _))
                     {
@@ -297,15 +297,15 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     out _,
                     out double nextGenerationBest))
             {
-                return CreateResult(
+                return CreateResult( // Return the result of the operation configured by the following arguments.
                     bestSolution, // Use the best solution retained so far when building the requested state or component.
                     bestFitness, // Use the best objective recorded so far when building the requested state or component.
-                    generationsCompleted,
-                    pairRelinkings,
-                    pathSteps,
+                    generationsCompleted, // Carry the computed generations completed into CreateResult.
+                    pairRelinkings, // Carry the computed pair relinkings into CreateResult.
+                    pathSteps, // Carry the computed path steps into CreateResult.
                     candidateEvaluations, // Use the number of candidate objective calls when building the requested state or component.
-                    acceptedLocalMoves,
-                    elitePoolUpdates,
+                    acceptedLocalMoves, // Carry the computed accepted local moves into CreateResult.
+                    elitePoolUpdates, // Carry the computed elite pool updates into CreateResult.
                     "EvolutionaryPathRelinkingNoAdmissibleOffspring");
             }
 
@@ -315,15 +315,15 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     nextGenerationBest,
                     previousGenerationBest))
             { // Enter the replacement path only for a better objective under the configured sense.
-                return CreateResult(
+                return CreateResult( // Return the result of the operation configured by the following arguments.
                     bestSolution, // Use the best solution retained so far when building the requested state or component.
                     bestFitness, // Use the best objective recorded so far when building the requested state or component.
-                    generationsCompleted,
-                    pairRelinkings,
-                    pathSteps,
+                    generationsCompleted, // Carry the computed generations completed into CreateResult.
+                    pairRelinkings, // Carry the computed pair relinkings into CreateResult.
+                    pathSteps, // Carry the computed path steps into CreateResult.
                     candidateEvaluations, // Use the number of candidate objective calls when building the requested state or component.
-                    acceptedLocalMoves,
-                    elitePoolUpdates,
+                    acceptedLocalMoves, // Carry the computed accepted local moves into CreateResult.
+                    elitePoolUpdates, // Carry the computed elite pool updates into CreateResult.
                     "EvolutionaryPathRelinkingConverged");
             } // Keep the improvement update within the successful comparison branch.
 
@@ -331,29 +331,29 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                 nextPopulation;
         } // Finish the current indexed update before advancing generation.
 
-        return CreateResult(
+        return CreateResult( // Return the result of the operation configured by the following arguments.
             bestSolution, // Use the best solution retained so far when building the requested state or component.
             bestFitness, // Use the best objective recorded so far when building the requested state or component.
-            generationsCompleted,
-            pairRelinkings,
-            pathSteps,
+            generationsCompleted, // Carry the computed generations completed into CreateResult.
+            pairRelinkings, // Carry the computed pair relinkings into CreateResult.
+            pathSteps, // Carry the computed path steps into CreateResult.
             candidateEvaluations, // Use the number of candidate objective calls when building the requested state or component.
-            acceptedLocalMoves,
-            elitePoolUpdates,
+            acceptedLocalMoves, // Carry the computed accepted local moves into CreateResult.
+            elitePoolUpdates, // Carry the computed elite pool updates into CreateResult.
             "MaximumEvolutionaryPathRelinkingGenerations");
     } // End Evolve after resolving its result or failure path.
 
     private static EvolutionaryPathRelinkingResult<TSolution> CreateResult(
-        TSolution bestSolution,
-        double bestFitness,
+        TSolution bestSolution, // Use the best solution retained so far supplied by the caller.
+        double bestFitness, // Use the best objective recorded so far supplied by the caller.
         int generationsCompleted,
         long pairRelinkings,
         long pathSteps,
-        long candidateEvaluations,
+        long candidateEvaluations, // Use the number of candidate objective calls supplied by the caller.
         long acceptedLocalMoves,
         long elitePoolUpdates,
         string criterion) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             bestSolution, // Initialize the constructed value using the best solution retained so far.
             bestFitness, // Initialize the constructed value using the best objective recorded so far.
             generationsCompleted,

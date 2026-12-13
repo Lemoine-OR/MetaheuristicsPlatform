@@ -13,7 +13,7 @@ public sealed class FPAScientificTests // Group the scenarios that exercise this
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new FlowerPollinationOptimizer();
+            new FlowerPollinationOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             MetaheuristicAlgorithmIds.FlowerPollinationAlgorithm, // Supply the expected value from the fixture's contract.
@@ -127,7 +127,7 @@ public sealed class FPAScientificTests // Group the scenarios that exercise this
 
     private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -137,7 +137,7 @@ public sealed class FPAScientificTests // Group the scenarios that exercise this
 
     private static ContinuousOptimizationProblem CreateSphere(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.

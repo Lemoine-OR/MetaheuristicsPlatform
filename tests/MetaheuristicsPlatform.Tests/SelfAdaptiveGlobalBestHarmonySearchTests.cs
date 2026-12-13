@@ -15,7 +15,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     public void DescriptorUsesPanSuganthanTasgetirenLiangStableIdAndPrimaryDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new SelfAdaptiveGlobalBestHarmonySearchOptimizer();
+            new SelfAdaptiveGlobalBestHarmonySearchOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010", // Supply the expected value from the fixture's contract.
@@ -36,7 +36,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     public void DefaultsMatchPublishedSghsLearningSettings()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new SelfAdaptiveGlobalBestHarmonySearchParameters();
+            new SelfAdaptiveGlobalBestHarmonySearchParameters(); // Construct the value used for the method-specific settings before invoking its consumers.
 
         Assert.Equal(5, parameters.HarmonyMemorySize);
         Assert.Equal(0.98, parameters.InitialMeanHarmonyMemoryConsiderationRate, 12);
@@ -60,11 +60,11 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     public void BandwidthScheduleMatchesPublishedPiecewiseRule()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new SelfAdaptiveGlobalBestHarmonySearchParameters
+            new SelfAdaptiveGlobalBestHarmonySearchParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                MaximumImprovisations = 100,
-                MinimumPitchAdjustmentBandwidth = 0.0005,
-                MaximumPitchAdjustmentBandwidthFractionOfRange = 0.1
+                MaximumImprovisations = 100, // Set the constructed object's maximum improvisations before using it.
+                MinimumPitchAdjustmentBandwidth = 0.0005, // Set the constructed object's minimum pitch adjustment bandwidth before using it.
+                MaximumPitchAdjustmentBandwidthFractionOfRange = 0.1 // Set the constructed object's maximum pitch adjustment bandwidth fraction of range before using it.
             }; // Keep the completed fixture settings together as one input.
 
         double maximum =
@@ -94,7 +94,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     public void SampledRatesRemainInsidePublishedRanges()
     { // Set up the input and exercise the contract under test.
         var callback =
-            new StateCaptureCallback();
+            new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ =
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -102,8 +102,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 20,
-                    LearningPeriod = 5
+                    MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
+                    LearningPeriod = 5 // Set the constructed object's learning period before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -116,7 +116,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
 
         Assert.All( // Apply the property being tested to every returned element.
             callback.CompletedStates,
-            state =>
+            state => // Use the current algorithm state supplied by the caller.
             { // Keep the callback's work scoped to the current invocation.
                 Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                     state.HarmonyMemoryConsiderationRate,
@@ -134,7 +134,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     public void EmptySuccessfulLearningPeriodPreservesMeans()
     { // Set up the input and exercise the contract under test.
         var callback =
-            new StateCaptureCallback();
+            new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ =
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -142,8 +142,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 2,
-                    LearningPeriod = 2
+                    MaximumImprovisations = 2, // Set the constructed object's maximum improvisations before using it.
+                    LearningPeriod = 2 // Set the constructed object's learning period before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -190,8 +190,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 1,
-                    LearningPeriod = 10
+                    MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
+                    LearningPeriod = 10 // Set the constructed object's learning period before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -221,7 +221,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 10
+                    MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(3),
@@ -302,8 +302,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             new SelfAdaptiveGlobalBestHarmonySearchParameters
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-                MaximumImprovisations = 20,
-                LearningPeriod = 5
+                MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
+                LearningPeriod = 5 // Set the constructed object's learning period before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -313,7 +313,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
 
     private static ContinuousOptimizationProblem CreateSphere(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -323,7 +323,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
 
     private static ContinuousOptimizationProblem CreateConstantProblem(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.

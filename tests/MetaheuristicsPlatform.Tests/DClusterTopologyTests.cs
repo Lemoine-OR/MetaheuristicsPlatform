@@ -18,8 +18,8 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         var topology = new DClusterTopology(
-            clusterSize: 4,
-            includeSelf: false);
+            clusterSize: 4, // Set the cluster size input explicitly for DClusterTopology.
+            includeSelf: false); // Set the include self input explicitly for DClusterTopology.
 
         var context = new PsoTopologyContext(
             20,
@@ -57,8 +57,8 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         var topology = new DClusterTopology(
-            clusterSize: 4,
-            includeSelf: false);
+            clusterSize: 4, // Set the cluster size input explicitly for DClusterTopology.
+            includeSelf: false); // Set the include self input explicitly for DClusterTopology.
 
         var context = new PsoTopologyContext(
             20,

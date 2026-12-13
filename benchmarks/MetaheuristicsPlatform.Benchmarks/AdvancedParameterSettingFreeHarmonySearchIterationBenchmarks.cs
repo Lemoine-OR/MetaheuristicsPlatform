@@ -26,8 +26,8 @@ public class AdvancedParameterSettingFreeHarmonySearchIterationBenchmarks // Kee
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             HarmonyMemorySize = 50, // Fix the number of retained harmonies in the fixture.
-            MaximumImprovisations = 500,
-            PitchAdjustmentBandwidthFractionOfRange = 0.001
+            MaximumImprovisations = 500, // Set the constructed object's maximum improvisations before using it.
+            PitchAdjustmentBandwidthFractionOfRange = 0.001 // Set the constructed object's pitch adjustment bandwidth fraction of range before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
@@ -45,8 +45,8 @@ public class AdvancedParameterSettingFreeHarmonySearchIterationBenchmarks // Kee
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0;
-             i < x.Length;
-             i++)
+             i < x.Length; // Keep this pass within the range ending at x.Length.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
                 x[i] *

@@ -15,7 +15,7 @@ public enum FireflyPhase // Lifecycle phase of the Firefly Algorithm.
 public readonly record struct FireflyState(
     int Iteration,
     FireflyPhase Phase,
-    int PopulationSize,
+    int PopulationSize, // Use the caller's population size to scope this operation.
     int TotalMoves,
     int IterationMoves,
     double BaseAttractiveness,

@@ -17,15 +17,15 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization,
-            Name = "Teaching-Learning-Based Optimization",
-            Acronym = "TLBO",
+            Name = "Teaching-Learning-Based Optimization", // Set the constructed object's name before using it.
+            Acronym = "TLBO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Other,
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [TeachingLearningBasedOptimizationReferences.RaoSavsaniVakharia2011]
-        };
+            References = [TeachingLearningBasedOptimizationReferences.RaoSavsaniVakharia2011] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -99,7 +99,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             state = new TeachingLearningBasedOptimizationState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 TeachingLearningBasedOptimizationPhase.Teacher,
-                n,
+                n, // Carry the computed n into TeachingLearningBasedOptimizationState.
                 objectives[teacherIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -160,7 +160,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             state = new TeachingLearningBasedOptimizationState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 TeachingLearningBasedOptimizationPhase.CompletedIteration,
-                n,
+                n, // Carry the computed n into TeachingLearningBasedOptimizationState.
                 best); // Capture the best solution retained so far in the state snapshot.
 
             context.CompleteIteration(best, state);
@@ -180,7 +180,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] result = new double[count][];
         for (int i = 0; i < count; i++) result[i] = new double[dimension];
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static void ComputeMean(double[][] population, Span<double> mean)

@@ -13,15 +13,15 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Rvea,
-        Name = "Reference Vector Guided Evolutionary Algorithm",
-        Acronym = "RVEA",
+        Name = "Reference Vector Guided Evolutionary Algorithm", // Set the constructed object's name before using it.
+        Acronym = "RVEA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families = MetaheuristicFamily.Evolutionary | MetaheuristicFamily.DecompositionBased,
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Families = MetaheuristicFamily.Evolutionary | MetaheuristicFamily.DecompositionBased, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { RveaReferences.ChengJinOlhoferSendhoff2016 }
-    };
+        References = new[] { RveaReferences.ChengJinOlhoferSendhoff2016 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>
@@ -60,7 +60,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             population.AddRange(children);
             population = Select( // Update the parent population for the current search step.
                 population, parameters.PopulationSize, problem.ObjectiveSenses, // Use the parent population when determining the next selection.
-                references, parameters.Alpha,
+                references, parameters.Alpha, // Carry the computed references into Select.
                 (generation + 1.0) / parameters.MaximumGenerations);
             if ((generation + 1) % parameters.AdaptationFrequency == 0)
                 references = Adapt(baseReferences, population, problem.ObjectiveSenses);
@@ -110,7 +110,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
                     selected.Add(candidate);
             } // Finish the current candidate before advancing the sequence.
         } // Finish processing the size-dependent case.
-        return selected;
+        return selected; // Pass the resulting selected back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
     private static double ReferenceGamma(double[][] references, int index)
     { // Prepare the local state needed to produce the result of ReferenceGamma.
@@ -129,11 +129,11 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             double angle = Math.Acos(Math.Clamp(cosine, -1.0, 1.0));
             if (angle < best) best = angle;
         } // Finish the current indexed update before advancing j.
-        return double.IsFinite(best) ? best : Math.PI / 2.0;
+        return double.IsFinite(best) ? best : Math.PI / 2.0; // Choose the caller-visible result according to the condition below.
     } // End ReferenceGamma after resolving its result or failure path.
     private static double[][] Adapt(
         double[][] baseReferences,
-        IReadOnlyList<MoCandidate> population,
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Adapt.
         int objectives = senses.Count;
@@ -149,16 +149,16 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
                 min = Math.Min(min, value);
                 max = Math.Max(max, value);
             } // Finish the current indexed update before advancing i.
-            ranges[objective] = Math.Max(max - min, 1e-12);
+            ranges[objective] = Math.Max(max - min, 1e-12); // Store this step's value in the selected entry of ranges.
         } // Finish the current indexed update before advancing objective.
         double[][] adapted = new double[baseReferences.Length][];
         for (int i = 0; i < baseReferences.Length; i++) // Visit each element of baseReferences in index order.
         { // Process the current item selected by the i index.
-            adapted[i] = new double[objectives];
+            adapted[i] = new double[objectives]; // Store this step's value in the selected entry of adapted.
             double norm = 0.0;
             for (int objective = 0; objective < objectives; objective++) // Index this pass using the objective coordinates as its boundary.
             { // Process the current item selected by the objective index.
-                adapted[i][objective] = baseReferences[i][objective] * ranges[objective];
+                adapted[i][objective] = baseReferences[i][objective] * ranges[objective]; // Store this step's value in the selected entry of adapted[i].
                 norm += adapted[i][objective] * adapted[i][objective];
             } // Finish the current indexed update before advancing objective.
             norm = Math.Sqrt(norm);
@@ -166,6 +166,6 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
                 for (int objective = 0; objective < objectives; objective++) // Index this pass using the objective coordinates as its boundary.
                     adapted[i][objective] /= norm;
         } // Finish the current indexed update before advancing i.
-        return adapted;
+        return adapted; // Pass the resulting adapted back to the caller.
     } // End Adapt after resolving its result or failure path.
 } // End the scope of the members that make up RveaOptimizer.

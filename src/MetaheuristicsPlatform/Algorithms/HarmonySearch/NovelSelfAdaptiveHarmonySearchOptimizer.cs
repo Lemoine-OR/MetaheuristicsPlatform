@@ -18,15 +18,15 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.NovelSelfAdaptiveHarmonySearch,
-            Name = "Novel Self-Adaptive Harmony Search",
-            Acronym = "NSHS",
+            Name = "Novel Self-Adaptive Harmony Search", // Set the constructed object's name before using it.
+            Acronym = "NSHS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Other,
-            Mechanisms = MetaheuristicMechanism.MemoryBased | MetaheuristicMechanism.Adaptive,
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            Mechanisms = MetaheuristicMechanism.MemoryBased | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [ HarmonySearchReferences.Luo2013NovelSelfAdaptive ]
-        };
+            References = [ HarmonySearchReferences.Luo2013NovelSelfAdaptive ] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -80,7 +80,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
         double[] objectiveValues = new double[harmonyMemorySize]; // Allocate storage for the objective coordinates before filling its entries.
         for (int i = 0; i < harmonyMemorySize; i++)
         { // Process the current item selected by the i index.
-            harmonyMemory[i] = new double[dimension];
+            harmonyMemory[i] = new double[dimension]; // Store this step's value in the selected entry of harmonyMemory.
         } // Finish the current indexed update before advancing i.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -96,15 +96,15 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
         HarmonySearchState state =
             new( // Construct the value that holds the current algorithm state.
                 Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
-                Phase: HarmonySearchPhase.Initialization,
-                HarmonyMemorySize: harmonyMemorySize,
-                TotalImprovisations: 0,
-                ReplacedWorstHarmony: false,
+                Phase: HarmonySearchPhase.Initialization, // Set the phase input explicitly for the target-typed constructor.
+                HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for the target-typed constructor.
+                TotalImprovisations: 0, // Set the total improvisations input explicitly for the target-typed constructor.
+                ReplacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for the target-typed constructor.
                 HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
                 PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate, // Use the configured reported pitch adjustment rate for this operation.
                 PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth, // Use the configured reported pitch adjustment bandwidth for this operation.
-                MemoryBestFitness: null,
-                MemoryWorstFitness: null);
+                MemoryBestFitness: null, // Set the memory best fitness input explicitly for the target-typed constructor.
+                MemoryWorstFitness: null); // Set the memory worst fitness input explicitly for the target-typed constructor.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -124,8 +124,8 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         for (int improvisation = 1;
-             improvisation <= parameters.MaximumImprovisations;
-             improvisation++)
+             improvisation <= parameters.MaximumImprovisations; // Keep this pass within the range ending at parameters.MaximumImprovisations.
+             improvisation++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the improvisation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -135,10 +135,10 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
-                    Phase: HarmonySearchPhase.Improvisation,
-                    HarmonyMemorySize: harmonyMemory.Length,
-                    TotalImprovisations: improvisation - 1,
-                    ReplacedWorstHarmony: false,
+                    Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for HarmonySearchState.
+                    HarmonyMemorySize: harmonyMemory.Length, // Set the harmony memory size input explicitly for HarmonySearchState.
+                    TotalImprovisations: improvisation - 1, // Set the total improvisations input explicitly for HarmonySearchState.
+                    ReplacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for HarmonySearchState.
                     HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
                     PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate, // Use the configured reported pitch adjustment rate for this operation.
                     PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth, // Use the configured reported pitch adjustment bandwidth for this operation.
@@ -157,7 +157,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
             double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
             RequireFiniteObjective(candidateObjective);
 
-            worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
+            worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
             double replacedObjective = objectiveValues[worstIndex];
             bool replacedWorst =
                 problem.Sense.IsBetter(candidateObjective, replacedObjective);
@@ -168,16 +168,16 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
                 objectiveValues[worstIndex] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
             }
 
-            bestIndex = FindBestIndex(objectiveValues, problem.Sense);
-            worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
+            bestIndex = FindBestIndex(objectiveValues, problem.Sense); // Refresh the best index before downstream comparisons or updates.
+            worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
-                    Phase: HarmonySearchPhase.CompletedImprovisation,
-                    HarmonyMemorySize: harmonyMemory.Length,
-                    TotalImprovisations: improvisation,
-                    ReplacedWorstHarmony: replacedWorst,
+                    Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for HarmonySearchState.
+                    HarmonyMemorySize: harmonyMemory.Length, // Set the harmony memory size input explicitly for HarmonySearchState.
+                    TotalImprovisations: improvisation, // Set the total improvisations input explicitly for HarmonySearchState.
+                    ReplacedWorstHarmony: replacedWorst, // Set the replaced worst harmony input explicitly for HarmonySearchState.
                     HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
                     PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate, // Use the configured reported pitch adjustment rate for this operation.
                     PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth, // Use the configured reported pitch adjustment bandwidth for this operation.
@@ -203,9 +203,9 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
 
     private static void ImproviseHarmony(
         double[][] harmonyMemory,
-        double[] objectiveValues,
+        double[] objectiveValues, // Use the objective coordinates supplied by the caller.
         Span<double> destination,
-        NovelSelfAdaptiveHarmonySearchParameters parameters,
+        NovelSelfAdaptiveHarmonySearchParameters parameters, // Use the method-specific settings supplied by the caller.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int improvisation)
@@ -244,21 +244,21 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
         { // Process the current item selected by the coordinate index.
             if (random.NextDouble() < hmcr)
             { // Keep the work that requires this condition separate from its alternative.
-                destination[coordinate] =
+                destination[coordinate] = // Store this step's value in the selected entry of destination.
                     harmonyMemory[random.NextInt32(harmonyMemory.Length)][coordinate];
             } // Finish the selected case before the common continuation.
             else if (fstd > parameters.FitnessStandardDeviationThreshold)
             { // Keep the work that requires this condition separate from its alternative.
-                destination[coordinate] =
+                destination[coordinate] = // Store this step's value in the selected entry of destination.
                     lower[coordinate] + // Include the indexed entry from the lower bound as an additive contribution.
                     random.NextDouble() *
                     (upper[coordinate] - lower[coordinate]);
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 double best = harmonyMemory[bestIndex][coordinate]; // Read the best solution retained so far from the relevant indexed position.
                 double worst = harmonyMemory[worstIndex][coordinate];
-                destination[coordinate] =
+                destination[coordinate] = // Store this step's value in the selected entry of destination.
                     best + random.NextDouble() * (worst - best); // Include the best solution retained so far as an additive contribution.
             } // Finish the alternative path before continuing.
 
@@ -275,14 +275,14 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
                     schedule *
                     ((2.0 * random.NextDouble()) - 1.0);
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 perturbation =
                     parameters.FitnessStandardDeviationThreshold *
                     ((2.0 * random.NextDouble()) - 1.0);
             } // Finish the alternative path before continuing.
 
-            destination[coordinate] += perturbation;
+            destination[coordinate] += perturbation; // Accumulate the contribution in the selected entry of destination.
         } // Finish the current indexed update before advancing coordinate.
 
         searchSpace.Clamp(destination);
@@ -290,7 +290,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
 
 
     private static int FindBestIndex(
-        ReadOnlySpan<double> values,
+        ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int index = 0;
@@ -301,11 +301,11 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
                 index = i;
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
-        return index;
+        return index; // Pass the resulting index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
     private static int FindWorstIndex(
-        ReadOnlySpan<double> values,
+        ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int index = 0;
@@ -316,7 +316,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
                 index = i;
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
-        return index;
+        return index; // Pass the resulting index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
     private static void RequireFiniteObjective(double value)

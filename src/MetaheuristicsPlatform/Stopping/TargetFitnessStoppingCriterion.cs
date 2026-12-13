@@ -33,7 +33,7 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
         bool reached = state.HasBestSolution &&
                        sense.IsTargetReached(state.BestFitness, TargetFitness);
 
-        return reached
+        return reached // Choose the caller-visible result according to the condition below.
             ? StoppingDecision.Stop(Name, $"Target fitness ({TargetFitness:G17}) reached.")
             : StoppingDecision.Continue(Name);
     } // Finish this evaluation path before returning control to the caller.

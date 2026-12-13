@@ -48,11 +48,11 @@ public sealed class ShadeParameters :
 
     /// <summary>Execution options for candidate generation.</summary>
     public DeExecutionOptions VariationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -99,8 +99,8 @@ public sealed class ShadeParameters :
 
     internal ShadeParameterAdaptationPolicy
         CreateAdaptationPolicy() =>
-        new(
-            MemorySize,
+        new( // Assemble the target-typed result using the ordered inputs below.
+            MemorySize, // Use the current memory size for the target-typed constructor.
             InitialMemoryValue,
             DistributionScale);
 } // End the scope of the members that make up ShadeParameters.

@@ -8,8 +8,8 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
     public void UnsupportedParallelEvaluation_IsAlwaysSequential()
     { // Set up the input and exercise the contract under test.
         var characteristics =
-            new EvaluationCharacteristics(
-                SupportsParallelEvaluation: false,
+            new EvaluationCharacteristics( // Construct the value used for characteristics before invoking its consumers.
+                SupportsParallelEvaluation: false, // Set the supports parallel evaluation input explicitly for EvaluationCharacteristics.
                 EvaluationCostHint.Heavy,
                 EvaluationVariabilityHint.High);
 
@@ -25,13 +25,13 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
     public void MediumEvaluation_ParallelizesEarlierThanCheapEvaluation()
     { // Set up the input and exercise the contract under test.
         var cheap =
-            new EvaluationCharacteristics(
+            new EvaluationCharacteristics( // Construct the value used for cheap before invoking its consumers.
                 true,
                 EvaluationCostHint.Trivial,
                 EvaluationVariabilityHint.Uniform);
 
         var medium =
-            new EvaluationCharacteristics(
+            new EvaluationCharacteristics( // Construct the value used for medium before invoking its consumers.
                 true,
                 EvaluationCostHint.Medium,
                 EvaluationVariabilityHint.Uniform);
@@ -55,7 +55,7 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
     public void HeavyEvaluation_CanParallelizeSmallCandidateSets()
     { // Set up the input and exercise the contract under test.
         var heavy =
-            new EvaluationCharacteristics(
+            new EvaluationCharacteristics( // Construct the value used for heavy before invoking its consumers.
                 true,
                 EvaluationCostHint.Heavy,
                 EvaluationVariabilityHint.High);

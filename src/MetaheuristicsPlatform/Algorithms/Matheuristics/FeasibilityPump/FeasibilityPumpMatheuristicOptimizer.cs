@@ -16,8 +16,8 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.FeasibilityPumpMatheuristic,
-            Name = "Feasibility Pump",
-            Acronym = "FP",
+            Name = "Feasibility Pump", // Set the constructed object's name before using it.
+            Acronym = "FP", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     FeasibilityPumpMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -68,14 +68,14 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         List<string> trace = new(parameters.MaximumIterations + 1);
 
         MatheuristicSolveResult relaxationResult =
-            ExactRepairToolkit.SolveRelaxation(
+            ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain,
                 new ExactRepairRequest(),
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                ref relaxationSolves);
+                ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
         if (!relaxationResult.HasSolution)
-            return ExactRepairToolkit.Result(
+            return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
                 best, trace, exactSolves, relaxationSolves, 0, seed); // Pass the best solution retained so far to Result.
 
         MatheuristicPoint relaxation =
@@ -89,7 +89,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             MatheuristicPoint rounded =
-                ExactRepairToolkit.RoundRelaxation(
+                ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
                     domain,
                     relaxation);
 
@@ -103,7 +103,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
 
                 trace.Add("feasibility-pump-feasible");
                 iteration++; // Advance the current iteration index after accounting for the current item.
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
             }
 
             double[] target = // Compute the target candidate index once for the operations that follow.
@@ -117,7 +117,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                     random); // Pass the caller's random stream to PerturbBinaryTarget.
 
             ExactRepairRequest request =
-                PumpStep(
+                PumpStep( // Compute request from the inputs supplied in the following call.
                     target, // Pass the target candidate index to PumpStep.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
@@ -126,12 +126,12 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                     domain,
                     request,
                     cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                    ref relaxationSolves);
+                    ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
             trace.Add("feasibility-pump-projection");
 
             if (!relaxationResult.HasSolution)
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             relaxation =
                 relaxationResult.Point ??
@@ -141,7 +141,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
             previousTarget = target;
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -151,14 +151,14 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest PumpStep(
-        IReadOnlyList<double> target,
-        int nodeLimit) =>
+        IReadOnlyList<double> target, // Use the target candidate index supplied by the caller.
+        int nodeLimit) => // Use the caller's node limit to scope this operation.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Mode = MatheuristicSolveMode.DistanceToTarget,
-            TargetValues = target,
-            NodeLimit = nodeLimit
-        };
+            Mode = MatheuristicSolveMode.DistanceToTarget, // Set the constructed object's mode before using it.
+            TargetValues = target, // Set the constructed object's target values before using it.
+            NodeLimit = nodeLimit // Set the constructed object's node limit before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     private static bool SameVector(
         IReadOnlyList<double> left,
@@ -176,7 +176,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
 
     private static void PerturbBinaryTarget(
         IExactRepairMatheuristicDomain domain,
-        double[] target,
+        double[] target, // Use the target candidate index supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for PerturbBinaryTarget to the current operation.
         int[] binary =

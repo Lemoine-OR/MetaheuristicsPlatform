@@ -17,13 +17,13 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void ForwardRelinkingSelectsBestTargetDirectedMoveAndReachesGuide()
     { // Set up the input and exercise the contract under test.
         var problem =
-            new PositiveIntMinimizationProblem();
+            new PositiveIntMinimizationProblem(); // Construct the value used for the problem definition before invoking its consumers.
 
         var procedure =
             CreateForwardProcedure();
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<int>(
+            new OptimizationContext<int>( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 TestDescriptor(), // Compute the context carrying run state and services using the operation and inputs below.
                 problem, // Pass the problem definition to OptimizationContext<int>.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -37,13 +37,13 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             context.Evaluate(initiating);
 
         PathRelinkingProcedureResult<int> result =
-            procedure.Relink(
-                in initiating,
+            procedure.Relink( // Compute result from the inputs supplied in the following call.
+                in initiating, // Pass initiating by read-only reference to Relink.
                 initiatingFitness,
-                in guide,
+                in guide, // Pass guide by read-only reference to Relink.
                 context, // Pass the context carrying run state and services to Relink.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                maximumPathSteps: 10,
+                maximumPathSteps: 10, // Set the maximum path steps input explicitly for Relink.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(result.ReachedGuidingSolution);
@@ -58,10 +58,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void ForwardRelinkingRejectsMoveThatDoesNotDecreaseGuideDistance()
     { // Set up the input and exercise the contract under test.
         var problem =
-            new PositiveIntMinimizationProblem();
+            new PositiveIntMinimizationProblem(); // Construct the value used for the problem definition before invoking its consumers.
 
         var procedure =
-            new GreedyForwardPathRelinkingProcedure<
+            new GreedyForwardPathRelinkingProcedure< // Construct the value used for procedure before invoking its consumers.
                 int,
                 int,
                 int,
@@ -72,7 +72,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 new IntDeltaEvaluator());
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<int>(
+            new OptimizationContext<int>( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 TestDescriptor(), // Compute the context carrying run state and services using the operation and inputs below.
                 problem, // Pass the problem definition to OptimizationContext<int>.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -87,12 +87,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         Assert.Throws<InvalidOperationException>(() =>
             procedure.Relink(
-                in initiating,
+                in initiating, // Pass initiating by read-only reference to Relink.
                 initiatingFitness,
-                in guide,
+                in guide, // Pass guide by read-only reference to Relink.
                 context, // Pass the context carrying run state and services to Relink.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                maximumPathSteps: 10,
+                maximumPathSteps: 10, // Set the maximum path steps input explicitly for Relink.
                 TestContext.Current.CancellationToken)); // Pass the caller's cancellation signal to Relink.
     } // End the scenario after all assertions have been evaluated.
 
@@ -100,12 +100,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void ElitePoolRejectsNonDiverseCandidate()
     { // Set up the input and exercise the contract under test.
         var problem =
-            new PositiveIntMinimizationProblem();
+            new PositiveIntMinimizationProblem(); // Construct the value used for the problem definition before invoking its consumers.
 
         var pool =
-            new EliteSolutionPool<int>(
-                capacity: 3,
-                minimumDistance: 3,
+            new EliteSolutionPool<int>( // Construct the value used for pool before invoking its consumers.
+                capacity: 3, // Set the capacity input explicitly for EliteSolutionPool<int>.
+                minimumDistance: 3, // Set the minimum distance input explicitly for EliteSolutionPool<int>.
                 new IntDistance(),
                 problem, // Pass the problem definition to EliteSolutionPool<int>.
                 new ImmutableSolutionCloner<int>());
@@ -122,12 +122,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void ElitePoolReplacesWorstWhenBetterDiverseCandidateArrives()
     { // Set up the input and exercise the contract under test.
         var problem =
-            new PositiveIntMinimizationProblem();
+            new PositiveIntMinimizationProblem(); // Construct the value used for the problem definition before invoking its consumers.
 
         var pool =
-            new EliteSolutionPool<int>(
-                capacity: 2,
-                minimumDistance: 1,
+            new EliteSolutionPool<int>( // Construct the value used for pool before invoking its consumers.
+                capacity: 2, // Set the capacity input explicitly for EliteSolutionPool<int>.
+                minimumDistance: 1, // Set the minimum distance input explicitly for EliteSolutionPool<int>.
                 new IntDistance(),
                 problem, // Pass the problem definition to EliteSolutionPool<int>.
                 new ImmutableSolutionCloner<int>());
@@ -141,7 +141,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd(
-                in seven,
+                in seven, // Pass seven by read-only reference to TryAdd.
                 7.0,
                 out bool replaced));
 
@@ -150,7 +150,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TrySelectGuide(
-                in seven,
+                in seven, // Pass seven by read-only reference to TrySelectGuide.
                 new FixedRandomSource(),
                 out int guide));
 
@@ -163,19 +163,19 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
             { // Supply the configuration values before the constructed object is used.
-                ElitePoolSize = 0
+                ElitePoolSize = 0 // Set the constructed object's elite pool size before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
             { // Supply the configuration values before the constructed object is used.
-                MinimumEliteDistance = 0
+                MinimumEliteDistance = 0 // Set the constructed object's minimum elite distance before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumPathSteps = 0
+                MaximumPathSteps = 0 // Set the constructed object's maximum path steps before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -183,7 +183,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void OptimizerUsesCommonOuterIterationStoppingLifecycle()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new GraspPathRelinkingOptimizer<int>(
+            new GraspPathRelinkingOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new SequenceConstructionProcedure(5, 3, 4),
                 new NoOpLocalSearchProcedure(),
                 CreateForwardProcedure(),
@@ -195,10 +195,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 new GraspPathRelinkingParameters
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 20, // Bound the number of search updates this fixture can run.
-                    Alpha = 0.2,
-                    ElitePoolSize = 3,
-                    MinimumEliteDistance = 1,
-                    MaximumPathSteps = 10
+                    Alpha = 0.2, // Set the constructed object's alpha before using it.
+                    ElitePoolSize = 3, // Set the constructed object's elite pool size before using it.
+                    MinimumEliteDistance = 1, // Set the constructed object's minimum elite distance before using it.
+                    MaximumPathSteps = 10 // Set the constructed object's maximum path steps before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(2),
@@ -217,7 +217,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             MetaheuristicAlgorithmIds.GraspPathRelinking); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
-            MetaheuristicCatalog.GetRequired(
+            MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
                 MetaheuristicAlgorithmIds.GraspPathRelinking);
 
         Assert.Equal("constructive-methods", entry.Category);
@@ -228,7 +228,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void DescriptorCarriesAiexEtAlPathRelinkingReference()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new GraspPathRelinkingOptimizer<int>(
+            new GraspPathRelinkingOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new SequenceConstructionProcedure(5),
                 new NoOpLocalSearchProcedure(),
                 CreateForwardProcedure(),
@@ -266,11 +266,11 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         double initiatingFitness = context.Evaluate(initiating);
 
         PathRelinkingProcedureResult<int> result =
-            procedure.RelinkAdvanced(
-                in initiating,
+            procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
+                in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness,
-                in guide,
-                guidingFitness: 1.0,
+                in guide, // Pass guide by read-only reference to RelinkAdvanced.
+                guidingFitness: 1.0, // Set the guiding fitness input explicitly for RelinkAdvanced.
                 new PathRelinkingExecutionOptions(
                     PathRelinkingDirectionStrategy.Backward,
                     PathRelinkingMoveSelectionStrategy.Greedy,
@@ -278,7 +278,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                     0.2),
                 context, // Pass the context carrying run state and services to RelinkAdvanced.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                maximumPathSteps: 20,
+                maximumPathSteps: 20, // Set the maximum path steps input explicitly for RelinkAdvanced.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(result.ReachedGuidingSolution);
@@ -304,10 +304,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         double initiatingFitness = context.Evaluate(initiating);
 
         PathRelinkingProcedureResult<int> result =
-            procedure.RelinkAdvanced(
-                in initiating,
+            procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
+                in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness,
-                in guide,
+                in guide, // Pass guide by read-only reference to RelinkAdvanced.
                 1.0,
                 new PathRelinkingExecutionOptions(
                     PathRelinkingDirectionStrategy.BackAndForward,
@@ -342,10 +342,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         double initiatingFitness = context.Evaluate(initiating);
 
         PathRelinkingProcedureResult<int> result =
-            procedure.RelinkAdvanced(
-                in initiating,
+            procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
+                in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness,
-                in guide,
+                in guide, // Pass guide by read-only reference to RelinkAdvanced.
                 1.0,
                 new PathRelinkingExecutionOptions(
                     PathRelinkingDirectionStrategy.Mixed,
@@ -380,10 +380,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         double initiatingFitness = context.Evaluate(initiating);
 
         PathRelinkingProcedureResult<int> result =
-            procedure.RelinkAdvanced(
-                in initiating,
+            procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
+                in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness,
-                in guide,
+                in guide, // Pass guide by read-only reference to RelinkAdvanced.
                 1.0,
                 new PathRelinkingExecutionOptions(
                     PathRelinkingDirectionStrategy.Forward,
@@ -419,10 +419,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         double initiatingFitness = context.Evaluate(initiating);
 
         PathRelinkingProcedureResult<int> result =
-            procedure.RelinkAdvanced(
-                in initiating,
+            procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
+                in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness,
-                in guide,
+                in guide, // Pass guide by read-only reference to RelinkAdvanced.
                 1.0,
                 new PathRelinkingExecutionOptions(
                     PathRelinkingDirectionStrategy.Forward,
@@ -454,7 +454,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TrySelectGuide(
-                in initiating,
+                in initiating, // Pass initiating by read-only reference to TrySelectGuide.
                 new FixedRandomSource(),
                 out int guide,
                 out double guideFitness));
@@ -500,7 +500,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAddEvolutionary(
-                in fifteen,
+                in fifteen, // Pass fifteen by read-only reference to TryAddEvolutionary.
                 15.0,
                 out bool replaced));
 
@@ -524,13 +524,13 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void EvolutionaryAllPairsFindsInteriorImprovement()
     { // Set up the input and exercise the contract under test.
         var problem =
-            new CenteredIntMinimizationProblem(center: 5);
+            new CenteredIntMinimizationProblem(center: 5); // Construct the value used for the problem definition before invoking its consumers.
 
         var cloner =
-            new ImmutableSolutionCloner<int>();
+            new ImmutableSolutionCloner<int>(); // Construct the value used for the solution snapshot policy before invoking its consumers.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<int>(
+            new OptimizationContext<int>( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 TestDescriptor(), // Compute the context carrying run state and services using the operation and inputs below.
                 problem, // Pass the problem definition to OptimizationContext<int>.
                 cloner, // Pass the solution snapshot policy to OptimizationContext<int>.
@@ -540,7 +540,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         context.Start();
 
         var pool =
-            new EliteSolutionPool<int>(
+            new EliteSolutionPool<int>( // Construct the value used for pool before invoking its consumers.
                 3,
                 1,
                 new IntDistance(),
@@ -553,22 +553,22 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd(
-                in one,
+                in one, // Pass one by read-only reference to TryAdd.
                 context.Evaluate(one),
                 out _));
         Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd(
-                in nine,
+                in nine, // Pass nine by read-only reference to TryAdd.
                 context.Evaluate(nine),
                 out _));
         Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd(
-                in eleven,
+                in eleven, // Pass eleven by read-only reference to TryAdd.
                 context.Evaluate(eleven),
                 out _));
 
         var pairwise =
-            new AdvancedPathRelinkingProcedure<
+            new AdvancedPathRelinkingProcedure< // Construct the value used for pairwise before invoking its consumers.
                 int,
                 int,
                 int,
@@ -578,12 +578,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                     new IntMoveOperator());
 
         var evolutionary =
-            new EvolutionaryPathRelinkingProcedure<int>(
+            new EvolutionaryPathRelinkingProcedure<int>( // Construct the value used for evolutionary before invoking its consumers.
                 pairwise,
                 new NoOpLocalSearchProcedure());
 
         EvolutionaryPathRelinkingResult<int> result =
-            evolutionary.Evolve(
+            evolutionary.Evolve( // Compute result from the inputs supplied in the following call.
                 pool,
                 new PathRelinkingExecutionOptions(
                     PathRelinkingDirectionStrategy.Forward,
@@ -592,9 +592,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                     0.2),
                 context, // Pass the context carrying run state and services to Evolve.
                 cloner, // Pass the solution snapshot policy to Evolve.
-                maximumGenerations: 5,
-                maximumPathSteps: 20,
-                improveOffspring: false,
+                maximumGenerations: 5, // Set the maximum generations input explicitly for Evolve.
+                maximumPathSteps: 20, // Set the maximum path steps input explicitly for Evolve.
+                improveOffspring: false, // Set the improve offspring input explicitly for Evolve.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(5, result.BestSolution);
@@ -608,7 +608,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void OptimizerRunsEvolutionaryPathRelinkingPostOptimization()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new GraspPathRelinkingOptimizer<int>(
+            new GraspPathRelinkingOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new SequenceConstructionProcedure(1, 9, 11),
                 new NoOpLocalSearchProcedure(),
                 new AdvancedPathRelinkingProcedure<
@@ -627,19 +627,19 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 new GraspPathRelinkingParameters
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 3, // Bound the number of search updates this fixture can run.
-                    ElitePoolSize = 3,
-                    MinimumEliteDistance = 1,
-                    MaximumPathSteps = 1,
-                    PathDirection = PathRelinkingDirectionStrategy.Forward,
-                    PathMoveSelection = PathRelinkingMoveSelectionStrategy.Greedy,
-                    PathFraction = 0.1,
-                    EvolutionaryPathRelinkingEnabled = true,
-                    MaximumEvolutionaryGenerations = 5,
-                    MaximumEvolutionaryPathSteps = 20,
-                    ImproveEvolutionaryOffspring = false,
-                    EvolutionaryPathDirection = PathRelinkingDirectionStrategy.Forward,
-                    EvolutionaryPathMoveSelection = PathRelinkingMoveSelectionStrategy.Greedy,
-                    EvolutionaryPathFraction = 1.0
+                    ElitePoolSize = 3, // Set the constructed object's elite pool size before using it.
+                    MinimumEliteDistance = 1, // Set the constructed object's minimum elite distance before using it.
+                    MaximumPathSteps = 1, // Set the constructed object's maximum path steps before using it.
+                    PathDirection = PathRelinkingDirectionStrategy.Forward, // Set the constructed object's path direction before using it.
+                    PathMoveSelection = PathRelinkingMoveSelectionStrategy.Greedy, // Set the constructed object's path move selection before using it.
+                    PathFraction = 0.1, // Set the constructed object's path fraction before using it.
+                    EvolutionaryPathRelinkingEnabled = true, // Set the constructed object's evolutionary path relinking enabled before using it.
+                    MaximumEvolutionaryGenerations = 5, // Set the constructed object's maximum evolutionary generations before using it.
+                    MaximumEvolutionaryPathSteps = 20, // Set the constructed object's maximum evolutionary path steps before using it.
+                    ImproveEvolutionaryOffspring = false, // Set the constructed object's improve evolutionary offspring before using it.
+                    EvolutionaryPathDirection = PathRelinkingDirectionStrategy.Forward, // Set the constructed object's evolutionary path direction before using it.
+                    EvolutionaryPathMoveSelection = PathRelinkingMoveSelectionStrategy.Greedy, // Set the constructed object's evolutionary path move selection before using it.
+                    EvolutionaryPathFraction = 1.0 // Set the constructed object's evolutionary path fraction before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(1000),
@@ -659,25 +659,25 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumEvolutionaryGenerations = 0
+                MaximumEvolutionaryGenerations = 0 // Set the constructed object's maximum evolutionary generations before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumEvolutionaryPathSteps = 0
+                MaximumEvolutionaryPathSteps = 0 // Set the constructed object's maximum evolutionary path steps before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
             { // Supply the configuration values before the constructed object is used.
-                EvolutionaryPathFraction = 0.0
+                EvolutionaryPathFraction = 0.0 // Set the constructed object's evolutionary path fraction before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
             { // Supply the configuration values before the constructed object is used.
-                EvolutionaryPathRelinkingAlpha = 1.01
+                EvolutionaryPathRelinkingAlpha = 1.01 // Set the constructed object's evolutionary path relinking alpha before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -685,7 +685,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void DescriptorCarriesResendeWerneckEvolutionaryReference()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new GraspPathRelinkingOptimizer<int>(
+            new GraspPathRelinkingOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new SequenceConstructionProcedure(5),
                 new NoOpLocalSearchProcedure(),
                 CreateForwardProcedure(),
@@ -708,7 +708,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         int,
         int,
         TowardGuideMoveEnumerator> CreateAdvancedProcedure() =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             new IntTowardGuideNeighborhood(),
             new IntDistance(),
             new IntMoveOperator(),
@@ -718,7 +718,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         int,
         int,
         TowardGuideMoveEnumerator> CreateForwardProcedure() =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             new IntTowardGuideNeighborhood(),
             new IntDistance(),
             new IntMoveOperator(),
@@ -728,8 +728,8 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "test-path-relinking",
-            Name = "Test Path Relinking",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution
+            Name = "Test Path Relinking", // Set the constructed object's name before using it.
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution // Set the constructed object's solution model before using it.
         }; // Keep the completed fixture settings together as one input.
 
     private sealed class PositiveIntMinimizationProblem :
@@ -775,7 +775,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             TowardGuideMoveEnumerator>
     { // Keep scenario setup and checks for IntTowardGuideNeighborhood together.
         public TowardGuideMoveEnumerator GetEnumerator(
-            in int current,
+            in int current, // Use the incumbent solution supplied by the caller.
             in int guiding,
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(current, guiding);
@@ -789,7 +789,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         private int _index;
 
         public TowardGuideMoveEnumerator(
-            int current,
+            int current, // Use the incumbent solution supplied by the caller.
             int guiding)
         { // Establish the initial state of TowardGuideMoveEnumerator.
             _direction =
@@ -822,7 +822,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             OneMoveEnumerator>
     { // Keep scenario setup and checks for InvalidAwayNeighborhood together.
         public OneMoveEnumerator GetEnumerator(
-            in int current,
+            in int current, // Use the incumbent solution supplied by the caller.
             in int guiding,
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(+1);
@@ -881,7 +881,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 solution + move; // Include the solution representation as an additive contribution.
@@ -896,7 +896,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         private int _index;
 
         public SequenceConstructionProcedure(
-            params int[] values)
+            params int[] values) // Use the coordinate values supplied by the caller.
         { // Establish the initial state of SequenceConstructionProcedure.
             _values = values; // Update the coordinate values for the current search step.
         } // Complete SequenceConstructionProcedure construction after its initialization steps.
@@ -912,14 +912,14 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
             int value =
                 _values[Math.Min(
-                    _index,
-                    _values.Length - 1)];
+                    _index, // Use this as the first value in the min comparison.
+                    _values.Length - 1)]; // Compare against this second value before choosing the min.
 
             _index++;
 
             return new GraspConstructionResult<int>( // Package this path's result using GraspConstructionResult<int>.
                 value,
-                ConstructionSteps: 1,
+                ConstructionSteps: 1, // Set the construction steps input explicitly for GraspConstructionResult<int>.
                 GreedyScoreEvaluations: 1); // Supply the objective-call accounting for this operation or result.
         } // End Construct after resolving its result or failure path.
     } // End the fixture scope for SequenceConstructionProcedure.
@@ -930,15 +930,15 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         public LocalSearchProcedureResult Improve(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-            OptimizationContext<int> context,
-            ISolutionCloner<int> solutionCloner,
+            OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
+            ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
-                acceptedMoves: 0,
+                acceptedMoves: 0, // Set the accepted moves input explicitly for LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("NoOpLocalSearch"));
         } // End Improve after resolving its result or failure path.

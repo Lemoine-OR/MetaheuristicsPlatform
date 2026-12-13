@@ -12,7 +12,7 @@ $catalogPath = # Resolve the catalog path before reading its records.
 $pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root "docs\pages\algorithms\grey-wolf-optimizer-mirjalili-mirjalili-lewis-2014.md"
 
-$sourcePath =
+$sourcePath = # Resolve the input path used for the subsequent read or validation.
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\GreyWolf\GreyWolfOptimizer.cs"
 
 foreach ($requiredPath in @(

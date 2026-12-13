@@ -35,7 +35,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count];
         for (int i = 0; i < neighborhoods.Count; i++)
         { // Process the current item selected by the i index.
-            _neighborhoods[i] = neighborhoods[i] ??
+            _neighborhoods[i] = neighborhoods[i] ?? // Store this step's value in the selected entry of _neighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Local-search neighborhoods must not contain null entries.",
                     nameof(neighborhoods));
@@ -46,32 +46,32 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "variable-neighborhood-descent",
-        Name = "Variable Neighborhood Descent",
-        Acronym = "VND",
+        Name = "Variable Neighborhood Descent", // Set the constructed object's name before using it.
+        Acronym = "VND", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
-        IsStochastic = false,
-        References = new[]
+        IsStochastic = false, // Set the constructed object's is stochastic before using it.
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.MladenovicHansen1997,
             VariableNeighborhoodSearchReferences.HansenMladenovic2001
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
     public VariableNeighborhoodDescentParameters CreateDefaultParameters() => new();
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
-        IOptimizationProblem<TSolution> problem,
-        VariableNeighborhoodDescentParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
+        VariableNeighborhoodDescentParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -168,7 +168,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
         for (int i = 0; i < shakingNeighborhoods.Count; i++)
         { // Process the current item selected by the i index.
-            _shakingNeighborhoods[i] = shakingNeighborhoods[i] ??
+            _shakingNeighborhoods[i] = shakingNeighborhoods[i] ?? // Store this step's value in the selected entry of _shakingNeighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Shaking neighborhoods must not contain null entries.",
                     nameof(shakingNeighborhoods));
@@ -179,32 +179,32 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "variable-neighborhood-search-mladenovic-hansen",
-        Name = "Variable Neighborhood Search - Mladenovic-Hansen",
-        Acronym = "VNS",
+        Name = "Variable Neighborhood Search - Mladenovic-Hansen", // Set the constructed object's name before using it.
+        Acronym = "VNS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[]
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.MladenovicHansen1997,
             VariableNeighborhoodSearchReferences.HansenMladenovic2001
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
     public VariableNeighborhoodSearchParameters CreateDefaultParameters() => new();
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
-        IOptimizationProblem<TSolution> problem,
-        VariableNeighborhoodSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
+        VariableNeighborhoodSearchParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -245,11 +245,11 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 var state = new VariableNeighborhoodSearchState(
-                    CyclesCompleted: cycle - 1,
-                    NeighborhoodIndex: neighborhoodIndex + 1,
-                    NeighborhoodCount: _shakingNeighborhoods.Length,
-                    AcceptedCandidates: acceptedCandidates,
-                    AcceptedLocalMoves: acceptedLocalMoves);
+                    CyclesCompleted: cycle - 1, // Set the cycles completed input explicitly for VariableNeighborhoodSearchState.
+                    NeighborhoodIndex: neighborhoodIndex + 1, // Set the neighborhood index input explicitly for VariableNeighborhoodSearchState.
+                    NeighborhoodCount: _shakingNeighborhoods.Length, // Set the neighborhood count input explicitly for VariableNeighborhoodSearchState.
+                    AcceptedCandidates: acceptedCandidates, // Set the accepted candidates input explicitly for VariableNeighborhoodSearchState.
+                    AcceptedLocalMoves: acceptedLocalMoves); // Set the accepted local moves input explicitly for VariableNeighborhoodSearchState.
 
                 TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
 
@@ -288,18 +288,18 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                     acceptedCandidates++;
                     neighborhoodIndex = 0;
                 } // Keep the improvement update within the successful comparison branch.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
                 } // Finish the alternative path before continuing.
 
                 state = new VariableNeighborhoodSearchState( // Update the current algorithm state for the current search step.
-                    CyclesCompleted: cycle - 1,
-                    NeighborhoodIndex:
+                    CyclesCompleted: cycle - 1, // Set the cycles completed input explicitly for VariableNeighborhoodSearchState.
+                    NeighborhoodIndex: // Set the neighborhood index input explicitly for VariableNeighborhoodSearchState.
                         Math.Min(neighborhoodIndex + 1, _shakingNeighborhoods.Length),
-                    NeighborhoodCount: _shakingNeighborhoods.Length,
-                    AcceptedCandidates: acceptedCandidates,
-                    AcceptedLocalMoves: acceptedLocalMoves);
+                    NeighborhoodCount: _shakingNeighborhoods.Length, // Set the neighborhood count input explicitly for VariableNeighborhoodSearchState.
+                    AcceptedCandidates: acceptedCandidates, // Set the accepted candidates input explicitly for VariableNeighborhoodSearchState.
+                    AcceptedLocalMoves: acceptedLocalMoves); // Set the accepted local moves input explicitly for VariableNeighborhoodSearchState.
 
                 stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -315,17 +315,17 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                 "The configured Variable Neighborhood Search cycle limit was reached."),
             new VariableNeighborhoodSearchState(
                 CyclesCompleted: parameters.MaximumCycles, // Use the configured maximum cycles for this operation.
-                NeighborhoodIndex: _shakingNeighborhoods.Length,
-                NeighborhoodCount: _shakingNeighborhoods.Length,
-                AcceptedCandidates: acceptedCandidates,
-                AcceptedLocalMoves: acceptedLocalMoves));
+                NeighborhoodIndex: _shakingNeighborhoods.Length, // Set the neighborhood index input explicitly for VariableNeighborhoodSearchState.
+                NeighborhoodCount: _shakingNeighborhoods.Length, // Set the neighborhood count input explicitly for VariableNeighborhoodSearchState.
+                AcceptedCandidates: acceptedCandidates, // Set the accepted candidates input explicitly for VariableNeighborhoodSearchState.
+                AcceptedLocalMoves: acceptedLocalMoves)); // Set the accepted local moves input explicitly for VariableNeighborhoodSearchState.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up VariableNeighborhoodSearchOptimizer.
 
 /// <summary>Observable state supplied to stopping criteria during Variable Neighborhood Search.</summary>
 public readonly record struct VariableNeighborhoodSearchState(
     int CyclesCompleted,
-    int NeighborhoodIndex,
-    int NeighborhoodCount,
+    int NeighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
+    int NeighborhoodCount, // Use the caller's neighborhood count to scope this operation.
     int AcceptedCandidates,
     long AcceptedLocalMoves);

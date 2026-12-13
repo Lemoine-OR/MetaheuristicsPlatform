@@ -63,7 +63,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         if (_entries.TryGetValue(key, out Entry entry))
         { // Use the lookup result only on the path that found a stored value.
             entry = Materialize(entry);
-            _entries[key] = entry;
+            _entries[key] = entry; // Store this step's value in the selected entry of _entries.
             return entry.Value;
         } // Finish handling the existing entry before leaving the lookup branch.
 
@@ -74,7 +74,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
             key,
             new Entry(value, _evaporationRounds));
 
-        return value;
+        return value; // Pass the resulting value back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     public void Evaporate() =>
@@ -99,7 +99,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
                 "Pheromone update produced a non-finite or non-positive value.");
         } // Keep the validation failure inside the guard condition.
 
-        _entries[key] =
+        _entries[key] = // Store this step's value in the selected entry of _entries.
             new Entry(
                 Bound(value),
                 _evaporationRounds);
@@ -119,7 +119,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
 
         if (rounds <= 0)
         {
-            return entry;
+            return entry; // Pass the resulting entry back to the caller.
         }
 
         return new Entry( // Package this path's result using Entry.
@@ -131,7 +131,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     { // Prepare the local state needed to produce the result of Decay.
         if (rounds <= 0)
         {
-            return value;
+            return value; // Pass the resulting value back to the caller.
         }
 
         return value *
@@ -140,17 +140,17 @@ internal sealed class AntSystemPheromoneMemory<TKey>
 
     private double Bound(double value) =>
         Clamp(
-            Math.Max(double.Epsilon, value),
-            _minimum,
-            _maximum);
+            Math.Max(double.Epsilon, value), // Project this proposed value into the permitted interval.
+            _minimum, // Supply the smallest value admitted by the projection.
+            _maximum); // Supply the largest value admitted by the projection.
 
     private static double Clamp(
         double value,
         double minimum,
         double maximum) =>
         Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-            maximum,
-            Math.Max(minimum, value));
+            maximum, // Use this as the first value in the min comparison.
+            Math.Max(minimum, value)); // Compare against this second value before choosing the min.
 
     private readonly record struct Entry(
         double Value,

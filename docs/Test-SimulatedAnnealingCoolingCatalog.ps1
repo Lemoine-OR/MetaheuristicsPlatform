@@ -133,7 +133,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
                 } # Continue only if this validation guard passes.
             }
 
-            $sourcePath =
+            $sourcePath = # Resolve the input path used for the subsequent read or validation.
                 Join-Path $Root ([string]$entry.sourcePath)
 
             if (-not (Test-Path -LiteralPath $sourcePath)) { # Check that the required path exists before accessing it.
@@ -207,7 +207,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$versionPath =
+$versionPath = # Resolve the input path used for the subsequent read or validation.
     Join-Path $Root "version.json"
 
 $version = # Read the repository version associated with the documentation.

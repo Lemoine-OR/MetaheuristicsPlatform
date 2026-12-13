@@ -18,7 +18,7 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     public double AntColonySystem()
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new AntColonySystemOptimizer<int,int,int,Enumerator>(
+            new AntColonySystemOptimizer<int,int,int,Enumerator>( // Construct the value used for optimizer before invoking its consumers.
                 _model,
                 _deposit);
 
@@ -26,7 +26,7 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new AntColonySystemParameters
             { // Supply the configuration values before the constructed object is used.
-                AntCount = 32,
+                AntCount = 32, // Set the constructed object's ant count before using it.
                 MaximumIterations = 5 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
@@ -38,7 +38,7 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     public double MaxMinAntSystem()
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new MaxMinAntSystemOptimizer<int,int,int,Enumerator>(
+            new MaxMinAntSystemOptimizer<int,int,int,Enumerator>( // Construct the value used for optimizer before invoking its consumers.
                 _model,
                 _deposit);
 
@@ -46,7 +46,7 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new MaxMinAntSystemParameters
             { // Supply the configuration values before the constructed object is used.
-                AntCount = 32,
+                AntCount = 32, // Set the constructed object's ant count before using it.
                 MaximumIterations = 5 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.

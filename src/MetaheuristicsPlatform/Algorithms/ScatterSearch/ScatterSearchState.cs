@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 public sealed record ScatterSearchState(
     int IterationsCompleted,
     int DiversificationSolutionsEvaluated,
-    int ReferenceSetSize,
+    int ReferenceSetSize, // Use the caller's reference set size to scope this operation.
     int NewReferenceSolutions,
     long SubsetsGenerated,
     long CombinedCandidatesEvaluated,

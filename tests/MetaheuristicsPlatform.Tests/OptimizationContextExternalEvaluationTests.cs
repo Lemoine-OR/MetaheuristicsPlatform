@@ -48,11 +48,11 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
         CreateContext()
     { // Assemble the fixture supplied by CreateContext.
         var descriptor =
-            new MetaheuristicDescriptor
+            new MetaheuristicDescriptor // Construct the value used for the implementation descriptor before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Id = "test",
-                Name = "Test",
-                SolutionModel =
+                Name = "Test", // Set the constructed object's name before using it.
+                SolutionModel = // Set the constructed object's solution model before using it.
                     MetaheuristicSolutionModel.Population
             }; // Keep the completed fixture settings together as one input.
 

@@ -51,8 +51,8 @@ public sealed class AntColonySystemOptimizer<
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.AntColonySystem,
-        Name = "Ant Colony System - Dorigo-Gambardella",
-        Acronym = "ACS",
+        Name = "Ant Colony System - Dorigo-Gambardella", // Set the constructed object's name before using it.
+        Acronym = "ACS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.SwarmIntelligence |
@@ -69,8 +69,8 @@ public sealed class AntColonySystemOptimizer<
             SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = [ AntSystemReferences.DorigoGambardella1997 ]
-    };
+        References = [ AntSystemReferences.DorigoGambardella1997 ] // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -102,7 +102,7 @@ public sealed class AntColonySystemOptimizer<
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<TSolution>(
+            new OptimizationContext<TSolution>( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<TSolution>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -115,9 +115,9 @@ public sealed class AntColonySystemOptimizer<
         // local updates affect traversed keys and global update affects the
         // best-so-far path only.
         var pheromones =
-            new AntSystemPheromoneMemory<TPheromoneKey>(
+            new AntSystemPheromoneMemory<TPheromoneKey>( // Construct the value used for pheromones before invoking its consumers.
                 parameters.InitialPheromone, // Use the configured initial pheromone for this operation.
-                evaporationRate: 0.0,
+                evaporationRate: 0.0, // Set the evaporation rate input explicitly for AntSystemPheromoneMemory<TPheromoneKey>.
                 _pheromoneKeyComparer);
 
         AdvancedAntColonyState state = default;
@@ -136,7 +136,7 @@ public sealed class AntColonySystemOptimizer<
         int nonImproving = 0;
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
-             iteration <= parameters.MaximumIterations;
+             iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
              iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -147,16 +147,16 @@ public sealed class AntColonySystemOptimizer<
             for (int ant = 0; ant < parameters.AntCount; ant++)
             { // Process the current item selected by the ant index.
                 AntColonyConstructionResult<TSolution,TPheromoneKey> construction =
-                    _construction.Construct(
+                    _construction.Construct( // Compute construction from the inputs supplied in the following call.
                         problem, // Pass the problem definition to Construct.
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                         pheromones,
-                        alpha: 1.0,
+                        alpha: 1.0, // Set the alpha input explicitly for Construct.
                         beta: parameters.Beta, // Use the configured beta for this operation.
                         maximumConstructionSteps: parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                         cancellationToken, // Pass the caller's cancellation signal to Construct.
                         exploitationProbability: parameters.ExploitationProbability, // Use the configured exploitation probability for this operation.
-                        selectedKeyUpdate:
+                        selectedKeyUpdate: // Set the selected key update input explicitly for Construct.
                             key =>
                             { // Keep the callback's work scoped to the current invocation.
                                 double current = pheromones.Get(key); // Compute the incumbent solution once for the operations that follow.
@@ -173,15 +173,15 @@ public sealed class AntColonySystemOptimizer<
 
                 state = new AdvancedAntColonyState( // Update the current algorithm state for the current search step.
                     iteration - 1,
-                    antsConstructed,
-                    constructionSteps,
-                    transitionEvaluations,
+                    antsConstructed, // Carry the computed ants constructed into AdvancedAntColonyState.
+                    constructionSteps, // Carry the computed construction steps into AdvancedAntColonyState.
+                    transitionEvaluations, // Carry the computed transition evaluations into AdvancedAntColonyState.
                     pheromones.Count,
-                    globalUpdates,
-                    localUpdates,
+                    globalUpdates, // Carry the computed global updates into AdvancedAntColonyState.
+                    localUpdates, // Carry the computed local updates into AdvancedAntColonyState.
                     0,
-                    nonImproving,
-                    iterationBest);
+                    nonImproving, // Carry the computed non improving into AdvancedAntColonyState.
+                    iterationBest); // Carry the computed iteration best into AdvancedAntColonyState.
 
                 double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate(construction.Solution, state); // Compute the objective value using the operation and inputs below.
@@ -218,7 +218,7 @@ public sealed class AntColonySystemOptimizer<
             } // Continue into the operation only when the guard permits it.
 
             double delta =
-                _depositPolicy.GetDeposit(
+                _depositPolicy.GetDeposit( // Compute delta from the inputs supplied in the following call.
                     in bestSolution, // Pass the best solution retained so far to GetDeposit.
                     bestObjective, // Pass the best objective recorded so far to GetDeposit.
                     0,
@@ -248,15 +248,15 @@ public sealed class AntColonySystemOptimizer<
 
             state = new AdvancedAntColonyState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                antsConstructed,
-                constructionSteps,
-                transitionEvaluations,
+                antsConstructed, // Carry the computed ants constructed into AdvancedAntColonyState.
+                constructionSteps, // Carry the computed construction steps into AdvancedAntColonyState.
+                transitionEvaluations, // Carry the computed transition evaluations into AdvancedAntColonyState.
                 pheromones.Count,
-                globalUpdates,
-                localUpdates,
+                globalUpdates, // Carry the computed global updates into AdvancedAntColonyState.
+                localUpdates, // Carry the computed local updates into AdvancedAntColonyState.
                 0,
-                nonImproving,
-                iterationBest);
+                nonImproving, // Carry the computed non improving into AdvancedAntColonyState.
+                iterationBest); // Carry the computed iteration best into AdvancedAntColonyState.
 
             context.CompleteIteration(iterationBest, state);
 

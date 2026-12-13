@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoStaticTopologyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoStaticTopologyTests together.
     private static readonly IRandomSource Random =
-        new Xoshiro256StarStarRandomSource(123UL);
+        new Xoshiro256StarStarRandomSource(123UL); // Construct the value used for random before invoking its consumers.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void FullyConnected_IncludesEveryParticleWhenSelfEnabled()
@@ -16,7 +16,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
         var topology = new FullyConnectedTopology();
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(6),
-            Random);
+            Random); // Carry the computed random into CreateGraph.
 
         for (int i = 0; i < 6; i++)
         { // Process the current item selected by the i index.
@@ -30,7 +30,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
         var topology = new RingTopology(radius: 1, includeSelf: true);
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(8),
-            Random);
+            Random); // Carry the computed random into CreateGraph.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] { 0, 1, 7 }, // Supply the expected value from the fixture's contract.
@@ -41,12 +41,12 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
     public void HubAndSpoke_HasExpectedNeighborhoodSizes()
     { // Set up the input and exercise the contract under test.
         var topology = new HubAndSpokeTopology(
-            hubIndex: 2,
-            includeSelf: true);
+            hubIndex: 2, // Set the hub index input explicitly for HubAndSpokeTopology.
+            includeSelf: true); // Set the include self input explicitly for HubAndSpokeTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(6),
-            Random);
+            Random); // Carry the computed random into CreateGraph.
 
         Assert.Equal(6, graph.GetNeighborCount(2));
         Assert.Equal(2, graph.GetNeighborCount(0));
@@ -57,13 +57,13 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
     public void VonNeumannFourByFive_HasFourStructuralNeighbors()
     { // Set up the input and exercise the contract under test.
         var topology = new ToroidalVonNeumannTopology(
-            rows: 4,
-            columns: 5,
-            includeSelf: true);
+            rows: 4, // Set the rows input explicitly for ToroidalVonNeumannTopology.
+            columns: 5, // Set the columns input explicitly for ToroidalVonNeumannTopology.
+            includeSelf: true); // Set the include self input explicitly for ToroidalVonNeumannTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(20),
-            Random);
+            Random); // Carry the computed random into CreateGraph.
 
         for (int i = 0; i < 20; i++)
         { // Process the current item selected by the i index.
@@ -75,8 +75,8 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
     public void RandomConnected_IsAlwaysConnected()
     { // Set up the input and exercise the contract under test.
         var topology = new RandomConnectedTopology(
-            extraEdgeProbability: 0.0,
-            includeSelf: false);
+            extraEdgeProbability: 0.0, // Set the extra edge probability input explicitly for RandomConnectedTopology.
+            includeSelf: false); // Set the include self input explicitly for RandomConnectedTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(30),
@@ -92,9 +92,9 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
     public void ScaleFree_IsConnected()
     { // Set up the input and exercise the contract under test.
         var topology = new BarabasiAlbertScaleFreeTopology(
-            initialCliqueSize: 3,
-            edgesPerNewNode: 2,
-            includeSelf: false);
+            initialCliqueSize: 3, // Set the initial clique size input explicitly for BarabasiAlbertScaleFreeTopology.
+            edgesPerNewNode: 2, // Set the edges per new node input explicitly for BarabasiAlbertScaleFreeTopology.
+            includeSelf: false); // Set the include self input explicitly for BarabasiAlbertScaleFreeTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(50),
@@ -109,9 +109,9 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
     public void SmallWorld_PreservesNodeCountAndSelfNeighborhood()
     { // Set up the input and exercise the contract under test.
         var topology = new WattsStrogatzSmallWorldTopology(
-            neighborhoodSize: 4,
-            rewiringProbability: 0.25,
-            includeSelf: true);
+            neighborhoodSize: 4, // Set the neighborhood size input explicitly for WattsStrogatzSmallWorldTopology.
+            rewiringProbability: 0.25, // Set the rewiring probability input explicitly for WattsStrogatzSmallWorldTopology.
+            includeSelf: true); // Set the include self input explicitly for WattsStrogatzSmallWorldTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(30),
@@ -126,7 +126,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     private static PsoTopologyContext Context(int swarmSize) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             swarmSize, // Initialize the constructed value using the number of particles in the swarm.
             iteration: 0, // Supply the iteration value explicitly at this interface boundary.
             OptimizationSense.Minimize);

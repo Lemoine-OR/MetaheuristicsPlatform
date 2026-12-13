@@ -25,11 +25,11 @@ public sealed class CustomGraphTopology : IPsoTopology
         Descriptor = new PsoTopologyDescriptor
         { // Supply the configuration values before the constructed object is used.
             Id = id,
-            Name = name,
-            Dynamics = PsoTopologyDynamics.Static,
-            IsPublishedExactVariant = false,
-            Notes = "User-supplied graph."
-        };
+            Name = name, // Set the constructed object's name before using it.
+            Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
+            IsPublishedExactVariant = false, // Set the constructed object's is published exact variant before using it.
+            Notes = "User-supplied graph." // Set the constructed object's notes before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
     } // Complete CustomGraphTopology construction after its initialization steps.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
@@ -37,7 +37,7 @@ public sealed class CustomGraphTopology : IPsoTopology
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
@@ -49,6 +49,6 @@ public sealed class CustomGraphTopology : IPsoTopology
                 "Custom graph node count must equal swarm size.");
         } // Continue into the operation only when the guard permits it.
 
-        return _graph;
+        return _graph; // Pass the resulting graph back to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up CustomGraphTopology.

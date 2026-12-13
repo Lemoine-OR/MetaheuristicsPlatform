@@ -36,18 +36,18 @@ public interface IGraspConstructionModel<
 
     /// <summary>Creates the initial partial solution for one GRASP construction.</summary>
     TSolution CreateInitialSolution( // Creates the initial partial solution for one GRASP construction.
-        IOptimizationProblem<TSolution> problem,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
     /// <summary>Returns whether the partial solution is complete and ready for objective evaluation.</summary>
     bool IsComplete( // Returns whether the partial solution is complete and ready for objective evaluation.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>Creates a fresh candidate cursor for the current partial solution.</summary>
     TEnumerator GetCandidateEnumerator( // Creates a fresh candidate cursor for the current partial solution.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>
     /// Computes the domain-owned greedy score of one candidate against the current partial solution.
@@ -55,14 +55,14 @@ public interface IGraspConstructionModel<
     /// </summary>
     double EvaluateGreedyScore(
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        in TCandidate candidate,
-        IOptimizationProblem<TSolution> problem);
+        in TCandidate candidate, // Use the candidate solution supplied by the caller.
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>Applies the selected construction component to the owned partial solution.</summary>
     void ApplyCandidate( // Applies the selected construction component to the owned partial solution.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
-        in TCandidate candidate,
-        IOptimizationProblem<TSolution> problem);
+        in TCandidate candidate, // Use the candidate solution supplied by the caller.
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 } // End the scope of the members that make up IGraspConstructionModel.
 
 /// <summary>Result of one canonical GRASP construction phase.</summary>
@@ -76,7 +76,7 @@ public interface IGraspConstructionProcedure<TSolution>
 { // Keep the implementation and owned state for IGraspConstructionProcedure within this type.
     /// <summary>Builds one complete randomized greedy solution.</summary>
     GraspConstructionResult<TSolution> Construct( // Builds one complete randomized greedy solution.
-        IOptimizationProblem<TSolution> problem,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double alpha,
         int maximumConstructionSteps,

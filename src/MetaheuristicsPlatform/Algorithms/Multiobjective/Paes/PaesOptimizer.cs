@@ -12,15 +12,15 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Paes,
-        Name = "Pareto Archived Evolution Strategy",
-        Acronym = "PAES",
+        Name = "Pareto Archived Evolution Strategy", // Set the constructed object's name before using it.
+        Acronym = "PAES", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.Evolutionary | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Families = MetaheuristicFamily.Evolutionary | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { PaesReferences.KnowlesCorne2000 }
-    };
+        References = new[] { PaesReferences.KnowlesCorne2000 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>

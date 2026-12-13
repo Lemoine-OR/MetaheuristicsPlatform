@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Graphs;
 /// Self-loops are excluded from structural degree, density and path metrics.
 /// </summary>
 public readonly record struct GraphMetrics(
-    int NodeCount,
-    int EdgeCount,
-    int SelfLoopCount,
+    int NodeCount, // Use the caller's node count to scope this operation.
+    int EdgeCount, // Use the caller's edge count to scope this operation.
+    int SelfLoopCount, // Use the caller's self loop count to scope this operation.
     int ConnectedComponents,
     int MinimumDegree,
     int MaximumDegree,

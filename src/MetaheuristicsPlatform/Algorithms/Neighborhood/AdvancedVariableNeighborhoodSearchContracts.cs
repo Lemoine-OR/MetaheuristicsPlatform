@@ -15,8 +15,8 @@ public interface ISolutionDistance<TSolution>
 public readonly record struct AdvancedVariableNeighborhoodSearchState(
     string Variant,
     int CyclesCompleted,
-    int NeighborhoodIndex,
-    int NeighborhoodCount,
+    int NeighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
+    int NeighborhoodCount, // Use the caller's neighborhood count to scope this operation.
     int AcceptedCandidates,
     long AcceptedLocalMoves,
     int SkewedAcceptances);

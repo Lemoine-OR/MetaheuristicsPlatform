@@ -8,7 +8,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
     public async Task ConcurrentDuplicateKeys_EvaluateFactoryOnce()
     { // Set up the input and exercise the contract under test.
         var cache =
-            new ConcurrentEvaluationCache<int, int>();
+            new ConcurrentEvaluationCache<int, int>(); // Construct the value used for cache before invoking its consumers.
 
         int factoryCalls = 0;
 
@@ -23,7 +23,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
                                     _ =>
                                     { // Keep the callback's work scoped to the current invocation.
                                         Interlocked.Increment(
-                                            ref factoryCalls);
+                                            ref factoryCalls); // Allow Increment to update factoryCalls in the caller's storage.
 
                                         Thread.Sleep(10);
 
@@ -52,7 +52,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
     public void FaultedFactory_DoesNotPoisonCache()
     { // Set up the input and exercise the contract under test.
         var cache =
-            new ConcurrentEvaluationCache<int, int>();
+            new ConcurrentEvaluationCache<int, int>(); // Construct the value used for cache before invoking its consumers.
 
         Assert.Throws<InvalidOperationException>(
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -67,7 +67,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
             cache.Count); // Read the observed result to compare against the expectation.
 
         EvaluationCacheLookup<int> retry =
-            cache.GetOrAdd(
+            cache.GetOrAdd( // Compute retry from the inputs supplied in the following call.
                 1,
                 static _ => 10);
 

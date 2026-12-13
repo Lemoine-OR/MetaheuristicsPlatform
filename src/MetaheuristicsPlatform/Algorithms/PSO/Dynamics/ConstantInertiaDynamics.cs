@@ -32,7 +32,7 @@ public sealed class ConstantInertiaDynamics :
     /// <returns>The coefficients to use for this iteration.</returns>
     public PsoVelocityCoefficients GetCoefficients( // Obtains the velocity-update coefficients for a search iteration.
         long iteration) => // Search iteration at which this operation is invoked.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             InertiaWeight,
             1.0);
 } // End the scope of the members that make up ConstantInertiaDynamics.

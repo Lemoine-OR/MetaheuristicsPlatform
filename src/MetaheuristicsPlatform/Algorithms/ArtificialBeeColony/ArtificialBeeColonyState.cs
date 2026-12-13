@@ -19,7 +19,7 @@ public enum ArtificialBeeColonyPhase // Canonical ABC lifecycle phase.
 public sealed record ArtificialBeeColonyState(
     int Cycle,
     ArtificialBeeColonyPhase Phase,
-    int FoodSourceCount,
-    int AbandonmentLimit,
+    int FoodSourceCount, // Use the caller's food source count to scope this operation.
+    int AbandonmentLimit, // Use the caller's abandonment limit to scope this operation.
     int ScoutReinitializations,
     double? CycleBestFitness);

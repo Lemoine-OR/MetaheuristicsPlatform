@@ -48,8 +48,8 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
             random.NextInt32(population.Count);
 
         for (int draw = 1;
-             draw < TournamentSize;
-             draw++)
+             draw < TournamentSize; // Keep this pass within the range ending at TournamentSize.
+             draw++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the draw index.
             int challengerIndex = // Record the challenger index for later lookup or update.
                 random.NextInt32(population.Count);
@@ -63,6 +63,6 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing draw.
 
-        return bestIndex;
+        return bestIndex; // Pass the resulting best index back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up TournamentGeneticParentSelectionMethod.

@@ -16,8 +16,8 @@ public sealed class CaseBasedHyperHeuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CaseBasedHyperHeuristic,
-            Name = "Case-Based Heuristic Selection",
-            Acronym = "CB-HH",
+            Name = "Case-Based Heuristic Selection", // Set the constructed object's name before using it.
+            Acronym = "CB-HH", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -39,7 +39,7 @@ public sealed class CaseBasedHyperHeuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     CaseBasedHyperHeuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
 /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
 /// <param name="domain">Domain that supplies objective evaluation and low-level heuristics.</param>
@@ -65,7 +65,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         HyperHeuristicCandidate current = // Compute the incumbent solution once for the operations that follow.
             HyperHeuristicToolkit.Initialize(domain, random, ref evaluations); // Compute the incumbent solution using the operation and inputs below.
         HyperHeuristicCandidate best = // Keep the best available while comparing subsequent candidates.
-            new(current.Solution.Clone(), current.Objective);
+            new(current.Solution.Clone(), current.Objective); // Construct the value used for the best solution retained so far before invoking its consumers.
         List<string> trace = new(parameters.MaximumIterations);
         int count = domain.Heuristics.Count;
         List<CaseRecord> cases = new();
@@ -97,7 +97,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             trace.Add(domain.Heuristics[selected].Id);
         } // Finish the current indexed update before advancing iteration.
 
-        return HyperHeuristicToolkit.Result(
+        return HyperHeuristicToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 

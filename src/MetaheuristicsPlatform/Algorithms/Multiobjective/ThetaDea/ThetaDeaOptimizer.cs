@@ -18,15 +18,15 @@ public sealed class ThetaDeaOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ThetaDea,
-            Name = "Theta-Dominance Evolutionary Algorithm",
-            Acronym = "theta-DEA",
+            Name = "Theta-Dominance Evolutionary Algorithm", // Set the constructed object's name before using it.
+            Acronym = "theta-DEA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-            Mechanisms = MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = new[] { ThetaDeaReferences.YuanXuWangYao2016 }
-        };
+            References = new[] { ThetaDeaReferences.YuanXuWangYao2016 } // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -59,17 +59,17 @@ public sealed class ThetaDeaOptimizer :
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         double[][] references =
-            ReferenceDirectionUtilities.DasDennis(
+            ReferenceDirectionUtilities.DasDennis( // Compute references from the inputs supplied in the following call.
                 problem.ObjectiveCount,
                 parameters.ReferenceDivisions); // Use the configured reference divisions for this operation.
 
         double mutationProbability =
-            parameters.MutationProbability < 0
+            parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
-             generation < parameters.MaximumGenerations;
+             generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -81,7 +81,7 @@ public sealed class ThetaDeaOptimizer :
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             List<MoCandidate> offspring =
-                new(parameters.PopulationSize);
+                new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count <
                    parameters.PopulationSize)
@@ -99,7 +99,7 @@ public sealed class ThetaDeaOptimizer :
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
                 double[] child =
-                    MultiobjectiveToolkit.SbxChild(
+                    MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position,
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
@@ -124,7 +124,7 @@ public sealed class ThetaDeaOptimizer :
             } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
-                new(population.Count + offspring.Count);
+                new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
             union.AddRange(population);
             union.AddRange(offspring);
@@ -161,7 +161,7 @@ public sealed class ThetaDeaOptimizer :
         double[][] normalized =
             candidates
                 .Select(
-                    candidate =>
+                    candidate => // Use the candidate solution supplied by the caller.
                         MultiobjectiveAdvancedToolkit.NormalizeObjectives(
                             candidate, // Pass the candidate solution to NormalizeObjectives.
                             candidates,
@@ -174,11 +174,11 @@ public sealed class ThetaDeaOptimizer :
         for (int i = 0; i < candidates.Count; i++)
         { // Process the current item selected by the i index.
             var association =
-                ReferenceDirectionUtilities.Associate(
+                ReferenceDirectionUtilities.Associate( // Compute association from the inputs supplied in the following call.
                     normalized[i],
                     references);
 
-            pbi[i] =
+            pbi[i] = // Store this step's value in the selected entry of pbi.
                 MultiobjectiveAdvancedToolkit.Pbi(
                     normalized[i],
                     references[association.Reference],
@@ -189,7 +189,7 @@ public sealed class ThetaDeaOptimizer :
                     out List<int>? indices))
             {
                 indices = new(); // Update the selected indices for the current search step.
-                clusters[association.Reference] = indices;
+                clusters[association.Reference] = indices; // Store this step's value in the selected entry of clusters.
             }
 
             indices.Add(i);

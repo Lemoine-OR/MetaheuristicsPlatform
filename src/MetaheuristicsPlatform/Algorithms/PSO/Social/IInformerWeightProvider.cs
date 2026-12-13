@@ -10,8 +10,8 @@ public interface IInformerWeightProvider
     /// The provider does not need to normalize them.
     /// </summary>
     void GetWeights(
-        int particle,
-        PsoSocialContext context,
+        int particle, // Use the index of the particle being processed supplied by the caller.
+        PsoSocialContext context, // Use the context carrying run state and services supplied by the caller.
         ReadOnlySpan<int> informers,
-        Span<double> weights);
+        Span<double> weights); // Use the configured weight data supplied by the caller.
 } // End the scope of the members that make up IInformerWeightProvider.

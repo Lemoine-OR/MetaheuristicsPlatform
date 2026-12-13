@@ -10,9 +10,9 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
     public void AcceptanceProbabilityMatchesMetropolisEquation()
     { // Set up the input and exercise the contract under test.
         double probability =
-            MetropolisAcceptancePolicy.AcceptanceProbability(
-                degradation: 2.0,
-                temperature: 2.0);
+            MetropolisAcceptancePolicy.AcceptanceProbability( // Compute probability from the inputs supplied in the following call.
+                degradation: 2.0, // Set the degradation input explicitly for AcceptanceProbability.
+                temperature: 2.0); // Set the temperature input explicitly for AcceptanceProbability.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             Math.Exp(-1.0), // Supply the expected value from the fixture's contract.
@@ -44,8 +44,8 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
         0.0)]
     public void DegradationIsSenseAware(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double current,
-        double candidate,
+        double current, // Use the incumbent solution supplied by the caller.
+        double candidate, // Use the candidate solution supplied by the caller.
         double expected)
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -63,13 +63,13 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
         double temperature = // Compute the current temperature once for the operations that follow.
             SimulatedAnnealingTemperature // Compute the current temperature using the operation and inputs below.
                 .FromWorseningAcceptanceProbability(
-                    degradation: 5.0,
-                    targetAcceptanceProbability: 0.8);
+                    degradation: 5.0, // Set the degradation input explicitly for FromWorseningAcceptanceProbability.
+                    targetAcceptanceProbability: 0.8); // Set the target acceptance probability input explicitly for FromWorseningAcceptanceProbability.
 
         double recovered =
             MetropolisAcceptancePolicy
                 .AcceptanceProbability(
-                    degradation: 5.0,
+                    degradation: 5.0, // Set the degradation input explicitly for AcceptanceProbability.
                     temperature); // Pass the current temperature to AcceptanceProbability.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

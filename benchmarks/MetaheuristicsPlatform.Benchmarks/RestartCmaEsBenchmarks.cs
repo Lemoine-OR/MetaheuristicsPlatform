@@ -24,10 +24,10 @@ public class RestartCmaEsBenchmarks // Keep the benchmark operation with the reu
     private readonly RestartCmaEsParameters _parameters =
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
-            InitialPopulationSize = 10,
-            MaximumRestarts = 2,
-            MaximumGenerationsPerRestart = 5,
-            InitialStepSize = 1.0
+            InitialPopulationSize = 10, // Set the constructed object's initial population size before using it.
+            MaximumRestarts = 2, // Set the constructed object's maximum restarts before using it.
+            MaximumGenerationsPerRestart = 5, // Set the constructed object's maximum generations per restart before using it.
+            InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.

@@ -2,9 +2,9 @@
 param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repository containing this script while allowing an explicit checkout.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
-$catalogPath=Join-Path $Root "docs\algorithm-catalog.json"
-$pagePath=Join-Path $Root "docs\\pages\\algorithms\\multi-verse-optimizer-mirjalili-mirjalili-hatamlou-2016.md"
-$sourcePath=Join-Path $Root "src\\MetaheuristicsPlatform\\Algorithms\\MultiVerseOptimizer\\MultiVerseOptimizer.cs"
+$catalogPath=Join-Path $Root "docs\algorithm-catalog.json" # Resolve the input path used for the subsequent read or validation.
+$pagePath=Join-Path $Root "docs\\pages\\algorithms\\multi-verse-optimizer-mirjalili-mirjalili-hatamlou-2016.md" # Resolve the input path used for the subsequent read or validation.
+$sourcePath=Join-Path $Root "src\\MetaheuristicsPlatform\\Algorithms\\MultiVerseOptimizer\\MultiVerseOptimizer.cs" # Resolve the input path used for the subsequent read or validation.
 foreach($requiredPath in @($catalogPath,$pagePath,$sourcePath)){if(-not(Test-Path -LiteralPath $requiredPath -PathType Leaf)){throw "Scientific contract missing required file '$requiredPath'."}}
 $catalog=[System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8)|ConvertFrom-Json
 $entry=@($catalog.algorithms|Where-Object{[string]$_.id -eq "multi-verse-optimizer-mirjalili-mirjalili-hatamlou-2016"})

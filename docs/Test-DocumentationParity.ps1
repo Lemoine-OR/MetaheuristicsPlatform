@@ -279,7 +279,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
         } # Continue only after the expected content has been found.
     } # Finish checking this marker before advancing the required list.
 
-    $sourcePath =
+    $sourcePath = # Resolve the input path used for the subsequent read or validation.
         Join-Path $Root $algorithm.sourcePath
 
     if (-not (Test-Path $sourcePath)) { # Check that the required path exists before accessing it.
@@ -885,10 +885,10 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path b
     $xunit2031Violations =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             Get-ChildItem `
-                -LiteralPath $testRoot `
-                -Recurse `
-                -File `
-                -Filter "*.cs" |
+                -LiteralPath $testRoot <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Recurse <# Include nested directories when locating inputs. #> `
+                -File <# Consider only regular files in this enumeration. #> `
+                -Filter "*.cs" | # Limit the enumerated inputs to files matching this filter.
             Where-Object {
                 $source =
                     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.

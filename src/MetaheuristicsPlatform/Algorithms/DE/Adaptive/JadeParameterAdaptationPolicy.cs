@@ -104,24 +104,24 @@ public sealed class JadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            activePopulationSize);
+            activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
         var initial =
-            new DeControlParameters(
+            new DeControlParameters( // Construct the value used for initial before invoking its consumers.
                 MeanDifferentialWeight,
                 MeanCrossoverProbability);
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < activePopulationSize;
+             target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             buffers.SetParent(
                 target, // Pass the target candidate index to SetParent.
-                in initial);
+                in initial); // Pass initial by read-only reference to SetParent.
 
             buffers.SetTrial(
                 target, // Pass the target candidate index to SetTrial.
-                in initial);
+                in initial); // Pass initial by read-only reference to SetTrial.
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
 
@@ -142,7 +142,7 @@ public sealed class JadeParameterAdaptationPolicy :
             context.ActivePopulationSize);
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < context.ActivePopulationSize;
+             target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             var random = // Compute the caller's random stream once for the operations that follow.
@@ -150,12 +150,12 @@ public sealed class JadeParameterAdaptationPolicy :
 
             double cr =
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                    DeRandomDistributions.SampleNormal(
+                    DeRandomDistributions.SampleNormal( // Project this proposed value into the permitted interval.
                         random, // Continue sampling from the stream supplied by the caller.
                         MeanCrossoverProbability,
                         DistributionScale),
-                    0.0,
-                    1.0);
+                    0.0, // Supply the smallest value admitted by the projection.
+                    1.0); // Supply the largest value admitted by the projection.
 
             double f;
 
@@ -177,7 +177,7 @@ public sealed class JadeParameterAdaptationPolicy :
             }
 
             var trial =
-                new DeControlParameters(
+                new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
                     f,
                     cr);
 
@@ -216,7 +216,7 @@ public sealed class JadeParameterAdaptationPolicy :
         double sumFSquared = 0.0;
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < feedback.Length;
+             target < feedback.Length; // Keep this pass within the range ending at feedback.Length.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
@@ -231,11 +231,11 @@ public sealed class JadeParameterAdaptationPolicy :
 
             if (!item.Accepted)
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             DeControlParameters successful =
-                buffers.GetTrial(
+                buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
             successes++;
@@ -253,7 +253,7 @@ public sealed class JadeParameterAdaptationPolicy :
 
         if (successes == 0)
         {
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         double arithmeticMeanCr =
@@ -289,8 +289,8 @@ public sealed class JadeParameterAdaptationPolicy :
     } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateActivePopulation(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+        DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
+        int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)

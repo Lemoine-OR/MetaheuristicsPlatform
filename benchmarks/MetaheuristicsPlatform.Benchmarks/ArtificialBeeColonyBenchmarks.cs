@@ -24,9 +24,9 @@ public class ArtificialBeeColonyBenchmarks // Keep the benchmark operation with 
     private readonly ArtificialBeeColonyParameters _parameters =
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
-            FoodSourceCount = 20,
-            MaximumCycles = 15,
-            AbandonmentLimit = 600
+            FoodSourceCount = 20, // Set the constructed object's food source count before using it.
+            MaximumCycles = 15, // Set the constructed object's maximum cycles before using it.
+            AbandonmentLimit = 600 // Set the constructed object's abandonment limit before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.

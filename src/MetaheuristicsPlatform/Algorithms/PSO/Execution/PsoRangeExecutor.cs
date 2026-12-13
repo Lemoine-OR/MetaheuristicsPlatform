@@ -41,7 +41,7 @@ public static class PsoRangeExecutor
         { // Apply the case selected by the size of the inputs or current state.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, particleCount);
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
 
         ForParticlesParallel(particleCount, options, action, cancellationToken);
@@ -49,31 +49,31 @@ public static class PsoRangeExecutor
 
     // Create the range closure only after the caller has selected parallel execution.
     private static void ForParticlesParallel(
-        int particleCount,
-        PsoExecutionOptions options,
+        int particleCount, // Use the number of particles in the swarm supplied by the caller.
+        PsoExecutionOptions options, // Use the configured execution controls supplied by the caller.
         PsoParticleRangeAction action,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Limit intermediate state for ForParticlesParallel to the current operation.
         int maxWorkers =
-            options.MaxDegreeOfParallelism > 0
+            options.MaxDegreeOfParallelism > 0 // Resolve max workers using the condition that selects the appropriate value.
                 ? Math.Min(
-                    options.MaxDegreeOfParallelism,
+                    options.MaxDegreeOfParallelism, // Use this as the first value in the min comparison.
                     particleCount) // Pass the number of particles in the swarm to Min.
                 : Math.Min(
-                    Environment.ProcessorCount,
+                    Environment.ProcessorCount, // Use this as the first value in the min comparison.
                     particleCount); // Pass the number of particles in the swarm to Min.
 
         int requestedRangeCount = // Track the requested range count separately from the candidate data.
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 particleCount, // Pass the number of particles in the swarm to Min.
-                checked(
+                checked( // Compare against this second value before choosing the min.
                     maxWorkers *
                     options.RangesPerWorker));
 
         int rangeSize =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                1,
-                (particleCount +
+                1, // Use this as the first value in the max comparison.
+                (particleCount + // Compare against this second value before choosing the max.
                     requestedRangeCount - 1) /
                 requestedRangeCount);
 
@@ -83,20 +83,20 @@ public static class PsoRangeExecutor
             rangeSize;
 
         var parallelOptions =
-            new ParallelOptions
+            new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                CancellationToken =
+                CancellationToken = // Set the constructed object's cancellation token before using it.
                     cancellationToken,
-                MaxDegreeOfParallelism =
+                MaxDegreeOfParallelism = // Set the constructed object's max degree of parallelism before using it.
                     options.MaxDegreeOfParallelism
-            };
+            }; // Complete the initialized value before exposing it to subsequent work.
 
         // Integer range IDs avoid Partitioner<Tuple<int,int>> and per-range Tuple objects.
         Parallel.For(
             0,
-            actualRangeCount,
+            actualRangeCount, // Use the current actual range count for For.
             parallelOptions,
-            rangeIndex =>
+            rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
                 int start =
                     rangeIndex *
@@ -105,7 +105,7 @@ public static class PsoRangeExecutor
                 int end =
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         particleCount, // Pass the number of particles in the swarm to Min.
-                        start + rangeSize);
+                        start + rangeSize); // Compare against this second value before choosing the min.
 
                 action(start, end);
             });
@@ -121,7 +121,7 @@ public static class PsoRangeExecutor
         Action<int> particleAction)
     { // Limit intermediate state for Sequential to the current operation.
         for (int particle = startInclusive; // Process the particle at the current swarm index.
-             particle < endExclusive;
+             particle < endExclusive; // Keep this pass within the range ending at endExclusive.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             particleAction(particle);

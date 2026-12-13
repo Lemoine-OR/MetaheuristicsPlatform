@@ -48,14 +48,14 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
     { // Limit intermediate state for OnEvent to the current operation.
         if (!optimizationEvent.State.HasBestSolution)
         {
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         lock (_gate)
         { // Keep the critical section under the acquired lock.
             if (_maxPoints.HasValue && _points.Count >= _maxPoints.Value)
             { // Apply the case selected by the size of the inputs or current state.
-                return;
+                return; // Exit this path before performing the remaining work of the operation.
             } // Finish processing the size-dependent case.
 
             _points.Add(new ConvergencePoint(

@@ -115,10 +115,10 @@ public sealed class ShadeSuccessHistoryMemory
                 nameof(weightedLehmerMeanF));
         } // Keep the validation failure inside the guard condition.
 
-        _crossoverProbabilities[Position] =
+        _crossoverProbabilities[Position] = // Store this step's value in the selected entry of _crossoverProbabilities.
             weightedArithmeticMeanCr;
 
-        _differentialWeights[Position] =
+        _differentialWeights[Position] = // Store this step's value in the selected entry of _differentialWeights.
             weightedLehmerMeanF;
 
         Position++;

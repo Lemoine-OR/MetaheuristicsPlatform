@@ -12,7 +12,7 @@ $catalogPath = # Resolve the catalog path before reading its records.
 $pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root "docs\pages\algorithms\biogeography-based-optimization-simon-2008.md"
 
-$sourcePath =
+$sourcePath = # Resolve the input path used for the subsequent read or validation.
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\BiogeographyBasedOptimization\BiogeographyBasedOptimizationOptimizer.cs"
 
 foreach ($requiredPath in @(

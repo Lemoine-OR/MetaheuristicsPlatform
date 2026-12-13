@@ -50,8 +50,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         _upperBounds = upperBounds.ToArray();
 
         for (int index = 0;
-             index < _lowerBounds.Length;
-             index++)
+             index < _lowerBounds.Length; // Keep this pass within the range ending at _lowerBounds.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (!double.IsFinite(_lowerBounds[index]) ||
                 !double.IsFinite(_upperBounds[index]) ||
@@ -105,11 +105,11 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             1.0 / (DistributionIndex + 1.0);
 
         for (int index = 0;
-             index < firstParent.Length;
-             index++)
+             index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (random.NextDouble() >= PerVariableCrossoverProbability)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             double parentA = firstParent[index];
             double parentB = secondParent[index];
@@ -119,9 +119,9 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             if (lower == upper ||
                 Math.Abs(parentA - parentB) <= 1e-14)
             {
-                firstChild[index] = lower == upper ? lower : parentA;
-                secondChild[index] = lower == upper ? lower : parentB;
-                continue;
+                firstChild[index] = lower == upper ? lower : parentA; // Store this step's value in the selected entry of firstChild.
+                secondChild[index] = lower == upper ? lower : parentB; // Store this step's value in the selected entry of secondChild.
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             double y1 = Math.Min(parentA, parentB);
@@ -137,7 +137,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
                 Math.Pow(beta, -(DistributionIndex + 1.0));
 
             double betaQ =
-                randomValue <= 1.0 / alpha
+                randomValue <= 1.0 / alpha // Resolve beta q using the condition that selects the appropriate value.
                     ? Math.Pow(randomValue * alpha, exponent)
                     : Math.Pow(1.0 / (2.0 - randomValue * alpha), exponent);
 
@@ -167,13 +167,13 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
 
             if (random.NextDouble() < 0.5)
             { // Keep the work that requires this condition separate from its alternative.
-                firstChild[index] = childHigh;
-                secondChild[index] = childLow;
+                firstChild[index] = childHigh; // Store this step's value in the selected entry of firstChild.
+                secondChild[index] = childLow; // Store this step's value in the selected entry of secondChild.
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                firstChild[index] = childLow;
-                secondChild[index] = childHigh;
+                firstChild[index] = childLow; // Store this step's value in the selected entry of firstChild.
+                secondChild[index] = childHigh; // Store this step's value in the selected entry of secondChild.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing index.
 
@@ -181,11 +181,11 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     } // End Crossover after resolving its result or failure path.
 
     private void ValidateInsideBounds(
-        IReadOnlyList<double> values)
+        IReadOnlyList<double> values) // Use the coordinate values supplied by the caller.
     { // Check the preconditions handled by ValidateInsideBounds.
         for (int index = 0;
-             index < values.Count;
-             index++)
+             index < values.Count; // Keep this pass within the range ending at values.Count.
+             index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             double value = values[index];
 

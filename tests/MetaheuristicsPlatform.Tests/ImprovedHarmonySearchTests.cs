@@ -14,7 +14,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
     public void DescriptorUsesMahdaviStableIdAndPrimaryDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ImprovedHarmonySearchOptimizer();
+            new ImprovedHarmonySearchOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "improved-harmony-search-mahdavi-fesanghary-damangir-2007", // Supply the expected value from the fixture's contract.
@@ -35,13 +35,13 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
     public void DynamicSchedulesMatchPublishedEquations()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new ImprovedHarmonySearchParameters
+            new ImprovedHarmonySearchParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                MaximumImprovisations = 100,
-                MinimumPitchAdjustmentRate = 0.01,
-                MaximumPitchAdjustmentRate = 0.99,
-                MinimumPitchAdjustmentBandwidth = 0.0001,
-                MaximumPitchAdjustmentBandwidth = 1.0
+                MaximumImprovisations = 100, // Set the constructed object's maximum improvisations before using it.
+                MinimumPitchAdjustmentRate = 0.01, // Set the constructed object's minimum pitch adjustment rate before using it.
+                MaximumPitchAdjustmentRate = 0.99, // Set the constructed object's maximum pitch adjustment rate before using it.
+                MinimumPitchAdjustmentBandwidth = 0.0001, // Set the constructed object's minimum pitch adjustment bandwidth before using it.
+                MaximumPitchAdjustmentBandwidth = 1.0 // Set the constructed object's maximum pitch adjustment bandwidth before using it.
             }; // Keep the completed fixture settings together as one input.
 
         double expectedParAtOne =
@@ -49,7 +49,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
             ((0.99 - 0.01) / 100.0);
 
         double expectedBwAtOne =
-            Math.Exp(
+            Math.Exp( // Compute expected bw at one from the inputs supplied in the following call.
                 Math.Log(0.0001 / 1.0) /
                 100.0);
 
@@ -83,12 +83,12 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 1,
-                    HarmonyMemoryConsiderationRate = 1.0,
-                    MinimumPitchAdjustmentRate = 0.0,
-                    MaximumPitchAdjustmentRate = 0.0,
-                    MinimumPitchAdjustmentBandwidth = 0.1,
-                    MaximumPitchAdjustmentBandwidth = 0.1
+                    MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
+                    HarmonyMemoryConsiderationRate = 1.0, // Set the constructed object's harmony memory consideration rate before using it.
+                    MinimumPitchAdjustmentRate = 0.0, // Set the constructed object's minimum pitch adjustment rate before using it.
+                    MaximumPitchAdjustmentRate = 0.0, // Set the constructed object's maximum pitch adjustment rate before using it.
+                    MinimumPitchAdjustmentBandwidth = 0.1, // Set the constructed object's minimum pitch adjustment bandwidth before using it.
+                    MaximumPitchAdjustmentBandwidth = 0.1 // Set the constructed object's maximum pitch adjustment bandwidth before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -118,7 +118,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 10
+                    MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(3),
@@ -149,8 +149,8 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 4,
-                    HarmonyMemoryConsiderationRate = 0.0
+                    MaximumImprovisations = 4, // Set the constructed object's maximum improvisations before using it.
+                    HarmonyMemoryConsiderationRate = 0.0 // Set the constructed object's harmony memory consideration rate before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -196,23 +196,23 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MinimumPitchAdjustmentRate = 0.9,
-                    MaximumPitchAdjustmentRate = 0.1
+                    MinimumPitchAdjustmentRate = 0.9, // Set the constructed object's minimum pitch adjustment rate before using it.
+                    MaximumPitchAdjustmentRate = 0.1 // Set the constructed object's maximum pitch adjustment rate before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MinimumPitchAdjustmentBandwidth = 0.0
+                    MinimumPitchAdjustmentBandwidth = 0.0 // Set the constructed object's minimum pitch adjustment bandwidth before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentException>(
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MinimumPitchAdjustmentBandwidth = 2.0,
-                    MaximumPitchAdjustmentBandwidth = 1.0
+                    MinimumPitchAdjustmentBandwidth = 2.0, // Set the constructed object's minimum pitch adjustment bandwidth before using it.
+                    MaximumPitchAdjustmentBandwidth = 1.0 // Set the constructed object's maximum pitch adjustment bandwidth before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -244,12 +244,12 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
             new ImprovedHarmonySearchParameters
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 8, // Fix the number of retained harmonies in the fixture.
-                MaximumImprovisations = 20,
-                HarmonyMemoryConsiderationRate = 0.9,
-                MinimumPitchAdjustmentRate = 0.01,
-                MaximumPitchAdjustmentRate = 0.99,
-                MinimumPitchAdjustmentBandwidth = 0.0001,
-                MaximumPitchAdjustmentBandwidth = 0.5
+                MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
+                HarmonyMemoryConsiderationRate = 0.9, // Set the constructed object's harmony memory consideration rate before using it.
+                MinimumPitchAdjustmentRate = 0.01, // Set the constructed object's minimum pitch adjustment rate before using it.
+                MaximumPitchAdjustmentRate = 0.99, // Set the constructed object's maximum pitch adjustment rate before using it.
+                MinimumPitchAdjustmentBandwidth = 0.0001, // Set the constructed object's minimum pitch adjustment bandwidth before using it.
+                MaximumPitchAdjustmentBandwidth = 0.5 // Set the constructed object's maximum pitch adjustment bandwidth before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -259,7 +259,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
 
     private static ContinuousOptimizationProblem
         CreateLinearProblem(OptimizationSense sense) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1, // Size this bounded fixture to the required number of coordinates.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
@@ -269,7 +269,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.

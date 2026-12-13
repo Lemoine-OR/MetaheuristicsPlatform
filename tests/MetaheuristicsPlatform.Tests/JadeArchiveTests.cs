@@ -9,9 +9,9 @@ public sealed class JadeArchiveTests // Group the scenarios that exercise this f
     public void IndexedArchiveReadReturnsOwnedSnapshot()
     { // Set up the input and exercise the contract under test.
         var archive =
-            new DeExternalArchive(
-                capacity: 4,
-                dimension: 3);
+            new DeExternalArchive( // Construct the value used for the donor or solution archive before invoking its consumers.
+                capacity: 4, // Set the capacity input explicitly for DeExternalArchive.
+                dimension: 3); // Set the dimension input explicitly for DeExternalArchive.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
@@ -19,13 +19,13 @@ public sealed class JadeArchiveTests // Group the scenarios that exercise this f
                 .Create(123UL);
 
         double[] source =
-            new[] { 1.0, 2.0, 3.0 };
+            new[] { 1.0, 2.0, 3.0 }; // Reserve the ordered storage for source before its entries are used.
 
         archive.Add(
             source,
             random); // Pass the caller's random stream to Add.
 
-        source[0] = 999.0;
+        source[0] = 999.0; // Store this step's value in the selected entry of source.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] { 1.0, 2.0, 3.0 }, // Supply the expected value from the fixture's contract.
@@ -36,9 +36,9 @@ public sealed class JadeArchiveTests // Group the scenarios that exercise this f
     public void FullArchiveNeverExceedsConfiguredCapacity()
     { // Set up the input and exercise the contract under test.
         var archive =
-            new DeExternalArchive(
-                capacity: 3,
-                dimension: 2);
+            new DeExternalArchive( // Construct the value used for the donor or solution archive before invoking its consumers.
+                capacity: 3, // Set the capacity input explicitly for DeExternalArchive.
+                dimension: 2); // Set the dimension input explicitly for DeExternalArchive.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
@@ -46,11 +46,11 @@ public sealed class JadeArchiveTests // Group the scenarios that exercise this f
                 .Create(456UL);
 
         for (int i = 0;
-             i < 100;
-             i++)
+             i < 100; // Keep this pass within the range ending at 100.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             double[] value =
-                new[] { (double)i, -i };
+                new[] { (double)i, -i }; // Reserve the ordered storage for value before its entries are used.
 
             archive.Add(
                 value,

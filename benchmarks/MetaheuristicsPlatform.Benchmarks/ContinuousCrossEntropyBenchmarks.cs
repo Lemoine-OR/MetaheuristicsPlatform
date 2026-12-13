@@ -24,10 +24,10 @@ public class ContinuousCrossEntropyBenchmarks // Keep the benchmark operation wi
     private readonly ContinuousCrossEntropyParameters _parameters =
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
-            SampleCount = 100,
-            EliteFraction = 0.10,
+            SampleCount = 100, // Set the constructed object's sample count before using it.
+            EliteFraction = 0.10, // Set the constructed object's elite fraction before using it.
             MaximumIterations = 10, // Bound the number of search updates this fixture can run.
-            MinimumStandardDeviation = 1e-14
+            MinimumStandardDeviation = 1e-14 // Set the constructed object's minimum standard deviation before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.

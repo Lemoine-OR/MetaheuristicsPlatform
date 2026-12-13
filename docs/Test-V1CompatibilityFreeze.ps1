@@ -112,41 +112,41 @@ function Read-Json([string]$Path) { # Keep the work and temporary values for Rea
     )
 } # Return control to the caller after Read-Json completes.
 
-$manifestPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+$manifestPath = # Resolve the input path used for the subsequent read or validation.
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-compatibility-freeze-manifest.json"
 
 $catalogBaselinePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-scientific-catalog-baseline.json"
 
 $apiBaselinePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-public-api-baseline.json"
 
 $currentCatalogPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
 $manifest =
     Read-Json `
-        -Path $manifestPath
+        -Path $manifestPath # Use this path as the location for the file operation.
 
 $catalogBaseline =
     Read-Json `
-        -Path $catalogBaselinePath
+        -Path $catalogBaselinePath # Use this path as the location for the file operation.
 
 $apiBaseline =
     Read-Json `
-        -Path $apiBaselinePath
+        -Path $apiBaselinePath # Use this path as the location for the file operation.
 
 $currentCatalog =
     Read-Json `
-        -Path $currentCatalogPath
+        -Path $currentCatalogPath # Use this path as the location for the file operation.
 
 if ([string]$manifest.baselineRelease -ne "1.0.0") { # Check the stated validation precondition.
     throw "Unexpected v1 freeze baseline release." # Stop before proceeding with invalid or incomplete inputs.

@@ -24,9 +24,9 @@ public sealed class LinearDePopulationSizeReductionPolicy :
 
         long boundedEvaluations =
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                context.FunctionEvaluations,
-                0L,
-                context.MaximumFunctionEvaluations);
+                context.FunctionEvaluations, // Project this proposed value into the permitted interval.
+                0L, // Supply the smallest value admitted by the projection.
+                context.MaximumFunctionEvaluations); // Supply the largest value admitted by the projection.
 
         double progress =
             (double)boundedEvaluations /
@@ -43,14 +43,14 @@ public sealed class LinearDePopulationSizeReductionPolicy :
                 interpolated,
                 MidpointRounding.AwayFromZero);
 
-        return Math.Clamp(
+        return Math.Clamp( // Return the result of the operation configured by the following arguments.
             target, // Pass the target candidate index to Clamp.
-            context.MinimumPopulationSize,
-            context.InitialPopulationSize);
+            context.MinimumPopulationSize, // Supply the smallest value admitted by the projection.
+            context.InitialPopulationSize); // Supply the largest value admitted by the projection.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static void Validate(
-        in DePopulationSizeContext context)
+        in DePopulationSizeContext context) // Use the context carrying run state and services supplied by the caller.
     { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0)
         { // Stop at the input or state boundary when the preceding guard fails.

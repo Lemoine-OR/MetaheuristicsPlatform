@@ -17,15 +17,15 @@ public sealed class Spea2Optimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Spea2,
-            Name = "Strength Pareto Evolutionary Algorithm 2",
-            Acronym = "SPEA2",
+            Name = "Strength Pareto Evolutionary Algorithm 2", // Set the constructed object's name before using it.
+            Acronym = "SPEA2", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-            Mechanisms = MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = new[] { Spea2References.ZitzlerLaumannsThiele2001 }
-        };
+            References = new[] { Spea2References.ZitzlerLaumannsThiele2001 } // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -59,18 +59,18 @@ public sealed class Spea2Optimizer :
         List<MoCandidate> archive = new();
 
         double mutationProbability =
-            parameters.MutationProbability < 0
+            parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
-             generation < parameters.MaximumGenerations;
+             generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             List<MoCandidate> union =
-                new(population.Count + archive.Count);
+                new(population.Count + archive.Count); // Construct the value used for union before invoking its consumers.
 
             union.AddRange(population);
             union.AddRange(archive);
@@ -90,7 +90,7 @@ public sealed class Spea2Optimizer :
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             List<MoCandidate> offspring =
-                new(parameters.PopulationSize);
+                new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count <
                    parameters.PopulationSize)
@@ -108,7 +108,7 @@ public sealed class Spea2Optimizer :
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
                 double[] child =
-                    MultiobjectiveToolkit.SbxChild(
+                    MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position,
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
@@ -167,15 +167,15 @@ public sealed class Spea2Optimizer :
         {
             normalized = new double[n][];
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
-                normalized[i] = MultiobjectiveAdvancedToolkit.NormalizeObjectives(
+                normalized[i] = MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Store this step's value in the selected entry of normalized.
                     candidates[i], candidates, senses);
         }
 
 
         int k =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                1,
-                (int)Math.Sqrt(n));
+                1, // Use this as the first value in the max comparison.
+                (int)Math.Sqrt(n)); // Compare against this second value before choosing the max.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
@@ -194,7 +194,7 @@ public sealed class Spea2Optimizer :
             for (int j = 0; j < n; j++)
             { // Process the current item selected by the j index.
                 if (i == j)
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
 
                 distances.Add(
                     normalized is null
@@ -207,12 +207,12 @@ public sealed class Spea2Optimizer :
             distances.Sort();
 
             double sigma =
-                distances.Count == 0
+                distances.Count == 0 // Resolve sigma using the condition that selects the appropriate value.
                     ? double.PositiveInfinity
                     : distances[
                         Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                            k - 1,
-                            distances.Count - 1)];
+                            k - 1, // Use this as the first value in the min comparison.
+                            distances.Count - 1)]; // Compare against this second value before choosing the min.
 
             double density =
                 1.0 /
@@ -225,7 +225,7 @@ public sealed class Spea2Optimizer :
 
     private static List<MoCandidate> EnvironmentalSelection(
         IReadOnlyList<MoCandidate> union,
-        int archiveSize,
+        int archiveSize, // Use the caller's archive size to scope this operation.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<MoCandidate> selected =
@@ -235,9 +235,9 @@ public sealed class Spea2Optimizer :
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         if (selected.Count > archiveSize)
-            return MultiobjectiveAdvancedToolkit.TruncateByNearestNeighbor(
+            return MultiobjectiveAdvancedToolkit.TruncateByNearestNeighbor( // Return the result of the operation configured by the following arguments.
                 selected,
-                archiveSize,
+                archiveSize, // Use the current archive size for TruncateByNearestNeighbor.
                 senses); // Pass the directions for the objective coordinates to TruncateByNearestNeighbor.
 
         if (selected.Count < archiveSize)
@@ -250,7 +250,7 @@ public sealed class Spea2Optimizer :
             foreach (MoCandidate candidate in remaining)
             { // Handle the current candidate from the input sequence.
                 if (selected.Count >= archiveSize)
-                    break;
+                    break; // End the current traversal once this branch establishes its outcome.
 
                 selected.Add(
                     MultiobjectiveToolkit.Clone(
@@ -258,6 +258,6 @@ public sealed class Spea2Optimizer :
             } // Finish the current candidate before advancing the sequence.
         } // Finish processing the size-dependent case.
 
-        return selected;
+        return selected; // Pass the resulting selected back to the caller.
     } // End EnvironmentalSelection after resolving its result or failure path.
 } // End the scope of the members that make up Spea2Optimizer.

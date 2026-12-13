@@ -112,7 +112,7 @@ public sealed class ClonedTrajectoryStepExecutor<
                 out double deltaCandidateObjective))
         {
             var deltaContext =
-                new TrajectoryAcceptanceContext(
+                new TrajectoryAcceptanceContext( // Construct the value used for delta context before invoking its consumers.
                     sense, // Pass the objective direction to TrajectoryAcceptanceContext.
                     iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
                     currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
@@ -120,19 +120,19 @@ public sealed class ClonedTrajectoryStepExecutor<
                     bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
             bool accepted =
-                _acceptancePolicy.ShouldAccept(
-                    in deltaContext,
+                _acceptancePolicy.ShouldAccept( // Compute accepted from the inputs supplied in the following call.
+                    in deltaContext, // Pass deltaContext by read-only reference to ShouldAccept.
                     random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
             {
                 TSolution acceptedCandidate =
-                    _solutionCloner(
+                    _solutionCloner( // Compute accepted candidate from the inputs supplied in the following call.
                         in solution); // Pass the solution representation to _solutionCloner.
 
                 _moveOperator.Apply(
-                    ref acceptedCandidate,
-                    in move);
+                    ref acceptedCandidate, // Allow Apply to update acceptedCandidate in the caller's storage.
+                    in move); // Pass move by read-only reference to Apply.
 
                 solution = // Update the solution representation for the current search step.
                     acceptedCandidate;
@@ -140,19 +140,19 @@ public sealed class ClonedTrajectoryStepExecutor<
 
             return // Package this path's result using TrajectoryStepResult.
                 new TrajectoryStepResult(
-                    Accepted: accepted,
-                    UsedDeltaEvaluation: true,
-                    MoveApplied: accepted,
-                    MoveUndone: false,
+                    Accepted: accepted, // Set the accepted input explicitly for TrajectoryStepResult.
+                    UsedDeltaEvaluation: true, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
+                    MoveApplied: accepted, // Set the move applied input explicitly for TrajectoryStepResult.
+                    MoveUndone: false, // Set the move undone input explicitly for TrajectoryStepResult.
                     PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
                         currentObjective,
-                    CandidateObjective:
+                    CandidateObjective: // Set the candidate objective input explicitly for TrajectoryStepResult.
                         deltaCandidateObjective,
-                    ResultingObjective:
+                    ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
                             ? deltaCandidateObjective
                             : currentObjective,
-                    Quality:
+                    Quality: // Set the quality input explicitly for TrajectoryStepResult.
                         deltaContext.Quality);
         }
 
@@ -162,7 +162,7 @@ public sealed class ClonedTrajectoryStepExecutor<
 
         _moveOperator.Apply(
             ref candidate, // Pass the candidate solution to the update or repair operation.
-            in move);
+            in move); // Pass move by read-only reference to Apply.
 
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -171,7 +171,7 @@ public sealed class ClonedTrajectoryStepExecutor<
                 in candidate); // Pass the candidate solution to _objectiveEvaluator.
 
         var fullContext =
-            new TrajectoryAcceptanceContext(
+            new TrajectoryAcceptanceContext( // Construct the value used for full context before invoking its consumers.
                 sense, // Pass the objective direction to TrajectoryAcceptanceContext.
                 iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
                 currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
@@ -179,8 +179,8 @@ public sealed class ClonedTrajectoryStepExecutor<
                 bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
         bool fullAccepted =
-            _acceptancePolicy.ShouldAccept(
-                in fullContext,
+            _acceptancePolicy.ShouldAccept( // Compute full accepted from the inputs supplied in the following call.
+                in fullContext, // Pass fullContext by read-only reference to ShouldAccept.
                 random); // Pass the caller's random stream to ShouldAccept.
 
         if (fullAccepted)
@@ -191,19 +191,19 @@ public sealed class ClonedTrajectoryStepExecutor<
 
         return // Package this path's result using TrajectoryStepResult.
             new TrajectoryStepResult(
-                Accepted: fullAccepted,
-                UsedDeltaEvaluation: false,
-                MoveApplied: true,
-                MoveUndone: false,
+                Accepted: fullAccepted, // Set the accepted input explicitly for TrajectoryStepResult.
+                UsedDeltaEvaluation: false, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
+                MoveApplied: true, // Set the move applied input explicitly for TrajectoryStepResult.
+                MoveUndone: false, // Set the move undone input explicitly for TrajectoryStepResult.
                 PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
                     currentObjective,
                 CandidateObjective: // Pass the proposed candidate objective to TrajectoryStepResult.
                     candidateObjective,
-                ResultingObjective:
+                ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                     fullAccepted
                         ? candidateObjective
                         : currentObjective,
-                Quality:
+                Quality: // Set the quality input explicitly for TrajectoryStepResult.
                     fullContext.Quality);
     } // End Execute after resolving its result or failure path.
 } // End the scope of the members that make up ClonedTrajectoryStepExecutor.

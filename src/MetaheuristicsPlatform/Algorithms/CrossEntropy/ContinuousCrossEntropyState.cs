@@ -15,8 +15,8 @@ public enum CrossEntropyPhase // Lifecycle phase of the continuous Cross-Entropy
 public readonly record struct ContinuousCrossEntropyState(
     int Iteration,
     CrossEntropyPhase Phase,
-    int SampleCount,
-    int EliteCount,
+    int SampleCount, // Use the caller's sample count to scope this operation.
+    int EliteCount, // Use the caller's elite count to scope this operation.
     double MeanSmoothing,
     double DynamicStandardDeviationSmoothing,
     double MinimumCoordinateStandardDeviation,

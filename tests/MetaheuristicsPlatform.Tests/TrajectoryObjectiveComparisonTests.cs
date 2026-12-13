@@ -38,8 +38,8 @@ public sealed class TrajectoryObjectiveComparisonTests // Group the scenarios th
         TrajectoryTransitionQuality.Equal)]
     public void ClassificationIsSenseAware(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double candidate,
-        double current,
+        double candidate, // Use the candidate solution supplied by the caller.
+        double current, // Use the incumbent solution supplied by the caller.
         TrajectoryTransitionQuality expected)
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.

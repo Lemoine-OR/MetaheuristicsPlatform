@@ -32,22 +32,22 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = "reduced-variable-neighborhood-search",
-        Name = "Reduced Variable Neighborhood Search",
-        Acronym = "RVNS",
+        Name = "Reduced Variable Neighborhood Search", // Set the constructed object's name before using it.
+        Acronym = "RVNS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Integer | SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[]
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.MladenovicHansen1997,
             VariableNeighborhoodSearchReferences.HansenMladenovic2001,
             AdvancedVariableNeighborhoodSearchReferences.HansenMladenovicTodosijevicHanafi2017
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -119,7 +119,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
                     acceptedCandidates++;
                     neighborhoodIndex = 0;
                 } // Keep the improvement update within the successful comparison branch.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
                 } // Finish the alternative path before continuing.
@@ -162,32 +162,32 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         } // Continue into the operation only when the guard permits it.
 
         var copy =
-            new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];
+            new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count]; // Reserve the ordered storage for copy before its entries are used.
 
         for (int i = 0; i < shakingNeighborhoods.Count; i++)
         { // Process the current item selected by the i index.
-            copy[i] = shakingNeighborhoods[i] ??
+            copy[i] = shakingNeighborhoods[i] ?? // Store this step's value in the selected entry of copy.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Shaking neighborhoods must not contain null entries.",
                     nameof(shakingNeighborhoods));
         } // Finish the current indexed update before advancing i.
 
-        return copy;
+        return copy; // Pass the resulting copy back to the caller.
     } // Finish the transfer before its destination is used by subsequent operations.
 
     private static AdvancedVariableNeighborhoodSearchState CreateState(
         string variant,
         int cyclesCompleted,
-        int neighborhoodIndex,
-        int neighborhoodCount,
+        int neighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
+        int neighborhoodCount, // Use the caller's neighborhood count to scope this operation.
         int acceptedCandidates,
         long acceptedLocalMoves,
         int skewedAcceptances) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             variant,
             cyclesCompleted,
             Math.Min(neighborhoodIndex + 1, neighborhoodCount),
-            neighborhoodCount,
+            neighborhoodCount, // Use the current neighborhood count for the target-typed constructor.
             acceptedCandidates,
             acceptedLocalMoves,
             skewedAcceptances);
@@ -231,7 +231,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 
         for (int i = 0; i < localSearchNeighborhoods.Count; i++)
         { // Process the current item selected by the i index.
-            _localSearchNeighborhoods[i] = localSearchNeighborhoods[i] ??
+            _localSearchNeighborhoods[i] = localSearchNeighborhoods[i] ?? // Store this step's value in the selected entry of _localSearchNeighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "VND local-search neighborhoods must not contain null entries.",
                     nameof(localSearchNeighborhoods));
@@ -242,21 +242,21 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = "general-variable-neighborhood-search",
-        Name = "General Variable Neighborhood Search",
-        Acronym = "GVNS",
+        Name = "General Variable Neighborhood Search", // Set the constructed object's name before using it.
+        Acronym = "GVNS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Integer | SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[]
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.HansenMladenovic2001,
             AdvancedVariableNeighborhoodSearchReferences.HansenMladenovicTodosijevicHanafi2017
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -319,7 +319,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                 AdvancedVariableNeighborhoodSearchState state = CreateState( // Compute the current algorithm state once for the operations that follow.
                     "GVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length,
-                    acceptedCandidates, acceptedLocalMoves, 0);
+                    acceptedCandidates, acceptedLocalMoves, 0); // Carry the computed accepted candidates into CreateState.
 
                 TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
                 _shakingNeighborhoods[neighborhoodIndex].Perturb(
@@ -355,7 +355,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                     acceptedCandidates++;
                     neighborhoodIndex = 0;
                 } // Keep the improvement update within the successful comparison branch.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
                 } // Finish the alternative path before continuing.
@@ -363,7 +363,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                 state = CreateState( // Update the current algorithm state for the current search step.
                     "GVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length,
-                    acceptedCandidates, acceptedLocalMoves, 0);
+                    acceptedCandidates, acceptedLocalMoves, 0); // Carry the computed accepted candidates into CreateState.
 
                 stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -380,7 +380,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
             CreateState(
                 "GVNS", parameters.MaximumCycles, _shakingNeighborhoods.Length,
                 _shakingNeighborhoods.Length,
-                acceptedCandidates, acceptedLocalMoves, 0));
+                acceptedCandidates, acceptedLocalMoves, 0)); // Carry the computed accepted candidates into CreateState.
     } // End the run after its result or stopping path has been resolved.
 
     private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods(
@@ -396,32 +396,32 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         } // Continue into the operation only when the guard permits it.
 
         var copy =
-            new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];
+            new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count]; // Reserve the ordered storage for copy before its entries are used.
 
         for (int i = 0; i < shakingNeighborhoods.Count; i++)
         { // Process the current item selected by the i index.
-            copy[i] = shakingNeighborhoods[i] ??
+            copy[i] = shakingNeighborhoods[i] ?? // Store this step's value in the selected entry of copy.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Shaking neighborhoods must not contain null entries.",
                     nameof(shakingNeighborhoods));
         } // Finish the current indexed update before advancing i.
 
-        return copy;
+        return copy; // Pass the resulting copy back to the caller.
     } // Finish the transfer before its destination is used by subsequent operations.
 
     private static AdvancedVariableNeighborhoodSearchState CreateState(
         string variant,
         int cyclesCompleted,
-        int neighborhoodIndex,
-        int neighborhoodCount,
+        int neighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
+        int neighborhoodCount, // Use the caller's neighborhood count to scope this operation.
         int acceptedCandidates,
         long acceptedLocalMoves,
         int skewedAcceptances) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             variant,
             cyclesCompleted,
             Math.Min(neighborhoodIndex + 1, neighborhoodCount),
-            neighborhoodCount,
+            neighborhoodCount, // Use the current neighborhood count for the target-typed constructor.
             acceptedCandidates,
             acceptedLocalMoves,
             skewedAcceptances);
@@ -464,21 +464,21 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = "skewed-variable-neighborhood-search-hansen-mladenovic-2001",
-        Name = "Skewed Variable Neighborhood Search - Hansen-Mladenovic",
-        Acronym = "SVNS",
+        Name = "Skewed Variable Neighborhood Search - Hansen-Mladenovic", // Set the constructed object's name before using it.
+        Acronym = "SVNS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
-        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
+        SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Integer | SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[]
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             VariableNeighborhoodSearchReferences.HansenMladenovic2001,
             AdvancedVariableNeighborhoodSearchReferences.HansenMladenovicTodosijevicHanafi2017
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -538,7 +538,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                 AdvancedVariableNeighborhoodSearchState state = CreateState( // Compute the current algorithm state once for the operations that follow.
                     "SVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length,
-                    acceptedCandidates, acceptedLocalMoves, skewedAcceptances);
+                    acceptedCandidates, acceptedLocalMoves, skewedAcceptances); // Carry the computed accepted candidates into CreateState.
 
                 TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
                 _shakingNeighborhoods[neighborhoodIndex].Perturb(
@@ -582,7 +582,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                     } // Keep the validation failure inside the guard condition.
 
                     double skewedCandidate =
-                        problem.Sense == OptimizationSense.Minimize
+                        problem.Sense == OptimizationSense.Minimize // Resolve skewed candidate using the condition that selects the appropriate value.
                             ? candidateFitness - parameters.Alpha * distance
                             : candidateFitness + parameters.Alpha * distance;
 
@@ -602,7 +602,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                     acceptedCandidates++;
                     neighborhoodIndex = 0;
                 } // Finish the selected case before the common continuation.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
                 } // Finish the alternative path before continuing.
@@ -610,7 +610,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                 state = CreateState( // Update the current algorithm state for the current search step.
                     "SVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length,
-                    acceptedCandidates, acceptedLocalMoves, skewedAcceptances);
+                    acceptedCandidates, acceptedLocalMoves, skewedAcceptances); // Carry the computed accepted candidates into CreateState.
 
                 stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -627,7 +627,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
             CreateState(
                 "SVNS", parameters.MaximumCycles, _shakingNeighborhoods.Length,
                 _shakingNeighborhoods.Length,
-                acceptedCandidates, acceptedLocalMoves, skewedAcceptances));
+                acceptedCandidates, acceptedLocalMoves, skewedAcceptances)); // Carry the computed accepted candidates into CreateState.
     } // End the run after its result or stopping path has been resolved.
 
     private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods(
@@ -643,32 +643,32 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         } // Continue into the operation only when the guard permits it.
 
         var copy =
-            new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];
+            new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count]; // Reserve the ordered storage for copy before its entries are used.
 
         for (int i = 0; i < shakingNeighborhoods.Count; i++)
         { // Process the current item selected by the i index.
-            copy[i] = shakingNeighborhoods[i] ??
+            copy[i] = shakingNeighborhoods[i] ?? // Store this step's value in the selected entry of copy.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Shaking neighborhoods must not contain null entries.",
                     nameof(shakingNeighborhoods));
         } // Finish the current indexed update before advancing i.
 
-        return copy;
+        return copy; // Pass the resulting copy back to the caller.
     } // Finish the transfer before its destination is used by subsequent operations.
 
     private static AdvancedVariableNeighborhoodSearchState CreateState(
         string variant,
         int cyclesCompleted,
-        int neighborhoodIndex,
-        int neighborhoodCount,
+        int neighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
+        int neighborhoodCount, // Use the caller's neighborhood count to scope this operation.
         int acceptedCandidates,
         long acceptedLocalMoves,
         int skewedAcceptances) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             variant,
             cyclesCompleted,
             Math.Min(neighborhoodIndex + 1, neighborhoodCount),
-            neighborhoodCount,
+            neighborhoodCount, // Use the current neighborhood count for the target-typed constructor.
             acceptedCandidates,
             acceptedLocalMoves,
             skewedAcceptances);

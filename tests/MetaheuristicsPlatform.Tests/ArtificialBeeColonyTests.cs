@@ -13,7 +13,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     public void DescriptorUsesCanonicalStableIdAndDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ArtificialBeeColonyOptimizer();
+            new ArtificialBeeColonyOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "artificial-bee-colony-karaboga-basturk-2007", // Supply the expected value from the fixture's contract.
@@ -34,9 +34,9 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
                 CreateSphere(3),
                 new ArtificialBeeColonyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    FoodSourceCount = 4,
-                    MaximumCycles = 1,
-                    AbandonmentLimit = 1000
+                    FoodSourceCount = 4, // Set the constructed object's food source count before using it.
+                    MaximumCycles = 1, // Set the constructed object's maximum cycles before using it.
+                    AbandonmentLimit = 1000 // Set the constructed object's abandonment limit before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -59,9 +59,9 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
                 CreateSphere(3),
                 new ArtificialBeeColonyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    FoodSourceCount = 4,
-                    MaximumCycles = 100,
-                    AbandonmentLimit = 1000
+                    FoodSourceCount = 4, // Set the constructed object's food source count before using it.
+                    MaximumCycles = 100, // Set the constructed object's maximum cycles before using it.
+                    AbandonmentLimit = 1000 // Set the constructed object's abandonment limit before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(5),
@@ -84,9 +84,9 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
                 CreateConstantProblem(2),
                 new ArtificialBeeColonyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    FoodSourceCount = 4,
-                    MaximumCycles = 1,
-                    AbandonmentLimit = 1
+                    FoodSourceCount = 4, // Set the constructed object's food source count before using it.
+                    MaximumCycles = 1, // Set the constructed object's maximum cycles before using it.
+                    AbandonmentLimit = 1 // Set the constructed object's abandonment limit before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -132,9 +132,9 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new ArtificialBeeColonyParameters
             { // Supply the configuration values before the constructed object is used.
-                FoodSourceCount = 8,
-                MaximumCycles = 6,
-                AbandonmentLimit = 40
+                FoodSourceCount = 8, // Set the constructed object's food source count before using it.
+                MaximumCycles = 6, // Set the constructed object's maximum cycles before using it.
+                AbandonmentLimit = 40 // Set the constructed object's abandonment limit before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -144,7 +144,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
@@ -154,7 +154,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
 
     private static ContinuousOptimizationProblem
         CreateConstantProblem(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.

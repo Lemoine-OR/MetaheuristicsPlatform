@@ -37,11 +37,11 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
             };
 
             var json =
-                JsonSerializer.Serialize(
+                JsonSerializer.Serialize( // Compute json from the inputs supplied in the following call.
                     payload,
                     new JsonSerializerOptions
                     { // Supply the configuration values before the constructed object is used.
-                        WriteIndented = true
+                        WriteIndented = true // Set the constructed object's write indented before using it.
                     });
 
             File.WriteAllText(
@@ -49,7 +49,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                 json + Environment.NewLine,
                 new UTF8Encoding(false));
 
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         Assert.True( // Require the predicate below to hold for the resulting state.
@@ -104,7 +104,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
     private static string FindRepositoryRoot()
     { // Prepare the local state needed to produce the result of FindRepositoryRoot.
         DirectoryInfo? directory =
-            new DirectoryInfo(AppContext.BaseDirectory);
+            new DirectoryInfo(AppContext.BaseDirectory); // Construct the value used for directory before invoking its consumers.
 
         while (directory is not null)
         { // Perform one pass while the loop condition still permits progress.

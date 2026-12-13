@@ -108,11 +108,11 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     $page
 
 Write-Utf8 `
-    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     (Read-Utf8 $catalogPath)
 
 $homePath = # Locate the generated home page before inspecting or updating its links.

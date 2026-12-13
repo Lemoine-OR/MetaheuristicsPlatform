@@ -51,14 +51,14 @@ public static class EvaluationPipelineBatchExecutor
             (start, end) =>
             { // Keep the callback's work scoped to the current invocation.
                 for (int candidateIndex = start;
-                     candidateIndex < end;
+                     candidateIndex < end; // Keep this pass within the range ending at end.
                      candidateIndex++) // Advance the candidate index before processing the next candidate.
                 { // Process the current item selected by the candidateIndex index.
                     ref TCandidate candidate =
                         ref candidates[candidateIndex];
 
                     EvaluationPipelineResult<TSolution> result =
-                        pipeline.Evaluate(
+                        pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                             ref candidate, // Supply the candidate solution to the evaluation operation.
                             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 

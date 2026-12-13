@@ -11,7 +11,7 @@ internal static class PsoNeighborhoodGuideCache
 { // Keep the implementation and owned state for PsoNeighborhoodGuideCache within this type.
     internal static void Fill(
         int[] guides,
-        PsoSocialContext context,
+        PsoSocialContext context, // Use the context carrying run state and services supplied by the caller.
         IPsoTopology topology,
         PsoExecutionOptions execution,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -30,7 +30,7 @@ internal static class PsoNeighborhoodGuideCache
                 context.GetPersonalBestFitness(0);
 
             for (int particle = 1; // Process the particle at the current swarm index.
-                 particle < context.SwarmSize;
+                 particle < context.SwarmSize; // Keep this pass within the range ending at context.SwarmSize.
                  particle++) // Advance the index of the particle being processed after accounting for the current item.
             { // Process the current item selected by the particle index.
                 double fitness = // Compute the fitness data once for the operations that follow.
@@ -50,7 +50,7 @@ internal static class PsoNeighborhoodGuideCache
                 guides,
                 globalBest); // Pass the global best solution to Fill.
 
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         PsoRangeExecutor.ForParticles(
@@ -60,10 +60,10 @@ internal static class PsoNeighborhoodGuideCache
             (start, end) =>
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
-                     particle < end;
+                     particle < end; // Keep this pass within the range ending at end.
                      particle++) // Advance the index of the particle being processed after accounting for the current item.
                 { // Process the current item selected by the particle index.
-                    guides[particle] =
+                    guides[particle] = // Store this step's value in the selected entry of guides.
                         BestNeighborhoodGuideSelector.Select(
                             particle, // Use the index of the particle being processed when determining the next selection.
                             context); // Use the context carrying run state and services when determining the next selection.

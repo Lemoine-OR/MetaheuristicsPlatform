@@ -29,7 +29,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
-                HarmonyMemorySize,
+                HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
                 "Harmony memory size must be positive.");
         } // Continue into the operation only when the guard permits it.
 

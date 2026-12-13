@@ -22,7 +22,7 @@ public class BBOScientificBenchmarks // Keep the benchmark operation with the re
         new(); // Construct the value that holds the solution snapshot policy.
 
     private readonly BiogeographyBasedOptimizationParameters _parameters =
-        new() { PopulationSize = 20, MaximumIterations = 10, EliteCount = 2 };
+        new() { PopulationSize = 20, MaximumIterations = 10, EliteCount = 2 }; // Construct the value used for the method-specific settings before invoking its consumers.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize() =>

@@ -52,7 +52,7 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         double degradation =
-            TrajectoryObjectiveComparison.ComputeDegradation(
+            TrajectoryObjectiveComparison.ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective,
                 context.CandidateObjective);

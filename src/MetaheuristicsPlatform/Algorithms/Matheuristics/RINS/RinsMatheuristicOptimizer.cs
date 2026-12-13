@@ -16,8 +16,8 @@ public sealed class RinsMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.RinsMatheuristic,
-            Name = "Relaxation Induced Neighborhood Search",
-            Acronym = "RINS",
+            Name = "Relaxation Induced Neighborhood Search", // Set the constructed object's name before using it.
+            Acronym = "RINS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class RinsMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     RinsMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -71,14 +71,14 @@ public sealed class RinsMatheuristicOptimizer :
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             MatheuristicSolveResult relaxationResult =
-                ExactRepairToolkit.SolveRelaxation(
+                ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                     domain,
                     new ExactRepairRequest(),
                     cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                    ref relaxationSolves);
+                    ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
             if (!relaxationResult.HasSolution)
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             MatheuristicPoint relaxation =
                 relaxationResult.Point ??
@@ -86,27 +86,27 @@ public sealed class RinsMatheuristicOptimizer :
                     "RINS relaxation returned no point.");
 
             IReadOnlyDictionary<int, double> fixings =
-                BuildRinsFixings(
+                BuildRinsFixings( // Compute fixings from the inputs supplied in the following call.
                     domain,
                     best, // Pass the best solution retained so far to BuildRinsFixings.
                     relaxation,
                     parameters.AgreementTolerance); // Use the configured agreement tolerance for this operation.
 
             MatheuristicSolveResult exactResult =
-                ExactRepairToolkit.SolveExact(
+                ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain,
                     new ExactRepairRequest
                     { // Supply the configuration values before the constructed object is used.
-                        FixedValues = fixings,
-                        NodeLimit = parameters.NodeLimit
-                    },
+                        FixedValues = fixings, // Set the constructed object's fixed values before using it.
+                        NodeLimit = parameters.NodeLimit // Set the constructed object's node limit before using it.
+                    }, // Finish this initialized value before supplying the next item or argument.
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                    ref exactSolves);
+                    ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
             trace.Add("rins");
 
             if (!exactResult.HasSolution)
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             MatheuristicPoint candidate =
                 exactResult.Point ??
@@ -114,12 +114,12 @@ public sealed class RinsMatheuristicOptimizer :
                     "RINS exact solve returned no point.");
 
             if (!ExactRepairToolkit.Better(candidate, best, domain.Sense))
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             best = candidate; // Update the best solution retained so far for the current search step.
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -130,7 +130,7 @@ public sealed class RinsMatheuristicOptimizer :
 
     private static IReadOnlyDictionary<int, double> BuildRinsFixings(
         IExactRepairMatheuristicDomain domain,
-        MatheuristicPoint incumbent,
+        MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         MatheuristicPoint relaxation,
         double tolerance)
     { // Prepare the local state needed to produce the result of BuildRinsFixings.
@@ -140,14 +140,14 @@ public sealed class RinsMatheuristicOptimizer :
         { // Process the current item selected by the index index.
             if (domain.VariableKinds[index] ==
                     MatheuristicVariableKind.Continuous)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             if (Math.Abs(
                     incumbent.Values[index] -
                     relaxation.Values[index]) <= tolerance)
-                fixings[index] = incumbent.Values[index];
+                fixings[index] = incumbent.Values[index]; // Store this step's value in the selected entry of fixings.
         } // Finish the current indexed update before advancing index.
 
-        return fixings;
+        return fixings; // Pass the resulting fixings back to the caller.
     } // End BuildRinsFixings after resolving its result or failure path.
 } // End the scope of the members that make up RinsMatheuristicOptimizer.

@@ -16,8 +16,8 @@ public sealed class DinsMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.DinsMatheuristic,
-            Name = "Distance Induced Neighborhood Search",
-            Acronym = "DINS",
+            Name = "Distance Induced Neighborhood Search", // Set the constructed object's name before using it.
+            Acronym = "DINS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class DinsMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     DinsMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -71,14 +71,14 @@ public sealed class DinsMatheuristicOptimizer :
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             MatheuristicSolveResult relaxationResult =
-                ExactRepairToolkit.SolveRelaxation(
+                ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                     domain,
                     new ExactRepairRequest(),
                     cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                    ref relaxationSolves);
+                    ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
             if (!relaxationResult.HasSolution)
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             MatheuristicPoint relaxation =
                 relaxationResult.Point ??
@@ -86,7 +86,7 @@ public sealed class DinsMatheuristicOptimizer :
                     "DINS relaxation returned no point.");
 
             ExactRepairRequest request =
-                BuildDistanceInducedRequest(
+                BuildDistanceInducedRequest( // Compute request from the inputs supplied in the following call.
                     domain,
                     best, // Use the best solution retained so far as an input to the comparison.
                     relaxation,
@@ -94,16 +94,16 @@ public sealed class DinsMatheuristicOptimizer :
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
             MatheuristicSolveResult exactResult =
-                ExactRepairToolkit.SolveExact(
+                ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain,
                     request,
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                    ref exactSolves);
+                    ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
             trace.Add("dins");
 
             if (!exactResult.HasSolution)
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             MatheuristicPoint candidate =
                 exactResult.Point ??
@@ -111,12 +111,12 @@ public sealed class DinsMatheuristicOptimizer :
                     "DINS exact solve returned no point.");
 
             if (!ExactRepairToolkit.Better(candidate, best, domain.Sense))
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             best = candidate; // Update the best solution retained so far for the current search step.
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -127,10 +127,10 @@ public sealed class DinsMatheuristicOptimizer :
 
     private static ExactRepairRequest BuildDistanceInducedRequest(
         IExactRepairMatheuristicDomain domain,
-        MatheuristicPoint incumbent,
+        MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         MatheuristicPoint relaxation,
         double tolerance,
-        int nodeLimit)
+        int nodeLimit) // Use the caller's node limit to scope this operation.
     { // Prepare the local state needed to produce the result of BuildDistanceInducedRequest.
         Dictionary<int, double> fixings = new();
 
@@ -138,24 +138,24 @@ public sealed class DinsMatheuristicOptimizer :
         { // Process the current item selected by the index index.
             if (domain.VariableKinds[index] ==
                     MatheuristicVariableKind.Continuous)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             if (Math.Abs(
                     incumbent.Values[index] -
                     relaxation.Values[index]) <= tolerance)
-                fixings[index] =
+                fixings[index] = // Store this step's value in the selected entry of fixings.
                     incumbent.Values[index];
         } // Finish the current indexed update before advancing index.
 
         return new ExactRepairRequest // Package this path's result using ExactRepairRequest.
         { // Supply the configuration values before the constructed object is used.
-            FixedValues = fixings,
-            ReferenceValues = relaxation.Values,
-            DistanceLimit =
+            FixedValues = fixings, // Set the constructed object's fixed values before using it.
+            ReferenceValues = relaxation.Values, // Set the constructed object's reference values before using it.
+            DistanceLimit = // Set the constructed object's distance limit before using it.
                 ExactRepairToolkit.AbsoluteDistance(
                     incumbent.Values,
                     relaxation.Values),
-            NodeLimit = nodeLimit
-        };
+            NodeLimit = nodeLimit // Set the constructed object's node limit before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
     } // End BuildDistanceInducedRequest after resolving its result or failure path.
 } // End the scope of the members that make up DinsMatheuristicOptimizer.

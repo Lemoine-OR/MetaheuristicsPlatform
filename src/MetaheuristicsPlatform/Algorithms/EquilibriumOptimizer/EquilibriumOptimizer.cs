@@ -53,7 +53,7 @@ public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumO
             else if(IsWorse(f[i],eqF[0],sense)&&IsWorse(f[i],eqF[1],sense)&&IsWorse(f[i],eqF[2],sense)&&sense.IsBetter(f[i],eqF[3])) slot=3;
             if(slot<0) continue;
             for(int q=3;q>slot;q--){eqF[q]=eqF[q-1];Array.Copy(eq[q-1],eq[q],eq[q].Length);}
-            eqF[slot]=f[i];Array.Copy(x[i],eq[slot],eq[slot].Length);
+            eqF[slot]=f[i];Array.Copy(x[i],eq[slot],eq[slot].Length); // Store this step's value in the selected entry of eqF.
         } // Finish the current indexed update before advancing i.
     } // Finish the update before the next search step observes the resulting state.
     private static bool IsWorse(double value,double reference,OptimizationSense sense)=>sense.IsBetter(reference,value);

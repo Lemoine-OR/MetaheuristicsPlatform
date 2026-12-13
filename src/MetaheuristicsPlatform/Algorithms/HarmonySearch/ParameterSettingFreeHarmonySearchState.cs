@@ -33,12 +33,12 @@ public readonly record struct ParameterSettingFreeHarmonySearchState(
     int Iteration,
     HarmonySearchPhase Phase,
     ParameterSettingFreeHarmonySearchStage Stage,
-    int HarmonyMemorySize,
+    int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.
     int TotalImprovisations,
     int RehearsalImprovisations,
-    int RandomOperationCount,
-    int MemoryOperationCount,
-    int PitchOperationCount,
+    int RandomOperationCount, // Use the caller's random operation count to scope this operation.
+    int MemoryOperationCount, // Use the caller's memory operation count to scope this operation.
+    int PitchOperationCount, // Use the caller's pitch operation count to scope this operation.
     double MinimumHarmonyMemoryConsiderationRate,
     double MaximumHarmonyMemoryConsiderationRate,
     double MinimumPitchAdjustmentRate,

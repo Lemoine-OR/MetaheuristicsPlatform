@@ -30,6 +30,6 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
         IRandomSource random) // Run-owned source available for randomized tenure.
     { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
-        return Tenure;
+        return Tenure; // Pass the resulting tenure back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up FixedTabuTenurePolicy.

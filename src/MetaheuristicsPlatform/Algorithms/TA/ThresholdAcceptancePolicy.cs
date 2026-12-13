@@ -30,7 +30,7 @@ public sealed class ThresholdAcceptancePolicy :
 
     /// <summary>Updates the active non-negative threshold.</summary>
     public void SetThreshold( // Updates the active non-negative threshold.
-        double threshold)
+        double threshold) // Use the decision threshold supplied by the caller.
     { // Limit intermediate state for SetThreshold to the current operation.
         if (!double.IsFinite(threshold) ||
             threshold < 0.0)
@@ -46,7 +46,7 @@ public sealed class ThresholdAcceptancePolicy :
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ShouldAccept(
-        in TrajectoryAcceptanceContext context,
+        in TrajectoryAcceptanceContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -58,7 +58,7 @@ public sealed class ThresholdAcceptancePolicy :
         }
 
         double degradation =
-            TrajectoryObjectiveComparison.ComputeDegradation(
+            TrajectoryObjectiveComparison.ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective,
                 context.CandidateObjective);

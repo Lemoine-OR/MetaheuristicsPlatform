@@ -16,8 +16,8 @@ public interface IPsoInfluencePolicy
     /// <paramref name="particle"/>.
     /// </summary>
     void ComputeAttraction(
-        int particle,
-        PsoSocialContext context,
+        int particle, // Use the index of the particle being processed supplied by the caller.
+        PsoSocialContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         Span<double> destination);
 } // End the scope of the members that make up IPsoInfluencePolicy.

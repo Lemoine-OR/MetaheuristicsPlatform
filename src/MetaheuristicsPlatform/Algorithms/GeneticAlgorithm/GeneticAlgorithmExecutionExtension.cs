@@ -18,9 +18,9 @@ internal interface IGeneticAlgorithmExecutionExtension<TSolution>
     /// </summary>
     StoppingDecision ProcessCompletedGeneration(
         List<GeneticPopulationMember<TSolution>> nextPopulation,
-        in GeneticAlgorithmState state,
-        OptimizationContext<TSolution> context,
-        ISolutionCloner<TSolution> solutionCloner,
+        in GeneticAlgorithmState state, // Use the current algorithm state supplied by the caller.
+        OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 
     /// <summary>Receives the final global-improvement outcome of a completed generation.</summary>

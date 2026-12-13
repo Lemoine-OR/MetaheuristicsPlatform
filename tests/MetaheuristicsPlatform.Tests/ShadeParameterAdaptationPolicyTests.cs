@@ -10,7 +10,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
     public void DefaultsMatchCanonicalShadeMemory()
     { // Set up the input and exercise the contract under test.
         var policy =
-            new ShadeParameterAdaptationPolicy();
+            new ShadeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             100, // Supply the expected value from the fixture's contract.
@@ -39,25 +39,25 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
         const int populationSize = 256;
 
         var buffers =
-            new DeParameterBuffers(
+            new DeParameterBuffers( // Construct the value used for the search workspace before invoking its consumers.
                 populationSize); // Pass the active population size to DeParameterBuffers.
 
         var policy =
-            new ShadeParameterAdaptationPolicy();
+            new ShadeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
             populationSize); // Use the active population size when building the requested state or component.
 
         var streams =
-            new DeTargetRandomStreams(
+            new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new DeGenerationAdaptationContext(
-                Generation: 1,
+            new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                Generation: 1, // Set the generation input explicitly for DeGenerationAdaptationContext.
                 ActivePopulationSize: populationSize, // Carry the active population size across the search step boundary.
                 FunctionEvaluations: populationSize, // Carry the active population size across the search step boundary.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
@@ -68,11 +68,11 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
             streams);
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
-             target < populationSize;
+             target < populationSize; // Keep this pass within the range ending at populationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             DeControlParameters value =
-                buffers.GetTrial(
+                buffers.GetTrial( // Compute value from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
@@ -91,38 +91,38 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
     public void SuccessfulValuesUseImprovementWeightedMeans()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new DeParameterBuffers(2);
+            new DeParameterBuffers(2); // Construct the value used for the search workspace before invoking its consumers.
 
         var policy =
-            new ShadeParameterAdaptationPolicy(
-                memorySize: 4);
+            new ShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
+                memorySize: 4); // Set the memory size input explicitly for ShadeParameterAdaptationPolicy.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
-            activePopulationSize: 2);
+            activePopulationSize: 2); // Set the active population size input explicitly for Initialize.
 
         var first =
-            new DeControlParameters(
-                DifferentialWeight: 0.2,
-                CrossoverProbability: 0.3);
+            new DeControlParameters( // Construct the value used for first before invoking its consumers.
+                DifferentialWeight: 0.2, // Set the differential weight input explicitly for DeControlParameters.
+                CrossoverProbability: 0.3); // Set the crossover probability input explicitly for DeControlParameters.
 
         var second =
-            new DeControlParameters(
-                DifferentialWeight: 0.8,
-                CrossoverProbability: 0.9);
+            new DeControlParameters( // Construct the value used for second before invoking its consumers.
+                DifferentialWeight: 0.8, // Set the differential weight input explicitly for DeControlParameters.
+                CrossoverProbability: 0.9); // Set the crossover probability input explicitly for DeControlParameters.
 
         buffers.SetTrial(
             0,
-            in first);
+            in first); // Pass first by read-only reference to SetTrial.
 
         buffers.SetTrial(
             1,
-            in second);
+            in second); // Pass second by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new DeGenerationAdaptationContext(
-                Generation: 1,
-                ActivePopulationSize: 2,
+            new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                Generation: 1, // Set the generation input explicitly for DeGenerationAdaptationContext.
+                ActivePopulationSize: 2, // Set the active population size input explicitly for DeGenerationAdaptationContext.
                 FunctionEvaluations: 4, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
@@ -130,17 +130,17 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
-                    TargetIndex: 0,
-                    Accepted: true,
-                    ParentFitness: 10.0,
-                    TrialFitness: 9.0,
-                    Improvement: 1.0),
+                    TargetIndex: 0, // Set the target index input explicitly for DeSelectionFeedback.
+                    Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
+                    ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
+                    TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
+                    Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
                 new DeSelectionFeedback(
-                    TargetIndex: 1,
-                    Accepted: true,
-                    ParentFitness: 10.0,
-                    TrialFitness: 7.0,
-                    Improvement: 3.0)
+                    TargetIndex: 1, // Set the target index input explicitly for DeSelectionFeedback.
+                    Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
+                    ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
+                    TrialFitness: 7.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
+                    Improvement: 3.0) // Set the improvement input explicitly for DeSelectionFeedback.
             }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(
@@ -178,20 +178,20 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
     public void NoSuccessDoesNotAdvanceMemory()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new DeParameterBuffers(1);
+            new DeParameterBuffers(1); // Construct the value used for the search workspace before invoking its consumers.
 
         var policy =
-            new ShadeParameterAdaptationPolicy(
-                memorySize: 4);
+            new ShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
+                memorySize: 4); // Set the memory size input explicitly for ShadeParameterAdaptationPolicy.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
-            activePopulationSize: 1);
+            activePopulationSize: 1); // Set the active population size input explicitly for Initialize.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new DeGenerationAdaptationContext(
-                Generation: 1,
-                ActivePopulationSize: 1,
+            new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                Generation: 1, // Set the generation input explicitly for DeGenerationAdaptationContext.
+                ActivePopulationSize: 1, // Set the active population size input explicitly for DeGenerationAdaptationContext.
                 FunctionEvaluations: 2, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
@@ -199,11 +199,11 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
-                    TargetIndex: 0,
-                    Accepted: false,
-                    ParentFitness: 1.0,
-                    TrialFitness: 1.0,
-                    Improvement: 0.0)
+                    TargetIndex: 0, // Set the target index input explicitly for DeSelectionFeedback.
+                    Accepted: false, // Set the accepted input explicitly for DeSelectionFeedback.
+                    ParentFitness: 1.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
+                    TrialFitness: 1.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
+                    Improvement: 0.0) // Set the improvement input explicitly for DeSelectionFeedback.
             }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(

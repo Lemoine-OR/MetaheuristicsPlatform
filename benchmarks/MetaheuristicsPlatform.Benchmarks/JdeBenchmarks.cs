@@ -35,8 +35,8 @@ public class JdeBenchmarks // Keep the benchmark operation with the reusable inp
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
-                         i < position.Length;
-                         i++)
+                         i < position.Length; // Keep this pass within the range ending at position.Length.
+                         i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
                             position[i] *
@@ -45,10 +45,10 @@ public class JdeBenchmarks // Keep the benchmark operation with the reusable inp
 
                     return sum; // Return the running sum to the caller.
                 },
-                supportsParallelEvaluation: true,
-                evaluationCostHint:
+                supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
+                evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
                     EvaluationCostHint.Light,
-                evaluationVariabilityHint:
+                evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
                     EvaluationVariabilityHint.Uniform);
     } // Leave the timed benchmark with its prepared inputs.
 
@@ -63,13 +63,13 @@ public class JdeBenchmarks // Keep the benchmark operation with the reusable inp
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
                             PopulationSize,
-                        DifferentialWeight = 0.5,
-                        CrossoverProbability = 0.9,
-                        MutationStrategy =
+                        DifferentialWeight = 0.5, // Set the constructed object's differential weight before using it.
+                        CrossoverProbability = 0.9, // Set the constructed object's crossover probability before using it.
+                        MutationStrategy = // Set the constructed object's mutation strategy before using it.
                             DeMutationStrategy.Rand1,
-                        CrossoverStrategy =
+                        CrossoverStrategy = // Set the constructed object's crossover strategy before using it.
                             DeCrossoverStrategy.Binomial,
-                        BoundaryHandling =
+                        BoundaryHandling = // Set the constructed object's boundary handling before using it.
                             DeBoundaryHandling.Clamp
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

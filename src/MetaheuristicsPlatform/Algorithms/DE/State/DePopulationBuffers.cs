@@ -42,11 +42,11 @@ public sealed class DePopulationBuffers
 
         _population = // Update the parent population for the current search step.
             GC.AllocateUninitializedArray<double>(
-                vectorCount);
+                vectorCount); // Use the current vector count for AllocateUninitializedArray.
 
         _trialPopulation =
             GC.AllocateUninitializedArray<double>(
-                vectorCount);
+                vectorCount); // Use the current vector count for AllocateUninitializedArray.
 
         _fitness = // Update the fitness data for the current search step.
             GC.AllocateUninitializedArray<double>(
@@ -129,7 +129,7 @@ public sealed class DePopulationBuffers
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target);
 
-        return _population.AsSpan(
+        return _population.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
             Dimension);
     } // End the lookup after resolving the requested value or its failure path.
@@ -142,7 +142,7 @@ public sealed class DePopulationBuffers
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target);
 
-        return _population.AsSpan(
+        return _population.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
             Dimension);
     } // End the lookup after resolving the requested value or its failure path.
@@ -155,7 +155,7 @@ public sealed class DePopulationBuffers
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target);
 
-        return _trialPopulation.AsSpan(
+        return _trialPopulation.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
             Dimension);
     } // End the lookup after resolving the requested value or its failure path.
@@ -168,7 +168,7 @@ public sealed class DePopulationBuffers
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target);
 
-        return _trialPopulation.AsSpan(
+        return _trialPopulation.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
             Dimension);
     } // End the lookup after resolving the requested value or its failure path.

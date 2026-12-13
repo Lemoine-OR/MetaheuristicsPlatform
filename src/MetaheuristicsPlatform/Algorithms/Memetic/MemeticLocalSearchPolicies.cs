@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic;
 /// <summary>Inputs available to a memetic local-search application policy.</summary>
 public readonly record struct MemeticLocalSearchCandidateContext(
     int Generation,
-    int OffspringIndex,
+    int OffspringIndex, // Use the caller's offspring index to scope this operation.
     int OffspringRank,
-    int OffspringCount,
+    int OffspringCount, // Use the caller's offspring count to scope this operation.
     double Objective,
     double BestObjective,
     int ConsecutiveNonImprovingGenerations,
@@ -203,8 +203,8 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
     { // Prepare the local state needed to produce the result of Decide.
         int selected =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                1,
-                (int)Math.Ceiling(
+                1, // Use this as the first value in the max comparison.
+                (int)Math.Ceiling( // Compare against this second value before choosing the max.
                     context.OffspringCount *
                     Fraction));
 
@@ -287,8 +287,8 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
     { // Prepare the local state needed to produce the result of Decide.
         double pressure =
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                1.0,
-                (double)context.ConsecutiveNonImprovingGenerations /
+                1.0, // Use this as the first value in the min comparison.
+                (double)context.ConsecutiveNonImprovingGenerations / // Compare against this second value before choosing the min.
                 StagnationWindow);
 
         double probability =

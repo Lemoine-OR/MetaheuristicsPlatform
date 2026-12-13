@@ -47,12 +47,12 @@ public sealed record ReproducibilityManifest(
             ["provenanceFingerprint"] = ProvenanceFingerprint.Trim(),
             ["runtimeId"] = RuntimeId.Trim(),
             ["seed"] = Seed.ToString(System.Globalization.CultureInfo.InvariantCulture)
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
         byte[] payload =
             JsonSerializer.SerializeToUtf8Bytes(canonical);
 
-        return Convert.ToHexString(
+        return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
                 SHA256.HashData(payload))
             .ToLowerInvariant();
     } // End CanonicalFingerprint after resolving its result or failure path.

@@ -72,10 +72,10 @@ $files =
     ) +
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-            -Recurse `
-            -File `
-            -Filter "*.md" |
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> `
+            -Filter "*.md" | # Limit the enumerated inputs to files matching this filter.
         ForEach-Object {
             $_.FullName
         }
@@ -88,7 +88,7 @@ foreach ($path in $files) { # Process the current source or artifact path before
 
     $text =
         Get-DocumentationTextWithoutCodeFences `
-            -Path $path
+            -Path $path # Use this path as the location for the file operation.
 
     $invalid =
         @(Get-InvalidDoxygenMathEscapes $text)
@@ -108,6 +108,6 @@ foreach ($path in $files) { # Process the current source or artifact path before
     } # Complete the actions selected by the number of matches.
 } # Complete the work for the current source or artifact path before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Doxygen markup safety passed: command backslashes are canonical and TeX line breaks remain valid." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

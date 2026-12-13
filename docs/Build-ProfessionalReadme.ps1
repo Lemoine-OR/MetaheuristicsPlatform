@@ -316,16 +316,16 @@ function Add-CompactLinks(
 
 function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the work and temporary values for Get-HistoricalReadmeRequirements local to this helper.
     $docsRoot =
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             $RepositoryRoot `
             "docs"
 
     $testScripts =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             Get-ChildItem `
-                -LiteralPath $docsRoot `
-                -Filter "Test-*.ps1" `
-                -File |
+                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> `
+                -File | # Consider only regular files in this enumeration.
             Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
         ) # Finish collecting the inputs for the next operation.
 
@@ -551,13 +551,13 @@ function New-ScientificComponentCard([object]$Component) { # Keep the work and t
 } # Return control to the caller after New-ScientificComponentCard completes.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Read-Utf8 `
-        -Path $catalogPath |
+        -Path $catalogPath | # Use this path as the location for the file operation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $algorithms =
@@ -1533,15 +1533,15 @@ foreach ($qualityAlgorithm in $algorithms) {
 Write-Host (
     "README GENERATOR QUALITY PREFLIGHT GREEN: exact historical structure, 155 clickable algorithm identities, five mandatory clickable titles, dynamic counts, zero trailing whitespace and final Scientific components section are all satisfied.") -ForegroundColor Green
 
-$readmePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+$readmePath = # Resolve the input path used for the subsequent read or validation.
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "README.md"
 
 if ($Check) {
     if (-not (
-        Test-Path <# Check for the expected path before reading or writing it. #> `
-            -LiteralPath $readmePath `
+        Test-Path <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> `
+            -LiteralPath $readmePath <# Use this path literally so metacharacters do not change the selected input. #> `
             -PathType Leaf
     )) {
         throw "README generator check: README.md is missing." # Report the missing path as a validation failure.
@@ -1549,7 +1549,7 @@ if ($Check) {
 
     $actual =
         Read-Utf8 `
-            -Path $readmePath
+            -Path $readmePath # Use this path as the location for the file operation.
 
     $actual =
         $actual.Replace(
@@ -1586,7 +1586,7 @@ if ($Check) {
 }
 
 Write-Utf8NoBomLf `
-    -Path $readmePath `
+    -Path $readmePath <# Use this path as the location for the file operation. #> `
     -Text $content
 
 Write-Host (

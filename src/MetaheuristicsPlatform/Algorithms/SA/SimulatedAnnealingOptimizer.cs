@@ -102,9 +102,9 @@ public sealed class SimulatedAnnealingOptimizer<
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "simulated-annealing-metropolis",
-            Name = "Simulated Annealing",
-            Acronym = "SA",
-            SolutionModel =
+            Name = "Simulated Annealing", // Set the constructed object's name before using it.
+            Acronym = "SA", // Set the constructed object's acronym before using it.
+            SolutionModel = // Set the constructed object's solution model before using it.
                 MetaheuristicSolutionModel.SingleSolution,
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased |
@@ -126,13 +126,13 @@ public sealed class SimulatedAnnealingOptimizer<
                     SimulatedAnnealingReferences.MetropolisEtAl1953,
                     SimulatedAnnealingReferences.KirkpatrickGelattVecchi1983
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates a fresh set of simulated-annealing parameters.</summary>
     /// <returns>Default parameters ready for per-run customization.</returns>
     public SimulatedAnnealingParameters // Creates a fresh set of simulated-annealing parameters.
         CreateDefaultParameters() =>
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs a stochastic single-solution trajectory with Metropolis acceptance and scheduled cooling.</summary>
     /// <param name="problem">Supplies the objective and its optimization sense.</param>
@@ -170,7 +170,7 @@ public sealed class SimulatedAnnealingOptimizer<
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<TSolution>(
+            new OptimizationContext<TSolution>( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<TSolution>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -189,7 +189,7 @@ public sealed class SimulatedAnnealingOptimizer<
             parameters.InitialTemperature;
 
         var acceptancePolicy =
-            new MetropolisAcceptancePolicy(
+            new MetropolisAcceptancePolicy( // Construct the value used for acceptance policy before invoking its consumers.
                 temperature); // Pass the current temperature to MetropolisAcceptancePolicy.
 
         ISimulatedAnnealingCoolingSchedule coolingSchedule =
@@ -200,27 +200,27 @@ public sealed class SimulatedAnnealingOptimizer<
             coolingSchedule is ISimulatedAnnealingStatisticalCoolingSchedule;
 
         var coolingLevelStatistics =
-            new SimulatedAnnealingLevelStatisticsAccumulator();
+            new SimulatedAnnealingLevelStatisticsAccumulator(); // Construct the value used for cooling level statistics before invoking its consumers.
 
         long levelAttemptStart = 0;
         long levelAcceptedStart = 0;
 
         // Keep move evaluation, acceptance, and rollback in the shared reversible executor.
         var executor =
-            new ReversibleTrajectoryStepExecutor<
+            new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 TSolution,
                 TMove,
                 TUndo>(
                 _moveOperator,
                 (
-                    in TSolution candidate) =>
+                    in TSolution candidate) => // Use the candidate solution supplied by the caller.
                     problem.Evaluate(
                         candidate), // Supply the candidate solution to the evaluation operation.
                 acceptancePolicy,
                 _deltaEvaluator);
 
         var statistics =
-            new TrajectoryStatisticsAccumulator();
+            new TrajectoryStatisticsAccumulator(); // Construct the value used for statistics before invoking its consumers.
 
         long temperatureLevel = 0;
         int transitionsInLevel = 0;
@@ -228,32 +228,32 @@ public sealed class SimulatedAnnealingOptimizer<
 
         // Publish the pre-evaluation snapshot before the context has an incumbent objective.
         var initialState =
-            new SimulatedAnnealingState(
-                CurrentObjective:
+            new SimulatedAnnealingState( // Construct the value used for initial state before invoking its consumers.
+                CurrentObjective: // Set the current objective input explicitly for SimulatedAnnealingState.
                     double.NaN,
-                BestObjective:
+                BestObjective: // Set the best objective input explicitly for SimulatedAnnealingState.
                     problem.Sense.WorstValue(),
                 Temperature: // Capture the current temperature in the state snapshot.
                     temperature,
-                TemperatureLevel:
+                TemperatureLevel: // Set the temperature level input explicitly for SimulatedAnnealingState.
                     temperatureLevel,
-                TransitionsInCurrentLevel:
+                TransitionsInCurrentLevel: // Set the transitions in current level input explicitly for SimulatedAnnealingState.
                     transitionsInLevel,
-                AttemptedTransitions:
+                AttemptedTransitions: // Set the attempted transitions input explicitly for SimulatedAnnealingState.
                     0,
-                AcceptedTransitions:
+                AcceptedTransitions: // Set the accepted transitions input explicitly for SimulatedAnnealingState.
                     0,
-                ImprovingTransitions:
+                ImprovingTransitions: // Set the improving transitions input explicitly for SimulatedAnnealingState.
                     0,
-                EqualTransitions:
+                EqualTransitions: // Set the equal transitions input explicitly for SimulatedAnnealingState.
                     0,
-                WorseningTransitions:
+                WorseningTransitions: // Set the worsening transitions input explicitly for SimulatedAnnealingState.
                     0,
                 DeltaEvaluations: // Supply the objective-call accounting for this operation or result.
                     0,
                 FullEvaluations: // Supply the objective-call accounting for this operation or result.
                     0,
-                ConsecutiveSamplingFailures:
+                ConsecutiveSamplingFailures: // Set the consecutive sampling failures input explicitly for SimulatedAnnealingState.
                     0);
 
         context.Start(
@@ -269,10 +269,10 @@ public sealed class SimulatedAnnealingOptimizer<
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 temperature, // Capture the current temperature in the state snapshot.
-                temperatureLevel,
-                transitionsInLevel,
-                in statistics,
-                consecutiveSamplingFailures);
+                temperatureLevel, // Carry the computed temperature level into CreateState.
+                transitionsInLevel, // Carry the computed transitions in level into CreateState.
+                in statistics, // Pass statistics by read-only reference to CreateState.
+                consecutiveSamplingFailures); // Carry the computed consecutive sampling failures into CreateState.
 
         // Give the caller a checkpoint after the initial objective, even for a run with no moves.
         StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
@@ -306,10 +306,10 @@ public sealed class SimulatedAnnealingOptimizer<
                         currentObjective, // Record the current incumbent objective in the progress snapshot.
                         context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                         temperature, // Capture the current temperature in the state snapshot.
-                        temperatureLevel,
-                        transitionsInLevel,
-                        in statistics,
-                        consecutiveSamplingFailures);
+                        temperatureLevel, // Carry the computed temperature level into CreateState.
+                        transitionsInLevel, // Carry the computed transitions in level into CreateState.
+                        in statistics, // Pass statistics by read-only reference to CreateState.
+                        consecutiveSamplingFailures); // Carry the computed consecutive sampling failures into CreateState.
 
                 if (consecutiveSamplingFailures >=
                     parameters.MaximumConsecutiveSamplingFailures)
@@ -334,7 +334,7 @@ public sealed class SimulatedAnnealingOptimizer<
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 } // Keep the early return scoped to a positive stop decision.
 
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             consecutiveSamplingFailures = 0;
@@ -350,7 +350,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     currentObjective, // Pass the incumbent objective to Execute.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     in move, // Pass the existing move by read-only reference without copying its representation.
-                    transitionIndex,
+                    transitionIndex, // Use the current transition index for Execute.
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
@@ -384,41 +384,41 @@ public sealed class SimulatedAnnealingOptimizer<
 
                 // Difference cumulative counters to give adaptive schedules statistics for this level.
                 var coolingContext =
-                    new SimulatedAnnealingCoolingContext(
-                        CompletedTemperatureLevels:
+                    new SimulatedAnnealingCoolingContext( // Construct the value used for cooling context before invoking its consumers.
+                        CompletedTemperatureLevels: // Set the completed temperature levels input explicitly for SimulatedAnnealingCoolingContext.
                             temperatureLevel,
-                        AttemptedTransitions:
+                        AttemptedTransitions: // Set the attempted transitions input explicitly for SimulatedAnnealingCoolingContext.
                             statistics.Attempts,
-                        AcceptedTransitions:
+                        AcceptedTransitions: // Set the accepted transitions input explicitly for SimulatedAnnealingCoolingContext.
                             statistics.Accepted,
                         InitialTemperature: // Use the configured initial temperature for this operation.
                             parameters.InitialTemperature,
                         CurrentTemperature: // Pass the current temperature to SimulatedAnnealingCoolingContext.
                             temperature)
                     { // Supply the configuration values before the constructed object is used.
-                        LevelAttemptedTransitions =
+                        LevelAttemptedTransitions = // Set the constructed object's level attempted transitions before using it.
                             statistics.Attempts -
                             levelAttemptStart,
-                        LevelAcceptedTransitions =
+                        LevelAcceptedTransitions = // Set the constructed object's level accepted transitions before using it.
                             statistics.Accepted -
                             levelAcceptedStart,
-                        LevelObjectiveSamples =
+                        LevelObjectiveSamples = // Set the constructed object's level objective samples before using it.
                             collectCoolingLevelStatistics
                                 ? coolingLevelStatistics.Count
                                 : 0,
-                        LevelObjectiveMean =
+                        LevelObjectiveMean = // Set the constructed object's level objective mean before using it.
                             collectCoolingLevelStatistics
                                 ? coolingLevelStatistics.Mean
                                 : 0.0,
-                        LevelObjectiveVariance =
+                        LevelObjectiveVariance = // Set the constructed object's level objective variance before using it.
                             collectCoolingLevelStatistics
                                 ? coolingLevelStatistics.PopulationVariance
                                 : 0.0
-                    };
+                    }; // Complete the initialized value before exposing it to subsequent work.
 
                 double nextTemperature =
-                    coolingSchedule.GetNextTemperature(
-                        in coolingContext);
+                    coolingSchedule.GetNextTemperature( // Compute next temperature from the inputs supplied in the following call.
+                        in coolingContext); // Pass coolingContext by read-only reference to GetNextTemperature.
 
                 if (!double.IsFinite(nextTemperature) ||
                     nextTemperature < 0.0)
@@ -430,7 +430,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 // Clamp the validated schedule output to the configured minimum.
                 temperature = // Update the current temperature for the current search step.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                        nextTemperature,
+                        nextTemperature, // Use this as the first value in the max comparison.
                         parameters.MinimumTemperature); // Use the configured minimum temperature for this operation.
 
                 // Reset the local window while retaining the run-wide trajectory statistics.
@@ -447,10 +447,10 @@ public sealed class SimulatedAnnealingOptimizer<
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     temperature, // Capture the current temperature in the state snapshot.
-                    temperatureLevel,
-                    transitionsInLevel,
-                    in statistics,
-                    consecutiveSamplingFailures);
+                    temperatureLevel, // Carry the computed temperature level into CreateState.
+                    transitionsInLevel, // Carry the computed transitions in level into CreateState.
+                    in statistics, // Pass statistics by read-only reference to CreateState.
+                    consecutiveSamplingFailures); // Carry the computed consecutive sampling failures into CreateState.
 
             // Report the completed transition before testing termination conditions.
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
@@ -486,13 +486,13 @@ public sealed class SimulatedAnnealingOptimizer<
     // Capture the current trajectory point and the context-owned best point in one snapshot.
     private static SimulatedAnnealingState CreateState(
         double currentObjective, // Receive the objective already associated with the incumbent solution.
-        double bestObjective,
-        double temperature,
+        double bestObjective, // Use the best objective recorded so far supplied by the caller.
+        double temperature, // Use the current temperature supplied by the caller.
         long temperatureLevel,
         int transitionsInLevel,
         in TrajectoryStatisticsAccumulator statistics,
         int consecutiveSamplingFailures) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             currentObjective, // Initialize the constructed value using the incumbent objective.
             bestObjective, // Initialize the constructed value using the best objective recorded so far.
             temperature, // Initialize the constructed value using the current temperature.

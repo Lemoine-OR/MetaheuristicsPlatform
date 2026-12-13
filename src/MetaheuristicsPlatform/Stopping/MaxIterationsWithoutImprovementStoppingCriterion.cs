@@ -36,7 +36,7 @@ public sealed class MaxIterationsWithoutImprovementStoppingCriterion : IStopping
         }
 
         long stagnantIterations = state.Iteration - state.LastImprovementIteration;
-        return stagnantIterations >= MaxIterationsWithoutImprovement
+        return stagnantIterations >= MaxIterationsWithoutImprovement // Choose the caller-visible result according to the condition below.
             ? StoppingDecision.Stop(
                 Name,
                 $"No strict improvement for {stagnantIterations} completed iterations.")

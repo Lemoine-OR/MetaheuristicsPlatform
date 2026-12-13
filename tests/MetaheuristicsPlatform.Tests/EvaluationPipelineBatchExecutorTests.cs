@@ -18,7 +18,7 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
             new double[candidates.Length]; // Allocate the array that will hold the fitness data.
 
         var pipeline =
-            new EvaluationPipeline<int, MutableSolution>(
+            new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
                     static (candidate, _) =>
                         new MutableSolution(candidate)),
@@ -29,20 +29,20 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
                     true,
                     EvaluationCostHint.Heavy,
                     EvaluationVariabilityHint.High),
-                improver:
+                improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionImprover<MutableSolution>(
                         static (solution, _) =>
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value /= 2;
                             return true;
                         }),
-                feedbackMode:
+                feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
                     ImprovementFeedbackMode.Lamarckian,
-                feedback:
+                feedback: // Set the feedback input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateLamarckianFeedback<int, MutableSolution>(
                         static (
-                            MutableSolution solution,
-                            ref int candidate,
+                            MutableSolution solution, // Use the solution representation supplied by the caller.
+                            ref int candidate, // Allow this operation to update the candidate solution in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
@@ -52,19 +52,19 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
         EvaluationPipelineBatchExecutor.Evaluate(
             candidates,
             fitness, // Supply the fitness data to the evaluation operation.
-            representationDimension: 1,
+            representationDimension: 1, // Set the representation dimension input explicitly for Evaluate.
             pipeline,
             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
             { // Supply the configuration values before the constructed object is used.
                 Mode = // Select the behavior branch that this fixture is intended to exercise.
                     EvaluationExecutionMode.Parallel,
-                MaxDegreeOfParallelism = 4
+                MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
             }, // Keep the completed fixture settings together as one input.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         for (int i = 0;
-             i < candidates.Length;
-             i++)
+             i < candidates.Length; // Keep this pass within the range ending at candidates.Length.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             int expected = i + 1;
 

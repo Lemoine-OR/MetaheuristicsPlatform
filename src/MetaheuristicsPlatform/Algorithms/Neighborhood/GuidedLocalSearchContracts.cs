@@ -48,8 +48,8 @@ public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         long currentPenaltySum,
         in TMove move,
-        IReadOnlyDictionary<TFeature, int> penalties,
-        out long candidatePenaltySum);
+        IReadOnlyDictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
+        out long candidatePenaltySum); // Return the candidate penalty sum through this output parameter.
 } // End the scope of the members that make up IGuidedLocalSearchPenaltyDeltaEvaluator.
 
 /// <summary>Observable state exposed to common stopping criteria during Guided Local Search.</summary>

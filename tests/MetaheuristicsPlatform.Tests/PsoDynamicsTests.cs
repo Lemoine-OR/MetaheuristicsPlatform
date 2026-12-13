@@ -20,7 +20,7 @@ public sealed class PsoDynamicsTests // Group the scenarios that exercise this f
     public void ConstantInertia_ReturnsExpectedMultipliers()
     { // Set up the input and exercise the contract under test.
         var dynamics =
-            new ConstantInertiaDynamics(0.7);
+            new ConstantInertiaDynamics(0.7); // Construct the value used for dynamics before invoking its consumers.
 
         PsoVelocityCoefficients coefficients =
             dynamics.GetCoefficients(100);
@@ -38,7 +38,7 @@ public sealed class PsoDynamicsTests // Group the scenarios that exercise this f
     public void LinearInertia_InterpolatesAndClamps()
     { // Set up the input and exercise the contract under test.
         var dynamics =
-            new LinearInertiaDynamics(
+            new LinearInertiaDynamics( // Construct the value used for dynamics before invoking its consumers.
                 0.9,
                 0.4,
                 100);

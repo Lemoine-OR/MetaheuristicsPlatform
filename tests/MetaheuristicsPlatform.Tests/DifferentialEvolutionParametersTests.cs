@@ -24,10 +24,10 @@ public sealed class DifferentialEvolutionParametersTests // Group the scenarios 
     public void Rand2RejectsPopulationBelowSix()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new DifferentialEvolutionParameters
+            new DifferentialEvolutionParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 5, // Fix the initial population size for this scenario.
-                MutationStrategy =
+                MutationStrategy = // Set the constructed object's mutation strategy before using it.
                     DeMutationStrategy.Rand2
             }; // Keep the completed fixture settings together as one input.
 

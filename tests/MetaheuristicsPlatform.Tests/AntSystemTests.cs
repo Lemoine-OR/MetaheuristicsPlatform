@@ -70,10 +70,10 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 new TargetProblem(),
                 new AntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
-                    AntCount = 4,
+                    AntCount = 4, // Set the constructed object's ant count before using it.
                     MaximumIterations = 3, // Bound the number of search updates this fixture can run.
-                    Alpha = 1.0,
-                    Beta = 1.0
+                    Alpha = 1.0, // Set the constructed object's alpha before using it.
+                    Beta = 1.0 // Set the constructed object's beta before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -98,7 +98,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 new TargetProblem(),
                 new AntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
-                    AntCount = 10,
+                    AntCount = 10, // Set the constructed object's ant count before using it.
                     MaximumIterations = 10 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -123,10 +123,10 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         AntSystemParameters parameters =
             new() // Construct the value that holds the method-specific settings.
             { // Supply the configuration values before the constructed object is used.
-                AntCount = 8,
+                AntCount = 8, // Set the constructed object's ant count before using it.
                 MaximumIterations = 5, // Bound the number of search updates this fixture can run.
-                Alpha = 1.0,
-                Beta = 2.0
+                Alpha = 1.0, // Set the constructed object's alpha before using it.
+                Beta = 2.0 // Set the constructed object's beta before using it.
             }; // Keep the completed fixture settings together as one input.
 
         OptimizationResult<int> a =
@@ -156,7 +156,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     public void PositiveInverseDepositRejectsUnsupportedObjectiveScales()
     { // Set up the input and exercise the contract under test.
         var policy =
-            new PositiveInverseObjectiveAntSystemDepositPolicy<int>();
+            new PositiveInverseObjectiveAntSystemDepositPolicy<int>(); // Construct the value used for policy before invoking its consumers.
 
         Assert.Throws<InvalidOperationException>(
             () => policy.GetDeposit( // Defer the invalid call until the assertion can observe its exception.
@@ -179,7 +179,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     public void IncompleteConstructionWithoutCandidatesIsRejected()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new AntSystemOptimizer<int, int, int, EmptyCandidateEnumerator>(
+            new AntSystemOptimizer<int, int, int, EmptyCandidateEnumerator>( // Construct the value used for optimizer before invoking its consumers.
                 new EmptyModel(),
                 new ConstantAntSystemDepositPolicy<int>());
 
@@ -188,7 +188,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 new TargetProblem(),
                 new AntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
-                    AntCount = 1,
+                    AntCount = 1, // Set the constructed object's ant count before using it.
                     MaximumIterations = 1 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -201,7 +201,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     public void NonPositiveHeuristicIsRejectedWhenBetaIsPositive()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>(
+            new AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>( // Construct the value used for optimizer before invoking its consumers.
                 new ZeroHeuristicModel(),
                 new ConstantAntSystemDepositPolicy<int>());
 
@@ -210,9 +210,9 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 new TargetProblem(),
                 new AntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
-                    AntCount = 1,
+                    AntCount = 1, // Set the constructed object's ant count before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                    Beta = 1.0
+                    Beta = 1.0 // Set the constructed object's beta before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -229,7 +229,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.AntSystem,
             () => configured,
-            replace: true);
+            replace: true); // Set the replace input explicitly for Register.
 
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> created =
             MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
@@ -241,7 +241,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
 
     private static AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>
         CreateOptimizer() =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             new SumToTargetConstructionModel(),
             new ConstantAntSystemDepositPolicy<int>(1.0));
 
@@ -305,7 +305,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.
@@ -341,7 +341,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.
@@ -377,7 +377,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         public EmptyCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new();
+            new(); // Start with a freshly constructed value using its default configuration.
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.

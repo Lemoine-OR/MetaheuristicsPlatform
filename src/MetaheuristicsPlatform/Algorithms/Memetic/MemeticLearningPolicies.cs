@@ -58,9 +58,9 @@ public sealed class LamarckianMemeticLearningPolicy :
     /// <returns>The decision selected by the policy.</returns>
     public MemeticLearningDecision Decide( // Computes the policy decision for the supplied state.
         in MemeticLearningContext context) => // Search state used by this operation.
-        new(
-            InheritImprovedPhenotype: true,
-            SelectionObjective: context.PhenotypeObjective);
+        new( // Assemble the target-typed result using the ordered inputs below.
+            InheritImprovedPhenotype: true, // Set the inherit improved phenotype input explicitly for the target-typed constructor.
+            SelectionObjective: context.PhenotypeObjective); // Set the selection objective input explicitly for the target-typed constructor.
 } // End the scope of the members that make up LamarckianMemeticLearningPolicy.
 
 /// <summary>
@@ -83,7 +83,7 @@ public sealed class BaldwinianMemeticLearningPolicy :
     /// <returns>The decision selected by the policy.</returns>
     public MemeticLearningDecision Decide( // Computes the policy decision for the supplied state.
         in MemeticLearningContext context) => // Search state used by this operation.
-        new(
-            InheritImprovedPhenotype: false,
-            SelectionObjective: context.PhenotypeObjective);
+        new( // Assemble the target-typed result using the ordered inputs below.
+            InheritImprovedPhenotype: false, // Set the inherit improved phenotype input explicitly for the target-typed constructor.
+            SelectionObjective: context.PhenotypeObjective); // Set the selection objective input explicitly for the target-typed constructor.
 } // End the scope of the members that make up BaldwinianMemeticLearningPolicy.

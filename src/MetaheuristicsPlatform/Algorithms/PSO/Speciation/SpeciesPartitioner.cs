@@ -49,22 +49,22 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         foreach (int candidateSeed in order)
         { // Handle the current candidateSeed from the input sequence.
             if (seedForParticle[candidateSeed] >= 0)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
-            seedForParticle[candidateSeed] = candidateSeed;
+            seedForParticle[candidateSeed] = candidateSeed; // Store this step's value in the selected entry of seedForParticle.
             double[] seedPosition = personalBestPositions[candidateSeed];
 
             foreach (int particle in order)
             { // Handle the current particle from the input sequence.
                 if (seedForParticle[particle] >= 0)
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
 
                 if (SquaredDistance(seedPosition, personalBestPositions[particle]) <= squaredRadius)
-                    seedForParticle[particle] = candidateSeed;
+                    seedForParticle[particle] = candidateSeed; // Store this step's value in the selected entry of seedForParticle.
             } // Finish the current particle before advancing the sequence.
         } // Finish the current candidateSeed before advancing the sequence.
 
-        return seedForParticle;
+        return seedForParticle; // Pass the resulting seed for particle back to the caller.
     } // End AssignSpeciesSeeds after resolving its result or failure path.
 
     private static double SquaredDistance(double[] left, double[] right)

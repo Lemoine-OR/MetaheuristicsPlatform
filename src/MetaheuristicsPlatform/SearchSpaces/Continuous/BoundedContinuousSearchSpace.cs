@@ -66,16 +66,16 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
                     $"The interval width at dimension {i} must be finite.");
             } // Keep the validation failure inside the guard condition.
 
-            _lowerBounds[i] = lower;
-            _upperBounds[i] = upper;
+            _lowerBounds[i] = lower; // Store this step's value in the selected entry of _lowerBounds.
+            _upperBounds[i] = upper; // Store this step's value in the selected entry of _upperBounds.
         } // Finish the current indexed update before advancing i.
     } // Complete BoundedContinuousSearchSpace construction after its initialization steps.
 
     /// <summary>Creates a search space using the same bounds in every dimension.</summary>
     public static BoundedContinuousSearchSpace Uniform( // Creates a search space using the same bounds in every dimension.
         int dimension, // Use the coordinate count of the representation processed by this operation.
-        double lowerBound,
-        double upperBound)
+        double lowerBound, // Use the lower bound supplied by the caller.
+        double upperBound) // Use the upper bound supplied by the caller.
     { // Prepare the local state needed to produce the result of Uniform.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -109,7 +109,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         { // Process the current item selected by the i index.
             double lower = _lowerBounds[i]; // Read the lower bound from the relevant indexed position.
             double upper = _upperBounds[i]; // Read the upper bound from the relevant indexed position.
-            destination[i] = lower + ((upper - lower) * random.NextDouble());
+            destination[i] = lower + ((upper - lower) * random.NextDouble()); // Store this step's value in the selected entry of destination.
         } // Finish the current indexed update before advancing i.
     } // End the sampling operation with the resulting value or output slots.
 
@@ -151,7 +151,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
                     nameof(position));
             } // Continue into the operation only when the guard permits it.
 
-            position[i] = Math.Clamp(value, _lowerBounds[i], _upperBounds[i]);
+            position[i] = Math.Clamp(value, _lowerBounds[i], _upperBounds[i]); // Store this step's value in the selected entry of position.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after Clamp completes.
 

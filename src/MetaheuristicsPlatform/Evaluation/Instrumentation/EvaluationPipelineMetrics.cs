@@ -23,7 +23,7 @@ public sealed class EvaluationPipelineMetrics :
     private long _totalTicks;
 
     private readonly long[] _totalLatencyBuckets =
-        new long[HistogramBucketCount];
+        new long[HistogramBucketCount]; // Reserve the ordered storage for total latency buckets before its entries are used.
 
     /// <summary>Records measurements associated with a completed evaluation.</summary>
     /// <param name="measurement">Measurements captured for one evaluation.</param>
@@ -31,52 +31,52 @@ public sealed class EvaluationPipelineMetrics :
         in EvaluationPipelineMeasurement measurement) // Measurements captured for one evaluation.
     { // Limit intermediate state for RecordEvaluation to the current operation.
         Interlocked.Increment(
-            ref _evaluationCount);
+            ref _evaluationCount); // Allow Increment to update _evaluationCount in the caller's storage.
 
         if (measurement.WasRepaired)
         {
             Interlocked.Increment(
-                ref _repairCount);
+                ref _repairCount); // Allow Increment to update _repairCount in the caller's storage.
         }
 
         if (measurement.WasImproved)
         {
             Interlocked.Increment(
-                ref _improvementCount);
+                ref _improvementCount); // Allow Increment to update _improvementCount in the caller's storage.
         }
 
         if (measurement.FeedbackApplied)
         {
             Interlocked.Increment(
-                ref _feedbackCount);
+                ref _feedbackCount); // Allow Increment to update _feedbackCount in the caller's storage.
         }
 
         Interlocked.Add(
-            ref _decodeTicks,
+            ref _decodeTicks, // Allow Add to update _decodeTicks in the caller's storage.
             measurement.DecodeTicks);
 
         Interlocked.Add(
-            ref _repairTicks,
+            ref _repairTicks, // Allow Add to update _repairTicks in the caller's storage.
             measurement.RepairTicks);
 
         Interlocked.Add(
-            ref _improveTicks,
+            ref _improveTicks, // Allow Add to update _improveTicks in the caller's storage.
             measurement.ImproveTicks);
 
         Interlocked.Add(
-            ref _evaluateTicks,
+            ref _evaluateTicks, // Allow Add to update _evaluateTicks in the caller's storage.
             measurement.EvaluateTicks);
 
         Interlocked.Add(
-            ref _feedbackTicks,
+            ref _feedbackTicks, // Allow Add to update _feedbackTicks in the caller's storage.
             measurement.FeedbackTicks);
 
         Interlocked.Add(
-            ref _totalTicks,
+            ref _totalTicks, // Allow Add to update _totalTicks in the caller's storage.
             measurement.TotalTicks);
 
         int bucket =
-            GetHistogramBucket(
+            GetHistogramBucket( // Compute bucket from the inputs supplied in the following call.
                 measurement.TotalTicks);
 
         Interlocked.Increment(
@@ -86,41 +86,41 @@ public sealed class EvaluationPipelineMetrics :
     /// <summary>Records a request that reused an evaluation cache entry.</summary>
     public void RecordCacheHit() => // Records a request that reused an evaluation cache entry.
         Interlocked.Increment(
-            ref _cacheHitCount);
+            ref _cacheHitCount); // Allow Increment to update _cacheHitCount in the caller's storage.
 
     /// <summary>Records a request that required new cached evaluation work.</summary>
     public void RecordCacheMiss() => // Records a request that required new cached evaluation work.
         Interlocked.Increment(
-            ref _cacheMissCount);
+            ref _cacheMissCount); // Allow Increment to update _cacheMissCount in the caller's storage.
 
     /// <summary>Collects the current evaluation counters and elapsed times.</summary>
     /// <returns>The current instrumentation snapshot.</returns>
     public EvaluationPipelineMetricsSnapshot Snapshot() => // Collects the current evaluation counters and elapsed times.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             Interlocked.Read(
-                ref _evaluationCount),
+                ref _evaluationCount), // Allow Read to update _evaluationCount in the caller's storage.
             Interlocked.Read(
-                ref _repairCount),
+                ref _repairCount), // Allow Read to update _repairCount in the caller's storage.
             Interlocked.Read(
-                ref _improvementCount),
+                ref _improvementCount), // Allow Read to update _improvementCount in the caller's storage.
             Interlocked.Read(
-                ref _feedbackCount),
+                ref _feedbackCount), // Allow Read to update _feedbackCount in the caller's storage.
             Interlocked.Read(
-                ref _cacheHitCount),
+                ref _cacheHitCount), // Allow Read to update _cacheHitCount in the caller's storage.
             Interlocked.Read(
-                ref _cacheMissCount),
+                ref _cacheMissCount), // Allow Read to update _cacheMissCount in the caller's storage.
             Interlocked.Read(
-                ref _decodeTicks),
+                ref _decodeTicks), // Allow Read to update _decodeTicks in the caller's storage.
             Interlocked.Read(
-                ref _repairTicks),
+                ref _repairTicks), // Allow Read to update _repairTicks in the caller's storage.
             Interlocked.Read(
-                ref _improveTicks),
+                ref _improveTicks), // Allow Read to update _improveTicks in the caller's storage.
             Interlocked.Read(
-                ref _evaluateTicks),
+                ref _evaluateTicks), // Allow Read to update _evaluateTicks in the caller's storage.
             Interlocked.Read(
-                ref _feedbackTicks),
+                ref _feedbackTicks), // Allow Read to update _feedbackTicks in the caller's storage.
             Interlocked.Read(
-                ref _totalTicks));
+                ref _totalTicks)); // Allow Read to update _totalTicks in the caller's storage.
 
     /// <summary>Copies the accumulated total evaluation latency distribution.</summary>
     /// <returns>A snapshot of the latency histogram.</returns>
@@ -128,13 +128,13 @@ public sealed class EvaluationPipelineMetrics :
         GetTotalLatencyHistogram()
     { // Resolve the requested value from the available inputs and state.
         long[] copy =
-            new long[HistogramBucketCount];
+            new long[HistogramBucketCount]; // Reserve the ordered storage for copy before its entries are used.
 
         for (int i = 0;
-             i < copy.Length;
-             i++)
+             i < copy.Length; // Keep this pass within the range ending at copy.Length.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            copy[i] =
+            copy[i] = // Store this step's value in the selected entry of copy.
                 Interlocked.Read(
                     ref _totalLatencyBuckets[i]);
         } // Finish the current indexed update before advancing i.
@@ -147,56 +147,56 @@ public sealed class EvaluationPipelineMetrics :
     public void Reset() // Clears the accumulated instrumentation counters and timing data.
     { // Remove prior operation state before it can affect subsequent work.
         Interlocked.Exchange(
-            ref _evaluationCount,
+            ref _evaluationCount, // Allow Exchange to update _evaluationCount in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _repairCount,
+            ref _repairCount, // Allow Exchange to update _repairCount in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _improvementCount,
+            ref _improvementCount, // Allow Exchange to update _improvementCount in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _feedbackCount,
+            ref _feedbackCount, // Allow Exchange to update _feedbackCount in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _cacheHitCount,
+            ref _cacheHitCount, // Allow Exchange to update _cacheHitCount in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _cacheMissCount,
+            ref _cacheMissCount, // Allow Exchange to update _cacheMissCount in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _decodeTicks,
+            ref _decodeTicks, // Allow Exchange to update _decodeTicks in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _repairTicks,
+            ref _repairTicks, // Allow Exchange to update _repairTicks in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _improveTicks,
+            ref _improveTicks, // Allow Exchange to update _improveTicks in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _evaluateTicks,
+            ref _evaluateTicks, // Allow Exchange to update _evaluateTicks in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _feedbackTicks,
+            ref _feedbackTicks, // Allow Exchange to update _feedbackTicks in the caller's storage.
             0);
 
         Interlocked.Exchange(
-            ref _totalTicks,
+            ref _totalTicks, // Allow Exchange to update _totalTicks in the caller's storage.
             0);
 
         for (int i = 0;
-             i < _totalLatencyBuckets.Length;
-             i++)
+             i < _totalLatencyBuckets.Length; // Keep this pass within the range ending at _totalLatencyBuckets.Length.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             Interlocked.Exchange(
                 ref _totalLatencyBuckets[i],
@@ -209,15 +209,15 @@ public sealed class EvaluationPipelineMetrics :
     { // Resolve the requested value from the available inputs and state.
         ulong value =
             (ulong)Math.Max(
-                1L,
-                ticks);
+                1L, // Use this as the first value in the max comparison.
+                ticks); // Compare against this second value before choosing the max.
 
         int bucket =
-            System.Numerics.BitOperations.Log2(
+            System.Numerics.BitOperations.Log2( // Compute bucket from the inputs supplied in the following call.
                 value);
 
-        return Math.Min(
-            HistogramBucketCount - 1,
-            bucket);
+        return Math.Min( // Return the result of the operation configured by the following arguments.
+            HistogramBucketCount - 1, // Use this as the first value in the min comparison.
+            bucket); // Compare against this second value before choosing the min.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up EvaluationPipelineMetrics.

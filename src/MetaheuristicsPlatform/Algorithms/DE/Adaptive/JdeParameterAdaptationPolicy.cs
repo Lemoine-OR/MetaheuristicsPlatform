@@ -133,19 +133,19 @@ public sealed class JdeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            activePopulationSize);
+            activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < activePopulationSize;
+             target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             buffers.SetParent(
                 target, // Pass the target candidate index to SetParent.
-                in _initialParameters);
+                in _initialParameters); // Pass _initialParameters by read-only reference to SetParent.
 
             buffers.SetTrial(
                 target, // Pass the target candidate index to SetTrial.
-                in _initialParameters);
+                in _initialParameters); // Pass _initialParameters by read-only reference to SetTrial.
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
 
@@ -166,11 +166,11 @@ public sealed class JdeParameterAdaptationPolicy :
             context.ActivePopulationSize);
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < context.ActivePopulationSize;
+             target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             DeControlParameters parent =
-                buffers.GetParent(
+                buffers.GetParent( // Compute parent from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetParent.
 
             var random = // Compute the caller's random stream once for the operations that follow.
@@ -191,7 +191,7 @@ public sealed class JdeParameterAdaptationPolicy :
                 random.NextDouble();
 
             double trialF =
-                rand2 <
+                rand2 < // Resolve trial f using the condition that selects the appropriate value.
                     DifferentialWeightAdaptationProbability
                     ? DifferentialWeightLowerBound +
                         rand1 *
@@ -199,13 +199,13 @@ public sealed class JdeParameterAdaptationPolicy :
                     : parent.DifferentialWeight;
 
             double trialCr =
-                rand4 <
+                rand4 < // Resolve trial cr using the condition that selects the appropriate value.
                     CrossoverAdaptationProbability
                     ? rand3
                     : parent.CrossoverProbability;
 
             var trial =
-                new DeControlParameters(
+                new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
                     trialF,
                     trialCr);
 
@@ -239,7 +239,7 @@ public sealed class JdeParameterAdaptationPolicy :
         } // Continue into the operation only when the guard permits it.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < feedback.Length;
+             target < feedback.Length; // Keep this pass within the range ending at feedback.Length.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
@@ -274,8 +274,8 @@ public sealed class JdeParameterAdaptationPolicy :
     } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateActivePopulation(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+        DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
+        int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)

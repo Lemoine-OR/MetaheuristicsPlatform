@@ -50,8 +50,8 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
     { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        return random.NextInt32(
-            MinimumTenure,
-            MaximumTenure + 1);
+        return random.NextInt32( // Return the result of the operation configured by the following arguments.
+            MinimumTenure, // Set the inclusive lower endpoint of the integer draw.
+            MaximumTenure + 1); // Set the exclusive upper endpoint of the integer draw.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up UniformRandomTabuTenurePolicy.

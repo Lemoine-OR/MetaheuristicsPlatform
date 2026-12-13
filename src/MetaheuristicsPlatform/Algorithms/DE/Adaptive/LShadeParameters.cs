@@ -69,11 +69,11 @@ public sealed class LShadeParameters :
 
     /// <summary>Execution options for candidate generation.</summary>
     public DeExecutionOptions VariationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -143,7 +143,7 @@ public sealed class LShadeParameters :
 
         _ =
             new LShadeParameterAdaptationPolicy(
-                MemorySize,
+                MemorySize, // Use the current memory size for LShadeParameterAdaptationPolicy.
                 InitialMemoryValue,
                 DistributionScale);
     } // Return normally once the applicable validation checks have passed.
@@ -161,7 +161,7 @@ public sealed class LShadeParameters :
         } // Continue into the operation only when the guard permits it.
 
         int resolved =
-            InitialPopulationSize > 0
+            InitialPopulationSize > 0 // Resolve resolved using the condition that selects the appropriate value.
                 ? InitialPopulationSize
                 : checked(
                     (int)Math.Round(
@@ -175,7 +175,7 @@ public sealed class LShadeParameters :
                 "Resolved initial population is smaller than the minimum population.");
         } // Continue into the operation only when the guard permits it.
 
-        return resolved;
+        return resolved; // Pass the resulting resolved back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Resolves the objective-evaluation budget for the search dimension.</summary>
@@ -190,7 +190,7 @@ public sealed class LShadeParameters :
                 nameof(dimension));
         } // Continue into the operation only when the guard permits it.
 
-        return MaximumFunctionEvaluations > 0
+        return MaximumFunctionEvaluations > 0 // Choose the caller-visible result according to the condition below.
             ? MaximumFunctionEvaluations
             : checked(
                 FunctionEvaluationsPerDimension *
@@ -209,9 +209,9 @@ public sealed class LShadeParameters :
                 nameof(populationSize));
         } // Continue into the operation only when the guard permits it.
 
-        return Math.Max(
-            1,
-            checked(
+        return Math.Max( // Return the result of the operation configured by the following arguments.
+            1, // Use this as the first value in the max comparison.
+            checked( // Compare against this second value before choosing the max.
                 (int)Math.Round(
                     populationSize * // Use the active population size in the multiplicative term.
                     ArchiveSizeRatio,

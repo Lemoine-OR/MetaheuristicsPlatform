@@ -15,7 +15,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     public void DescriptorUsesZouGaoWuLiStableIdAndPrimaryDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new NovelGlobalHarmonySearchOptimizer();
+            new NovelGlobalHarmonySearchOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "novel-global-harmony-search-zou-gao-wu-li-2010", // Supply the expected value from the fixture's contract.
@@ -36,7 +36,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     public void DefaultsMatchCanonicalContinuousNghsSettings()
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new NovelGlobalHarmonySearchParameters();
+            new NovelGlobalHarmonySearchParameters(); // Construct the value used for the method-specific settings before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             5, // Supply the expected value from the fixture's contract.
@@ -83,7 +83,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     public void ReplacementIsUnconditionalEvenWithoutStrictImprovement()
     { // Set up the input and exercise the contract under test.
         var callback =
-            new StateCaptureCallback();
+            new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ =
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -91,8 +91,8 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 new NovelGlobalHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 1,
-                    MutationProbability = 0.0
+                    MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
+                    MutationProbability = 0.0 // Set the constructed object's mutation probability before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -123,7 +123,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     public void MutationProbabilityOneMutatesEveryCoordinate()
     { // Set up the input and exercise the contract under test.
         var callback =
-            new StateCaptureCallback();
+            new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ =
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -131,8 +131,8 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 new NovelGlobalHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 1,
-                    MutationProbability = 1.0
+                    MaximumImprovisations = 1, // Set the constructed object's maximum improvisations before using it.
+                    MutationProbability = 1.0 // Set the constructed object's mutation probability before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -158,7 +158,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 new NovelGlobalHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 1
+                    MaximumImprovisations = 1 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -188,7 +188,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 new NovelGlobalHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 10
+                    MaximumImprovisations = 10 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(3),
@@ -219,7 +219,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 new NovelGlobalHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
-                    MaximumImprovisations = 4
+                    MaximumImprovisations = 4 // Set the constructed object's maximum improvisations before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -265,14 +265,14 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
             () => // Defer the invalid call until the assertion can observe its exception.
                 new NovelGlobalHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MutationProbability = -0.01
+                    MutationProbability = -0.01 // Set the constructed object's mutation probability before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new NovelGlobalHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MutationProbability = 1.01
+                    MutationProbability = 1.01 // Set the constructed object's mutation probability before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -315,8 +315,8 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
             new NovelGlobalHarmonySearchParameters
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-                MaximumImprovisations = 20,
-                MutationProbability = 0.005
+                MaximumImprovisations = 20, // Set the constructed object's maximum improvisations before using it.
+                MutationProbability = 0.005 // Set the constructed object's mutation probability before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -326,7 +326,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
 
     private static ContinuousOptimizationProblem CreateSphere(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -336,7 +336,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
 
     private static ContinuousOptimizationProblem CreateConstantProblem(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -346,7 +346,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
 
     private static ContinuousOptimizationProblem CreateLinearProblem(
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1, // Size this bounded fixture to the required number of coordinates.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.

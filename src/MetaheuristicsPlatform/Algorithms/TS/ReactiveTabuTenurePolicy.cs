@@ -160,7 +160,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                 CurrentTenure * _increaseFactor;
 
             int increased =
-                proposedIncrease >= _maximumTenure
+                proposedIncrease >= _maximumTenure // Resolve increased using the condition that selects the appropriate value.
                     ? _maximumTenure
                     : (int)Math.Ceiling(proposedIncrease);
 
@@ -210,8 +210,8 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         if (diversificationRequested)
         {
             double basis = Math.Max(
-                1.0,
-                MovingAverageCycleLength);
+                1.0, // Use this as the first value in the max comparison.
+                MovingAverageCycleLength); // Compare against this second value before choosing the max.
 
             double proposedMoves =
                 basis * _diversificationCycleMultiplier;
@@ -220,8 +220,8 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                 proposedMoves >= _maximumDiversificationMoves
                     ? _maximumDiversificationMoves
                     : Math.Max(
-                        1,
-                        (int)Math.Ceiling(proposedMoves));
+                        1, // Use this as the first value in the max comparison.
+                        (int)Math.Ceiling(proposedMoves)); // Compare against this second value before choosing the max.
         }
 
         return new ReactiveTabuReaction( // Package this path's result using ReactiveTabuReaction.

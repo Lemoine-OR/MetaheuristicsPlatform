@@ -297,7 +297,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int x = solution + move.Delta;
             candidateObjective = (x - _target) * (double)(x - _target); // Update the proposed candidate objective for the current search step.
@@ -332,7 +332,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int x = solution + move.Delta;
             candidateObjective = -(x - _target) * (double)(x - _target); // Update the proposed candidate objective for the current search step.

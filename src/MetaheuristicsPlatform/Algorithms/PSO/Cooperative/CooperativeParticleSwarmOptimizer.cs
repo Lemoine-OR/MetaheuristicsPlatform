@@ -19,15 +19,15 @@ public sealed class CooperativeParticleSwarmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CooperativeParticleSwarm,
-            Name = "Cooperative Particle Swarm Optimization (CPSO-SK)",
-            Acronym = "CPSO-SK",
+            Name = "Cooperative Particle Swarm Optimization (CPSO-SK)", // Set the constructed object's name before using it.
+            Acronym = "CPSO-SK", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [CooperativePsoReferences.VanDenBerghEngelbrecht2004]
-        };
+            References = [CooperativePsoReferences.VanDenBerghEngelbrecht2004] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -95,8 +95,8 @@ public sealed class CooperativeParticleSwarmOptimizer :
             positions[s] = CreateMatrix(subSwarmSize, length); // Write the indexed entry from the particle coordinates into its indexed slot.
             velocities[s] = CreateMatrix(subSwarmSize, length); // Write the indexed entry from the particle velocity data into its indexed slot.
             personalBest[s] = CreateMatrix(subSwarmSize, length); // Write the indexed entry from the particle's historical best state into its indexed slot.
-            personalBestFitness[s] = new double[subSwarmSize];
-            bestComponent[s] = new double[length];
+            personalBestFitness[s] = new double[subSwarmSize]; // Store this step's value in the selected entry of personalBestFitness.
+            bestComponent[s] = new double[length]; // Store this step's value in the selected entry of bestComponent.
 
             for (int p = 0; p < subSwarmSize; p++)
             { // Process the current item selected by the p index.
@@ -119,7 +119,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
                 Compose(candidate, contextVector, positions[s][p], starts[s], length);
                 double fitness = context.Evaluate(candidate, state); // Compute the fitness data once for the operations that follow.
                 RequireFinite(fitness);
-                personalBestFitness[s][p] = fitness;
+                personalBestFitness[s][p] = fitness; // Store this step's value in the selected entry of personalBestFitness[s].
                 Array.Copy(positions[s][p], personalBest[s][p], length);
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -172,7 +172,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
                     if (problem.Sense.IsBetter(fitness, personalBestFitness[s][p]))
                     { // Enter the replacement path only for a better objective under the configured sense.
-                        personalBestFitness[s][p] = fitness;
+                        personalBestFitness[s][p] = fitness; // Store this step's value in the selected entry of personalBestFitness[s].
                         Array.Copy(positions[s][p], personalBest[s][p], length);
                     } // Keep the improvement update within the successful comparison branch.
 
@@ -183,7 +183,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
                 best = BestIndex(personalBestFitness[s], problem.Sense); // Update the best solution retained so far for the current search step.
                 Array.Copy(personalBest[s][best], bestComponent[s], length);
                 CopyComponent(bestComponent[s], contextVector, starts[s], length);
-                contextFitness = EvaluateContext(contextVector, context, state);
+                contextFitness = EvaluateContext(contextVector, context, state); // Refresh the context fitness before downstream comparisons or updates.
 
                 StoppingDecision contextStop = context.EvaluateStopping(state);
                 if (contextStop.ShouldStop) return context.Complete(contextStop, state);
@@ -206,12 +206,12 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
     private static double EvaluateContext(
         double[] vector,
-        OptimizationContext<double[]> context,
-        CooperativePsoState state)
+        OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
+        CooperativePsoState state) // Use the current algorithm state supplied by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         double value = context.Evaluate(vector, state);
         RequireFinite(value);
-        return value;
+        return value; // Pass the resulting value back to the caller.
     } // Finish this evaluation path before returning control to the caller.
 
     private static void BuildBalancedPartition(
@@ -227,15 +227,15 @@ public sealed class CooperativeParticleSwarmOptimizer :
         for (int group = 0; group < groups; group++)
         { // Process the current item selected by the group index.
             int length = baseLength + (group < remainder ? 1 : 0);
-            starts[group] = offset;
-            lengths[group] = length;
+            starts[group] = offset; // Store this step's value in the selected entry of starts.
+            lengths[group] = length; // Store this step's value in the selected entry of lengths.
             offset += length;
         } // Finish the current indexed update before advancing group.
     } // Return control to the caller after BuildBalancedPartition completes.
 
     private static void Compose(
         double[] destination,
-        double[] context,
+        double[] context, // Use the context carrying run state and services supplied by the caller.
         double[] component,
         int start,
         int length)
@@ -246,7 +246,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
     private static void CopyComponent(
         double[] component,
-        double[] context,
+        double[] context, // Use the context carrying run state and services supplied by the caller.
         int start,
         int length) =>
         Array.Copy(component, 0, context, start, length);
@@ -255,8 +255,8 @@ public sealed class CooperativeParticleSwarmOptimizer :
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++)
-            result[row] = new double[columns];
-        return result;
+            result[row] = new double[columns]; // Store this step's value in the selected entry of result.
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)

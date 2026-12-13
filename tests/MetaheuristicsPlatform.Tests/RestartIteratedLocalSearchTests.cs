@@ -43,7 +43,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             new IteratedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                Acceptance = NeighborhoodAcceptanceKind.ImprovingOnly
+                Acceptance = NeighborhoodAcceptanceKind.ImprovingOnly // Set the constructed object's acceptance before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
@@ -69,7 +69,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             new IteratedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                Acceptance = NeighborhoodAcceptanceKind.Always
+                Acceptance = NeighborhoodAcceptanceKind.Always // Set the constructed object's acceptance before using it.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
@@ -91,7 +91,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new IteratedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                Acceptance = (NeighborhoodAcceptanceKind)999
+                Acceptance = (NeighborhoodAcceptanceKind)999 // Set the constructed object's acceptance before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -150,7 +150,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
 
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
-            MetaheuristicsPlatform.Random.IRandomSource random)
+            MetaheuristicsPlatform.Random.IRandomSource random) // Use the caller's random stream supplied by the caller.
         { // Assemble the fixture supplied by Create.
             int index = Math.Min(_index, _values.Length - 1);
             _index++;
@@ -163,12 +163,12 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
         public LocalSearchProcedureResult Improve(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-            OptimizationContext<int> context,
-            ISolutionCloner<int> solutionCloner,
+            OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
+            ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
-            new(
+            new( // Assemble the target-typed result using the ordered inputs below.
                 currentFitness, // Initialize the constructed value using the current fitness.
-                acceptedMoves: 0,
+                acceptedMoves: 0, // Set the accepted moves input explicitly for the target-typed constructor.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("LocalOptimum"));
     } // End the fixture scope for IdentityLocalSearch.
@@ -178,8 +178,8 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
         public LocalSearchProcedureResult Improve(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-            OptimizationContext<int> context,
-            ISolutionCloner<int> solutionCloner,
+            OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
+            ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             int localOptimum = solution >= 6 ? 10 : 0;

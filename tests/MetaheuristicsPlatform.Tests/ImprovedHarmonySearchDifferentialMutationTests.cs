@@ -92,14 +92,14 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
         new ImprovedHarmonySearchDifferentialMutationParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateLinear(
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0),
             sense, // Initialize the constructed value using the objective direction.
             static x => x[0]);

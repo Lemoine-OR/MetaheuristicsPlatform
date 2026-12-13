@@ -5,6 +5,6 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// </summary>
 public readonly record struct DeGenerationAdaptationContext(
     int Generation,
-    int ActivePopulationSize,
+    int ActivePopulationSize, // Use the caller's active population size to scope this operation.
     long FunctionEvaluations,
     long? MaximumFunctionEvaluations);

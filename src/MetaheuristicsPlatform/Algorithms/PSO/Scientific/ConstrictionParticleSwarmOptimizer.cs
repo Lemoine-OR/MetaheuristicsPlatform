@@ -17,15 +17,15 @@ public sealed class ConstrictionParticleSwarmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ConstrictionParticleSwarm,
-            Name = "Clerc-Kennedy Constriction Particle Swarm",
-            Acronym = "CKPSO",
+            Name = "Clerc-Kennedy Constriction Particle Swarm", // Set the constructed object's name before using it.
+            Acronym = "CKPSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [ConstrictionPsoReferences.ClercKennedy2002]
-        };
+            References = [ConstrictionPsoReferences.ClercKennedy2002] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -52,7 +52,7 @@ public sealed class ConstrictionParticleSwarmOptimizer :
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        return ScientificCanonicalPsoRunner.Optimize(
+        return ScientificCanonicalPsoRunner.Optimize( // Return the result of the operation configured by the following arguments.
             Descriptor,
             "Clerc-Kennedy-2002-constriction",
             problem, // Supply the objective, search space, and optimization sense for this run.

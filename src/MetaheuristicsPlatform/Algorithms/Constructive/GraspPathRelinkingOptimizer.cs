@@ -44,8 +44,8 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = "grasp-path-relinking",
-        Name = "GRASP with Path Relinking",
-        Acronym = "GRASP-PR",
+        Name = "GRASP with Path Relinking", // Set the constructed object's name before using it.
+        Acronym = "GRASP-PR", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.Constructive |
@@ -72,12 +72,12 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             GraspReferences.ResendeMartiGallegoDuarte2010,
             GraspReferences.RibeiroResende2012
         ] // Complete the sequence before passing its elements to the next operation.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public GraspPathRelinkingParameters CreateDefaultParameters() => // Expose the default configuration separately from the active run.
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
     /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
@@ -138,14 +138,14 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
 
         var state = CreateState( // Compute the current algorithm state once for the operations that follow.
             outerIterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
-            constructionSteps: 0,
+            constructionSteps: 0, // Set the construction steps input explicitly for CreateState.
             greedyScoreEvaluations: 0, // Supply the objective-call accounting for this operation or result.
-            acceptedLocalMoves: 0,
-            pathRelinkingInvocations: 0,
-            pathSteps: 0,
+            acceptedLocalMoves: 0, // Set the accepted local moves input explicitly for CreateState.
+            pathRelinkingInvocations: 0, // Set the path relinking invocations input explicitly for CreateState.
+            pathSteps: 0, // Set the path steps input explicitly for CreateState.
             pathCandidateEvaluations: 0, // Supply the objective-call accounting for this operation or result.
-            elitePoolCount: 0,
-            elitePoolUpdates: 0);
+            elitePoolCount: 0, // Set the elite pool count input explicitly for CreateState.
+            elitePoolUpdates: 0); // Set the elite pool updates input explicitly for CreateState.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -165,13 +165,13 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
         long evolutionaryElitePoolUpdates = 0;
 
         for (int outerIteration = 1; // Index this pass using the configured iteration limit as its boundary.
-             outerIteration <= parameters.MaximumIterations;
-             outerIteration++)
+             outerIteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
+             outerIteration++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the outerIteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             GraspConstructionResult<TSolution> constructionResult =
-                _construction.Construct(
+                _construction.Construct( // Compute construction result from the inputs supplied in the following call.
                     problem, // Pass the problem definition to Construct.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     parameters.Alpha, // Use the configured alpha for this operation.
@@ -188,14 +188,14 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
 
             state = CreateState( // Update the current algorithm state for the current search step.
                 outerIteration - 1,
-                totalConstructionSteps,
-                totalGreedyScoreEvaluations,
-                totalAcceptedLocalMoves,
-                pathRelinkingInvocations,
-                totalPathSteps,
-                totalPathCandidateEvaluations,
+                totalConstructionSteps, // Carry the computed total construction steps into CreateState.
+                totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into CreateState.
+                totalAcceptedLocalMoves, // Carry the computed total accepted local moves into CreateState.
+                pathRelinkingInvocations, // Carry the computed path relinking invocations into CreateState.
+                totalPathSteps, // Carry the computed total path steps into CreateState.
+                totalPathCandidateEvaluations, // Carry the computed total path candidate evaluations into CreateState.
                 elitePool.Count,
-                elitePoolUpdates);
+                elitePoolUpdates); // Carry the computed elite pool updates into CreateState.
 
             double fitness = // Compute the fitness data once for the operations that follow.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -211,7 +211,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             } // Keep the early return scoped to a positive stop decision.
 
             LocalSearchProcedureResult localResult =
-                _localSearch.Improve(
+                _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
                     ref solution, // Pass the solution representation to Improve.
                     fitness, // Pass the fitness data to Improve.
                     context, // Pass the context carrying run state and services to Improve.
@@ -227,14 +227,14 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             { // Honor the current stop decision before attempting more search work.
                 state = CreateState( // Update the current algorithm state for the current search step.
                     outerIteration - 1,
-                    totalConstructionSteps,
-                    totalGreedyScoreEvaluations,
-                    totalAcceptedLocalMoves,
-                    pathRelinkingInvocations,
-                    totalPathSteps,
-                    totalPathCandidateEvaluations,
+                    totalConstructionSteps, // Carry the computed total construction steps into CreateState.
+                    totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into CreateState.
+                    totalAcceptedLocalMoves, // Carry the computed total accepted local moves into CreateState.
+                    pathRelinkingInvocations, // Carry the computed path relinking invocations into CreateState.
+                    totalPathSteps, // Carry the computed total path steps into CreateState.
+                    totalPathCandidateEvaluations, // Carry the computed total path candidate evaluations into CreateState.
                     elitePool.Count,
-                    elitePoolUpdates);
+                    elitePoolUpdates); // Carry the computed elite pool updates into CreateState.
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     localResult.StoppingDecision,
@@ -258,7 +258,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
                         advancedPathRelinking.RelinkAdvanced(
                             in solution, // Pass the solution representation to RelinkAdvanced.
                             fitness, // Pass the fitness data to RelinkAdvanced.
-                            in guidingSolution,
+                            in guidingSolution, // Pass guidingSolution by read-only reference to RelinkAdvanced.
                             guidingFitness,
                             pathRelinkingOptions,
                             context, // Pass the context carrying run state and services to RelinkAdvanced.
@@ -266,13 +266,13 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
                             parameters.MaximumPathSteps, // Use the configured maximum path steps for this operation.
                             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
                 } // Finish the selected case before the common continuation.
-                else
+                else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
                     relinkingResult =
                         _pathRelinking.Relink(
                             in solution, // Pass the solution representation to Relink.
                             fitness, // Pass the fitness data to Relink.
-                            in guidingSolution,
+                            in guidingSolution, // Pass guidingSolution by read-only reference to Relink.
                             context, // Pass the context carrying run state and services to Relink.
                             solutionCloner, // Pass the solution snapshot policy to Relink.
                             parameters.MaximumPathSteps, // Use the configured maximum path steps for this operation.
@@ -288,14 +288,14 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
                 { // Honor the current stop decision before attempting more search work.
                     state = CreateState( // Update the current algorithm state for the current search step.
                         outerIteration - 1,
-                        totalConstructionSteps,
-                        totalGreedyScoreEvaluations,
-                        totalAcceptedLocalMoves,
-                        pathRelinkingInvocations,
-                        totalPathSteps,
-                        totalPathCandidateEvaluations,
+                        totalConstructionSteps, // Carry the computed total construction steps into CreateState.
+                        totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into CreateState.
+                        totalAcceptedLocalMoves, // Carry the computed total accepted local moves into CreateState.
+                        pathRelinkingInvocations, // Carry the computed path relinking invocations into CreateState.
+                        totalPathSteps, // Carry the computed total path steps into CreateState.
+                        totalPathCandidateEvaluations, // Carry the computed total path candidate evaluations into CreateState.
                         elitePool.Count,
-                        elitePoolUpdates);
+                        elitePoolUpdates); // Carry the computed elite pool updates into CreateState.
 
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         relinkingResult.StoppingDecision,
@@ -317,15 +317,15 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             }
 
             state = CreateState( // Update the current algorithm state for the current search step.
-                outerIteration,
-                totalConstructionSteps,
-                totalGreedyScoreEvaluations,
-                totalAcceptedLocalMoves,
-                pathRelinkingInvocations,
-                totalPathSteps,
-                totalPathCandidateEvaluations,
+                outerIteration, // Carry the computed outer iteration into CreateState.
+                totalConstructionSteps, // Carry the computed total construction steps into CreateState.
+                totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into CreateState.
+                totalAcceptedLocalMoves, // Carry the computed total accepted local moves into CreateState.
+                pathRelinkingInvocations, // Carry the computed path relinking invocations into CreateState.
+                totalPathSteps, // Carry the computed total path steps into CreateState.
+                totalPathCandidateEvaluations, // Carry the computed total path candidate evaluations into CreateState.
                 elitePool.Count,
-                elitePoolUpdates);
+                elitePoolUpdates); // Carry the computed elite pool updates into CreateState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 fitness, // Carry the fitness data across the search step boundary.
@@ -344,12 +344,12 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             elitePool.Count >= 2)
         { // Apply the case selected by the size of the inputs or current state.
             var evolutionaryProcedure =
-                new EvolutionaryPathRelinkingProcedure<TSolution>(
+                new EvolutionaryPathRelinkingProcedure<TSolution>( // Construct the value used for evolutionary procedure before invoking its consumers.
                     _pathRelinking,
                     _localSearch);
 
             EvolutionaryPathRelinkingResult<TSolution> evolutionaryResult =
-                evolutionaryProcedure.Evolve(
+                evolutionaryProcedure.Evolve( // Compute evolutionary result from the inputs supplied in the following call.
                     elitePool,
                     evolutionaryOptions,
                     context, // Pass the context carrying run state and services to Evolve.
@@ -385,20 +385,20 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
 
             state = CreateState( // Update the current algorithm state for the current search step.
                 parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
-                totalConstructionSteps,
-                totalGreedyScoreEvaluations,
-                totalAcceptedLocalMoves,
-                pathRelinkingInvocations,
-                totalPathSteps,
-                totalPathCandidateEvaluations,
+                totalConstructionSteps, // Carry the computed total construction steps into CreateState.
+                totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into CreateState.
+                totalAcceptedLocalMoves, // Carry the computed total accepted local moves into CreateState.
+                pathRelinkingInvocations, // Carry the computed path relinking invocations into CreateState.
+                totalPathSteps, // Carry the computed total path steps into CreateState.
+                totalPathCandidateEvaluations, // Carry the computed total path candidate evaluations into CreateState.
                 elitePool.Count,
-                elitePoolUpdates,
-                evolutionaryGenerationsCompleted,
-                evolutionaryPairRelinkings,
-                evolutionaryPathSteps,
-                evolutionaryCandidateEvaluations,
-                evolutionaryAcceptedLocalMoves,
-                evolutionaryElitePoolUpdates);
+                elitePoolUpdates, // Carry the computed elite pool updates into CreateState.
+                evolutionaryGenerationsCompleted, // Carry the computed evolutionary generations completed into CreateState.
+                evolutionaryPairRelinkings, // Carry the computed evolutionary pair relinkings into CreateState.
+                evolutionaryPathSteps, // Carry the computed evolutionary path steps into CreateState.
+                evolutionaryCandidateEvaluations, // Carry the computed evolutionary candidate evaluations into CreateState.
+                evolutionaryAcceptedLocalMoves, // Carry the computed evolutionary accepted local moves into CreateState.
+                evolutionaryElitePoolUpdates); // Carry the computed evolutionary elite pool updates into CreateState.
 
             if (evolutionaryResult.StoppingDecision.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
@@ -409,7 +409,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
         } // Finish processing the size-dependent case.
 
         string completionMessage =
-            parameters.EvolutionaryPathRelinkingEnabled
+            parameters.EvolutionaryPathRelinkingEnabled // Resolve completion message using the condition that selects the appropriate value.
                 ? "The configured GRASP Path Relinking outer-iteration limit was reached and the enabled evolutionary path-relinking post-optimization phase completed."
                 : "The configured GRASP Path Relinking outer-iteration limit was reached.";
 
@@ -419,20 +419,20 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
                 completionMessage),
             CreateState(
                 parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
-                totalConstructionSteps,
-                totalGreedyScoreEvaluations,
-                totalAcceptedLocalMoves,
-                pathRelinkingInvocations,
-                totalPathSteps,
-                totalPathCandidateEvaluations,
+                totalConstructionSteps, // Carry the computed total construction steps into CreateState.
+                totalGreedyScoreEvaluations, // Carry the computed total greedy score evaluations into CreateState.
+                totalAcceptedLocalMoves, // Carry the computed total accepted local moves into CreateState.
+                pathRelinkingInvocations, // Carry the computed path relinking invocations into CreateState.
+                totalPathSteps, // Carry the computed total path steps into CreateState.
+                totalPathCandidateEvaluations, // Carry the computed total path candidate evaluations into CreateState.
                 elitePool.Count,
-                elitePoolUpdates,
-                evolutionaryGenerationsCompleted,
-                evolutionaryPairRelinkings,
-                evolutionaryPathSteps,
-                evolutionaryCandidateEvaluations,
-                evolutionaryAcceptedLocalMoves,
-                evolutionaryElitePoolUpdates));
+                elitePoolUpdates, // Carry the computed elite pool updates into CreateState.
+                evolutionaryGenerationsCompleted, // Carry the computed evolutionary generations completed into CreateState.
+                evolutionaryPairRelinkings, // Carry the computed evolutionary pair relinkings into CreateState.
+                evolutionaryPathSteps, // Carry the computed evolutionary path steps into CreateState.
+                evolutionaryCandidateEvaluations, // Carry the computed evolutionary candidate evaluations into CreateState.
+                evolutionaryAcceptedLocalMoves, // Carry the computed evolutionary accepted local moves into CreateState.
+                evolutionaryElitePoolUpdates)); // Carry the computed evolutionary elite pool updates into CreateState.
     } // End the run after its result or stopping path has been resolved.
 
     private static GraspPathRelinkingState CreateState(
@@ -443,7 +443,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
         long pathRelinkingInvocations,
         long pathSteps,
         long pathCandidateEvaluations,
-        int elitePoolCount,
+        int elitePoolCount, // Use the caller's elite pool count to scope this operation.
         long elitePoolUpdates,
         int evolutionaryGenerationsCompleted = 0,
         long evolutionaryPairRelinkings = 0,
@@ -451,7 +451,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
         long evolutionaryCandidateEvaluations = 0,
         long evolutionaryAcceptedLocalMoves = 0,
         long evolutionaryElitePoolUpdates = 0) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             outerIterationsCompleted,
             constructionSteps,
             greedyScoreEvaluations,
@@ -459,22 +459,22 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             pathRelinkingInvocations,
             pathSteps,
             pathCandidateEvaluations,
-            elitePoolCount,
+            elitePoolCount, // Use the current elite pool count for the target-typed constructor.
             elitePoolUpdates)
         { // Supply the configuration values before the constructed object is used.
-            EvolutionaryGenerationsCompleted =
+            EvolutionaryGenerationsCompleted = // Set the constructed object's evolutionary generations completed before using it.
                 evolutionaryGenerationsCompleted,
-            EvolutionaryPairRelinkings =
+            EvolutionaryPairRelinkings = // Set the constructed object's evolutionary pair relinkings before using it.
                 evolutionaryPairRelinkings,
-            EvolutionaryPathSteps =
+            EvolutionaryPathSteps = // Set the constructed object's evolutionary path steps before using it.
                 evolutionaryPathSteps,
-            EvolutionaryCandidateEvaluations =
+            EvolutionaryCandidateEvaluations = // Set the constructed object's evolutionary candidate evaluations before using it.
                 evolutionaryCandidateEvaluations,
-            EvolutionaryAcceptedLocalMoves =
+            EvolutionaryAcceptedLocalMoves = // Set the constructed object's evolutionary accepted local moves before using it.
                 evolutionaryAcceptedLocalMoves,
-            EvolutionaryElitePoolUpdates =
+            EvolutionaryElitePoolUpdates = // Set the constructed object's evolutionary elite pool updates before using it.
                 evolutionaryElitePoolUpdates
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up GraspPathRelinkingOptimizer.
 
 /// <summary>Observable state for GRASP with Path Relinking.</summary>
@@ -486,7 +486,7 @@ public readonly record struct GraspPathRelinkingState(
     long PathRelinkingInvocations,
     long PathSteps,
     long PathCandidateEvaluations,
-    int ElitePoolCount,
+    int ElitePoolCount, // Use the caller's elite pool count to scope this operation.
     long ElitePoolUpdates)
 { // Keep the implementation and owned state for GraspPathRelinkingState within this type.
     /// <summary>The completed evolutionary relinking generations.</summary>

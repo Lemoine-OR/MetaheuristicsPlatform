@@ -11,7 +11,7 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
     public void BaldwinianPipeline_CanBeUsedAsStandardOptimizationProblem()
     { // Set up the input and exercise the contract under test.
         var pipeline =
-            new EvaluationPipeline<int, MutableSolution>(
+            new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
                     static (candidate, _) =>
                         new MutableSolution(candidate)),
@@ -19,18 +19,18 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
                     static (solution, _) =>
                         solution.Value),
                 new EvaluationCharacteristics(false),
-                improver:
+                improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionImprover<MutableSolution>(
                         static (solution, _) =>
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value = 1;
                             return true;
                         }),
-                feedbackMode:
+                feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
                     ImprovementFeedbackMode.Baldwinian);
 
         var problem =
-            new EvaluationPipelineProblemAdapter<int, MutableSolution>(
+            new EvaluationPipelineProblemAdapter<int, MutableSolution>( // Construct the value used for the problem definition before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 pipeline);
 
@@ -43,7 +43,7 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
     public void LamarckianPipeline_IsRejectedByValueOnlyProblemAdapter()
     { // Set up the input and exercise the contract under test.
         var pipeline =
-            new EvaluationPipeline<int, MutableSolution>(
+            new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
                     static (candidate, _) =>
                         new MutableSolution(candidate)),
@@ -51,16 +51,16 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
                     static (solution, _) =>
                         solution.Value),
                 new EvaluationCharacteristics(false),
-                improver:
+                improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionImprover<MutableSolution>(
                         static (_, _) => false),
-                feedbackMode:
+                feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
                     ImprovementFeedbackMode.Lamarckian,
-                feedback:
+                feedback: // Set the feedback input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateLamarckianFeedback<int, MutableSolution>(
                         static (
-                            MutableSolution solution,
-                            ref int candidate,
+                            MutableSolution solution, // Use the solution representation supplied by the caller.
+                            ref int candidate, // Allow this operation to update the candidate solution in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.

@@ -3,12 +3,12 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic;
 /// <summary>Observable state of the GA-backed memetic execution.</summary>
 public readonly record struct MemeticAlgorithmState(
     int Generation,
-    int PopulationCount,
+    int PopulationCount, // Use the caller's population count to scope this operation.
     long OffspringEvaluated,
     long ParentSelections,
     long CrossoverEvents,
     long MutationEvents,
-    int EliteCount,
+    int EliteCount, // Use the caller's elite count to scope this operation.
     long LocalSearchInvocations,
     long SuccessfulLocalSearches,
     long AcceptedLocalSearchMoves,

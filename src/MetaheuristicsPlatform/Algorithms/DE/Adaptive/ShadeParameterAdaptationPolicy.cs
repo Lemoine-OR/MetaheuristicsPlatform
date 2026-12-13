@@ -42,7 +42,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
         _memory =
             new ShadeSuccessHistoryMemory(
-                memorySize,
+                memorySize, // Use the current memory size for ShadeSuccessHistoryMemory.
                 initialMemoryValue);
 
         DistributionScale =
@@ -83,24 +83,24 @@ public sealed class ShadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            activePopulationSize);
+            activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
         var initial =
-            new DeControlParameters(
+            new DeControlParameters( // Construct the value used for initial before invoking its consumers.
                 _memory.GetDifferentialWeight(0),
                 _memory.GetCrossoverProbability(0));
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < activePopulationSize;
+             target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             buffers.SetParent(
                 target, // Pass the target candidate index to SetParent.
-                in initial);
+                in initial); // Pass initial by read-only reference to SetParent.
 
             buffers.SetTrial(
                 target, // Pass the target candidate index to SetTrial.
-                in initial);
+                in initial); // Pass initial by read-only reference to SetTrial.
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
 
@@ -121,7 +121,7 @@ public sealed class ShadeParameterAdaptationPolicy :
             context.ActivePopulationSize);
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < context.ActivePopulationSize;
+             target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             var random = // Compute the caller's random stream once for the operations that follow.
@@ -129,24 +129,24 @@ public sealed class ShadeParameterAdaptationPolicy :
 
             int memoryIndex = // Record the memory index for later lookup or update.
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                    _memory.Capacity);
+                    _memory.Capacity); // Set the exclusive upper endpoint of the integer draw.
 
             double memoryCr =
-                _memory.GetCrossoverProbability(
-                    memoryIndex);
+                _memory.GetCrossoverProbability( // Compute memory cr from the inputs supplied in the following call.
+                    memoryIndex); // Use the current memory index for GetCrossoverProbability.
 
             double memoryF =
-                _memory.GetDifferentialWeight(
-                    memoryIndex);
+                _memory.GetDifferentialWeight( // Compute memory f from the inputs supplied in the following call.
+                    memoryIndex); // Use the current memory index for GetDifferentialWeight.
 
             double cr =
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                    DeRandomDistributions.SampleNormal(
+                    DeRandomDistributions.SampleNormal( // Project this proposed value into the permitted interval.
                         random, // Continue sampling from the stream supplied by the caller.
                         memoryCr,
                         DistributionScale),
-                    0.0,
-                    1.0);
+                    0.0, // Supply the smallest value admitted by the projection.
+                    1.0); // Supply the largest value admitted by the projection.
 
             double f;
 
@@ -168,7 +168,7 @@ public sealed class ShadeParameterAdaptationPolicy :
             }
 
             var trial =
-                new DeControlParameters(
+                new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
                     f,
                     cr);
 
@@ -205,7 +205,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         int successCount = 0; // Track the success count separately from the candidate data.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < feedback.Length;
+             target < feedback.Length; // Keep this pass within the range ending at feedback.Length.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
@@ -220,7 +220,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
             if (!item.Accepted)
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             if (!double.IsFinite(item.Improvement) ||
@@ -239,7 +239,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
         if (successCount == 0)
         { // Apply the case selected by the size of the inputs or current state.
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
 
         if (!double.IsFinite(totalImprovement) ||
@@ -254,7 +254,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         double weightedF = 0.0;
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < feedback.Length;
+             target < feedback.Length; // Keep this pass within the range ending at feedback.Length.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
@@ -262,7 +262,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
             if (!item.Accepted)
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             double weight =
@@ -270,7 +270,7 @@ public sealed class ShadeParameterAdaptationPolicy :
                 totalImprovement;
 
             DeControlParameters successful =
-                buffers.GetTrial(
+                buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
             double f =
@@ -295,18 +295,18 @@ public sealed class ShadeParameterAdaptationPolicy :
 
         _memory.Update(
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                weightedCr,
-                0.0,
-                1.0),
+                weightedCr, // Project this proposed value into the permitted interval.
+                0.0, // Supply the smallest value admitted by the projection.
+                1.0), // Supply the largest value admitted by the projection.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                weightedLehmerF,
-                double.Epsilon,
-                1.0));
+                weightedLehmerF, // Project this proposed value into the permitted interval.
+                double.Epsilon, // Supply the smallest value admitted by the projection.
+                1.0)); // Supply the largest value admitted by the projection.
     } // Finish publication of this operation's outcome.
 
     private static void ValidateActivePopulation(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+        DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
+        int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)

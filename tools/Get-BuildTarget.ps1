@@ -10,10 +10,10 @@ if (Test-Path (Join-Path $root "MetaheuristicsPlatform.slnx")) { # Choose this p
 
 $project =
     Get-ChildItem `
-        -Path (Join-Path $root "src") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-        -Recurse `
-        -File `
-        -Filter "*.csproj" |
+        -Path (Join-Path $root "src") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+        -Recurse <# Include nested directories when locating inputs. #> `
+        -File <# Consider only regular files in this enumeration. #> `
+        -Filter "*.csproj" | # Limit the enumerated inputs to files matching this filter.
     Select-Object -First 1 # Select the properties or entries needed by the next operation.
 
 if ($null -ne $project) { # Choose this path based on whether the optional input is available.

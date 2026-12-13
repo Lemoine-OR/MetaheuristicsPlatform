@@ -40,21 +40,21 @@ public sealed class PsoSwarmBuffers
 
         _positions = // Update the particle coordinates for the current search step.
             GC.AllocateUninitializedArray<double>(
-                vectorElementCount);
+                vectorElementCount); // Use the current vector element count for AllocateUninitializedArray.
 
         _velocities = // Update the particle velocity data for the current search step.
             GC.AllocateUninitializedArray<double>(
-                vectorElementCount);
+                vectorElementCount); // Use the current vector element count for AllocateUninitializedArray.
 
         _personalBestPositions =
             GC.AllocateUninitializedArray<double>(
-                vectorElementCount);
+                vectorElementCount); // Use the current vector element count for AllocateUninitializedArray.
 
         _currentFitness = // Update the current fitness for the current search step.
             GC.AllocateUninitializedArray<double>(
                 swarmSize); // Pass the number of particles in the swarm to AllocateUninitializedArray.
 
-        _personalBestFitness =
+        _personalBestFitness = // Refresh the personal best fitness before downstream comparisons or updates.
             GC.AllocateUninitializedArray<double>(
                 swarmSize); // Pass the number of particles in the swarm to AllocateUninitializedArray.
 

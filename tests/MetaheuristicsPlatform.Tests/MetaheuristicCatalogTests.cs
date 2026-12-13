@@ -54,7 +54,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
             MetaheuristicAlgorithmIds.SimulatedAnnealing,
             static () =>
                 new DummyAlgorithm(),
-            replace: true);
+            replace: true); // Set the replace input explicitly for Register.
 
         DummyAlgorithm algorithm =
             MetaheuristicFactory.Create<DummyAlgorithm>( // Resolve the registered optimizer through the production catalog to verify its wiring.

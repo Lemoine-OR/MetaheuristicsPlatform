@@ -16,8 +16,8 @@ public sealed class KernelSearchMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.KernelSearchMatheuristic,
-            Name = "Kernel Search",
-            Acronym = "KS",
+            Name = "Kernel Search", // Set the constructed object's name before using it.
+            Acronym = "KS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     KernelSearchMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -68,14 +68,14 @@ public sealed class KernelSearchMatheuristicOptimizer :
         List<string> trace = new();
 
         MatheuristicSolveResult relaxationResult =
-            ExactRepairToolkit.SolveRelaxation(
+            ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain,
                 new ExactRepairRequest(),
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                ref relaxationSolves);
+                ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
         if (!relaxationResult.HasSolution)
-            return ExactRepairToolkit.Result(
+            return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
                 best, trace, exactSolves, relaxationSolves, 0, seed); // Pass the best solution retained so far to Result.
 
         MatheuristicPoint relaxation =
@@ -84,7 +84,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                 "Kernel Search relaxation returned no point.");
 
         List<int[]> buckets =
-            BuildKernelBuckets(
+            BuildKernelBuckets( // Compute buckets from the inputs supplied in the following call.
                 domain,
                 relaxation,
                 parameters.KernelSize, // Use the configured kernel size for this operation.
@@ -96,26 +96,26 @@ public sealed class KernelSearchMatheuristicOptimizer :
         foreach (int[] bucket in buckets)
         { // Handle the current bucket from the input sequence.
             HashSet<int> allowed =
-                new(kernel);
+                new(kernel); // Construct the value used for allowed before invoking its consumers.
 
             allowed.UnionWith(bucket);
 
             MatheuristicSolveResult exactResult =
-                ExactRepairToolkit.SolveExact(
+                ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain,
                     new ExactRepairRequest
                     { // Supply the configuration values before the constructed object is used.
-                        AllowedActiveIndices = allowed.ToArray(),
-                        NodeLimit = parameters.NodeLimit
-                    },
+                        AllowedActiveIndices = allowed.ToArray(), // Set the constructed object's allowed active indices before using it.
+                        NodeLimit = parameters.NodeLimit // Set the constructed object's node limit before using it.
+                    }, // Finish this initialized value before supplying the next item or argument.
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                    ref exactSolves);
+                    ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
             trace.Add("kernel-search-bucket");
             iteration++; // Advance the current iteration index after accounting for the current item.
 
             if (!exactResult.HasSolution)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             MatheuristicPoint candidate =
                 exactResult.Point ??
@@ -133,7 +133,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                     kernel.Add(active);
         } // Finish the current bucket before advancing the sequence.
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -145,15 +145,15 @@ public sealed class KernelSearchMatheuristicOptimizer :
     private static List<int[]> BuildKernelBuckets(
         IExactRepairMatheuristicDomain domain,
         MatheuristicPoint relaxation,
-        int kernelSize,
-        int bucketSize,
-        out HashSet<int> kernel)
+        int kernelSize, // Use the caller's kernel size to scope this operation.
+        int bucketSize, // Use the caller's bucket size to scope this operation.
+        out HashSet<int> kernel) // Return the kernel through this output parameter.
     { // Prepare the local state needed to produce the result of BuildKernelBuckets.
         int[] binary =
             ExactRepairToolkit.BinaryIndices(domain);
 
         int[] ranked =
-            binary.OrderByDescending(
+            binary.OrderByDescending( // Compute ranked from the inputs supplied in the following call.
                     index =>
                         relaxation.Values[index])
                 .ThenBy(
@@ -169,8 +169,8 @@ public sealed class KernelSearchMatheuristicOptimizer :
             new HashSet<int>(
                 ranked.Take(
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                        kernelSize,
-                        ranked.Length)));
+                        kernelSize, // Use this as the first value in the min comparison.
+                        ranked.Length))); // Compare against this second value before choosing the min.
 
         List<int[]> buckets = new();
 
@@ -190,6 +190,6 @@ public sealed class KernelSearchMatheuristicOptimizer :
         if (buckets.Count == 0)
             buckets.Add(Array.Empty<int>());
 
-        return buckets;
+        return buckets; // Pass the resulting buckets back to the caller.
     } // End BuildKernelBuckets after resolving its result or failure path.
 } // End the scope of the members that make up KernelSearchMatheuristicOptimizer.

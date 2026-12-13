@@ -34,14 +34,14 @@ public static class DeAutoExecutionPolicy
 
         int minimumPopulation =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                16,
-                checked(
+                16, // Use this as the first value in the max comparison.
+                checked( // Compare against this second value before choosing the max.
                     2 * processorCount));
 
         long minimumWork =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                768L,
-                96L * processorCount);
+                768L, // Use this as the first value in the max comparison.
+                96L * processorCount); // Compare against this second value before choosing the max.
 
         long work =
             (long)populationSize *
@@ -64,9 +64,9 @@ public static class DeAutoExecutionPolicy
                 nameof(processorCount));
         } // Continue into the operation only when the guard permits it.
 
-        return Math.Max(
-            16,
-            checked(
+        return Math.Max( // Return the result of the operation configured by the following arguments.
+            16, // Use this as the first value in the max comparison.
+            checked( // Compare against this second value before choosing the max.
                 2 * processorCount));
     } // End the lookup after resolving the requested value or its failure path.
 
@@ -82,8 +82,8 @@ public static class DeAutoExecutionPolicy
                 nameof(processorCount));
         } // Continue into the operation only when the guard permits it.
 
-        return Math.Max(
-            768L,
-            96L * processorCount);
+        return Math.Max( // Return the result of the operation configured by the following arguments.
+            768L, // Use this as the first value in the max comparison.
+            96L * processorCount); // Compare against this second value before choosing the max.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up DeAutoExecutionPolicy.

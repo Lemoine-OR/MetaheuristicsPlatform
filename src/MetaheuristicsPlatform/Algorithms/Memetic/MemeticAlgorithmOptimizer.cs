@@ -37,7 +37,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         : this(
             initializer,
             new TournamentGeneticParentSelectionMethod<TSolution>(
-                tournamentSize),
+                tournamentSize), // Use the current tournament size for TournamentGeneticParentSelectionMethod<TSolution>.
             crossover,
             mutation,
             localSearch,
@@ -85,8 +85,8 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.MemeticAlgorithm,
-        Name = "Memetic Algorithm - Moscato",
-        Acronym = "MA",
+        Name = "Memetic Algorithm - Moscato", // Set the constructed object's name before using it.
+        Acronym = "MA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.Evolutionary |
@@ -109,7 +109,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             MemeticAlgorithmReferences.Moscato1989,
             MemeticAlgorithmReferences.KrasnogorSmith2005
         ] // Complete the sequence before passing its elements to the next operation.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -138,7 +138,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
 
         _memeticExtension.Reset();
 
-        return _engine.Optimize(
+        return _engine.Optimize( // Return the result of the operation configured by the following arguments.
             problem, // Supply the objective, search space, and optimization sense for this run.
             parameters.GeneticAlgorithm, // Use the configured genetic algorithm for this operation.
             solutionCloner, // Use the selected cloning policy when a solution snapshot must be retained.

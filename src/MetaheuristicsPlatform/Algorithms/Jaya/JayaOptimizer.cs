@@ -17,15 +17,15 @@ public sealed class JayaOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Jaya,
-            Name = "Jaya Algorithm",
-            Acronym = "Jaya",
+            Name = "Jaya Algorithm", // Set the constructed object's name before using it.
+            Acronym = "Jaya", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Other,
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [JayaReferences.Rao2016]
-        };
+            References = [JayaReferences.Rao2016] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -99,7 +99,7 @@ public sealed class JayaOptimizer :
             state = new JayaState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 JayaPhase.Search,
-                n,
+                n, // Carry the computed n into JayaState.
                 objectives[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
                 objectives[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
@@ -131,12 +131,12 @@ public sealed class JayaOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            bestIndex = BestIndex(objectives, problem.Sense);
-            worstIndex = WorstIndex(objectives, problem.Sense);
+            bestIndex = BestIndex(objectives, problem.Sense); // Refresh the best index before downstream comparisons or updates.
+            worstIndex = WorstIndex(objectives, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
             state = new JayaState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 JayaPhase.CompletedIteration,
-                n,
+                n, // Carry the computed n into JayaState.
                 objectives[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
                 objectives[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
@@ -157,7 +157,7 @@ public sealed class JayaOptimizer :
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] result = new double[count][];
         for (int i = 0; i < count; i++) result[i] = new double[dimension];
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
@@ -165,7 +165,7 @@ public sealed class JayaOptimizer :
         int index = 0;
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[index])) index = i;
-        return index;
+        return index; // Pass the resulting index back to the caller.
     } // End BestIndex after resolving its result or failure path.
 
     private static int WorstIndex(ReadOnlySpan<double> values, OptimizationSense sense)
@@ -173,7 +173,7 @@ public sealed class JayaOptimizer :
         int index = 0;
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[index], values[i])) index = i;
-        return index;
+        return index; // Pass the resulting index back to the caller.
     } // End WorstIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)

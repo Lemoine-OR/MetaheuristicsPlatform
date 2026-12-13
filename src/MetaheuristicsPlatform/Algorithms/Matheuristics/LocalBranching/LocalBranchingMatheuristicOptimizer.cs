@@ -16,8 +16,8 @@ public sealed class LocalBranchingMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.LocalBranchingMatheuristic,
-            Name = "Local Branching",
-            Acronym = "LB",
+            Name = "Local Branching", // Set the constructed object's name before using it.
+            Acronym = "LB", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     LocalBranchingMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -71,22 +71,22 @@ public sealed class LocalBranchingMatheuristicOptimizer :
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             ExactRepairRequest request =
-                BuildLocalBranchingRequest(
+                BuildLocalBranchingRequest( // Compute request from the inputs supplied in the following call.
                     best, // Pass the best solution retained so far to BuildLocalBranchingRequest.
                     parameters.HammingRadius, // Use the configured hamming radius for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
             MatheuristicSolveResult result =
-                ExactRepairToolkit.SolveExact(
+                ExactRepairToolkit.SolveExact( // Compute result from the inputs supplied in the following call.
                     domain,
                     request,
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                    ref exactSolves);
+                    ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
             trace.Add("local-branching");
 
             if (!result.HasSolution)
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             MatheuristicPoint candidate =
                 result.Point ??
@@ -97,12 +97,12 @@ public sealed class LocalBranchingMatheuristicOptimizer :
                     candidate, // Pass the candidate solution to Better.
                     best, // Pass the best solution retained so far to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             best = candidate; // Update the best solution retained so far for the current search step.
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -112,14 +112,14 @@ public sealed class LocalBranchingMatheuristicOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest BuildLocalBranchingRequest(
-        MatheuristicPoint incumbent,
+        MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         int hammingRadius,
-        int nodeLimit) =>
+        int nodeLimit) => // Use the caller's node limit to scope this operation.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Mode = MatheuristicSolveMode.OriginalObjective,
-            ReferenceValues = incumbent.Values,
-            HammingRadius = hammingRadius,
-            NodeLimit = nodeLimit
-        };
+            Mode = MatheuristicSolveMode.OriginalObjective, // Set the constructed object's mode before using it.
+            ReferenceValues = incumbent.Values, // Set the constructed object's reference values before using it.
+            HammingRadius = hammingRadius, // Set the constructed object's hamming radius before using it.
+            NodeLimit = nodeLimit // Set the constructed object's node limit before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up LocalBranchingMatheuristicOptimizer.

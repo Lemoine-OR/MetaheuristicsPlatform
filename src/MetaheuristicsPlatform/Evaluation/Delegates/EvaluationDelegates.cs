@@ -18,7 +18,7 @@ public delegate TSolution SolutionDecoderDelegate<in TCandidate, out TSolution>(
 /// so changes propagate to the pipeline.
 /// </remarks>
 public delegate bool SolutionMutationDelegate<in TSolution>(
-    TSolution solution,
+    TSolution solution, // Use the solution representation supplied by the caller.
     CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 
 /// <summary>

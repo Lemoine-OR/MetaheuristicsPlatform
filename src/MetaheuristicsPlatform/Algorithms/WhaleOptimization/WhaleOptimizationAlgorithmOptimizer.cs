@@ -17,15 +17,15 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm,
-            Name = "Whale Optimization Algorithm",
-            Acronym = "WOA",
+            Name = "Whale Optimization Algorithm", // Set the constructed object's name before using it.
+            Acronym = "WOA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [WhaleOptimizationAlgorithmReferences.MirjaliliLewis2016]
-        };
+            References = [WhaleOptimizationAlgorithmReferences.MirjaliliLewis2016] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -81,7 +81,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
         var state = new WhaleOptimizationAlgorithmState(
             0,
             WhaleOptimizationAlgorithmPhase.Initialization,
-            n,
+            n, // Carry the computed n into WhaleOptimizationAlgorithmState.
             2.0,
             null);
 
@@ -99,7 +99,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
         } // Finish the current indexed update before advancing i.
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
-             iteration <= parameters.MaximumIterations;
+             iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
              iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -121,7 +121,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
             state = new WhaleOptimizationAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 WhaleOptimizationAlgorithmPhase.Search,
-                n,
+                n, // Carry the computed n into WhaleOptimizationAlgorithmState.
                 a,
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
@@ -148,25 +148,25 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                             double distance = Math.Abs( // Compute the computed distance once for the operations that follow.
                                 coefficientC * randomLeader - whales[i][d]);
 
-                            next[i][d] =
+                            next[i][d] = // Store this step's value in the selected entry of next[i].
                                 randomLeader -
                                 coefficientA * distance;
                         } // Finish the selected case before the common continuation.
-                        else
+                        else // Select the alternative path when the preceding guard does not hold.
                         { // Handle the complementary case after the preceding condition failed.
                             double distance = Math.Abs( // Compute the computed distance once for the operations that follow.
                                 coefficientC * leader[d] - whales[i][d]);
 
-                            next[i][d] =
+                            next[i][d] = // Store this step's value in the selected entry of next[i].
                                 leader[d] -
                                 coefficientA * distance;
                         } // Finish the alternative path before continuing.
                     } // Finish the selected case before the common continuation.
-                    else
+                    else // Select the alternative path when the preceding guard does not hold.
                     { // Handle the complementary case after the preceding condition failed.
                         double distance = Math.Abs(leader[d] - whales[i][d]); // Compute the computed distance once for the operations that follow.
 
-                        next[i][d] =
+                        next[i][d] = // Store this step's value in the selected entry of next[i].
                             distance * // Use the computed distance in the multiplicative term.
                             Math.Exp(parameters.SpiralConstant * l) *
                             Math.Cos(2.0 * Math.PI * l) +
@@ -184,12 +184,12 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
             } // Finish the current indexed update before advancing i.
 
             (whales, next) = (next, whales);
-            bestIndex = BestIndex(objectives, problem.Sense);
+            bestIndex = BestIndex(objectives, problem.Sense); // Refresh the best index before downstream comparisons or updates.
 
             state = new WhaleOptimizationAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 WhaleOptimizationAlgorithmPhase.CompletedIteration,
-                n,
+                n, // Carry the computed n into WhaleOptimizationAlgorithmState.
                 a,
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 

@@ -391,10 +391,10 @@ if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the requ
 $apiHtmlFiles =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-            -Recurse `
-            -File `
-            -Filter "*.html"
+            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> `
+            -Filter "*.html" # Limit the enumerated inputs to files matching this filter.
     ) # Finish collecting the inputs for the next operation.
 
 $mathJaxApiPages = 0

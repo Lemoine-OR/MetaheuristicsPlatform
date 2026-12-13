@@ -13,7 +13,7 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new CuckooSearchOptimizer();
+            new CuckooSearchOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             MetaheuristicAlgorithmIds.CuckooSearch, // Supply the expected value from the fixture's contract.
@@ -64,10 +64,10 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 new CuckooSearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    NestCount = 6,
+                    NestCount = 6, // Set the constructed object's nest count before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                    DiscoveryProbability = 0.25,
-                    LevyScale = 1.0
+                    DiscoveryProbability = 0.25, // Set the constructed object's discovery probability before using it.
+                    LevyScale = 1.0 // Set the constructed object's levy scale before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -92,10 +92,10 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
                 CreateLinearMaximizationProblem(4),
                 new CuckooSearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    NestCount = 6,
+                    NestCount = 6, // Set the constructed object's nest count before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                    DiscoveryProbability = 0.25,
-                    LevyScale = 1.0
+                    DiscoveryProbability = 0.25, // Set the constructed object's discovery probability before using it.
+                    LevyScale = 1.0 // Set the constructed object's levy scale before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -120,10 +120,10 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new CuckooSearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    NestCount = 6,
+                    NestCount = 6, // Set the constructed object's nest count before using it.
                     MaximumIterations = 2, // Bound the number of search updates this fixture can run.
-                    DiscoveryProbability = 0.25,
-                    LevyScale = 1.0
+                    DiscoveryProbability = 0.25, // Set the constructed object's discovery probability before using it.
+                    LevyScale = 1.0 // Set the constructed object's levy scale before using it.
                 }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -133,7 +133,7 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
 
     private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -143,7 +143,7 @@ public sealed class CSScientificTests // Group the scenarios that exercise this 
 
     private static ContinuousOptimizationProblem CreateSphere(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.

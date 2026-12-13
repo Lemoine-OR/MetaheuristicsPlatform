@@ -28,8 +28,8 @@ public readonly record struct LShadeIterationState(
         MaximumFunctionEvaluations <= 0
             ? 0.0
             : Math.Clamp(
-                (double)FunctionEvaluations /
+                (double)FunctionEvaluations / // Project this proposed value into the permitted interval.
                 MaximumFunctionEvaluations,
-                0.0,
-                1.0);
+                0.0, // Supply the smallest value admitted by the projection.
+                1.0); // Supply the largest value admitted by the projection.
 } // End the scope of the members that make up LShadeIterationState.

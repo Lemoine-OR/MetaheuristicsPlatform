@@ -7,8 +7,8 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
 internal static class MultiobjectiveAdvancedToolkit
 { // Keep the implementation and owned state for MultiobjectiveAdvancedToolkit within this type.
     public static double[] NormalizeObjectives(
-        MoCandidate candidate,
-        IReadOnlyList<MoCandidate> population,
+        MoCandidate candidate, // Use the candidate solution supplied by the caller.
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of NormalizeObjectives.
         int m = senses.Count;
@@ -22,7 +22,7 @@ internal static class MultiobjectiveAdvancedToolkit
             for (int i = 0; i < population.Count; i++)
             { // Process the current item selected by the i index.
                 double value =
-                    MultiobjectiveToolkit.Normalize(
+                    MultiobjectiveToolkit.Normalize( // Compute value from the inputs supplied in the following call.
                         population[i].Objectives[objective],
                         senses[objective]);
 
@@ -35,18 +35,18 @@ internal static class MultiobjectiveAdvancedToolkit
                     candidate.Objectives[objective],
                     senses[objective]);
 
-            result[objective] =
+            result[objective] = // Store this step's value in the selected entry of result.
                 (current - minimum) /
                 Math.Max(maximum - minimum, 1e-12);
         } // Finish the current indexed update before advancing objective.
 
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // End NormalizeObjectives after resolving its result or failure path.
 
     public static double ObjectiveDistance(
         MoCandidate first,
         MoCandidate second,
-        IReadOnlyList<MoCandidate> population,
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of ObjectiveDistance.
         double[] a =
@@ -100,7 +100,7 @@ internal static class MultiobjectiveAdvancedToolkit
             for (int j = 0; j < candidates.Count; j++)
             { // Process the current item selected by the j index.
                 if (i == j)
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
 
                 if (ParetoDominance.Compare(
                         candidates[j].Objectives,
@@ -108,7 +108,7 @@ internal static class MultiobjectiveAdvancedToolkit
                         senses) < 0) // Interpret each objective coordinate in its own optimization direction.
                 {
                     dominated = true;
-                    break;
+                    break; // End the current traversal once this branch establishes its outcome.
                 }
             } // Finish the current indexed update before advancing j.
 
@@ -116,7 +116,7 @@ internal static class MultiobjectiveAdvancedToolkit
                 result.Add(candidates[i]);
         } // Finish the current indexed update before advancing i.
 
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // End Nondominated after resolving its result or failure path.
 
     public static List<MoCandidate> TruncateByClustering(
@@ -127,7 +127,7 @@ internal static class MultiobjectiveAdvancedToolkit
         List<List<MoCandidate>> clusters =
             candidates
                 .Select(
-                    candidate =>
+                    candidate => // Use the candidate solution supplied by the caller.
                         new List<MoCandidate>
                         { // Supply the configuration values before the constructed object is used.
                             MultiobjectiveToolkit.Clone(candidate)
@@ -143,8 +143,8 @@ internal static class MultiobjectiveAdvancedToolkit
             for (int first = 0; first < clusters.Count; first++)
             { // Process the current item selected by the first index.
                 for (int second = first + 1;
-                     second < clusters.Count;
-                     second++)
+                     second < clusters.Count; // Keep this pass within the range ending at clusters.Count.
+                     second++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the second index.
                     double distance = // Compute the computed distance once for the operations that follow.
                         AverageClusterDistance( // Compute the computed distance using the operation and inputs below.
@@ -170,14 +170,14 @@ internal static class MultiobjectiveAdvancedToolkit
         } // Return to the condition before attempting another pass.
 
         List<MoCandidate> representatives =
-            new(size);
+            new(size); // Construct the value used for representatives before invoking its consumers.
 
         foreach (List<MoCandidate> cluster in clusters)
         { // Handle the current cluster from the input sequence.
             MoCandidate representative =
                 cluster
                     .OrderBy(
-                        candidate =>
+                        candidate => // Use the candidate solution supplied by the caller.
                             cluster.Sum(
                                 other =>
                                     MultiobjectiveAdvancedToolkit.ObjectiveDistance(
@@ -192,7 +192,7 @@ internal static class MultiobjectiveAdvancedToolkit
                     representative));
         } // Finish the current cluster before advancing the sequence.
 
-        return representatives;
+        return representatives; // Pass the resulting representatives back to the caller.
     } // End TruncateByClustering after resolving its result or failure path.
 
     public static List<MoCandidate> TruncateByNearestNeighbor(
@@ -217,7 +217,7 @@ internal static class MultiobjectiveAdvancedToolkit
                 for (int j = 0; j < working.Count; j++)
                 { // Process the current item selected by the j index.
                     if (i == j)
-                        continue;
+                        continue; // Leave this entry out of the remaining work for the current pass.
 
                     distances.Add(
                         ObjectiveDistance(
@@ -243,7 +243,7 @@ internal static class MultiobjectiveAdvancedToolkit
             working.RemoveAt(removeIndex);
         } // Return to the condition before attempting another pass.
 
-        return working;
+        return working; // Pass the resulting working back to the caller.
     } // End TruncateByNearestNeighbor after resolving its result or failure path.
 
     public static double VectorAngle(
@@ -270,20 +270,20 @@ internal static class MultiobjectiveAdvancedToolkit
 
         double cosine =
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                dot / denominator,
-                -1.0,
-                1.0);
+                dot / denominator, // Project this proposed value into the permitted interval.
+                -1.0, // Supply the smallest value admitted by the projection.
+                1.0); // Supply the largest value admitted by the projection.
 
         return Math.Acos(cosine);
     } // End VectorAngle after resolving its result or failure path.
 
     public static double[] UnitDirection(
-        MoCandidate candidate,
-        IReadOnlyList<MoCandidate> population,
+        MoCandidate candidate, // Use the candidate solution supplied by the caller.
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of UnitDirection.
         double[] vector =
-            NormalizeObjectives(
+            NormalizeObjectives( // Compute vector from the inputs supplied in the following call.
                 candidate, // Pass the candidate solution to NormalizeObjectives.
                 population, // Pass the parent population to NormalizeObjectives.
                 senses); // Pass the directions for the objective coordinates to NormalizeObjectives.
@@ -295,43 +295,43 @@ internal static class MultiobjectiveAdvancedToolkit
                         value * value));
 
         if (norm <= 1e-15)
-            return vector;
+            return vector; // Pass the resulting vector back to the caller.
 
         for (int i = 0; i < vector.Length; i++) // Visit each element of vector in index order.
             vector[i] /= norm;
 
-        return vector;
+        return vector; // Pass the resulting vector back to the caller.
     } // End UnitDirection after resolving its result or failure path.
 
     public static int TournamentByFitness(
-        IReadOnlyList<MoCandidate> population,
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         bool smallerIsBetter = true)
     { // Prepare the local state needed to produce the result of TournamentByFitness.
         int first =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                population.Count);
+                population.Count); // Set the exclusive upper endpoint of the integer draw.
 
         int second =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                population.Count);
+                population.Count); // Set the exclusive upper endpoint of the integer draw.
 
         double a = population[first].Fitness;
         double b = population[second].Fitness;
 
         if (a == b)
-            return random.NextDouble() < 0.5
+            return random.NextDouble() < 0.5 // Choose the caller-visible result according to the condition below.
                 ? first
                 : second;
 
         if (smallerIsBetter)
-            return a < b ? first : second;
+            return a < b ? first : second; // Choose the caller-visible result according to the condition below.
 
-        return a > b ? first : second;
+        return a > b ? first : second; // Choose the caller-visible result according to the condition below.
     } // End TournamentByFitness after resolving its result or failure path.
 
     public static double[] RandomWeights(
-        int objectives,
+        int objectives, // Use the objective coordinates supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of RandomWeights.
         double[] weights = // Allocate storage for the configured weight data before filling its entries.
@@ -340,21 +340,21 @@ internal static class MultiobjectiveAdvancedToolkit
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
-             objective < objectives;
+             objective < objectives; // Keep this pass within the range ending at objectives.
              objective++) // Advance the objective value after accounting for the current item.
         { // Process the current item selected by the objective index.
             double value =
                 -Math.Log(
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                        random.NextDouble(),
-                        1e-15));
+                        random.NextDouble(), // Use this as the first value in the max comparison.
+                        1e-15)); // Compare against this second value before choosing the max.
 
             weights[objective] = value; // Write the indexed entry from the configured weight data into its indexed slot.
             sum += value; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing objective.
 
         for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
-             objective < objectives;
+             objective < objectives; // Keep this pass within the range ending at objectives.
              objective++) // Advance the objective value after accounting for the current item.
             weights[objective] /= sum; // Normalize the indexed entry from the configured weight data by the supplied divisor.
 
@@ -374,8 +374,8 @@ internal static class MultiobjectiveAdvancedToolkit
         norm =
             Math.Sqrt( // Take the square root of the expression assembled below.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    norm,
-                    1e-15));
+                    norm, // Use this as the first value in the max comparison.
+                    1e-15)); // Compare against this second value before choosing the max.
 
         double d1 = 0.0;
 
@@ -407,49 +407,49 @@ internal static class MultiobjectiveAdvancedToolkit
     } // End Pbi after resolving its result or failure path.
 
     public static double[] IdealPoint(
-        IReadOnlyList<MoCandidate> population,
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of IdealPoint.
         double[] ideal =
-            Enumerable.Repeat(
+            Enumerable.Repeat( // Compute ideal from the inputs supplied in the following call.
                 double.PositiveInfinity,
                 senses.Count)
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         foreach (MoCandidate candidate in population)
             for (int objective = 0;
-                 objective < senses.Count;
+                 objective < senses.Count; // Keep this pass within the range ending at senses.Count.
                  objective++) // Advance the objective value after accounting for the current item.
-                ideal[objective] =
+                ideal[objective] = // Store this step's value in the selected entry of ideal.
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                        ideal[objective],
-                        MultiobjectiveToolkit.Normalize(
+                        ideal[objective], // Use this as the first value in the min comparison.
+                        MultiobjectiveToolkit.Normalize( // Compare against this second value before choosing the min.
                             candidate.Objectives[objective],
                             senses[objective]));
 
-        return ideal;
+        return ideal; // Pass the resulting ideal back to the caller.
     } // End IdealPoint after resolving its result or failure path.
 
     public static double[] RelativeObjectives(
-        MoCandidate candidate,
+        MoCandidate candidate, // Use the candidate solution supplied by the caller.
         ReadOnlySpan<double> ideal,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of RelativeObjectives.
         double[] result =
-            new double[senses.Count];
+            new double[senses.Count]; // Reserve the ordered storage for result before its entries are used.
 
         for (int objective = 0;
-             objective < senses.Count;
+             objective < senses.Count; // Keep this pass within the range ending at senses.Count.
              objective++) // Advance the objective value after accounting for the current item.
-            result[objective] =
+            result[objective] = // Store this step's value in the selected entry of result.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    0.0,
-                    MultiobjectiveToolkit.Normalize(
+                    0.0, // Use this as the first value in the max comparison.
+                    MultiobjectiveToolkit.Normalize( // Compare against this second value before choosing the max.
                         candidate.Objectives[objective],
                         senses[objective]) -
                     ideal[objective]);
 
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // End RelativeObjectives after resolving its result or failure path.
 
     public static double Determinant(double[,] matrix)
@@ -479,10 +479,10 @@ internal static class MultiobjectiveAdvancedToolkit
                     double temporary =
                         work[column, j];
 
-                    work[column, j] =
+                    work[column, j] = // Store this step's value in the selected entry of work.
                         work[pivot, j];
 
-                    work[pivot, j] =
+                    work[pivot, j] = // Store this step's value in the selected entry of work.
                         temporary;
                 } // Finish the current indexed update before advancing j.
 
@@ -502,13 +502,13 @@ internal static class MultiobjectiveAdvancedToolkit
                     diagonal;
 
                 for (int j = column + 1; j < n; j++)
-                    work[row, j] -=
+                    work[row, j] -= // Remove the contribution from the selected entry of work.
                         factor *
                         work[column, j];
             } // Finish the current indexed update before advancing row.
         } // Finish the current indexed update before advancing column.
 
-        return determinant;
+        return determinant; // Pass the resulting determinant back to the caller.
     } // End Determinant after resolving its result or failure path.
 
     public static double[,] Cholesky(double[,] matrix)
@@ -533,13 +533,13 @@ internal static class MultiobjectiveAdvancedToolkit
                         Math.Sqrt( // Take the square root of the expression assembled below.
                             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                                 sum, // Pass the running sum to Max.
-                                1e-12));
-                else
+                                1e-12)); // Compare against this second value before choosing the max.
+                else // Select the alternative path when the preceding guard does not hold.
                     lower[i, j] = // Write the indexed entry from the lower bound into its indexed slot.
                         sum /
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                            lower[j, j],
-                            1e-12);
+                            lower[j, j], // Use this as the first value in the max comparison.
+                            1e-12); // Compare against this second value before choosing the max.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
@@ -550,8 +550,8 @@ internal static class MultiobjectiveAdvancedToolkit
     { // Prepare the local state needed to produce the result of NextGaussian.
         double u1 =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                random.NextDouble(),
-                1e-15);
+                random.NextDouble(), // Use this as the first value in the max comparison.
+                1e-15); // Compare against this second value before choosing the max.
 
         double u2 =
             random.NextDouble();
@@ -569,7 +569,7 @@ internal static class MultiobjectiveAdvancedToolkit
     private static double AverageClusterDistance(
         IReadOnlyList<MoCandidate> first,
         IReadOnlyList<MoCandidate> second,
-        IReadOnlyList<MoCandidate> population,
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of AverageClusterDistance.
         double total = 0.0; // Initialize the running sum before accumulating contributions.
@@ -590,8 +590,8 @@ internal static class MultiobjectiveAdvancedToolkit
 
         return total /
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                count,
-                1);
+                count, // Use this as the first value in the max comparison.
+                1); // Compare against this second value before choosing the max.
     } // End AverageClusterDistance after resolving its result or failure path.
 
     private static bool LexicographicallySmaller(
@@ -600,8 +600,8 @@ internal static class MultiobjectiveAdvancedToolkit
     { // Prepare the local state needed to produce the result of LexicographicallySmaller.
         int length =
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                first.Count,
-                second.Count);
+                first.Count, // Use this as the first value in the min comparison.
+                second.Count); // Compare against this second value before choosing the min.
 
         for (int i = 0; i < length; i++)
         { // Process the current item selected by the i index.

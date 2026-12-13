@@ -33,17 +33,17 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "hub-and-spoke",
-        Name = "Hub-and-Spoke",
-        Aliases = new[] { "star (Kennedy & Mendes 2002)" },
-        Dynamics = PsoTopologyDynamics.Static,
-        IsPublishedExactVariant = true,
-        Notes = "Named structurally to avoid the literature ambiguity where 'star' is sometimes used for gbest.",
-        References = new[] { PsoTopologyReferences.KennedyMendes2002 }
-    };
+        Name = "Hub-and-Spoke", // Set the constructed object's name before using it.
+        Aliases = new[] { "star (Kennedy & Mendes 2002)" }, // Set the constructed object's aliases before using it.
+        Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
+        IsPublishedExactVariant = true, // Set the constructed object's is published exact variant before using it.
+        Notes = "Named structurally to avoid the literature ambiguity where 'star' is sometimes used for gbest.", // Set the constructed object's notes before using it.
+        References = new[] { PsoTopologyReferences.KennedyMendes2002 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.

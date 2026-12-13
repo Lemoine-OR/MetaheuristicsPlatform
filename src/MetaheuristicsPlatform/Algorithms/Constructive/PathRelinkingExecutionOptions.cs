@@ -41,11 +41,11 @@ public readonly record struct PathRelinkingExecutionOptions(
 { // Keep the implementation and owned state for PathRelinkingExecutionOptions within this type.
     /// <summary>Canonical v0.30.x behavior.</summary>
     public static PathRelinkingExecutionOptions CanonicalForward { get; } =
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             PathRelinkingDirectionStrategy.Forward,
             PathRelinkingMoveSelectionStrategy.Greedy,
-            PathFraction: 1.0,
-            GreedyRandomizedAlpha: 0.2);
+            PathFraction: 1.0, // Set the path fraction input explicitly for the target-typed constructor.
+            GreedyRandomizedAlpha: 0.2); // Set the greedy randomized alpha input explicitly for the target-typed constructor.
 
     /// <summary>Whether this configuration is exactly the v0.30.x greedy forward policy.</summary>
     public bool IsCanonicalGreedyForward =>

@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for DeEndToEndCalibrationBenchmarks together.
     private readonly DifferentialEvolutionOptimizer _optimizer =
-        new();
+        new(); // Construct the value used for optimizer before invoking its consumers.
 
     private ContinuousOptimizationProblem _problem = null!;
 
@@ -37,8 +37,8 @@ public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation wit
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
-                         i < position.Length;
-                         i++)
+                         i < position.Length; // Keep this pass within the range ending at position.Length.
+                         i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
                             position[i] *
@@ -47,10 +47,10 @@ public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation wit
 
                     return sum; // Return the running sum to the caller.
                 },
-                supportsParallelEvaluation: true,
-                evaluationCostHint:
+                supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
+                evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
                     EvaluationCostHint.Light,
-                evaluationVariabilityHint:
+                evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
                     EvaluationVariabilityHint.Uniform);
     } // Leave the timed benchmark with its prepared inputs.
 
@@ -71,27 +71,27 @@ public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation wit
         EvaluationExecutionMode evaluationMode)
     { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result =
-            _optimizer.Optimize(
+            _optimizer.Optimize( // Compute result from the inputs supplied in the following call.
                 _problem, // Supply the objective, search space, and optimization sense for this run.
                 new DifferentialEvolutionParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = // Fix the initial population size for this scenario.
                         PopulationSize,
-                    DifferentialWeight = 0.7,
-                    CrossoverProbability = 0.9,
-                    MutationStrategy =
+                    DifferentialWeight = 0.7, // Set the constructed object's differential weight before using it.
+                    CrossoverProbability = 0.9, // Set the constructed object's crossover probability before using it.
+                    MutationStrategy = // Set the constructed object's mutation strategy before using it.
                         DeMutationStrategy.Rand1,
-                    CrossoverStrategy =
+                    CrossoverStrategy = // Set the constructed object's crossover strategy before using it.
                         DeCrossoverStrategy.Binomial,
-                    BoundaryHandling =
+                    BoundaryHandling = // Set the constructed object's boundary handling before using it.
                         DeBoundaryHandling.Reflect,
-                    VariationExecution =
+                    VariationExecution = // Set the constructed object's variation execution before using it.
                         new DeExecutionOptions
                         { // Supply the configuration values before the constructed object is used.
                             Mode = // Select the behavior branch that this fixture is intended to exercise.
                                 variationMode
                         }, // Finish setting the selected fields before passing the constructed object onward.
-                    EvaluationExecution =
+                    EvaluationExecution = // Set the constructed object's evaluation execution before using it.
                         new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = // Select the behavior branch that this fixture is intended to exercise.

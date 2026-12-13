@@ -24,9 +24,9 @@ internal static class HypervolumeUtilities
         double[] reference = new double[dimensions];
         for (int i = 0; i < points.Count; i++)
         { // Process the current item selected by the i index.
-            normalized[i] = new double[dimensions];
+            normalized[i] = new double[dimensions]; // Store this step's value in the selected entry of normalized.
             for (int objective = 0; objective < dimensions; objective++) // Index this pass using the number of decision coordinates as its boundary.
-                normalized[i][objective] =
+                normalized[i][objective] = // Store this step's value in the selected entry of normalized[i].
                     MultiobjectiveToolkit.Normalize(points[i].Objectives[objective], senses[objective]);
         } // Finish the current indexed update before advancing i.
         for (int objective = 0; objective < dimensions; objective++) // Index this pass using the number of decision coordinates as its boundary.
@@ -38,7 +38,7 @@ internal static class HypervolumeUtilities
                 min = Math.Min(min, normalized[i][objective]);
                 max = Math.Max(max, normalized[i][objective]);
             } // Finish the current indexed update before advancing i.
-            reference[objective] = max + Math.Max(1e-9, 0.1 * Math.Max(max - min, 1e-9));
+            reference[objective] = max + Math.Max(1e-9, 0.1 * Math.Max(max - min, 1e-9)); // Store this step's value in the selected entry of reference.
         } // Finish the current indexed update before advancing objective.
         return Recursive(normalized, reference, dimensions);
     } // End Hypervolume after resolving its result or failure path.
@@ -62,7 +62,7 @@ internal static class HypervolumeUtilities
                 double[][] slice = new double[i + 1][];
                 for (int row = 0; row <= i; row++)
                 { // Process the current item selected by the row index.
-                    slice[row] = new double[dimensions - 1];
+                    slice[row] = new double[dimensions - 1]; // Store this step's value in the selected entry of slice.
                     Array.Copy(ordered[row], slice[row], dimensions - 1);
                 } // Finish the current indexed update before advancing row.
                 double[] subReference = new double[dimensions - 1];
@@ -71,6 +71,6 @@ internal static class HypervolumeUtilities
                 bound = value;
             }
         } // Finish the current indexed update before advancing i.
-        return volume;
+        return volume; // Pass the resulting volume back to the caller.
     } // End Recursive after resolving its result or failure path.
 } // End the scope of the members that make up HypervolumeUtilities.

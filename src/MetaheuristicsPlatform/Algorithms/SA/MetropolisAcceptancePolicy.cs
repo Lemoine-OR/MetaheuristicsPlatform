@@ -86,14 +86,14 @@ public sealed class MetropolisAcceptancePolicy :
 
         // Orient the objective change so that a worsening move has a positive loss.
         double degradation =
-            ComputeDegradation(
+            ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective,
                 context.CandidateObjective);
 
         // Use the loss-to-temperature ratio as the dimensionless exponent.
         double probability =
-            AcceptanceProbability(
+            AcceptanceProbability( // Compute probability from the inputs supplied in the following call.
                 degradation,
                 Temperature);
 

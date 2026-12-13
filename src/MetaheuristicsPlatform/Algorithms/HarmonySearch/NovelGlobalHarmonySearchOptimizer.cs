@@ -25,10 +25,10 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch,
-            Name = "Novel Global Harmony Search",
-            Acronym = "NGHS",
+            Name = "Novel Global Harmony Search", // Set the constructed object's name before using it.
+            Acronym = "NGHS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Other,
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive,
@@ -38,12 +38,12 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             [ // Provide the following sequence in the order expected by its consumer.
                 HarmonySearchReferences.ZouGaoWuLi2010NovelGlobal
             ] // Complete the sequence before passing its elements to the next operation.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public NovelGlobalHarmonySearchParameters CreateDefaultParameters() => // Expose the default configuration separately from the active run.
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
     /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
@@ -92,14 +92,14 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             parameters.HarmonyMemorySize;
 
         double[][] harmonyMemory =
-            new double[harmonyMemorySize][];
+            new double[harmonyMemorySize][]; // Reserve the ordered storage for harmony memory before its entries are used.
 
         double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
             new double[harmonyMemorySize]; // Allocate the array that will hold the objective coordinates.
 
         for (int i = 0; i < harmonyMemorySize; i++)
         { // Process the current item selected by the i index.
-            harmonyMemory[i] =
+            harmonyMemory[i] = // Store this step's value in the selected entry of harmonyMemory.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
         } // Finish the current indexed update before advancing i.
 
@@ -116,18 +116,18 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         NovelGlobalHarmonySearchState state =
             new( // Construct the value that holds the current algorithm state.
                 Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
-                Phase: HarmonySearchPhase.Initialization,
-                HarmonyMemorySize: harmonyMemorySize,
-                TotalImprovisations: 0,
+                Phase: HarmonySearchPhase.Initialization, // Set the phase input explicitly for the target-typed constructor.
+                HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for the target-typed constructor.
+                TotalImprovisations: 0, // Set the total improvisations input explicitly for the target-typed constructor.
                 MutationProbability: // Use the configured mutation probability for this operation.
                     parameters.MutationProbability,
-                MutatedCoordinateCount: 0,
-                UnconditionallyReplacedWorstHarmony: false,
-                CandidateWasStrictlyBetterThanReplacedWorst: false,
-                CandidateFitness: null,
-                ReplacedWorstFitness: null,
-                MemoryBestFitness: null,
-                MemoryWorstFitness: null);
+                MutatedCoordinateCount: 0, // Set the mutated coordinate count input explicitly for the target-typed constructor.
+                UnconditionallyReplacedWorstHarmony: false, // Set the unconditionally replaced worst harmony input explicitly for the target-typed constructor.
+                CandidateWasStrictlyBetterThanReplacedWorst: false, // Set the candidate was strictly better than replaced worst input explicitly for the target-typed constructor.
+                CandidateFitness: null, // Set the candidate fitness input explicitly for the target-typed constructor.
+                ReplacedWorstFitness: null, // Set the replaced worst fitness input explicitly for the target-typed constructor.
+                MemoryBestFitness: null, // Set the memory best fitness input explicitly for the target-typed constructor.
+                MemoryWorstFitness: null); // Set the memory worst fitness input explicitly for the target-typed constructor.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -161,33 +161,33 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int improvisation = 1;
-             improvisation <= parameters.MaximumImprovisations;
-             improvisation++)
+             improvisation <= parameters.MaximumImprovisations; // Keep this pass within the range ending at parameters.MaximumImprovisations.
+             improvisation++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the improvisation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex = // Keep the best index available while comparing subsequent candidates.
-                FindBestIndex(
+                FindBestIndex( // Compute best index from the inputs supplied in the following call.
                     objectiveValues, // Pass the objective coordinates to FindBestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             int worstIndex = // Record the worst index for later lookup or update.
-                FindWorstIndex(
+                FindWorstIndex( // Compute worst index from the inputs supplied in the following call.
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new NovelGlobalHarmonySearchState(
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
-                    Phase: HarmonySearchPhase.Improvisation,
-                    HarmonyMemorySize: harmonyMemorySize,
-                    TotalImprovisations: improvisation - 1,
+                    Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for NovelGlobalHarmonySearchState.
+                    HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for NovelGlobalHarmonySearchState.
+                    TotalImprovisations: improvisation - 1, // Set the total improvisations input explicitly for NovelGlobalHarmonySearchState.
                     MutationProbability: // Use the configured mutation probability for this operation.
                         parameters.MutationProbability,
-                    MutatedCoordinateCount: 0,
-                    UnconditionallyReplacedWorstHarmony: false,
-                    CandidateWasStrictlyBetterThanReplacedWorst: false,
-                    CandidateFitness: null,
+                    MutatedCoordinateCount: 0, // Set the mutated coordinate count input explicitly for NovelGlobalHarmonySearchState.
+                    UnconditionallyReplacedWorstHarmony: false, // Set the unconditionally replaced worst harmony input explicitly for NovelGlobalHarmonySearchState.
+                    CandidateWasStrictlyBetterThanReplacedWorst: false, // Set the candidate was strictly better than replaced worst input explicitly for NovelGlobalHarmonySearchState.
+                    CandidateFitness: null, // Set the candidate fitness input explicitly for NovelGlobalHarmonySearchState.
                     ReplacedWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[worstIndex],
                     MemoryBestFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
@@ -196,7 +196,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                         objectiveValues[worstIndex]);
 
             int mutatedCoordinates =
-                ImproviseHarmony(
+                ImproviseHarmony( // Compute mutated coordinates from the inputs supplied in the following call.
                     harmonyMemory[bestIndex],
                     harmonyMemory[worstIndex],
                     improvisedHarmony,
@@ -216,24 +216,24 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 objectiveValues[worstIndex];
 
             bool candidateWasStrictlyBetter =
-                problem.Sense.IsBetter(
+                problem.Sense.IsBetter( // Compute candidate was strictly better from the inputs supplied in the following call.
                     candidateObjective, // Pass the proposed candidate objective to IsBetter.
                     replacedWorstObjective);
 
             // Canonical NGHS replacement is unconditional: the new harmony
             // replaces the current worst harmony even when it is not better.
             improvisedHarmony.AsSpan().CopyTo(
-                harmonyMemory[worstIndex]);
+                harmonyMemory[worstIndex]); // Write the copied values into this destination while preserving source order.
 
             objectiveValues[worstIndex] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 candidateObjective;
 
-            bestIndex =
+            bestIndex = // Refresh the best index before downstream comparisons or updates.
                 FindBestIndex(
                     objectiveValues, // Pass the objective coordinates to FindBestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-            worstIndex =
+            worstIndex = // Refresh the worst index before downstream comparisons or updates.
                 FindWorstIndex(
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
@@ -241,19 +241,19 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new NovelGlobalHarmonySearchState(
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
-                    Phase: HarmonySearchPhase.CompletedImprovisation,
-                    HarmonyMemorySize: harmonyMemorySize,
-                    TotalImprovisations: improvisation,
+                    Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for NovelGlobalHarmonySearchState.
+                    HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for NovelGlobalHarmonySearchState.
+                    TotalImprovisations: improvisation, // Set the total improvisations input explicitly for NovelGlobalHarmonySearchState.
                     MutationProbability: // Use the configured mutation probability for this operation.
                         parameters.MutationProbability,
-                    MutatedCoordinateCount:
+                    MutatedCoordinateCount: // Set the mutated coordinate count input explicitly for NovelGlobalHarmonySearchState.
                         mutatedCoordinates,
-                    UnconditionallyReplacedWorstHarmony: true,
-                    CandidateWasStrictlyBetterThanReplacedWorst:
+                    UnconditionallyReplacedWorstHarmony: true, // Set the unconditionally replaced worst harmony input explicitly for NovelGlobalHarmonySearchState.
+                    CandidateWasStrictlyBetterThanReplacedWorst: // Set the candidate was strictly better than replaced worst input explicitly for NovelGlobalHarmonySearchState.
                         candidateWasStrictlyBetter,
                     CandidateFitness: // Capture the proposed candidate objective in the state snapshot.
                         candidateObjective,
-                    ReplacedWorstFitness:
+                    ReplacedWorstFitness: // Set the replaced worst fitness input explicitly for NovelGlobalHarmonySearchState.
                         replacedWorstObjective,
                     MemoryBestFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[bestIndex],
@@ -300,8 +300,8 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         int mutatedCoordinates = 0;
 
         for (int coordinate = 0; // Walk the decision coordinates in representation order.
-             coordinate < destination.Length;
-             coordinate++)
+             coordinate < destination.Length; // Keep this pass within the range ending at destination.Length.
+             coordinate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the coordinate index.
             double lower = // Read the lower bound from the relevant indexed position.
                 lowerBounds[coordinate];
@@ -347,15 +347,15 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     "Novel Global Harmony Search produced a non-finite coordinate.");
             } // Keep the validation failure inside the guard condition.
 
-            destination[coordinate] =
+            destination[coordinate] = // Store this step's value in the selected entry of destination.
                 value;
         } // Finish the current indexed update before advancing coordinate.
 
-        return mutatedCoordinates;
+        return mutatedCoordinates; // Pass the resulting mutated coordinates back to the caller.
     } // End ImproviseHarmony after resolving its result or failure path.
 
     private static int FindBestIndex(
-        ReadOnlySpan<double> objectiveValues,
+        ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
@@ -363,18 +363,18 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         for (int i = 1; i < objectiveValues.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
-                objectiveValues[i],
-                objectiveValues[bestIndex]))
+                objectiveValues[i], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
+                objectiveValues[bestIndex])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
                 bestIndex = i;
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
-        return bestIndex;
+        return bestIndex; // Pass the resulting best index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
     private static int FindWorstIndex(
-        ReadOnlySpan<double> objectiveValues,
+        ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int worstIndex = 0; // Record the worst index for later lookup or update.
@@ -382,18 +382,18 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         for (int i = 1; i < objectiveValues.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
-                objectiveValues[worstIndex],
-                objectiveValues[i]))
+                objectiveValues[worstIndex], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
+                objectiveValues[i])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
                 worstIndex = i;
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
-        return worstIndex;
+        return worstIndex; // Pass the resulting worst index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
     private static void RequireFiniteObjective(
-        double objective)
+        double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective))
         { // Reject values that fail the numeric validity check before further arithmetic.

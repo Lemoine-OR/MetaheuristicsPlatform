@@ -13,7 +13,7 @@ public sealed class BBOScientificTests // Group the scenarios that exercise this
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new BiogeographyBasedOptimizationOptimizer();
+            new BiogeographyBasedOptimizationOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             MetaheuristicAlgorithmIds.BiogeographyBasedOptimization, // Supply the expected value from the fixture's contract.
@@ -65,9 +65,9 @@ public sealed class BBOScientificTests // Group the scenarios that exercise this
                 new BiogeographyBasedOptimizationParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6, // Fix the initial population size for this scenario.
-                    EliteCount = 2,
+                    EliteCount = 2, // Set the constructed object's elite count before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                    MaximumMutationRate = 0.0
+                    MaximumMutationRate = 0.0 // Set the constructed object's maximum mutation rate before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -93,9 +93,9 @@ public sealed class BBOScientificTests // Group the scenarios that exercise this
                 new BiogeographyBasedOptimizationParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6, // Fix the initial population size for this scenario.
-                    EliteCount = 2,
+                    EliteCount = 2, // Set the constructed object's elite count before using it.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                    MaximumMutationRate = 0.0
+                    MaximumMutationRate = 0.0 // Set the constructed object's maximum mutation rate before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -121,9 +121,9 @@ public sealed class BBOScientificTests // Group the scenarios that exercise this
             new BiogeographyBasedOptimizationParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6, // Fix the initial population size for this scenario.
-                    EliteCount = 2,
+                    EliteCount = 2, // Set the constructed object's elite count before using it.
                     MaximumIterations = 2, // Bound the number of search updates this fixture can run.
-                    MaximumMutationRate = 0.0
+                    MaximumMutationRate = 0.0 // Set the constructed object's maximum mutation rate before using it.
                 }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -133,7 +133,7 @@ public sealed class BBOScientificTests // Group the scenarios that exercise this
 
     private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -143,7 +143,7 @@ public sealed class BBOScientificTests // Group the scenarios that exercise this
 
     private static ContinuousOptimizationProblem CreateSphere(
         int dimension) => // Size the constructed representation for this many coordinates.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.

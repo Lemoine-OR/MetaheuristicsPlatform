@@ -35,16 +35,16 @@ public sealed class RandomConnectedTopology : IPsoTopology
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "random-connected",
-        Name = "Random Connected",
-        Dynamics = PsoTopologyDynamics.RandomStatic,
-        IsPublishedExactVariant = false,
-        Notes = "Generic connected random-graph implementation inspired by random population structures evaluated by Kennedy & Mendes (2002).",
-        References = new[] { PsoTopologyReferences.KennedyMendes2002 }
-    };
+        Name = "Random Connected", // Set the constructed object's name before using it.
+        Dynamics = PsoTopologyDynamics.RandomStatic, // Set the constructed object's dynamics before using it.
+        IsPublishedExactVariant = false, // Set the constructed object's is published exact variant before using it.
+        Notes = "Generic connected random-graph implementation inspired by random population structures evaluated by Kennedy & Mendes (2002).", // Set the constructed object's notes before using it.
+        References = new[] { PsoTopologyReferences.KennedyMendes2002 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.

@@ -13,7 +13,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
     public void DescriptorUsesCanonicalStableIdAndPrimaryDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new FireflyOptimizer();
+            new FireflyOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "firefly-algorithm-yang-2009", // Supply the expected value from the fixture's contract.
@@ -37,9 +37,9 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                    BaseAttractiveness = 1.0,
-                    LightAbsorptionCoefficient = 0.0,
-                    RandomizationAmplitude = 0.0
+                    BaseAttractiveness = 1.0, // Set the constructed object's base attractiveness before using it.
+                    LightAbsorptionCoefficient = 0.0, // Set the constructed object's light absorption coefficient before using it.
+                    RandomizationAmplitude = 0.0 // Set the constructed object's randomization amplitude before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -65,9 +65,9 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
                     MaximumIterations = 10, // Bound the number of search updates this fixture can run.
-                    BaseAttractiveness = 1.0,
-                    LightAbsorptionCoefficient = 0.0,
-                    RandomizationAmplitude = 0.0
+                    BaseAttractiveness = 1.0, // Set the constructed object's base attractiveness before using it.
+                    LightAbsorptionCoefficient = 0.0, // Set the constructed object's light absorption coefficient before using it.
+                    RandomizationAmplitude = 0.0 // Set the constructed object's randomization amplitude before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(3),
@@ -114,9 +114,9 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
                     MaximumIterations = 1, // Bound the number of search updates this fixture can run.
-                    BaseAttractiveness = 1.0,
-                    LightAbsorptionCoefficient = 0.0,
-                    RandomizationAmplitude = 0.0
+                    BaseAttractiveness = 1.0, // Set the constructed object's base attractiveness before using it.
+                    LightAbsorptionCoefficient = 0.0, // Set the constructed object's light absorption coefficient before using it.
+                    RandomizationAmplitude = 0.0 // Set the constructed object's randomization amplitude before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -164,7 +164,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             () => // Defer the invalid call until the assertion can observe its exception.
                 new FireflyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    LightAbsorptionCoefficient = -1.0
+                    LightAbsorptionCoefficient = -1.0 // Set the constructed object's light absorption coefficient before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -186,9 +186,9 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 8, // Fix the initial population size for this scenario.
                 MaximumIterations = 5, // Bound the number of search updates this fixture can run.
-                BaseAttractiveness = 1.0,
-                LightAbsorptionCoefficient = 0.5,
-                RandomizationAmplitude = 0.2
+                BaseAttractiveness = 1.0, // Set the constructed object's base attractiveness before using it.
+                LightAbsorptionCoefficient = 0.5, // Set the constructed object's light absorption coefficient before using it.
+                RandomizationAmplitude = 0.2 // Set the constructed object's randomization amplitude before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -198,7 +198,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
 
     private static ContinuousOptimizationProblem
         CreateLinearProblem(OptimizationSense sense) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1, // Size this bounded fixture to the required number of coordinates.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
@@ -208,7 +208,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
 
     private static ContinuousOptimizationProblem
         CreateConstantProblem(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
@@ -218,7 +218,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.

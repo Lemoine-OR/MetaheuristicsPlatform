@@ -60,7 +60,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CompleteTransition(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        in TrajectoryStepResult step)
+        in TrajectoryStepResult step) // Use the size of the proposed update supplied by the caller.
     { // Resolve the final state and accounting for this operation.
         if (!step.Accepted)
             return;
@@ -83,7 +83,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     internal static double ComputeEnergyChange(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
-        double candidateObjective) =>
+        double candidateObjective) => // Use the proposed candidate objective supplied by the caller.
         sense switch
         { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => candidateObjective - currentObjective,

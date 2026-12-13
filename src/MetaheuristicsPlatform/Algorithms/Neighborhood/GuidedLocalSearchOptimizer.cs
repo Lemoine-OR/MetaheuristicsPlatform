@@ -75,38 +75,38 @@ public sealed class GuidedLocalSearchOptimizer<
     public MetaheuristicDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "guided-local-search-voudouris-tsang-1999",
-        Name = "Guided Local Search - Voudouris-Tsang",
-        Acronym = "GLS",
+        Name = "Guided Local Search - Voudouris-Tsang", // Set the constructed object's name before using it.
+        Acronym = "GLS", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood |
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | // Set the constructed object's mechanisms before using it.
                      MetaheuristicMechanism.Trajectory |
                      MetaheuristicMechanism.MemoryBased,
-        SearchSpaces = SearchSpaceKind.Continuous |
+        SearchSpaces = SearchSpaceKind.Continuous | // Set the constructed object's search spaces before using it.
                        SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[]
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             GuidedLocalSearchReferences.TsangVoudouris1997,
             GuidedLocalSearchReferences.VoudourisTsang1999
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
     public GuidedLocalSearchParameters CreateDefaultParameters() => new();
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
-        IOptimizationProblem<TSolution> problem,
-        GuidedLocalSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
+        GuidedLocalSearchParameters parameters, // Use the method-specific settings supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -144,9 +144,9 @@ public sealed class GuidedLocalSearchOptimizer<
                 0,
                 acceptedMoves, // Capture the accepted-move count in the state snapshot.
                 penalties, // Capture the penalties tracked by the search in the state snapshot.
-                totalPenaltyIncrements,
+                totalPenaltyIncrements, // Carry the computed total penalty increments into CreateState.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
-                currentPenaltySum,
+                currentPenaltySum, // Carry the computed current penalty sum into CreateState.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.PenaltyWeight)); // Use the configured penalty weight for this operation.
 
@@ -159,7 +159,7 @@ public sealed class GuidedLocalSearchOptimizer<
             ref current, // Pass the incumbent solution to Descend.
             currentObjective, // Pass the incumbent objective to Descend.
             currentPenaltySum,
-            penaltyUpdates: 0,
+            penaltyUpdates: 0, // Set the penalty updates input explicitly for Descend.
             acceptedMoves, // Pass the accepted-move count to Descend.
             totalPenaltyIncrements,
             penalties, // Pass the penalties tracked by the search to Descend.
@@ -178,8 +178,8 @@ public sealed class GuidedLocalSearchOptimizer<
         } // Keep the termination handling within the positive stop branch.
 
         for (int penaltyUpdate = 1;
-             penaltyUpdate <= parameters.MaximumPenaltyUpdates;
-             penaltyUpdate++)
+             penaltyUpdate <= parameters.MaximumPenaltyUpdates; // Keep this pass within the range ending at parameters.MaximumPenaltyUpdates.
+             penaltyUpdate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the penaltyUpdate index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -195,9 +195,9 @@ public sealed class GuidedLocalSearchOptimizer<
                     penaltyUpdate - 1,
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
                     penalties, // Capture the penalties tracked by the search in the state snapshot.
-                    totalPenaltyIncrements,
+                    totalPenaltyIncrements, // Carry the computed total penalty increments into CreateState.
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
-                    currentPenaltySum,
+                    currentPenaltySum, // Carry the computed current penalty sum into CreateState.
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     parameters.PenaltyWeight); // Use the configured penalty weight for this operation.
 
@@ -220,12 +220,12 @@ public sealed class GuidedLocalSearchOptimizer<
                 totalPenaltyIncrements + maximumUtilityFeatures.Count);
 
             var penaltyState = CreateState(
-                penaltyUpdate,
+                penaltyUpdate, // Carry the computed penalty update into CreateState.
                 acceptedMoves, // Capture the accepted-move count in the state snapshot.
                 penalties, // Capture the penalties tracked by the search in the state snapshot.
-                totalPenaltyIncrements,
+                totalPenaltyIncrements, // Carry the computed total penalty increments into CreateState.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
-                currentPenaltySum,
+                currentPenaltySum, // Carry the computed current penalty sum into CreateState.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.PenaltyWeight); // Use the configured penalty weight for this operation.
 
@@ -266,9 +266,9 @@ public sealed class GuidedLocalSearchOptimizer<
             parameters.MaximumPenaltyUpdates, // Use the configured maximum penalty updates for this operation.
             acceptedMoves, // Capture the accepted-move count in the state snapshot.
             penalties, // Capture the penalties tracked by the search in the state snapshot.
-            totalPenaltyIncrements,
+            totalPenaltyIncrements, // Carry the computed total penalty increments into CreateState.
             currentObjective, // Record the current incumbent objective in the progress snapshot.
-            currentPenaltySum,
+            currentPenaltySum, // Carry the computed current penalty sum into CreateState.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             parameters.PenaltyWeight); // Use the configured penalty weight for this operation.
 
@@ -284,12 +284,12 @@ public sealed class GuidedLocalSearchOptimizer<
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         long currentPenaltySum,
         int penaltyUpdates,
-        long acceptedMoves,
+        long acceptedMoves, // Use the accepted-move count supplied by the caller.
         long totalPenaltyIncrements,
-        Dictionary<TFeature, int> penalties,
-        GuidedLocalSearchParameters parameters,
-        OptimizationContext<TSolution> context,
-        ISolutionCloner<TSolution> solutionCloner,
+        Dictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
+        GuidedLocalSearchParameters parameters, // Use the method-specific settings supplied by the caller.
+        OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the local state needed to produce the result of Descend.
         int acceptedInPhase = 0;
@@ -319,7 +319,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 if (_moveApplicability is not null &&
                     !_moveApplicability.IsApplicable(in solution, in move))
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 (double candidateObjective, long candidatePenaltySum) =
@@ -338,17 +338,17 @@ public sealed class GuidedLocalSearchOptimizer<
                 } // Continue into the operation only when the guard permits it.
 
                 var probeState = CreateState(
-                    penaltyUpdates,
+                    penaltyUpdates, // Carry the computed penalty updates into CreateState.
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
                     penalties, // Capture the penalties tracked by the search in the state snapshot.
-                    totalPenaltyIncrements,
+                    totalPenaltyIncrements, // Carry the computed total penalty increments into CreateState.
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
-                    currentPenaltySum,
+                    currentPenaltySum, // Carry the computed current penalty sum into CreateState.
                     context.Problem.Sense, // Capture the configured optimization direction in the state snapshot.
                     parameters.PenaltyWeight); // Use the configured penalty weight for this operation.
 
                 long evaluationIndex = // Record the evaluation index for later lookup or update.
-                    context.RegisterExternalProbeEvaluation(
+                    context.RegisterExternalProbeEvaluation( // Compute evaluation index from the inputs supplied in the following call.
                         candidateObjective, // Pass the proposed candidate objective to RegisterExternalProbeEvaluation.
                         probeState);
 
@@ -368,13 +368,13 @@ public sealed class GuidedLocalSearchOptimizer<
                         _moveOperator.Undo(
                             ref solution, // Pass the solution representation to Undo.
                             in move, // Pass the existing move by read-only reference without copying its representation.
-                            in snapshotUndo);
+                            in snapshotUndo); // Pass snapshotUndo by read-only reference to Undo.
                     } // Complete cleanup before control leaves the protected operation.
 
                     context.PromoteOwnedExternalProbeSnapshot(
                         snapshot,
                         candidateObjective, // Pass the proposed candidate objective to PromoteOwnedExternalProbeSnapshot.
-                        evaluationIndex,
+                        evaluationIndex, // Use the current evaluation index for PromoteOwnedExternalProbeSnapshot.
                         probeState);
                 }
 
@@ -386,13 +386,13 @@ public sealed class GuidedLocalSearchOptimizer<
                         currentObjective, // Pass the incumbent objective to GuidedDescentResult.
                         currentPenaltySum,
                         acceptedMoves, // Pass the accepted-move count to GuidedDescentResult.
-                        localOptimum: false,
+                        localOptimum: false, // Set the local optimum input explicitly for GuidedDescentResult.
                         probeStop);
                 } // Keep the termination handling within the positive stop branch.
 
                 if (double.IsNaN(candidateObjective))
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 double candidateAugmented = Augment(
@@ -405,7 +405,7 @@ public sealed class GuidedLocalSearchOptimizer<
                         candidateAugmented,
                         currentAugmented))
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 } // Keep the improvement update within the successful comparison branch.
 
                 if (parameters.SelectionPolicy ==
@@ -416,7 +416,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     selectedObjective = candidateObjective;
                     selectedPenaltySum = candidatePenaltySum;
                     selectedAugmented = candidateAugmented;
-                    break;
+                    break; // End the current traversal once this branch establishes its outcome.
                 }
 
                 if (!selected ||
@@ -438,7 +438,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     currentObjective, // Pass the incumbent objective to GuidedDescentResult.
                     currentPenaltySum,
                     acceptedMoves, // Pass the accepted-move count to GuidedDescentResult.
-                    localOptimum: true,
+                    localOptimum: true, // Set the local optimum input explicitly for GuidedDescentResult.
                     StoppingDecision.Continue("GuidedLocalOptimum"));
             }
 
@@ -449,12 +449,12 @@ public sealed class GuidedLocalSearchOptimizer<
             acceptedInPhase++;
 
             var state = CreateState( // Compute the current algorithm state once for the operations that follow.
-                penaltyUpdates,
+                penaltyUpdates, // Carry the computed penalty updates into CreateState.
                 acceptedMoves, // Capture the accepted-move count in the state snapshot.
                 penalties, // Capture the penalties tracked by the search in the state snapshot.
-                totalPenaltyIncrements,
+                totalPenaltyIncrements, // Carry the computed total penalty increments into CreateState.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
-                currentPenaltySum,
+                currentPenaltySum, // Carry the computed current penalty sum into CreateState.
                 context.Problem.Sense, // Capture the configured optimization direction in the state snapshot.
                 parameters.PenaltyWeight); // Use the configured penalty weight for this operation.
 
@@ -470,7 +470,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     currentObjective, // Pass the incumbent objective to GuidedDescentResult.
                     currentPenaltySum,
                     acceptedMoves, // Pass the accepted-move count to GuidedDescentResult.
-                    localOptimum: false,
+                    localOptimum: false, // Set the local optimum input explicitly for GuidedDescentResult.
                     stepStop);
             } // Keep the termination handling within the positive stop branch.
         } // Return to the condition before attempting another pass.
@@ -479,7 +479,7 @@ public sealed class GuidedLocalSearchOptimizer<
             currentObjective, // Pass the incumbent objective to GuidedDescentResult.
             currentPenaltySum,
             acceptedMoves, // Pass the accepted-move count to GuidedDescentResult.
-            localOptimum: false,
+            localOptimum: false, // Set the local optimum input explicitly for GuidedDescentResult.
             StoppingDecision.Continue(
                 "MaximumAcceptedMovesPerPenaltyPhase"));
     } // End Descend after resolving its result or failure path.
@@ -489,8 +489,8 @@ public sealed class GuidedLocalSearchOptimizer<
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         long currentPenaltySum,
         in TMove move,
-        IReadOnlyDictionary<TFeature, int> penalties,
-        IOptimizationProblem<TSolution> problem)
+        IReadOnlyDictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
+        IOptimizationProblem<TSolution> problem) // Use the problem definition supplied by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         double candidateObjective = default;
         bool hasObjective =
@@ -509,7 +509,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 currentPenaltySum,
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 penalties, // Pass the penalties tracked by the search to TryEvaluateCandidatePenaltySum.
-                out candidatePenaltySum);
+                out candidatePenaltySum); // Receive candidatePenaltySum as an output of TryEvaluateCandidatePenaltySum.
 
         if (hasObjective && hasPenaltySum)
         {
@@ -540,13 +540,13 @@ public sealed class GuidedLocalSearchOptimizer<
             _moveOperator.Undo(
                 ref solution, // Pass the solution representation to Undo.
                 in move, // Pass the existing move by read-only reference without copying its representation.
-                in undo);
+                in undo); // Pass undo by read-only reference to Undo.
         } // Complete cleanup before control leaves the protected operation.
     } // Finish this evaluation path before returning control to the caller.
 
     private long ComputePenaltySum(
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        IReadOnlyDictionary<TFeature, int> penalties)
+        IReadOnlyDictionary<TFeature, int> penalties) // Use the penalties tracked by the search supplied by the caller.
     { // Perform this calculation using local intermediate values.
         long sum = 0; // Initialize the running sum before accumulating contributions.
         TFeatureEnumerator enumerator =
@@ -565,7 +565,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
     private double FindMaximumUtilityFeatures(
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        IReadOnlyDictionary<TFeature, int> penalties,
+        IReadOnlyDictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
         List<TFeature> maximumUtilityFeatures)
     { // Prepare the local state needed to produce the result of FindMaximumUtilityFeatures.
         double maximumUtility = double.NegativeInfinity;
@@ -598,32 +598,32 @@ public sealed class GuidedLocalSearchOptimizer<
             }
         } // Return to the condition before attempting another pass.
 
-        return maximumUtility;
+        return maximumUtility; // Pass the resulting maximum utility back to the caller.
     } // End FindMaximumUtilityFeatures after resolving its result or failure path.
 
     private static double Augment(
-        double objective,
+        double objective, // Use the objective value supplied by the caller.
         long penaltySum,
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double penaltyWeight)
     { // Prepare the local state needed to produce the result of Augment.
         double scaledPenalty = penaltyWeight * penaltySum;
 
-        return sense == OptimizationSense.Minimize
+        return sense == OptimizationSense.Minimize // Choose the caller-visible result according to the condition below.
             ? objective + scaledPenalty
             : objective - scaledPenalty;
     } // End Augment after resolving its result or failure path.
 
     private static GuidedLocalSearchState CreateState(
         int penaltyUpdates,
-        long acceptedMoves,
-        IReadOnlyDictionary<TFeature, int> penalties,
+        long acceptedMoves, // Use the accepted-move count supplied by the caller.
+        IReadOnlyDictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
         long totalPenaltyIncrements,
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         long currentPenaltySum,
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double penaltyWeight) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             penaltyUpdates,
             acceptedMoves, // Initialize the constructed value using the accepted-move count.
             penalties.Count,
@@ -638,9 +638,9 @@ public sealed class GuidedLocalSearchOptimizer<
     private readonly struct GuidedDescentResult
     { // Keep the implementation and owned state for GuidedDescentResult within this type.
         public GuidedDescentResult(
-            double objective,
+            double objective, // Use the objective value supplied by the caller.
             long penaltySum,
-            long acceptedMoves,
+            long acceptedMoves, // Use the accepted-move count supplied by the caller.
             bool localOptimum,
             StoppingDecision stoppingDecision)
         { // Establish the initial state of GuidedDescentResult.

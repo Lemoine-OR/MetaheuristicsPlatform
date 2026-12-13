@@ -19,15 +19,15 @@ public sealed class StandardPso2007Optimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.StandardParticleSwarm2007,
-            Name = "Standard Particle Swarm Optimization 2007",
-            Acronym = "SPSO-2007",
+            Name = "Standard Particle Swarm Optimization 2007", // Set the constructed object's name before using it.
+            Acronym = "SPSO-2007", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [StandardPso2007References.BrattonKennedy2007]
-        };
+            References = [StandardPso2007References.BrattonKennedy2007] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -96,7 +96,7 @@ public sealed class StandardPso2007Optimizer :
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
             RequireFinite(fitness);
-            personalBestFitness[particle] = fitness;
+            personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -119,7 +119,7 @@ public sealed class StandardPso2007Optimizer :
             for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
             { // Process the current item selected by the particle index.
                 int neighborhoodBest =
-                    BestInformerForTarget(
+                    BestInformerForTarget( // Compute neighborhood best from the inputs supplied in the following call.
                         particle, // Pass the index of the particle being processed to BestInformerForTarget.
                         informs,
                         personalBestFitness,
@@ -146,7 +146,7 @@ public sealed class StandardPso2007Optimizer :
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    personalBestFitness[particle] = fitness;
+                    personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
                     Array.Copy(positions[particle], personalBest[particle], dimension);
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -154,7 +154,7 @@ public sealed class StandardPso2007Optimizer :
                 if (stop.ShouldStop) return context.Complete(stop, state);
             } // Finish the current indexed update before advancing particle.
 
-            globalBestIndex = BestIndex(personalBestFitness, problem.Sense);
+            globalBestIndex = BestIndex(personalBestFitness, problem.Sense); // Refresh the global best index before downstream comparisons or updates.
             globalBestFitness = personalBestFitness[globalBestIndex];
 
             if (!problem.Sense.IsBetter(globalBestFitness, previousGlobalBest))
@@ -180,7 +180,7 @@ public sealed class StandardPso2007Optimizer :
     private static void RandomizeInformerGraph(
         bool[][] informs,
         int informingAttempts,
-        OptimizationContext<double[]> context)
+        OptimizationContext<double[]> context) // Use the context carrying run state and services supplied by the caller.
     { // Limit intermediate state for RandomizeInformerGraph to the current operation.
         int n = informs.Length;
 
@@ -189,30 +189,30 @@ public sealed class StandardPso2007Optimizer :
 
         for (int source = 0; source < n; source++)
         { // Process the current item selected by the source index.
-            informs[source][source] = true;
+            informs[source][source] = true; // Store this step's value in the selected entry of informs[source].
 
             for (int attempt = 0; attempt < informingAttempts; attempt++)
             { // Process the current item selected by the attempt index.
                 int target = NextIndex(context, n); // Compute the target candidate index once for the operations that follow.
-                informs[source][target] = true;
+                informs[source][target] = true; // Store this step's value in the selected entry of informs[source].
             } // Finish the current indexed update before advancing attempt.
         } // Finish the current indexed update before advancing source.
     } // Return control to the caller after RandomizeInformerGraph completes.
 
     private static int NextIndex(
-        OptimizationContext<double[]> context,
+        OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         int count)
     { // Prepare the local state needed to produce the result of NextIndex.
         int index =
             (int)(context.Random.NextDouble() * count);
 
-        return index >= count
+        return index >= count // Choose the caller-visible result according to the condition below.
             ? count - 1
             : index;
     } // End NextIndex after resolving its result or failure path.
 
     private static int BestInformerForTarget(
-        int target,
+        int target, // Use the target candidate index supplied by the caller.
         bool[][] informs,
         ReadOnlySpan<double> personalBestFitness,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -223,7 +223,7 @@ public sealed class StandardPso2007Optimizer :
         for (int source = 0; source < informs.Length; source++) // Visit each element of informs in index order.
         { // Process the current item selected by the source index.
             if (!informs[source][target])
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             if (!found ||
                 sense.IsBetter(
@@ -243,17 +243,17 @@ public sealed class StandardPso2007Optimizer :
         bool[][] result = new bool[swarmSize][];
 
         for (int row = 0; row < swarmSize; row++) // Index this pass using the number of particles in the swarm as its boundary.
-            result[row] = new bool[swarmSize];
+            result[row] = new bool[swarmSize]; // Store this step's value in the selected entry of result.
 
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static double[][] CreateMatrix(int rows, int columns)
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++)
-            result[row] = new double[columns];
-        return result;
+            result[row] = new double[columns]; // Store this step's value in the selected entry of result.
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)

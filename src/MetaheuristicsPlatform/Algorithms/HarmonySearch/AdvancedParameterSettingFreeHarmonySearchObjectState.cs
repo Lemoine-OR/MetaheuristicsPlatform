@@ -7,7 +7,7 @@ public readonly record struct AdvancedParameterSettingFreeHarmonySearchObjectSta
     int Iteration,
     HarmonySearchPhase Phase,
     bool IsRehearsal,
-    int HarmonyMemorySize,
+    int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.
     int TotalImprovisations,
     int CompletedAdaptiveBandwidthBlocks,
     double TargetObjective,

@@ -36,7 +36,7 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
         }
 
         long stagnantEvaluations = state.Evaluations - state.LastImprovementEvaluation;
-        return stagnantEvaluations >= MaxEvaluationsWithoutImprovement
+        return stagnantEvaluations >= MaxEvaluationsWithoutImprovement // Choose the caller-visible result according to the condition below.
             ? StoppingDecision.Stop(
                 Name,
                 $"No strict improvement for {stagnantEvaluations} objective evaluations.")

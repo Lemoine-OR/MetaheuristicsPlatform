@@ -16,11 +16,11 @@ public sealed class DynamicNicheSharingGaOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.DynamicNicheSharingGa,
-            Name = "Dynamic Niche Sharing Genetic Algorithm",
-            Acronym = "DNS-GA",
+            Name = "Dynamic Niche Sharing Genetic Algorithm", // Set the constructed object's name before using it.
+            Acronym = "DNS-GA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-            Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -28,7 +28,7 @@ public sealed class DynamicNicheSharingGaOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     DynamicNicheSharingGaOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
 /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -61,33 +61,33 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
     double mutationProbability =
-        parameters.MutationProbability < 0.0
+        parameters.MutationProbability < 0.0 // Resolve mutation probability using the condition that selects the appropriate value.
             ? 1.0 / problem.SearchSpace.Dimension
             : parameters.MutationProbability;
 
     for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
-         generation < parameters.MaximumGenerations;
+         generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
          generation++) // Advance the current generation index after accounting for the current item.
     { // Process the current item selected by the generation index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         List<MultimodalCandidate> offspring =
-            new(parameters.PopulationSize);
+            new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
         while (offspring.Count < parameters.PopulationSize)
         { // Perform one pass while the loop condition still permits progress.
             MultimodalCandidate first =
                 population[
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                        population.Count)];
+                        population.Count)]; // Set the exclusive upper endpoint of the integer draw.
 
             MultimodalCandidate second =
                 population[
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                        population.Count)];
+                        population.Count)]; // Set the exclusive upper endpoint of the integer draw.
 
             double[] child =
-                MultimodalToolkit.SbxChild(
+                MultimodalToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                     first.Position,
                     second.Position,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
@@ -110,7 +110,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Return to the condition before attempting another pass.
 
         List<MultimodalCandidate> union =
-            new(population.Count + offspring.Count);
+            new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
         union.AddRange(population);
         union.AddRange(offspring);
@@ -131,7 +131,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 } // End the run after its result or stopping path has been resolved.
 
     private static List<MultimodalCandidate> SelectBySharedFitness(
-        IReadOnlyList<MultimodalCandidate> population,
+        IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         double alpha,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -157,7 +157,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         population[j].Position);
 
                 if (distance >= radius)
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
 
                 sharing +=
                     1.0 -
@@ -185,12 +185,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     } // Return the selected item or outcome before the caller applies the next update.
 
     private static double DynamicSharingRadius(
-        IReadOnlyList<MultimodalCandidate> population)
+        IReadOnlyList<MultimodalCandidate> population) // Use the parent population supplied by the caller.
     { // Prepare the local state needed to produce the result of DynamicSharingRadius.
-        return Math.Max(
-            MultimodalToolkit.MedianNearestNeighborDistance(
+        return Math.Max( // Return the result of the operation configured by the following arguments.
+            MultimodalToolkit.MedianNearestNeighborDistance( // Use this as the first value in the max comparison.
                 population), // Use the parent population as an input to the comparison.
-            1e-12);
+            1e-12); // Compare against this second value before choosing the max.
     } // End DynamicSharingRadius after resolving its result or failure path.
 
 } // End the scope of the members that make up DynamicNicheSharingGaOptimizer.

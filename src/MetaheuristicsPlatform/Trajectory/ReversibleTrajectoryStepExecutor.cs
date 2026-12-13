@@ -107,7 +107,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                 out double deltaCandidateObjective))
         {
             var deltaContext =
-                new TrajectoryAcceptanceContext(
+                new TrajectoryAcceptanceContext( // Construct the value used for delta context before invoking its consumers.
                     sense, // Pass the objective direction to TrajectoryAcceptanceContext.
                     iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
                     currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
@@ -115,43 +115,43 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
             bool accepted =
-                _acceptancePolicy.ShouldAccept(
-                    in deltaContext,
+                _acceptancePolicy.ShouldAccept( // Compute accepted from the inputs supplied in the following call.
+                    in deltaContext, // Pass deltaContext by read-only reference to ShouldAccept.
                     random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
             {
                 _moveOperator.Apply(
                     ref solution, // Pass the solution representation to the update or repair operation.
-                    in move);
+                    in move); // Pass move by read-only reference to Apply.
             }
 
             return // Package this path's result using TrajectoryStepResult.
                 new TrajectoryStepResult(
-                    Accepted: accepted,
-                    UsedDeltaEvaluation: true,
-                    MoveApplied: accepted,
-                    MoveUndone: false,
+                    Accepted: accepted, // Set the accepted input explicitly for TrajectoryStepResult.
+                    UsedDeltaEvaluation: true, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
+                    MoveApplied: accepted, // Set the move applied input explicitly for TrajectoryStepResult.
+                    MoveUndone: false, // Set the move undone input explicitly for TrajectoryStepResult.
                     PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
                         currentObjective,
-                    CandidateObjective:
+                    CandidateObjective: // Set the candidate objective input explicitly for TrajectoryStepResult.
                         deltaCandidateObjective,
-                    ResultingObjective:
+                    ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
                             ? deltaCandidateObjective
                             : currentObjective,
-                    Quality:
+                    Quality: // Set the quality input explicitly for TrajectoryStepResult.
                         deltaContext.Quality);
         }
 
         TUndo undo =
-            _moveOperator.CaptureUndo(
+            _moveOperator.CaptureUndo( // Compute undo from the inputs supplied in the following call.
                 in solution, // Pass the solution representation to CaptureUndo.
-                in move);
+                in move); // Pass move by read-only reference to CaptureUndo.
 
         _moveOperator.Apply(
             ref solution, // Pass the solution representation to the update or repair operation.
-            in move);
+            in move); // Pass move by read-only reference to Apply.
 
         bool keepAppliedMove = false;
         bool undoAttempted = false;
@@ -165,7 +165,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     in solution); // Pass the solution representation to _objectiveEvaluator.
 
             var fullContext =
-                new TrajectoryAcceptanceContext(
+                new TrajectoryAcceptanceContext( // Construct the value used for full context before invoking its consumers.
                     sense, // Pass the objective direction to TrajectoryAcceptanceContext.
                     iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
                     currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
@@ -173,8 +173,8 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
             bool accepted =
-                _acceptancePolicy.ShouldAccept(
-                    in fullContext,
+                _acceptancePolicy.ShouldAccept( // Compute accepted from the inputs supplied in the following call.
+                    in fullContext, // Pass fullContext by read-only reference to ShouldAccept.
                     random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
@@ -187,26 +187,26 @@ public sealed class ReversibleTrajectoryStepExecutor<
                 _moveOperator.Undo(
                     ref solution, // Pass the solution representation to Undo.
                     in move, // Pass the existing move by read-only reference without copying its representation.
-                    in undo);
+                    in undo); // Pass undo by read-only reference to Undo.
 
                 undoAttempted = true;
             }
 
             return // Package this path's result using TrajectoryStepResult.
                 new TrajectoryStepResult(
-                    Accepted: accepted,
-                    UsedDeltaEvaluation: false,
-                    MoveApplied: true,
-                    MoveUndone: !accepted,
+                    Accepted: accepted, // Set the accepted input explicitly for TrajectoryStepResult.
+                    UsedDeltaEvaluation: false, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
+                    MoveApplied: true, // Set the move applied input explicitly for TrajectoryStepResult.
+                    MoveUndone: !accepted, // Set the move undone input explicitly for TrajectoryStepResult.
                     PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
                         currentObjective,
                     CandidateObjective: // Pass the proposed candidate objective to TrajectoryStepResult.
                         candidateObjective,
-                    ResultingObjective:
+                    ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
                             ? candidateObjective
                             : currentObjective,
-                    Quality:
+                    Quality: // Set the quality input explicitly for TrajectoryStepResult.
                         fullContext.Quality);
         } // Leave the protected operation through its cleanup path.
         finally
@@ -217,7 +217,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                 _moveOperator.Undo(
                     ref solution, // Pass the solution representation to Undo.
                     in move, // Pass the existing move by read-only reference without copying its representation.
-                    in undo);
+                    in undo); // Pass undo by read-only reference to Undo.
             }
         } // Complete cleanup before control leaves the protected operation.
     } // End Execute after resolving its result or failure path.

@@ -20,23 +20,23 @@ public sealed class HarmonySearchOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.HarmonySearch,
-            Name = "Harmony Search",
-            Acronym = "HS",
+            Name = "Harmony Search", // Set the constructed object's name before using it.
+            Acronym = "HS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Other,
-            Mechanisms = MetaheuristicMechanism.MemoryBased,
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            Mechanisms = MetaheuristicMechanism.MemoryBased, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
                 HarmonySearchReferences.GeemKimLoganathan2001
             ] // Complete the sequence before passing its elements to the next operation.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public HarmonySearchParameters CreateDefaultParameters() => // Expose the default configuration separately from the active run.
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
     /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
@@ -85,14 +85,14 @@ public sealed class HarmonySearchOptimizer :
             parameters.HarmonyMemorySize;
 
         double[][] harmonyMemory =
-            new double[harmonyMemorySize][];
+            new double[harmonyMemorySize][]; // Reserve the ordered storage for harmony memory before its entries are used.
 
         double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
             new double[harmonyMemorySize]; // Allocate the array that will hold the objective coordinates.
 
         for (int i = 0; i < harmonyMemorySize; i++)
         { // Process the current item selected by the i index.
-            harmonyMemory[i] =
+            harmonyMemory[i] = // Store this step's value in the selected entry of harmonyMemory.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
         } // Finish the current indexed update before advancing i.
 
@@ -109,18 +109,18 @@ public sealed class HarmonySearchOptimizer :
         HarmonySearchState state =
             new( // Construct the value that holds the current algorithm state.
                 Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
-                Phase: HarmonySearchPhase.Initialization,
-                HarmonyMemorySize: harmonyMemorySize,
-                TotalImprovisations: 0,
-                ReplacedWorstHarmony: false,
+                Phase: HarmonySearchPhase.Initialization, // Set the phase input explicitly for the target-typed constructor.
+                HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for the target-typed constructor.
+                TotalImprovisations: 0, // Set the total improvisations input explicitly for the target-typed constructor.
+                ReplacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for the target-typed constructor.
                 HarmonyMemoryConsiderationRate: // Use the configured harmony memory consideration rate for this operation.
                     parameters.HarmonyMemoryConsiderationRate,
                 PitchAdjustmentRate: // Use the configured pitch adjustment rate for this operation.
                     parameters.PitchAdjustmentRate,
                 PitchAdjustmentBandwidth: // Use the configured pitch adjustment bandwidth for this operation.
                     parameters.PitchAdjustmentBandwidth,
-                MemoryBestFitness: null,
-                MemoryWorstFitness: null);
+                MemoryBestFitness: null, // Set the memory best fitness input explicitly for the target-typed constructor.
+                MemoryWorstFitness: null); // Set the memory worst fitness input explicitly for the target-typed constructor.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -154,30 +154,30 @@ public sealed class HarmonySearchOptimizer :
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int improvisation = 1;
-             improvisation <= parameters.MaximumImprovisations;
-             improvisation++)
+             improvisation <= parameters.MaximumImprovisations; // Keep this pass within the range ending at parameters.MaximumImprovisations.
+             improvisation++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the improvisation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int currentWorst =
-                FindWorstIndex(
+                FindWorstIndex( // Compute current worst from the inputs supplied in the following call.
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
-                    Phase: HarmonySearchPhase.Improvisation,
-                    HarmonyMemorySize: harmonyMemorySize,
-                    TotalImprovisations: improvisation - 1,
-                    ReplacedWorstHarmony: false,
+                    Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for HarmonySearchState.
+                    HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for HarmonySearchState.
+                    TotalImprovisations: improvisation - 1, // Set the total improvisations input explicitly for HarmonySearchState.
+                    ReplacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for HarmonySearchState.
                     HarmonyMemoryConsiderationRate: // Use the configured harmony memory consideration rate for this operation.
                         parameters.HarmonyMemoryConsiderationRate,
                     PitchAdjustmentRate: // Use the configured pitch adjustment rate for this operation.
                         parameters.PitchAdjustmentRate,
                     PitchAdjustmentBandwidth: // Use the configured pitch adjustment bandwidth for this operation.
                         parameters.PitchAdjustmentBandwidth,
-                    MemoryBestFitness:
+                    MemoryBestFitness: // Set the memory best fitness input explicitly for HarmonySearchState.
                         FindBestObjective(
                             objectiveValues, // Pass the objective coordinates to FindBestObjective.
                             problem.Sense), // Carry the problem's minimize or maximize direction into this operation.
@@ -205,36 +205,36 @@ public sealed class HarmonySearchOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             bool replacedWorst =
-                problem.Sense.IsBetter(
+                problem.Sense.IsBetter( // Compute replaced worst from the inputs supplied in the following call.
                     candidateObjective, // Pass the proposed candidate objective to IsBetter.
-                    objectiveValues[currentWorst]);
+                    objectiveValues[currentWorst]); // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
 
             if (replacedWorst)
             {
                 improvisedHarmony.AsSpan().CopyTo(
-                    harmonyMemory[currentWorst]);
+                    harmonyMemory[currentWorst]); // Write the copied values into this destination while preserving source order.
 
                 objectiveValues[currentWorst] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     candidateObjective;
             }
 
             int bestIndex = // Keep the best index available while comparing subsequent candidates.
-                FindBestIndex(
+                FindBestIndex( // Compute best index from the inputs supplied in the following call.
                     objectiveValues, // Pass the objective coordinates to FindBestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             int worstIndex = // Record the worst index for later lookup or update.
-                FindWorstIndex(
+                FindWorstIndex( // Compute worst index from the inputs supplied in the following call.
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
-                    Phase: HarmonySearchPhase.CompletedImprovisation,
-                    HarmonyMemorySize: harmonyMemorySize,
-                    TotalImprovisations: improvisation,
-                    ReplacedWorstHarmony: replacedWorst,
+                    Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for HarmonySearchState.
+                    HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for HarmonySearchState.
+                    TotalImprovisations: improvisation, // Set the total improvisations input explicitly for HarmonySearchState.
+                    ReplacedWorstHarmony: replacedWorst, // Set the replaced worst harmony input explicitly for HarmonySearchState.
                     HarmonyMemoryConsiderationRate: // Use the configured harmony memory consideration rate for this operation.
                         parameters.HarmonyMemoryConsiderationRate,
                     PitchAdjustmentRate: // Use the configured pitch adjustment rate for this operation.
@@ -272,7 +272,7 @@ public sealed class HarmonySearchOptimizer :
     private static void ImproviseHarmony(
         double[][] harmonyMemory,
         Span<double> destination,
-        HarmonySearchParameters parameters,
+        HarmonySearchParameters parameters, // Use the method-specific settings supplied by the caller.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for ImproviseHarmony to the current operation.
@@ -283,8 +283,8 @@ public sealed class HarmonySearchOptimizer :
             searchSpace.UpperBounds;
 
         for (int coordinate = 0; // Walk the decision coordinates in representation order.
-             coordinate < destination.Length;
-             coordinate++)
+             coordinate < destination.Length; // Keep this pass within the range ending at destination.Length.
+             coordinate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the coordinate index.
             bool memoryConsideration =
                 random.NextDouble() <
@@ -296,7 +296,7 @@ public sealed class HarmonySearchOptimizer :
             { // Keep the work that requires this condition separate from its alternative.
                 int sourceHarmony =
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                        harmonyMemory.Length);
+                        harmonyMemory.Length); // Set the exclusive upper endpoint of the integer draw.
 
                 value =
                     harmonyMemory[sourceHarmony][coordinate];
@@ -308,7 +308,7 @@ public sealed class HarmonySearchOptimizer :
                 if (pitchAdjustment)
                 {
                     double direction =
-                        random.NextDouble() < 0.5
+                        random.NextDouble() < 0.5 // Resolve direction using the condition that selects the appropriate value.
                             ? -1.0
                             : 1.0;
 
@@ -321,7 +321,7 @@ public sealed class HarmonySearchOptimizer :
                         distance; // Use the computed distance in the multiplicative term.
                 }
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 double lower = // Read the lower bound from the relevant indexed position.
                     lowerBounds[coordinate];
@@ -341,16 +341,16 @@ public sealed class HarmonySearchOptimizer :
                     "Harmony Search produced a non-finite improvised coordinate.");
             } // Keep the validation failure inside the guard condition.
 
-            destination[coordinate] =
+            destination[coordinate] = // Store this step's value in the selected entry of destination.
                 value;
         } // Finish the current indexed update before advancing coordinate.
 
         searchSpace.Clamp(
-            destination);
+            destination); // Project this proposed value into the permitted interval.
     } // Return control to the caller after ImproviseHarmony completes.
 
     private static int FindBestIndex(
-        ReadOnlySpan<double> objectiveValues,
+        ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
@@ -358,18 +358,18 @@ public sealed class HarmonySearchOptimizer :
         for (int i = 1; i < objectiveValues.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
-                objectiveValues[i],
-                objectiveValues[bestIndex]))
+                objectiveValues[i], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
+                objectiveValues[bestIndex])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
                 bestIndex = i;
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
-        return bestIndex;
+        return bestIndex; // Pass the resulting best index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
     private static int FindWorstIndex(
-        ReadOnlySpan<double> objectiveValues,
+        ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int worstIndex = 0; // Record the worst index for later lookup or update.
@@ -377,18 +377,18 @@ public sealed class HarmonySearchOptimizer :
         for (int i = 1; i < objectiveValues.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
-                objectiveValues[worstIndex],
-                objectiveValues[i]))
+                objectiveValues[worstIndex], // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
+                objectiveValues[i])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
                 worstIndex = i;
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
-        return worstIndex;
+        return worstIndex; // Pass the resulting worst index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
     private static double FindBestObjective(
-        ReadOnlySpan<double> objectiveValues,
+        ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         objectiveValues[
             FindBestIndex(
@@ -396,7 +396,7 @@ public sealed class HarmonySearchOptimizer :
                 sense)]; // Pass the objective direction to FindBestIndex.
 
     private static void RequireFiniteObjective(
-        double objective)
+        double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective))
         { // Reject values that fail the numeric validity check before further arithmetic.

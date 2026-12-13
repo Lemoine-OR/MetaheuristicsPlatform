@@ -11,15 +11,15 @@ public sealed class PsoAutoExecutionPolicyTests // Group the scenarios that exer
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             PsoAutoExecutionPolicy.ShouldParallelize(
-                particleCount: 64,
-                dimension: 32,
-                processorCount: processors));
+                particleCount: 64, // Set the particle count input explicitly for ShouldParallelize.
+                dimension: 32, // Set the dimension input explicitly for ShouldParallelize.
+                processorCount: processors)); // Set the processor count input explicitly for ShouldParallelize.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             PsoAutoExecutionPolicy.ShouldParallelize(
-                particleCount: 80,
-                dimension: 32,
-                processorCount: processors));
+                particleCount: 80, // Set the particle count input explicitly for ShouldParallelize.
+                dimension: 32, // Set the dimension input explicitly for ShouldParallelize.
+                processorCount: processors)); // Set the processor count input explicitly for ShouldParallelize.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -29,14 +29,14 @@ public sealed class PsoAutoExecutionPolicyTests // Group the scenarios that exer
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             PsoAutoExecutionPolicy.ShouldParallelize(
-                particleCount: 32,
-                dimension: 128,
-                processorCount: processors));
+                particleCount: 32, // Set the particle count input explicitly for ShouldParallelize.
+                dimension: 128, // Set the dimension input explicitly for ShouldParallelize.
+                processorCount: processors)); // Set the processor count input explicitly for ShouldParallelize.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             PsoAutoExecutionPolicy.ShouldParallelize(
-                particleCount: 256,
-                dimension: 16,
-                processorCount: processors));
+                particleCount: 256, // Set the particle count input explicitly for ShouldParallelize.
+                dimension: 16, // Set the dimension input explicitly for ShouldParallelize.
+                processorCount: processors)); // Set the processor count input explicitly for ShouldParallelize.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoAutoExecutionPolicyTests.

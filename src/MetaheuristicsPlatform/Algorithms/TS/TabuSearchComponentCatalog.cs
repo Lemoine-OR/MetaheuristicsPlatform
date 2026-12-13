@@ -10,108 +10,108 @@ public static class TabuSearchComponentCatalog
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ShortTermExpirationMemory,
-            Name = "Expiration-based short-term tabu memory",
-            Category = "memory",
-            ImplementationType = "ExpirationTabuMemory<TAttribute>",
-            Reference = "Glover (1989, 1990)",
-            ScientificScope =
+            Name = "Expiration-based short-term tabu memory", // Set the constructed object's name before using it.
+            Category = "memory", // Set the constructed object's category before using it.
+            ImplementationType = "ExpirationTabuMemory<TAttribute>", // Set the constructed object's implementation type before using it.
+            Reference = "Glover (1989, 1990)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Expected O(1) tabu lookup plus ordered expiration for variable tenure."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.AttributeFrequencyMemory,
-            Name = "Attribute frequency memory",
-            Category = "memory",
-            ImplementationType = "AttributeFrequencyMemory<TAttribute>",
-            Reference = "Glover (1989); Glover & Laguna (1997)",
-            ScientificScope =
+            Name = "Attribute frequency memory", // Set the constructed object's name before using it.
+            Category = "memory", // Set the constructed object's category before using it.
+            ImplementationType = "AttributeFrequencyMemory<TAttribute>", // Set the constructed object's implementation type before using it.
+            Reference = "Glover (1989); Glover & Laguna (1997)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Long-term visit counts used by frequency-guided diversification."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ConfigurationRepetitionHashMemory,
-            Name = "Configuration repetition hash memory",
-            Category = "memory",
-            ImplementationType = "ConfigurationRepetitionMemory",
-            Reference = "Battiti & Tecchiolli (1994)",
-            ScientificScope =
+            Name = "Configuration repetition hash memory", // Set the constructed object's name before using it.
+            Category = "memory", // Set the constructed object's category before using it.
+            ImplementationType = "ConfigurationRepetitionMemory", // Set the constructed object's implementation type before using it.
+            Reference = "Battiti & Tecchiolli (1994)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Expected O(1) detection of repeated configuration signatures and cycle lengths."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.FixedTenure,
-            Name = "Fixed tabu tenure",
-            Category = "tenure",
-            ImplementationType = "FixedTabuTenurePolicy",
-            Reference = "Glover (1989)",
-            ScientificScope =
+            Name = "Fixed tabu tenure", // Set the constructed object's name before using it.
+            Category = "tenure", // Set the constructed object's category before using it.
+            ImplementationType = "FixedTabuTenurePolicy", // Set the constructed object's implementation type before using it.
+            Reference = "Glover (1989)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Classical fixed short-term prohibition period."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.UniformRandomTenure,
-            Name = "Uniformly varying tabu tenure",
-            Category = "tenure",
-            ImplementationType = "UniformRandomTabuTenurePolicy",
-            Reference = "Glover (1990)",
-            ScientificScope =
+            Name = "Uniformly varying tabu tenure", // Set the constructed object's name before using it.
+            Category = "tenure", // Set the constructed object's category before using it.
+            ImplementationType = "UniformRandomTabuTenurePolicy", // Set the constructed object's implementation type before using it.
+            Reference = "Glover (1990)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Randomly varying tenure supported by the short-term TS foundation."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ReactiveTenure,
-            Name = "Reactive tabu tenure",
-            Category = "tenure",
-            ImplementationType = "ReactiveTabuTenurePolicy",
-            Reference = "Battiti & Tecchiolli (1994)",
-            ScientificScope =
+            Name = "Reactive tabu tenure", // Set the constructed object's name before using it.
+            Category = "tenure", // Set the constructed object's category before using it.
+            ImplementationType = "ReactiveTabuTenurePolicy", // Set the constructed object's implementation type before using it.
+            Reference = "Battiti & Tecchiolli (1994)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Feedback increases tenure on repetitions and decreases it when repetition evidence disappears."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.BestSoFarAspiration,
-            Name = "Best-so-far aspiration",
-            Category = "aspiration",
-            ImplementationType = "BestSoFarAspirationCriterion",
-            Reference = "Glover (1989)",
-            ScientificScope =
+            Name = "Best-so-far aspiration", // Set the constructed object's name before using it.
+            Category = "aspiration", // Set the constructed object's category before using it.
+            ImplementationType = "BestSoFarAspirationCriterion", // Set the constructed object's implementation type before using it.
+            Reference = "Glover (1989)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Releases a tabu move when its candidate objective strictly improves the global best."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.EliteRestartIntensification,
-            Name = "Elite restart intensification",
-            Category = "intensification",
-            ImplementationType = "ReactiveTabuSearchOptimizer (elite restart path)",
-            Reference = "Glover (1989); Glover & Laguna (1997)",
-            ScientificScope =
+            Name = "Elite restart intensification", // Set the constructed object's name before using it.
+            Category = "intensification", // Set the constructed object's category before using it.
+            ImplementationType = "ReactiveTabuSearchOptimizer (elite restart path)", // Set the constructed object's implementation type before using it.
+            Reference = "Glover (1989); Glover & Laguna (1997)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Optional restart from the best-owned solution after configured stagnation."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.FrequencyPenaltyDiversification,
-            Name = "Frequency-penalty diversification",
-            Category = "diversification",
-            ImplementationType = "ReactiveTabuSearchOptimizer (frequency-guided ranking)",
-            Reference = "Glover (1989); Glover & Laguna (1997)",
-            ScientificScope =
+            Name = "Frequency-penalty diversification", // Set the constructed object's name before using it.
+            Category = "diversification", // Set the constructed object's category before using it.
+            ImplementationType = "ReactiveTabuSearchOptimizer (frequency-guided ranking)", // Set the constructed object's implementation type before using it.
+            Reference = "Glover (1989); Glover & Laguna (1997)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Optional linear selection penalty based on long-term candidate-attribute frequency."
-        },
+        }, // Finish this initialized value before supplying the next item or argument.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ReactiveRandomWalkDiversification,
-            Name = "Reactive random-walk escape",
-            Category = "diversification",
-            ImplementationType = "ReactiveTabuSearchOptimizer (escape path)",
-            Reference = "Battiti & Tecchiolli (1994)",
-            ScientificScope =
+            Name = "Reactive random-walk escape", // Set the constructed object's name before using it.
+            Category = "diversification", // Set the constructed object's category before using it.
+            ImplementationType = "ReactiveTabuSearchOptimizer (escape path)", // Set the constructed object's implementation type before using it.
+            Reference = "Battiti & Tecchiolli (1994)", // Set the constructed object's reference before using it.
+            ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Uniformly sampled applicable moves; escape length follows moving-average cycle length."
         } // Finish setting the selected fields before passing the constructed object onward.
     ];
 
     private static readonly IReadOnlyDictionary<string, TabuSearchComponentDescriptor>
         ById =
-        Entries.ToDictionary(
+        Entries.ToDictionary( // Compute by id from the inputs supplied in the following call.
             static entry => entry.Id,
             StringComparer.Ordinal);
 
@@ -129,7 +129,7 @@ public static class TabuSearchComponentCatalog
     { // Attempt the operation while keeping an explicit outcome for the caller.
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
 
-        return ById.TryGetValue(
+        return ById.TryGetValue( // Return the result of the operation configured by the following arguments.
             id,
             out descriptor); // Pass the implementation descriptor to TryGetValue.
     } // Return the outcome after resolving the method's success and failure paths.

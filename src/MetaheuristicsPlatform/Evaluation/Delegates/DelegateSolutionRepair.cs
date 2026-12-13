@@ -49,12 +49,12 @@ public sealed class DelegateSolutionRepair<TSolution> :
     { // Apply the proposed operation to the supplied candidate or state.
         if (_byRefRepair is not null)
         { // Use the optional input only after verifying that it was supplied.
-            return _byRefRepair(
+            return _byRefRepair( // Return the result of the operation configured by the following arguments.
                 ref solution, // Pass the solution representation to the update or repair operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         } // Rejoin the common path after processing the available optional input.
 
-        return _byValueRepair!(
+        return _byValueRepair!( // Return the result of the operation configured by the following arguments.
             solution,
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End the update before the surrounding search consumes the resulting state.

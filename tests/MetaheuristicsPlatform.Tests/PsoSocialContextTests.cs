@@ -24,10 +24,10 @@ public sealed class PsoSocialContextTests // Group the scenarios that exercise t
         }; // Complete the ordered fixture data before the next operation.
 
         var topology =
-            new FullyConnectedTopology();
+            new FullyConnectedTopology(); // Construct the value used for topology before invoking its consumers.
 
         NeighborhoodGraph graph =
-            topology.CreateGraph(
+            topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
                     2,
                     0,

@@ -12,15 +12,15 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Moead,
-        Name = "MOEA/D",
-        Acronym = "MOEA/D",
+        Name = "MOEA/D", // Set the constructed object's name before using it.
+        Acronym = "MOEA/D", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families = MetaheuristicFamily.Evolutionary | MetaheuristicFamily.DecompositionBased,
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Families = MetaheuristicFamily.Evolutionary | MetaheuristicFamily.DecompositionBased, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { MoeadReferences.ZhangLi2007 }
-    };
+        References = new[] { MoeadReferences.ZhangLi2007 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>
@@ -61,7 +61,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
                 int forced = random.NextInt32(d);
                 for (int coordinate = 0; coordinate < d; coordinate++) // Walk the decision coordinates in representation order.
                     if (coordinate == forced || random.NextDouble() < parameters.CrossoverProbability)
-                        child[coordinate] =
+                        child[coordinate] = // Store this step's value in the selected entry of child.
                             population[r1].Position[coordinate] +
                             parameters.DifferentialWeight *
                             (population[r2].Position[coordinate] - population[r3].Position[coordinate]);
@@ -89,7 +89,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
                 weights[i][0] = i / (double)(n - 1); // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
                 weights[i][1] = 1.0 - weights[i][0]; // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
                 for (int j = 0; j < m; j++)
@@ -109,12 +109,12 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             int index = i;
-            result[i] = Enumerable.Range(0, n)
+            result[i] = Enumerable.Range(0, n) // Store this step's value in the selected entry of result.
                 .OrderBy(j => SquaredDistance(weights[index], weights[j]))
                 .Take(size)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
         } // Finish the current indexed update before advancing i.
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
     private static double SquaredDistance(double[] first, double[] second)
     { // Prepare the local state needed to produce the result of SquaredDistance.
@@ -133,8 +133,8 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
     { // Keep the intermediate state for UpdateIdeal local to this update.
         foreach (MoCandidate candidate in candidates)
             for (int objective = 0; objective < ideal.Length; objective++) // Visit each element of ideal in index order.
-                ideal[objective] = Math.Min(
-                    ideal[objective],
-                    MultiobjectiveToolkit.Normalize(candidate.Objectives[objective], senses[objective]));
+                ideal[objective] = Math.Min( // Store this step's value in the selected entry of ideal.
+                    ideal[objective], // Use this as the first value in the min comparison.
+                    MultiobjectiveToolkit.Normalize(candidate.Objectives[objective], senses[objective])); // Compare against this second value before choosing the min.
     } // Finish the update before the next search step observes the resulting state.
 } // End the scope of the members that make up MoeadOptimizer.

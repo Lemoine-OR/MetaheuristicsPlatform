@@ -88,7 +88,7 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// <summary>Projects the settings onto the ordinary path-relinking phase.</summary>
     /// <returns>The execution options for that phase.</returns>
     public PathRelinkingExecutionOptions CreatePathRelinkingExecutionOptions() => // Projects the settings onto the ordinary path-relinking phase.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             PathDirection,
             PathMoveSelection,
             PathFraction,
@@ -97,7 +97,7 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// <summary>Projects the settings onto the evolutionary path-relinking phase.</summary>
     /// <returns>The execution options for that phase.</returns>
     public PathRelinkingExecutionOptions CreateEvolutionaryPathRelinkingExecutionOptions() => // Projects the settings onto the evolutionary path-relinking phase.
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             EvolutionaryPathDirection,
             EvolutionaryPathMoveSelection,
             EvolutionaryPathFraction,

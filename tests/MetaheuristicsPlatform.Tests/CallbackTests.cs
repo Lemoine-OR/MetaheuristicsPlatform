@@ -13,10 +13,10 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
             Id = "test",
-            Name = "Test Algorithm",
+            Name = "Test Algorithm", // Set the constructed object's name before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-            Families = MetaheuristicFamily.Other,
-            SearchSpaces = SearchSpaceKind.Continuous
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            SearchSpaces = SearchSpaceKind.Continuous // Set the constructed object's search spaces before using it.
         }; // Keep the completed fixture settings together as one input.
 
         var trace = new ConvergenceTraceCallback<double>(
@@ -28,7 +28,7 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
             new ScalarProblem(),
             new ImmutableSolutionCloner<double>(),
             new MaxIterationsStoppingCriterion(1),
-            callback: trace);
+            callback: trace); // Set the callback input explicitly for OptimizationContext<double>.
 
         context.Start();
         context.Evaluate(5.0);

@@ -51,16 +51,16 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "small-world-watts-strogatz",
-        Name = "Small World (Watts-Strogatz style)",
-        Dynamics = PsoTopologyDynamics.RandomStatic,
-        IsPublishedExactVariant = false,
-        Notes = "Static reusable small-world graph. The adaptive SWPSO of Gong & Zhang (2013) is a distinct planned exact variant.",
-        References = new[] { PsoTopologyReferences.GongZhang2013 }
-    };
+        Name = "Small World (Watts-Strogatz style)", // Set the constructed object's name before using it.
+        Dynamics = PsoTopologyDynamics.RandomStatic, // Set the constructed object's dynamics before using it.
+        IsPublishedExactVariant = false, // Set the constructed object's is published exact variant before using it.
+        Notes = "Static reusable small-world graph. The adaptive SWPSO of Gong & Zhang (2013) is a distinct planned exact variant.", // Set the constructed object's notes before using it.
+        References = new[] { PsoTopologyReferences.GongZhang2013 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
@@ -104,7 +104,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                 { // Process the current item selected by the candidate index.
                     if (candidate == i)
                     {
-                        continue;
+                        continue; // Leave this entry out of the remaining work for the current pass.
                     }
 
                     ulong key = UndirectedGraphBuilder.Encode(i, candidate);
@@ -116,7 +116,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
                 if (candidates.Count == 0)
                 { // Apply the case selected by the size of the inputs or current state.
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 } // Finish processing the size-dependent case.
 
                 int replacement =

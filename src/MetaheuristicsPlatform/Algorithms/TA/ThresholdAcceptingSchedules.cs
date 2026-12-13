@@ -61,8 +61,8 @@ public sealed class LinearThresholdSchedule :
     public double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
         in ThresholdAcceptingScheduleContext context) => // Search state used by this operation.
         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-            0.0,
-            context.CurrentThreshold -
+            0.0, // Use this as the first value in the max comparison.
+            context.CurrentThreshold - // Compare against this second value before choosing the max.
             Decrement);
 } // End the scope of the members that make up LinearThresholdSchedule.
 
@@ -138,8 +138,8 @@ public sealed class ExplicitThresholdSchedule :
             double.PositiveInfinity;
 
         for (int i = 0;
-             i < _thresholds.Length;
-             i++)
+             i < _thresholds.Length; // Keep this pass within the range ending at _thresholds.Length.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             double threshold = // Read the decision threshold from the relevant indexed position.
                 _thresholds[i];
@@ -172,13 +172,13 @@ public sealed class ExplicitThresholdSchedule :
     { // Resolve the requested value from the available inputs and state.
         long zeroBased =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                0L,
-                context.CompletedThresholdLevels - 1L);
+                0L, // Use this as the first value in the max comparison.
+                context.CompletedThresholdLevels - 1L); // Compare against this second value before choosing the max.
 
         int index =
             (int)Math.Min(
-                zeroBased,
-                _thresholds.Length - 1L);
+                zeroBased, // Use this as the first value in the min comparison.
+                _thresholds.Length - 1L); // Compare against this second value before choosing the min.
 
         return
             _thresholds[index];

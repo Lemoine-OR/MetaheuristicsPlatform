@@ -29,7 +29,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
                 OptimizationResult<double> result = context.Complete(stop);
                 Assert.Equal(5.0, result.BestFitness);
                 Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-                return;
+                return; // Exit this path before performing the remaining work of the operation.
             } // Keep the early return scoped to a positive stop decision.
 
             current -= 1.0; // Deduct this contribution from the incumbent solution.
@@ -112,7 +112,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationContext<double> NewContext(MetaheuristicDescriptor descriptor) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             descriptor, // Initialize the constructed value using the implementation descriptor.
             new ScalarProblem(),
             new ImmutableSolutionCloner<double>(),
@@ -127,12 +127,12 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = id,
-            Name = id,
-            SolutionModel = solutionModel,
-            Families = family,
-            Mechanisms = mechanism,
+            Name = id, // Set the constructed object's name before using it.
+            SolutionModel = solutionModel, // Set the constructed object's solution model before using it.
+            Families = family, // Set the constructed object's families before using it.
+            Mechanisms = mechanism, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
-            IsStochastic = false
+            IsStochastic = false // Set the constructed object's is stochastic before using it.
         }; // Keep the completed fixture settings together as one input.
 
     private sealed class ScalarProblem : IOptimizationProblem<double>

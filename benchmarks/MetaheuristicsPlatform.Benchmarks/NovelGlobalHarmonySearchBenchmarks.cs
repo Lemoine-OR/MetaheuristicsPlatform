@@ -25,8 +25,8 @@ public class NovelGlobalHarmonySearchBenchmarks // Keep the benchmark operation 
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-            MaximumImprovisations = 200,
-            MutationProbability = 0.005
+            MaximumImprovisations = 200, // Set the constructed object's maximum improvisations before using it.
+            MutationProbability = 0.005 // Set the constructed object's mutation probability before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.

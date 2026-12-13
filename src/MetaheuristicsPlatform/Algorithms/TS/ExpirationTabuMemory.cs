@@ -90,7 +90,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
             throw new ArgumentOutOfRangeException(nameof(tabuUntilIteration));
         } // Continue into the operation only when the guard permits it.
 
-        _tabuUntil[attribute] = tabuUntilIteration;
+        _tabuUntil[attribute] = tabuUntilIteration; // Store this step's value in the selected entry of _tabuUntil.
         _expirations.Enqueue(
             new ExpirationEntry(attribute, tabuUntilIteration),
             tabuUntilIteration);

@@ -17,15 +17,15 @@ public sealed class SineCosineAlgorithmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SineCosineAlgorithm,
-            Name = "Sine Cosine Algorithm",
-            Acronym = "SCA",
+            Name = "Sine Cosine Algorithm", // Set the constructed object's name before using it.
+            Acronym = "SCA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [SineCosineAlgorithmReferences.Mirjalili2016]
-        };
+            References = [SineCosineAlgorithmReferences.Mirjalili2016] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -81,7 +81,7 @@ public sealed class SineCosineAlgorithmOptimizer :
         var state = new SineCosineAlgorithmState(
             0,
             SineCosineAlgorithmPhase.Initialization,
-            n,
+            n, // Carry the computed n into SineCosineAlgorithmState.
             parameters.InitialAmplitude, // Use the configured initial amplitude for this operation.
             null);
 
@@ -99,7 +99,7 @@ public sealed class SineCosineAlgorithmOptimizer :
         } // Finish the current indexed update before advancing i.
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
-             iteration <= parameters.MaximumIterations;
+             iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
              iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -115,7 +115,7 @@ public sealed class SineCosineAlgorithmOptimizer :
             state = new SineCosineAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 SineCosineAlgorithmPhase.Search,
-                n,
+                n, // Carry the computed n into SineCosineAlgorithmState.
                 r1,
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
@@ -130,11 +130,11 @@ public sealed class SineCosineAlgorithmOptimizer :
                         r3 * destination[d] - agents[i][d]);
 
                     double oscillation =
-                        r4 < 0.5
+                        r4 < 0.5 // Resolve oscillation using the condition that selects the appropriate value.
                             ? Math.Sin(r2)
                             : Math.Cos(r2);
 
-                    next[i][d] =
+                    next[i][d] = // Store this step's value in the selected entry of next[i].
                         agents[i][d] +
                         r1 * oscillation * distance;
                 } // Finish the current indexed update before advancing d.
@@ -149,12 +149,12 @@ public sealed class SineCosineAlgorithmOptimizer :
             } // Finish the current indexed update before advancing i.
 
             (agents, next) = (next, agents);
-            bestIndex = BestIndex(objectives, problem.Sense);
+            bestIndex = BestIndex(objectives, problem.Sense); // Refresh the best index before downstream comparisons or updates.
 
             state = new SineCosineAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 SineCosineAlgorithmPhase.CompletedIteration,
-                n,
+                n, // Carry the computed n into SineCosineAlgorithmState.
                 r1,
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 

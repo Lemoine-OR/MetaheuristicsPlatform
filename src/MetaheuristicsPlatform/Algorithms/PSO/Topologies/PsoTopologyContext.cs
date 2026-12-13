@@ -14,12 +14,12 @@ public sealed class PsoTopologyContext
 
     /// <summary>Initializes a topology context.</summary>
     public PsoTopologyContext( // Initializes a topology context.
-        int swarmSize,
-        long iteration,
+        int swarmSize, // Use the number of particles in the swarm supplied by the caller.
+        long iteration, // Use the current iteration index supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double[]? currentFitness = null,
+        double[]? currentFitness = null, // Use the current fitness supplied by the caller.
         double[]? personalBestFitness = null,
-        IReadOnlyList<double[]>? positions = null)
+        IReadOnlyList<double[]>? positions = null) // Use the particle coordinates supplied by the caller.
     { // Establish the initial state of PsoTopologyContext.
         if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.

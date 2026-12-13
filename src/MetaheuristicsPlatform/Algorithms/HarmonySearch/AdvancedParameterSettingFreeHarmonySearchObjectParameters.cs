@@ -61,11 +61,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         } // Keep the validation failure inside the guard condition.
 
         ValidateProbability(
-            RehearsalHarmonyMemoryConsiderationRate,
+            RehearsalHarmonyMemoryConsiderationRate, // Use the current rehearsal harmony memory consideration rate for ValidateProbability.
             nameof(RehearsalHarmonyMemoryConsiderationRate));
 
         ValidateProbability(
-            RehearsalPitchAdjustmentRate,
+            RehearsalPitchAdjustmentRate, // Use the current rehearsal pitch adjustment rate for ValidateProbability.
             nameof(RehearsalPitchAdjustmentRate));
 
         if (!double.IsFinite(InitialPitchAdjustmentBandwidthFractionOfRange) ||

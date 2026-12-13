@@ -98,7 +98,7 @@ public sealed class ThresholdAcceptingParameters :
     { // Prepare the inputs and configuration assembled by CreateThresholdSchedule.
         if (CustomThresholdSchedule is not null)
         { // Use the optional input only after verifying that it was supplied.
-            return
+            return // Pass the resulting custom threshold schedule back to the caller.
                 CustomThresholdSchedule;
         } // Rejoin the common path after processing the available optional input.
 

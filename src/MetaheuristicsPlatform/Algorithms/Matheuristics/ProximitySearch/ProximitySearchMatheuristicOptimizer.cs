@@ -16,8 +16,8 @@ public sealed class ProximitySearchMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ProximitySearchMatheuristic,
-            Name = "Proximity Search",
-            Acronym = "PS",
+            Name = "Proximity Search", // Set the constructed object's name before using it.
+            Acronym = "PS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class ProximitySearchMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     ProximitySearchMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -71,23 +71,23 @@ public sealed class ProximitySearchMatheuristicOptimizer :
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             ExactRepairRequest request =
-                BuildProximityRequest(
+                BuildProximityRequest( // Compute request from the inputs supplied in the following call.
                     best, // Pass the best solution retained so far to BuildProximityRequest.
                     domain.Sense, // Pass the configured optimization direction to BuildProximityRequest.
                     parameters.MinimumImprovement, // Use the configured minimum improvement for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
             MatheuristicSolveResult exactResult =
-                ExactRepairToolkit.SolveExact(
+                ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain,
                     request,
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                    ref exactSolves);
+                    ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
             trace.Add("proximity-search");
 
             if (!exactResult.HasSolution)
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             MatheuristicPoint candidate =
                 exactResult.Point ??
@@ -95,12 +95,12 @@ public sealed class ProximitySearchMatheuristicOptimizer :
                     "Proximity Search exact solve returned no point.");
 
             if (!ExactRepairToolkit.Better(candidate, best, domain.Sense))
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             best = candidate; // Update the best solution retained so far for the current search step.
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -110,19 +110,19 @@ public sealed class ProximitySearchMatheuristicOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest BuildProximityRequest(
-        MatheuristicPoint incumbent,
+        MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double minimumImprovement,
-        int nodeLimit) =>
+        int nodeLimit) => // Use the caller's node limit to scope this operation.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            Mode = MatheuristicSolveMode.ProximityToReference,
-            ReferenceValues = incumbent.Values,
-            ObjectiveCutoff =
+            Mode = MatheuristicSolveMode.ProximityToReference, // Set the constructed object's mode before using it.
+            ReferenceValues = incumbent.Values, // Set the constructed object's reference values before using it.
+            ObjectiveCutoff = // Set the constructed object's objective cutoff before using it.
                 ExactRepairToolkit.ImprovementCutoff(
                     incumbent, // Pass the incumbent solution to ImprovementCutoff.
                     sense, // Pass the objective direction to ImprovementCutoff.
                     minimumImprovement),
-            NodeLimit = nodeLimit
-        };
+            NodeLimit = nodeLimit // Set the constructed object's node limit before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up ProximitySearchMatheuristicOptimizer.

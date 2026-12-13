@@ -6,7 +6,7 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$readmePath =
+$readmePath = # Resolve the input path used for the subsequent read or validation.
     Join-Path $Root "README.md"
 
 if (-not (Test-Path -LiteralPath $readmePath)) { # Check that the required path exists before accessing it.
@@ -223,6 +223,6 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

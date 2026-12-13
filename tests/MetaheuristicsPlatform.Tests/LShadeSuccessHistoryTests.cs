@@ -8,12 +8,12 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
     public void MemoryInitializesToHalf()
     { // Set up the input and exercise the contract under test.
         var memory =
-            new LShadeSuccessHistoryMemory(
-                capacity: 6);
+            new LShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
+                capacity: 6); // Set the capacity input explicitly for LShadeSuccessHistoryMemory.
 
         for (int i = 0;
-             i < 6;
-             i++)
+             i < 6; // Keep this pass within the range ending at 6.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             Assert.Equal( // Compare the observed result with the value required by this scenario.
                 0.5, // Supply the expected value from the fixture's contract.
@@ -32,8 +32,8 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
     public void TerminalCrossoverStaysTerminalWhenItsSlotReturns()
     { // Set up the input and exercise the contract under test.
         var memory =
-            new LShadeSuccessHistoryMemory(
-                capacity: 1);
+            new LShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
+                capacity: 1); // Set the capacity input explicitly for LShadeSuccessHistoryMemory.
 
         memory.UpdateTerminalCrossover();
 
@@ -45,8 +45,8 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             memory.GetCrossoverProbability(0)); // Read the observed result to compare against the expectation.
 
         memory.Update(
-            weightedLehmerMeanCr: 0.8,
-            weightedLehmerMeanF: 0.7);
+            weightedLehmerMeanCr: 0.8, // Set the weighted lehmer mean cr input explicitly for Update.
+            weightedLehmerMeanF: 0.7); // Set the weighted lehmer mean f input explicitly for Update.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             memory.IsCrossoverTerminal(0));
@@ -60,38 +60,38 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
     public void SuccessfulCrAndFUseWeightedLehmerMeans()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new DeParameterBuffers(2);
+            new DeParameterBuffers(2); // Construct the value used for the search workspace before invoking its consumers.
 
         var policy =
-            new LShadeParameterAdaptationPolicy(
-                memorySize: 6);
+            new LShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
+                memorySize: 6); // Set the memory size input explicitly for LShadeParameterAdaptationPolicy.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
-            activePopulationSize: 2);
+            activePopulationSize: 2); // Set the active population size input explicitly for Initialize.
 
         var first =
-            new DeControlParameters(
-                DifferentialWeight: 0.2,
-                CrossoverProbability: 0.3);
+            new DeControlParameters( // Construct the value used for first before invoking its consumers.
+                DifferentialWeight: 0.2, // Set the differential weight input explicitly for DeControlParameters.
+                CrossoverProbability: 0.3); // Set the crossover probability input explicitly for DeControlParameters.
 
         var second =
-            new DeControlParameters(
-                DifferentialWeight: 0.8,
-                CrossoverProbability: 0.9);
+            new DeControlParameters( // Construct the value used for second before invoking its consumers.
+                DifferentialWeight: 0.8, // Set the differential weight input explicitly for DeControlParameters.
+                CrossoverProbability: 0.9); // Set the crossover probability input explicitly for DeControlParameters.
 
         buffers.SetTrial(
             0,
-            in first);
+            in first); // Pass first by read-only reference to SetTrial.
 
         buffers.SetTrial(
             1,
-            in second);
+            in second); // Pass second by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new DeGenerationAdaptationContext(
-                Generation: 1,
-                ActivePopulationSize: 2,
+            new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                Generation: 1, // Set the generation input explicitly for DeGenerationAdaptationContext.
+                ActivePopulationSize: 2, // Set the active population size input explicitly for DeGenerationAdaptationContext.
                 FunctionEvaluations: 4, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
@@ -100,16 +100,16 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
-                    Accepted: true,
-                    ParentFitness: 10.0,
-                    TrialFitness: 9.0,
-                    Improvement: 1.0),
+                    Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
+                    ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
+                    TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
+                    Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
                 new DeSelectionFeedback(
                     1,
-                    Accepted: true,
-                    ParentFitness: 10.0,
-                    TrialFitness: 7.0,
-                    Improvement: 3.0)
+                    Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
+                    ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
+                    TrialFitness: 7.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
+                    Improvement: 3.0) // Set the improvement input explicitly for DeSelectionFeedback.
             }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(
@@ -148,29 +148,29 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
     public void AllZeroSuccessfulCrCreatesTerminalMemory()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new DeParameterBuffers(1);
+            new DeParameterBuffers(1); // Construct the value used for the search workspace before invoking its consumers.
 
         var policy =
-            new LShadeParameterAdaptationPolicy(
-                memorySize: 1);
+            new LShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
+                memorySize: 1); // Set the memory size input explicitly for LShadeParameterAdaptationPolicy.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
-            activePopulationSize: 1);
+            activePopulationSize: 1); // Set the active population size input explicitly for Initialize.
 
         var zeroCr =
-            new DeControlParameters(
-                DifferentialWeight: 0.6,
-                CrossoverProbability: 0.0);
+            new DeControlParameters( // Construct the value used for zero cr before invoking its consumers.
+                DifferentialWeight: 0.6, // Set the differential weight input explicitly for DeControlParameters.
+                CrossoverProbability: 0.0); // Set the crossover probability input explicitly for DeControlParameters.
 
         buffers.SetTrial(
             0,
-            in zeroCr);
+            in zeroCr); // Pass zeroCr by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new DeGenerationAdaptationContext(
-                Generation: 1,
-                ActivePopulationSize: 1,
+            new DeGenerationAdaptationContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                Generation: 1, // Set the generation input explicitly for DeGenerationAdaptationContext.
+                ActivePopulationSize: 1, // Set the active population size input explicitly for DeGenerationAdaptationContext.
                 FunctionEvaluations: 2, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
@@ -179,10 +179,10 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
-                    Accepted: true,
-                    ParentFitness: 2.0,
-                    TrialFitness: 1.0,
-                    Improvement: 1.0)
+                    Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
+                    ParentFitness: 2.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
+                    TrialFitness: 1.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
+                    Improvement: 1.0) // Set the improvement input explicitly for DeSelectionFeedback.
             }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(

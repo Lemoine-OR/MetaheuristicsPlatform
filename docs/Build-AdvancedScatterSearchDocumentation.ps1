@@ -42,14 +42,14 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item `
     -ItemType Directory `
-    -Force `
-    -Path $componentDirectory |
-    Out-Null
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> `
+    -Path $componentDirectory | # Use this path as the location for the file operation.
+    Out-Null # Discard the success output so only the operation side effect remains.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "advanced-scatter-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-    -Force
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "advanced-scatter-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
+    -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
@@ -238,6 +238,6 @@ if(-not $algorithmHtml.Contains(
 
 Write-Utf8 $algorithmPath $algorithmHtml
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Advanced Scatter Search documentation generated: 5 implemented, 6 reviewed/deferred." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

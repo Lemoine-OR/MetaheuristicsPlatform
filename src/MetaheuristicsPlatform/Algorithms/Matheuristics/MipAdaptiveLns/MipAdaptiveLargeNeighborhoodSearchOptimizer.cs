@@ -16,8 +16,8 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.MipAdaptiveLargeNeighborhoodSearch,
-            Name = "MIP-based Adaptive Large Neighborhood Search",
-            Acronym = "MIP-ALNS",
+            Name = "MIP-based Adaptive Large Neighborhood Search", // Set the constructed object's name before using it.
+            Acronym = "MIP-ALNS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     MipAdaptiveLargeNeighborhoodSearchOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -72,27 +72,27 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             HashSet<int> destroy =
-                SelectDestroySet(
+                SelectDestroySet( // Compute destroy from the inputs supplied in the following call.
                     domain.VariableKinds.Count,
-                    destroyFraction,
+                    destroyFraction, // Carry the computed destroy fraction into SelectDestroySet.
                     random); // Continue sampling from the stream supplied by the caller.
 
             Dictionary<int, double> fixings = new();
 
             for (int index = 0; index < domain.VariableKinds.Count; index++)
                 if (!destroy.Contains(index))
-                    fixings[index] = best.Values[index];
+                    fixings[index] = best.Values[index]; // Store this step's value in the selected entry of fixings.
 
             MatheuristicSolveResult exactResult =
-                ExactRepairToolkit.SolveExact(
+                ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain,
                     new ExactRepairRequest
                     { // Supply the configuration values before the constructed object is used.
-                        FixedValues = fixings,
-                        NodeLimit = parameters.NodeLimit
-                    },
+                        FixedValues = fixings, // Set the constructed object's fixed values before using it.
+                        NodeLimit = parameters.NodeLimit // Set the constructed object's node limit before using it.
+                    }, // Finish this initialized value before supplying the next item or argument.
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                    ref exactSolves);
+                    ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
             trace.Add("mip-alns-exact-repair");
 
@@ -108,19 +108,19 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
                     best = candidate; // Update the best solution retained so far for the current search step.
                     destroyFraction =
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                            0.1,
-                            destroyFraction * 0.9);
-                    continue;
+                            0.1, // Use this as the first value in the max comparison.
+                            destroyFraction * 0.9); // Compare against this second value before choosing the max.
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
             }
 
             destroyFraction =
                 Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                    1.0,
-                    destroyFraction * 1.1);
+                    1.0, // Use this as the first value in the min comparison.
+                    destroyFraction * 1.1); // Compare against this second value before choosing the min.
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -130,14 +130,14 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static HashSet<int> SelectDestroySet(
-        int variableCount,
+        int variableCount, // Use the caller's variable count to scope this operation.
         double fraction,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int target = // Compute the target candidate index once for the operations that follow.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                1,
-                (int)Math.Ceiling(
+                1, // Use this as the first value in the max comparison.
+                (int)Math.Ceiling( // Compare against this second value before choosing the max.
                     fraction *
                     variableCount));
 
@@ -146,8 +146,8 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
         while (selected.Count < target)
             selected.Add(
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                    variableCount));
+                    variableCount)); // Set the exclusive upper endpoint of the integer draw.
 
-        return selected;
+        return selected; // Pass the resulting selected back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up MipAdaptiveLargeNeighborhoodSearchOptimizer.

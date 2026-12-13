@@ -14,7 +14,7 @@ function Write-Utf8File([string]$p,[string]$c) { # Define how the script writes 
     [System.IO.File]::WriteAllText($p,$c,[System.Text.UTF8Encoding]::new($false))
 } # Finish the write before subsequent steps consume the generated artifact.
 
-$catalogPath=Join-Path $Root "docs\acceptance-based-trajectory-catalog.json"
+$catalogPath=Join-Path $Root "docs\acceptance-based-trajectory-catalog.json" # Resolve the input path used for the subsequent read or validation.
 $catalog=[System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8)|ConvertFrom-Json
 $componentDirectory=Join-Path $Site "components" # Resolve the destination for generated component documentation.
 New-Item -ItemType Directory -Force -Path $componentDirectory|Out-Null

@@ -49,17 +49,17 @@ public sealed class ClusteredTopology : IPsoTopology
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "clustered-general",
-        Name = "General Clustered",
-        Aliases = new[] { "FourClusters-inspired generalized structure" },
-        Dynamics = PsoTopologyDynamics.Static,
-        IsPublishedExactVariant = false,
-        Notes = "Generalized clique-and-gateway topology; exact DCluster is implemented separately.",
-        References = new[] { PsoTopologyReferences.MendesKennedyNeves2004 }
-    };
+        Name = "General Clustered", // Set the constructed object's name before using it.
+        Aliases = new[] { "FourClusters-inspired generalized structure" }, // Set the constructed object's aliases before using it.
+        Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
+        IsPublishedExactVariant = false, // Set the constructed object's is published exact variant before using it.
+        Notes = "Generalized clique-and-gateway topology; exact DCluster is implemented separately.", // Set the constructed object's notes before using it.
+        References = new[] { PsoTopologyReferences.MendesKennedyNeves2004 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
@@ -85,8 +85,8 @@ public sealed class ClusteredTopology : IPsoTopology
             { // Process the current item selected by the cluster index.
                 int next = (cluster + 1) % clusters.Count;
                 int gatewayCount = Math.Min( // Track the gateway count separately from the candidate data.
-                    GatewaysPerAdjacentPair,
-                    Math.Min(clusters[cluster].Length, clusters[next].Length));
+                    GatewaysPerAdjacentPair, // Use this as the first value in the min comparison.
+                    Math.Min(clusters[cluster].Length, clusters[next].Length)); // Compare against this second value before choosing the min.
 
                 for (int gateway = 0; gateway < gatewayCount; gateway++)
                 { // Process the current item selected by the gateway index.
@@ -115,12 +115,12 @@ public sealed class ClusteredTopology : IPsoTopology
 
             for (int i = 0; i < size; i++)
             { // Process the current item selected by the i index.
-                members[i] = nextParticle++;
+                members[i] = nextParticle++; // Store this step's value in the selected entry of members.
             } // Finish the current indexed update before advancing i.
 
             clusters.Add(members);
         } // Finish the current indexed update before advancing cluster.
 
-        return clusters;
+        return clusters; // Pass the resulting clusters back to the caller.
     } // End BuildClusters after resolving its result or failure path.
 } // End the scope of the members that make up ClusteredTopology.

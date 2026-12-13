@@ -49,12 +49,12 @@ public sealed class DelegateSolutionImprover<TSolution> :
     { // Prepare the local state needed to produce the result of Improve.
         if (_byRefImprove is not null)
         { // Use the optional input only after verifying that it was supplied.
-            return _byRefImprove(
+            return _byRefImprove( // Return the result of the operation configured by the following arguments.
                 ref solution, // Pass the solution representation to _byRefImprove.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         } // Rejoin the common path after processing the available optional input.
 
-        return _byValueImprove!(
+        return _byValueImprove!( // Return the result of the operation configured by the following arguments.
             solution,
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End Improve after resolving its result or failure path.

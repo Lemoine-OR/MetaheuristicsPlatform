@@ -56,7 +56,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
-                HarmonyMemorySize,
+                HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
                 "Harmony memory size must be positive.");
         } // Continue into the operation only when the guard permits it.
 
@@ -77,13 +77,13 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         } // Continue into the operation only when the guard permits it.
 
         ValidateInRange(
-            InitialMeanHarmonyMemoryConsiderationRate,
+            InitialMeanHarmonyMemoryConsiderationRate, // Use the current initial mean harmony memory consideration rate for ValidateInRange.
             HarmonyMemoryConsiderationRateMinimum,
             HarmonyMemoryConsiderationRateMaximum,
             nameof(InitialMeanHarmonyMemoryConsiderationRate));
 
         ValidateInRange(
-            InitialMeanPitchAdjustmentRate,
+            InitialMeanPitchAdjustmentRate, // Use the current initial mean pitch adjustment rate for ValidateInRange.
             PitchAdjustmentRateMinimum,
             PitchAdjustmentRateMaximum,
             nameof(InitialMeanPitchAdjustmentRate));
@@ -115,7 +115,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     /// generalizes this prescription coordinate-wise for heterogeneous boxes.
     /// </remarks>
     public double GetPitchAdjustmentBandwidth( // Returns the SGHS bandwidth for one coordinate.
-        int generation,
+        int generation, // Use the current generation index supplied by the caller.
         double coordinateSpan)
     { // Resolve the requested value from the available inputs and state.
         Validate();
@@ -152,7 +152,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
 
         if ((2L * generation) >= MaximumImprovisations)
         {
-            return MinimumPitchAdjustmentBandwidth;
+            return MinimumPitchAdjustmentBandwidth; // Pass the resulting minimum pitch adjustment bandwidth back to the caller.
         }
 
         return

@@ -14,6 +14,6 @@ public interface IPsoTopology
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 } // End the scope of the members that make up IPsoTopology.

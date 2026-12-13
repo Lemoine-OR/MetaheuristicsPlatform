@@ -42,17 +42,17 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = "late-acceptance-hill-climbing-burke-bykov-2017",
-        Name = "Late Acceptance Hill Climbing",
-        Acronym = "LAHC",
+        Name = "Late Acceptance Hill Climbing", // Set the constructed object's name before using it.
+        Acronym = "LAHC", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
-        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
+        Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = [ LateAcceptanceReferences.BurkeBykov2017 ]
-    };
+        References = [ LateAcceptanceReferences.BurkeBykov2017 ] // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -110,9 +110,9 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
         LateAcceptanceState state = CreateState( // Compute the current algorithm state once for the operations that follow.
             current, // Capture the incumbent solution in the state snapshot.
             context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-            policy,
-            in statistics,
-            failures);
+            policy, // Carry the computed policy into CreateState.
+            in statistics, // Pass statistics by read-only reference to CreateState.
+            failures); // Carry the computed failures into CreateState.
 
         StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -130,9 +130,9 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
                 state = CreateState( // Update the current algorithm state for the current search step.
                     current, // Capture the incumbent solution in the state snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                    policy,
-                    in statistics,
-                    failures);
+                    policy, // Carry the computed policy into CreateState.
+                    in statistics, // Pass statistics by read-only reference to CreateState.
+                    failures); // Carry the computed failures into CreateState.
 
                 if (failures >= parameters.MaximumConsecutiveSamplingFailures)
                 {
@@ -147,7 +147,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             failures = 0;
@@ -179,9 +179,9 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
             state = CreateState( // Update the current algorithm state for the current search step.
                 current, // Capture the incumbent solution in the state snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                policy,
-                in statistics,
-                failures);
+                policy, // Carry the computed policy into CreateState.
+                in statistics, // Pass statistics by read-only reference to CreateState.
+                failures); // Carry the computed failures into CreateState.
 
             context.CompleteIteration(current, state);
             stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
@@ -191,12 +191,12 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
     } // End the run after its result or stopping path has been resolved.
 
     private static LateAcceptanceState CreateState(
-        double current,
-        double best,
+        double current, // Use the incumbent solution supplied by the caller.
+        double best, // Use the best solution retained so far supplied by the caller.
         LateAcceptancePolicy policy,
         in TrajectoryStatisticsAccumulator statistics,
         int failures) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             current, // Initialize the constructed value using the incumbent solution.
             best, // Initialize the constructed value using the best solution retained so far.
             policy.CurrentReference,

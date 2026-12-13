@@ -26,7 +26,7 @@ public sealed class HajekLogarithmicCoolingSchedule :
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
         double denominator =
-            Math.Log(
+            Math.Log( // Compute denominator from the inputs supplied in the following call.
                 context.CompletedTemperatureLevels +
                 2.0);
 

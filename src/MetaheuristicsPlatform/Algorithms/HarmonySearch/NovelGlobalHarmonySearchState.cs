@@ -6,10 +6,10 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 public readonly record struct NovelGlobalHarmonySearchState(
     int Iteration,
     HarmonySearchPhase Phase,
-    int HarmonyMemorySize,
+    int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.
     int TotalImprovisations,
     double MutationProbability,
-    int MutatedCoordinateCount,
+    int MutatedCoordinateCount, // Use the caller's mutated coordinate count to scope this operation.
     bool UnconditionallyReplacedWorstHarmony,
     bool CandidateWasStrictlyBetterThanReplacedWorst,
     double? CandidateFitness,

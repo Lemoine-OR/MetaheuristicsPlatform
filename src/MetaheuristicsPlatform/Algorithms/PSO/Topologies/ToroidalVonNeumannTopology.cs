@@ -45,20 +45,20 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "toroidal-von-neumann",
-        Name = "Toroidal Von Neumann",
-        Aliases = new[] { "von Neumann", "square (Mendes et al. 2004)" },
-        Dynamics = PsoTopologyDynamics.Static,
-        IsPublishedExactVariant = true,
-        References = new[]
+        Name = "Toroidal Von Neumann", // Set the constructed object's name before using it.
+        Aliases = new[] { "von Neumann", "square (Mendes et al. 2004)" }, // Set the constructed object's aliases before using it.
+        Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
+        IsPublishedExactVariant = true, // Set the constructed object's is published exact variant before using it.
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             PsoTopologyReferences.KennedyMendes2002,
             PsoTopologyReferences.MendesKennedyNeves2004
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
@@ -147,6 +147,6 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     private static int Mod(int value, int modulus)
     { // Prepare the local state needed to produce the result of Mod.
         int result = value % modulus;
-        return result < 0 ? result + modulus : result;
+        return result < 0 ? result + modulus : result; // Choose the caller-visible result according to the condition below.
     } // End Mod after resolving its result or failure path.
 } // End the scope of the members that make up ToroidalVonNeumannTopology.

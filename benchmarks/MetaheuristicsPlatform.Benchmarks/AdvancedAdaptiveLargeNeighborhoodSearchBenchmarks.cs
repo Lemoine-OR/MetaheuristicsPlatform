@@ -10,24 +10,24 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
     private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters =
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
-            SegmentLength = 100,
-            ReactionFactor = 0.1,
-            InitialOperatorWeight = 1.0
+            SegmentLength = 100, // Set the constructed object's segment length before using it.
+            ReactionFactor = 0.1, // Set the constructed object's reaction factor before using it.
+            InitialOperatorWeight = 1.0 // Set the constructed object's initial operator weight before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public int AlphaUcbPairSelection()
     { // Enter the measured operation after fixture setup.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
-            new AlphaUcbOperatorPairSelectionStrategy(
-                alpha: 0.05)
+            new AlphaUcbOperatorPairSelectionStrategy( // Compute session from the inputs supplied in the following call.
+                alpha: 0.05) // Set the alpha input explicitly for AlphaUcbOperatorPairSelectionStrategy.
                 .CreateSession(
                     8,
                     6,
                     _parameters); // Use the method-specific settings when building the requested state or component.
 
         var random =
-            new Xoshiro256StarStarRandomSource(
+            new Xoshiro256StarStarRandomSource( // Construct the value used for the caller's random stream before invoking its consumers.
                 123456UL);
 
         int checksum =
@@ -36,7 +36,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
         for (int iteration = 1; iteration <= 1000; iteration++)
         { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
-                session.Select(
+                session.Select( // Compute selection from the inputs supplied in the following call.
                     random, // Continue sampling from the stream supplied by the caller.
                     iteration); // Use the current iteration index when determining the next selection.
 
@@ -45,14 +45,14 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                 selection.RepairIndex;
 
             session.RecordOutcome(
-                in selection,
+                in selection, // Pass selection by read-only reference to RecordOutcome.
                 (iteration % 17) + 1.0);
 
             session.CompleteIteration(
                 iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 
-        return checksum;
+        return checksum; // Pass the resulting checksum back to the caller.
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
@@ -66,7 +66,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                     _parameters); // Use the method-specific settings when building the requested state or component.
 
         var random =
-            new Xoshiro256StarStarRandomSource(
+            new Xoshiro256StarStarRandomSource( // Construct the value used for the caller's random stream before invoking its consumers.
                 123456UL);
 
         int checksum =
@@ -75,7 +75,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
         for (int iteration = 1; iteration <= 1000; iteration++)
         { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
-                session.Select(
+                session.Select( // Compute selection from the inputs supplied in the following call.
                     random, // Continue sampling from the stream supplied by the caller.
                     iteration); // Use the current iteration index when determining the next selection.
 
@@ -84,13 +84,13 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                 selection.RepairIndex;
 
             session.RecordOutcome(
-                in selection,
+                in selection, // Pass selection by read-only reference to RecordOutcome.
                 (iteration % 17) + 1.0);
 
             session.CompleteIteration(
                 iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 
-        return checksum;
+        return checksum; // Pass the resulting checksum back to the caller.
     } // Finish the measurement workload after returning its observable result.
 } // End the fixture scope for AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks.

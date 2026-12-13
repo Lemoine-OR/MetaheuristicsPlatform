@@ -5,12 +5,12 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
 /// Tick values use <see cref="System.Diagnostics.Stopwatch.Frequency"/>.
 /// </summary>
 public readonly record struct EvaluationPipelineMetricsSnapshot(
-    long EvaluationCount,
-    long RepairCount,
-    long ImprovementCount,
-    long FeedbackCount,
-    long CacheHitCount,
-    long CacheMissCount,
+    long EvaluationCount, // Use the caller's evaluation count to scope this operation.
+    long RepairCount, // Use the caller's repair count to scope this operation.
+    long ImprovementCount, // Use the caller's improvement count to scope this operation.
+    long FeedbackCount, // Use the caller's feedback count to scope this operation.
+    long CacheHitCount, // Use the caller's cache hit count to scope this operation.
+    long CacheMissCount, // Use the caller's cache miss count to scope this operation.
     long DecodeTicks,
     long RepairTicks,
     long ImproveTicks,

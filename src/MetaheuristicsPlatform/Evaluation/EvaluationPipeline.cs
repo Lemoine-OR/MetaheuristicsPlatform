@@ -94,19 +94,19 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     { // Keep the evaluation state and temporary results scoped to this call.
         if (_metricsSink is null)
         { // Handle the path where no optional value is available.
-            return EvaluateUninstrumented(
+            return EvaluateUninstrumented( // Return the result of the operation configured by the following arguments.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         } // Keep the missing-value handling separate from the common path.
 
-        return EvaluateInstrumented(
+        return EvaluateInstrumented( // Return the result of the operation configured by the following arguments.
             ref candidate, // Supply the candidate solution to the evaluation operation.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
     private EvaluationPipelineResult<TSolution>
         EvaluateUninstrumented(
-            ref TCandidate candidate,
+            ref TCandidate candidate, // Allow this operation to update the candidate solution in the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -165,7 +165,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
     private EvaluationPipelineResult<TSolution>
         EvaluateInstrumented(
-            ref TCandidate candidate,
+            ref TCandidate candidate, // Allow this operation to update the candidate solution in the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -260,7 +260,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             totalStart;
 
         var measurement =
-            new EvaluationPipelineMeasurement(
+            new EvaluationPipelineMeasurement( // Construct the value used for measurement before invoking its consumers.
                 decodeTicks,
                 repairTicks,
                 improveTicks,
@@ -272,7 +272,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 feedbackApplied);
 
         _metricsSink!.RecordEvaluation(
-            in measurement);
+            in measurement); // Pass measurement by read-only reference to RecordEvaluation.
 
         return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
             fitness, // Pass the fitness data to EvaluationPipelineResult<TSolution>.

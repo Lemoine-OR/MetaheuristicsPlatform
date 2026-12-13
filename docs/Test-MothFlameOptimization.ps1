@@ -7,8 +7,8 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
-$pagePath = Join-Path $Root "docs\pages\algorithms\moth-flame-optimization-mirjalili-2015.md"
-$sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\MothFlame\MothFlameOptimizer.cs"
+$pagePath = Join-Path $Root "docs\pages\algorithms\moth-flame-optimization-mirjalili-2015.md" # Resolve the input path used for the subsequent read or validation.
+$sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\MothFlame\MothFlameOptimizer.cs" # Resolve the input path used for the subsequent read or validation.
 
 foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check that the catalog, rendered page and implementation source are all available.
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.

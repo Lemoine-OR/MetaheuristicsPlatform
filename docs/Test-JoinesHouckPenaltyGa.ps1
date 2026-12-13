@@ -2,7 +2,7 @@
 param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repository containing this script while allowing an explicit checkout.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
-$pagePath = Join-Path $Root "docs\pages\algorithms\nonstationary-penalty-ga-joines-houck-1994.md"
+$pagePath = Join-Path $Root "docs\pages\algorithms\nonstationary-penalty-ga-joines-houck-1994.md" # Resolve the input path used for the subsequent read or validation.
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { throw "Scientific page is missing for nonstationary-penalty-ga-joines-houck-1994." }
 $page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Load the rendered page with explicit UTF-8 decoding.
 foreach ($marker in @( # Check the required documentation markers one at a time.

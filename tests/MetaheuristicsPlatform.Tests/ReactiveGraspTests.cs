@@ -14,9 +14,9 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void InitialReactiveProbabilitiesAreUniform()
     { // Set up the input and exercise the contract under test.
         var controller =
-            new PraisRibeiroReactiveAlphaController(
+            new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.5, 0.9 },
-                probabilityUpdatePeriod: 10,
+                probabilityUpdatePeriod: 10, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize);
 
         Assert.Equal(1.0 / 3.0, controller.GetProbability(0), 12);
@@ -29,9 +29,9 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void MinimizationRatioUpdateFavorsLowerAverageObjective()
     { // Set up the input and exercise the contract under test.
         var controller =
-            new PraisRibeiroReactiveAlphaController(
+            new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
-                probabilityUpdatePeriod: 2,
+                probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize);
 
         controller.Observe(0, 10.0);
@@ -46,9 +46,9 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void MaximizationMirrorRatioFavorsHigherAverageObjective()
     { // Set up the input and exercise the contract under test.
         var controller =
-            new PraisRibeiroReactiveAlphaController(
+            new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
-                probabilityUpdatePeriod: 2,
+                probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Maximize);
 
         controller.Observe(0, 20.0);
@@ -63,9 +63,9 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void ProbabilityUpdateWaitsUntilEveryAlphaHasBeenObserved()
     { // Set up the input and exercise the contract under test.
         var controller =
-            new PraisRibeiroReactiveAlphaController(
+            new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
-                probabilityUpdatePeriod: 1,
+                probabilityUpdatePeriod: 1, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize);
 
         controller.Observe(0, 10.0);
@@ -83,15 +83,15 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void CanonicalRatioUpdateRejectsZeroOrNegativeObjectives()
     { // Set up the input and exercise the contract under test.
         var controller =
-            new PraisRibeiroReactiveAlphaController(
+            new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
-                probabilityUpdatePeriod: 2,
+                probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize);
 
         controller.Observe(0, 10.0);
 
         InvalidOperationException exception =
-            Assert.Throws<InvalidOperationException>(
+            Assert.Throws<InvalidOperationException>( // Compute exception from the inputs supplied in the following call.
                 () => controller.Observe(1, 0.0)); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
@@ -104,16 +104,16 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void RouletteSelectionUsesCurrentReactiveProbabilities()
     { // Set up the input and exercise the contract under test.
         var controller =
-            new PraisRibeiroReactiveAlphaController(
+            new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 new[] { 0.1, 0.9 },
-                probabilityUpdatePeriod: 2,
+                probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize);
 
         controller.Observe(0, 10.0);
         controller.Observe(1, 20.0);
 
         int selected =
-            controller.SelectAlphaIndex(
+            controller.SelectAlphaIndex( // Compute selected from the inputs supplied in the following call.
                 new FixedDoubleRandomSource(0.80));
 
         Assert.Equal(1, selected);
@@ -126,25 +126,25 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         Assert.Throws<ArgumentException>(() =>
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
-                AlphaValues = Array.Empty<double>()
+                AlphaValues = Array.Empty<double>() // Set the constructed object's alpha values before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentException>(() =>
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
-                AlphaValues = new[] { 0.2, 0.2 }
+                AlphaValues = new[] { 0.2, 0.2 } // Set the constructed object's alpha values before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
-                AlphaValues = new[] { -0.1, 0.5 }
+                AlphaValues = new[] { -0.1, 0.5 } // Set the constructed object's alpha values before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
-                ProbabilityUpdatePeriod = 0
+                ProbabilityUpdatePeriod = 0 // Set the constructed object's probability update period before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -152,7 +152,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void ReactiveOptimizerUsesCommonIterationStoppingLifecycle()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ReactiveGraspOptimizer<int>(
+            new ReactiveGraspOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new PositiveFixedConstructionProcedure(),
                 new NoOpLocalSearchProcedure());
 
@@ -162,8 +162,8 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
                 new ReactiveGraspParameters
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 20, // Bound the number of search updates this fixture can run.
-                    AlphaValues = new[] { 0.2 },
-                    ProbabilityUpdatePeriod = 1
+                    AlphaValues = new[] { 0.2 }, // Set the constructed object's alpha values before using it.
+                    ProbabilityUpdatePeriod = 1 // Set the constructed object's probability update period before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(3),
@@ -177,7 +177,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void CanonicalGraspNowUsesCommonIterationStoppingLifecycle()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new GraspOptimizer<int>(
+            new GraspOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new PositiveFixedConstructionProcedure(),
                 new NoOpLocalSearchProcedure());
 
@@ -187,7 +187,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
                 new GraspParameters
                 { // Supply the configuration values before the constructed object is used.
                     MaximumIterations = 20, // Bound the number of search updates this fixture can run.
-                    Alpha = 0.2
+                    Alpha = 0.2 // Set the constructed object's alpha before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(2),
@@ -204,7 +204,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             MetaheuristicAlgorithmIds.ReactiveGrasp); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
-            MetaheuristicCatalog.GetRequired(
+            MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
                 MetaheuristicAlgorithmIds.ReactiveGrasp);
 
         Assert.Equal("constructive-methods", entry.Category);
@@ -215,7 +215,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void ReactiveDescriptorCarriesPraisRibeiroReference()
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ReactiveGraspOptimizer<int>(
+            new ReactiveGraspOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new PositiveFixedConstructionProcedure(),
                 new NoOpLocalSearchProcedure());
 
@@ -248,8 +248,8 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             return new GraspConstructionResult<int>( // Package this path's result using GraspConstructionResult<int>.
-                Solution: 10,
-                ConstructionSteps: 1,
+                Solution: 10, // Set the solution input explicitly for GraspConstructionResult<int>.
+                ConstructionSteps: 1, // Set the construction steps input explicitly for GraspConstructionResult<int>.
                 GreedyScoreEvaluations: 1); // Supply the objective-call accounting for this operation or result.
         } // End Construct after resolving its result or failure path.
     } // End the fixture scope for PositiveFixedConstructionProcedure.
@@ -260,15 +260,15 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         public LocalSearchProcedureResult Improve(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-            OptimizationContext<int> context,
-            ISolutionCloner<int> solutionCloner,
+            OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
+            ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
-                acceptedMoves: 0,
+                acceptedMoves: 0, // Set the accepted moves input explicitly for LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("NoOpLocalSearch"));
         } // End Improve after resolving its result or failure path.

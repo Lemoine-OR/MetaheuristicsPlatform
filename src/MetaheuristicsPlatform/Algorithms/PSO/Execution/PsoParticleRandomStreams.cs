@@ -37,15 +37,15 @@ public sealed class PsoParticleRandomStreams
             new IRandomSource[swarmSize];
 
         for (int particle = 0; // Index this pass using the number of particles in the swarm as its boundary.
-             particle < swarmSize;
+             particle < swarmSize; // Keep this pass within the range ending at swarmSize.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             ulong streamSeed =
-                RandomStreamSeed.Derive(
+                RandomStreamSeed.Derive( // Compute stream seed from the inputs supplied in the following call.
                     rootSeed,
                     (ulong)particle);
 
-            _streams[particle] =
+            _streams[particle] = // Store this step's value in the selected entry of _streams.
                 factory.Create(streamSeed) ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Random-source factory returned null.");

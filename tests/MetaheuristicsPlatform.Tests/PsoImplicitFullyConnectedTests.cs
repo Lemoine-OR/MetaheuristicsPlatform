@@ -15,12 +15,12 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
     public void GraphlessSocialContext_RejectsExplicitGraphAccess()
     { // Set up the input and exercise the contract under test.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new PsoSocialContext(
+            new PsoSocialContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 new double[8], // Allocate the array that will hold the context carrying run state and services.
                 new double[8], // Allocate the array that will hold the context carrying run state and services.
                 new double[2], // Allocate the array that will hold the context carrying run state and services.
-                swarmSize: 2,
-                dimension: 4,
+                swarmSize: 2, // Set the swarm size input explicitly for PsoSocialContext.
+                dimension: 4, // Set the dimension input explicitly for PsoSocialContext.
                 OptimizationSense.Minimize);
 
         Assert.False(context.HasGraph);
@@ -51,7 +51,7 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
         PsoExecutionMode mode)
     { // Prepare the local state needed to produce the result of Run.
         var problem =
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     16, // Size this bounded fixture to the required number of coordinates.
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -62,8 +62,8 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
-                         i < position.Length;
-                         i++)
+                         i < position.Length; // Keep this pass within the range ending at position.Length.
+                         i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
                             position[i] *
@@ -72,28 +72,28 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
 
                     return sum; // Return the running sum to the caller.
                 },
-                supportsParallelEvaluation: true);
+                supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
-        return new ParticleSwarmOptimizer().Optimize(
+        return new ParticleSwarmOptimizer().Optimize( // Return the result of the operation configured by the following arguments.
             problem, // Supply the objective, search space, and optimization sense for this run.
             new PsoParameters
             { // Supply the configuration values before the constructed object is used.
-                SwarmSize = 64,
-                Topology =
+                SwarmSize = 64, // Set the constructed object's swarm size before using it.
+                Topology = // Set the constructed object's topology before using it.
                     new FullyConnectedTopology(),
-                InfluencePolicy =
+                InfluencePolicy = // Set the constructed object's influence policy before using it.
                     new CanonicalBestInfluencePolicy(
                         2.05,
                         2.05),
-                VelocityDynamics =
+                VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                     new ClercKennedyConstrictionDynamics(
                         4.10),
                 Execution = // Select the execution policy used by this test or benchmark.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.
                         Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
-                        MaxDegreeOfParallelism = 4,
-                        MinimumParallelWork = 0
+                        MaxDegreeOfParallelism = 4, // Set the constructed object's max degree of parallelism before using it.
+                        MinimumParallelWork = 0 // Set the constructed object's minimum parallel work before using it.
                     } // Finish setting the selected fields before passing the constructed object onward.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

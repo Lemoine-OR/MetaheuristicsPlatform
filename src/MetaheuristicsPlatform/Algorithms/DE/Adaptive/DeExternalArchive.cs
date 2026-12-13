@@ -79,24 +79,24 @@ public sealed class DeExternalArchive :
         if (_count < Capacity)
         {
             vector.CopyTo(
-                GetSlot(_count));
+                GetSlot(_count)); // Write the copied values into this destination while preserving source order.
 
             _count++;
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         int removedIndex = // Record the removed index for later lookup or update.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                Capacity + 1);
+                Capacity + 1); // Set the exclusive upper endpoint of the integer draw.
 
         if (removedIndex == Capacity)
         {
             // The newly appended vector is the one removed.
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         vector.CopyTo(
-            GetSlot(removedIndex));
+            GetSlot(removedIndex)); // Write the copied values into this destination while preserving source order.
     } // Return control to the caller after Add completes.
 
     /// <summary>
@@ -119,7 +119,7 @@ public sealed class DeExternalArchive :
     /// Storage capacity is unchanged.
     /// </summary>
     public void TrimToCount(
-        int maxCount,
+        int maxCount, // Use the caller's max count to scope this operation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for TrimToCount to the current operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -135,7 +135,7 @@ public sealed class DeExternalArchive :
         { // Perform one pass while the loop condition still permits progress.
             int removedIndex = // Record the removed index for later lookup or update.
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                    _count);
+                    _count); // Set the exclusive upper endpoint of the integer draw.
 
             int lastIndex = // Record the last index for later lookup or update.
                 _count - 1;
@@ -144,7 +144,7 @@ public sealed class DeExternalArchive :
             {
                 GetSlotReadOnly(lastIndex)
                     .CopyTo(
-                        GetSlot(removedIndex));
+                        GetSlot(removedIndex)); // Write the copied values into this destination while preserving source order.
             }
 
             _count--;
@@ -175,7 +175,7 @@ public sealed class DeExternalArchive :
 
         int index =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                _count);
+                _count); // Set the exclusive upper endpoint of the integer draw.
 
         GetSlotReadOnly(index)
             .CopyTo(destination);

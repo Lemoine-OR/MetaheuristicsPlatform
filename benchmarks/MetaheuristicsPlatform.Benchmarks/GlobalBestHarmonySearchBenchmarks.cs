@@ -25,10 +25,10 @@ public class GlobalBestHarmonySearchBenchmarks // Keep the benchmark operation w
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
-            MaximumImprovisations = 200,
-            HarmonyMemoryConsiderationRate = 0.9,
-            MinimumPitchAdjustmentRate = 0.01,
-            MaximumPitchAdjustmentRate = 0.99
+            MaximumImprovisations = 200, // Set the constructed object's maximum improvisations before using it.
+            HarmonyMemoryConsiderationRate = 0.9, // Set the constructed object's harmony memory consideration rate before using it.
+            MinimumPitchAdjustmentRate = 0.01, // Set the constructed object's minimum pitch adjustment rate before using it.
+            MaximumPitchAdjustmentRate = 0.99 // Set the constructed object's maximum pitch adjustment rate before using it.
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.

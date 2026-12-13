@@ -64,7 +64,7 @@ public sealed class UndirectedGraphBuilder
         List<int>[] adjacency = new List<int>[NodeCount];
         for (int i = 0; i < adjacency.Length; i++) // Visit each element of adjacency in index order.
         { // Process the current item selected by the i index.
-            adjacency[i] = [];
+            adjacency[i] = []; // Store this step's value in the selected entry of adjacency.
         } // Finish the current indexed update before advancing i.
 
         int selfLoopCount = 0; // Track the self loop count separately from the candidate data.
@@ -79,7 +79,7 @@ public sealed class UndirectedGraphBuilder
             { // Keep the work that requires this condition separate from its alternative.
                 selfLoopCount++; // Advance the self loop count before processing the next candidate.
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 adjacency[second].Add(first);
             } // Finish the alternative path before continuing.
@@ -91,11 +91,11 @@ public sealed class UndirectedGraphBuilder
         for (int i = 0; i < NodeCount; i++)
         { // Process the current item selected by the i index.
             adjacency[i].Sort();
-            offsets[i] = totalArcs;
+            offsets[i] = totalArcs; // Store this step's value in the selected entry of offsets.
             totalArcs += adjacency[i].Count;
         } // Finish the current indexed update before advancing i.
 
-        offsets[NodeCount] = totalArcs;
+        offsets[NodeCount] = totalArcs; // Store this step's value in the selected entry of offsets.
 
         int[] neighbors = new int[totalArcs];
         int write = 0;
@@ -107,11 +107,11 @@ public sealed class UndirectedGraphBuilder
         } // Finish the current indexed update before advancing i.
 
         return new NeighborhoodGraph( // Package this path's result using NeighborhoodGraph.
-            NodeCount,
+            NodeCount, // Use the current node count for NeighborhoodGraph.
             offsets,
             neighbors,
             _edges.Count,
-            selfLoopCount);
+            selfLoopCount); // Use the current self loop count for NeighborhoodGraph.
     } // End Build after resolving its result or failure path.
 
     internal static ulong Encode(int first, int second)

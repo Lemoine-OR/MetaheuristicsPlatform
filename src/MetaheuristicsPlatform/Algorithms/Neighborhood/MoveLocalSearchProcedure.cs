@@ -95,14 +95,14 @@ public sealed class MoveLocalSearchProcedure<
                 if (_moveApplicability is not null &&
                     !_moveApplicability.IsApplicable(in solution, in move))
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 double candidateFitness = EvaluateCandidate( // Compute the proposed fitness once for the operations that follow.
                     context.Problem,
                     ref solution, // Supply the solution representation to the evaluation operation.
                     currentFitness, // Supply the current fitness to the evaluation operation.
-                    in move);
+                    in move); // Pass move by read-only reference to EvaluateCandidate.
 
                 long evaluationIndex = // Record the evaluation index for later lookup or update.
                     context.RegisterExternalProbeEvaluation(candidateFitness);
@@ -113,13 +113,13 @@ public sealed class MoveLocalSearchProcedure<
                     return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                         currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                         acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
-                        localOptimum: false,
+                        localOptimum: false, // Set the local optimum input explicitly for LocalSearchProcedureResult.
                         probeStop);
                 } // Keep the termination handling within the positive stop branch.
 
                 if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness))
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 } // Keep the improvement update within the successful comparison branch.
 
                 if (_selectionPolicy == LocalSearchSelectionPolicy.FirstImprovement)
@@ -128,7 +128,7 @@ public sealed class MoveLocalSearchProcedure<
                     selectedMove = move;
                     selectedFitness = candidateFitness;
                     selectedEvaluationIndex = evaluationIndex;
-                    break;
+                    break; // End the current traversal once this branch establishes its outcome.
                 }
 
                 if (!selected ||
@@ -146,7 +146,7 @@ public sealed class MoveLocalSearchProcedure<
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
-                    localOptimum: true,
+                    localOptimum: true, // Set the local optimum input explicitly for LocalSearchProcedureResult.
                     StoppingDecision.Continue("LocalOptimum"));
             }
 
@@ -160,7 +160,7 @@ public sealed class MoveLocalSearchProcedure<
                 context.PromoteOwnedExternalProbeSnapshot(
                     snapshot,
                     currentFitness, // Pass the current fitness to PromoteOwnedExternalProbeSnapshot.
-                    selectedEvaluationIndex);
+                    selectedEvaluationIndex); // Use the current selected evaluation index for PromoteOwnedExternalProbeSnapshot.
             }
 
             context.CompleteIteration(currentFitness);
@@ -171,7 +171,7 @@ public sealed class MoveLocalSearchProcedure<
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
-                    localOptimum: false,
+                    localOptimum: false, // Set the local optimum input explicitly for LocalSearchProcedureResult.
                     stepStop);
             } // Keep the termination handling within the positive stop branch.
         } // Return to the condition before attempting another pass.
@@ -179,12 +179,12 @@ public sealed class MoveLocalSearchProcedure<
         return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
             currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
             acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
-            localOptimum: false,
+            localOptimum: false, // Set the local optimum input explicitly for LocalSearchProcedureResult.
             StoppingDecision.Continue("MaximumAcceptedMoves"));
     } // End Improve after resolving its result or failure path.
 
     private double EvaluateCandidate(
-        IOptimizationProblem<TSolution> problem,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         in TMove move)

@@ -14,18 +14,18 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
-            Run(
+            Run( // Compute first from the inputs supplied in the following call.
                 seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential,
-                useArchive: true);
+                useArchive: true); // Set the use archive input explicitly for Run.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
-            Run(
+            Run( // Compute second from the inputs supplied in the following call.
                 seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential,
-                useArchive: true);
+                useArchive: true); // Set the use archive input explicitly for Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -40,18 +40,18 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     public void SequentialAndParallelAreDeterministicallyEquivalent()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
-            Run(
+            Run( // Compute sequential from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential,
-                useArchive: true);
+                useArchive: true); // Set the use archive input explicitly for Run.
 
         OptimizationResult<double[]> parallel =
-            Run(
+            Run( // Compute parallel from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Parallel,
                 EvaluationExecutionMode.Parallel,
-                useArchive: true);
+                useArchive: true); // Set the use archive input explicitly for Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             sequential.BestFitness, // Supply the expected value from the fixture's contract.
@@ -75,7 +75,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
             CreateSphereProblem(); // Compute the problem definition using the operation and inputs below.
 
         double initialBest =
-            ComputeInitialBest(
+            ComputeInitialBest( // Compute initial best from the inputs supplied in the following call.
                 problem, // Pass the problem definition to ComputeInitialBest.
                 populationSize, // Pass the active population size to ComputeInitialBest.
                 seed); // Pass the seed controlling the stochastic sequence to ComputeInitialBest.
@@ -87,14 +87,14 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                     new JadeParameters
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = populationSize, // Fix the initial population size for this scenario.
-                        UseExternalArchive = useArchive,
-                        VariationExecution =
+                        UseExternalArchive = useArchive, // Set the constructed object's use external archive before using it.
+                        VariationExecution = // Set the constructed object's variation execution before using it.
                             new DeExecutionOptions
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     DeExecutionMode.Sequential
                             }, // Finish setting the selected fields before passing the constructed object onward.
-                        EvaluationExecution =
+                        EvaluationExecution = // Set the constructed object's evaluation execution before using it.
                             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
@@ -106,7 +106,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = seed, // Fix the random stream for repeatable execution of this fixture.
-                        RandomSourceFactory =
+                        RandomSourceFactory = // Set the constructed object's random source factory before using it.
                             Xoshiro256StarStarRandomSourceFactory.Instance
                     }, // Keep the completed fixture settings together as one input.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -145,7 +145,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
-        ulong seed,
+        ulong seed, // Use the seed controlling the stochastic sequence supplied by the caller.
         DeExecutionMode variationMode,
         EvaluationExecutionMode evaluationMode,
         bool useArchive)
@@ -156,18 +156,18 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                 new JadeParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 64, // Fix the initial population size for this scenario.
-                    UseExternalArchive = useArchive,
-                    VariationExecution =
+                    UseExternalArchive = useArchive, // Set the constructed object's use external archive before using it.
+                    VariationExecution = // Set the constructed object's variation execution before using it.
                         new DeExecutionOptions
                         { // Supply the configuration values before the constructed object is used.
                             Mode = variationMode, // Select the behavior branch that this fixture is intended to exercise.
-                            MaxDegreeOfParallelism = 4
+                            MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
                         }, // Finish setting the selected fields before passing the constructed object onward.
-                    EvaluationExecution =
+                    EvaluationExecution = // Set the constructed object's evaluation execution before using it.
                         new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = evaluationMode, // Select the behavior branch that this fixture is intended to exercise.
-                            MaxDegreeOfParallelism = 4
+                            MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
@@ -181,12 +181,12 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     } // End Run after resolving its result or failure path.
 
     private static double ComputeInitialBest(
-        ContinuousOptimizationProblem problem,
+        ContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
-        ulong seed)
+        ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Perform this calculation using local intermediate values.
         var streams =
-            new MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams(
+            new MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams.
                 seed, // Pass the seed controlling the stochastic sequence to MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
@@ -199,7 +199,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
             double.PositiveInfinity;
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
-             target < populationSize;
+             target < populationSize; // Keep this pass within the range ending at populationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             problem.SearchSpace.Sample(
@@ -221,7 +221,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
 
     private static ContinuousOptimizationProblem
         CreateSphereProblem() =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 16, // Size this bounded fixture to the required number of coordinates.
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -232,8 +232,8 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0;
-                     i < position.Length;
-                     i++)
+                     i < position.Length; // Keep this pass within the range ending at position.Length.
+                     i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.
                     sum += // Accumulate this contribution in the running sum.
                         position[i] *
@@ -242,9 +242,9 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
 
                 return sum; // Return the running sum to the caller.
             },
-            supportsParallelEvaluation: true,
-            evaluationCostHint:
+            supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for the target-typed constructor.
+            evaluationCostHint: // Set the evaluation cost hint input explicitly for the target-typed constructor.
                 EvaluationCostHint.Light,
-            evaluationVariabilityHint:
+            evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for the target-typed constructor.
                 EvaluationVariabilityHint.Uniform);
 } // End the fixture scope for JadeOptimizerTests.

@@ -13,15 +13,15 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Mopso,
-        Name = "Multiobjective Particle Swarm Optimizer",
-        Acronym = "MOPSO",
+        Name = "Multiobjective Particle Swarm Optimizer", // Set the constructed object's name before using it.
+        Acronym = "MOPSO", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { MopsoReferences.CoelloPulidoLechuga2004 }
-    };
+        References = new[] { MopsoReferences.CoelloPulidoLechuga2004 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>
@@ -60,14 +60,14 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                         parameters.InertiaWeight * velocity[coordinate] +
                         random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) +
                         random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]);
-                    swarm[i].Position[coordinate] += velocity[coordinate];
+                    swarm[i].Position[coordinate] += velocity[coordinate]; // Accumulate the contribution in the selected entry of swarm[i].Position.
                 } // Finish the current indexed update before advancing coordinate.
                 Mutate(swarm[i].Position, problem.SearchSpace, random, iteration, parameters.MaximumIterations, parameters.MutationRate);
                 ReflectBounds(swarm[i].Position, velocity, problem.SearchSpace);
                 MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(
                     problem, (double[])swarm[i].Position.Clone(), ref evaluations); // Supply the problem definition to the evaluation operation.
                 evaluated.Velocity = velocity;
-                swarm[i] = evaluated;
+                swarm[i] = evaluated; // Store this step's value in the selected entry of swarm.
                 int comparison = ParetoDominance.Compare(
                     evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses);
                 if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5))
@@ -84,8 +84,8 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         double[] position,
         IBoundedContinuousSearchSpace space,
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        int iteration,
-        int maximumIterations,
+        int iteration, // Use the current iteration index supplied by the caller.
+        int maximumIterations, // Use the iteration limit supplied by the caller.
         double mutationRate)
     { // Limit intermediate state for Mutate to the current operation.
         double progress = iteration / (double)maximumIterations;
@@ -97,11 +97,11 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         double radius = (upper[coordinate] - lower[coordinate]) * probability;
         double left = Math.Max(lower[coordinate], position[coordinate] - radius);
         double right = Math.Min(upper[coordinate], position[coordinate] + radius);
-        position[coordinate] = left + (right - left) * random.NextDouble();
+        position[coordinate] = left + (right - left) * random.NextDouble(); // Store this step's value in the selected entry of position.
     } // Return control to the caller after Mutate completes.
     private static void ReflectBounds(
         double[] position,
-        double[] velocity,
+        double[] velocity, // Use the particle velocity data supplied by the caller.
         IBoundedContinuousSearchSpace space)
     { // Limit intermediate state for ReflectBounds to the current operation.
         ReadOnlySpan<double> lower = space.LowerBounds;
@@ -110,12 +110,12 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         { // Process the current item selected by the coordinate index.
             if (position[coordinate] < lower[coordinate])
             { // Keep the work that requires this condition separate from its alternative.
-                position[coordinate] = lower[coordinate];
+                position[coordinate] = lower[coordinate]; // Store this step's value in the selected entry of position.
                 velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
             } // Finish the selected case before the common continuation.
             else if (position[coordinate] > upper[coordinate])
             {
-                position[coordinate] = upper[coordinate];
+                position[coordinate] = upper[coordinate]; // Store this step's value in the selected entry of position.
                 velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
             }
         } // Finish the current indexed update before advancing coordinate.

@@ -81,7 +81,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
                 resultingObjective,
                 _history[_index]))
         { // Enter the replacement path only for a better objective under the configured sense.
-            _history[_index] = resultingObjective;
+            _history[_index] = resultingObjective; // Store this step's value in the selected entry of _history.
         } // Keep the improvement update within the successful comparison branch.
 
         _index++;
@@ -92,8 +92,8 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static bool IsNoWorse(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double candidate,
-        double current) =>
+        double candidate, // Use the candidate solution supplied by the caller.
+        double current) => // Use the incumbent solution supplied by the caller.
         TrajectoryObjectiveComparison.IsBetter(sense, candidate, current) ||
         TrajectoryObjectiveComparison.IsEqual(candidate, current);
 } // End the scope of the members that make up LateAcceptancePolicy.

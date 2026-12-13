@@ -41,12 +41,12 @@ public sealed class OptimizationContext<TSolution>
 
     /// <summary>Initializes a common runtime context.</summary>
     public OptimizationContext( // Initializes a common runtime context.
-        MetaheuristicDescriptor descriptor,
-        IOptimizationProblem<TSolution> problem,
-        ISolutionCloner<TSolution> solutionCloner,
+        MetaheuristicDescriptor descriptor, // Use the implementation descriptor supplied by the caller.
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Establish the initial state of OptimizationContext.
         _descriptor = descriptor ?? throw new ArgumentNullException(nameof(descriptor)); // Update the implementation descriptor for the current search step.
@@ -80,7 +80,7 @@ public sealed class OptimizationContext<TSolution>
         _bestFitness, // Initialize the constructed value using the best objective recorded so far.
         _lastImprovementIteration,
         _lastImprovementEvaluation,
-        _improvementCount,
+        _improvementCount, // Use the current improvement count for the target-typed constructor.
         _algorithmState,
         _lastImprovementElapsed);
 
@@ -100,8 +100,8 @@ public sealed class OptimizationContext<TSolution>
         Emit(
             OptimizationCallbackEvents.Started,
             OptimizationEventKind.Started,
-            currentFitness: null,
-            algorithmData: algorithmState);
+            currentFitness: null, // Set the current fitness input explicitly for Emit.
+            algorithmData: algorithmState); // Set the algorithm data input explicitly for Emit.
     } // Return control to the caller after Start completes.
 
     /// <summary>
@@ -162,7 +162,7 @@ public sealed class OptimizationContext<TSolution>
     /// snapshot for non-improving batched evaluations.
     /// </summary>
     public void RegisterExternalEvaluation(
-        double fitness,
+        double fitness, // Use the fitness data supplied by the caller.
         object? algorithmData = null)
     { // Limit intermediate state for RegisterExternalEvaluation to the current operation.
         EnsureRunning();
@@ -187,8 +187,8 @@ public sealed class OptimizationContext<TSolution>
     /// The candidate is cloned only when it strictly improves the best-so-far.
     /// </summary>
     public void RegisterExternalEvaluation(
-        TSolution solution,
-        double fitness,
+        TSolution solution, // Use the solution representation supplied by the caller.
+        double fitness, // Use the fitness data supplied by the caller.
         object? algorithmData = null)
     { // Limit intermediate state for RegisterExternalEvaluation to the current operation.
         EnsureRunning();
@@ -232,7 +232,7 @@ public sealed class OptimizationContext<TSolution>
     /// </summary>
     public void RegisterOwnedExternalEvaluationSnapshot(
         TSolution ownedSnapshot,
-        double fitness,
+        double fitness, // Use the fitness data supplied by the caller.
         object? algorithmData = null)
     { // Limit intermediate state for RegisterOwnedExternalEvaluationSnapshot to the current operation.
         EnsureRunning();
@@ -275,7 +275,7 @@ public sealed class OptimizationContext<TSolution>
     /// Returns the common evaluation index assigned to the probe.
     /// </summary>
     public long RegisterExternalProbeEvaluation(
-        double fitness,
+        double fitness, // Use the fitness data supplied by the caller.
         object? algorithmData = null)
     { // Prepare the local state needed to produce the result of RegisterExternalProbeEvaluation.
         EnsureRunning();
@@ -297,8 +297,8 @@ public sealed class OptimizationContext<TSolution>
     /// </summary>
     public void PromoteOwnedExternalProbeSnapshot(
         TSolution ownedSnapshot,
-        double fitness,
-        long evaluationIndex,
+        double fitness, // Use the fitness data supplied by the caller.
+        long evaluationIndex, // Use the caller's evaluation index to scope this operation.
         object? algorithmData = null)
     { // Limit intermediate state for PromoteOwnedExternalProbeSnapshot to the current operation.
         EnsureRunning();
@@ -311,7 +311,7 @@ public sealed class OptimizationContext<TSolution>
         if (_hasBestSolution &&
             !_problem.Sense.IsBetter(fitness, _bestFitness))
         { // Enter the replacement path only for a better objective under the configured sense.
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         } // Keep the improvement update within the successful comparison branch.
 
         _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
@@ -400,34 +400,34 @@ public sealed class OptimizationContext<TSolution>
 
         return new OptimizationResult<TSolution> // Package this path's result using OptimizationResult<TSolution>.
         { // Supply the configuration values before the constructed object is used.
-            Algorithm = _descriptor,
-            BestSolution = _bestSolution,
-            BestFitness = _bestFitness,
-            StopDecision = stopDecision,
-            Seed = _options.Seed,
-            RandomSourceId = _options.RandomSourceFactory.Id,
-            Statistics = new OptimizationRunStatistics(
+            Algorithm = _descriptor, // Set the constructed object's algorithm before using it.
+            BestSolution = _bestSolution, // Set the constructed object's best solution before using it.
+            BestFitness = _bestFitness, // Set the constructed object's best fitness before using it.
+            StopDecision = stopDecision, // Set the constructed object's stop decision before using it.
+            Seed = _options.Seed, // Set the constructed object's seed before using it.
+            RandomSourceId = _options.RandomSourceFactory.Id, // Set the constructed object's random source id before using it.
+            Statistics = new OptimizationRunStatistics( // Set the constructed object's statistics before using it.
                 _iteration, // Pass the current iteration index to OptimizationRunStatistics.
                 _evaluations, // Pass the objective-evaluation count to OptimizationRunStatistics.
-                _improvementCount,
+                _improvementCount, // Use the current improvement count for OptimizationRunStatistics.
                 Elapsed,
                 _lastImprovementIteration,
                 _lastImprovementEvaluation,
                 _lastImprovementElapsed)
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
     } // Finish publication of this operation's outcome.
 
     private void Emit(
         OptimizationCallbackEvents requiredFlag,
         OptimizationEventKind kind,
-        double? currentFitness,
+        double? currentFitness, // Use the current fitness supplied by the caller.
         object? algorithmData)
     { // Limit intermediate state for Emit to the current operation.
         if (_callback is null ||
             (_options.CallbackEvents & requiredFlag) == 0 ||
             (_callback.Events & requiredFlag) == 0)
         {
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         OptimizationEvent<TSolution> optimizationEvent = new(

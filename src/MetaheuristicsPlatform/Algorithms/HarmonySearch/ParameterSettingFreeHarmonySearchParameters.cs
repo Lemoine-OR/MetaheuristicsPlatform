@@ -39,7 +39,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
-                HarmonyMemorySize,
+                HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
                 "Harmony memory size must be positive.");
         } // Continue into the operation only when the guard permits it.
 
@@ -80,7 +80,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
             RehearsalMemoryCycles;
 
         return (int)Math.Min(
-            requested,
-            MaximumImprovisations);
+            requested, // Use this as the first value in the min comparison.
+            MaximumImprovisations); // Compare against this second value before choosing the min.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up ParameterSettingFreeHarmonySearchParameters.

@@ -17,15 +17,15 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.ImperialistCompetitiveAlgorithm,
-        Name = "Imperialist Competitive Algorithm",
-        Acronym = "ICA",
+        Name = "Imperialist Competitive Algorithm", // Set the constructed object's name before using it.
+        Acronym = "ICA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families = MetaheuristicFamily.Other,
-        Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
+        Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+        Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = [ImperialistCompetitiveAlgorithmReferences.AtashpazGargariLucas2007]
-    };
+        References = [ImperialistCompetitiveAlgorithmReferences.AtashpazGargariLucas2007] // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -166,7 +166,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         double total = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < imperialistCount; i++) { power[i] = worst - OrientedCost(objectives[order[i]], sense) + 1e-12; total += power[i]; }
         for (int k = imperialistCount; k < order.Length; k++) empires[Roulette(power, total, random)].Colonies.Add(order[k]);
-        return empires;
+        return empires; // Pass the resulting empires back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static void ImperialisticCompetition(List<Empire> empires, double[] objectives, OptimizationSense sense, double colonyWeight, IRandomSource random)

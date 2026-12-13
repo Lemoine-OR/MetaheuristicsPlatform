@@ -16,11 +16,11 @@ public sealed class VectorNichePsoOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.VectorNichePso,
-            Name = "Vector-Niche Particle Swarm Optimization",
-            Acronym = "VNPSO",
+            Name = "Vector-Niche Particle Swarm Optimization", // Set the constructed object's name before using it.
+            Acronym = "VNPSO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -28,7 +28,7 @@ public sealed class VectorNichePsoOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     VectorNichePsoOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
 /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -53,7 +53,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
     int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
     List<MultimodalCandidate> swarm =
-        MultimodalToolkit.Initialize(
+        MultimodalToolkit.Initialize( // Compute swarm from the inputs supplied in the following call.
             problem, // Provide the objective and representation used to prepare the algorithm state.
             parameters.SwarmSize, // Use the configured swarm size for this operation.
             random, // Use the caller's random stream when building the requested state or component.
@@ -66,7 +66,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         problem.SearchSpace.UpperBounds;
 
     for (int iteration = 0; // Index this pass using the configured iteration limit as its boundary.
-         iteration < parameters.MaximumIterations;
+         iteration < parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
          iteration++) // Advance the current iteration index after accounting for the current item.
     { // Process the current item selected by the iteration index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -79,10 +79,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 swarm[VectorNicheBest(swarm, i, parameters.NicheRadius, problem.Sense)].PersonalBest;
 
             for (int d = 0;
-                 d < swarm[i].Position.Length;
-                 d++)
+                 d < swarm[i].Position.Length; // Keep this pass within the range ending at swarm[i].Position.Length.
+                 d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
-                swarm[i].Velocity[d] =
+                swarm[i].Velocity[d] = // Store this step's value in the selected entry of swarm[i].Velocity.
                     parameters.Inertia *
                     swarm[i].Velocity[d] +
                     parameters.Cognitive *
@@ -94,12 +94,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     (leaderPosition[d] -
                      swarm[i].Position[d]);
 
-                swarm[i].Position[d] =
+                swarm[i].Position[d] = // Store this step's value in the selected entry of swarm[i].Position.
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                        swarm[i].Position[d] +
+                        swarm[i].Position[d] + // Project this proposed value into the permitted interval.
                         swarm[i].Velocity[d],
-                        lower[d],
-                        upper[d]);
+                        lower[d], // Supply the smallest value admitted by the projection.
+                        upper[d]); // Supply the largest value admitted by the projection.
             } // Finish the current indexed update before advancing d.
 
             swarm[i].Objective =
@@ -154,14 +154,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     { // Prepare the local state needed to produce the result of VectorNicheBest.
         int best = index; // Keep the best available while comparing subsequent candidates.
         double bestKey = // Keep the best key available while comparing subsequent candidates.
-            MultimodalToolkit.Key(
+            MultimodalToolkit.Key( // Compute best key from the inputs supplied in the following call.
                 swarm[index].PersonalBestObjective,
                 sense); // Pass the objective direction to Key.
 
         for (int j = 0; j < swarm.Count; j++)
         { // Process the current item selected by the j index.
             if (j == index)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             double distance = // Compute the computed distance once for the operations that follow.
                 MultimodalToolkit.Distance( // Compute the computed distance using the operation and inputs below.
@@ -169,15 +169,15 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     swarm[j].Position);
 
             if (distance > radius)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             double dot = 0.0;
             double normA = 0.0;
             double normB = 0.0;
 
             for (int d = 0;
-                 d < swarm[index].Position.Length;
-                 d++)
+                 d < swarm[index].Position.Length; // Keep this pass within the range ending at swarm[index].Position.Length.
+                 d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
                 double a =
                     swarm[index].PersonalBest[d] -
@@ -193,7 +193,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             } // Finish the current indexed update before advancing d.
 
             double cosine =
-                normA <= 1e-30 ||
+                normA <= 1e-30 || // Resolve cosine using the condition that selects the appropriate value.
                 normB <= 1e-30
                     ? 1.0
                     : dot /
@@ -201,10 +201,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                           normA * normB);
 
             if (cosine < 0.0)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             double key =
-                MultimodalToolkit.Key(
+                MultimodalToolkit.Key( // Compute key from the inputs supplied in the following call.
                     swarm[j].PersonalBestObjective,
                     sense); // Pass the objective direction to Key.
 

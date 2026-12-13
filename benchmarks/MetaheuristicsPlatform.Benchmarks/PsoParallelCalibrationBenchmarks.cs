@@ -62,7 +62,7 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
 
                 return sum; // Return the running sum to the caller.
             },
-            supportsParallelEvaluation: true);
+            supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         _sequential = CreateParameters(
             PsoExecutionMode.Sequential);
@@ -72,8 +72,8 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
 
         _runtime = new OptimizationOptions
         { // Supply the configuration values before the constructed object is used.
-            Seed = 0x0123456789ABCDEFUL,
-            CallbackEvents = OptimizationCallbackEvents.None
+            Seed = 0x0123456789ABCDEFUL, // Set the constructed object's seed before using it.
+            CallbackEvents = OptimizationCallbackEvents.None // Set the constructed object's callback events before using it.
         }; // Keep the completed fixture settings together as one input.
 
         _stopping = new MaxIterationsStoppingCriterion(30);
@@ -91,27 +91,27 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
         PsoExecutionMode mode) =>
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            SwarmSize = _swarmSize,
-            Topology = new FullyConnectedTopology(),
-            InfluencePolicy =
+            SwarmSize = _swarmSize, // Set the constructed object's swarm size before using it.
+            Topology = new FullyConnectedTopology(), // Set the constructed object's topology before using it.
+            InfluencePolicy = // Set the constructed object's influence policy before using it.
                 new CanonicalBestInfluencePolicy(
                     2.05,
                     2.05),
-            VelocityDynamics =
+            VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                 new ClercKennedyConstrictionDynamics(4.10),
-            BoundaryHandling =
+            BoundaryHandling = // Set the constructed object's boundary handling before using it.
                 PsoBoundaryHandling.Clamp,
-            VelocityLimitRangeFraction = 1.0,
-            EnableParallelObjectiveEvaluation = true,
+            VelocityLimitRangeFraction = 1.0, // Set the constructed object's velocity limit range fraction before using it.
+            EnableParallelObjectiveEvaluation = true, // Set the constructed object's enable parallel objective evaluation before using it.
             Execution = new PsoExecutionOptions // Select the execution policy used by this test or benchmark.
             { // Supply the configuration values before the constructed object is used.
                 Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
-                MinimumParallelWork = 0
+                MinimumParallelWork = 0 // Set the constructed object's minimum parallel work before using it.
             } // Finish setting the selected fields before passing the constructed object onward.
         }; // Keep the completed fixture settings together as one input.
 
     private OptimizationResult<double[]> Run(
-        PsoParameters parameters) =>
+        PsoParameters parameters) => // Use the method-specific settings supplied by the caller.
         _optimizer.Optimize(
             _problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.

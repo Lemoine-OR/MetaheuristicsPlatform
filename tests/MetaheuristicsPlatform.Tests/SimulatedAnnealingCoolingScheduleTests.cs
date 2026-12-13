@@ -8,16 +8,16 @@ public sealed class SimulatedAnnealingCoolingScheduleTests // Group the scenario
     public void GeometricScheduleMultipliesTemperature()
     { // Set up the input and exercise the contract under test.
         var schedule =
-            new GeometricCoolingSchedule(
-                alpha: 0.9);
+            new GeometricCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
+                alpha: 0.9); // Set the alpha input explicitly for GeometricCoolingSchedule.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new SimulatedAnnealingCoolingContext(
-                CompletedTemperatureLevels: 1,
-                AttemptedTransitions: 100,
-                AcceptedTransitions: 50,
-                InitialTemperature: 10.0,
-                CurrentTemperature: 10.0);
+            new SimulatedAnnealingCoolingContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                CompletedTemperatureLevels: 1, // Set the completed temperature levels input explicitly for SimulatedAnnealingCoolingContext.
+                AttemptedTransitions: 100, // Set the attempted transitions input explicitly for SimulatedAnnealingCoolingContext.
+                AcceptedTransitions: 50, // Set the accepted transitions input explicitly for SimulatedAnnealingCoolingContext.
+                InitialTemperature: 10.0, // Set the initial temperature input explicitly for SimulatedAnnealingCoolingContext.
+                CurrentTemperature: 10.0); // Set the current temperature input explicitly for SimulatedAnnealingCoolingContext.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             9.0, // Supply the expected value from the fixture's contract.
@@ -30,16 +30,16 @@ public sealed class SimulatedAnnealingCoolingScheduleTests // Group the scenario
     public void LundyMeesUsesPublishedRecurrence()
     { // Set up the input and exercise the contract under test.
         var schedule =
-            new LundyMeesCoolingSchedule(
-                beta: 0.01);
+            new LundyMeesCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
+                beta: 0.01); // Set the beta input explicitly for LundyMeesCoolingSchedule.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new SimulatedAnnealingCoolingContext(
-                CompletedTemperatureLevels: 1,
-                AttemptedTransitions: 100,
-                AcceptedTransitions: 50,
-                InitialTemperature: 10.0,
-                CurrentTemperature: 10.0);
+            new SimulatedAnnealingCoolingContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
+                CompletedTemperatureLevels: 1, // Set the completed temperature levels input explicitly for SimulatedAnnealingCoolingContext.
+                AttemptedTransitions: 100, // Set the attempted transitions input explicitly for SimulatedAnnealingCoolingContext.
+                AcceptedTransitions: 50, // Set the accepted transitions input explicitly for SimulatedAnnealingCoolingContext.
+                InitialTemperature: 10.0, // Set the initial temperature input explicitly for SimulatedAnnealingCoolingContext.
+                CurrentTemperature: 10.0); // Set the current temperature input explicitly for SimulatedAnnealingCoolingContext.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10.0 / 1.1, // Supply the expected value from the fixture's contract.

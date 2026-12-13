@@ -76,7 +76,7 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
             "cross-family-composition",
             "random-stream-trace",
             "scientific-reference-integrity"
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
         return new ReferenceGradeGateReport( // Package this path's result using ReferenceGradeGateReport.
             true,

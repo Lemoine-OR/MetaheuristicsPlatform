@@ -17,7 +17,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             int degree = StructuralDegree(graph, i);
-            degrees[i] = degree;
+            degrees[i] = degree; // Store this step's value in the selected entry of degrees.
             minDegree = Math.Min(minDegree, degree);
             maxDegree = Math.Max(maxDegree, degree);
             degreeSum += degree;
@@ -69,7 +69,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             }
         } // Finish the current neighbor before advancing the sequence.
 
-        return degree;
+        return degree; // Pass the resulting degree back to the caller.
     } // End StructuralDegree after resolving its result or failure path.
 
     private static int CountConnectedComponents(NeighborhoodGraph graph)
@@ -83,11 +83,11 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         { // Process the current item selected by the start index.
             if (visited[start])
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             components++;
-            visited[start] = true;
+            visited[start] = true; // Store this step's value in the selected entry of visited.
             queue.Enqueue(start);
 
             while (queue.Count > 0)
@@ -98,16 +98,16 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                 { // Handle the current neighbor from the input sequence.
                     if (neighbor == current || visited[neighbor])
                     {
-                        continue;
+                        continue; // Leave this entry out of the remaining work for the current pass.
                     }
 
-                    visited[neighbor] = true;
+                    visited[neighbor] = true; // Store this step's value in the selected entry of visited.
                     queue.Enqueue(neighbor);
                 } // Finish the current neighbor before advancing the sequence.
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing start.
 
-        return components;
+        return components; // Pass the resulting components back to the caller.
     } // End CountConnectedComponents after resolving its result or failure path.
 
     private static (int Diameter, double AveragePathLength) ComputePathMetrics(
@@ -124,7 +124,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         for (int source = 0; source < n; source++)
         { // Process the current item selected by the source index.
             Array.Fill(distances, -1);
-            distances[source] = 0;
+            distances[source] = 0; // Store this step's value in the selected entry of distances.
             queue.Clear();
             queue.Enqueue(source);
 
@@ -137,10 +137,10 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                 { // Handle the current neighbor from the input sequence.
                     if (neighbor == current || distances[neighbor] >= 0)
                     {
-                        continue;
+                        continue; // Leave this entry out of the remaining work for the current pass.
                     }
 
-                    distances[neighbor] = nextDistance;
+                    distances[neighbor] = nextDistance; // Store this step's value in the selected entry of distances.
                     queue.Enqueue(neighbor);
                 } // Finish the current neighbor before advancing the sequence.
             } // Return to the condition before attempting another pass.
@@ -150,7 +150,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                 int distance = distances[target]; // Read the computed distance from the relevant indexed position.
                 if (distance < 0) // Handle a negative value for the computed distance.
                 { // Handle a negative value for the computed distance.
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 } // Finish this branch before rejoining the enclosing control flow.
 
                 reachablePairCount++; // Advance the reachable pair count before processing the next candidate.
@@ -185,7 +185,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             int degree = structuralNeighbors.Count;
             if (degree < 2)
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             int connectedPairs = 0;

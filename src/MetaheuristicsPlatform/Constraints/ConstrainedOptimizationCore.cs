@@ -99,7 +99,7 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
         RequireDimension(solution);
         double value = _objective(solution);
         if (!double.IsFinite(value)) throw new InvalidOperationException("Objective evaluation must be finite.");
-        return value;
+        return value; // Pass the resulting value back to the caller.
     } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>Evaluates constraint values for a candidate into caller-supplied buffers.</summary>
@@ -276,7 +276,7 @@ internal static class ConstraintToolkit
     { // Prepare the local state needed to produce the result of SbxChild.
         double[] child = first.ToArray(); if (random.NextDouble() > crossoverProbability) return child; ReadOnlySpan<double> lower = space.LowerBounds; ReadOnlySpan<double> upper = space.UpperBounds;
         for (int i=0;i<child.Length;i++) { if (random.NextDouble()>0.5) continue; double u=random.NextDouble(); double beta=u<=0.5?Math.Pow(2.0*u,1.0/(distributionIndex+1.0)):Math.Pow(1.0/(2.0*(1.0-u)),1.0/(distributionIndex+1.0)); child[i]=0.5*((1.0+beta)*first[i]+(1.0-beta)*second[i]); child[i]=Math.Clamp(child[i],lower[i],upper[i]); }
-        return child;
+        return child; // Pass the resulting child back to the caller.
     } // End SbxChild after resolving its result or failure path.
     public static void PolynomialMutate(Span<double> position, IBoundedContinuousSearchSpace space, IRandomSource random, double probability, double distributionIndex)
     { // Limit intermediate state for PolynomialMutate to the current operation.

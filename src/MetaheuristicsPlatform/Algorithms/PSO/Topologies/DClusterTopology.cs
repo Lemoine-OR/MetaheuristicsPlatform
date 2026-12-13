@@ -51,18 +51,18 @@ public sealed class DClusterTopology : IPsoTopology
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "dcluster-exact",
-        Name = "DCluster",
-        Aliases = new[] { "Dynamic Cluster" },
-        Dynamics = PsoTopologyDynamics.FitnessDynamic,
-        RequiredData = PsoTopologyRequiredData.CurrentFitness,
-        IsPublishedExactVariant = true,
-        Notes = "Exact regular construction. Swarm size must satisfy N = p(p+1), where p is cluster size.",
-        References = new[] { PsoTopologyReferences.ElDorEtAl2015 }
-    };
+        Name = "DCluster", // Set the constructed object's name before using it.
+        Aliases = new[] { "Dynamic Cluster" }, // Set the constructed object's aliases before using it.
+        Dynamics = PsoTopologyDynamics.FitnessDynamic, // Set the constructed object's dynamics before using it.
+        RequiredData = PsoTopologyRequiredData.CurrentFitness, // Set the constructed object's required data before using it.
+        IsPublishedExactVariant = true, // Set the constructed object's is published exact variant before using it.
+        Notes = "Exact regular construction. Swarm size must satisfy N = p(p+1), where p is cluster size.", // Set the constructed object's notes before using it.
+        References = new[] { PsoTopologyReferences.ElDorEtAl2015 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
@@ -96,18 +96,18 @@ public sealed class DClusterTopology : IPsoTopology
                 second));
 
         var builder =
-            new UndirectedGraphBuilder(context.SwarmSize);
+            new UndirectedGraphBuilder(context.SwarmSize); // Construct the value used for builder before invoking its consumers.
 
         int numberOfClusters = ClusterSize + 1;
 
         for (int cluster = 0;
-             cluster < numberOfClusters;
-             cluster++)
+             cluster < numberOfClusters; // Keep this pass within the range ending at numberOfClusters.
+             cluster++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the cluster index.
             ReadOnlySpan<int> members =
-                ranked.AsSpan(
+                ranked.AsSpan( // Compute members from the inputs supplied in the following call.
                     cluster * ClusterSize,
-                    ClusterSize);
+                    ClusterSize); // Use the current cluster size for AsSpan.
 
             builder.AddClique(members);
         } // Finish the current indexed update before advancing cluster.
@@ -116,8 +116,8 @@ public sealed class DClusterTopology : IPsoTopology
         // Each central particle is linked to the worst member (first ranked
         // member) of one distinct outer cluster.
         for (int outer = 1;
-             outer < numberOfClusters;
-             outer++)
+             outer < numberOfClusters; // Keep this pass within the range ending at numberOfClusters.
+             outer++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the outer index.
             int centralParticle = ranked[outer - 1];
             int outerWorstParticle =
@@ -136,7 +136,7 @@ public sealed class DClusterTopology : IPsoTopology
     } // Finish construction before returning the requested component or value.
 
     private static int CompareWorstFirst(
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         int first,
         int second)
     { // Prepare the local state needed to produce the result of CompareWorstFirst.
@@ -156,7 +156,7 @@ public sealed class DClusterTopology : IPsoTopology
                 return first.CompareTo(second);
             }
 
-            return firstNaN ? -1 : 1;
+            return firstNaN ? -1 : 1; // Choose the caller-visible result according to the condition below.
         }
 
         int comparison =
@@ -170,7 +170,7 @@ public sealed class DClusterTopology : IPsoTopology
             comparison = -comparison;
         }
 
-        return comparison != 0
+        return comparison != 0 // Choose the caller-visible result according to the condition below.
             ? comparison
             : first.CompareTo(second);
     } // End CompareWorstFirst after resolving its result or failure path.

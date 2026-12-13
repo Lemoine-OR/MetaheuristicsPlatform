@@ -15,10 +15,10 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
     public EvaluationPipelineOverheadBenchmarks()
     { // Establish the initial state of EvaluationPipelineOverheadBenchmarks.
         var characteristics =
-            new EvaluationCharacteristics(
-                SupportsParallelEvaluation: false,
-                CostHint: EvaluationCostHint.Trivial,
-                VariabilityHint: EvaluationVariabilityHint.Uniform);
+            new EvaluationCharacteristics( // Construct the value used for characteristics before invoking its consumers.
+                SupportsParallelEvaluation: false, // Set the supports parallel evaluation input explicitly for EvaluationCharacteristics.
+                CostHint: EvaluationCostHint.Trivial, // Set the cost hint input explicitly for EvaluationCharacteristics.
+                VariabilityHint: EvaluationVariabilityHint.Uniform); // Set the variability hint input explicitly for EvaluationCharacteristics.
 
         _plain =
             new EvaluationPipeline<int, Box>(
@@ -39,7 +39,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
                     static (solution, _) =>
                         solution.Value * solution.Value),
                 characteristics,
-                metricsSink:
+                metricsSink: // Set the metrics sink input explicitly for EvaluationPipeline<int, Box>.
                     new EvaluationPipelineMetrics());
     } // Complete EvaluationPipelineOverheadBenchmarks construction after its initialization steps.
 

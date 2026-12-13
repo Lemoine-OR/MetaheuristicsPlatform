@@ -13,7 +13,7 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
     public void FlatContext_ReadsParticleMajorBuffersWithoutCopy()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new PsoSwarmBuffers(3, 2);
+            new PsoSwarmBuffers(3, 2); // Construct the value used for the search workspace before invoking its consumers.
 
         buffers.GetPosition(1)
             .CopyFrom(new[] { 4.0, 5.0 });
@@ -21,15 +21,15 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
         buffers.GetPersonalBestPosition(2)
             .CopyFrom(new[] { 8.0, 9.0 });
 
-        buffers.PersonalBestFitness[0] = 3.0;
-        buffers.PersonalBestFitness[1] = 2.0;
-        buffers.PersonalBestFitness[2] = 1.0;
+        buffers.PersonalBestFitness[0] = 3.0; // Store this step's value in the selected entry of buffers.PersonalBestFitness.
+        buffers.PersonalBestFitness[1] = 2.0; // Store this step's value in the selected entry of buffers.PersonalBestFitness.
+        buffers.PersonalBestFitness[2] = 1.0; // Store this step's value in the selected entry of buffers.PersonalBestFitness.
 
         var topology =
-            new FullyConnectedTopology();
+            new FullyConnectedTopology(); // Construct the value used for topology before invoking its consumers.
 
         NeighborhoodGraph graph =
-            topology.CreateGraph(
+            topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
                     3,
                     0,
@@ -37,7 +37,7 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
                 new Xoshiro256StarStarRandomSource(1UL));
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new PsoSocialContext(
+            new PsoSocialContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 buffers.Positions,
                 buffers.PersonalBestPositions,
                 buffers.PersonalBestFitness,

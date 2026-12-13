@@ -48,16 +48,16 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
         bool active)
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new CmaEsParameters
+            new CmaEsParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
-                ParentCount = 5,
+                ParentCount = 5, // Set the constructed object's parent count before using it.
                 MaximumGenerations = 50, // Bound the number of generations used by this verification workload.
-                InitialStepSize = 1.0
+                InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
             }; // Keep the completed fixture settings together as one input.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            active
+            active // Resolve result using the condition that selects the appropriate value.
                 ? new ActiveCmaEsOptimizer().Optimize(
                     CreateSphere(4), // Use the sphere objective over four decision coordinates.
                     parameters, // Apply the method-specific configuration selected by the caller.
@@ -91,7 +91,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
-                    InitialStepSize = 1.0
+                    InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -157,9 +157,9 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
-                    ParentCount = 4,
+                    ParentCount = 4, // Set the constructed object's parent count before using it.
                     MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
-                    InitialStepSize = 1.0
+                    InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -174,9 +174,9 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
-                ParentCount = 5,
+                ParentCount = 5, // Set the constructed object's parent count before using it.
                 MaximumGenerations = 6, // Bound the number of generations used by this verification workload.
-                InitialStepSize = 1.0
+                InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -190,9 +190,9 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
-                ParentCount = 5,
+                ParentCount = 5, // Set the constructed object's parent count before using it.
                 MaximumGenerations = 6, // Bound the number of generations used by this verification workload.
-                InitialStepSize = 1.0
+                InitialStepSize = 1.0 // Set the constructed object's initial step size before using it.
             }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -202,7 +202,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
@@ -212,7 +212,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
 
     private static ContinuousOptimizationProblem
         CreateRotatedLikeQuadratic(int dimension) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.

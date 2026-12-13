@@ -9,14 +9,14 @@ public static class PsoInfluenceCatalog // Representative PSO influence-policy f
         new IPsoInfluencePolicy[]
         { // List the values in the order expected by the receiving operation.
             new CanonicalBestInfluencePolicy(
-                cognitiveCoefficient: 2.05,
-                socialCoefficient: 2.05),
+                cognitiveCoefficient: 2.05, // Set the cognitive coefficient input explicitly for CanonicalBestInfluencePolicy.
+                socialCoefficient: 2.05), // Set the social coefficient input explicitly for CanonicalBestInfluencePolicy.
 
             new FullyInformedInfluencePolicy(
-                totalAccelerationCoefficient: 4.10),
+                totalAccelerationCoefficient: 4.10), // Set the total acceleration coefficient input explicitly for FullyInformedInfluencePolicy.
 
             new WeightedFullyInformedInfluencePolicy(
-                totalAccelerationCoefficient: 4.10,
+                totalAccelerationCoefficient: 4.10, // Set the total acceleration coefficient input explicitly for WeightedFullyInformedInfluencePolicy.
                 EqualInformerWeightProvider.Instance)
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up PsoInfluenceCatalog.

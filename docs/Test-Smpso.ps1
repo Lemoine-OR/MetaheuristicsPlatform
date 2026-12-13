@@ -19,7 +19,7 @@ if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) { # Check that 
     throw "Scientific contract: aligned update formula missing for smpso-nebro-durillo-garcia-nieto-coello-luna-alba-2009." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$pagePath = Join-Path $Root "docs\\pages\\algorithms\\smpso-nebro-durillo-garcia-nieto-coello-luna-alba-2009.md"
+$pagePath = Join-Path $Root "docs\\pages\\algorithms\\smpso-nebro-durillo-garcia-nieto-coello-luna-alba-2009.md" # Resolve the input path used for the subsequent read or validation.
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
     throw "Scientific contract: page missing for smpso-nebro-durillo-garcia-nieto-coello-luna-alba-2009." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.

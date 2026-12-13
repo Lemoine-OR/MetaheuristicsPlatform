@@ -14,13 +14,13 @@ public sealed class DeDistinctIndexSamplerTests // Group the scenarios that exer
                 .Create(12345UL);
 
         for (int repeat = 0;
-             repeat < 100;
-             repeat++)
+             repeat < 100; // Keep this pass within the range ending at 100.
+             repeat++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the repeat index.
             DeDistinctIndexSampler.Sample5(
                 random, // Continue sampling from the stream supplied by the caller.
                 20,
-                excluded: 7,
+                excluded: 7, // Set the excluded input explicitly for Sample5.
                 out int r1,
                 out int r2,
                 out int r3,

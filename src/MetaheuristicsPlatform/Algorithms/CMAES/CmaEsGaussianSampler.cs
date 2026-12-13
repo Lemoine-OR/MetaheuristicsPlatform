@@ -18,13 +18,13 @@ internal sealed class CmaEsGaussianSampler
         if (_hasSpare)
         {
             _hasSpare = false;
-            return _spare;
+            return _spare; // Pass the resulting spare back to the caller.
         }
 
         double u1 =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                double.Epsilon,
-                random.NextDouble());
+                double.Epsilon, // Use this as the first value in the max comparison.
+                random.NextDouble()); // Compare against this second value before choosing the max.
 
         double u2 =
             random.NextDouble();
@@ -54,7 +54,7 @@ internal sealed class CmaEsGaussianSampler
             radius * Math.Sin(angle);
 
         _hasSpare = true;
-        return first;
+        return first; // Pass the resulting first back to the caller.
     } // End Next after resolving its result or failure path.
 
     public void Fill(
@@ -63,7 +63,7 @@ internal sealed class CmaEsGaussianSampler
     { // Limit intermediate state for Fill to the current operation.
         for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.
         { // Process the current item selected by the i index.
-            destination[i] = Next(random);
+            destination[i] = Next(random); // Store this step's value in the selected entry of destination.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after Fill completes.
 } // End the scope of the members that make up CmaEsGaussianSampler.

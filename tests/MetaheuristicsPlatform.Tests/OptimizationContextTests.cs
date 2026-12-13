@@ -12,11 +12,11 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
             Id = "test",
-            Name = "Test Algorithm",
+            Name = "Test Algorithm", // Set the constructed object's name before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-            Families = MetaheuristicFamily.Other,
-            Mechanisms = MetaheuristicMechanism.None,
-            SearchSpaces = SearchSpaceKind.Continuous
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            Mechanisms = MetaheuristicMechanism.None, // Set the constructed object's mechanisms before using it.
+            SearchSpaces = SearchSpaceKind.Continuous // Set the constructed object's search spaces before using it.
         }; // Keep the completed fixture settings together as one input.
 
         var problem = new ScalarProblem();
@@ -52,17 +52,17 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         var descriptor = new MetaheuristicDescriptor
         { // Supply the configuration values before the constructed object is used.
             Id = "evaluation-limit-test",
-            Name = "Evaluation limit test",
+            Name = "Evaluation limit test", // Set the constructed object's name before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
-            Families = MetaheuristicFamily.Other,
-            Mechanisms = MetaheuristicMechanism.None,
-            SearchSpaces = SearchSpaceKind.Continuous
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            Mechanisms = MetaheuristicMechanism.None, // Set the constructed object's mechanisms before using it.
+            SearchSpaces = SearchSpaceKind.Continuous // Set the constructed object's search spaces before using it.
         }; // Keep the completed fixture settings together as one input.
 
         OptimizationContext<double>? context = null; // Start without the context carrying run state and services; populate it only when the operation finds a suitable value.
         var problem = new ScalarProblem
         { // Supply the configuration values before the constructed object is used.
-            OnSenseRead = () => context?.RegisterExternalProbeEvaluation(1.0)
+            OnSenseRead = () => context?.RegisterExternalProbeEvaluation(1.0) // Set the constructed object's on sense read before using it.
         }; // Keep the completed fixture settings together as one input.
         context = new OptimizationContext<double>( // Update the context carrying run state and services for the current search step.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.

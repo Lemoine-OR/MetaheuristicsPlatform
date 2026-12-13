@@ -4,8 +4,8 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repos
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$pagePath = Join-Path $Root "docs\pages\reference-grade\parameter-schema-registry.md"
-$sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\ReferenceGrade\ParameterSchemaRegistry.cs"
+$pagePath = Join-Path $Root "docs\pages\reference-grade\parameter-schema-registry.md" # Resolve the input path used for the subsequent read or validation.
+$sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\ReferenceGrade\ParameterSchemaRegistry.cs" # Resolve the input path used for the subsequent read or validation.
 
 foreach ($path in @($pagePath,$sourcePath)) { # Process the current source or artifact path before advancing the input collection.
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.

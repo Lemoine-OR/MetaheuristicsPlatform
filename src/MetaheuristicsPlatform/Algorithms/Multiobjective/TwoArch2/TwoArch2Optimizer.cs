@@ -17,15 +17,15 @@ public sealed class TwoArch2Optimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.TwoArch2,
-            Name = "Two_Arch2",
-            Acronym = "Two_Arch2",
+            Name = "Two_Arch2", // Set the constructed object's name before using it.
+            Acronym = "Two_Arch2", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-            Mechanisms = MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = new[] { TwoArch2References.WangJiaoYao2015 }
-        };
+            References = new[] { TwoArch2References.WangJiaoYao2015 } // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -58,32 +58,32 @@ public sealed class TwoArch2Optimizer :
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         List<MoCandidate> convergenceArchive =
-            UpdateConvergenceArchive(
+            UpdateConvergenceArchive( // Compute convergence archive from the inputs supplied in the following call.
                 population, // Pass the parent population to UpdateConvergenceArchive.
                 parameters.ConvergenceArchiveSize, // Use the configured convergence archive size for this operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
         List<MoCandidate> diversityArchive =
-            UpdateDiversityArchive(
+            UpdateDiversityArchive( // Compute diversity archive from the inputs supplied in the following call.
                 population, // Pass the parent population to UpdateDiversityArchive.
-                convergenceArchive,
+                convergenceArchive, // Carry the computed convergence archive into UpdateDiversityArchive.
                 parameters.DiversityArchiveSize, // Use the configured diversity archive size for this operation.
                 parameters.DiversityNormExponent, // Use the configured diversity norm exponent for this operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
         double mutationProbability =
-            parameters.MutationProbability < 0
+            parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
-             generation < parameters.MaximumGenerations;
+             generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             List<MoCandidate> mating =
-                new(
+                new( // Construct the value used for mating before invoking its consumers.
                     convergenceArchive.Count +
                     diversityArchive.Count);
 
@@ -95,23 +95,23 @@ public sealed class TwoArch2Optimizer :
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             List<MoCandidate> offspring =
-                new(parameters.PopulationSize);
+                new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count <
                    parameters.PopulationSize)
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
-                    MultiobjectiveToolkit.Tournament(
+                    MultiobjectiveToolkit.Tournament( // Compute first from the inputs supplied in the following call.
                         mating,
                         random); // Pass the caller's random stream to Tournament.
 
                 MoCandidate second =
-                    MultiobjectiveToolkit.Tournament(
+                    MultiobjectiveToolkit.Tournament( // Compute second from the inputs supplied in the following call.
                         mating,
                         random); // Pass the caller's random stream to Tournament.
 
                 double[] child =
-                    MultiobjectiveToolkit.SbxChild(
+                    MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position,
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
@@ -136,7 +136,7 @@ public sealed class TwoArch2Optimizer :
             } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
-                new(
+                new( // Construct the value used for union before invoking its consumers.
                     convergenceArchive.Count +
                     diversityArchive.Count +
                     offspring.Count);
@@ -147,14 +147,14 @@ public sealed class TwoArch2Optimizer :
 
             convergenceArchive =
                 UpdateConvergenceArchive(
-                    union,
+                    union, // Carry the computed union into UpdateConvergenceArchive.
                     parameters.ConvergenceArchiveSize, // Use the configured convergence archive size for this operation.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             diversityArchive =
                 UpdateDiversityArchive(
-                    union,
-                    convergenceArchive,
+                    union, // Carry the computed union into UpdateDiversityArchive.
+                    convergenceArchive, // Carry the computed convergence archive into UpdateDiversityArchive.
                     parameters.DiversityArchiveSize, // Use the configured diversity archive size for this operation.
                     parameters.DiversityNormExponent, // Use the configured diversity norm exponent for this operation.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
@@ -163,7 +163,7 @@ public sealed class TwoArch2Optimizer :
         } // Finish the current indexed update before advancing generation.
 
         List<MoCandidate> final =
-            new(
+            new( // Construct the value used for final before invoking its consumers.
                 convergenceArchive.Count +
                 diversityArchive.Count);
 
@@ -185,7 +185,7 @@ public sealed class TwoArch2Optimizer :
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Keep the intermediate state for UpdateConvergenceArchive local to this update.
         List<MoCandidate> nondominated =
-            MultiobjectiveAdvancedToolkit.Nondominated(
+            MultiobjectiveAdvancedToolkit.Nondominated( // Compute nondominated from the inputs supplied in the following call.
                 candidates,
                 senses); // Pass the directions for the objective coordinates to Nondominated.
 
@@ -202,7 +202,7 @@ public sealed class TwoArch2Optimizer :
         while (working.Count > size)
         { // Perform one pass while the loop condition still permits progress.
             double[] ideal =
-                MultiobjectiveAdvancedToolkit.IdealPoint(
+                MultiobjectiveAdvancedToolkit.IdealPoint( // Compute ideal from the inputs supplied in the following call.
                     working,
                     senses); // Pass the directions for the objective coordinates to IdealPoint.
 
@@ -220,7 +220,7 @@ public sealed class TwoArch2Optimizer :
             working.RemoveAt(remove);
         } // Return to the condition before attempting another pass.
 
-        return working;
+        return working; // Pass the resulting working back to the caller.
     } // Finish the update before the next search step observes the resulting state.
 
     private static List<MoCandidate> UpdateDiversityArchive(
@@ -231,7 +231,7 @@ public sealed class TwoArch2Optimizer :
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Keep the intermediate state for UpdateDiversityArchive local to this update.
         List<MoCandidate> pool =
-            MultiobjectiveAdvancedToolkit.Nondominated(
+            MultiobjectiveAdvancedToolkit.Nondominated( // Compute pool from the inputs supplied in the following call.
                 candidates,
                 senses) // Pass the directions for the objective coordinates to Nondominated.
             .Select(MultiobjectiveToolkit.Clone)
@@ -240,7 +240,7 @@ public sealed class TwoArch2Optimizer :
         List<MoCandidate> selected = new();
 
         if (pool.Count == 0)
-            return selected;
+            return selected; // Pass the resulting selected back to the caller.
 
         while (selected.Count < size &&
                pool.Count > 0)
@@ -252,7 +252,7 @@ public sealed class TwoArch2Optimizer :
             for (int i = 0; i < pool.Count; i++)
             { // Process the current item selected by the i index.
                 double[] direction =
-                    MultiobjectiveAdvancedToolkit.UnitDirection(
+                    MultiobjectiveAdvancedToolkit.UnitDirection( // Compute direction from the inputs supplied in the following call.
                         pool[i],
                         candidates,
                         senses); // Pass the directions for the objective coordinates to UnitDirection.
@@ -266,7 +266,7 @@ public sealed class TwoArch2Optimizer :
                 foreach (MoCandidate anchor in anchors)
                 { // Handle the current anchor from the input sequence.
                     double[] other =
-                        MultiobjectiveAdvancedToolkit.UnitDirection(
+                        MultiobjectiveAdvancedToolkit.UnitDirection( // Compute other from the inputs supplied in the following call.
                             anchor,
                             candidates,
                             senses); // Pass the directions for the objective coordinates to UnitDirection.
@@ -274,7 +274,7 @@ public sealed class TwoArch2Optimizer :
                     double lp = 0.0;
 
                     for (int objective = 0;
-                         objective < direction.Length;
+                         objective < direction.Length; // Keep this pass within the range ending at direction.Length.
                          objective++) // Advance the objective value after accounting for the current item.
                         lp +=
                             Math.Pow( // Apply the specified exponent to the supplied base.
@@ -290,8 +290,8 @@ public sealed class TwoArch2Optimizer :
 
                     nearest =
                         Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                            nearest,
-                            lp);
+                            nearest, // Use this as the first value in the min comparison.
+                            lp); // Compare against this second value before choosing the min.
                 } // Finish the current anchor before advancing the sequence.
 
                 if (double.IsPositiveInfinity(nearest))
@@ -313,6 +313,6 @@ public sealed class TwoArch2Optimizer :
             pool.RemoveAt(bestIndex);
         } // Return to the condition before attempting another pass.
 
-        return selected;
+        return selected; // Pass the resulting selected back to the caller.
     } // Finish the update before the next search step observes the resulting state.
 } // End the scope of the members that make up TwoArch2Optimizer.

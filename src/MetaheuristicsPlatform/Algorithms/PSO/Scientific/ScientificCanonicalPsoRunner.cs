@@ -10,19 +10,19 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 internal static class ScientificCanonicalPsoRunner
 { // Keep the implementation and owned state for ScientificCanonicalPsoRunner within this type.
     internal static OptimizationResult<double[]> Optimize(
-        MetaheuristicDescriptor descriptor,
+        MetaheuristicDescriptor descriptor, // Use the implementation descriptor supplied by the caller.
         string variant,
-        IOptimizationProblem<double[]> problem,
-        int swarmSize,
-        int maximumIterations,
+        IOptimizationProblem<double[]> problem, // Use the problem definition supplied by the caller.
+        int swarmSize, // Use the number of particles in the swarm supplied by the caller.
+        int maximumIterations, // Use the iteration limit supplied by the caller.
         double cognitiveCoefficient,
         double socialCoefficient,
         double initialVelocityRangeFraction,
         IPsoVelocityDynamics dynamics,
-        ISolutionCloner<double[]> solutionCloner,
+        ISolutionCloner<double[]> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
-        OptimizationOptions? options,
-        IOptimizationCallback<double[]>? callback,
+        OptimizationOptions? options, // Use the configured execution controls supplied by the caller.
+        IOptimizationCallback<double[]>? callback, // Use the progress observer supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
@@ -73,7 +73,7 @@ internal static class ScientificCanonicalPsoRunner
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
             RequireFinite(fitness);
-            personalBestFitness[particle] = fitness;
+            personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -95,7 +95,7 @@ internal static class ScientificCanonicalPsoRunner
 
             state = new ScientificCanonicalPsoState( // Update the current algorithm state for the current search step.
                 iteration - 1,
-                variant,
+                variant, // Carry the computed variant into ScientificCanonicalPsoState.
                 swarmSize, // Capture the number of particles in the swarm in the state snapshot.
                 personalBestFitness[bestIndex]);
 
@@ -127,7 +127,7 @@ internal static class ScientificCanonicalPsoRunner
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    personalBestFitness[particle] = fitness;
+                    personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
                     Array.Copy(positions[particle], personalBest[particle], dimension);
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -136,10 +136,10 @@ internal static class ScientificCanonicalPsoRunner
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing particle.
 
-            bestIndex = BestIndex(personalBestFitness, problem.Sense);
+            bestIndex = BestIndex(personalBestFitness, problem.Sense); // Refresh the best index before downstream comparisons or updates.
             state = new ScientificCanonicalPsoState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
-                variant,
+                variant, // Carry the computed variant into ScientificCanonicalPsoState.
                 swarmSize, // Capture the number of particles in the swarm in the state snapshot.
                 personalBestFitness[bestIndex]);
 
@@ -161,8 +161,8 @@ internal static class ScientificCanonicalPsoRunner
     { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++)
-            result[row] = new double[columns];
-        return result;
+            result[row] = new double[columns]; // Store this step's value in the selected entry of result.
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)

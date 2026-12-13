@@ -51,22 +51,22 @@ public sealed class ConfigurationRepetitionMemory
             } // Continue into the operation only when the guard permits it.
 
             long visits = checked(previous.VisitCount + 1);
-            _entries[signature] = new Entry(iteration, visits);
+            _entries[signature] = new Entry(iteration, visits); // Store this step's value in the selected entry of _entries.
 
             return new TabuSearchRepetitionObservation( // Package this path's result using TabuSearchRepetitionObservation.
-                isRepetition: true,
+                isRepetition: true, // Set the is repetition input explicitly for TabuSearchRepetitionObservation.
                 previousIteration: previous.LastIteration, // Supply the iteration value explicitly at this interface boundary.
                 cycleLength,
-                visitCount: visits);
+                visitCount: visits); // Set the visit count input explicitly for TabuSearchRepetitionObservation.
         } // Finish handling the existing entry before leaving the lookup branch.
 
         _entries.Add(signature, new Entry(iteration, 1));
 
         return new TabuSearchRepetitionObservation( // Package this path's result using TabuSearchRepetitionObservation.
-            isRepetition: false,
+            isRepetition: false, // Set the is repetition input explicitly for TabuSearchRepetitionObservation.
             previousIteration: -1, // Supply the iteration value explicitly at this interface boundary.
-            cycleLength: 0,
-            visitCount: 1);
+            cycleLength: 0, // Set the cycle length input explicitly for TabuSearchRepetitionObservation.
+            visitCount: 1); // Set the visit count input explicitly for TabuSearchRepetitionObservation.
     } // End Observe after resolving its result or failure path.
 
     /// <summary>Discards the stored observations and resets the memory.</summary>

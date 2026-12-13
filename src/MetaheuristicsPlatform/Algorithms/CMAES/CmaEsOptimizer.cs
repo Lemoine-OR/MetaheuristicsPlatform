@@ -19,9 +19,9 @@ public sealed class CmaEsOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CmaEs,
-            Name = "Covariance Matrix Adaptation Evolution Strategy",
-            Acronym = "CMA-ES",
-            SolutionModel =
+            Name = "Covariance Matrix Adaptation Evolution Strategy", // Set the constructed object's name before using it.
+            Acronym = "CMA-ES", // Set the constructed object's acronym before using it.
+            SolutionModel = // Set the constructed object's solution model before using it.
                 MetaheuristicSolutionModel.Population,
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Evolutionary,
@@ -37,12 +37,12 @@ public sealed class CmaEsOptimizer :
                 CmaEsReferences.HansenOstermeier2001,
                 CmaEsReferences.HansenMullerKoumoutsakos2003
             ] // Complete the sequence before passing its elements to the next operation.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public CmaEsParameters CreateDefaultParameters() => // Expose the default configuration separately from the active run.
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
     /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
@@ -86,7 +86,7 @@ public sealed class CmaEsOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         int lambda =
-            parameters.PopulationSize > 0
+            parameters.PopulationSize > 0 // Resolve lambda using the condition that selects the appropriate value.
                 ? parameters.PopulationSize
                 : 4 +
                   (int)Math.Floor(
@@ -135,7 +135,7 @@ public sealed class CmaEsOptimizer :
             1.0 +
             (2.0 *
              Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                 0.0,
+                 0.0, // Use this as the first value in the max comparison.
                  Math.Sqrt( // Take the square root of the expression assembled below.
                      (muEffective - 1.0) /
                      (n + 1.0)) -
@@ -154,8 +154,8 @@ public sealed class CmaEsOptimizer :
 
         double cMu =
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
-                1.0 - c1,
-                (2.0 *
+                1.0 - c1, // Use this as the first value in the min comparison.
+                (2.0 * // Compare against this second value before choosing the min.
                  (muEffective -
                   2.0 +
                   (1.0 / muEffective))) /
@@ -174,24 +174,24 @@ public sealed class CmaEsOptimizer :
                 parameters); // Pass the method-specific settings to ResolveInitialMean.
 
         double sigma =
-            ResolveInitialStepSize(
+            ResolveInitialStepSize( // Compute sigma from the inputs supplied in the following call.
                 continuousProblem.SearchSpace, // Use the dimension and bounds from the checked continuous problem contract.
                 parameters); // Pass the method-specific settings to ResolveInitialStepSize.
 
         double[] covariance =
-            new double[dimension * dimension];
+            new double[dimension * dimension]; // Reserve the ordered storage for covariance before its entries are used.
 
         double[] eigenvectors =
-            new double[dimension * dimension];
+            new double[dimension * dimension]; // Reserve the ordered storage for eigenvectors before its entries are used.
 
         double[] axisScales =
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            covariance[(i * dimension) + i] = 1.0;
-            eigenvectors[(i * dimension) + i] = 1.0;
-            axisScales[i] = 1.0;
+            covariance[(i * dimension) + i] = 1.0; // Store this step's value in the selected entry of covariance.
+            eigenvectors[(i * dimension) + i] = 1.0; // Store this step's value in the selected entry of eigenvectors.
+            axisScales[i] = 1.0; // Store this step's value in the selected entry of axisScales.
         } // Finish the current indexed update before advancing i.
 
         double conditionNumber = 1.0;
@@ -206,23 +206,23 @@ public sealed class CmaEsOptimizer :
             new double[lambda][]; // Allocate the array that will hold the parent population.
 
         double[][] normalizedSteps =
-            new double[lambda][];
+            new double[lambda][]; // Reserve the ordered storage for normalized steps before its entries are used.
 
         double[] fitness = // Allocate storage for the fitness data before filling its entries.
             new double[lambda]; // Allocate the array that will hold the fitness data.
 
         int[] order =
-            new int[lambda];
+            new int[lambda]; // Reserve the ordered storage for order before its entries are used.
 
         for (int k = 0; k < lambda; k++)
         { // Process the current item selected by the k index.
             population[k] = // Write the indexed entry from the parent population into its indexed slot.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-            normalizedSteps[k] =
+            normalizedSteps[k] = // Store this step's value in the selected entry of normalizedSteps.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-            order[k] = k;
+            order[k] = k; // Store this step's value in the selected entry of order.
         } // Finish the current indexed update before advancing k.
 
         double[] z =
@@ -238,7 +238,7 @@ public sealed class CmaEsOptimizer :
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         var gaussian =
-            new CmaEsGaussianSampler();
+            new CmaEsGaussianSampler(); // Construct the value used for gaussian before invoking its consumers.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
@@ -252,17 +252,17 @@ public sealed class CmaEsOptimizer :
 
         CmaEsState state =
             new( // Construct the value that holds the current algorithm state.
-                Generation: 0,
-                PopulationSize: lambda,
-                ParentCount: mu,
-                StepSize: sigma,
-                ConditionNumberEstimate: conditionNumber,
-                GenerationBestFitness: null);
+                Generation: 0, // Set the generation input explicitly for the target-typed constructor.
+                PopulationSize: lambda, // Set the population size input explicitly for the target-typed constructor.
+                ParentCount: mu, // Set the parent count input explicitly for the target-typed constructor.
+                StepSize: sigma, // Set the step size input explicitly for the target-typed constructor.
+                ConditionNumberEstimate: conditionNumber, // Set the condition number estimate input explicitly for the target-typed constructor.
+                GenerationBestFitness: null); // Set the generation best fitness input explicitly for the target-typed constructor.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int generation = 1; // Index this pass using the configured generation limit as its boundary.
-             generation <= parameters.MaximumGenerations;
+             generation <= parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -296,7 +296,7 @@ public sealed class CmaEsOptimizer :
                 } // Finish the current indexed update before advancing i.
 
                 continuousProblem.SearchSpace.Clamp(
-                    candidate.AsSpan());
+                    candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double[] step = // Read the size of the proposed update from the relevant indexed position.
                     normalizedSteps[k];
@@ -311,12 +311,12 @@ public sealed class CmaEsOptimizer :
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new CmaEsState(
-                        Generation: generation - 1,
-                        PopulationSize: lambda,
-                        ParentCount: mu,
-                        StepSize: sigma,
-                        ConditionNumberEstimate: conditionNumber,
-                        GenerationBestFitness: generationBest);
+                        Generation: generation - 1, // Set the generation input explicitly for CmaEsState.
+                        PopulationSize: lambda, // Set the population size input explicitly for CmaEsState.
+                        ParentCount: mu, // Set the parent count input explicitly for CmaEsState.
+                        StepSize: sigma, // Set the step size input explicitly for CmaEsState.
+                        ConditionNumberEstimate: conditionNumber, // Set the condition number estimate input explicitly for CmaEsState.
+                        GenerationBestFitness: generationBest); // Set the generation best fitness input explicitly for CmaEsState.
 
                 double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -387,7 +387,7 @@ public sealed class CmaEsOptimizer :
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                deltaMean[i] =
+                deltaMean[i] = // Store this step's value in the selected entry of deltaMean.
                     (mean[i] -
                      oldMean[i]) /
                     sigma;
@@ -407,7 +407,7 @@ public sealed class CmaEsOptimizer :
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                pSigma[i] =
+                pSigma[i] = // Store this step's value in the selected entry of pSigma.
                     ((1.0 - cSigma) *
                      pSigma[i]) +
                     (sigmaPathScale *
@@ -434,7 +434,7 @@ public sealed class CmaEsOptimizer :
                  (2.0 / (n + 1.0)));
 
             double covariancePathScale =
-                hSigma
+                hSigma // Resolve covariance path scale using the condition that selects the appropriate value.
                     ? Math.Sqrt(
                           cC *
                           (2.0 - cC) *
@@ -443,7 +443,7 @@ public sealed class CmaEsOptimizer :
 
             for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
-                pC[i] =
+                pC[i] = // Store this step's value in the selected entry of pC.
                     ((1.0 - cC) *
                      pC[i]) +
                     (covariancePathScale *
@@ -461,12 +461,12 @@ public sealed class CmaEsOptimizer :
                       (2.0 - cC));
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
-                 row < dimension;
-                 row++)
+                 row < dimension; // Keep this pass within the range ending at dimension.
+                 row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
                 for (int column = 0;
-                     column <= row;
-                     column++)
+                     column <= row; // Keep this pass within the range ending at row.
+                     column++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the column index.
                     int rc =
                         (row * dimension) +
@@ -484,8 +484,8 @@ public sealed class CmaEsOptimizer :
                     double rankMu = 0.0;
 
                     for (int rank = 0;
-                         rank < mu;
-                         rank++)
+                         rank < mu; // Keep this pass within the range ending at mu.
+                         rank++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the rank index.
                         int index =
                             order[rank];
@@ -509,10 +509,10 @@ public sealed class CmaEsOptimizer :
                             "CMA-ES covariance update became non-finite.");
                     } // Keep the validation failure inside the guard condition.
 
-                    covariance[rc] =
+                    covariance[rc] = // Store this step's value in the selected entry of covariance.
                         updated;
 
-                    covariance[
+                    covariance[ // Store this step's value in the selected entry of covariance.
                         (column * dimension) +
                         row] =
                         updated;
@@ -555,11 +555,11 @@ public sealed class CmaEsOptimizer :
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new CmaEsState(
                     Generation: generation, // Capture the current generation index in the state snapshot.
-                    PopulationSize: lambda,
-                    ParentCount: mu,
-                    StepSize: sigma,
-                    ConditionNumberEstimate: conditionNumber,
-                    GenerationBestFitness: generationBest);
+                    PopulationSize: lambda, // Set the population size input explicitly for CmaEsState.
+                    ParentCount: mu, // Set the parent count input explicitly for CmaEsState.
+                    StepSize: sigma, // Set the step size input explicitly for CmaEsState.
+                    ConditionNumberEstimate: conditionNumber, // Set the condition number estimate input explicitly for CmaEsState.
+                    GenerationBestFitness: generationBest); // Set the generation best fitness input explicitly for CmaEsState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 generationBest,
@@ -584,7 +584,7 @@ public sealed class CmaEsOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static double[] BuildPositiveWeights(
-        int parentCount)
+        int parentCount) // Use the caller's parent count to scope this operation.
     { // Prepare the local state needed to produce the result of BuildPositiveWeights.
         double[] weights = // Allocate storage for the configured weight data before filling its entries.
             new double[parentCount]; // Allocate the array that will hold the configured weight data.
@@ -592,8 +592,8 @@ public sealed class CmaEsOptimizer :
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int rank = 0;
-             rank < parentCount;
-             rank++)
+             rank < parentCount; // Keep this pass within the range ending at parentCount.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             double weight =
                 Math.Log( // Compute the configured weight data using the operation and inputs below.
@@ -608,8 +608,8 @@ public sealed class CmaEsOptimizer :
         } // Finish the current indexed update before advancing rank.
 
         for (int rank = 0;
-             rank < parentCount;
-             rank++)
+             rank < parentCount; // Keep this pass within the range ending at parentCount.
+             rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             weights[rank] /= // Normalize the indexed entry from the configured weight data by the supplied divisor.
                 sum;
@@ -620,7 +620,7 @@ public sealed class CmaEsOptimizer :
 
     private static double[] ResolveInitialMean(
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        CmaEsParameters parameters)
+        CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         int dimension =
             searchSpace.Dimension;
@@ -658,17 +658,17 @@ public sealed class CmaEsOptimizer :
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            center[i] =
+            center[i] = // Store this step's value in the selected entry of center.
                 0.5 *
                 (lower[i] + upper[i]);
         } // Finish the current indexed update before advancing i.
 
-        return center;
+        return center; // Pass the resulting center back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double ResolveInitialStepSize(
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        CmaEsParameters parameters)
+        CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         if (parameters.InitialStepSize.HasValue)
         {
@@ -709,7 +709,7 @@ public sealed class CmaEsOptimizer :
                 "Unable to derive a valid default CMA-ES initial step size.");
         } // Keep the validation failure inside the guard condition.
 
-        return sigma;
+        return sigma; // Pass the resulting sigma back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double EuclideanNorm(

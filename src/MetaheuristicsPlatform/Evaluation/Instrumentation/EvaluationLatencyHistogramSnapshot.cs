@@ -46,7 +46,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
                 2.0,
                 bucketIndex + 1);
 
-        return TimeSpan.FromSeconds(
+        return TimeSpan.FromSeconds( // Return the result of the operation configured by the following arguments.
             upperTicks /
             System.Diagnostics.Stopwatch.Frequency);
     } // End the lookup after resolving the requested value or its failure path.

@@ -14,36 +14,36 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
         int cloneCount = 0; // Track the clone count separately from the candidate data.
 
         var executor =
-            new ClonedTrajectoryStepExecutor<
+            new ClonedTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 IntSolution,
                 AddMove>(
                 new AddMoveOperator(),
                 (
-                    in IntSolution solution) =>
+                    in IntSolution solution) => // Use the solution representation supplied by the caller.
                 { // Keep the callback's work scoped to the current invocation.
                     cloneCount++; // Advance the clone count before processing the next candidate.
                     return solution; // Return the solution representation to the caller.
                 },
                 static (
-                    in IntSolution solution) =>
+                    in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy(),
                 new AddMoveDeltaEvaluator());
 
         IntSolution solution =
-            new(10);
+            new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
         AddMove move =
-            new(+1);
+            new(+1); // Construct the value used for move before invoking its consumers.
 
         TrajectoryStepResult result =
-            executor.Execute(
+            executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
-                currentObjective: 10.0,
-                bestObjective: 10.0,
+                currentObjective: 10.0, // Set the current objective input explicitly for Execute.
+                bestObjective: 10.0, // Set the best objective input explicitly for Execute.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -66,32 +66,32 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
     public void AcceptedMoveReplacesValueTypeSolution()
     { // Set up the input and exercise the contract under test.
         var executor =
-            new ClonedTrajectoryStepExecutor<
+            new ClonedTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 IntSolution,
                 AddMove>(
                 new AddMoveOperator(),
                 static (
-                    in IntSolution solution) =>
+                    in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution,
                 static (
-                    in IntSolution solution) =>
+                    in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy());
 
         IntSolution solution =
-            new(10);
+            new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
         AddMove move =
-            new(-2);
+            new(-2); // Construct the value used for move before invoking its consumers.
 
         TrajectoryStepResult result =
-            executor.Execute(
+            executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
-                currentObjective: 10.0,
-                bestObjective: 10.0,
+                currentObjective: 10.0, // Set the current objective input explicitly for Execute.
+                bestObjective: 10.0, // Set the best objective input explicitly for Execute.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -123,7 +123,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
             AddMove>
     { // Keep scenario setup and checks for AddMoveOperator together.
         public void Apply(
-            ref IntSolution solution,
+            ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move)
         { // Apply the proposed operation to the supplied candidate or state.
             solution = // Update the solution representation for the current search step.
@@ -139,10 +139,10 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
             AddMove>
     { // Keep scenario setup and checks for AddMoveDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
-            in IntSolution solution,
+            in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 currentObjective + // Include the incumbent objective as an additive contribution.

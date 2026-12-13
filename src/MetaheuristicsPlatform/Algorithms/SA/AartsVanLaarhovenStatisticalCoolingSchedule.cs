@@ -41,7 +41,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
         double sigma =
-            RequireStandardDeviation(
+            RequireStandardDeviation( // Compute sigma from the inputs supplied in the following call.
                 in context); // Pass the context carrying run state and services to RequireStandardDeviation.
 
         if (sigma == 0.0)
@@ -64,7 +64,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double RequireStandardDeviation(
-        in SimulatedAnnealingCoolingContext context)
+        in SimulatedAnnealingCoolingContext context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of RequireStandardDeviation.
         if (context.LevelObjectiveSamples < 2)
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -85,7 +85,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         return
             Math.Sqrt( // Take the square root of the expression assembled below.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    0.0,
-                    variance));
+                    0.0, // Use this as the first value in the max comparison.
+                    variance)); // Compare against this second value before choosing the max.
     } // End RequireStandardDeviation after resolving its result or failure path.
 } // End the scope of the members that make up AartsVanLaarhovenStatisticalCoolingSchedule.

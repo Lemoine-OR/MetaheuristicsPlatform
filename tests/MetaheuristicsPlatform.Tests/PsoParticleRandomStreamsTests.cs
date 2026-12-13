@@ -9,24 +9,24 @@ public sealed class PsoParticleRandomStreamsTests // Group the scenarios that ex
     public void SameRootSeed_ProducesSameParticleStreams()
     { // Set up the input and exercise the contract under test.
         var first =
-            new PsoParticleRandomStreams(
+            new PsoParticleRandomStreams( // Construct the value used for first before invoking its consumers.
                 10,
                 123456UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var second =
-            new PsoParticleRandomStreams(
+            new PsoParticleRandomStreams( // Construct the value used for second before invoking its consumers.
                 10,
                 123456UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         for (int particle = 0; // Process the particle at the current swarm index.
-             particle < 10;
+             particle < 10; // Keep this pass within the range ending at 10.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             for (int draw = 0;
-                 draw < 20;
-                 draw++)
+                 draw < 20; // Keep this pass within the range ending at 20.
+                 draw++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the draw index.
                 Assert.Equal( // Compare the observed result with the value required by this scenario.
                     first.Get(particle).NextUInt64(), // Supply the expected value from the fixture's contract.
@@ -39,7 +39,7 @@ public sealed class PsoParticleRandomStreamsTests // Group the scenarios that ex
     public void DifferentParticles_HaveDifferentStreams()
     { // Set up the input and exercise the contract under test.
         var streams =
-            new PsoParticleRandomStreams(
+            new PsoParticleRandomStreams( // Construct the value used for streams before invoking its consumers.
                 2,
                 42UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);

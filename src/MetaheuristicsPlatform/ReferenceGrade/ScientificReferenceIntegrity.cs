@@ -17,7 +17,7 @@ public sealed record LockedScientificReference(
 public static class ScientificReferenceIntegrity // Normalizes and checks the identifiers used by locked scientific references.
 { // Keep the implementation and owned state for ScientificReferenceIntegrity within this type.
     private static readonly Regex DoiPattern =
-        new(
+        new( // Construct the value used for doi pattern before invoking its consumers.
             @"^10\.\d{4,9}/\S+$",
             RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
@@ -43,7 +43,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
             throw new FormatException(
                 "Primary identifier is not a valid DOI.");
 
-        return normalized;
+        return normalized; // Pass the resulting normalized back to the caller.
     } // End NormalizeDoi after resolving its result or failure path.
 
     /// <summary>Derives a fingerprint from the scientific reference set.</summary>
@@ -83,7 +83,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Primary identifiers must be unique in a scientific reference set.");
 
-        return Convert.ToHexString(
+        return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
                 SHA256.HashData(
                     Encoding.UTF8.GetBytes(
                         string.Join("\n", canonical))))

@@ -10,7 +10,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     public void DecodeRepairEvaluate_ComposesInOrder()
     { // Set up the input and exercise the contract under test.
         var pipeline =
-            new EvaluationPipeline<int, MutableSolution>(
+            new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
                     static (candidate, _) =>
                         new MutableSolution(candidate)),
@@ -21,7 +21,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                     false,
                     EvaluationCostHint.Light,
                     EvaluationVariabilityHint.Uniform),
-                repair:
+                repair: // Set the repair input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionRepair<MutableSolution>(
                         static (solution, _) =>
                         { // Keep the callback's work scoped to the current invocation.
@@ -37,7 +37,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
         int candidate = -5;
 
         EvaluationPipelineResult<MutableSolution> result =
-            pipeline.Evaluate(
+            pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -52,13 +52,13 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     public void BaldwinianImprovement_ChangesFitnessButNotCandidate()
     { // Set up the input and exercise the contract under test.
         var pipeline =
-            CreateImprovingPipeline(
+            CreateImprovingPipeline( // Compute pipeline from the inputs supplied in the following call.
                 ImprovementFeedbackMode.Baldwinian);
 
         int candidate = 10;
 
         EvaluationPipelineResult<MutableSolution> result =
-            pipeline.Evaluate(
+            pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -72,13 +72,13 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     public void LamarckianImprovement_ProjectsSolutionBackToValueCandidate()
     { // Set up the input and exercise the contract under test.
         var pipeline =
-            CreateImprovingPipeline(
+            CreateImprovingPipeline( // Compute pipeline from the inputs supplied in the following call.
                 ImprovementFeedbackMode.Lamarckian);
 
         int candidate = 10;
 
         EvaluationPipelineResult<MutableSolution> result =
-            pipeline.Evaluate(
+            pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -101,17 +101,17 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                         static (solution, _) =>
                             solution.Value),
                     new EvaluationCharacteristics(false),
-                    improver:
+                    improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                         new DelegateSolutionImprover<MutableSolution>(
                             static (_, _) => false),
-                    feedbackMode:
+                    feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
                         ImprovementFeedbackMode.Lamarckian));
     } // End the scenario after all assertions have been evaluated.
 
     private static EvaluationPipeline<int, MutableSolution>
         CreateImprovingPipeline(
             ImprovementFeedbackMode mode) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateSolutionDecoder<int, MutableSolution>(
                 static (candidate, _) =>
                     new MutableSolution(candidate)),
@@ -122,22 +122,22 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                 true,
                 EvaluationCostHint.Medium,
                 EvaluationVariabilityHint.Uniform),
-            improver:
+            improver: // Set the improver input explicitly for the target-typed constructor.
                 new DelegateSolutionImprover<MutableSolution>(
                     static (solution, _) =>
                     { // Keep the callback's work scoped to the current invocation.
                         solution.Value /= 2;
                         return true;
                     }),
-            feedbackMode:
+            feedbackMode: // Set the feedback mode input explicitly for the target-typed constructor.
                 mode,
-            feedback:
+            feedback: // Set the feedback input explicitly for the target-typed constructor.
                 mode ==
                     ImprovementFeedbackMode.Lamarckian
                     ? new DelegateLamarckianFeedback<int, MutableSolution>(
                         static (
-                            MutableSolution solution,
-                            ref int candidate,
+                            MutableSolution solution, // Use the solution representation supplied by the caller.
+                            ref int candidate, // Allow this operation to update the candidate solution in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.

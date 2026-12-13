@@ -23,16 +23,16 @@ $Root =
 
 function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the work and temporary values for Get-HistoricalReadmeRequirements local to this helper.
     $docsRoot =
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             $RepositoryRoot `
             "docs"
 
     $testScripts =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             Get-ChildItem `
-                -LiteralPath $docsRoot `
-                -Filter "Test-*.ps1" `
-                -File |
+                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> `
+                -File | # Consider only regular files in this enumeration.
             Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
         ) # Finish collecting the inputs for the next operation.
 
@@ -227,7 +227,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 } # Return control to the caller after Get-HistoricalReadmeRequirements completes.
 
 $builderPath =$builderPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\Build-ProfessionalReadme.ps1"
 
@@ -759,7 +759,7 @@ Write-Host (
     @($historicalReadmeRequirements).Length) -ForegroundColor Green
 
 $historicalQualityPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\Test-ReadmeQuality.ps1"
 
@@ -772,13 +772,13 @@ Write-Host (
 $historicalValidatorCandidates =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (
-                Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+            -LiteralPath ( # Use this path literally so metacharacters do not change the selected input.
+                Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
                     $Root `
                     "docs"
             ) `
-            -Filter "Test-*.ps1" `
-            -File |
+            -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> `
+            -File | # Consider only regular files in this enumeration.
         Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
     ) # Finish collecting the inputs for the next operation.
 

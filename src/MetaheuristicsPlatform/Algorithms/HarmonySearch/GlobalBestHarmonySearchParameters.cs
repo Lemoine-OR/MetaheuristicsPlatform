@@ -29,7 +29,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
-                HarmonyMemorySize,
+                HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
                 "Harmony memory size must be positive.");
         } // Continue into the operation only when the guard permits it.
 
@@ -42,15 +42,15 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         ValidateProbability(
-            HarmonyMemoryConsiderationRate,
+            HarmonyMemoryConsiderationRate, // Use the current harmony memory consideration rate for ValidateProbability.
             nameof(HarmonyMemoryConsiderationRate));
 
         ValidateProbability(
-            MinimumPitchAdjustmentRate,
+            MinimumPitchAdjustmentRate, // Use the current minimum pitch adjustment rate for ValidateProbability.
             nameof(MinimumPitchAdjustmentRate));
 
         ValidateProbability(
-            MaximumPitchAdjustmentRate,
+            MaximumPitchAdjustmentRate, // Use the current maximum pitch adjustment rate for ValidateProbability.
             nameof(MaximumPitchAdjustmentRate));
 
         if (MinimumPitchAdjustmentRate >

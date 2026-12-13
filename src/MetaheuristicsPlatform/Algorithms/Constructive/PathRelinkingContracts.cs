@@ -14,7 +14,7 @@ public interface IPathRelinkingDistance<TSolution>
     int GetDistance( // Returns a finite non-negative integral distance between two solutions.
         in TSolution first,
         in TSolution second,
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 } // End the scope of the members that make up IPathRelinkingDistance.
 
 /// <summary>
@@ -30,9 +30,9 @@ public interface IPathRelinkingNeighborhood<
 { // Keep the implementation and owned state for IPathRelinkingNeighborhood within this type.
     /// <summary>Creates an allocation-free cursor over target-directed path moves.</summary>
     TEnumerator GetEnumerator( // Creates an allocation-free cursor over target-directed path moves.
-        in TSolution current,
+        in TSolution current, // Use the incumbent solution supplied by the caller.
         in TSolution guiding,
-        IOptimizationProblem<TSolution> problem);
+        IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 } // End the scope of the members that make up IPathRelinkingNeighborhood.
 
 /// <summary>Result of one path-relinking invocation.</summary>
@@ -55,8 +55,8 @@ public interface IPathRelinkingProcedure<TSolution>
         in TSolution initiatingSolution,
         double initiatingFitness,
         in TSolution guidingSolution,
-        OptimizationContext<TSolution> context,
-        ISolutionCloner<TSolution> solutionCloner,
+        OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         int maximumPathSteps,
         CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up IPathRelinkingProcedure.
@@ -76,9 +76,9 @@ public interface IAdvancedPathRelinkingProcedure<TSolution> :
         double initiatingFitness,
         in TSolution guidingSolution,
         double guidingFitness,
-        PathRelinkingExecutionOptions executionOptions,
-        OptimizationContext<TSolution> context,
-        ISolutionCloner<TSolution> solutionCloner,
+        PathRelinkingExecutionOptions executionOptions, // Use the configured execution controls supplied by the caller.
+        OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         int maximumPathSteps,
         CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up IAdvancedPathRelinkingProcedure.

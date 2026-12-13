@@ -12,15 +12,15 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.SmsEmoa,
-        Name = "SMS-EMOA",
-        Acronym = "SMS-EMOA",
+        Name = "SMS-EMOA", // Set the constructed object's name before using it.
+        Acronym = "SMS-EMOA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { SmsEmoaReferences.BeumeNaujoksEmmerich2007 }
-    };
+        References = new[] { SmsEmoaReferences.BeumeNaujoksEmmerich2007 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>
@@ -54,13 +54,13 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
             List<MoCandidate> worstFront = fronts[^1];
             int removeIndex;
             if (worstFront.Count == 1)
-                removeIndex = population.IndexOf(worstFront[0]);
-            else
+                removeIndex = population.IndexOf(worstFront[0]); // Refresh the remove index before downstream comparisons or updates.
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 int local = Enumerable.Range(0, worstFront.Count)
                     .OrderBy(index => HypervolumeUtilities.Contribution(worstFront, index, problem.ObjectiveSenses))
                     .First();
-                removeIndex = population.IndexOf(worstFront[local]);
+                removeIndex = population.IndexOf(worstFront[local]); // Refresh the remove index before downstream comparisons or updates.
             } // Finish the alternative path before continuing.
             population.RemoveAt(removeIndex);
         } // Finish the current indexed update before advancing iteration.

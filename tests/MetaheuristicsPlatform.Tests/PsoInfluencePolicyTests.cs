@@ -13,7 +13,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         PsoSocialContext context = CreateFullyConnectedContext(); // Compute the context carrying run state and services once for the operations that follow.
         var policy =
-            new CanonicalBestInfluencePolicy(
+            new CanonicalBestInfluencePolicy( // Construct the value used for policy before invoking its consumers.
                 2.05,
                 2.05);
 
@@ -55,11 +55,11 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         double[] fitness = { 3.0, 2.0, 1.0 };
 
         var topology =
-            new FullyConnectedTopology(
-                includeSelf: true);
+            new FullyConnectedTopology( // Construct the value used for topology before invoking its consumers.
+                includeSelf: true); // Set the include self input explicitly for FullyConnectedTopology.
 
         NeighborhoodGraph graph =
-            topology.CreateGraph(
+            topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
                     3,
                     0,
@@ -67,7 +67,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 new Xoshiro256StarStarRandomSource(1UL));
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new PsoSocialContext(
+            new PsoSocialContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 positions, // Pass the particle coordinates to PsoSocialContext.
                 personalBest, // Pass the particle's historical best state to PsoSocialContext.
                 fitness, // Pass the fitness data to PsoSocialContext.
@@ -75,8 +75,8 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 OptimizationSense.Minimize);
 
         var fips =
-            new FullyInformedInfluencePolicy(
-                totalAccelerationCoefficient: 4.1);
+            new FullyInformedInfluencePolicy( // Construct the value used for fips before invoking its consumers.
+                totalAccelerationCoefficient: 4.1); // Set the total acceleration coefficient input explicitly for FullyInformedInfluencePolicy.
 
         double[] attraction = new double[1];
 
@@ -114,12 +114,12 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         double[] fitness = { 1, 2, 3, 4, 5 };
 
         var ring =
-            new RingTopology(
-                radius: 1,
-                includeSelf: true);
+            new RingTopology( // Construct the value used for ring before invoking its consumers.
+                radius: 1, // Set the radius input explicitly for RingTopology.
+                includeSelf: true); // Set the include self input explicitly for RingTopology.
 
         NeighborhoodGraph graph =
-            ring.CreateGraph(
+            ring.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
                     5,
                     0,
@@ -127,7 +127,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 new Xoshiro256StarStarRandomSource(1UL));
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new PsoSocialContext(
+            new PsoSocialContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 positions, // Pass the particle coordinates to PsoSocialContext.
                 personalBest, // Pass the particle's historical best state to PsoSocialContext.
                 fitness, // Pass the fitness data to PsoSocialContext.
@@ -135,7 +135,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 OptimizationSense.Minimize);
 
         var fips =
-            new FullyInformedInfluencePolicy(3.0);
+            new FullyInformedInfluencePolicy(3.0); // Construct the value used for fips before invoking its consumers.
 
         double[] attraction = new double[1];
 
@@ -157,10 +157,10 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
             CreateFullyConnectedContext(); // Compute the context carrying run state and services using the operation and inputs below.
 
         var fips =
-            new FullyInformedInfluencePolicy(4.1);
+            new FullyInformedInfluencePolicy(4.1); // Construct the value used for fips before invoking its consumers.
 
         var weighted =
-            new WeightedFullyInformedInfluencePolicy(
+            new WeightedFullyInformedInfluencePolicy( // Construct the value used for weighted before invoking its consumers.
                 4.1,
                 EqualInformerWeightProvider.Instance);
 
@@ -206,11 +206,11 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         }; // Complete the ordered fixture data before the next operation.
 
         var topology =
-            new FullyConnectedTopology(
-                includeSelf: true);
+            new FullyConnectedTopology( // Construct the value used for topology before invoking its consumers.
+                includeSelf: true); // Set the include self input explicitly for FullyConnectedTopology.
 
         NeighborhoodGraph graph =
-            topology.CreateGraph(
+            topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
                     3,
                     0,

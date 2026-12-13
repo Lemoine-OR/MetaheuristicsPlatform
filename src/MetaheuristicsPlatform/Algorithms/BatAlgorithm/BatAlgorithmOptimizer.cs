@@ -17,8 +17,8 @@ public sealed class BatAlgorithmOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.BatAlgorithm,
-            Name = "Bat Algorithm",
-            Acronym = "BA",
+            Name = "Bat Algorithm", // Set the constructed object's name before using it.
+            Acronym = "BA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
@@ -26,8 +26,8 @@ public sealed class BatAlgorithmOptimizer :
                 MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [BatAlgorithmReferences.Yang2010]
-        };
+            References = [BatAlgorithmReferences.Yang2010] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -84,12 +84,12 @@ public sealed class BatAlgorithmOptimizer :
             new double[n]; // Allocate the array that will hold the objective coordinates.
 
         double[] loudness =
-            Enumerable.Repeat(
+            Enumerable.Repeat( // Compute loudness from the inputs supplied in the following call.
                 parameters.InitialLoudness, // Use the configured initial loudness for this operation.
                 n).ToArray();
 
         double[] pulseRates =
-            Enumerable.Repeat(
+            Enumerable.Repeat( // Compute pulse rates from the inputs supplied in the following call.
                 parameters.InitialPulseRate, // Use the configured initial pulse rate for this operation.
                 n).ToArray();
 
@@ -113,10 +113,10 @@ public sealed class BatAlgorithmOptimizer :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state =
-            new BatAlgorithmState(
+            new BatAlgorithmState( // Construct the value used for the current algorithm state before invoking its consumers.
                 0,
                 BatAlgorithmPhase.Initialization,
-                n,
+                n, // Carry the computed n into BatAlgorithmState.
                 0,
                 parameters.InitialLoudness, // Use the configured initial loudness for this operation.
                 null);
@@ -149,13 +149,13 @@ public sealed class BatAlgorithmOptimizer :
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
-             iteration <= parameters.MaximumIterations;
+             iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
              iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex = // Keep the best index available while comparing subsequent candidates.
-                BestIndex(
+                BestIndex( // Compute best index from the inputs supplied in the following call.
                     objectives, // Pass the objective coordinates to BestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
@@ -172,9 +172,9 @@ public sealed class BatAlgorithmOptimizer :
                 new BatAlgorithmState(
                     iteration - 1,
                     BatAlgorithmPhase.Search,
-                    n,
+                    n, // Carry the computed n into BatAlgorithmState.
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
-                    meanLoudness,
+                    meanLoudness, // Carry the computed mean loudness into BatAlgorithmState.
                     objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -221,7 +221,7 @@ public sealed class BatAlgorithmOptimizer :
                 }
 
                 searchSpace.Clamp(
-                    candidate.AsSpan());
+                    candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -231,7 +231,7 @@ public sealed class BatAlgorithmOptimizer :
                 RequireFinite(candidateObjective);
 
                 bool improvesGlobalBest =
-                    problem.Sense.IsBetter(
+                    problem.Sense.IsBetter( // Compute improves global best from the inputs supplied in the following call.
                         candidateObjective, // Pass the proposed candidate objective to IsBetter.
                         bestObjective); // Pass the best objective recorded so far to IsBetter.
 
@@ -250,10 +250,10 @@ public sealed class BatAlgorithmOptimizer :
                     bestObjective = // Update the best objective recorded so far for the current search step.
                         candidateObjective;
 
-                    loudness[i] *=
+                    loudness[i] *= // Scale the selected entry of loudness in place.
                         parameters.LoudnessDecay;
 
-                    pulseRates[i] =
+                    pulseRates[i] = // Store this step's value in the selected entry of pulseRates.
                         parameters.InitialPulseRate *
                         (
                             1.0 -
@@ -268,9 +268,9 @@ public sealed class BatAlgorithmOptimizer :
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with
                     {
-                        AcceptedMoves = acceptedMoves,
-                        MeanLoudness = loudness.Average()
-                    };
+                        AcceptedMoves = acceptedMoves, // Set the constructed object's accepted moves before using it.
+                        MeanLoudness = loudness.Average() // Set the constructed object's mean loudness before using it.
+                    }; // Complete the initialized value before exposing it to subsequent work.
 
                 StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                     context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -279,7 +279,7 @@ public sealed class BatAlgorithmOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            bestIndex =
+            bestIndex = // Refresh the best index before downstream comparisons or updates.
                 BestIndex(
                     objectives, // Pass the objective coordinates to BestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
@@ -288,7 +288,7 @@ public sealed class BatAlgorithmOptimizer :
                 new BatAlgorithmState(
                     iteration, // Capture the current iteration index in the state snapshot.
                     BatAlgorithmPhase.CompletedIteration,
-                    n,
+                    n, // Carry the computed n into BatAlgorithmState.
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
                     loudness.Average(),
                     objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
@@ -312,7 +312,7 @@ public sealed class BatAlgorithmOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static int BestIndex(
-        ReadOnlySpan<double> values,
+        ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
@@ -320,8 +320,8 @@ public sealed class BatAlgorithmOptimizer :
         for (int i = 1; i < values.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
-                    values[i],
-                    values[best]))
+                    values[i], // Interpret the indexed entry from the coordinate values in the comparison without recomputing it.
+                    values[best])) // Interpret the indexed entry from the coordinate values in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
                 best = i; // Update the best solution retained so far for the current search step.
             } // Keep the improvement update within the successful comparison branch.

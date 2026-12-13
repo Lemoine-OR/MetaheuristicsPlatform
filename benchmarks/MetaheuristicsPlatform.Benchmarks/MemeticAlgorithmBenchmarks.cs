@@ -24,22 +24,22 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
         { // Supply the configuration values before the constructed object is used.
             PopulationSize = 32, // Fix the initial population size for this scenario.
             MaximumGenerations = 5, // Bound the number of generations used by this verification workload.
-            CrossoverProbability = 0.9,
-            MutationProbability = 0.0,
-            EliteCount = 1
+            CrossoverProbability = 0.9, // Set the constructed object's crossover probability before using it.
+            MutationProbability = 0.0, // Set the constructed object's mutation probability before using it.
+            EliteCount = 1 // Set the constructed object's elite count before using it.
         }; // Keep the completed fixture settings together as one input.
 
     private readonly MemeticAlgorithmParameters _memeticParameters =
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
-            GeneticAlgorithm =
+            GeneticAlgorithm = // Set the constructed object's genetic algorithm before using it.
                 new GeneticAlgorithmParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 32, // Fix the initial population size for this scenario.
                     MaximumGenerations = 5, // Bound the number of generations used by this verification workload.
-                    CrossoverProbability = 0.9,
-                    MutationProbability = 0.0,
-                    EliteCount = 1
+                    CrossoverProbability = 0.9, // Set the constructed object's crossover probability before using it.
+                    MutationProbability = 0.0, // Set the constructed object's mutation probability before using it.
+                    EliteCount = 1 // Set the constructed object's elite count before using it.
                 } // Finish setting the selected fields before passing the constructed object onward.
         }; // Keep the completed fixture settings together as one input.
 
@@ -47,7 +47,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     public double GenerationalGa()
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new GenerationalGeneticAlgorithmOptimizer<int>(
+            new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 _initializer,
                 _selection,
                 _crossover,
@@ -65,7 +65,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     public double MemeticLayerDisabled()
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new MemeticAlgorithmOptimizer<int>(
+            new MemeticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 _initializer,
                 _selection,
                 _crossover,
@@ -86,7 +86,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     public double MemeticEveryOffspring()
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new MemeticAlgorithmOptimizer<int>(
+            new MemeticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 _initializer,
                 _selection,
                 _crossover,
@@ -130,7 +130,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     private sealed class NoOpMutation : IGeneticMutationMethod<int>
     { // Keep scenario setup and checks for NoOpMutation together.
         public int Mutate(
-            int solution,
+            int solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution;
@@ -141,8 +141,8 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
         public LocalSearchProcedureResult Improve(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-            OptimizationContext<int> context,
-            ISolutionCloner<int> solutionCloner,
+            OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
+            ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             solution--;
@@ -152,7 +152,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 objective, // Pass the objective value to LocalSearchProcedureResult.
-                acceptedMoves: 1,
+                acceptedMoves: 1, // Set the accepted moves input explicitly for LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 context.EvaluateStopping());
         } // End Improve after resolving its result or failure path.

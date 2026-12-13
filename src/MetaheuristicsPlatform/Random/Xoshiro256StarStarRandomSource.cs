@@ -55,7 +55,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
         _s2 ^= t;
         _s3 = BitOperations.RotateLeft(_s3, 45);
 
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // End NextUInt64 after resolving its result or failure path.
 
     /// <inheritdoc />
@@ -104,7 +104,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
         int remaining = buffer.Length - offset;
         if (remaining == 0)
         {
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         Span<byte> tail = stackalloc byte[sizeof(ulong)];

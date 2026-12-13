@@ -38,7 +38,7 @@ public sealed record ScientificProvenanceRecord(
         Validate();
 
         string canonical =
-            string.Join(
+            string.Join( // Compute canonical from the inputs supplied in the following call.
                 "\n",
                 StableId.Trim(),
                 LibraryVersion.Trim(),
@@ -46,7 +46,7 @@ public sealed record ScientificProvenanceRecord(
                 ReproductionMode.Trim(),
                 AdaptationBoundary.Trim());
 
-        return Convert.ToHexString(
+        return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
                 SHA256.HashData(
                     Encoding.UTF8.GetBytes(canonical)))
             .ToLowerInvariant();

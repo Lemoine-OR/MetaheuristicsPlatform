@@ -102,7 +102,7 @@ public sealed class LShadeSuccessHistoryMemory
     { // Resolve the requested value from the available inputs and state.
         ValidateIndex(index);
 
-        return _terminalCrossover[index]
+        return _terminalCrossover[index] // Choose the caller-visible result according to the condition below.
             ? 0.0
             : _crossoverProbabilities[index];
     } // End the lookup after resolving the requested value or its failure path.
@@ -110,7 +110,7 @@ public sealed class LShadeSuccessHistoryMemory
     /// <summary>Marks the current crossover memory slot as terminal and advances the write position.</summary>
     public void UpdateTerminalCrossover() // Marks the current crossover memory slot as terminal and advances the write position.
     { // Keep the intermediate state for UpdateTerminalCrossover local to this update.
-        _terminalCrossover[Position] =
+        _terminalCrossover[Position] = // Store this step's value in the selected entry of _terminalCrossover.
             true;
 
         Advance();
@@ -126,7 +126,7 @@ public sealed class LShadeSuccessHistoryMemory
         if (_terminalCrossover[Position])
         {
             Advance();
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         if (!double.IsFinite(weightedLehmerMeanCr) ||
@@ -145,10 +145,10 @@ public sealed class LShadeSuccessHistoryMemory
                 nameof(weightedLehmerMeanF));
         } // Keep the validation failure inside the guard condition.
 
-        _crossoverProbabilities[Position] =
+        _crossoverProbabilities[Position] = // Store this step's value in the selected entry of _crossoverProbabilities.
             weightedLehmerMeanCr;
 
-        _differentialWeights[Position] =
+        _differentialWeights[Position] = // Store this step's value in the selected entry of _differentialWeights.
             weightedLehmerMeanF;
 
         Advance();

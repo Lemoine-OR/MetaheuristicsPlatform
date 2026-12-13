@@ -18,5 +18,5 @@ public static class PsoTopologyCatalog
             new ClusteredTopology(clusterCount: 4),
             new WattsStrogatzSmallWorldTopology(),
             new BarabasiAlbertScaleFreeTopology()
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 } // End the scope of the members that make up PsoTopologyCatalog.

@@ -17,15 +17,15 @@ public sealed class NsgaOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Nsga,
-            Name = "Nondominated Sorting Genetic Algorithm",
-            Acronym = "NSGA",
+            Name = "Nondominated Sorting Genetic Algorithm", // Set the constructed object's name before using it.
+            Acronym = "NSGA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-            Mechanisms = MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = new[] { NsgaReferences.SrinivasDeb1994 }
-        };
+            References = new[] { NsgaReferences.SrinivasDeb1994 } // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -58,12 +58,12 @@ public sealed class NsgaOptimizer :
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         double mutationProbability =
-            parameters.MutationProbability < 0
+            parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
-             generation < parameters.MaximumGenerations;
+             generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
              generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -75,7 +75,7 @@ public sealed class NsgaOptimizer :
                 parameters.SharingAlpha); // Use the configured sharing alpha for this operation.
 
             List<MoCandidate> offspring =
-                new(parameters.PopulationSize);
+                new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count <
                    parameters.PopulationSize)
@@ -93,7 +93,7 @@ public sealed class NsgaOptimizer :
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
                 double[] child =
-                    MultiobjectiveToolkit.SbxChild(
+                    MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position,
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
@@ -130,13 +130,13 @@ public sealed class NsgaOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static void AssignSharedRankFitness(
-        IReadOnlyList<MoCandidate> population,
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double radius,
         double alpha)
     { // Limit intermediate state for AssignSharedRankFitness to the current operation.
         List<List<MoCandidate>> fronts =
-            MultiobjectiveToolkit.SortFronts(
+            MultiobjectiveToolkit.SortFronts( // Compute fronts from the inputs supplied in the following call.
                 population, // Pass the parent population to SortFronts.
                 senses); // Pass the directions for the objective coordinates to SortFronts.
 
@@ -169,14 +169,14 @@ public sealed class NsgaOptimizer :
 
                 double raw =
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                        1.0,
-                        baseFitness - rank);
+                        1.0, // Use this as the first value in the max comparison.
+                        baseFitness - rank); // Compare against this second value before choosing the max.
 
                 candidate.Fitness =
                     -raw /
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                        nicheCount,
-                        1e-12);
+                        nicheCount, // Use this as the first value in the max comparison.
+                        1e-12); // Compare against this second value before choosing the max.
             } // Finish the current candidate before advancing the sequence.
         } // Finish the current indexed update before advancing rank.
     } // Return control to the caller after AssignSharedRankFitness completes.

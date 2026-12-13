@@ -36,7 +36,7 @@ public sealed record ReferenceParameterDescriptor(
 public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by stable algorithm identifiers.
 { // Keep the implementation and owned state for ParameterSchemaRegistry within this type.
     private readonly Dictionary<string, IReadOnlyList<ReferenceParameterDescriptor>> _schemas =
-        new(StringComparer.Ordinal);
+        new(StringComparer.Ordinal); // Construct the value used for schemas before invoking its consumers.
 
     /// <summary>The identifiers for which parameter schemas are registered.</summary>
     public IReadOnlyCollection<string> AlgorithmIds => _schemas.Keys; // The identifiers for which parameter schemas are registered.
@@ -78,6 +78,6 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
             throw new KeyNotFoundException(
                 "No parameter schema is registered for this stable algorithm ID.");
 
-        return schema;
+        return schema; // Pass the resulting schema back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up ParameterSchemaRegistry.

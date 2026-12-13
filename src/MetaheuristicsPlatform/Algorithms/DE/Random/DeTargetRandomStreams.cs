@@ -35,18 +35,18 @@ public sealed class DeTargetRandomStreams
                 populationSize];
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
-             target < populationSize;
+             target < populationSize; // Keep this pass within the range ending at populationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ulong streamSeed =
-                RandomStreamSeed.Derive(
+                RandomStreamSeed.Derive( // Compute stream seed from the inputs supplied in the following call.
                     rootSeed,
                     0x4445000000000000UL +
                     (ulong)target);
 
-            _streams[target] =
+            _streams[target] = // Store this step's value in the selected entry of _streams.
                 factory.Create(
-                    streamSeed) ??
+                    streamSeed) ?? // Carry the computed stream seed into Create.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Random-source factory returned null.");
         } // Finish the current indexed update before advancing target.

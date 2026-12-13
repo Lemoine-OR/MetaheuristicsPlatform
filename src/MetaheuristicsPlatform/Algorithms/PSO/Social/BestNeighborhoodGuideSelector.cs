@@ -9,8 +9,8 @@ public static class BestNeighborhoodGuideSelector
 { // Keep the implementation and owned state for BestNeighborhoodGuideSelector within this type.
     /// <summary>Returns the best informer index for a particle.</summary>
     public static int Select( // Returns the best informer index for a particle.
-        int particle,
-        PsoSocialContext context)
+        int particle, // Use the index of the particle being processed supplied by the caller.
+        PsoSocialContext context) // Use the context carrying run state and services supplied by the caller.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 

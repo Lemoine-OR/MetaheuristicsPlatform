@@ -32,7 +32,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
     /// <inheritdoc />
     public GraspConstructionResult<TSolution> Construct(
-        IOptimizationProblem<TSolution> problem,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double alpha,
         int maximumConstructionSteps,
@@ -79,7 +79,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double score =
-                    _model.EvaluateGreedyScore(
+                    _model.EvaluateGreedyScore( // Compute score from the inputs supplied in the following call.
                         in solution, // Supply the solution representation to the evaluation operation.
                         in candidate, // Supply the candidate solution to the evaluation operation.
                         problem); // Supply the problem definition to the evaluation operation.
@@ -97,7 +97,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                     found = true;
                     best = score; // Update the best solution retained so far for the current search step.
                     worst = score;
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 if (IsBetter(score, best, _model.GreedyScoreSense))
@@ -136,7 +136,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double score =
-                    _model.EvaluateGreedyScore(
+                    _model.EvaluateGreedyScore( // Compute score from the inputs supplied in the following call.
                         in solution, // Supply the solution representation to the evaluation operation.
                         in candidate, // Supply the candidate solution to the evaluation operation.
                         problem); // Supply the problem definition to the evaluation operation.
@@ -154,7 +154,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                     threshold, // Pass the decision threshold to Qualifies.
                     _model.GreedyScoreSense))
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 restrictedCandidateCount++; // Advance the restricted candidate count before processing the next candidate.
@@ -174,7 +174,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
             _model.ApplyCandidate(
                 ref solution, // Pass the solution representation to the update or repair operation.
-                in selectedCandidate,
+                in selectedCandidate, // Pass selectedCandidate by read-only reference to ApplyCandidate.
                 problem); // Pass the problem definition to the update or repair operation.
 
             constructionSteps++;
@@ -189,7 +189,7 @@ public sealed class CanonicalGraspConstructionProcedure<
     private static bool IsBetter(
         double left,
         double right,
-        GraspGreedyScoreSense sense) =>
+        GraspGreedyScoreSense sense) => // Use the objective direction supplied by the caller.
         sense switch
         { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize => left < right,
@@ -198,10 +198,10 @@ public sealed class CanonicalGraspConstructionProcedure<
         };
 
     private static double ComputeThreshold(
-        double best,
+        double best, // Use the best solution retained so far supplied by the caller.
         double worst,
         double alpha,
-        GraspGreedyScoreSense sense) =>
+        GraspGreedyScoreSense sense) => // Use the objective direction supplied by the caller.
         sense switch
         { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize =>
@@ -213,8 +213,8 @@ public sealed class CanonicalGraspConstructionProcedure<
 
     private static bool Qualifies(
         double score,
-        double threshold,
-        GraspGreedyScoreSense sense) =>
+        double threshold, // Use the decision threshold supplied by the caller.
+        GraspGreedyScoreSense sense) => // Use the objective direction supplied by the caller.
         sense switch
         { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize => score <= threshold,

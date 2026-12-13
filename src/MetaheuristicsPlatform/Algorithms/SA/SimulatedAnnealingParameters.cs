@@ -140,7 +140,7 @@ public sealed class SimulatedAnnealingParameters :
     { // Prepare the inputs and configuration assembled by CreateCoolingSchedule.
         if (CustomCoolingSchedule is not null)
         { // Use the optional input only after verifying that it was supplied.
-            return
+            return // Pass the resulting custom cooling schedule back to the caller.
                 CustomCoolingSchedule;
         } // Rejoin the common path after processing the available optional input.
 

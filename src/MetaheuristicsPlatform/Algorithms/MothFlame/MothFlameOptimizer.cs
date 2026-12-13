@@ -17,15 +17,15 @@ public sealed class MothFlameOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.MothFlameOptimization,
-            Name = "Moth-Flame Optimization",
-            Acronym = "MFO",
+            Name = "Moth-Flame Optimization", // Set the constructed object's name before using it.
+            Acronym = "MFO", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm,
+            Mechanisms = MetaheuristicMechanism.Swarm, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [MothFlameOptimizerReferences.Mirjalili2015]
-        };
+            References = [MothFlameOptimizerReferences.Mirjalili2015] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -88,8 +88,8 @@ public sealed class MothFlameOptimizer :
         var state = new MothFlameOptimizerState(
             0,
             MothFlameOptimizerPhase.Initialization,
-            n,
-            n,
+            n, // Carry the computed n into MothFlameOptimizerState.
+            n, // Carry the computed n into MothFlameOptimizerState.
             -1.0,
             null);
 
@@ -115,19 +115,19 @@ public sealed class MothFlameOptimizer :
             dimension); // Use the number of decision coordinates when building the requested state or component.
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
-             iteration <= parameters.MaximumIterations;
+             iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
              iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int flameCount = Math.Clamp( // Track the flame count separately from the candidate data.
-                (int)Math.Round(
+                (int)Math.Round( // Project this proposed value into the permitted interval.
                     n -
                     iteration * // Use the current iteration index in the multiplicative term.
                     ((n - 1.0) / parameters.MaximumIterations),
                     MidpointRounding.AwayFromZero),
-                1,
-                n);
+                1, // Supply the smallest value admitted by the projection.
+                n); // Supply the largest value admitted by the projection.
 
             double a =
                 -1.0 -
@@ -137,8 +137,8 @@ public sealed class MothFlameOptimizer :
             state = new MothFlameOptimizerState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 MothFlameOptimizerPhase.Search,
-                n,
-                flameCount,
+                n, // Carry the computed n into MothFlameOptimizerState.
+                flameCount, // Use the current flame count for MothFlameOptimizerState.
                 a,
                 flameObjectives[0]);
 
@@ -159,7 +159,7 @@ public sealed class MothFlameOptimizer :
                         context.Random.NextDouble() +
                         1.0;
 
-                    nextMoths[i][d] =
+                    nextMoths[i][d] = // Store this step's value in the selected entry of nextMoths[i].
                         distance * // Use the computed distance in the multiplicative term.
                         Math.Exp(parameters.SpiralConstant * tau) *
                         Math.Cos(2.0 * Math.PI * tau) +
@@ -194,8 +194,8 @@ public sealed class MothFlameOptimizer :
             state = new MothFlameOptimizerState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 MothFlameOptimizerPhase.CompletedIteration,
-                n,
-                flameCount,
+                n, // Carry the computed n into MothFlameOptimizerState.
+                flameCount, // Use the current flame count for MothFlameOptimizerState.
                 a,
                 flameObjectives[0]);
 
@@ -227,7 +227,7 @@ public sealed class MothFlameOptimizer :
 
     private static void InitializeFlames(
         double[][] moths,
-        double[] objectives,
+        double[] objectives, // Use the objective coordinates supplied by the caller.
         double[][] flames,
         double[] flameObjectives,
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
@@ -239,13 +239,13 @@ public sealed class MothFlameOptimizer :
         { // Process the current item selected by the rank index.
             int source = order[rank];
             Array.Copy(moths[source], flames[rank], dimension);
-            flameObjectives[rank] = objectives[source];
+            flameObjectives[rank] = objectives[source]; // Store this step's value in the selected entry of flameObjectives.
         } // Finish the current indexed update before advancing rank.
     } // End initialization after setting up the initial search state.
 
     private static void MergeAndSelectFlames(
         double[][] moths,
-        double[] objectives,
+        double[] objectives, // Use the objective coordinates supplied by the caller.
         double[][] flames,
         double[] flameObjectives,
         double[][] merged,
@@ -258,9 +258,9 @@ public sealed class MothFlameOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             Array.Copy(moths[i], merged[i], dimension);
-            mergedObjectives[i] = objectives[i];
+            mergedObjectives[i] = objectives[i]; // Store this step's value in the selected entry of mergedObjectives.
             Array.Copy(flames[i], merged[n + i], dimension);
-            mergedObjectives[n + i] = flameObjectives[i];
+            mergedObjectives[n + i] = flameObjectives[i]; // Store this step's value in the selected entry of mergedObjectives.
         } // Finish the current indexed update before advancing i.
 
         int[] order = RankBestFirst(mergedObjectives, sense);
@@ -269,12 +269,12 @@ public sealed class MothFlameOptimizer :
         { // Process the current item selected by the rank index.
             int source = order[rank];
             Array.Copy(merged[source], flames[rank], dimension);
-            flameObjectives[rank] = mergedObjectives[source];
+            flameObjectives[rank] = mergedObjectives[source]; // Store this step's value in the selected entry of flameObjectives.
         } // Finish the current indexed update before advancing rank.
     } // Return control to the caller after MergeAndSelectFlames completes.
 
     private static int[] RankBestFirst(
-        ReadOnlySpan<double> values,
+        ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of RankBestFirst.
         int[] order = Enumerable.Range(0, values.Length).ToArray();
@@ -287,12 +287,12 @@ public sealed class MothFlameOptimizer :
                 if (snapshot[left] == snapshot[right])
                     return left.CompareTo(right);
 
-                return sense.IsBetter(snapshot[left], snapshot[right])
+                return sense.IsBetter(snapshot[left], snapshot[right]) // Choose the caller-visible result according to the condition below.
                     ? -1
                     : 1;
             });
 
-        return order;
+        return order; // Pass the resulting order back to the caller.
     } // End RankBestFirst after resolving its result or failure path.
 
     private static void RequireFinite(double value)

@@ -16,8 +16,8 @@ public sealed class KernelPumpMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.KernelPumpMatheuristic,
-            Name = "Kernel Pump",
-            Acronym = "KP",
+            Name = "Kernel Pump", // Set the constructed object's name before using it.
+            Acronym = "KP", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     KernelPumpMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -68,14 +68,14 @@ public sealed class KernelPumpMatheuristicOptimizer :
         List<string> trace = new();
 
         MatheuristicSolveResult relaxationResult =
-            ExactRepairToolkit.SolveRelaxation(
+            ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain,
                 new ExactRepairRequest(),
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                ref relaxationSolves);
+                ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
         if (!relaxationResult.HasSolution)
-            return ExactRepairToolkit.Result(
+            return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
                 best, trace, exactSolves, relaxationSolves, 0, seed); // Pass the best solution retained so far to Result.
 
         MatheuristicPoint relaxation =
@@ -84,7 +84,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 "Kernel Pump initial relaxation returned no point.");
 
         List<int[]> buckets =
-            BuildKernelPumpBuckets(
+            BuildKernelPumpBuckets( // Compute buckets from the inputs supplied in the following call.
                 domain,
                 relaxation,
                 parameters.BucketCount, // Use the configured bucket count for this operation.
@@ -100,8 +100,8 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 relaxation;
 
             for (int pump = 0;
-                 pump < parameters.MaximumPumpIterations;
-                 pump++)
+                 pump < parameters.MaximumPumpIterations; // Keep this pass within the range ending at parameters.MaximumPumpIterations.
+                 pump++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the pump index.
                 MatheuristicPoint target = // Compute the target candidate index once for the operations that follow.
                     ExactRepairToolkit.RoundRelaxation( // Compute the target candidate index using the operation and inputs below.
@@ -118,7 +118,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
 
                     trace.Add("kernel-pump-feasible");
                     iteration++; // Advance the current iteration index after accounting for the current item.
-                    return ExactRepairToolkit.Result(
+                    return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
                         best, // Pass the best solution retained so far to Result.
                         trace,
                         exactSolves,
@@ -128,23 +128,23 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 }
 
                 MatheuristicSolveResult projected =
-                    ExactRepairToolkit.SolveRelaxation(
+                    ExactRepairToolkit.SolveRelaxation( // Compute projected from the inputs supplied in the following call.
                         domain,
                         new ExactRepairRequest
                         { // Supply the configuration values before the constructed object is used.
-                            Mode = MatheuristicSolveMode.DistanceToTarget,
-                            TargetValues = target.Values,
-                            AllowedActiveIndices = kernel.ToArray(),
-                            NodeLimit = parameters.NodeLimit
-                        },
+                            Mode = MatheuristicSolveMode.DistanceToTarget, // Set the constructed object's mode before using it.
+                            TargetValues = target.Values, // Set the constructed object's target values before using it.
+                            AllowedActiveIndices = kernel.ToArray(), // Set the constructed object's allowed active indices before using it.
+                            NodeLimit = parameters.NodeLimit // Set the constructed object's node limit before using it.
+                        }, // Finish this initialized value before supplying the next item or argument.
                         cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                        ref relaxationSolves);
+                        ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
                 trace.Add("kernel-pump-projection");
                 iteration++; // Advance the current iteration index after accounting for the current item.
 
                 if (!projected.HasSolution)
-                    break;
+                    break; // End the current traversal once this branch establishes its outcome.
 
                 currentRelaxation =
                     projected.Point ??
@@ -154,16 +154,16 @@ public sealed class KernelPumpMatheuristicOptimizer :
         } // Finish the current bucket before advancing the sequence.
 
         MatheuristicSolveResult exactFinish =
-            ExactRepairToolkit.SolveExact(
+            ExactRepairToolkit.SolveExact( // Compute exact finish from the inputs supplied in the following call.
                 domain,
                 new ExactRepairRequest
                 { // Supply the configuration values before the constructed object is used.
-                    AllowedActiveIndices =
+                    AllowedActiveIndices = // Set the constructed object's allowed active indices before using it.
                         ExactRepairToolkit.BinaryIndices(domain),
-                    NodeLimit = parameters.NodeLimit
-                },
+                    NodeLimit = parameters.NodeLimit // Set the constructed object's node limit before using it.
+                }, // Finish this initialized value before supplying the next item or argument.
                 cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                ref exactSolves);
+                ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
         trace.Add("kernel-pump-exact-finish");
 
@@ -178,7 +178,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 best = candidate; // Update the best solution retained so far for the current search step.
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -190,14 +190,14 @@ public sealed class KernelPumpMatheuristicOptimizer :
     private static List<int[]> BuildKernelPumpBuckets(
         IExactRepairMatheuristicDomain domain,
         MatheuristicPoint relaxation,
-        int bucketCount,
-        out HashSet<int> kernel)
+        int bucketCount, // Use the caller's bucket count to scope this operation.
+        out HashSet<int> kernel) // Return the kernel through this output parameter.
     { // Prepare the local state needed to produce the result of BuildKernelPumpBuckets.
         int[] binary =
             ExactRepairToolkit.BinaryIndices(domain);
 
         int[] ranked =
-            binary.OrderBy(
+            binary.OrderBy( // Compute ranked from the inputs supplied in the following call.
                     index =>
                         Math.Abs(
                             relaxation.Values[index] -
@@ -218,13 +218,13 @@ public sealed class KernelPumpMatheuristicOptimizer :
             return new List<int[]> // Package this path's result using List<int[]>.
             { // Supply the configuration values before the constructed object is used.
                 Array.Empty<int>()
-            };
+            }; // Complete the initialized value before exposing it to subsequent work.
         } // Finish processing the size-dependent case.
 
         int bucketSize =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                1,
-                (int)Math.Ceiling(
+                1, // Use this as the first value in the max comparison.
+                (int)Math.Ceiling( // Compare against this second value before choosing the max.
                     ranked.Length /
                     (double)(bucketCount + 1)));
 
@@ -250,6 +250,6 @@ public sealed class KernelPumpMatheuristicOptimizer :
         if (buckets.Count == 0)
             buckets.Add(Array.Empty<int>());
 
-        return buckets;
+        return buckets; // Pass the resulting buckets back to the caller.
     } // End BuildKernelPumpBuckets after resolving its result or failure path.
 } // End the scope of the members that make up KernelPumpMatheuristicOptimizer.

@@ -62,7 +62,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             new MinProblem(),
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
-                DestructionSize = 2,
+                DestructionSize = 2, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 1 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -87,7 +87,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             new MinProblem(),
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
-                DestructionSize = 2,
+                DestructionSize = 2, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 1 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -132,7 +132,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             new MinProblem(),
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
-                DestructionSize = 2,
+                DestructionSize = 2, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 1 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -211,13 +211,13 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
 
         public int Destroy(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            int destructionSize,
+            int destructionSize, // Use the caller's destruction size to scope this operation.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
             _trace.Add($"destroy:{destructionSize}");
             partialSolution -= destructionSize;
-            return destructionSize;
+            return destructionSize; // Pass the resulting destruction size back to the caller.
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RecordingDestruction.
 
@@ -254,7 +254,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     { // Keep scenario setup and checks for SentinelDestruction together.
         public int Destroy(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            int destructionSize,
+            int destructionSize, // Use the caller's destruction size to scope this operation.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
@@ -282,8 +282,8 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         public LocalSearchProcedureResult Improve(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-            OptimizationContext<int> context,
-            ISolutionCloner<int> solutionCloner,
+            OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
+            ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -313,7 +313,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++;
-            return _nextDouble;
+            return _nextDouble; // Pass the resulting next double back to the caller.
         } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(int exclusiveMax) => 0;

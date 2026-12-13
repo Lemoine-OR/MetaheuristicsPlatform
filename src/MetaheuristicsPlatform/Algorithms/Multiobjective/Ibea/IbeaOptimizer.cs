@@ -15,15 +15,15 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     { // Supply the configuration values before the constructed object is used.
         Id = MetaheuristicAlgorithmIds.Ibea,
-        Name = "Indicator-Based Evolutionary Algorithm",
-        Acronym = "IBEA",
+        Name = "Indicator-Based Evolutionary Algorithm", // Set the constructed object's name before using it.
+        Acronym = "IBEA", // Set the constructed object's acronym before using it.
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
-        Mechanisms = MetaheuristicMechanism.Adaptive,
+        Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References = new[] { IbeaReferences.ZitzlerKunzli2004 }
-    };
+        References = new[] { IbeaReferences.ZitzlerKunzli2004 } // Set the constructed object's references before using it.
+    }; // Complete the initialized value before exposing it to subsequent work.
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
     /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
     /// <param name="parameters">Algorithm-specific configuration for this run.</param>
@@ -63,7 +63,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             { // Apply the case selected by the size of the inputs or current state.
                 TrimWithCachedContributions(
                     population, parameters.PopulationSize, standardProblem.ObjectiveSenses, parameters.Kappa); // Pass the parent population to TrimWithCachedContributions.
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             } // Finish processing the size-dependent case.
 
             while (population.Count > parameters.PopulationSize)
@@ -80,7 +80,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static void AssignFitness(
-        IReadOnlyList<MoCandidate> population,
+        IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa)
     { // Limit intermediate state for AssignFitness to the current operation.
@@ -96,8 +96,8 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AssignFitness completes.
     private static void TrimWithCachedContributions(
-        List<MoCandidate> population,
-        int targetCount,
+        List<MoCandidate> population, // Use the parent population supplied by the caller.
+        int targetCount, // Use the caller's target count to scope this operation.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa)
     { // Limit intermediate state for TrimWithCachedContributions to the current operation.
@@ -108,12 +108,12 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             Span<int> survivors = stackalloc int[count];
             for (int i = 0; i < count; i++)
             { // Process the current item selected by the i index.
-                survivors[i] = i;
+                survivors[i] = i; // Store this step's value in the selected entry of survivors.
                 int row = i * count;
                 for (int j = 0; j < count; j++)
                 { // Process the current item selected by the j index.
                     if (i != j)
-                        contributions[row + j] = ComputeContribution(population[i], population[j], senses, kappa);
+                        contributions[row + j] = ComputeContribution(population[i], population[j], senses, kappa); // Store this step's value in the selected entry of contributions.
                 } // Finish the current indexed update before advancing j.
             } // Finish the current indexed update before advancing i.
 
@@ -152,7 +152,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     } // Return control to the caller after TrimWithCachedContributions completes.
 
     private static double ComputeContribution(
-        MoCandidate candidate,
+        MoCandidate candidate, // Use the candidate solution supplied by the caller.
         MoCandidate other,
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa)
@@ -173,6 +173,6 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     { // Prepare the local state needed to produce the result of IndicatorTournament.
         MoCandidate a = population[random.NextInt32(population.Count)];
         MoCandidate b = population[random.NextInt32(population.Count)];
-        return a.Fitness <= b.Fitness ? a : b;
+        return a.Fitness <= b.Fitness ? a : b; // Choose the caller-visible result according to the condition below.
     } // End IndicatorTournament after resolving its result or failure path.
 } // End the scope of the members that make up IbeaOptimizer.

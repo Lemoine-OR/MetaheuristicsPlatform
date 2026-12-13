@@ -10,10 +10,10 @@ $errors = New-Object System.Collections.Generic.List[string]
 
 $markdownFiles = @(
     Get-ChildItem `
-        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-        -Recurse `
-        -File `
-        -Filter "*.md"
+        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+        -Recurse <# Include nested directories when locating inputs. #> `
+        -File <# Consider only regular files in this enumeration. #> `
+        -Filter "*.md" # Limit the enumerated inputs to files matching this filter.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($file in $markdownFiles) { # Process the current file before advancing the input collection.

@@ -34,8 +34,8 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
-                         i < position.Length;
-                         i++)
+                         i < position.Length; // Keep this pass within the range ending at position.Length.
+                         i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
                             position[i] *
@@ -44,10 +44,10 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
 
                     return sum; // Return the running sum to the caller.
                 },
-                supportsParallelEvaluation: true,
-                evaluationCostHint:
+                supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
+                evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
                     EvaluationCostHint.Light,
-                evaluationVariabilityHint:
+                evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
                     EvaluationVariabilityHint.Uniform);
     } // Leave the timed benchmark with its prepared inputs.
 
@@ -69,7 +69,7 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
                             PopulationSize,
-                        UseExternalArchive =
+                        UseExternalArchive = // Set the constructed object's use external archive before using it.
                             useArchive
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

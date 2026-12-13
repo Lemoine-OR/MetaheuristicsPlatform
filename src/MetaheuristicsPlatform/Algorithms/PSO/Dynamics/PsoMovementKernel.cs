@@ -15,11 +15,11 @@ internal static class PsoMovementKernel
     internal static void UpdateRange(
         int start,
         int end,
-        PsoSwarmBuffers buffers,
+        PsoSwarmBuffers buffers, // Use the search workspace supplied by the caller.
         PsoSocialContext socialContext,
         IPsoInfluencePolicy influencePolicy,
         PsoVelocityCoefficients dynamics,
-        PsoParticleRandomStreams randomStreams,
+        PsoParticleRandomStreams randomStreams, // Use the indexed random streams for this run supplied by the caller.
         int[] neighborhoodBestGuides,
         ReadOnlySpan<double> lowerBounds,
         ReadOnlySpan<double> upperBounds,
@@ -28,7 +28,7 @@ internal static class PsoMovementKernel
         double[] attractionScratch)
     { // Keep the intermediate state for UpdateRange local to this update.
         for (int particle = start; // Process the particle at the current swarm index.
-             particle < end;
+             particle < end; // Keep this pass within the range ending at end.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             if (influencePolicy is
@@ -37,17 +37,17 @@ internal static class PsoMovementKernel
                 UpdateCanonical(
                     particle, // Pass the index of the particle being processed to UpdateCanonical.
                     buffers, // Pass the search workspace to UpdateCanonical.
-                    socialContext,
-                    canonical,
-                    dynamics,
+                    socialContext, // Carry the computed social context into UpdateCanonical.
+                    canonical, // Carry the computed canonical into UpdateCanonical.
+                    dynamics, // Carry the computed dynamics into UpdateCanonical.
                     randomStreams.Get(particle),
                     neighborhoodBestGuides[particle],
-                    lowerBounds,
-                    upperBounds,
-                    velocityLimits,
-                    boundaryHandling);
+                    lowerBounds, // Carry the computed lower bounds into UpdateCanonical.
+                    upperBounds, // Carry the computed upper bounds into UpdateCanonical.
+                    velocityLimits, // Carry the computed velocity limits into UpdateCanonical.
+                    boundaryHandling); // Carry the computed boundary handling into UpdateCanonical.
 
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             if (influencePolicy is
@@ -56,20 +56,20 @@ internal static class PsoMovementKernel
                 UpdateFips(
                     particle, // Pass the index of the particle being processed to UpdateFips.
                     buffers, // Pass the search workspace to UpdateFips.
-                    socialContext,
-                    fips,
-                    dynamics,
+                    socialContext, // Carry the computed social context into UpdateFips.
+                    fips, // Carry the computed fips into UpdateFips.
+                    dynamics, // Carry the computed dynamics into UpdateFips.
                     randomStreams.Get(particle),
-                    lowerBounds,
-                    upperBounds,
-                    velocityLimits,
-                    boundaryHandling);
+                    lowerBounds, // Carry the computed lower bounds into UpdateFips.
+                    upperBounds, // Carry the computed upper bounds into UpdateFips.
+                    velocityLimits, // Carry the computed velocity limits into UpdateFips.
+                    boundaryHandling); // Carry the computed boundary handling into UpdateFips.
 
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             Span<double> attraction =
-                attractionScratch.AsSpan(
+                attractionScratch.AsSpan( // Compute attraction from the inputs supplied in the following call.
                     particle * buffers.Dimension, // Use the index of the particle being processed in the multiplicative term.
                     buffers.Dimension); // Pass the number of decision coordinates to AsSpan.
 
@@ -92,9 +92,9 @@ internal static class PsoMovementKernel
     } // Finish the update before the next search step observes the resulting state.
 
     private static void UpdateCanonical(
-        int particle,
-        PsoSwarmBuffers buffers,
-        PsoSocialContext context,
+        int particle, // Use the index of the particle being processed supplied by the caller.
+        PsoSwarmBuffers buffers, // Use the search workspace supplied by the caller.
+        PsoSocialContext context, // Use the context carrying run state and services supplied by the caller.
         CanonicalBestInfluencePolicy policy,
         PsoVelocityCoefficients dynamics,
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -115,12 +115,12 @@ internal static class PsoMovementKernel
                 particle); // Pass the index of the particle being processed to GetPersonalBestPosition.
 
         ReadOnlySpan<double> guideBest =
-            context.GetPersonalBestPosition(
+            context.GetPersonalBestPosition( // Compute guide best from the inputs supplied in the following call.
                 guide);
 
         for (int d = 0;
-             d < position.Length;
-             d++)
+             d < position.Length; // Keep this pass within the range ending at position.Length.
+             d++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the d index.
             double attraction =
                 policy.CognitiveCoefficient *
@@ -149,21 +149,21 @@ internal static class PsoMovementKernel
                 nextVelocity;
 
             ApplyBoundary(
-                ref nextPosition,
-                ref nextVelocity,
+                ref nextPosition, // Allow ApplyBoundary to update nextPosition in the caller's storage.
+                ref nextVelocity, // Allow ApplyBoundary to update nextVelocity in the caller's storage.
                 lowerBounds[d],
                 upperBounds[d],
                 boundaryHandling);
 
             velocity[d] = nextVelocity; // Write the indexed entry from the particle velocity data into its indexed slot.
-            position[d] = nextPosition;
+            position[d] = nextPosition; // Store this step's value in the selected entry of position.
         } // Finish the current indexed update before advancing d.
     } // Finish the update before the next search step observes the resulting state.
 
     private static void UpdateFips(
-        int particle,
-        PsoSwarmBuffers buffers,
-        PsoSocialContext context,
+        int particle, // Use the index of the particle being processed supplied by the caller.
+        PsoSwarmBuffers buffers, // Use the search workspace supplied by the caller.
+        PsoSocialContext context, // Use the context carrying run state and services supplied by the caller.
         FullyInformedInfluencePolicy policy,
         PsoVelocityCoefficients dynamics,
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -192,8 +192,8 @@ internal static class PsoMovementKernel
             informers.Length;
 
         for (int d = 0;
-             d < position.Length;
-             d++)
+             d < position.Length; // Keep this pass within the range ending at position.Length.
+             d++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the d index.
             double current = // Read the incumbent solution from the relevant indexed position.
                 position[d];
@@ -203,7 +203,7 @@ internal static class PsoMovementKernel
             foreach (int informer in informers)
             { // Handle the current informer from the input sequence.
                 ReadOnlySpan<double> informerBest =
-                    context.GetPersonalBestPosition(
+                    context.GetPersonalBestPosition( // Compute informer best from the inputs supplied in the following call.
                         informer);
 
                 attraction +=
@@ -230,20 +230,20 @@ internal static class PsoMovementKernel
                 nextVelocity;
 
             ApplyBoundary(
-                ref nextPosition,
-                ref nextVelocity,
+                ref nextPosition, // Allow ApplyBoundary to update nextPosition in the caller's storage.
+                ref nextVelocity, // Allow ApplyBoundary to update nextVelocity in the caller's storage.
                 lowerBounds[d],
                 upperBounds[d],
                 boundaryHandling);
 
             velocity[d] = nextVelocity; // Write the indexed entry from the particle velocity data into its indexed slot.
-            position[d] = nextPosition;
+            position[d] = nextPosition; // Store this step's value in the selected entry of position.
         } // Finish the current indexed update before advancing d.
     } // Finish the update before the next search step observes the resulting state.
 
     private static void ApplyAttraction(
-        int particle,
-        PsoSwarmBuffers buffers,
+        int particle, // Use the index of the particle being processed supplied by the caller.
+        PsoSwarmBuffers buffers, // Use the search workspace supplied by the caller.
         ReadOnlySpan<double> attraction,
         PsoVelocityCoefficients dynamics,
         ReadOnlySpan<double> lowerBounds,
@@ -258,8 +258,8 @@ internal static class PsoMovementKernel
             buffers.GetVelocity(particle); // Compute the particle velocity data using the operation and inputs below.
 
         for (int d = 0;
-             d < position.Length;
-             d++)
+             d < position.Length; // Keep this pass within the range ending at position.Length.
+             d++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the d index.
             double nextVelocity =
                 dynamics.PreviousVelocityMultiplier *
@@ -278,20 +278,20 @@ internal static class PsoMovementKernel
                 nextVelocity;
 
             ApplyBoundary(
-                ref nextPosition,
-                ref nextVelocity,
+                ref nextPosition, // Allow ApplyBoundary to update nextPosition in the caller's storage.
+                ref nextVelocity, // Allow ApplyBoundary to update nextVelocity in the caller's storage.
                 lowerBounds[d],
                 upperBounds[d],
                 boundaryHandling);
 
             velocity[d] = nextVelocity; // Write the indexed entry from the particle velocity data into its indexed slot.
-            position[d] = nextPosition;
+            position[d] = nextPosition; // Store this step's value in the selected entry of position.
         } // Finish the current indexed update before advancing d.
     } // End the update before the surrounding search consumes the resulting state.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static double LimitVelocity(
-        double velocity,
+        double velocity, // Use the particle velocity data supplied by the caller.
         ReadOnlySpan<double> limits,
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Prepare the local state needed to produce the result of LimitVelocity.
@@ -302,24 +302,24 @@ internal static class PsoMovementKernel
 
         double limit = limits[dimension];
 
-        return Math.Clamp(
+        return Math.Clamp( // Return the result of the operation configured by the following arguments.
             velocity, // Pass the particle velocity data to Clamp.
-            -limit,
-            limit);
+            -limit, // Supply the smallest value admitted by the projection.
+            limit); // Supply the largest value admitted by the projection.
     } // End LimitVelocity after resolving its result or failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static void ApplyBoundary(
         ref double position,
-        ref double velocity,
-        double lower,
-        double upper,
+        ref double velocity, // Allow this operation to update the particle velocity data in the caller.
+        double lower, // Use the lower bound supplied by the caller.
+        double upper, // Use the upper bound supplied by the caller.
         PsoBoundaryHandling policy)
     { // Apply the proposed operation to the supplied candidate or state.
         if (position >= lower &&
             position <= upper)
         {
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         switch (policy)
@@ -330,7 +330,7 @@ internal static class PsoMovementKernel
             case PsoBoundaryHandling.Clamp:
                 position =
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                        position,
+                        position, // Project this proposed value into the permitted interval.
                         lower, // Pass the lower bound to Clamp.
                         upper); // Pass the upper bound to Clamp.
                 return;
@@ -338,7 +338,7 @@ internal static class PsoMovementKernel
             case PsoBoundaryHandling.ClampAndZeroVelocity:
                 position =
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                        position,
+                        position, // Project this proposed value into the permitted interval.
                         lower, // Pass the lower bound to Clamp.
                         upper); // Pass the upper bound to Clamp.
                 velocity = 0.0;
@@ -346,7 +346,7 @@ internal static class PsoMovementKernel
 
             case PsoBoundaryHandling.Reflect:
                 Reflect(
-                    ref position,
+                    ref position, // Allow Reflect to update position in the caller's storage.
                     ref velocity, // Pass the particle velocity data to Reflect.
                     lower, // Pass the lower bound to Reflect.
                     upper); // Pass the upper bound to Reflect.
@@ -360,9 +360,9 @@ internal static class PsoMovementKernel
 
     private static void Reflect(
         ref double position,
-        ref double velocity,
-        double lower,
-        double upper)
+        ref double velocity, // Allow this operation to update the particle velocity data in the caller.
+        double lower, // Use the lower bound supplied by the caller.
+        double upper) // Use the upper bound supplied by the caller.
     { // Limit intermediate state for Reflect to the current operation.
         double width =
             upper - lower;
@@ -390,7 +390,7 @@ internal static class PsoMovementKernel
             position =
                 lower + shifted; // Include the lower bound as an additive contribution.
         } // Finish the selected case before the common continuation.
-        else
+        else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
             position =
                 upper -

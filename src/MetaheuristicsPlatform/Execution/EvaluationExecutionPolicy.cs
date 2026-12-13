@@ -36,10 +36,10 @@ public static class EvaluationExecutionPolicy
             EvaluationExecutionMode.Parallel => true,
             EvaluationExecutionMode.Auto =>
                 ShouldAutoParallelize(
-                    candidateCount,
+                    candidateCount, // Use the current candidate count for ShouldAutoParallelize.
                     representationDimension,
                     characteristics,
-                    processorCount),
+                    processorCount), // Use the current processor count for ShouldAutoParallelize.
             _ => throw new ArgumentOutOfRangeException() // Use this fallback for modes that have no more specific branch.
         };
     } // End ShouldParallelize after resolving its result or failure path.
@@ -82,16 +82,16 @@ public static class EvaluationExecutionPolicy
                     Math.Max(8, processorCount) &&
                 work >=
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                        512L,
-                        64L * processorCount),
+                        512L, // Use this as the first value in the max comparison.
+                        64L * processorCount), // Compare against this second value before choosing the max.
 
             EvaluationCostHint.Trivial or
             EvaluationCostHint.Light or
             EvaluationCostHint.Unknown =>
                 PsoLikeCheapWorkRule(
-                    candidateCount,
+                    candidateCount, // Use the current candidate count for PsoLikeCheapWorkRule.
                     work,
-                    processorCount),
+                    processorCount), // Use the current processor count for PsoLikeCheapWorkRule.
 
             _ => false // Use this fallback for modes that have no more specific branch.
         };
@@ -99,19 +99,19 @@ public static class EvaluationExecutionPolicy
 
     // Require both enough candidates to distribute and enough estimated work to amortize scheduling.
     private static bool PsoLikeCheapWorkRule(
-        int candidateCount,
+        int candidateCount, // Use the caller's candidate count to scope this operation.
         long work,
-        int processorCount)
+        int processorCount) // Use the caller's processor count to scope this operation.
     { // Prepare the local state needed to produce the result of PsoLikeCheapWorkRule.
         int minimumCandidates =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                16,
-                2 * processorCount);
+                16, // Use this as the first value in the max comparison.
+                2 * processorCount); // Compare against this second value before choosing the max.
 
         long minimumWork =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                1_024L,
-                160L * processorCount);
+                1_024L, // Use this as the first value in the max comparison.
+                160L * processorCount); // Compare against this second value before choosing the max.
 
         return
             candidateCount >= minimumCandidates &&

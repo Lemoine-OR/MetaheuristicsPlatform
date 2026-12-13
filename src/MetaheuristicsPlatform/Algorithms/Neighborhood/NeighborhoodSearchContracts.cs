@@ -64,14 +64,14 @@ public interface ISolutionPerturbation<TSolution>
     /// <summary>Perturbs an owned candidate solution in place.</summary>
     void Perturb( // Perturbs an owned candidate solution in place.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
-        IOptimizationProblem<TSolution> problem,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 } // End the scope of the members that make up ISolutionPerturbation.
 
 /// <summary>Delegate signature for a domain-owned ILS perturbation.</summary>
 public delegate void SolutionPerturbationDelegate<TSolution>(
     ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
-    IOptimizationProblem<TSolution> problem,
+    IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
     IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
 /// <summary>Delegate-backed solution perturbation.</summary>
@@ -88,7 +88,7 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
     /// <inheritdoc />
     public void Perturb(
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
-        IOptimizationProblem<TSolution> problem,
+        IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         _perturbation(ref solution, problem, random);
 } // End the scope of the members that make up DelegateSolutionPerturbation.
@@ -98,8 +98,8 @@ public readonly struct LocalSearchProcedureResult // Result returned by a reusab
 { // Keep the implementation and owned state for LocalSearchProcedureResult within this type.
     /// <summary>Creates a local-search procedure result.</summary>
     public LocalSearchProcedureResult( // Creates a local-search procedure result.
-        double fitness,
-        long acceptedMoves,
+        double fitness, // Use the fitness data supplied by the caller.
+        long acceptedMoves, // Use the accepted-move count supplied by the caller.
         bool localOptimum,
         StoppingDecision stoppingDecision)
     { // Establish the initial state of LocalSearchProcedureResult.
@@ -132,7 +132,7 @@ public interface ILocalSearchProcedure<TSolution>
     LocalSearchProcedureResult Improve(
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-        OptimizationContext<TSolution> context,
-        ISolutionCloner<TSolution> solutionCloner,
+        OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
+        ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up ILocalSearchProcedure.

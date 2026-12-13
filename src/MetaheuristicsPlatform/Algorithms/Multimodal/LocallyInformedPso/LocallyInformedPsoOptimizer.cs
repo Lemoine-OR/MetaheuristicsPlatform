@@ -16,11 +16,11 @@ public sealed class LocallyInformedPsoOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.LocallyInformedPso,
-            Name = "Distance-Based Locally Informed Particle Swarm",
-            Acronym = "LIPS",
+            Name = "Distance-Based Locally Informed Particle Swarm", // Set the constructed object's name before using it.
+            Acronym = "LIPS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
-            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
+            Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -28,7 +28,7 @@ public sealed class LocallyInformedPsoOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     LocallyInformedPsoOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
 /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
 /// <param name="problem">Problem that supplies the objective and any domain-specific constraints.</param>
@@ -53,7 +53,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
     int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
     List<MultimodalCandidate> swarm =
-        MultimodalToolkit.Initialize(
+        MultimodalToolkit.Initialize( // Compute swarm from the inputs supplied in the following call.
             problem, // Provide the objective and representation used to prepare the algorithm state.
             parameters.SwarmSize, // Use the configured swarm size for this operation.
             random, // Use the caller's random stream when building the requested state or component.
@@ -66,7 +66,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         problem.SearchSpace.UpperBounds;
 
     for (int iteration = 0; // Index this pass using the configured iteration limit as its boundary.
-         iteration < parameters.MaximumIterations;
+         iteration < parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
          iteration++) // Advance the current iteration index after accounting for the current item.
     { // Process the current item selected by the iteration index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -79,10 +79,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 LocallyInformedBest(swarm, i, parameters.NeighborhoodSize, problem.Sense, random);
 
             for (int d = 0;
-                 d < swarm[i].Position.Length;
-                 d++)
+                 d < swarm[i].Position.Length; // Keep this pass within the range ending at swarm[i].Position.Length.
+                 d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
-                swarm[i].Velocity[d] =
+                swarm[i].Velocity[d] = // Store this step's value in the selected entry of swarm[i].Velocity.
                     parameters.Inertia *
                     swarm[i].Velocity[d] +
                     parameters.Cognitive *
@@ -94,12 +94,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     (leaderPosition[d] -
                      swarm[i].Position[d]);
 
-                swarm[i].Position[d] =
+                swarm[i].Position[d] = // Store this step's value in the selected entry of swarm[i].Position.
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                        swarm[i].Position[d] +
+                        swarm[i].Position[d] + // Project this proposed value into the permitted interval.
                         swarm[i].Velocity[d],
-                        lower[d],
-                        upper[d]);
+                        lower[d], // Supply the smallest value admitted by the projection.
+                        upper[d]); // Supply the largest value admitted by the projection.
             } // Finish the current indexed update before advancing d.
 
             swarm[i].Objective =
@@ -149,18 +149,18 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     private static double[] LocallyInformedBest(
         IReadOnlyList<MultimodalCandidate> swarm,
         int index,
-        int neighborhoodSize,
+        int neighborhoodSize, // Use the caller's neighborhood size to scope this operation.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of LocallyInformedBest.
         int[] nearest =
-            MultimodalToolkit.NearestIndices(
+            MultimodalToolkit.NearestIndices( // Compute nearest from the inputs supplied in the following call.
                 swarm,
                 index,
-                neighborhoodSize);
+                neighborhoodSize); // Use the current neighborhood size for NearestIndices.
 
         double[] informed =
-            new double[
+            new double[ // Reserve the ordered storage for informed before its entries are used.
                 swarm[index].Position.Length];
 
         double weightSum = 0.0;
@@ -182,7 +182,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             weightSum += weight;
 
             for (int d = 0; d < informed.Length; d++) // Visit each element of informed in index order.
-                informed[d] +=
+                informed[d] += // Accumulate the contribution in the selected entry of informed.
                     weight * // Use the configured weight data in the multiplicative term.
                     swarm[neighbor].PersonalBest[d];
         } // Finish the current neighbor before advancing the sequence.
@@ -194,7 +194,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         for (int d = 0; d < informed.Length; d++) // Visit each element of informed in index order.
             informed[d] /= weightSum;
 
-        return informed;
+        return informed; // Pass the resulting informed back to the caller.
     } // End LocallyInformedBest after resolving its result or failure path.
 
 } // End the scope of the members that make up LocallyInformedPsoOptimizer.

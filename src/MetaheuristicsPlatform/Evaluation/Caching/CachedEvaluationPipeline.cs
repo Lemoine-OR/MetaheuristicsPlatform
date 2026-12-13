@@ -101,7 +101,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
 
         // Select the key before feedback can replace or modify the candidate.
         TKey key =
-            _keySelector.GetKey(
+            _keySelector.GetKey( // Compute key from the inputs supplied in the following call.
                 candidate); // Pass the candidate solution to GetKey.
 
         TCandidate inputCandidate =
@@ -109,7 +109,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
 
         EvaluationCacheLookup<
             EvaluationCacheEntry<TCandidate, TSolution>> lookup =
-            _cache.GetOrAdd(
+            _cache.GetOrAdd( // Compute lookup from the inputs supplied in the following call.
                 key,
                 _ =>
                     EvaluateAndSnapshot(
@@ -120,7 +120,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         { // Keep the work that requires this condition separate from its alternative.
             _metricsSink?.RecordCacheHit();
         } // Finish the selected case before the common continuation.
-        else
+        else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
             _metricsSink?.RecordCacheMiss();
         } // Finish the alternative path before continuing.
@@ -138,7 +138,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
 
         // Isolate the returned solution even when this lookup just populated the cache.
         TSolution returnedSolution =
-            _solutionCloner.Clone(
+            _solutionCloner.Clone( // Compute returned solution from the inputs supplied in the following call.
                 entry.SolutionSnapshot);
 
         return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
@@ -159,19 +159,19 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         TCandidate workingCandidate =
-            FeedbackMode ==
+            FeedbackMode == // Resolve working candidate using the condition that selects the appropriate value.
                 ImprovementFeedbackMode.Lamarckian
                 ? _candidateCloner!.Clone(
                     inputCandidate)
                 : inputCandidate;
 
         EvaluationPipelineResult<TSolution> result =
-            _inner.Evaluate(
-                ref workingCandidate,
+            _inner.Evaluate( // Compute result from the inputs supplied in the following call.
+                ref workingCandidate, // Allow Evaluate to update workingCandidate in the caller's storage.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         TSolution solutionSnapshot =
-            _solutionCloner.Clone(
+            _solutionCloner.Clone( // Compute solution snapshot from the inputs supplied in the following call.
                 result.Solution);
 
         bool hasCandidateSnapshot =
@@ -179,7 +179,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             ImprovementFeedbackMode.Lamarckian;
 
         TCandidate candidateSnapshot =
-            hasCandidateSnapshot
+            hasCandidateSnapshot // Resolve candidate snapshot using the condition that selects the appropriate value.
                 ? _candidateCloner!.Clone(
                     workingCandidate)
                 : default!;

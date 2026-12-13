@@ -12,13 +12,13 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
         const int dimension = 32;
 
         double[] sequential =
-            Run(
+            Run( // Compute sequential from the inputs supplied in the following call.
                 PsoExecutionMode.Sequential,
                 swarmSize, // Pass the number of particles in the swarm to Run.
                 dimension); // Pass the number of decision coordinates to Run.
 
         double[] parallel =
-            Run(
+            Run( // Compute parallel from the inputs supplied in the following call.
                 PsoExecutionMode.Parallel,
                 swarmSize, // Pass the number of particles in the swarm to Run.
                 dimension); // Pass the number of decision coordinates to Run.
@@ -28,17 +28,17 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
 
     private static double[] Run(
         PsoExecutionMode mode,
-        int swarmSize,
+        int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Prepare the local state needed to produce the result of Run.
         var streams =
-            new PsoParticleRandomStreams(
+            new PsoParticleRandomStreams( // Construct the value used for streams before invoking its consumers.
                 swarmSize, // Pass the number of particles in the swarm to PsoParticleRandomStreams.
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         double[] result =
-            new double[swarmSize];
+            new double[swarmSize]; // Reserve the ordered storage for result before its entries are used.
 
         PsoRangeExecutor.ForParticles(
             swarmSize, // Pass the number of particles in the swarm to ForParticles.
@@ -46,12 +46,12 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
             new PsoExecutionOptions
             { // Supply the configuration values before the constructed object is used.
                 Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
-                MaxDegreeOfParallelism = 4
+                MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
             }, // Keep the completed fixture settings together as one input.
             (start, end) =>
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
-                     particle < end;
+                     particle < end; // Keep this pass within the range ending at end.
                      particle++) // Advance the index of the particle being processed after accounting for the current item.
                 { // Process the current item selected by the particle index.
                     IRandomSource random = // Resolve the random source used by the operations that follow.
@@ -60,17 +60,17 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int d = 0; // Index this pass using the number of decision coordinates as its boundary.
-                         d < dimension;
-                         d++)
+                         d < dimension; // Keep this pass within the range ending at dimension.
+                         d++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the d index.
                         sum += random.NextDouble(); // Accumulate this contribution in the running sum.
                     } // Finish the current indexed update before advancing d.
 
-                    result[particle] = sum;
+                    result[particle] = sum; // Store this step's value in the selected entry of result.
                 } // Finish the current indexed update before advancing particle.
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // End Run after resolving its result or failure path.
 } // End the fixture scope for PsoParallelDeterminismTests.

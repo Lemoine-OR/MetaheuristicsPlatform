@@ -36,7 +36,7 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         var trajectoryContext =
-            new TrajectoryAcceptanceContext(
+            new TrajectoryAcceptanceContext( // Construct the value used for trajectory context before invoking its consumers.
                 context.Sense, // Pass the configured optimization direction to TrajectoryAcceptanceContext.
                 context.Iteration,
                 context.CurrentObjective,
@@ -45,7 +45,7 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
 
         return
             _policy.ShouldAccept(
-                in trajectoryContext,
+                in trajectoryContext, // Pass trajectoryContext by read-only reference to ShouldAccept.
                 random); // Pass the caller's random stream to ShouldAccept.
     } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up TrajectoryAcceptanceLargeNeighborhoodAdapter.

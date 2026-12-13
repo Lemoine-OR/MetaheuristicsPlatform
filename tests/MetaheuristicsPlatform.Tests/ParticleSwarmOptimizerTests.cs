@@ -15,14 +15,14 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     public void SameSeed_ProducesSameResult()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
-            Run(
+            Run( // Compute first from the inputs supplied in the following call.
                 PsoExecutionMode.Sequential,
-                parallelObjective: false);
+                parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
-            Run(
+            Run( // Compute second from the inputs supplied in the following call.
                 PsoExecutionMode.Sequential,
-                parallelObjective: false);
+                parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -37,14 +37,14 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     public void SequentialAndParallelSynchronousRuns_AreEquivalent()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
-            Run(
+            Run( // Compute sequential from the inputs supplied in the following call.
                 PsoExecutionMode.Sequential,
-                parallelObjective: false);
+                parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
         OptimizationResult<double[]> parallel =
-            Run(
+            Run( // Compute parallel from the inputs supplied in the following call.
                 PsoExecutionMode.Parallel,
-                parallelObjective: true);
+                parallelObjective: true); // Set the parallel objective input explicitly for Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             sequential.BestFitness, // Supply the expected value from the fixture's contract.
@@ -59,9 +59,9 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     public void SphereFitnessImprovesFromFiniteInitialization()
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            Run(
+            Run( // Compute result from the inputs supplied in the following call.
                 PsoExecutionMode.Sequential,
-                parallelObjective: false);
+                parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             double.IsFinite(
@@ -80,7 +80,7 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
         bool parallelObjective)
     { // Prepare the local state needed to produce the result of Run.
         var problem =
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     5, // Size this bounded fixture to the required number of coordinates.
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -91,8 +91,8 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
-                         i < position.Length;
-                         i++)
+                         i < position.Length; // Keep this pass within the range ending at position.Length.
+                         i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
                             position[i] *
@@ -101,41 +101,41 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
 
                     return sum; // Return the running sum to the caller.
                 },
-                supportsParallelEvaluation: true);
+                supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         var parameters = // Collect the settings used to define this fixture's search behavior.
-            new PsoParameters
+            new PsoParameters // Construct the value used for the method-specific settings before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                SwarmSize = 24,
-                Topology =
+                SwarmSize = 24, // Set the constructed object's swarm size before using it.
+                Topology = // Set the constructed object's topology before using it.
                     new RingTopology(
-                        radius: 1,
-                        includeSelf: true),
-                InfluencePolicy =
+                        radius: 1, // Set the radius input explicitly for RingTopology.
+                        includeSelf: true), // Set the include self input explicitly for RingTopology.
+                InfluencePolicy = // Set the constructed object's influence policy before using it.
                     new CanonicalBestInfluencePolicy(
                         2.05,
                         2.05),
-                VelocityDynamics =
+                VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                     new ClercKennedyConstrictionDynamics(
                         4.10),
-                VelocityLimitRangeFraction = 1.0,
-                BoundaryHandling =
+                VelocityLimitRangeFraction = 1.0, // Set the constructed object's velocity limit range fraction before using it.
+                BoundaryHandling = // Set the constructed object's boundary handling before using it.
                     PsoBoundaryHandling.Clamp,
-                EnableParallelObjectiveEvaluation =
+                EnableParallelObjectiveEvaluation = // Set the constructed object's enable parallel objective evaluation before using it.
                     parallelObjective,
                 Execution = // Select the execution policy used by this test or benchmark.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.
                         Mode = executionMode, // Select the behavior branch that this fixture is intended to exercise.
-                        MaxDegreeOfParallelism = 4,
-                        MinimumParallelWork = 0
+                        MaxDegreeOfParallelism = 4, // Set the constructed object's max degree of parallelism before using it.
+                        MinimumParallelWork = 0 // Set the constructed object's minimum parallel work before using it.
                     } // Finish setting the selected fields before passing the constructed object onward.
             }; // Keep the completed fixture settings together as one input.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
-            new ParticleSwarmOptimizer();
+            new ParticleSwarmOptimizer(); // Construct the value used for optimizer before invoking its consumers.
 
-        return optimizer.Optimize(
+        return optimizer.Optimize( // Return the result of the operation configured by the following arguments.
             problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

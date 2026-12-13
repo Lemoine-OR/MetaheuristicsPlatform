@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 public readonly record struct IteratedGreedyDestructionSizeContext(
     OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
     long Iteration,
-    int BaseDestructionSize,
+    int BaseDestructionSize, // Use the caller's base destruction size to scope this operation.
     int ConsecutiveNonImprovingIterations,
     double CurrentObjective,
     double BestObjective);
@@ -121,8 +121,8 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
             levels * Increment;
 
         return (int)Math.Min(
-            MaximumDestructionSize,
-            requested);
+            MaximumDestructionSize, // Use this as the first value in the min comparison.
+            requested); // Compare against this second value before choosing the min.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
@@ -194,8 +194,8 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
         IRandomSource random, // Run-owned random source available to the operation.
         CancellationToken cancellationToken) => // Token the operation may observe for cancellation.
         _improvement(
-            ref partialSolution,
-            in removedComponents,
+            ref partialSolution, // Allow _improvement to update partialSolution in the caller's storage.
+            in removedComponents, // Pass removedComponents by read-only reference to _improvement.
             problem, // Pass the problem definition to _improvement.
             random, // Pass the caller's random stream to _improvement.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.

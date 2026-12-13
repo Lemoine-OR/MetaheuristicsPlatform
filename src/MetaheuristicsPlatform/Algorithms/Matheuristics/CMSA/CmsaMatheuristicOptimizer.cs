@@ -16,8 +16,8 @@ public sealed class CmsaMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CmsaMatheuristic,
-            Name = "Construct, Merge, Solve & Adapt",
-            Acronym = "CMSA",
+            Name = "Construct, Merge, Solve & Adapt", // Set the constructed object's name before using it.
+            Acronym = "CMSA", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class CmsaMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     CmsaMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -77,11 +77,11 @@ public sealed class CmsaMatheuristicOptimizer :
                 components.Add(existing);
 
             for (int construction = 0;
-                 construction < parameters.ConstructionsPerIteration;
-                 construction++)
+                 construction < parameters.ConstructionsPerIteration; // Keep this pass within the range ending at parameters.ConstructionsPerIteration.
+                 construction++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the construction index.
                 MatheuristicPoint sample =
-                    ExactRepairToolkit.Initialize(
+                    ExactRepairToolkit.Initialize( // Compute sample from the inputs supplied in the following call.
                         domain,
                         random); // Use the caller's random stream when building the requested state or component.
 
@@ -93,15 +93,15 @@ public sealed class CmsaMatheuristicOptimizer :
             } // Finish the current indexed update before advancing construction.
 
             MatheuristicSolveResult exactResult =
-                ExactRepairToolkit.SolveExact(
+                ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain,
                     new ExactRepairRequest
                     { // Supply the configuration values before the constructed object is used.
-                        AllowedActiveIndices = components.ToArray(),
-                        NodeLimit = parameters.NodeLimit
-                    },
+                        AllowedActiveIndices = components.ToArray(), // Set the constructed object's allowed active indices before using it.
+                        NodeLimit = parameters.NodeLimit // Set the constructed object's node limit before using it.
+                    }, // Finish this initialized value before supplying the next item or argument.
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                    ref exactSolves);
+                    ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
             trace.Add("cmsa-solve");
 
@@ -125,13 +125,13 @@ public sealed class CmsaMatheuristicOptimizer :
             }
 
             UpdateComponentAges(
-                components,
-                used,
-                ages,
+                components, // Carry the computed components into UpdateComponentAges.
+                used, // Carry the computed used into UpdateComponentAges.
+                ages, // Carry the computed ages into UpdateComponentAges.
                 parameters.MaximumAge); // Use the configured maximum age for this operation.
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -149,9 +149,9 @@ public sealed class CmsaMatheuristicOptimizer :
         foreach (int component in components)
         { // Handle the current component from the input sequence.
             if (used.Contains(component))
-                ages[component] = 0;
-            else
-                ages[component] =
+                ages[component] = 0; // Store this step's value in the selected entry of ages.
+            else // Select the alternative path when the preceding guard does not hold.
+                ages[component] = // Store this step's value in the selected entry of ages.
                     ages.TryGetValue(
                         component,
                         out int age)
@@ -160,7 +160,7 @@ public sealed class CmsaMatheuristicOptimizer :
         } // Finish the current component before advancing the sequence.
 
         int[] expired =
-            ages.Where(
+            ages.Where( // Compute expired from the inputs supplied in the following call.
                     pair =>
                         pair.Value > maximumAge)
                 .Select(

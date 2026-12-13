@@ -22,21 +22,21 @@ public sealed class FullyConnectedTopology : IPsoTopology
     public PsoTopologyDescriptor Descriptor { get; } = new()
     { // Supply the configuration values before the constructed object is used.
         Id = "fully-connected",
-        Name = "Fully Connected",
-        Aliases = new[] { "gbest communication graph", "all" },
-        Dynamics = PsoTopologyDynamics.Static,
-        IsPublishedExactVariant = true,
-        References = new[]
+        Name = "Fully Connected", // Set the constructed object's name before using it.
+        Aliases = new[] { "gbest communication graph", "all" }, // Set the constructed object's aliases before using it.
+        Dynamics = PsoTopologyDynamics.Static, // Set the constructed object's dynamics before using it.
+        IsPublishedExactVariant = true, // Set the constructed object's is published exact variant before using it.
+        References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
             PsoTopologyReferences.KennedyEberhart1995,
             PsoTopologyReferences.KennedyMendes2002,
             PsoTopologyReferences.MendesKennedyNeves2004
         } // Keep the array entries together as one ordered input.
-    };
+    }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
-        PsoTopologyContext context,
+        PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.

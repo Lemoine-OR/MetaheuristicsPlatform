@@ -10,7 +10,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
     public void RefRepairAndImprove_PropagateForStructSolution()
     { // Set up the input and exercise the contract under test.
         var pipeline =
-            new EvaluationPipeline<int, ValueSolution>(
+            new EvaluationPipeline<int, ValueSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, ValueSolution>(
                     static (candidate, _) =>
                         new ValueSolution(candidate)),
@@ -18,10 +18,10 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                     static (solution, _) =>
                         solution.Value),
                 new EvaluationCharacteristics(false),
-                repair:
+                repair: // Set the repair input explicitly for EvaluationPipeline<int, ValueSolution>.
                     new DelegateSolutionRepair<ValueSolution>(
                         static (
-                            ref ValueSolution solution,
+                            ref ValueSolution solution, // Allow this operation to update the solution representation in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
@@ -30,10 +30,10 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
 
                             return true;
                         }),
-                improver:
+                improver: // Set the improver input explicitly for EvaluationPipeline<int, ValueSolution>.
                     new DelegateSolutionImprover<ValueSolution>(
                         static (
-                            ref ValueSolution solution,
+                            ref ValueSolution solution, // Allow this operation to update the solution representation in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
@@ -42,13 +42,13 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
 
                             return true;
                         }),
-                feedbackMode:
+                feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, ValueSolution>.
                     ImprovementFeedbackMode.Baldwinian);
 
         int candidate = 4;
 
         EvaluationPipelineResult<ValueSolution> result =
-            pipeline.Evaluate(
+            pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -82,7 +82,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
     public void RefImprover_CanReplaceReferenceTypeSolution()
     { // Set up the input and exercise the contract under test.
         var pipeline =
-            new EvaluationPipeline<int, ReferenceSolution>(
+            new EvaluationPipeline<int, ReferenceSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, ReferenceSolution>(
                     static (candidate, _) =>
                         new ReferenceSolution(candidate)),
@@ -90,10 +90,10 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                     static (solution, _) =>
                         solution.Value),
                 new EvaluationCharacteristics(false),
-                improver:
+                improver: // Set the improver input explicitly for EvaluationPipeline<int, ReferenceSolution>.
                     new DelegateSolutionImprover<ReferenceSolution>(
                         static (
-                            ref ReferenceSolution solution,
+                            ref ReferenceSolution solution, // Allow this operation to update the solution representation in the caller.
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
@@ -102,13 +102,13 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
 
                             return true;
                         }),
-                feedbackMode:
+                feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, ReferenceSolution>.
                     ImprovementFeedbackMode.Baldwinian);
 
         int candidate = 5;
 
         EvaluationPipelineResult<ReferenceSolution> result =
-            pipeline.Evaluate(
+            pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 

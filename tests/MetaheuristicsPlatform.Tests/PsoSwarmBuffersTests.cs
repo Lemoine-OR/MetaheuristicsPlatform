@@ -8,9 +8,9 @@ public sealed class PsoSwarmBuffersTests // Group the scenarios that exercise th
     public void ParticleViews_AreIndependentAndContiguous()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new PsoSwarmBuffers(
-                swarmSize: 3,
-                dimension: 4);
+            new PsoSwarmBuffers( // Construct the value used for the search workspace before invoking its consumers.
+                swarmSize: 3, // Set the swarm size input explicitly for PsoSwarmBuffers.
+                dimension: 4); // Set the dimension input explicitly for PsoSwarmBuffers.
 
         Span<double> first =
             buffers.GetPosition(0);
@@ -34,7 +34,7 @@ public sealed class PsoSwarmBuffersTests // Group the scenarios that exercise th
     public void PersonalBestView_DoesNotAllocateSeparateParticleArray()
     { // Set up the input and exercise the contract under test.
         var buffers =
-            new PsoSwarmBuffers(2, 3);
+            new PsoSwarmBuffers(2, 3); // Construct the value used for the search workspace before invoking its consumers.
 
         Span<double> best = // Compute the best solution retained so far once for the operations that follow.
             buffers.GetPersonalBestPosition(1); // Compute the best solution retained so far using the operation and inputs below.

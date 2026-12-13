@@ -17,15 +17,15 @@ public sealed class BigBangBigCrunchOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.BigBangBigCrunch,
-            Name = "Big Bang-Big Crunch",
-            Acronym = "BB-BC",
+            Name = "Big Bang-Big Crunch", // Set the constructed object's name before using it.
+            Acronym = "BB-BC", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Other,
-            Mechanisms = MetaheuristicMechanism.Adaptive,
+            Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
+            Mechanisms = MetaheuristicMechanism.Adaptive, // Set the constructed object's mechanisms before using it.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References = [BigBangBigCrunchReferences.ErolEksin2006]
-        };
+            References = [BigBangBigCrunchReferences.ErolEksin2006] // Set the constructed object's references before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
@@ -99,8 +99,8 @@ public sealed class BigBangBigCrunchOptimizer :
             state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 BigBangBigCrunchPhase.BigBang,
-                n,
-                radiusFactor,
+                n, // Carry the computed n into BigBangBigCrunchState.
+                radiusFactor, // Carry the computed radius factor into BigBangBigCrunchState.
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             ReadOnlySpan<double> lower = searchSpace.LowerBounds;
@@ -111,13 +111,13 @@ public sealed class BigBangBigCrunchOptimizer :
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     double z = NextStandardNormal(context.Random.NextDouble(), context.Random.NextDouble());
-                    nextPopulation[i][d] =
+                    nextPopulation[i][d] = // Store this step's value in the selected entry of nextPopulation[i].
                         representative[d] +
                         z * radiusFactor * (upper[d] - lower[d]);
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(nextPopulation[i]);
-                nextObjectives[i] = context.Evaluate(nextPopulation[i], state);
+                nextObjectives[i] = context.Evaluate(nextPopulation[i], state); // Store this step's value in the selected entry of nextObjectives.
                 RequireFinite(nextObjectives[i]);
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -132,8 +132,8 @@ public sealed class BigBangBigCrunchOptimizer :
             state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 BigBangBigCrunchPhase.CompletedIteration,
-                n,
-                radiusFactor,
+                n, // Carry the computed n into BigBangBigCrunchState.
+                radiusFactor, // Carry the computed radius factor into BigBangBigCrunchState.
                 objectives[currentBest]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration(state.RepresentativeFitness, state);
@@ -153,7 +153,7 @@ public sealed class BigBangBigCrunchOptimizer :
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] result = new double[count][];
         for (int i = 0; i < count; i++) result[i] = new double[dimension];
-        return result;
+        return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)

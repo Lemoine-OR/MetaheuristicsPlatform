@@ -84,19 +84,19 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         var remaining =
-            new List<ScatterSearchReferencePoint<TSolution>>(ordered);
+            new List<ScatterSearchReferencePoint<TSolution>>(ordered); // Construct the value used for remaining before invoking its consumers.
 
         foreach (ScatterSearchReferencePoint<TSolution> candidate in ordered)
         { // Handle the current candidate from the input sequence.
             if (referenceSet.Count >= qualityReferenceSetSize)
-                break;
+                break; // End the current traversal once this branch establishes its outcome.
 
             if (IsDuplicate(
                     referenceSet,
                     candidate.Solution,
                     distance)) // Pass the computed distance to IsDuplicate.
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             referenceSet.Add(
@@ -128,11 +128,11 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                         candidate.Solution,
                         distance)) // Pass the computed distance to IsDuplicate.
                 {
-                    continue;
+                    continue; // Leave this entry out of the remaining work for the current pass.
                 }
 
                 double minimumDistance = // Retain the minimum distance for the comparison or update below.
-                    MinimumDistance(
+                    MinimumDistance( // Compute minimum distance from the inputs supplied in the following call.
                         referenceSet,
                         candidate.Solution,
                         distance); // Use the computed distance as an input to the comparison.
@@ -220,7 +220,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             return false; // Report that this attempt could not produce a usable result.
         } // Keep the improvement update within the successful comparison branch.
 
-        referenceSet[worstIndex] =
+        referenceSet[worstIndex] = // Store this step's value in the selected entry of referenceSet.
             ClonePoint(
                 candidate, // Pass the candidate solution to ClonePoint.
                 solutionCloner); // Pass the solution snapshot policy to ClonePoint.
@@ -230,21 +230,21 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
     private ScatterSearchReferencePoint<TSolution> ClonePoint(
         ScatterSearchReferencePoint<TSolution> point,
-        ISolutionCloner<TSolution> solutionCloner) =>
-        new(
+        ISolutionCloner<TSolution> solutionCloner) => // Use the solution snapshot policy supplied by the caller.
+        new( // Assemble the target-typed result using the ordered inputs below.
             solutionCloner.Clone(point.Solution),
             point.Objective,
-            isNew: true);
+            isNew: true); // Set the is new input explicitly for the target-typed constructor.
 
     private bool IsDuplicate(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
-        TSolution candidate,
-        IScatterSearchDistance<TSolution> distance)
+        TSolution candidate, // Use the candidate solution supplied by the caller.
+        IScatterSearchDistance<TSolution> distance) // Use the computed distance supplied by the caller.
     { // Prepare the local state needed to produce the result of IsDuplicate.
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
         { // Handle the current member from the input sequence.
             double value =
-                CheckedDistance(
+                CheckedDistance( // Compute value from the inputs supplied in the following call.
                     member.Solution,
                     candidate, // Use the candidate solution as an input to the comparison.
                     distance); // Use the computed distance as an input to the comparison.
@@ -258,8 +258,8 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
     private static double MinimumDistance(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
-        TSolution candidate,
-        IScatterSearchDistance<TSolution> distance)
+        TSolution candidate, // Use the candidate solution supplied by the caller.
+        IScatterSearchDistance<TSolution> distance) // Use the computed distance supplied by the caller.
     { // Prepare the local state needed to produce the result of MinimumDistance.
         double minimum =
             double.PositiveInfinity;
@@ -267,7 +267,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
         { // Handle the current member from the input sequence.
             double value =
-                CheckedDistance(
+                CheckedDistance( // Compute value from the inputs supplied in the following call.
                     member.Solution,
                     candidate, // Use the candidate solution as an input to the comparison.
                     distance); // Use the computed distance as an input to the comparison.
@@ -276,18 +276,18 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 minimum = value;
         } // Finish the current member before advancing the sequence.
 
-        return minimum;
+        return minimum; // Pass the resulting minimum back to the caller.
     } // End MinimumDistance after resolving its result or failure path.
 
     private static double CheckedDistance(
         TSolution left,
         TSolution right,
-        IScatterSearchDistance<TSolution> distance)
+        IScatterSearchDistance<TSolution> distance) // Use the computed distance supplied by the caller.
     { // Prepare the local state needed to produce the result of CheckedDistance.
         double value =
-            distance.Distance(
-                in left,
-                in right);
+            distance.Distance( // Compute value from the inputs supplied in the following call.
+                in left, // Pass left by read-only reference to Distance.
+                in right); // Pass right by read-only reference to Distance.
 
         if (!double.IsFinite(value) ||
             value < 0.0)
@@ -296,7 +296,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 "Scatter Search distance functions must return a finite non-negative value.");
         } // Keep the validation failure inside the guard condition.
 
-        return value;
+        return value; // Pass the resulting value back to the caller.
     } // End CheckedDistance after resolving its result or failure path.
 
     private static int CompareObjectives(

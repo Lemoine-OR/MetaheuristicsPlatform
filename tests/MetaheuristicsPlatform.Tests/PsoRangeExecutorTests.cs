@@ -41,7 +41,7 @@ public sealed class PsoRangeExecutorTests // Group the scenarios that exercise t
             new PsoExecutionOptions
             { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Parallel, // Select the behavior branch that this fixture is intended to exercise.
-                MaxDegreeOfParallelism = 4
+                MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
             }, // Keep the completed fixture settings together as one input.
             (start, end) =>
             { // Keep the callback's work scoped to the current invocation.

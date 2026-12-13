@@ -74,11 +74,11 @@ try { # Keep this operation under the cleanup that follows.
     $artifactRoot = Join-Path $root "BenchmarkDotNet.Artifacts"
 
     if (Test-Path $artifactRoot) { # Choose this path based on the path existence check.
-        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
             $artifactRoot `
-            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-            -Recurse `
-            -Force
+            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+            -Recurse <# Include nested directories when locating inputs. #> `
+            -Force # Allow this operation to proceed when the expected destination already exists.
     } # Complete the actions selected by the path existence check.
 
     $dotnetSdk = (& dotnet --version | Select-Object -First 1).Trim()
@@ -95,8 +95,8 @@ try { # Keep this operation under the cleanup that follows.
 
     $machineInfo |
         Set-Content `
-            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-            -Encoding utf8
+            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+            -Encoding utf8 # Use the selected text encoding for this transfer.
 
     Write-Host ""
     Write-Host "Calibration completed." -ForegroundColor Green

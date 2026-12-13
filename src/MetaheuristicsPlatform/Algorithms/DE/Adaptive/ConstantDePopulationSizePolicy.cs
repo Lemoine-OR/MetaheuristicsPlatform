@@ -21,7 +21,7 @@ public sealed class ConstantDePopulationSizePolicy :
     } // End the lookup after resolving the requested value or its failure path.
 
     private static void Validate(
-        in DePopulationSizeContext context)
+        in DePopulationSizeContext context) // Use the context carrying run state and services supplied by the caller.
     { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0)
         { // Stop at the input or state boundary when the preceding guard fails.

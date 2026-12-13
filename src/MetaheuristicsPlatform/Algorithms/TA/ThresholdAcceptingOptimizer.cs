@@ -89,11 +89,11 @@ public sealed class ThresholdAcceptingOptimizer<
         { // Supply the configuration values before the constructed object is used.
             Id =
                 "threshold-accepting-dueck-scheuer-1990",
-            Name =
+            Name = // Set the constructed object's name before using it.
                 "Threshold Accepting",
-            Acronym =
+            Acronym = // Set the constructed object's acronym before using it.
                 "TA",
-            SolutionModel =
+            SolutionModel = // Set the constructed object's solution model before using it.
                 MetaheuristicSolutionModel.SingleSolution,
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased |
@@ -108,20 +108,20 @@ public sealed class ThresholdAcceptingOptimizer<
                 SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
-            IsStochastic =
+            IsStochastic = // Set the constructed object's is stochastic before using it.
                 true,
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
                 ThresholdAcceptingReferences.DueckScheuer1990,
                 ThresholdAcceptingReferences.WinkerFang1997
             ] // Complete the sequence before passing its elements to the next operation.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public ThresholdAcceptingParameters // Expose the default configuration separately from the active run.
         CreateDefaultParameters() =>
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
     /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
@@ -149,7 +149,7 @@ public sealed class ThresholdAcceptingOptimizer<
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<TSolution>(
+            new OptimizationContext<TSolution>( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<TSolution>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -167,59 +167,59 @@ public sealed class ThresholdAcceptingOptimizer<
             parameters.InitialThreshold;
 
         var acceptancePolicy =
-            new ThresholdAcceptancePolicy(
+            new ThresholdAcceptancePolicy( // Construct the value used for acceptance policy before invoking its consumers.
                 threshold); // Pass the decision threshold to ThresholdAcceptancePolicy.
 
         IThresholdAcceptingSchedule thresholdSchedule =
             parameters.CreateThresholdSchedule();
 
         var executor =
-            new ReversibleTrajectoryStepExecutor<
+            new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 TSolution,
                 TMove,
                 TUndo>(
                 _moveOperator,
                 (
-                    in TSolution candidate) =>
+                    in TSolution candidate) => // Use the candidate solution supplied by the caller.
                     problem.Evaluate(
                         candidate), // Supply the candidate solution to the evaluation operation.
                 acceptancePolicy,
                 _deltaEvaluator);
 
         var statistics =
-            new TrajectoryStatisticsAccumulator();
+            new TrajectoryStatisticsAccumulator(); // Construct the value used for statistics before invoking its consumers.
 
         long thresholdLevel = 0;
         int transitionsInLevel = 0;
         int consecutiveSamplingFailures = 0;
 
         var initialState =
-            new ThresholdAcceptingState(
-                CurrentObjective:
+            new ThresholdAcceptingState( // Construct the value used for initial state before invoking its consumers.
+                CurrentObjective: // Set the current objective input explicitly for ThresholdAcceptingState.
                     double.NaN,
-                BestObjective:
+                BestObjective: // Set the best objective input explicitly for ThresholdAcceptingState.
                     problem.Sense.WorstValue(),
                 Threshold: // Capture the decision threshold in the state snapshot.
                     threshold,
-                ThresholdLevel:
+                ThresholdLevel: // Set the threshold level input explicitly for ThresholdAcceptingState.
                     thresholdLevel,
-                TransitionsInCurrentLevel:
+                TransitionsInCurrentLevel: // Set the transitions in current level input explicitly for ThresholdAcceptingState.
                     transitionsInLevel,
-                AttemptedTransitions:
+                AttemptedTransitions: // Set the attempted transitions input explicitly for ThresholdAcceptingState.
                     0,
-                AcceptedTransitions:
+                AcceptedTransitions: // Set the accepted transitions input explicitly for ThresholdAcceptingState.
                     0,
-                ImprovingTransitions:
+                ImprovingTransitions: // Set the improving transitions input explicitly for ThresholdAcceptingState.
                     0,
-                EqualTransitions:
+                EqualTransitions: // Set the equal transitions input explicitly for ThresholdAcceptingState.
                     0,
-                WorseningTransitions:
+                WorseningTransitions: // Set the worsening transitions input explicitly for ThresholdAcceptingState.
                     0,
                 DeltaEvaluations: // Supply the objective-call accounting for this operation or result.
                     0,
                 FullEvaluations: // Supply the objective-call accounting for this operation or result.
                     0,
-                ConsecutiveSamplingFailures:
+                ConsecutiveSamplingFailures: // Set the consecutive sampling failures input explicitly for ThresholdAcceptingState.
                     0);
 
         context.Start(
@@ -235,10 +235,10 @@ public sealed class ThresholdAcceptingOptimizer<
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 threshold, // Capture the decision threshold in the state snapshot.
-                thresholdLevel,
-                transitionsInLevel,
-                in statistics,
-                consecutiveSamplingFailures);
+                thresholdLevel, // Carry the computed threshold level into CreateState.
+                transitionsInLevel, // Carry the computed transitions in level into CreateState.
+                in statistics, // Pass statistics by read-only reference to CreateState.
+                consecutiveSamplingFailures); // Carry the computed consecutive sampling failures into CreateState.
 
         StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
             context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -281,10 +281,10 @@ public sealed class ThresholdAcceptingOptimizer<
                         currentObjective, // Record the current incumbent objective in the progress snapshot.
                         context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                         threshold, // Capture the decision threshold in the state snapshot.
-                        thresholdLevel,
-                        transitionsInLevel,
-                        in statistics,
-                        consecutiveSamplingFailures);
+                        thresholdLevel, // Carry the computed threshold level into CreateState.
+                        transitionsInLevel, // Carry the computed transitions in level into CreateState.
+                        in statistics, // Pass statistics by read-only reference to CreateState.
+                        consecutiveSamplingFailures); // Carry the computed consecutive sampling failures into CreateState.
 
                 if (consecutiveSamplingFailures >=
                     parameters.MaximumConsecutiveSamplingFailures)
@@ -309,7 +309,7 @@ public sealed class ThresholdAcceptingOptimizer<
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 } // Keep the early return scoped to a positive stop decision.
 
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             consecutiveSamplingFailures = 0;
@@ -324,7 +324,7 @@ public sealed class ThresholdAcceptingOptimizer<
                     currentObjective, // Pass the incumbent objective to Execute.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     in move, // Pass the existing move by read-only reference without copying its representation.
-                    transitionIndex,
+                    transitionIndex, // Use the current transition index for Execute.
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
@@ -349,12 +349,12 @@ public sealed class ThresholdAcceptingOptimizer<
                 thresholdLevel++;
 
                 var scheduleContext =
-                    new ThresholdAcceptingScheduleContext(
-                        CompletedThresholdLevels:
+                    new ThresholdAcceptingScheduleContext( // Construct the value used for schedule context before invoking its consumers.
+                        CompletedThresholdLevels: // Set the completed threshold levels input explicitly for ThresholdAcceptingScheduleContext.
                             thresholdLevel,
-                        AttemptedTransitions:
+                        AttemptedTransitions: // Set the attempted transitions input explicitly for ThresholdAcceptingScheduleContext.
                             statistics.Attempts,
-                        AcceptedTransitions:
+                        AcceptedTransitions: // Set the accepted transitions input explicitly for ThresholdAcceptingScheduleContext.
                             statistics.Accepted,
                         InitialThreshold: // Use the configured initial threshold for this operation.
                             parameters.InitialThreshold,
@@ -362,8 +362,8 @@ public sealed class ThresholdAcceptingOptimizer<
                             threshold);
 
                 double nextThreshold =
-                    thresholdSchedule.GetNextThreshold(
-                        in scheduleContext);
+                    thresholdSchedule.GetNextThreshold( // Compute next threshold from the inputs supplied in the following call.
+                        in scheduleContext); // Pass scheduleContext by read-only reference to GetNextThreshold.
 
                 if (!double.IsFinite(nextThreshold) ||
                     nextThreshold < 0.0)
@@ -380,7 +380,7 @@ public sealed class ThresholdAcceptingOptimizer<
 
                 threshold = // Update the decision threshold for the current search step.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                        nextThreshold,
+                        nextThreshold, // Use this as the first value in the max comparison.
                         parameters.MinimumThreshold); // Use the configured minimum threshold for this operation.
 
                 transitionsInLevel = 0;
@@ -391,10 +391,10 @@ public sealed class ThresholdAcceptingOptimizer<
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     threshold, // Capture the decision threshold in the state snapshot.
-                    thresholdLevel,
-                    transitionsInLevel,
-                    in statistics,
-                    consecutiveSamplingFailures);
+                    thresholdLevel, // Carry the computed threshold level into CreateState.
+                    transitionsInLevel, // Carry the computed transitions in level into CreateState.
+                    in statistics, // Pass statistics by read-only reference to CreateState.
+                    consecutiveSamplingFailures); // Carry the computed consecutive sampling failures into CreateState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
@@ -428,13 +428,13 @@ public sealed class ThresholdAcceptingOptimizer<
 
     private static ThresholdAcceptingState CreateState(
         double currentObjective, // Receive the objective already associated with the incumbent solution.
-        double bestObjective,
-        double threshold,
+        double bestObjective, // Use the best objective recorded so far supplied by the caller.
+        double threshold, // Use the decision threshold supplied by the caller.
         long thresholdLevel,
         int transitionsInLevel,
         in TrajectoryStatisticsAccumulator statistics,
         int consecutiveSamplingFailures) =>
-        new(
+        new( // Assemble the target-typed result using the ordered inputs below.
             currentObjective, // Initialize the constructed value using the incumbent objective.
             bestObjective, // Initialize the constructed value using the best objective recorded so far.
             threshold, // Initialize the constructed value using the decision threshold.

@@ -21,24 +21,24 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _buffers = // Update the search workspace for the current search step.
             new PsoSwarmBuffers(
-                SwarmSize,
+                SwarmSize, // Use the current swarm size for PsoSwarmBuffers.
                 Dimension);
 
         _result =
             new double[SwarmSize];
 
         for (int particle = 0; // Process the particle at the current swarm index.
-             particle < SwarmSize;
+             particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             Span<double> position =
                 _buffers.GetPosition(particle);
 
             for (int d = 0;
-                 d < Dimension;
-                 d++)
+                 d < Dimension; // Keep this pass within the range ending at Dimension.
+                 d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
-                position[d] =
+                position[d] = // Store this step's value in the selected entry of position.
                     particle + d * 0.001; // Include the index of the particle being processed as an additive contribution.
             } // Finish the current indexed update before advancing d.
         } // Finish the current indexed update before advancing particle.
@@ -48,24 +48,24 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     public void SequentialFlatTraversal()
     { // Enter the measured operation after fixture setup.
         for (int particle = 0; // Process the particle at the current swarm index.
-             particle < SwarmSize;
+             particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             ReadOnlySpan<double> position =
-                _buffers.GetPositionReadOnly(
+                _buffers.GetPositionReadOnly( // Compute position from the inputs supplied in the following call.
                     particle); // Pass the index of the particle being processed to GetPositionReadOnly.
 
             double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
             for (int d = 0;
-                 d < position.Length;
-                 d++)
+                 d < position.Length; // Keep this pass within the range ending at position.Length.
+                 d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
                 sum += position[d] * // Accumulate this contribution in the running sum.
                     position[d];
             } // Finish the current indexed update before advancing d.
 
-            _result[particle] = sum;
+            _result[particle] = sum; // Store this step's value in the selected entry of _result.
         } // Finish the current indexed update before advancing particle.
     } // Finish the measurement workload after returning its observable result.
 
@@ -73,7 +73,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     public void ParallelRangeTraversal()
     { // Enter the measured operation after fixture setup.
         PsoRangeExecutor.ForParticles(
-            SwarmSize,
+            SwarmSize, // Use the current swarm size for ForParticles.
             Dimension,
             new PsoExecutionOptions
             { // Supply the configuration values before the constructed object is used.
@@ -82,24 +82,24 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
             (start, end) =>
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
-                     particle < end;
+                     particle < end; // Keep this pass within the range ending at end.
                      particle++) // Advance the index of the particle being processed after accounting for the current item.
                 { // Process the current item selected by the particle index.
                     ReadOnlySpan<double> position =
-                        _buffers.GetPositionReadOnly(
+                        _buffers.GetPositionReadOnly( // Compute position from the inputs supplied in the following call.
                             particle); // Pass the index of the particle being processed to GetPositionReadOnly.
 
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int d = 0;
-                         d < position.Length;
-                         d++)
+                         d < position.Length; // Keep this pass within the range ending at position.Length.
+                         d++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the d index.
                         sum += position[d] * // Accumulate this contribution in the running sum.
                             position[d];
                     } // Finish the current indexed update before advancing d.
 
-                    _result[particle] = sum;
+                    _result[particle] = sum; // Store this step's value in the selected entry of _result.
                 } // Finish the current indexed update before advancing particle.
             });
     } // Finish the measurement workload after returning its observable result.

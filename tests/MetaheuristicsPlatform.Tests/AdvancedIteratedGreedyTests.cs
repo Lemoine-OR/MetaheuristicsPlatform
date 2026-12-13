@@ -11,11 +11,11 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     public void StagnationEscalatingDestructionSizeIncreasesAndCaps()
     { // Set up the input and exercise the contract under test.
         var policy =
-            new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
-                minimumDestructionSize: 2,
-                maximumDestructionSize: 5,
-                stagnationWindow: 3,
-                increment: 2);
+            new StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Construct the value used for policy before invoking its consumers.
+                minimumDestructionSize: 2, // Set the minimum destruction size input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
+                maximumDestructionSize: 5, // Set the maximum destruction size input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
+                stagnationWindow: 3, // Set the stagnation window input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
+                increment: 2); // Set the increment input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             2, // Supply the expected value from the fixture's contract.
@@ -44,7 +44,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         var observed = new List<int>();
 
         var algorithm =
-            new IteratedGreedyOptimizer<int,int>(
+            new IteratedGreedyOptimizer<int,int>( // Construct the value used for algorithm before invoking its consumers.
                 new ConstantInitial(10),
                 new RecordingDestruction(observed),
                 new WorseningConstruction(),
@@ -54,7 +54,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             new MinProblem(),
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
-                DestructionSize = 3,
+                DestructionSize = 3, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 2 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -72,13 +72,13 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         var observed = new List<int>();
 
         var policy =
-            new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
-                minimumDestructionSize: 1,
-                maximumDestructionSize: 3,
-                stagnationWindow: 1);
+            new StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Construct the value used for policy before invoking its consumers.
+                minimumDestructionSize: 1, // Set the minimum destruction size input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
+                maximumDestructionSize: 3, // Set the maximum destruction size input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
+                stagnationWindow: 1); // Set the stagnation window input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
         var algorithm =
-            new IteratedGreedyOptimizer<int,int>(
+            new IteratedGreedyOptimizer<int,int>( // Construct the value used for algorithm before invoking its consumers.
                 new ConstantInitial(10),
                 new RecordingDestruction(observed),
                 new WorseningConstruction(),
@@ -89,7 +89,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             new MinProblem(),
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
-                DestructionSize = 1,
+                DestructionSize = 1, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 3 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -107,7 +107,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         var trace = new List<string>();
 
         var algorithm =
-            new IteratedGreedyOptimizer<int,int>(
+            new IteratedGreedyOptimizer<int,int>( // Construct the value used for algorithm before invoking its consumers.
                 new ConstantInitial(10),
                 new TraceDestruction(trace),
                 new TraceConstruction(trace),
@@ -119,7 +119,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             new MinProblem(),
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
-                DestructionSize = 2,
+                DestructionSize = 2, // Set the constructed object's destruction size before using it.
                 MaximumIterations = 1 // Bound the number of search updates this fixture can run.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -140,18 +140,18 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     public void StoppingAfterCandidateEvaluationSeesFiniteLastCandidateObjective()
     { // Set up the input and exercise the contract under test.
         var algorithm =
-            new IteratedGreedyOptimizer<int,int>(
+            new IteratedGreedyOptimizer<int,int>( // Construct the value used for algorithm before invoking its consumers.
                 new ConstantInitial(10),
                 new RecordingDestruction(new List<int>()),
                 new ImprovingConstruction(),
                 ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance);
 
         var result =
-            algorithm.Optimize(
+            algorithm.Optimize( // Compute result from the inputs supplied in the following call.
                 new MinProblem(),
                 new IteratedGreedyParameters
                 { // Supply the configuration values before the constructed object is used.
-                    DestructionSize = 1,
+                    DestructionSize = 1, // Set the constructed object's destruction size before using it.
                     MaximumIterations = 5 // Bound the number of search updates this fixture can run.
                 }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -208,13 +208,13 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         int stagnation)
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new IteratedGreedyDestructionSizeContext(
+            new IteratedGreedyDestructionSizeContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 Iteration: 1, // Supply the iteration value explicitly at this interface boundary.
-                BaseDestructionSize: 4,
+                BaseDestructionSize: 4, // Set the base destruction size input explicitly for IteratedGreedyDestructionSizeContext.
                 ConsecutiveNonImprovingIterations: stagnation, // Supply the iteration value explicitly at this interface boundary.
-                CurrentObjective: 10.0,
-                BestObjective: 9.0);
+                CurrentObjective: 10.0, // Set the current objective input explicitly for IteratedGreedyDestructionSizeContext.
+                BestObjective: 9.0); // Set the best objective input explicitly for IteratedGreedyDestructionSizeContext.
 
         return
             policy.SelectDestructionSize(
@@ -228,7 +228,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             OptimizationSense.Minimize;
 
         public double Evaluate(
-            int solution) =>
+            int solution) => // Use the solution representation supplied by the caller.
             solution;
     } // End the fixture scope for MinProblem.
 
@@ -258,17 +258,17 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
 
         public int Destroy(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            int destructionSize,
+            int destructionSize, // Use the caller's destruction size to scope this operation.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
             _sizes.Add(
-                destructionSize);
+                destructionSize); // Use the current destruction size for Add.
 
             partialSolution -=
                 destructionSize;
 
-            return
+            return // Pass the resulting destruction size back to the caller.
                 destructionSize;
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RecordingDestruction.
@@ -312,13 +312,13 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
 
         public int Destroy(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            int destructionSize,
+            int destructionSize, // Use the caller's destruction size to scope this operation.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
             _trace.Add("destroy");
             partialSolution -= destructionSize;
-            return destructionSize;
+            return destructionSize; // Pass the resulting destruction size back to the caller.
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for TraceDestruction.
 

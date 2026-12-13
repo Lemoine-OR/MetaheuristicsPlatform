@@ -14,7 +14,7 @@ public sealed class PsoParameters :
     IMetaheuristicParameters
 { // Keep the implementation and owned state for PsoParameters within this type.
     private PsoExecutionOptions _movementExecution =
-        new();
+        new(); // Construct the value used for movement execution before invoking its consumers.
 
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
@@ -26,13 +26,13 @@ public sealed class PsoParameters :
     /// <summary>The policy that selects the particle influences used in the velocity update.</summary>
     public IPsoInfluencePolicy InfluencePolicy { get; init; } =
         new CanonicalBestInfluencePolicy(
-            cognitiveCoefficient: 2.05,
-            socialCoefficient: 2.05);
+            cognitiveCoefficient: 2.05, // Set the cognitive coefficient input explicitly for CanonicalBestInfluencePolicy.
+            socialCoefficient: 2.05); // Set the social coefficient input explicitly for CanonicalBestInfluencePolicy.
 
     /// <summary>Policy used to compute velocity coefficients.</summary>
     public IPsoVelocityDynamics VelocityDynamics { get; init; } =
         new ClercKennedyConstrictionDynamics(
-            phi: 4.10);
+            phi: 4.10); // Set the phi input explicitly for ClercKennedyConstrictionDynamics.
 
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } =
@@ -77,7 +77,7 @@ public sealed class PsoParameters :
     /// Generic objective/candidate evaluation execution policy.
     /// </summary>
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
-        new();
+        new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>
     /// Compatibility master switch. False forces sequential objective evaluation.

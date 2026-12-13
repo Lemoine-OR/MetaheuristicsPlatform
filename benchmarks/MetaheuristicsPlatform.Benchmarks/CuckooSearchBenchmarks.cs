@@ -22,7 +22,7 @@ public class CSScientificBenchmarks // Keep the benchmark operation with the reu
         new(); // Construct the value that holds the solution snapshot policy.
 
     private readonly CuckooSearchParameters _parameters =
-        new() { NestCount = 20, MaximumIterations = 10, DiscoveryProbability = 0.25 };
+        new() { NestCount = 20, MaximumIterations = 10, DiscoveryProbability = 0.25 }; // Construct the value used for the method-specific settings before invoking its consumers.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize() =>

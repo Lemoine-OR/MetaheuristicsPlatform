@@ -35,7 +35,7 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         _memory =
             new LShadeSuccessHistoryMemory(
-                memorySize,
+                memorySize, // Use the current memory size for LShadeSuccessHistoryMemory.
                 initialMemoryValue);
 
         DistributionScale =
@@ -76,24 +76,24 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            activePopulationSize);
+            activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
         var initial =
-            new DeControlParameters(
+            new DeControlParameters( // Construct the value used for initial before invoking its consumers.
                 _memory.GetDifferentialWeight(0),
                 _memory.GetCrossoverProbability(0));
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < activePopulationSize;
+             target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             buffers.SetParent(
                 target, // Pass the target candidate index to SetParent.
-                in initial);
+                in initial); // Pass initial by read-only reference to SetParent.
 
             buffers.SetTrial(
                 target, // Pass the target candidate index to SetTrial.
-                in initial);
+                in initial); // Pass initial by read-only reference to SetTrial.
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
 
@@ -114,7 +114,7 @@ public sealed class LShadeParameterAdaptationPolicy :
             context.ActivePopulationSize);
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < context.ActivePopulationSize;
+             target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             var random = // Compute the caller's random stream once for the operations that follow.
@@ -122,26 +122,26 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             int memoryIndex = // Record the memory index for later lookup or update.
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                    _memory.Capacity);
+                    _memory.Capacity); // Set the exclusive upper endpoint of the integer draw.
 
             double cr;
 
             if (_memory.IsCrossoverTerminal(
-                    memoryIndex))
+                    memoryIndex)) // Use the current memory index for IsCrossoverTerminal.
             { // Keep the work that requires this condition separate from its alternative.
                 cr = 0.0;
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 cr =
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                        DeRandomDistributions.SampleNormal(
+                        DeRandomDistributions.SampleNormal( // Project this proposed value into the permitted interval.
                             random, // Continue sampling from the stream supplied by the caller.
                             _memory.GetCrossoverProbability(
-                                memoryIndex),
+                                memoryIndex), // Use the current memory index for GetCrossoverProbability.
                             DistributionScale),
-                        0.0,
-                        1.0);
+                        0.0, // Supply the smallest value admitted by the projection.
+                        1.0); // Supply the largest value admitted by the projection.
             } // Finish the alternative path before continuing.
 
             double f;
@@ -152,7 +152,7 @@ public sealed class LShadeParameterAdaptationPolicy :
                     DeRandomDistributions.SampleCauchy(
                         random, // Continue sampling from the stream supplied by the caller.
                         _memory.GetDifferentialWeight(
-                            memoryIndex),
+                            memoryIndex), // Use the current memory index for GetDifferentialWeight.
                         DistributionScale);
             } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
@@ -165,7 +165,7 @@ public sealed class LShadeParameterAdaptationPolicy :
             }
 
             var trial =
-                new DeControlParameters(
+                new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
                     f,
                     cr);
 
@@ -203,7 +203,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         double maximumSuccessfulCr = 0.0;
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < context.ActivePopulationSize;
+             target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
@@ -218,7 +218,7 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             if (!item.Accepted)
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             if (!double.IsFinite(item.Improvement) ||
@@ -230,7 +230,7 @@ public sealed class LShadeParameterAdaptationPolicy :
             } // Keep the validation failure inside the guard condition.
 
             DeControlParameters successful =
-                buffers.GetTrial(
+                buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
             totalImprovement +=
@@ -238,15 +238,15 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             maximumSuccessfulCr =
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    maximumSuccessfulCr,
-                    successful.CrossoverProbability);
+                    maximumSuccessfulCr, // Use this as the first value in the max comparison.
+                    successful.CrossoverProbability); // Compare against this second value before choosing the max.
 
             successCount++; // Advance the success count before processing the next candidate.
         } // Finish the current indexed update before advancing target.
 
         if (successCount == 0)
         { // Apply the case selected by the size of the inputs or current state.
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
 
         if (_memory.IsCrossoverTerminal(
@@ -254,7 +254,7 @@ public sealed class LShadeParameterAdaptationPolicy :
             maximumSuccessfulCr == 0.0)
         {
             _memory.UpdateTerminalCrossover();
-            return;
+            return; // Exit this path before performing the remaining work of the operation.
         }
 
         double weightedCrSquared = 0.0;
@@ -263,7 +263,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         double weightedF = 0.0;
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
-             target < context.ActivePopulationSize;
+             target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
@@ -271,7 +271,7 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             if (!item.Accepted)
             {
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
             }
 
             double weight =
@@ -279,7 +279,7 @@ public sealed class LShadeParameterAdaptationPolicy :
                 totalImprovement;
 
             DeControlParameters successful =
-                buffers.GetTrial(
+                buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
             double cr =
@@ -311,18 +311,18 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         _memory.Update(
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                weightedLehmerCr,
-                double.Epsilon,
-                1.0),
+                weightedLehmerCr, // Project this proposed value into the permitted interval.
+                double.Epsilon, // Supply the smallest value admitted by the projection.
+                1.0), // Supply the largest value admitted by the projection.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                weightedLehmerF,
-                double.Epsilon,
-                1.0));
+                weightedLehmerF, // Project this proposed value into the permitted interval.
+                double.Epsilon, // Supply the smallest value admitted by the projection.
+                1.0)); // Supply the largest value admitted by the projection.
     } // Finish publication of this operation's outcome.
 
     private static void ValidateActivePopulation(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+        DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
+        int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)

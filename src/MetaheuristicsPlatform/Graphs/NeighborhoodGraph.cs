@@ -10,11 +10,11 @@ public sealed class NeighborhoodGraph
     private readonly int[] _neighbors;
 
     internal NeighborhoodGraph(
-        int nodeCount,
+        int nodeCount, // Use the caller's node count to scope this operation.
         int[] offsets,
         int[] neighbors,
-        int edgeCount,
-        int selfLoopCount)
+        int edgeCount, // Use the caller's edge count to scope this operation.
+        int selfLoopCount) // Use the caller's self loop count to scope this operation.
     { // Establish the initial state of NeighborhoodGraph.
         NodeCount = nodeCount;
         _offsets = offsets;
@@ -77,7 +77,7 @@ public sealed class NeighborhoodGraph
             { // Keep the work that requires this condition separate from its alternative.
                 low = mid + 1;
             } // Finish the selected case before the common continuation.
-            else
+            else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 high = mid - 1;
             } // Finish the alternative path before continuing.

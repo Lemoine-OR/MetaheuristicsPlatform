@@ -12,34 +12,34 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
     public void DeltaRejectedMoveIsNeverApplied()
     { // Set up the input and exercise the contract under test.
         var moveOperator =
-            new CountingAddMoveOperator();
+            new CountingAddMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
         var executor =
-            new ReversibleTrajectoryStepExecutor<
+            new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 IntSolution,
                 AddMove,
                 int>(
                 moveOperator,
                 static (
-                    in IntSolution solution) =>
+                    in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy(),
                 new AddMoveDeltaEvaluator());
 
         IntSolution solution =
-            new(10);
+            new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
         AddMove move =
-            new(+5);
+            new(+5); // Construct the value used for move before invoking its consumers.
 
         TrajectoryStepResult result =
-            executor.Execute(
+            executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
-                currentObjective: 10.0,
-                bestObjective: 10.0,
+                currentObjective: 10.0, // Set the current objective input explicitly for Execute.
+                bestObjective: 10.0, // Set the best objective input explicitly for Execute.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -75,34 +75,34 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
     public void DeltaAcceptedMoveIsAppliedOnceWithoutUndo()
     { // Set up the input and exercise the contract under test.
         var moveOperator =
-            new CountingAddMoveOperator();
+            new CountingAddMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
         var executor =
-            new ReversibleTrajectoryStepExecutor<
+            new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 IntSolution,
                 AddMove,
                 int>(
                 moveOperator,
                 static (
-                    in IntSolution solution) =>
+                    in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy(),
                 new AddMoveDeltaEvaluator());
 
         IntSolution solution =
-            new(10);
+            new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
         AddMove move =
-            new(-3);
+            new(-3); // Construct the value used for move before invoking its consumers.
 
         TrajectoryStepResult result =
-            executor.Execute(
+            executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
-                currentObjective: 10.0,
-                bestObjective: 10.0,
+                currentObjective: 10.0, // Set the current objective input explicitly for Execute.
+                bestObjective: 10.0, // Set the best objective input explicitly for Execute.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -129,33 +129,33 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
     public void FullEvaluationRejectedMoveIsUndone()
     { // Set up the input and exercise the contract under test.
         var moveOperator =
-            new CountingAddMoveOperator();
+            new CountingAddMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
         var executor =
-            new ReversibleTrajectoryStepExecutor<
+            new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 IntSolution,
                 AddMove,
                 int>(
                 moveOperator,
                 static (
-                    in IntSolution solution) =>
+                    in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy());
 
         IntSolution solution =
-            new(10);
+            new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
         AddMove move =
-            new(+4);
+            new(+4); // Construct the value used for move before invoking its consumers.
 
         TrajectoryStepResult result =
-            executor.Execute(
+            executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
-                currentObjective: 10.0,
-                bestObjective: 10.0,
+                currentObjective: 10.0, // Set the current objective input explicitly for Execute.
+                bestObjective: 10.0, // Set the best objective input explicitly for Execute.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -191,10 +191,10 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
     public void EvaluationExceptionRestoresSolution()
     { // Set up the input and exercise the contract under test.
         var moveOperator =
-            new CountingAddMoveOperator();
+            new CountingAddMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
         var executor =
-            new ReversibleTrajectoryStepExecutor<
+            new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 IntSolution,
                 AddMove,
                 int>(
@@ -206,20 +206,20 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 new GreedyAcceptancePolicy());
 
         IntSolution solution =
-            new(10);
+            new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
         AddMove move =
-            new(+4);
+            new(+4); // Construct the value used for move before invoking its consumers.
 
         Assert.Throws<InvalidOperationException>(
             () => // Defer the invalid call until the assertion can observe its exception.
                 executor.Execute(
                     ref solution, // Pass the solution representation to Execute.
-                    currentObjective: 10.0,
-                    bestObjective: 10.0,
+                    currentObjective: 10.0, // Set the current objective input explicitly for Execute.
+                    bestObjective: 10.0, // Set the best objective input explicitly for Execute.
                     in move, // Pass the existing move by read-only reference without copying its representation.
                     iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                     OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -257,12 +257,12 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
         public int UndoCount { get; private set; }
 
         public int CaptureUndo(
-            in IntSolution solution,
+            in IntSolution solution, // Use the solution representation supplied by the caller.
             in AddMove move) =>
             solution.Value;
 
         public void Apply(
-            ref IntSolution solution,
+            ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move)
         { // Apply the proposed operation to the supplied candidate or state.
             ApplyCount++; // Advance the apply count before processing the next candidate.
@@ -274,7 +274,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
-            ref IntSolution solution,
+            ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move,
             in int undo)
         { // Limit intermediate state for Undo to the current operation.
@@ -292,10 +292,10 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
             AddMove>
     { // Keep scenario setup and checks for AddMoveDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
-            in IntSolution solution,
+            in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move,
-            out double candidateObjective)
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 currentObjective + // Include the incumbent objective as an additive contribution.

@@ -16,8 +16,8 @@ public sealed class RensMatheuristicOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.RensMatheuristic,
-            Name = "Relaxation Enforced Neighborhood Search",
-            Acronym = "RENS",
+            Name = "Relaxation Enforced Neighborhood Search", // Set the constructed object's name before using it.
+            Acronym = "RENS", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
@@ -38,7 +38,7 @@ public sealed class RensMatheuristicOptimizer :
                 { // List the values in the order expected by the receiving operation.
                     RensMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
-        };
+        }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
@@ -68,11 +68,11 @@ public sealed class RensMatheuristicOptimizer :
         List<string> trace = new(1);
 
         MatheuristicSolveResult relaxationResult =
-            ExactRepairToolkit.SolveRelaxation(
+            ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain,
                 new ExactRepairRequest(),
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
-                ref relaxationSolves);
+                ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
         if (relaxationResult.HasSolution)
         {
@@ -82,18 +82,18 @@ public sealed class RensMatheuristicOptimizer :
                     "RENS relaxation returned no point.");
 
             ExactRepairRequest request =
-                BuildRensBounds(
+                BuildRensBounds( // Compute request from the inputs supplied in the following call.
                     domain,
                     relaxation,
                     parameters.IntegralityTolerance, // Use the configured integrality tolerance for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
             MatheuristicSolveResult exactResult =
-                ExactRepairToolkit.SolveExact(
+                ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain,
                     request,
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
-                    ref exactSolves);
+                    ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
             trace.Add("rens-optimal-rounding");
 
@@ -109,7 +109,7 @@ public sealed class RensMatheuristicOptimizer :
             }
         }
 
-        return ExactRepairToolkit.Result(
+        return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
@@ -122,7 +122,7 @@ public sealed class RensMatheuristicOptimizer :
         IExactRepairMatheuristicDomain domain,
         MatheuristicPoint relaxation,
         double tolerance,
-        int nodeLimit)
+        int nodeLimit) // Use the caller's node limit to scope this operation.
     { // Prepare the local state needed to produce the result of BuildRensBounds.
         Dictionary<int, double> fixings = new();
         Dictionary<int, MatheuristicVariableBound> bounds = new();
@@ -131,19 +131,19 @@ public sealed class RensMatheuristicOptimizer :
         { // Process the current item selected by the index index.
             if (domain.VariableKinds[index] ==
                     MatheuristicVariableKind.Continuous)
-                continue;
+                continue; // Leave this entry out of the remaining work for the current pass.
 
             double value =
                 relaxation.Values[index];
 
             double rounded =
-                Math.Round(
+                Math.Round( // Compute rounded from the inputs supplied in the following call.
                     value,
                     MidpointRounding.AwayFromZero);
 
             if (Math.Abs(value - rounded) <= tolerance)
-                fixings[index] = rounded;
-            else
+                fixings[index] = rounded; // Store this step's value in the selected entry of fixings.
+            else // Select the alternative path when the preceding guard does not hold.
                 bounds[index] = // Write the indexed entry from the applicable variable bounds into its indexed slot.
                     new MatheuristicVariableBound(
                         Math.Floor(value),
@@ -152,9 +152,9 @@ public sealed class RensMatheuristicOptimizer :
 
         return new ExactRepairRequest // Package this path's result using ExactRepairRequest.
         { // Supply the configuration values before the constructed object is used.
-            FixedValues = fixings,
-            Bounds = bounds,
-            NodeLimit = nodeLimit
-        };
+            FixedValues = fixings, // Set the constructed object's fixed values before using it.
+            Bounds = bounds, // Set the constructed object's bounds before using it.
+            NodeLimit = nodeLimit // Set the constructed object's node limit before using it.
+        }; // Complete the initialized value before exposing it to subsequent work.
     } // End BuildRensBounds after resolving its result or failure path.
 } // End the scope of the members that make up RensMatheuristicOptimizer.

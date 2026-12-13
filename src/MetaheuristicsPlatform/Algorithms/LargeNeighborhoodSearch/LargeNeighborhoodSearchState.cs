@@ -6,7 +6,7 @@ public readonly record struct LargeNeighborhoodSearchState(
     double CurrentObjective,
     double BestObjective,
     double LastCandidateObjective,
-    int DestructionSize,
+    int DestructionSize, // Use the caller's destruction size to scope this operation.
     long DestroyInvocations,
     long RepairInvocations,
     long AcceptedCandidates,
