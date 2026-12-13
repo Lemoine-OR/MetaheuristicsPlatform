@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// Parameters for the fixed-size generational Genetic Algorithm foundation.
 /// </summary>
 public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for GeneticAlgorithmParameters within this type.
     /// <summary>Number of evaluated members maintained in each complete population.</summary>
     public int PopulationSize { get; init; } = 100; // Number of evaluated members maintained in each complete population.
 
@@ -44,7 +44,7 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
             CrossoverProbability < 0.0 ||
             CrossoverProbability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CrossoverProbability));
         }
 
@@ -52,16 +52,16 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
             MutationProbability < 0.0 ||
             MutationProbability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MutationProbability));
         }
 
         if (EliteCount < 0 ||
             EliteCount >= PopulationSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(EliteCount),
                 "EliteCount must be non-negative and strictly smaller than PopulationSize.");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up GeneticAlgorithmParameters.

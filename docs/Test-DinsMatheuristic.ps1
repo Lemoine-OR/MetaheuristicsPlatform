@@ -45,6 +45,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
             "Matheuristic page marker missing for dins-ghosh-2007: {0}" -f
             $marker)
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 Write-Host "Matheuristic scientific contract GREEN: dins-ghosh-2007" -ForegroundColor Green

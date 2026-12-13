@@ -15,7 +15,7 @@ public class BanditAosHyperHeuristicOptimizerBenchmarks
     public double Optimize()
     {
         return new BanditAosHyperHeuristicOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new BanditAosHyperHeuristicParameters
                 {
@@ -23,7 +23,7 @@ public class BanditAosHyperHeuristicOptimizerBenchmarks
                 },
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .BestObjective;
     }

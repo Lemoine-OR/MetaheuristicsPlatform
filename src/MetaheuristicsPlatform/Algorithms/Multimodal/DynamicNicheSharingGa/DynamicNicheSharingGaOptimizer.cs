@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.DynamicNicheSharingGa;
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class DynamicNicheSharingGaOptimizer :
     IMultimodalOptimizer<DynamicNicheSharingGaParameters>
-{
+{ // Keep the implementation and owned state for DynamicNicheSharingGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -23,7 +23,7 @@ public sealed class DynamicNicheSharingGaOptimizer :
             Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     DynamicNicheSharingGaOptimizerReferences.Primary
@@ -41,7 +41,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     DynamicNicheSharingGaParameters parameters, // Algorithm-specific configuration for this run.
     OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
     CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-{
+{ // Enter the optimization pipeline for the supplied problem and controls.
     ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
     ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
     parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -68,14 +68,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     for (int generation = 0;
          generation < parameters.MaximumGenerations;
          generation++)
-    {
+    { // Process the current item selected by the generation index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         List<MultimodalCandidate> offspring =
             new(parameters.PopulationSize);
 
         while (offspring.Count < parameters.PopulationSize)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             MultimodalCandidate first =
                 population[
                     random.NextInt32(
@@ -107,7 +107,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     problem,
                     child,
                     ref evaluations));
-        }
+        } // Return to the condition before attempting another pass.
 
         List<MultimodalCandidate> union =
             new(population.Count + offspring.Count);
@@ -117,7 +117,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         population =
             SelectBySharedFitness(union, parameters.PopulationSize, parameters.SharingAlpha, problem.Sense);
-    }
+    } // Finish the current indexed update before advancing generation.
 
     return new MultimodalOptimizationResult(
         MultimodalToolkit.ExtractDistinctOptima(
@@ -128,7 +128,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         evaluations,
         parameters.MaximumGenerations,
         seed);
-}
+} // End the run after its result or stopping path has been resolved.
 
     private static List<MultimodalCandidate> SelectBySharedFitness(
         IReadOnlyList<MultimodalCandidate> population,
@@ -146,11 +146,11 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     sense));
 
         for (int i = 0; i < population.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double sharing = 0.0;
 
             for (int j = 0; j < population.Count; j++)
-            {
+            { // Process the current item selected by the j index.
                 double distance =
                     MultimodalToolkit.Distance(
                         population[i].Position,
@@ -164,7 +164,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     Math.Pow(
                         distance / radius,
                         alpha);
-            }
+            } // Finish the current indexed update before advancing j.
 
             double shiftedFitness =
                 MultimodalToolkit.Key(
@@ -176,7 +176,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             population[i].Score =
                 shiftedFitness *
                 Math.Max(sharing, 1.0);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return population
             .OrderBy(candidate => candidate.Score)
@@ -193,4 +193,4 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             1e-12);
     }
 
-}
+} // End the scope of the members that make up DynamicNicheSharingGaOptimizer.

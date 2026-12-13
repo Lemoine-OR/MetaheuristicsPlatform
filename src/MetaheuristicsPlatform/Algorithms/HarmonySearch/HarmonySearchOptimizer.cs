@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// </summary>
 public sealed class HarmonySearchOptimizer :
     IMetaheuristic<double[], HarmonySearchParameters>
-{
+{ // Keep the implementation and owned state for HarmonySearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -27,7 +27,7 @@ public sealed class HarmonySearchOptimizer :
             Mechanisms = MetaheuristicMechanism.MemoryBased,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 HarmonySearchReferences.GeemKimLoganathan2001
             ]
@@ -55,7 +55,7 @@ public sealed class HarmonySearchOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -77,7 +77,7 @@ public sealed class HarmonySearchOptimizer :
 
         if (dimension <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Harmony Search requires a positive search-space dimension.");
         }
 
@@ -91,10 +91,10 @@ public sealed class HarmonySearchOptimizer :
             new double[harmonyMemorySize];
 
         for (int i = 0; i < harmonyMemorySize; i++)
-        {
+        { // Process the current item selected by the i index.
             harmonyMemory[i] =
                 new double[dimension];
-        }
+        } // Finish the current indexed update before advancing i.
 
         var context =
             new OptimizationContext<double[]>(
@@ -104,7 +104,7 @@ public sealed class HarmonySearchOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         HarmonySearchState state =
             new(
@@ -122,33 +122,33 @@ public sealed class HarmonySearchOptimizer :
                 MemoryBestFitness: null,
                 MemoryWorstFitness: null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int i = 0; i < harmonyMemorySize; i++)
-        {
+        { // Process the current item selected by the i index.
             searchSpace.Sample(
                 context.Random,
                 harmonyMemory[i]);
 
             objectiveValues[i] =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     harmonyMemory[i],
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFiniteObjective(
                 objectiveValues[i]);
 
             StoppingDecision initializationStop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (initializationStop.ShouldStop)
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initializationStop,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         double[] improvisedHarmony =
             new double[dimension];
@@ -156,7 +156,7 @@ public sealed class HarmonySearchOptimizer :
         for (int improvisation = 1;
              improvisation <= parameters.MaximumImprovisations;
              improvisation++)
-        {
+        { // Process the current item selected by the improvisation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int currentWorst =
@@ -192,9 +192,9 @@ public sealed class HarmonySearchOptimizer :
                 context.Random);
 
             double candidateObjective =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     improvisedHarmony,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFiniteObjective(
                 candidateObjective);
@@ -251,23 +251,23 @@ public sealed class HarmonySearchOptimizer :
                 state);
 
             StoppingDecision stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumHarmonySearchImprovisations",
                 "The configured Harmony Search improvisation limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static void ImproviseHarmony(
         double[][] harmonyMemory,
@@ -285,7 +285,7 @@ public sealed class HarmonySearchOptimizer :
         for (int coordinate = 0;
              coordinate < destination.Length;
              coordinate++)
-        {
+        { // Process the current item selected by the coordinate index.
             bool memoryConsideration =
                 random.NextDouble() <
                 parameters.HarmonyMemoryConsiderationRate;
@@ -337,13 +337,13 @@ public sealed class HarmonySearchOptimizer :
 
             if (!double.IsFinite(value))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Harmony Search produced a non-finite improvised coordinate.");
             }
 
             destination[coordinate] =
                 value;
-        }
+        } // Finish the current indexed update before advancing coordinate.
 
         searchSpace.Clamp(
             destination);
@@ -356,14 +356,14 @@ public sealed class HarmonySearchOptimizer :
         int bestIndex = 0;
 
         for (int i = 1; i < objectiveValues.Length; i++)
-        {
+        { // Process the current item selected by the i index.
             if (sense.IsBetter(
                 objectiveValues[i],
                 objectiveValues[bestIndex]))
             {
                 bestIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return bestIndex;
     }
@@ -375,14 +375,14 @@ public sealed class HarmonySearchOptimizer :
         int worstIndex = 0;
 
         for (int i = 1; i < objectiveValues.Length; i++)
-        {
+        { // Process the current item selected by the i index.
             if (sense.IsBetter(
                 objectiveValues[worstIndex],
                 objectiveValues[i]))
             {
                 worstIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return worstIndex;
     }
@@ -400,8 +400,8 @@ public sealed class HarmonySearchOptimizer :
     {
         if (!double.IsFinite(objective))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Harmony Search requires finite objective values.");
         }
     }
-}
+} // End the scope of the members that make up HarmonySearchOptimizer.

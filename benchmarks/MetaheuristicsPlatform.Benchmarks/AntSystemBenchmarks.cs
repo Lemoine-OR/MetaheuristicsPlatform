@@ -22,7 +22,7 @@ public class AntSystemBenchmarks
     public double CanonicalAntSystem()
     {
         return _optimizer.Optimize(
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             new AntSystemParameters
             {
                 AntCount = 32,
@@ -31,7 +31,7 @@ public class AntSystemBenchmarks
                 Beta = 2.0,
                 EvaporationRate = 0.5
             },
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }

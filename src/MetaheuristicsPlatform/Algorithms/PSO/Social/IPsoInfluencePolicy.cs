@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// The caller owns and reuses the destination buffer.
 /// </summary>
 public interface IPsoInfluencePolicy
-{
+{ // Keep the implementation and owned state for IPsoInfluencePolicy within this type.
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     PsoInfluenceDescriptor Descriptor { get; } // Metadata used to identify and classify the implementation.
 
@@ -20,4 +20,4 @@ public interface IPsoInfluencePolicy
         PsoSocialContext context,
         IRandomSource random,
         Span<double> destination);
-}
+} // End the scope of the members that make up IPsoInfluencePolicy.

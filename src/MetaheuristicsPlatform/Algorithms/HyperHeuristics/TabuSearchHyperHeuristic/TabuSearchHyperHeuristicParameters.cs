@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuri
 
 /// <summary>Defines the settings passed to the Tabu Search Hyper Heuristic implementation.</summary>
 public sealed class TabuSearchHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for TabuSearchHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -31,4 +31,4 @@ public sealed class TabuSearchHyperHeuristicParameters : IMetaheuristicParameter
 
         if (TabuTenure <= 0) throw new ArgumentOutOfRangeException(nameof(TabuTenure));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up TabuSearchHyperHeuristicParameters.

@@ -39,13 +39,13 @@ public sealed class ConcurrentEvaluationCacheTests
             static value =>
                 Assert.Equal(49, value));
 
-        Assert.Equal(
-            1,
-            factoryCalls);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            factoryCalls); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            cache.Count);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            cache.Count); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -59,12 +59,12 @@ public sealed class ConcurrentEvaluationCacheTests
                 cache.GetOrAdd(
                     1,
                     static _ =>
-                        throw new InvalidOperationException(
+                        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "Transient failure")));
 
-        Assert.Equal(
-            0,
-            cache.Count);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            cache.Count); // Read the observed result to compare against the expectation.
 
         EvaluationCacheLookup<int> retry =
             cache.GetOrAdd(
@@ -74,9 +74,9 @@ public sealed class ConcurrentEvaluationCacheTests
         Assert.False(
             retry.IsHit);
 
-        Assert.Equal(
-            10,
-            retry.Value);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            retry.Value); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

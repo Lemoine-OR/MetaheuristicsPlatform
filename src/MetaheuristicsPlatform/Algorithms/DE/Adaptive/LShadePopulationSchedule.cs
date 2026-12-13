@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// Equation (10) Linear Population Size Reduction schedule.
 /// </summary>
 public sealed class LShadePopulationSchedule
-{
+{ // Keep the implementation and owned state for LShadePopulationSchedule within this type.
     private readonly LinearDePopulationSizeReductionPolicy _policy =
         new();
 
@@ -38,4 +38,4 @@ public sealed class LShadePopulationSchedule
             currentPopulationSize,
             target);
     }
-}
+} // End the scope of the members that make up LShadePopulationSchedule.

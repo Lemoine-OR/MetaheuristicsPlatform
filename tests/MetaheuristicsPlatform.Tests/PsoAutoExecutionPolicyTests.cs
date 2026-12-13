@@ -15,7 +15,7 @@ public sealed class PsoAutoExecutionPolicyTests
                 dimension: 32,
                 processorCount: processors));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             PsoAutoExecutionPolicy.ShouldParallelize(
                 particleCount: 80,
                 dimension: 32,
@@ -27,13 +27,13 @@ public sealed class PsoAutoExecutionPolicyTests
     { // Set up the input and exercise the contract under test.
         const int processors = 16;
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             PsoAutoExecutionPolicy.ShouldParallelize(
                 particleCount: 32,
                 dimension: 128,
                 processorCount: processors));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             PsoAutoExecutionPolicy.ShouldParallelize(
                 particleCount: 256,
                 dimension: 16,

@@ -15,11 +15,11 @@ public sealed class AntSystemTests
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
             CreateOptimizer();
 
-        Assert.Equal(
-            "ant-system-dorigo-maniezzo-colorni-1996",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ant-system-dorigo-maniezzo-colorni-1996", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1109/3477.484436");
@@ -82,9 +82,9 @@ public sealed class AntSystemTests
 
         Assert.Equal(12, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaximumAntSystemIterations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumAntSystemIterations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -132,7 +132,7 @@ public sealed class AntSystemTests
         OptimizationResult<int> a =
             first.Optimize(
                 new TargetProblem(),
-                parameters,
+                parameters, // Apply the method-specific configuration selected by the caller.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 123456UL }, // Control the input random stream so repeated runs can be compared.
@@ -141,7 +141,7 @@ public sealed class AntSystemTests
         OptimizationResult<int> b =
             second.Optimize(
                 new TargetProblem(),
-                parameters,
+                parameters, // Apply the method-specific configuration selected by the caller.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 123456UL }, // Control the input random stream so repeated runs can be compared.

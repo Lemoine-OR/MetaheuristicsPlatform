@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// north, south, east and west.
 /// </summary>
 public sealed class ToroidalVonNeumannTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for ToroidalVonNeumannTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="rows">Number of rows in the toroidal grid.</param>
     /// <param name="columns">Number of columns in the toroidal grid.</param>
@@ -60,7 +60,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -69,9 +69,9 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 
         for (int row = 0; row < rows; row++)
-        {
+        { // Process the current item selected by the row index.
             for (int column = 0; column < columns; column++)
-            {
+            { // Process the current item selected by the column index.
                 int node = Index(row, column, columns);
 
                 builder.AddEdge(
@@ -89,12 +89,12 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
                 builder.AddEdge(
                     node,
                     Index(row, Mod(column + 1, columns), columns));
-            }
-        }
+            } // Finish the current indexed update before advancing column.
+        } // Finish the current indexed update before advancing row.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
-    }
+    } // Finish construction before returning the requested component or value.
 
     private (int Rows, int Columns) ResolveDimensions(int swarmSize)
     {
@@ -102,7 +102,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         {
             if (Rows.Value * Columns.Value != swarmSize)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "rows * columns must equal swarm size.");
             }
 
@@ -113,7 +113,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         {
             if (swarmSize % Rows.Value != 0)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Swarm size must be divisible by rows.");
             }
 
@@ -124,7 +124,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         {
             if (swarmSize % Columns.Value != 0)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Swarm size must be divisible by columns.");
             }
 
@@ -134,9 +134,9 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         int rows = (int)Math.Floor(Math.Sqrt(swarmSize));
 
         while (rows > 1 && swarmSize % rows != 0)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             rows--;
-        }
+        } // Return to the condition before attempting another pass.
 
         return (rows, swarmSize / rows);
     }
@@ -149,4 +149,4 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         int result = value % modulus;
         return result < 0 ? result + modulus : result;
     }
-}
+} // End the scope of the members that make up ToroidalVonNeumannTopology.

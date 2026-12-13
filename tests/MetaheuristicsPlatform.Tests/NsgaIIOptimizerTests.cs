@@ -15,16 +15,16 @@ public sealed class NsgaIIOptimizerTests
         OptimizationSense[] senses =
             new[] { OptimizationSense.Minimize, OptimizationSense.Maximize };
 
-        Assert.Equal(
-            -1,
-            ParetoDominance.Compare(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            -1, // Supply the expected value from the fixture's contract.
+            ParetoDominance.Compare( // Read the observed result to compare against the expectation.
                 new double[] { 1.0, 5.0 },
                 new double[] { 2.0, 4.0 },
                 senses));
 
-        Assert.Equal(
-            0,
-            ParetoDominance.Compare(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            ParetoDominance.Compare( // Read the observed result to compare against the expectation.
                 new double[] { 1.0, 4.0 },
                 new double[] { 2.0, 5.0 },
                 senses));
@@ -38,8 +38,8 @@ public sealed class NsgaIIOptimizerTests
 
         MultiobjectiveOptimizationResult result =
             new NsgaIIOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                problem,
-                parameters,
+                problem, // Supply the objective, search space, and optimization sense for this run.
+                parameters, // Apply the method-specific configuration selected by the caller.
                 new OptimizationOptions { Seed = 987654321UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 

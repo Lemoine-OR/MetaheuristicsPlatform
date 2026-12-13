@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -12,16 +12,16 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         throw "Late Acceptance validation: missing '$Relative'."
     }
     return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8)
-}
+} # Return to the caller after decoding the requested file.
 
-function Require-Contains([string]$Relative,[string[]]$Markers) {
+function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
-    foreach($marker in $Markers) {
+    foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if(-not $text.Contains($marker)) {
             throw "Late Acceptance validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version=(Read-Utf8 "version.json")|ConvertFrom-Json
 if([version]([string]$version.version) -lt [version]"0.35.0") {
@@ -29,29 +29,29 @@ if([version]([string]$version.version) -lt [version]"0.35.0") {
 }
 
 Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\LateAcceptancePolicy.cs" @(
-    "CurrentReference",
-    "CompleteTransition",
-    "IsNoWorse",
-    "TrajectoryObjectiveComparison.IsBetter"
-)
+    "CurrentReference", # Require this specific source or documentation marker in the checked file.
+    "CompleteTransition", # Require this specific source or documentation marker in the checked file.
+    "IsNoWorse", # Require this specific source or documentation marker in the checked file.
+    "TrajectoryObjectiveComparison.IsBetter" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\LateAcceptanceHillClimbingOptimizer.cs" @(
-    "late-acceptance-hill-climbing-burke-bykov-2017",
-    "LateAcceptanceReferences.BurkeBykov2017",
-    "TrajectoryStepEvaluationAccounting.RegisterVisitedStep",
-    "policy.CompleteTransition"
-)
+    "late-acceptance-hill-climbing-burke-bykov-2017", # Require this specific source or documentation marker in the checked file.
+    "LateAcceptanceReferences.BurkeBykov2017", # Require this specific source or documentation marker in the checked file.
+    "TrajectoryStepEvaluationAccounting.RegisterVisitedStep", # Require this specific source or documentation marker in the checked file.
+    "policy.CompleteTransition" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-    "late-acceptance-hill-climbing-burke-bykov-2017"
-)
+    "late-acceptance-hill-climbing-burke-bykov-2017" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "docs\pages\algorithms\late-acceptance-hill-climbing-burke-bykov-2017.md" @(
-    "final Burke-Bykov formulation",
-    "10.1016/j.ejor.2016.07.012",
-    "HistoryLength = 1",
-    "@subpage acceptance_based_trajectory_methods"
-)
+    "final Burke-Bykov formulation", # Require this specific source or documentation marker in the checked file.
+    "10.1016/j.ejor.2016.07.012", # Require the recorded publication DOI to remain present.
+    "HistoryLength = 1", # Require this specific source or documentation marker in the checked file.
+    "@subpage acceptance_based_trajectory_methods" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 $catalog=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json
 $lahc=@($catalog.entries|Where-Object { [string]$_.id -eq "acceptance.lahc.burke-bykov-2017" })

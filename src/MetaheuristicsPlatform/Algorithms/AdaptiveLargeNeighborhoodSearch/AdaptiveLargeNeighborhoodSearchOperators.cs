@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 /// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
 public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for AdaptiveLargeNeighborhoodDestroyOperator within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="id">Stable identifier under which the component can be selected.</param>
     /// <param name="operator">Implementation invoked for the registered operation.</param>
@@ -26,13 +26,13 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     public string Id { get; } // Identifier exposed by the component for lookup and reporting.
     /// <summary>Operation invoked by the component.</summary>
     public ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> Operator { get; } // Operation invoked by the component.
-}
+} // End the scope of the members that make up AdaptiveLargeNeighborhoodDestroyOperator.
 
 /// <summary>Wraps a named strategy that reconstructs a destroyed candidate.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 /// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
 public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for AdaptiveLargeNeighborhoodRepairOperator within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="id">Stable identifier under which the component can be selected.</param>
     /// <param name="operator">Implementation invoked for the registered operation.</param>
@@ -52,4 +52,4 @@ public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
     public string Id { get; } // Identifier exposed by the component for lookup and reporting.
     /// <summary>Operation invoked by the component.</summary>
     public ILargeNeighborhoodRepairOperator<TSolution,TRemoved> Operator { get; } // Operation invoked by the component.
-}
+} // End the scope of the members that make up AdaptiveLargeNeighborhoodRepairOperator.

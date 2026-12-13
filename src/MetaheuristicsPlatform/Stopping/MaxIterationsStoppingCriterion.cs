@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Stopping;
 
 /// <summary>Stops after a maximum number of completed iterations.</summary>
 public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
-{
+{ // Keep the implementation and owned state for MaxIterationsStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxIterations">Positive number of completed iterations to allow.</param>
     /// <exception cref="ArgumentOutOfRangeException">The iteration limit is zero or negative.</exception>
@@ -32,4 +32,4 @@ public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
         state.Iteration >= MaxIterations
             ? StoppingDecision.Stop(Name, $"Maximum number of iterations ({MaxIterations}) reached.")
             : StoppingDecision.Continue(Name);
-}
+} // End the scope of the members that make up MaxIterationsStoppingCriterion.

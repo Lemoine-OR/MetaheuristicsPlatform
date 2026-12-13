@@ -45,6 +45,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
             "Matheuristic page marker missing for kernel-search-angelelli-mansini-speranza-2010: {0}" -f
             $marker)
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 Write-Host "Matheuristic scientific contract GREEN: kernel-search-angelelli-mansini-speranza-2010" -ForegroundColor Green

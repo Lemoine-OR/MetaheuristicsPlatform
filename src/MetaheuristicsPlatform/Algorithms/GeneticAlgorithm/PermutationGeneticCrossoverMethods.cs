@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
     where T : notnull
-{
+{ // Keep the implementation and owned state for PartiallyMappedGeneticCrossoverMethod within this type.
     private readonly IEqualityComparer<T> _comparer;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -77,15 +77,15 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         for (int index = left;
              index < right;
              index++)
-        {
+        { // Process the current item selected by the index index.
             firstToSecond[firstParent[index]] = secondParent[index];
             secondToFirst[secondParent[index]] = firstParent[index];
-        }
+        } // Finish the current indexed update before advancing index.
 
         for (int index = 0;
              index < firstParent.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (index >= left && index < right)
                 continue;
 
@@ -93,15 +93,15 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             int firstGuard = 0;
 
             while (firstSegment.Contains(firstCandidate))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 firstCandidate = firstToSecond[firstCandidate];
 
                 if (++firstGuard > firstParent.Length)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "PMX mapping did not leave the copied segment.");
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             firstChild[index] = firstCandidate;
 
@@ -109,28 +109,28 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             int secondGuard = 0;
 
             while (secondSegment.Contains(secondCandidate))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 secondCandidate = secondToFirst[secondCandidate];
 
                 if (++secondGuard > firstParent.Length)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "PMX mapping did not leave the copied segment.");
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             secondChild[index] = secondCandidate;
-        }
+        } // Finish the current indexed update before advancing index.
 
         return new(firstChild, secondChild);
     }
-}
+} // End the scope of the members that make up PartiallyMappedGeneticCrossoverMethod.
 
 /// <summary>Order crossover OX1 for permutation arrays.</summary>
 public sealed class OrderGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
     where T : notnull
-{
+{ // Keep the implementation and owned state for OrderGeneticCrossoverMethod within this type.
     private readonly IEqualityComparer<T> _comparer;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -197,7 +197,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         T[] orderParent,
         int left,
         int right)
-    {
+    { // Prepare the inputs and configuration assembled by CreateChild.
         int length = segmentParent.Length;
         T[] child = new T[length];
         bool[] assigned = new bool[length];
@@ -208,18 +208,18 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         for (int index = left;
              index < right;
              index++)
-        {
+        { // Process the current item selected by the index index.
             child[index] = segmentParent[index];
             assigned[index] = true;
             used.Add(segmentParent[index]);
-        }
+        } // Finish the current indexed update before advancing index.
 
         int write = right % length;
 
         for (int offset = 0;
              offset < length;
              offset++)
-        {
+        { // Process the current item selected by the offset index.
             T candidate =
                 orderParent[(right + offset) % length];
 
@@ -233,14 +233,14 @@ public sealed class OrderGeneticCrossoverMethod<T> :
             assigned[write] = true;
             used.Add(candidate);
             write = (write + 1) % length;
-        }
+        } // Finish the current indexed update before advancing offset.
 
         return child;
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up OrderGeneticCrossoverMethod.
 
 internal static class PermutationGeneticCrossoverUtilities
-{
+{ // Keep the implementation and owned state for PermutationGeneticCrossoverUtilities within this type.
     public static void ValidateParents<T>(
         T[] firstParent,
         T[] secondParent,
@@ -255,7 +255,7 @@ internal static class PermutationGeneticCrossoverUtilities
 
         if (firstParent.Length != secondParent.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Permutation crossover requires parents with equal lengths.");
         }
 
@@ -268,14 +268,14 @@ internal static class PermutationGeneticCrossoverUtilities
         if (firstSet.Count != firstParent.Length ||
             secondSet.Count != secondParent.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Permutation crossover requires unique alleles in each parent.");
         }
 
         if (!firstSet.SetEquals(secondSet))
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Permutation crossover requires parents containing the same allele set.");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up PermutationGeneticCrossoverUtilities.

@@ -37,11 +37,11 @@ public sealed class PsoFullyConnectedFastPathTests
                     for (int i = 0;
                          i < position.Length;
                          i++)
-                    {
+                    { // Process the current item selected by the i index.
                         sum +=
                             position[i] *
                             position[i];
-                    }
+                    } // Finish the current indexed update before advancing i.
 
                     return sum;
                 },
@@ -51,7 +51,7 @@ public sealed class PsoFullyConnectedFastPathTests
             new ParticleSwarmOptimizer();
 
         return optimizer.Optimize(
-            problem,
+            problem, // Supply the objective, search space, and optimization sense for this run.
             new PsoParameters
             {
                 SwarmSize = 32,
@@ -77,7 +77,7 @@ public sealed class PsoFullyConnectedFastPathTests
             new MaxIterationsStoppingCriterion(10),
             new OptimizationOptions
             {
-                Seed = 987654321UL
+                Seed = 987654321UL // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.

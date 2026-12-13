@@ -111,9 +111,9 @@ public sealed class LateAcceptanceHillClimbingTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndCatalogExposeLateAcceptance()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "late-acceptance-hill-climbing-burke-bykov-2017",
-            MetaheuristicAlgorithmIds.LateAcceptanceHillClimbing);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "late-acceptance-hill-climbing-burke-bykov-2017", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.LateAcceptanceHillClimbing); // Read the observed result to compare against the expectation.
 
         var entry = MetaheuristicCatalog.GetRequired(
             MetaheuristicAlgorithmIds.LateAcceptanceHillClimbing);

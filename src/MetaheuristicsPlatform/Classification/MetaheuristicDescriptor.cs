@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Classification;
 /// Multidimensional metadata describing a metaheuristic without imposing an inheritance hierarchy.
 /// </summary>
 public sealed record MetaheuristicDescriptor
-{
+{ // Keep the implementation and owned state for MetaheuristicDescriptor within this type.
     /// <summary>Stable machine-readable identifier.</summary>
     public required string Id { get; init; } // Stable machine-readable identifier.
 
@@ -32,4 +32,4 @@ public sealed record MetaheuristicDescriptor
     /// <summary>Scientific references used by this implementation.</summary>
     public IReadOnlyList<ScientificReference> References { get; init; } =
         Array.Empty<ScientificReference>();
-}
+} // End the scope of the members that make up MetaheuristicDescriptor.

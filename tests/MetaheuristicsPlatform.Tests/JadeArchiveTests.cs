@@ -27,9 +27,9 @@ public sealed class JadeArchiveTests
 
         source[0] = 999.0;
 
-        Assert.Equal(
-            new[] { 1.0, 2.0, 3.0 },
-            archive.GetVectorReadOnly(0).ToArray());
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { 1.0, 2.0, 3.0 }, // Supply the expected value from the fixture's contract.
+            archive.GetVectorReadOnly(0).ToArray()); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -48,7 +48,7 @@ public sealed class JadeArchiveTests
         for (int i = 0;
              i < 100;
              i++)
-        {
+        { // Process the current item selected by the i index.
             double[] value =
                 new[] { (double)i, -i };
 
@@ -56,8 +56,8 @@ public sealed class JadeArchiveTests
                 value,
                 random);
 
-            Assert.True(
+            Assert.True( // Require the predicate below to hold for the resulting state.
                 archive.Count <= 3);
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for JadeArchiveTests.

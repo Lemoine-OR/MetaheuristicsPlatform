@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 public sealed class ExpirationTabuMemory<TAttribute> :
     ITabuMemory<TAttribute>
     where TAttribute : notnull
-{
+{ // Keep the implementation and owned state for ExpirationTabuMemory within this type.
     private readonly Dictionary<TAttribute, long> _tabuUntil;
     private readonly PriorityQueue<ExpirationEntry, long> _expirations;
 
@@ -45,7 +45,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
                    out ExpirationEntry entry,
                    out long expiration) &&
                expiration < iteration)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             _expirations.Dequeue();
 
             if (_tabuUntil.TryGetValue(entry.Attribute, out long current) &&
@@ -53,7 +53,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
             {
                 _tabuUntil.Remove(entry.Attribute);
             }
-        }
+        } // Return to the condition before attempting another pass.
     }
 
     /// <summary>Checks whether an attribute is forbidden at a search iteration.</summary>
@@ -97,7 +97,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     }
 
     private readonly struct ExpirationEntry
-    {
+    { // Keep the implementation and owned state for ExpirationEntry within this type.
         public ExpirationEntry(
             TAttribute attribute,
             long tabuUntilIteration)
@@ -108,5 +108,5 @@ public sealed class ExpirationTabuMemory<TAttribute> :
 
         public TAttribute Attribute { get; }
         public long TabuUntilIteration { get; }
-    }
-}
+    } // End the scope of the members that make up ExpirationEntry.
+} // End the scope of the members that make up ExpirationTabuMemory.

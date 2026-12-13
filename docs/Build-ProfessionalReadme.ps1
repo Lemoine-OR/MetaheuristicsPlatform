@@ -2,7 +2,7 @@
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = "",
     [switch]$Check
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -22,11 +22,11 @@ $Root =
     [System.IO.Path]::GetFullPath(
         $Root)
 
-function Read-Utf8([string]$Path) {
+function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this script.
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $Path,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 function Write-Utf8NoBomLf(
     [string]$Path,
@@ -52,14 +52,14 @@ function Write-Utf8NoBomLf(
         $encoding)
 }
 
-function Html([string]$Text) {
+function Html([string]$Text) { # Encode data before inserting it into HTML.
     if ($null -eq $Text) {
         return ""
     }
 
     return [System.Net.WebUtility]::HtmlEncode(
         [string]$Text)
-}
+} # Keep the HTML encoding local to this helper.
 
 function Shorten(
     [string]$Text,

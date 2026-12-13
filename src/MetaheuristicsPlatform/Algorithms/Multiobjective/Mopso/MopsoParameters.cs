@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso;
 /// <summary>Defines the settings passed to the Mopso implementation.</summary>
 public sealed class MopsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for MopsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 100; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured size of the algorithm archive.</summary>
@@ -26,4 +26,4 @@ public sealed class MopsoParameters : IMetaheuristicParameters
         if (!double.IsFinite(InertiaWeight) || InertiaWeight < 0) throw new ArgumentOutOfRangeException(nameof(InertiaWeight));
         if (!double.IsFinite(MutationRate) || MutationRate <= 0) throw new ArgumentOutOfRangeException(nameof(MutationRate));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up MopsoParameters.

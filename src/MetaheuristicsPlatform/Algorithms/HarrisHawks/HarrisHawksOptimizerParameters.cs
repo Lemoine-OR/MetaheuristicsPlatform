@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HarrisHawks;
 /// <summary>Defines the settings passed to the Harris Hawks Optimizer implementation.</summary>
 public sealed class HarrisHawksOptimizerParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for HarrisHawksOptimizerParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -13,4 +13,4 @@ public sealed class HarrisHawksOptimizerParameters : IMetaheuristicParameters
         if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up HarrisHawksOptimizerParameters.

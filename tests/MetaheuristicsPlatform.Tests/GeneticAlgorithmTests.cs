@@ -15,25 +15,25 @@ public sealed class GeneticAlgorithmTests
         GenerationalGeneticAlgorithmOptimizer<int> optimizer =
             CreateIntOptimizer();
 
-        Assert.Equal(
-            MetaheuristicAlgorithmIds.GeneticAlgorithm,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            MetaheuristicAlgorithmIds.GeneticAlgorithm, // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Equal(
-            MetaheuristicSolutionModel.Population,
-            optimizer.Descriptor.SolutionModel);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            MetaheuristicSolutionModel.Population, // Supply the expected value from the fixture's contract.
+            optimizer.Descriptor.SolutionModel); // Read the observed result to compare against the expectation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Families.HasFlag(
                 MetaheuristicFamily.Evolutionary));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Mechanisms.HasFlag(
                 MetaheuristicMechanism.EvolutionaryOperators));
 
         Assert.True(optimizer.Descriptor.IsStochastic);
         Assert.Equal(3, optimizer.Descriptor.References.Count);
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -311,12 +311,12 @@ public sealed class GeneticAlgorithmTests
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
-        Assert.Equal(
-            first.Statistics.Evaluations,
-            second.Statistics.Evaluations);
-        Assert.Equal(
-            first.Statistics.Iterations,
-            second.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Evaluations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Evaluations); // Read the observed result to compare against the expectation.
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Iterations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Iterations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -355,9 +355,9 @@ public sealed class GeneticAlgorithmTests
             Assert.IsType<int[]>(
                 crossover.FirstObservedParents);
 
-        Assert.Equal(
-            new[] { 1, 2 },
-            observedParents);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { 1, 2 }, // Supply the expected value from the fixture's contract.
+            observedParents); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -421,7 +421,7 @@ public sealed class GeneticAlgorithmTests
             new MaxIterationsStoppingCriterion(3),
             new OptimizationOptions
             {
-                Seed = seed
+                Seed = seed // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
     }
@@ -550,7 +550,7 @@ public sealed class GeneticAlgorithmTests
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Crossover must not be invoked.");
     } // End the fixture scope for ThrowingCrossover.
 
@@ -604,7 +604,7 @@ public sealed class GeneticAlgorithmTests
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Mutation must not be invoked.");
     } // End the fixture scope for ThrowingMutation.
 

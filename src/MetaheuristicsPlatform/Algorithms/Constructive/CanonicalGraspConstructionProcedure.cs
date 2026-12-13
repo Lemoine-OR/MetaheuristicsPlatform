@@ -13,7 +13,7 @@ public sealed class CanonicalGraspConstructionProcedure<
     TCandidate,
     TEnumerator> : IGraspConstructionProcedure<TSolution>
     where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate>
-{
+{ // Keep the implementation and owned state for CanonicalGraspConstructionProcedure within this type.
     private readonly IGraspConstructionModel<TSolution, TCandidate, TEnumerator> _model;
 
     /// <summary>Creates the canonical construction engine.</summary>
@@ -24,7 +24,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
         if (!Enum.IsDefined(_model.GreedyScoreSense))
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(model),
                 "The construction model exposes an invalid greedy-score sense.");
         }
@@ -58,12 +58,12 @@ public sealed class CanonicalGraspConstructionProcedure<
         long scoreEvaluations = 0;
 
         while (!_model.IsComplete(in solution, problem))
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (constructionSteps >= maximumConstructionSteps)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "GRASP construction exceeded MaximumConstructionSteps before reaching a complete solution.");
             }
 
@@ -75,7 +75,7 @@ public sealed class CanonicalGraspConstructionProcedure<
             double worst = 0.0;
 
             while (rangeEnumerator.MoveNext(out TCandidate candidate))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double score =
@@ -88,7 +88,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
                 if (!double.IsFinite(score))
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "GRASP greedy scores must be finite.");
                 }
 
@@ -109,11 +109,11 @@ public sealed class CanonicalGraspConstructionProcedure<
                 {
                     worst = score;
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             if (!found)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "GRASP construction is incomplete but the candidate list is empty.");
             }
 
@@ -132,7 +132,7 @@ public sealed class CanonicalGraspConstructionProcedure<
             int restrictedCandidateCount = 0;
 
             while (selectionEnumerator.MoveNext(out TCandidate candidate))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double score =
@@ -145,7 +145,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
                 if (!double.IsFinite(score))
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "GRASP greedy scores must be finite.");
                 }
 
@@ -164,11 +164,11 @@ public sealed class CanonicalGraspConstructionProcedure<
                     selected = true;
                     selectedCandidate = candidate;
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             if (!selected)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "GRASP restricted candidate list is unexpectedly empty.");
             }
 
@@ -178,7 +178,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                 problem);
 
             constructionSteps++;
-        }
+        } // Return to the condition before attempting another pass.
 
         return new GraspConstructionResult<TSolution>(
             solution,
@@ -221,4 +221,4 @@ public sealed class CanonicalGraspConstructionProcedure<
             GraspGreedyScoreSense.Maximize => score >= threshold,
             _ => throw new ArgumentOutOfRangeException(nameof(sense))
         };
-}
+} // End the scope of the members that make up CanonicalGraspConstructionProcedure.

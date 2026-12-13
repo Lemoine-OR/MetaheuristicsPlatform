@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Evaluation;
 public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
     IOptimizationProblem<TCandidate>,
     IEvaluationCharacteristicsProvider
-{
+{ // Keep the implementation and owned state for EvaluationPipelineProblemAdapter within this type.
     private readonly IEvaluationPipeline<TCandidate, TSolution> _pipeline;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -28,7 +28,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
         if (pipeline.FeedbackMode ==
             ImprovementFeedbackMode.Lamarckian)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The standard IOptimizationProblem<T> API cannot expose Lamarckian " +
                 "candidate replacement. Use the evaluation pipeline directly or an " +
                 "algorithm that consumes IEvaluationPipeline.",
@@ -51,12 +51,12 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The result of evaluating the solution.</returns>
     public double Evaluate(TCandidate solution) // Evaluates the supplied solution using the configured objective or evaluator.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         TCandidate candidate = solution;
 
         return _pipeline
             .Evaluate(
                 ref candidate)
             .Fitness;
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up EvaluationPipelineProblemAdapter.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates;
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionRepair<TSolution> :
     ISolutionRepair<TSolution>
-{
+{ // Keep the implementation and owned state for DelegateSolutionRepair within this type.
     private readonly SolutionMutationDelegate<TSolution>? _byValueRepair;
     private readonly RefSolutionMutationDelegate<TSolution>? _byRefRepair;
 
@@ -18,7 +18,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
 
         if (typeof(TSolution).IsValueType)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Value-type solutions require RefSolutionMutationDelegate<TSolution> " +
                 "so repaired values propagate back to the pipeline.",
                 nameof(repair));
@@ -51,11 +51,11 @@ public sealed class DelegateSolutionRepair<TSolution> :
         {
             return _byRefRepair(
                 ref solution,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         }
 
         return _byValueRepair!(
             solution,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
-}
+} // End the scope of the members that make up DelegateSolutionRepair.

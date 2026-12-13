@@ -25,7 +25,7 @@ public readonly record struct MemeticLocalSearchDecision(
 /// population engines.
 /// </summary>
 public interface IMemeticLocalSearchPolicy
-{
+{ // Keep the implementation and owned state for IMemeticLocalSearchPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; } // Identifier exposed by the component for lookup and reporting.
 
@@ -39,12 +39,12 @@ public interface IMemeticLocalSearchPolicy
     MemeticLocalSearchDecision Decide( // Computes the policy decision from the current state and run-owned random source.
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random); // Run-owned random source available to the operation.
-}
+} // End the scope of the members that make up IMemeticLocalSearchPolicy.
 
 /// <summary>Applies local search to every newly generated offspring.</summary>
 public sealed class EveryOffspringMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
-{
+{ // Keep the implementation and owned state for EveryOffspringMemeticLocalSearchPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id =>
         MemeticAlgorithmComponentIds.EveryOffspring;
@@ -60,7 +60,7 @@ public sealed class EveryOffspringMemeticLocalSearchPolicy :
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) => // Run-owned random source available to the operation.
         new(true, 1.0);
-}
+} // End the scope of the members that make up EveryOffspringMemeticLocalSearchPolicy.
 
 /// <summary>
 /// Applies local search to all offspring every <c>Period</c> generations.
@@ -68,7 +68,7 @@ public sealed class EveryOffspringMemeticLocalSearchPolicy :
 /// </summary>
 public sealed class PeriodicMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
-{
+{ // Keep the implementation and owned state for PeriodicMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="period">Interval between applications of the periodic policy.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -106,12 +106,12 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
             apply,
             apply ? 1.0 : 0.0);
     }
-}
+} // End the scope of the members that make up PeriodicMemeticLocalSearchPolicy.
 
 /// <summary>Applies local search independently with a fixed probability.</summary>
 public sealed class ProbabilisticMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
-{
+{ // Keep the implementation and owned state for ProbabilisticMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="probability">Probability with which the policy attempts the operation.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -122,7 +122,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
             probability < 0.0 ||
             probability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(probability));
         }
 
@@ -157,7 +157,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
             random.NextDouble() < Probability,
             Probability);
     }
-}
+} // End the scope of the members that make up ProbabilisticMemeticLocalSearchPolicy.
 
 /// <summary>
 /// Applies local search to the best objective-ranked fraction of newly generated
@@ -165,7 +165,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
 /// </summary>
 public sealed class TopFractionMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
-{
+{ // Keep the implementation and owned state for TopFractionMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="fraction">Fraction of eligible candidates selected by the policy.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -176,7 +176,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
             fraction <= 0.0 ||
             fraction > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(fraction));
         }
 
@@ -215,7 +215,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
             apply,
             apply ? 1.0 : 0.0);
     }
-}
+} // End the scope of the members that make up TopFractionMemeticLocalSearchPolicy.
 
 /// <summary>
 /// Linearly increases local-search pressure as the number of consecutive generations
@@ -223,7 +223,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
 /// </summary>
 public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
-{
+{ // Keep the implementation and owned state for StagnationAdaptiveMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="minimumProbability">Lower endpoint of the adaptive probability range.</param>
     /// <param name="maximumProbability">Upper endpoint of the adaptive probability range.</param>
@@ -238,7 +238,7 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
             minimumProbability < 0.0 ||
             minimumProbability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(minimumProbability));
         }
 
@@ -246,13 +246,13 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
             maximumProbability < minimumProbability ||
             maximumProbability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(maximumProbability));
         }
 
         if (stagnationWindow <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(stagnationWindow));
         }
 
@@ -306,4 +306,4 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
             random.NextDouble() < probability,
             probability);
     }
-}
+} // End the scope of the members that make up StagnationAdaptiveMemeticLocalSearchPolicy.

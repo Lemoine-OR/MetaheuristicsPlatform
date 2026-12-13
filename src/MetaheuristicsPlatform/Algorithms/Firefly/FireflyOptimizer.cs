@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.Firefly;
 /// </summary>
 public sealed class FireflyOptimizer :
     IMetaheuristic<double[], FireflyParameters>
-{
+{ // Keep the implementation and owned state for FireflyOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -27,7 +27,7 @@ public sealed class FireflyOptimizer :
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 FireflyReferences.Yang2009,
                 FireflyReferences.Yang2010
@@ -56,7 +56,7 @@ public sealed class FireflyOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -78,7 +78,7 @@ public sealed class FireflyOptimizer :
 
         if (dimension <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Firefly Algorithm requires a positive search-space dimension.");
         }
 
@@ -92,10 +92,10 @@ public sealed class FireflyOptimizer :
             new double[populationSize];
 
         for (int i = 0; i < populationSize; i++)
-        {
+        { // Process the current item selected by the i index.
             fireflies[i] =
                 new double[dimension];
-        }
+        } // Finish the current indexed update before advancing i.
 
         var context =
             new OptimizationContext<double[]>(
@@ -105,7 +105,7 @@ public sealed class FireflyOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         FireflyState state =
             new(
@@ -119,21 +119,21 @@ public sealed class FireflyOptimizer :
                 RandomizationAmplitude: parameters.RandomizationAmplitude,
                 IterationBestFitness: null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         double? initializationBest =
             null;
 
         for (int i = 0; i < populationSize; i++)
-        {
+        { // Process the current item selected by the i index.
             searchSpace.Sample(
                 context.Random,
                 fireflies[i]);
 
             objectiveValues[i] =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     fireflies[i],
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFiniteObjective(
                 objectiveValues[i]);
@@ -145,23 +145,23 @@ public sealed class FireflyOptimizer :
                     objectiveValues[i]);
 
             StoppingDecision stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         int totalMoves = 0;
 
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int iterationMoves = 0;
@@ -184,9 +184,9 @@ public sealed class FireflyOptimizer :
                     IterationBestFitness: iterationBest);
 
             for (int i = 0; i < populationSize; i++)
-            {
+            { // Process the current item selected by the i index.
                 for (int j = 0; j < populationSize; j++)
-                {
+                { // Process the current item selected by the j index.
                     if (i == j ||
                         !problem.Sense.IsBetter(
                             objectiveValues[j],
@@ -203,9 +203,9 @@ public sealed class FireflyOptimizer :
                         context.Random);
 
                     double movedObjective =
-                        context.Evaluate(
+                        context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                             fireflies[i],
-                            state);
+                            state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                     RequireFiniteObjective(
                         movedObjective);
@@ -231,19 +231,19 @@ public sealed class FireflyOptimizer :
                         };
 
                     StoppingDecision stop =
-                        context.EvaluateStopping(
-                            state);
+                        context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                            state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                     if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     {
                         // A partial pairwise sweep is observable but is not a
                         // completed Firefly iteration.
                         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                            stop,
-                            state);
+                            stop, // Attach the current termination decision when finalizing the run.
+                            state); // Supply the algorithm's state snapshot for this lifecycle operation.
                     }
-                }
-            }
+                } // Finish the current indexed update before advancing j.
+            } // Finish the current indexed update before advancing i.
 
             state =
                 new FireflyState(
@@ -262,23 +262,23 @@ public sealed class FireflyOptimizer :
                 state);
 
             StoppingDecision iterationStop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (iterationStop.ShouldStop)
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     iterationStop,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumFireflyIterations",
                 "The configured Firefly Algorithm iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static void MoveTowardBrighterFirefly(
         double[] current,
@@ -294,7 +294,7 @@ public sealed class FireflyOptimizer :
 
         if (!double.IsFinite(distanceSquared))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Firefly Algorithm requires finite pairwise squared distances.");
         }
 
@@ -309,14 +309,14 @@ public sealed class FireflyOptimizer :
 
         if (!double.IsFinite(attractiveness))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Firefly Algorithm produced a non-finite attractiveness value.");
         }
 
         for (int coordinate = 0;
              coordinate < current.Length;
              coordinate++)
-        {
+        { // Process the current item selected by the coordinate index.
             double delta =
                 brighter[coordinate] -
                 current[coordinate];
@@ -332,13 +332,13 @@ public sealed class FireflyOptimizer :
 
             if (!double.IsFinite(updated))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Firefly Algorithm produced a non-finite moved coordinate.");
             }
 
             current[coordinate] =
                 updated;
-        }
+        } // Finish the current indexed update before advancing coordinate.
 
         searchSpace.Clamp(
             current.AsSpan());
@@ -351,7 +351,7 @@ public sealed class FireflyOptimizer :
         double sum = 0.0;
 
         for (int i = 0; i < left.Length; i++) // Visit each element of left in index order.
-        {
+        { // Process the current item selected by the i index.
             double delta =
                 left[i] -
                 right[i];
@@ -359,7 +359,7 @@ public sealed class FireflyOptimizer :
             sum +=
                 delta *
                 delta;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }
@@ -371,13 +371,13 @@ public sealed class FireflyOptimizer :
         double? best = null;
 
         for (int i = 0; i < objectiveValues.Length; i++) // Visit each element of objectiveValues in index order.
-        {
+        { // Process the current item selected by the i index.
             best =
                 UpdateBest(
                     sense,
                     best,
                     objectiveValues[i]);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return best;
     }
@@ -386,7 +386,7 @@ public sealed class FireflyOptimizer :
         OptimizationSense sense,
         double? current,
         double candidate)
-    {
+    { // Keep the intermediate state for UpdateBest local to this update.
         if (!current.HasValue ||
             sense.IsBetter(
                 candidate,
@@ -396,15 +396,15 @@ public sealed class FireflyOptimizer :
         }
 
         return current;
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     private static void RequireFiniteObjective(
         double objective)
     {
         if (!double.IsFinite(objective))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Firefly Algorithm requires finite objective values.");
         }
     }
-}
+} // End the scope of the members that make up FireflyOptimizer.

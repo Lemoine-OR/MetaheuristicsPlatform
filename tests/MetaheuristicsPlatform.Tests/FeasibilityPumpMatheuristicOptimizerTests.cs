@@ -19,7 +19,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizerTests
                 new FeasibilityPumpMatheuristicParameters(),
                 new OptimizationOptions
                 {
-                    Seed = 77553311UL
+                    Seed = 77553311UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
@@ -100,7 +100,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizerTests
             int selected = 0;
 
             for (int index = 0; index < values.Count; index++)
-            {
+            { // Process the current item selected by the index index.
                 double rounded =
                     Math.Round(
                         values[index],
@@ -115,7 +115,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizerTests
 
                 if (rounded == 1.0)
                     selected++;
-            }
+            } // Finish the current indexed update before advancing index.
 
             return selected == 2;
         }
@@ -204,7 +204,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizerTests
                 double.PositiveInfinity;
 
             for (int mask = 0; mask < 16; mask++)
-            {
+            { // Process the current item selected by the mask index.
                 double[] values =
                     new double[4];
 
@@ -317,7 +317,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizerTests
                             objective,
                             true);
                 }
-            }
+            } // Finish the current indexed update before advancing mask.
 
             return best is null
                 ? MatheuristicSolveResult.NoSolution(16)

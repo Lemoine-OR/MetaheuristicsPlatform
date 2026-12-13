@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 
 /// <summary>Defines the settings passed to the Iterated Greedy implementation.</summary>
 public sealed class IteratedGreedyParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IteratedGreedyParameters within this type.
     /// <summary>
     /// Number of solution components requested from the destruction operator.
     /// The default 4 is a practical library default inspired by the classical
@@ -24,4 +24,4 @@ public sealed class IteratedGreedyParameters : IMetaheuristicParameters
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up IteratedGreedyParameters.

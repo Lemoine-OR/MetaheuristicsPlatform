@@ -21,7 +21,7 @@ public enum ScatterSearchReferenceSetRefreshMode
 /// combination round.
 /// </summary>
 public interface IScatterSearchReferenceSetRebuildingMethod<TSolution>
-{
+{ // Keep the implementation and owned state for IScatterSearchReferenceSetRebuildingMethod within this type.
     /// <summary>Attempts to rebuild the reference set using a diversified population.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
     /// <param name="diversifiedPopulation">Diversified candidates considered during rebuilding.</param>
@@ -37,7 +37,7 @@ public interface IScatterSearchReferenceSetRebuildingMethod<TSolution>
         IScatterSearchDistance<TSolution> distance, // Distance component used to compare solutions.
         OptimizationSense sense, // Direction in which objective values are compared.
         ISolutionCloner<TSolution> solutionCloner); // Component used to retain independent solution snapshots.
-}
+} // End the scope of the members that make up IScatterSearchReferenceSetRebuildingMethod.
 
 /// <summary>
 /// Two-tier RefSet update preserving a quality tier and a diversity tier.
@@ -46,7 +46,7 @@ public interface IScatterSearchReferenceSetRebuildingMethod<TSolution>
 /// </summary>
 public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
     IScatterSearchReferenceSetUpdateMethod<TSolution>
-{
+{ // Keep the implementation and owned state for TwoTierScatterSearchReferenceSetUpdateMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="qualityTierSize">Number of reference-set positions reserved for quality-ranked points.</param>
     /// <param name="duplicateDistanceTolerance">Distance tolerance used to identify duplicate solutions.</param>
@@ -63,14 +63,14 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         if (!double.IsFinite(duplicateDistanceTolerance) ||
             duplicateDistanceTolerance < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(duplicateDistanceTolerance));
         }
 
         if (!double.IsFinite(minimumQualityDistance) ||
             minimumQualityDistance < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(minimumQualityDistance));
         }
 
@@ -102,7 +102,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         IScatterSearchDistance<TSolution> distance, // Distance component used to compare solutions.
         OptimizationSense sense, // Direction in which objective values are compared.
         ISolutionCloner<TSolution> solutionCloner) // Component used to retain independent solution snapshots.
-    {
+    { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(referenceSet);
         ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
         ArgumentNullException.ThrowIfNull(distance);
@@ -110,7 +110,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (qualityReferenceSetSize != QualityTierSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The configured quality tier must equal ScatterSearchParameters.QualityReferenceSetSize.",
                 nameof(qualityReferenceSetSize));
         }
@@ -120,7 +120,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (population.Count < referenceSetSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The diversified population is smaller than the requested RefSet.",
                 nameof(population));
         }
@@ -175,12 +175,12 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (referenceSet.Count < QualityTierSize)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The diversified population does not contain enough mutually admissible solutions for the quality tier.");
         }
 
         while (referenceSet.Count < referenceSetSize)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             ScatterSearchReferencePoint<TSolution>? selected = null;
             double selectedDistance = double.NegativeInfinity;
 
@@ -217,7 +217,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
             if (selected is null)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The diversified population does not contain enough distinct solutions to fill the diversity tier.");
             }
 
@@ -228,8 +228,8 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                     isNew: true));
 
             remaining.Remove(selected);
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End initialization after setting up the initial search state.
 
     /// <summary>Attempts to incorporate the candidate into the reference set.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
@@ -252,7 +252,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (referenceSet.Count <= QualityTierSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "A two-tier RefSet must contain at least one diversity member.",
                 nameof(referenceSet));
         }
@@ -268,14 +268,14 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         int worstQualityIndex = 0;
 
         for (int i = 1; i < QualityTierSize; i++)
-        {
+        { // Process the current item selected by the i index.
             if (sense.IsBetter(
                     referenceSet[worstQualityIndex].Objective,
                     referenceSet[i].Objective))
             {
                 worstQualityIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (sense.IsBetter(
                 candidate.Objective,
@@ -304,7 +304,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 distance);
 
         for (int i = QualityTierSize + 1; i < referenceSet.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double diversity =
                 MinimumDistanceExcluding(
                     referenceSet,
@@ -317,7 +317,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 leastDiversity = diversity;
                 leastDiverseIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         double candidateDiversity =
             MinimumDistanceExcluding(
@@ -353,7 +353,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         double minimum = double.PositiveInfinity;
 
         for (int i = 0; i < QualityTierSize; i++)
-        {
+        { // Process the current item selected by the i index.
             if (i == replacedIndex)
                 continue;
 
@@ -365,7 +365,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
             if (value < minimum)
                 minimum = value;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return minimum >= MinimumQualityDistance;
     }
@@ -420,7 +420,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         double minimum = double.PositiveInfinity;
 
         for (int i = 0; i < referenceSet.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (i == excludedIndex)
                 continue;
 
@@ -432,7 +432,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
             if (value < minimum)
                 minimum = value;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return minimum;
     }
@@ -450,7 +450,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         if (!double.IsFinite(value) ||
             value < 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Scatter Search distance functions must return a finite non-negative value.");
         }
 
@@ -479,7 +479,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         return 0;
     }
-}
+} // End the scope of the members that make up TwoTierScatterSearchReferenceSetUpdateMethod.
 
 /// <summary>
 /// Partial RefSet rebuilding that preserves the quality tier and refills the
@@ -488,7 +488,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 /// </summary>
 public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
     IScatterSearchReferenceSetRebuildingMethod<TSolution>
-{
+{ // Keep the implementation and owned state for MaxMinScatterSearchReferenceSetRebuildingMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="duplicateDistanceTolerance">Distance tolerance used to identify duplicate solutions.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -498,7 +498,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         if (!double.IsFinite(duplicateDistanceTolerance) ||
             duplicateDistanceTolerance < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(duplicateDistanceTolerance));
         }
 
@@ -532,7 +532,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         if (qualityReferenceSetSize <= 0 ||
             qualityReferenceSetSize >= referenceSet.Count)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(qualityReferenceSetSize));
         }
 
@@ -581,7 +581,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                 diversifiedPopulation);
 
         while (rebuilt.Count < targetSize)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             ScatterSearchReferencePoint<TSolution>? selected = null;
             double selectedDistance = double.NegativeInfinity;
 
@@ -626,7 +626,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                     isNew: true));
 
             remaining.Remove(selected);
-        }
+        } // Return to the condition before attempting another pass.
 
         referenceSet.Clear();
 
@@ -690,13 +690,13 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         if (!double.IsFinite(value) ||
             value < 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Scatter Search distance functions must return a finite non-negative value.");
         }
 
         return value;
     }
-}
+} // End the scope of the members that make up MaxMinScatterSearchReferenceSetRebuildingMethod.
 
 /// <summary>
 /// Representative Glover/Marti/Laguna subset families:
@@ -706,7 +706,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
 /// </summary>
 public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
     IScatterSearchSubsetGenerationMethod<TSolution>
-{
+{ // Keep the implementation and owned state for GloverScatterSearchSubsetGenerationMethod within this type.
     private readonly OptimizationSense _sense;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -751,9 +751,9 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
             new List<int[]>();
 
         for (int i = 0; i < ranked.Length; i++) // Visit each element of ranked in index order.
-        {
+        { // Process the current item selected by the i index.
             for (int j = i + 1; j < ranked.Length; j++)
-            {
+            { // Process the current item selected by the j index.
                 int[] subset = new[] { i, j };
                 type1.Add(subset);
                 AddIfAdmissible(
@@ -761,8 +761,8 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
                     ranked,
                     emitted,
                     result);
-            }
-        }
+            } // Finish the current indexed update before advancing j.
+        } // Finish the current indexed update before advancing i.
 
         var type2 =
             new List<int[]>();
@@ -823,7 +823,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         } // Finish the current triple before advancing the sequence.
 
         for (int size = 5; size <= ranked.Length; size++)
-        {
+        { // Process the current item selected by the size index.
             int[] bestSubset =
                 Enumerable
                     .Range(0, size)
@@ -834,7 +834,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
                 ranked,
                 emitted,
                 result);
-        }
+        } // Finish the current indexed update before advancing size.
 
         return result;
     }
@@ -895,10 +895,10 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         IReadOnlyCollection<int> current)
     {
         for (int i = 0; i < count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (!current.Contains(i))
                 return i;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return -1;
     }
@@ -920,4 +920,4 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
     private sealed record RankedPoint(
         ScatterSearchReferencePoint<TSolution> Point,
         int OriginalIndex);
-}
+} // End the scope of the members that make up GloverScatterSearchSubsetGenerationMethod.

@@ -13,7 +13,7 @@ internal enum AdvancedCmaEsMode
 }
 
 internal static class AdvancedCmaEsKernel
-{
+{ // Keep the implementation and owned state for AdvancedCmaEsKernel within this type.
     public static OptimizationResult<double[]> Optimize(
         MetaheuristicDescriptor descriptor,
         AdvancedCmaEsMode mode,
@@ -24,7 +24,7 @@ internal static class AdvancedCmaEsKernel
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
@@ -43,7 +43,7 @@ internal static class AdvancedCmaEsKernel
 
         if (dimension <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Advanced CMA-ES requires a positive search-space dimension.");
         }
 
@@ -61,7 +61,7 @@ internal static class AdvancedCmaEsKernel
 
         if (mu <= 0 || mu > lambda)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parameters.ParentCount),
                 "Resolved CMA-ES parent count must lie in [1,lambda].");
         }
@@ -69,7 +69,7 @@ internal static class AdvancedCmaEsKernel
         if (mode == AdvancedCmaEsMode.ActiveFullCovariance &&
             mu >= lambda)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parameters.ParentCount),
                 "Active CMA-ES requires at least one non-parent offspring.");
         }
@@ -78,11 +78,11 @@ internal static class AdvancedCmaEsKernel
         double squaredWeightSum = 0.0;
 
         for (int i = 0; i < positiveWeights.Length; i++) // Visit each element of positiveWeights in index order.
-        {
+        { // Process the current item selected by the i index.
             squaredWeightSum +=
                 positiveWeights[i] *
                 positiveWeights[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         double muEffective =
             1.0 / squaredWeightSum;
@@ -183,7 +183,7 @@ internal static class AdvancedCmaEsKernel
                 : Array.Empty<double>();
 
         for (int i = 0; i < dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             axisScales[i] = 1.0;
 
             if (mode == AdvancedCmaEsMode.ActiveFullCovariance)
@@ -195,7 +195,7 @@ internal static class AdvancedCmaEsKernel
             { // Handle the complementary case after the preceding condition failed.
                 variances[i] = 1.0;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         double conditionNumber = 1.0;
 
@@ -212,11 +212,11 @@ internal static class AdvancedCmaEsKernel
             new int[lambda];
 
         for (int k = 0; k < lambda; k++)
-        {
+        { // Process the current item selected by the k index.
             population[k] = new double[dimension];
             normalizedSteps[k] = new double[dimension];
             order[k] = k;
-        }
+        } // Finish the current indexed update before advancing k.
 
         double[] z = new double[dimension];
         double[] transformed = new double[dimension];
@@ -236,7 +236,7 @@ internal static class AdvancedCmaEsKernel
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         CmaEsState state =
             new(
@@ -247,12 +247,12 @@ internal static class AdvancedCmaEsKernel
                 ConditionNumberEstimate: conditionNumber,
                 GenerationBestFitness: null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int generation = 1;
              generation <= parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double[] oldMean =
@@ -261,7 +261,7 @@ internal static class AdvancedCmaEsKernel
             double? generationBest = null;
 
             for (int k = 0; k < lambda; k++)
-            {
+            { // Process the current item selected by the k index.
                 gaussian.Fill(
                     context.Random,
                     z);
@@ -277,22 +277,22 @@ internal static class AdvancedCmaEsKernel
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     for (int i = 0; i < dimension; i++)
-                    {
+                    { // Process the current item selected by the i index.
                         transformed[i] =
                             axisScales[i] *
                             z[i];
-                    }
+                    } // Finish the current indexed update before advancing i.
                 }
 
                 double[] candidate =
                     population[k];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     candidate[i] =
                         oldMean[i] +
                         (sigma * transformed[i]);
-                }
+                } // Finish the current indexed update before advancing i.
 
                 continuousProblem.SearchSpace.Clamp(
                     candidate.AsSpan());
@@ -301,12 +301,12 @@ internal static class AdvancedCmaEsKernel
                     normalizedSteps[k];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     step[i] =
                         (candidate[i] -
                          oldMean[i]) /
                         sigma;
-                }
+                } // Finish the current indexed update before advancing i.
 
                 state =
                     new CmaEsState(
@@ -318,13 +318,13 @@ internal static class AdvancedCmaEsKernel
                         GenerationBestFitness: generationBest);
 
                 double objective =
-                    context.Evaluate(
-                        candidate,
-                        state);
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                        candidate, // Evaluate the proposed candidate through the run's accounting context.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (!double.IsFinite(objective))
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Advanced CMA-ES requires finite objective values.");
                 }
 
@@ -346,9 +346,9 @@ internal static class AdvancedCmaEsKernel
                     // Never update the distribution from a partial generation.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         partialStop,
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
-            }
+            } // Finish the current indexed update before advancing k.
 
             Array.Sort(
                 order,
@@ -364,26 +364,26 @@ internal static class AdvancedCmaEsKernel
                 mean.Length);
 
             for (int rank = 0; rank < mu; rank++)
-            {
+            { // Process the current item selected by the rank index.
                 int index = order[rank];
                 double weight = positiveWeights[rank];
                 double[] candidate = population[index];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     mean[i] +=
                         weight *
                         candidate[i];
-                }
-            }
+                } // Finish the current indexed update before advancing i.
+            } // Finish the current indexed update before advancing rank.
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 deltaMean[i] =
                     (mean[i] -
                      oldMean[i]) /
                     sigma;
-            }
+            } // Finish the current indexed update before advancing i.
 
             if (mode == AdvancedCmaEsMode.ActiveFullCovariance)
             {
@@ -396,11 +396,11 @@ internal static class AdvancedCmaEsKernel
             else
             { // Handle the complementary case after the preceding condition failed.
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     whitenedDelta[i] =
                         deltaMean[i] /
                         axisScales[i];
-                }
+                } // Finish the current indexed update before advancing i.
             }
 
             double sigmaPathScale =
@@ -410,13 +410,13 @@ internal static class AdvancedCmaEsKernel
                     muEffective);
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 pSigma[i] =
                     ((1.0 - cSigma) *
                      pSigma[i]) +
                     (sigmaPathScale *
                      whitenedDelta[i]);
-            }
+            } // Finish the current indexed update before advancing i.
 
             double pSigmaNorm =
                 EuclideanNorm(pSigma);
@@ -446,13 +446,13 @@ internal static class AdvancedCmaEsKernel
                     : 0.0;
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 pC[i] =
                     ((1.0 - cC) *
                      pC[i]) +
                     (covariancePathScale *
                      deltaMean[i]);
-            }
+            } // Finish the current indexed update before advancing i.
 
             if (mode == AdvancedCmaEsMode.ActiveFullCovariance)
             {
@@ -513,14 +513,14 @@ internal static class AdvancedCmaEsKernel
             if (!double.IsFinite(sigma) ||
                 sigma <= 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Advanced CMA-ES step-size adaptation produced an invalid sigma.");
             }
 
             if (!double.IsFinite(conditionNumber) ||
                 conditionNumber <= 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Advanced CMA-ES covariance condition estimate is invalid.");
             }
 
@@ -544,9 +544,9 @@ internal static class AdvancedCmaEsKernel
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     generationStop,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing generation.
 
         string criterion =
             mode == AdvancedCmaEsMode.ActiveFullCovariance
@@ -562,8 +562,8 @@ internal static class AdvancedCmaEsKernel
             StoppingDecision.Stop(
                 criterion,
                 message),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static void UpdateActiveFullCovariance(
         double[] covariance,
@@ -581,19 +581,19 @@ internal static class AdvancedCmaEsKernel
         double cC,
         bool hSigma,
         double[] pC)
-    {
+    { // Keep the intermediate state for UpdateActiveFullCovariance local to this update.
         double weightSum = 0.0;
 
         for (int rank = 0; rank < activeWeights.Length; rank++) // Visit each element of activeWeights in index order.
-        {
+        { // Process the current item selected by the rank index.
             weightSum += activeWeights[rank];
             activeStepScale[rank] = 1.0;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         for (int rank = parentCount;
              rank < activeWeights.Length;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             int index = order[rank];
 
             CmaEsSymmetricEigenSolver.ApplyInverseSquareRoot(
@@ -605,18 +605,18 @@ internal static class AdvancedCmaEsKernel
             double normSquared = 0.0;
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 normSquared +=
                     negativeWhitened[i] *
                     negativeWhitened[i];
-            }
+            } // Finish the current indexed update before advancing i.
 
             activeStepScale[rank] =
                 dimension /
                 Math.Max(
                     double.Epsilon,
                     normSquared);
-        }
+        } // Finish the current indexed update before advancing rank.
 
         double oldCovarianceFactor =
             1.0 -
@@ -629,9 +629,9 @@ internal static class AdvancedCmaEsKernel
                   (2.0 - cC));
 
         for (int row = 0; row < dimension; row++)
-        {
+        { // Process the current item selected by the row index.
             for (int column = 0; column <= row; column++)
-            {
+            { // Process the current item selected by the column index.
                 int rc =
                     (row * dimension) +
                     column;
@@ -650,7 +650,7 @@ internal static class AdvancedCmaEsKernel
                 for (int rank = 0;
                      rank < activeWeights.Length;
                      rank++)
-                {
+                { // Process the current item selected by the rank index.
                     int index = order[rank];
                     double[] step = normalizedSteps[index];
 
@@ -659,7 +659,7 @@ internal static class AdvancedCmaEsKernel
                         activeStepScale[rank] *
                         step[row] *
                         step[column];
-                }
+                } // Finish the current indexed update before advancing rank.
 
                 updated +=
                     cMu *
@@ -667,7 +667,7 @@ internal static class AdvancedCmaEsKernel
 
                 if (!double.IsFinite(updated))
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Active CMA-ES covariance update became non-finite.");
                 }
 
@@ -678,10 +678,10 @@ internal static class AdvancedCmaEsKernel
                     (column * dimension) +
                     row] =
                     updated;
-            }
-        }
+            } // Finish the current indexed update before advancing column.
+        } // Finish the current indexed update before advancing row.
 
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     private static double UpdateSeparableCovariance(
         double[] variances,
@@ -696,7 +696,7 @@ internal static class AdvancedCmaEsKernel
         bool hSigma,
         double[] pC,
         double minimumEigenvalue)
-    {
+    { // Keep the intermediate state for UpdateSeparableCovariance local to this update.
         double minVariance =
             double.PositiveInfinity;
 
@@ -706,13 +706,13 @@ internal static class AdvancedCmaEsKernel
         for (int coordinate = 0;
              coordinate < dimension;
              coordinate++)
-        {
+        { // Process the current item selected by the coordinate index.
             double rankMu = 0.0;
 
             for (int rank = 0;
                  rank < positiveWeights.Length;
                  rank++)
-            {
+            { // Process the current item selected by the rank index.
                 double step =
                     normalizedSteps[
                         order[rank]][coordinate];
@@ -721,7 +721,7 @@ internal static class AdvancedCmaEsKernel
                     positiveWeights[rank] *
                     step *
                     step;
-            }
+            } // Finish the current indexed update before advancing rank.
 
             double retention =
                 1.0 -
@@ -744,7 +744,7 @@ internal static class AdvancedCmaEsKernel
 
             if (!double.IsFinite(updated))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "sep-CMA-ES diagonal covariance update became non-finite.");
             }
 
@@ -768,12 +768,12 @@ internal static class AdvancedCmaEsKernel
                 Math.Max(
                     maxVariance,
                     updated);
-        }
+        } // Finish the current indexed update before advancing coordinate.
 
         return
             maxVariance /
             minVariance;
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     private static double[] BuildPositiveWeights(
         int parentCount)
@@ -786,7 +786,7 @@ internal static class AdvancedCmaEsKernel
         for (int rank = 0;
              rank < parentCount;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             double weight =
                 Math.Log(
                     parentCount + 0.5) -
@@ -794,14 +794,14 @@ internal static class AdvancedCmaEsKernel
 
             weights[rank] = weight;
             sum += weight;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         for (int rank = 0;
              rank < parentCount;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             weights[rank] /= sum;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         return weights;
     }
@@ -817,7 +817,7 @@ internal static class AdvancedCmaEsKernel
     {
         if (cMu <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parentCount),
                 "Active CMA-ES requires a parent configuration with positive rank-mu learning rate.");
         }
@@ -826,9 +826,9 @@ internal static class AdvancedCmaEsKernel
             new double[populationSize];
 
         for (int i = 0; i < parentCount; i++)
-        {
+        { // Process the current item selected by the i index.
             weights[i] = positiveWeights[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         double negativeAbsoluteSum = 0.0;
         double negativeSquaredSum = 0.0;
@@ -840,7 +840,7 @@ internal static class AdvancedCmaEsKernel
         for (int rank = parentCount;
              rank < populationSize;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             double rawWeight =
                 Math.Log(zeroCrossing) -
                 Math.Log(rank + 1.0);
@@ -865,12 +865,12 @@ internal static class AdvancedCmaEsKernel
             negativeSquaredSum +=
                 magnitude *
                 magnitude;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         if (negativeAbsoluteSum <= 0.0 ||
             negativeSquaredSum <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parentCount),
                 "Active CMA-ES requires at least one strictly negative ranked covariance weight.");
         }
@@ -905,12 +905,12 @@ internal static class AdvancedCmaEsKernel
         for (int rank = parentCount;
              rank < populationSize;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             weights[rank] =
                 (weights[rank] /
                  negativeAbsoluteSum) *
                 negativeMass;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         return weights;
     }
@@ -951,7 +951,7 @@ internal static class AdvancedCmaEsKernel
         {
             if (parameters.InitialMean.Length != dimension)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "InitialMean dimension does not match the search space.",
                     nameof(parameters));
             }
@@ -961,7 +961,7 @@ internal static class AdvancedCmaEsKernel
 
             if (!searchSpace.Contains(mean))
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(parameters),
                     "InitialMean must belong to the bounded search space.");
             }
@@ -979,11 +979,11 @@ internal static class AdvancedCmaEsKernel
             searchSpace.UpperBounds;
 
         for (int i = 0; i < dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             center[i] =
                 0.5 *
                 (lower[i] + upper[i]);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return center;
     }
@@ -1006,7 +1006,7 @@ internal static class AdvancedCmaEsKernel
         double squaredWidthSum = 0.0;
 
         for (int i = 0; i < searchSpace.Dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             double width =
                 upper[i] -
                 lower[i];
@@ -1014,7 +1014,7 @@ internal static class AdvancedCmaEsKernel
             squaredWidthSum +=
                 width *
                 width;
-        }
+        } // Finish the current indexed update before advancing i.
 
         double rmsWidth =
             Math.Sqrt(
@@ -1028,7 +1028,7 @@ internal static class AdvancedCmaEsKernel
         if (!double.IsFinite(sigma) ||
             sigma <= 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to derive a valid default Advanced CMA-ES initial step size.");
         }
 
@@ -1041,11 +1041,11 @@ internal static class AdvancedCmaEsKernel
         double squared = 0.0;
 
         for (int i = 0; i < vector.Length; i++) // Visit each element of vector in index order.
-        {
+        { // Process the current item selected by the i index.
             squared +=
                 vector[i] *
                 vector[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(squared);
     }
@@ -1067,4 +1067,4 @@ internal static class AdvancedCmaEsKernel
 
         return 0;
     }
-}
+} // End the scope of the members that make up AdvancedCmaEsKernel.

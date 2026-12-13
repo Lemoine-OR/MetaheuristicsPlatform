@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony;
 /// </summary>
 internal sealed class AntSystemPheromoneMemory<TKey>
     where TKey : notnull
-{
+{ // Keep the implementation and owned state for AntSystemPheromoneMemory within this type.
     private readonly Dictionary<TKey, Entry> _entries;
     private readonly double _initialPheromone;
     private readonly double _retention;
@@ -95,7 +95,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     {
         if (!double.IsFinite(value) || value <= 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Pheromone update produced a non-finite or non-positive value.");
         }
 
@@ -155,4 +155,4 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     private readonly record struct Entry(
         double Value,
         int LastEvaporationRound);
-}
+} // End the scope of the members that make up AntSystemPheromoneMemory.

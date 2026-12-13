@@ -17,7 +17,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE;
 /// </summary>
 public sealed class DifferentialEvolutionOptimizer :
     IMetaheuristic<double[], DifferentialEvolutionParameters>
-{
+{ // Keep the implementation and owned state for DifferentialEvolutionOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -29,12 +29,12 @@ public sealed class DifferentialEvolutionOptimizer :
                 MetaheuristicSolutionModel.Population,
             Families =
                 MetaheuristicFamily.Evolutionary,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators,
             SearchSpaces =
                 SearchSpaceKind.Continuous,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     DifferentialEvolutionReferences.StornPrice1997
@@ -64,7 +64,7 @@ public sealed class DifferentialEvolutionOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -111,7 +111,7 @@ public sealed class DifferentialEvolutionOptimizer :
                 stoppingCriterion,
                 runtimeOptions,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state =
             new DeIterationState(
@@ -121,21 +121,21 @@ public sealed class DifferentialEvolutionOptimizer :
                 parameters.CrossoverStrategy,
                 AcceptedTrials: 0);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         InitializePopulation(
             buffers,
             continuousProblem.SearchSpace,
             parameters.VariationExecution,
             randomStreams,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         EvaluatePopulation(
             continuousProblem,
             parameters.EvaluationExecution,
             buffers,
             useTrialPopulation: false,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         CommitPopulationEvaluations(
             context,
@@ -143,18 +143,18 @@ public sealed class DifferentialEvolutionOptimizer :
             useTrialPopulation: false);
 
         StoppingDecision stop =
-            context.EvaluateStopping(
-                state);
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                stop,
-                state);
+                stop, // Attach the current termination decision when finalizing the run.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
         }
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex =
@@ -168,14 +168,14 @@ public sealed class DifferentialEvolutionOptimizer :
                 parameters,
                 randomStreams,
                 bestIndex,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             EvaluatePopulation(
                 continuousProblem,
                 parameters.EvaluationExecution,
                 buffers,
                 useTrialPopulation: true,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             CommitPopulationEvaluations(
                 context,
@@ -187,7 +187,7 @@ public sealed class DifferentialEvolutionOptimizer :
                     buffers,
                     problem.Sense,
                     parameters.VariationExecution,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             state =
                 new DeIterationState(
@@ -202,17 +202,17 @@ public sealed class DifferentialEvolutionOptimizer :
                 state);
 
             stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     private static void InitializePopulation(
         DePopulationBuffers buffers,
@@ -220,7 +220,7 @@ public sealed class DifferentialEvolutionOptimizer :
         DeExecutionOptions execution,
         DeTargetRandomStreams randomStreams,
         CancellationToken cancellationToken)
-    {
+    { // Prepare the state consumed by the first search update.
         DeRangeExecutor.ForTargets(
             buffers.PopulationSize,
             buffers.Dimension,
@@ -230,14 +230,14 @@ public sealed class DifferentialEvolutionOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     searchSpace.Sample(
                         randomStreams.Get(target),
                         buffers.GetVector(target));
-                }
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // End initialization after setting up the initial search state.
 
     private static void EvaluatePopulation(
         ISpanContinuousOptimizationProblem problem,
@@ -245,7 +245,7 @@ public sealed class DifferentialEvolutionOptimizer :
         DePopulationBuffers buffers,
         bool useTrialPopulation,
         CancellationToken cancellationToken)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         EvaluationExecutor.ForCandidates(
             buffers.PopulationSize,
             buffers.Dimension,
@@ -256,7 +256,7 @@ public sealed class DifferentialEvolutionOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     ReadOnlySpan<double> vector =
                         useTrialPopulation
                             ? buffers.GetTrialVectorReadOnly(target)
@@ -278,10 +278,10 @@ public sealed class DifferentialEvolutionOptimizer :
                             target,
                             fitness);
                     }
-                }
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // Finish this evaluation path before returning control to the caller.
 
     private static void CommitPopulationEvaluations(
         OptimizationContext<double[]> context,
@@ -296,7 +296,7 @@ public sealed class DifferentialEvolutionOptimizer :
         for (int target = 0;
              target < buffers.PopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             double value =
                 fitness[target];
 
@@ -317,7 +317,7 @@ public sealed class DifferentialEvolutionOptimizer :
                 context.RegisterExternalEvaluation(
                     value);
             }
-        }
+        } // Finish the current indexed update before advancing target.
     }
 
     private static int FindBestIndex(
@@ -326,7 +326,7 @@ public sealed class DifferentialEvolutionOptimizer :
     {
         if (fitness.Length == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Population fitness cannot be empty.",
                 nameof(fitness));
         }
@@ -337,7 +337,7 @@ public sealed class DifferentialEvolutionOptimizer :
         for (int i = 1;
              i < fitness.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             double candidate =
                 fitness[i];
 
@@ -351,7 +351,7 @@ public sealed class DifferentialEvolutionOptimizer :
                 bestIndex =
                     i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return bestIndex;
     }
@@ -379,7 +379,7 @@ public sealed class DifferentialEvolutionOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     IRandomSource random =
                         randomStreams.Get(
                             target);
@@ -423,9 +423,9 @@ public sealed class DifferentialEvolutionOptimizer :
                         default:
                             throw new ArgumentOutOfRangeException();
                     }
-                }
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
 
     private static void BuildBinomialTrial(
@@ -457,7 +457,7 @@ public sealed class DifferentialEvolutionOptimizer :
         for (int d = 0;
              d < buffers.Dimension;
              d++)
-        {
+        { // Process the current item selected by the d index.
             bool fromMutant =
                 d == jRandom ||
                 random.NextDouble() <
@@ -484,7 +484,7 @@ public sealed class DifferentialEvolutionOptimizer :
                     lower[d],
                     upper[d],
                     parameters.BoundaryHandling);
-        }
+        } // Finish the current indexed update before advancing d.
     }
 
     private static void BuildExponentialTrial(
@@ -522,14 +522,14 @@ public sealed class DifferentialEvolutionOptimizer :
                     buffers.Dimension &&
                random.NextDouble() <
                     parameters.CrossoverProbability)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             length++;
-        }
+        } // Return to the condition before attempting another pass.
 
         for (int offset = 0;
              offset < length;
              offset++)
-        {
+        { // Process the current item selected by the offset index.
             int d =
                 startDimension + offset;
 
@@ -557,7 +557,7 @@ public sealed class DifferentialEvolutionOptimizer :
                     lower[d],
                     upper[d],
                     parameters.BoundaryHandling);
-        }
+        } // Finish the current indexed update before advancing offset.
     }
 
     private static void GetDonorIndices(
@@ -685,7 +685,7 @@ public sealed class DifferentialEvolutionOptimizer :
                     upper),
 
             _ =>
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(handling))
         };
     }
@@ -736,7 +736,7 @@ public sealed class DifferentialEvolutionOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     double trialFitness =
                         buffers.GetTrialFitness(
                             target);
@@ -762,7 +762,7 @@ public sealed class DifferentialEvolutionOptimizer :
 
                         localAccepted++;
                     }
-                }
+                } // Finish the current indexed update before advancing target.
 
                 if (localAccepted != 0)
                 {
@@ -771,8 +771,8 @@ public sealed class DifferentialEvolutionOptimizer :
                         localAccepted);
                 }
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         return accepted;
     }
-}
+} // End the scope of the members that make up DifferentialEvolutionOptimizer.

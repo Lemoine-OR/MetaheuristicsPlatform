@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 /// </summary>
 public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
     IScatterSearchSubsetGenerationMethod<TSolution>
-{
+{ // Keep the implementation and owned state for PairwiseNewScatterSearchSubsetGenerationMethod within this type.
     /// <summary>Generates subsets from the current reference set.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
     /// <returns>The subsets selected for combination.</returns>
@@ -19,9 +19,9 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
             new List<ScatterSearchSubset<TSolution>>();
 
         for (int i = 0; i < referenceSet.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             for (int j = i + 1; j < referenceSet.Count; j++)
-            {
+            { // Process the current item selected by the j index.
                 if (!referenceSet[i].IsNew &&
                     !referenceSet[j].IsNew)
                 {
@@ -35,9 +35,9 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
                             referenceSet[i],
                             referenceSet[j]
                         }));
-            }
-        }
+            } // Finish the current indexed update before advancing j.
+        } // Finish the current indexed update before advancing i.
 
         return subsets;
     }
-}
+} // End the scope of the members that make up PairwiseNewScatterSearchSubsetGenerationMethod.

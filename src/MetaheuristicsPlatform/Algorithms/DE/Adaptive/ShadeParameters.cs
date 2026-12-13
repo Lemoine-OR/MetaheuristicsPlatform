@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </summary>
 public sealed class ShadeParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ShadeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
         100;
@@ -59,7 +59,7 @@ public sealed class ShadeParameters :
     { // Check the preconditions handled by Validate.
         if (PopulationSize < 4)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PopulationSize));
         }
 
@@ -67,20 +67,20 @@ public sealed class ShadeParameters :
             PBestFraction <= 0.0 ||
             PBestFraction > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PBestFraction));
         }
 
         if (PopulationSize * PBestFraction < 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PBestFraction),
                 "p must identify at least one p-best candidate.");
         }
 
         if (MemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MemorySize));
         }
 
@@ -103,4 +103,4 @@ public sealed class ShadeParameters :
             MemorySize,
             InitialMemoryValue,
             DistributionScale);
-}
+} // End the scope of the members that make up ShadeParameters.

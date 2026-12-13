@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// mechanisms from Zhang &amp; Yi (2011).
 /// </remarks>
 public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
-{
+{ // Keep the implementation and owned state for WeightedFullyInformedInfluencePolicy within this type.
     private readonly IInformerWeightProvider _weightProvider;
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -26,7 +26,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         if (!double.IsFinite(totalAccelerationCoefficient) ||
             totalAccelerationCoefficient < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(totalAccelerationCoefficient));
         }
 
@@ -74,7 +74,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         if (destination.Length != context.Dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected destination dimension {context.Dimension}, " +
                 $"received {destination.Length}.",
                 nameof(destination));
@@ -85,7 +85,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         if (informers.IsEmpty)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");
         }
 
@@ -103,23 +103,23 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         double totalWeight = 0.0;
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
-        {
+        { // Process the current item selected by the i index.
             double weight = weights[i];
 
             if (!double.IsFinite(weight) ||
                 weight < 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Informer weights must be finite and non-negative.");
             }
 
             totalWeight += weight;
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (!(totalWeight > 0.0) ||
             !double.IsFinite(totalWeight))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "At least one strictly positive finite informer weight is required.");
         }
 
@@ -131,7 +131,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         for (int informerIndex = 0;
              informerIndex < informers.Length;
              informerIndex++)
-        {
+        { // Process the current item selected by the informerIndex index.
             double normalizedCoefficient =
                 TotalAccelerationCoefficient *
                 (weights[informerIndex] / totalWeight);
@@ -148,12 +148,12 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
             for (int d = 0;
                  d < destination.Length;
                  d++)
-            {
+            { // Process the current item selected by the d index.
                 destination[d] +=
                     normalizedCoefficient *
                     random.NextDouble() *
                     (informerBest[d] - current[d]);
-            }
-        }
+            } // Finish the current indexed update before advancing d.
+        } // Finish the current indexed update before advancing informerIndex.
     }
-}
+} // End the scope of the members that make up WeightedFullyInformedInfluencePolicy.

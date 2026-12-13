@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.FlowerPollination;
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization mixing global Levy pollination and local flower constancy</remarks>
 public sealed class FlowerPollinationOptimizer :
     IMetaheuristic<double[], FlowerPollinationParameters>
-{
+{ // Keep the implementation and owned state for FlowerPollinationOptimizer within this type.
     // Fixed numerical realization of the published Levy-flight operator.
     private const double MantegnaSigmaBeta15 =
         0.6965745025576968;
@@ -53,7 +53,7 @@ public sealed class FlowerPollinationOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -71,7 +71,7 @@ public sealed class FlowerPollinationOptimizer :
             searchSpace.Dimension;
 
         if (dimension <= 0)
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "FPA requires a positive dimension.");
 
         int n =
@@ -83,7 +83,7 @@ public sealed class FlowerPollinationOptimizer :
         double[] objectives =
             new double[n];
 
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
             flowers[i] = new double[dimension];
 
         var context =
@@ -94,7 +94,7 @@ public sealed class FlowerPollinationOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state =
             new FlowerPollinationState(
@@ -105,18 +105,18 @@ public sealed class FlowerPollinationOptimizer :
                 0,
                 null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             searchSpace.Sample(
                 context.Random,
                 flowers[i]);
 
             objectives[i] =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     flowers[i],
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFinite(objectives[i]);
 
@@ -125,7 +125,7 @@ public sealed class FlowerPollinationOptimizer :
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-        }
+        } // Finish the current indexed update before advancing i.
 
         int globalCount = 0;
         int localCount = 0;
@@ -136,7 +136,7 @@ public sealed class FlowerPollinationOptimizer :
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex =
@@ -156,13 +156,13 @@ public sealed class FlowerPollinationOptimizer :
                     localCount,
                     objectives[bestIndex]);
 
-            for (int i = 0; i < n; i++)
-            {
+            for (int i = 0; i < n; i++) // Process all n indexed items in order.
+            { // Process the current item selected by the i index.
                 if (context.Random.NextDouble() <
                     parameters.GlobalPollinationProbability)
                 {
                     for (int d = 0; d < dimension; d++)
-                    {
+                    { // Process the current item selected by the d index.
                         double levy =
                             parameters.LevyScale *
                             LevyStep(context.Random);
@@ -174,7 +174,7 @@ public sealed class FlowerPollinationOptimizer :
                                 best[d] -
                                 flowers[i][d]
                             );
-                    }
+                    } // Finish the current indexed update before advancing d.
 
                     globalCount++;
                 }
@@ -196,7 +196,7 @@ public sealed class FlowerPollinationOptimizer :
                         context.Random.NextDouble();
 
                     for (int d = 0; d < dimension; d++)
-                    {
+                    { // Process the current item selected by the d index.
                         candidate[d] =
                             flowers[i][d] +
                             epsilon *
@@ -204,7 +204,7 @@ public sealed class FlowerPollinationOptimizer :
                                 flowers[first][d] -
                                 flowers[second][d]
                             );
-                    }
+                    } // Finish the current indexed update before advancing d.
 
                     localCount++;
                 }
@@ -213,9 +213,9 @@ public sealed class FlowerPollinationOptimizer :
                     candidate.AsSpan());
 
                 double candidateObjective =
-                    context.Evaluate(
-                        candidate,
-                        state);
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                        candidate, // Evaluate the proposed candidate through the run's accounting context.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(candidateObjective);
 
@@ -244,7 +244,7 @@ public sealed class FlowerPollinationOptimizer :
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Finish the current indexed update before advancing i.
 
             bestIndex =
                 BestIndex(
@@ -269,14 +269,14 @@ public sealed class FlowerPollinationOptimizer :
 
             if (iterationStop.ShouldStop)
                 return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumFlowerPollinationIterations",
                 "The configured FPA iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static double LevyStep(
         IRandomSource random)
@@ -324,14 +324,14 @@ public sealed class FlowerPollinationOptimizer :
         int best = 0;
 
         for (int i = 1; i < values.Length; i++)
-        {
+        { // Process the current item selected by the i index.
             if (sense.IsBetter(
                     values[i],
                     values[best]))
             {
                 best = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return best;
     }
@@ -340,8 +340,8 @@ public sealed class FlowerPollinationOptimizer :
     {
         if (!double.IsFinite(value))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "FPA requires finite objective values.");
         }
     }
-}
+} // End the scope of the members that make up FlowerPollinationOptimizer.

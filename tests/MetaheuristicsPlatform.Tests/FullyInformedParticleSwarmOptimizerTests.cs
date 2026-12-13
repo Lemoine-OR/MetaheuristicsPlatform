@@ -49,11 +49,11 @@ public sealed class FullyInformedPsoScientificTests
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static double Sphere(ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
         return sum;
     }

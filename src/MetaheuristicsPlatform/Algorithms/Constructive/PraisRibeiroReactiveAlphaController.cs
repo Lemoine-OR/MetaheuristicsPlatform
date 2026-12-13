@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 /// For maximization, the platform uses the sense-consistent mirrored ratio q_i = A_i / z_best.
 /// </summary>
 public sealed class PraisRibeiroReactiveAlphaController
-{
+{ // Keep the implementation and owned state for PraisRibeiroReactiveAlphaController within this type.
     private readonly double[] _alphas;
     private readonly double[] _probabilities;
     private readonly double[] _means;
@@ -34,14 +34,14 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         if (alphaValues.Count == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reactive GRASP requires at least one alpha value.",
                 nameof(alphaValues));
         }
 
         if (probabilityUpdatePeriod <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(probabilityUpdatePeriod));
         }
 
@@ -55,29 +55,29 @@ public sealed class PraisRibeiroReactiveAlphaController
         double uniform = 1.0 / alphaValues.Count;
 
         for (int i = 0; i < alphaValues.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double alpha = alphaValues[i];
 
             if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0)
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(alphaValues),
                     "Every Reactive GRASP alpha value must be finite and lie in [0,1].");
             }
 
             for (int j = 0; j < i; j++)
-            {
+            { // Process the current item selected by the j index.
                 if (_alphas[j].Equals(alpha))
                 {
-                    throw new ArgumentException(
+                    throw new ArgumentException( // Fail before using arguments that violate the input contract.
                         "Reactive GRASP alpha values must be unique.",
                         nameof(alphaValues));
                 }
-            }
+            } // Finish the current indexed update before advancing j.
 
             _alphas[i] = alpha;
             _probabilities[i] = uniform;
-        }
+        } // Finish the current indexed update before advancing i.
 
         _bestObjective = sense.WorstValue();
     } // Complete PraisRibeiroReactiveAlphaController construction after its initialization steps.
@@ -106,14 +106,14 @@ public sealed class PraisRibeiroReactiveAlphaController
         double cumulative = 0.0;
 
         for (int i = 0; i < _probabilities.Length - 1; i++)
-        {
+        { // Process the current item selected by the i index.
             cumulative += _probabilities[i];
 
             if (u < cumulative)
             {
                 return i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return _probabilities.Length - 1;
     }
@@ -134,7 +134,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         if (!double.IsFinite(objective))
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(objective),
                 "Reactive GRASP objective observations must be finite.");
         }
@@ -179,7 +179,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         if (!(_bestObjective > 0.0))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The canonical Prais-Ribeiro ratio update requires strictly positive objective values. " +
                 "Use an objective transformation at the problem boundary when the natural objective can be zero or negative.");
         }
@@ -187,12 +187,12 @@ public sealed class PraisRibeiroReactiveAlphaController
         double qualitySum = 0.0;
 
         for (int i = 0; i < _means.Length; i++) // Visit each element of _means in index order.
-        {
+        { // Process the current item selected by the i index.
             double average = _means[i];
 
             if (!(average > 0.0))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The canonical Prais-Ribeiro ratio update requires strictly positive per-alpha average objective values.");
             }
 
@@ -203,27 +203,27 @@ public sealed class PraisRibeiroReactiveAlphaController
 
             if (!double.IsFinite(quality) || quality <= 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Reactive GRASP produced an invalid Prais-Ribeiro quality weight.");
             }
 
             _probabilities[i] = quality;
             qualitySum += quality;
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (!double.IsFinite(qualitySum) || qualitySum <= 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Reactive GRASP produced an invalid probability normalization constant.");
         }
 
         double inverse = 1.0 / qualitySum;
 
         for (int i = 0; i < _probabilities.Length; i++) // Visit each element of _probabilities in index order.
-        {
+        { // Process the current item selected by the i index.
             _probabilities[i] *= inverse;
-        }
+        } // Finish the current indexed update before advancing i.
 
         _probabilityUpdates++;
     }
-}
+} // End the scope of the members that make up PraisRibeiroReactiveAlphaController.

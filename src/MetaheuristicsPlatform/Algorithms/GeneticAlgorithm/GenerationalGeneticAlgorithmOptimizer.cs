@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// </summary>
 public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
     IMetaheuristic<TSolution,GeneticAlgorithmParameters>
-{
+{ // Keep the implementation and owned state for GenerationalGeneticAlgorithmOptimizer within this type.
     private readonly IGeneticPopulationInitializer<TSolution> _initializer;
     private readonly IGeneticParentSelectionMethod<TSolution> _parentSelection;
     private readonly IGeneticCrossoverMethod<TSolution> _crossover;
@@ -117,7 +117,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -133,7 +133,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long offspringEvaluated = 0;
         long parentSelections = 0;
@@ -160,7 +160,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         for (int index = 0;
              index < parameters.PopulationSize;
              index++)
-        {
+        { // Process the current item selected by the index index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TSolution generated =
@@ -172,7 +172,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 solutionCloner.Clone(generated);
 
             double objective =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     owned,
                     CreateAlgorithmState(state));
 
@@ -195,31 +195,31 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 CreateAlgorithmState(state);
 
             StoppingDecision initializationStop =
-                context.EvaluateStopping(
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     algorithmState);
 
             if (initializationStop.ShouldStop)
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initializationStop,
                     algorithmState);
-        }
+        } // Finish the current indexed update before advancing index.
 
         object completedInitializationState =
             CreateAlgorithmState(state);
 
         StoppingDecision stop =
-            context.EvaluateStopping(
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                 completedInitializationState);
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                stop,
+                stop, // Attach the current termination decision when finalizing the run.
                 completedInitializationState);
 
         for (int generation = 1;
              generation <= parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             long improvementsBeforeGeneration =
@@ -237,7 +237,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 solutionCloner);
 
             while (nextPopulation.Count < parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 int firstParentIndex =
@@ -310,7 +310,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                         CreateAlgorithmState(state);
 
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        stop,
+                        stop, // Attach the current termination decision when finalizing the run.
                         stoppedState);
                 }
 
@@ -342,10 +342,10 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                         CreateAlgorithmState(state);
 
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        stop,
+                        stop, // Attach the current termination decision when finalizing the run.
                         stoppedState);
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             state =
                 new GeneticAlgorithmState(
@@ -365,7 +365,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                         state,
                         context,
                         solutionCloner,
-                        cancellationToken);
+                        cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
@@ -373,7 +373,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                         CreateAlgorithmState(state);
 
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        stop,
+                        stop, // Attach the current termination decision when finalizing the run.
                         stoppedState);
                 }
             }
@@ -401,12 +401,12 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 generationState);
 
             stop =
-                context.EvaluateStopping(
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     generationState);
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
+                    stop, // Attach the current termination decision when finalizing the run.
                     generationState);
 
             if (generation == parameters.MaximumGenerations)
@@ -417,11 +417,11 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                         $"The configured maximum of {parameters.MaximumGenerations} generations was reached."),
                     generationState);
             }
-        }
+        } // Finish the current indexed update before advancing generation.
 
-        throw new InvalidOperationException(
+        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "The generational evolutionary loop terminated unexpectedly.");
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private object CreateAlgorithmState(
         in GeneticAlgorithmState state) =>
@@ -442,7 +442,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
 
         if ((uint)selected >= (uint)population.Count)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The parent-selection method returned an index outside the current population.");
         }
 
@@ -463,7 +463,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         ref long mutationEvents,
         out GeneticAlgorithmState state,
         out StoppingDecision stop)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         TSolution candidate =
             solutionCloner.Clone(rawOffspring);
 
@@ -494,7 +494,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 parameters.EliteCount);
 
         double objective =
-            context.Evaluate(
+            context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                 owned,
                 CreateAlgorithmState(
                     evaluationState));
@@ -510,14 +510,14 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 parameters.EliteCount);
 
         stop =
-            context.EvaluateStopping(
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                 CreateAlgorithmState(
                     state));
 
         return new GeneticPopulationMember<TSolution>(
             owned,
             objective);
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private static bool ShouldApply(
         double probability,
@@ -558,7 +558,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         for (int eliteIndex = 0;
              eliteIndex < eliteCount;
              eliteIndex++)
-        {
+        { // Process the current item selected by the eliteIndex index.
             GeneticPopulationMember<TSolution> member =
                 population[indices[eliteIndex]];
 
@@ -566,7 +566,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 new GeneticPopulationMember<TSolution>(
                     solutionCloner.Clone(member.Solution),
                     member.Objective));
-        }
+        } // Finish the current indexed update before advancing eliteIndex.
     }
 
     private static double BestObjective(
@@ -579,7 +579,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         for (int index = 1;
              index < population.Count;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (sense.IsBetter(
                     population[index].Objective,
                     best))
@@ -587,7 +587,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 best =
                     population[index].Objective;
             }
-        }
+        } // Finish the current indexed update before advancing index.
 
         return best;
     }
@@ -614,7 +614,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
             Acronym = "GA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators,
             SearchSpaces =
                 SearchSpaceKind.Continuous |
@@ -624,11 +624,11 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 GeneticAlgorithmReferences.EibenSmith2003,
                 GeneticAlgorithmReferences.Whitley1994,
                 GeneticAlgorithmReferences.BlickleThiele1996
             ]
         };
-}
+} // End the scope of the members that make up GenerationalGeneticAlgorithmOptimizer.

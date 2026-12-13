@@ -94,7 +94,7 @@ public sealed class ReactiveGraspTests
             Assert.Throws<InvalidOperationException>(
                 () => controller.Observe(1, 0.0));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             exception.Message.Contains(
                 "strictly positive",
                 StringComparison.OrdinalIgnoreCase));
@@ -199,9 +199,9 @@ public sealed class ReactiveGraspTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndRuntimeCatalogExposeReactiveGrasp()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "reactive-grasp-prais-ribeiro-2000",
-            MetaheuristicAlgorithmIds.ReactiveGrasp);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "reactive-grasp-prais-ribeiro-2000", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.ReactiveGrasp); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired(
@@ -219,7 +219,7 @@ public sealed class ReactiveGraspTests
                 new PositiveFixedConstructionProcedure(),
                 new NoOpLocalSearchProcedure());
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1287/ijoc.12.3.164.12639");

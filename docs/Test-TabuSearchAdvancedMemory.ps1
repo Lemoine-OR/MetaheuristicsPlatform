@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -270,7 +270,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $rtsOptimizer.Contains($marker)) {
         throw "Tabu Search advanced memory: RTS optimizer missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
         $rtsOptimizer,
@@ -311,7 +311,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $reactivePolicy.Contains($marker)) {
         throw "Tabu Search advanced memory: reactive policy missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $reactiveReaction =
     Get-Content -LiteralPath (
@@ -327,7 +327,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $reactiveReaction.Contains($marker)) {
         throw "Tabu Search advanced memory: reactive reaction contract missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $repetitionMemory =
     Get-Content -LiteralPath (
@@ -364,7 +364,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $rtsPage.Contains([string]$marker)) {
         throw "Tabu Search advanced memory: RTS page missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ($rtsPage.Contains("\(") -or $rtsPage.Contains("\)")) {
     throw "Tabu Search advanced memory: RTS Doxygen page contains raw parenthesized LaTeX delimiters."

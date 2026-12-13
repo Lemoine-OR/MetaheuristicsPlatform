@@ -15,7 +15,7 @@ public sealed class MoveLocalSearchProcedure<
     TUndo,
     TEnumerator> : ILocalSearchProcedure<TSolution>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for MoveLocalSearchProcedure within this type.
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
     private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
     private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator;
@@ -79,7 +79,7 @@ public sealed class MoveLocalSearchProcedure<
         long acceptedMoves = 0;
 
         while (acceptedMoves < _maximumAcceptedMoves)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TEnumerator enumerator = _neighborhood.GetEnumerator(in solution);
@@ -89,7 +89,7 @@ public sealed class MoveLocalSearchProcedure<
             long selectedEvaluationIndex = 0;
 
             while (enumerator.MoveNext(out TMove move))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 if (_moveApplicability is not null &&
@@ -139,7 +139,7 @@ public sealed class MoveLocalSearchProcedure<
                     selectedFitness = candidateFitness;
                     selectedEvaluationIndex = evaluationIndex;
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             if (!selected)
             {
@@ -174,7 +174,7 @@ public sealed class MoveLocalSearchProcedure<
                     localOptimum: false,
                     stepStop);
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return new LocalSearchProcedureResult(
             currentFitness,
@@ -188,7 +188,7 @@ public sealed class MoveLocalSearchProcedure<
         ref TSolution solution,
         double currentFitness,
         in TMove move)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
                 in solution,
@@ -203,12 +203,12 @@ public sealed class MoveLocalSearchProcedure<
         _moveOperator.Apply(ref solution, in move);
 
         try
-        {
+        { // Protect this work with the cleanup that follows.
             return problem.Evaluate(solution);
-        }
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(ref solution, in move, in undo);
         } // Complete cleanup before control leaves the protected operation.
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up MoveLocalSearchProcedure.

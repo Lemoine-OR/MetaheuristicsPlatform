@@ -41,7 +41,7 @@ public sealed class SimulatedAnnealingOptimizer<
     IMetaheuristic<
         TSolution,
         SimulatedAnnealingParameters>
-{
+{ // Keep the implementation and owned state for SimulatedAnnealingOptimizer within this type.
     private readonly ISimulatedAnnealingInitialSolutionGenerator<TSolution>
         _initialSolutionGenerator;
 
@@ -109,7 +109,7 @@ public sealed class SimulatedAnnealingOptimizer<
             Families =
                 MetaheuristicFamily.TrajectoryBased |
                 MetaheuristicFamily.LocalSearch,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
                 MetaheuristicMechanism.Trajectory,
             SearchSpaces =
@@ -120,7 +120,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     SimulatedAnnealingReferences.MetropolisEtAl1953,
@@ -161,7 +161,7 @@ public sealed class SimulatedAnnealingOptimizer<
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -177,7 +177,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         // Start the trajectory from a point drawn using the stream owned by this run.
         TSolution solution =
@@ -260,7 +260,7 @@ public sealed class SimulatedAnnealingOptimizer<
             initialState);
 
         double currentObjective =
-            context.Evaluate(
+            context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                 solution,
                 initialState);
 
@@ -276,21 +276,21 @@ public sealed class SimulatedAnnealingOptimizer<
 
         // Give the caller a checkpoint after the initial objective, even for a run with no moves.
         StoppingDecision stop =
-            context.EvaluateStopping(
-                state);
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return
                 context.Complete(
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
         }
 
         long transitionIndex = 0;
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(
@@ -319,19 +319,19 @@ public sealed class SimulatedAnnealingOptimizer<
                             StoppingDecision.Stop(
                                 "NeighborhoodExhausted",
                                 "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
-                            state);
+                            state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
 
                 stop =
-                    context.EvaluateStopping(
-                        state);
+                    context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
                     return
                         context.Complete(
-                            stop,
-                            state);
+                            stop, // Attach the current termination decision when finalizing the run.
+                            state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
 
                 continue;
@@ -353,7 +353,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     transitionIndex,
                     problem.Sense,
                     context.Random,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             // Account for candidate evaluations before publishing the new trajectory snapshot.
             TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
@@ -423,7 +423,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 if (!double.IsFinite(nextTemperature) ||
                     nextTemperature < 0.0)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The simulated-annealing cooling schedule returned a non-finite or negative temperature.");
                 }
 
@@ -466,22 +466,22 @@ public sealed class SimulatedAnnealingOptimizer<
                         StoppingDecision.Stop(
                             "MinimumTemperature",
                             "The simulated-annealing temperature reached the configured minimum."),
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
             stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return
                     context.Complete(
-                        stop,
-                        state);
+                        stop, // Attach the current termination decision when finalizing the run.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     // Capture the current trajectory point and the context-owned best point in one snapshot.
     private static SimulatedAnnealingState CreateState(
@@ -506,4 +506,4 @@ public sealed class SimulatedAnnealingOptimizer<
             statistics.DeltaEvaluations,
             statistics.FullEvaluations,
             consecutiveSamplingFailures);
-}
+} // End the scope of the members that make up SimulatedAnnealingOptimizer.

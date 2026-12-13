@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class IngberVeryFastCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
-{
+{ // Keep the implementation and owned state for IngberVeryFastCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
     /// <param name="c">Positive coefficient controlling the rate of the very-fast temperature decrease.</param>
@@ -23,14 +23,14 @@ public sealed class IngberVeryFastCoolingSchedule :
     { // Establish the initial state of IngberVeryFastCoolingSchedule.
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
         if (!double.IsFinite(c) ||
             c <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(c));
         }
 
@@ -68,4 +68,4 @@ public sealed class IngberVeryFastCoolingSchedule :
                 -C *
                 exponent);
     }
-}
+} // End the scope of the members that make up IngberVeryFastCoolingSchedule.

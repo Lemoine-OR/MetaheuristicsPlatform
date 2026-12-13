@@ -32,7 +32,7 @@ public sealed class TabuSearchOptimizer<
     IMetaheuristic<TSolution, TabuSearchParameters>
     where TAttribute : notnull
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for TabuSearchOptimizer within this type.
     private readonly ITabuSearchInitialSolutionGenerator<TSolution> _initialSolutionGenerator;
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
     private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
@@ -80,7 +80,7 @@ public sealed class TabuSearchOptimizer<
             Id = "tabu-search-glover",
             Name = "Tabu Search",
             Acronym = "TS",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
             Mechanisms = MetaheuristicMechanism.Neighborhood |
                          MetaheuristicMechanism.Trajectory |
@@ -122,7 +122,7 @@ public sealed class TabuSearchOptimizer<
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -137,7 +137,7 @@ public sealed class TabuSearchOptimizer<
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         TSolution solution = _initialSolutionGenerator.Create(problem, context.Random);
         ITabuTenurePolicy tenurePolicy = parameters.CreateTenurePolicy();
@@ -197,14 +197,14 @@ public sealed class TabuSearchOptimizer<
             tabuMemory.Count,
             lastTabuTenure);
 
-        StoppingDecision stop = context.EvaluateStopping(state);
+        StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         }
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             long iteration = context.State.Iteration + 1;
@@ -221,7 +221,7 @@ public sealed class TabuSearchOptimizer<
             int admissibleThisIteration = 0;
 
             while (enumerator.MoveNext(out TMove move))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                 movesExamined++;
 
@@ -336,7 +336,7 @@ public sealed class TabuSearchOptimizer<
                     selectedAttributeToForbid =
                         _attributeProvider.GetAttributeToForbid(in solution, in move);
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             if (!selected)
             {
@@ -370,7 +370,7 @@ public sealed class TabuSearchOptimizer<
 
             if (admissibleThisIteration <= 0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A selected Tabu Search move requires at least one admissible candidate.");
             }
 
@@ -414,7 +414,7 @@ public sealed class TabuSearchOptimizer<
             int tenure = tenurePolicy.GetTenure(in tenureContext, context.Random);
             if (tenure <= 0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The Tabu Search tenure policy returned a non-positive tenure.");
             }
 
@@ -446,8 +446,8 @@ public sealed class TabuSearchOptimizer<
             {
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     private double EvaluateCandidateObjective(
         IOptimizationProblem<TSolution> problem,
@@ -455,7 +455,7 @@ public sealed class TabuSearchOptimizer<
         double currentObjective,
         in TMove move,
         out bool usedDelta)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
                 in solution,
@@ -472,14 +472,14 @@ public sealed class TabuSearchOptimizer<
         _moveOperator.Apply(ref solution, in move);
 
         try
-        {
+        { // Protect this work with the cleanup that follows.
             return problem.Evaluate(solution);
-        }
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(ref solution, in move, in undo);
         } // Complete cleanup before control leaves the protected operation.
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private static TabuSearchState CreateState(
         double currentObjective,
@@ -513,4 +513,4 @@ public sealed class TabuSearchOptimizer<
             worseningMoves,
             activeTabuAttributes,
             lastTabuTenure);
-}
+} // End the scope of the members that make up TabuSearchOptimizer.

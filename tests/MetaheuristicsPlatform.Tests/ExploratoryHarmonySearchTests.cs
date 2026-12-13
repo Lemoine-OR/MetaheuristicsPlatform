@@ -14,7 +14,7 @@ public sealed class ExploratoryHarmonySearchTests
     { // Set up the input and exercise the contract under test.
         var optimizer = new ExploratoryHarmonySearchOptimizer();
         Assert.Equal("exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011", optimizer.Descriptor.Id);
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1109/TSMCB.2010.2046035");
     } // End the scenario after all assertions have been evaluated.
@@ -56,9 +56,9 @@ public sealed class ExploratoryHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void PublishedDefaultKIsOnePointOneSeven()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            1.17,
-            new ExploratoryHarmonySearchParameters().StandardDeviationMultiplier,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1.17, // Supply the expected value from the fixture's contract.
+            new ExploratoryHarmonySearchParameters().StandardDeviationMultiplier, // Read the observed result to compare against the expectation.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -97,7 +97,7 @@ public sealed class ExploratoryHarmonySearchTests
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateLinear(
         OptimizationSense sense) =>
@@ -108,11 +108,11 @@ public sealed class ExploratoryHarmonySearchTests
 
     private static double Sphere(ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
         return sum;
     }
 

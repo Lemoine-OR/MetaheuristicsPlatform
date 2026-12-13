@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch;
 
 /// <summary>Defines the settings passed to the Big Bang Big Crunch implementation.</summary>
 public sealed class BigBangBigCrunchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for BigBangBigCrunchParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -19,4 +19,4 @@ public sealed class BigBangBigCrunchParameters : IMetaheuristicParameters
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(Alpha) || Alpha <= 0.0) throw new ArgumentOutOfRangeException(nameof(Alpha));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BigBangBigCrunchParameters.

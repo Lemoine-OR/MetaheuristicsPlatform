@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Callbacks;
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCallback<TSolution>
-{
+{ // Keep the implementation and owned state for CompositeOptimizationCallback within this type.
     private readonly IReadOnlyList<IOptimizationCallback<TSolution>> _callbacks;
 
     /// <summary>Initializes the composite callback.</summary>
@@ -44,4 +44,4 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
             }
         } // Finish the current callback before advancing the sequence.
     }
-}
+} // End the scope of the members that make up CompositeOptimizationCallback.

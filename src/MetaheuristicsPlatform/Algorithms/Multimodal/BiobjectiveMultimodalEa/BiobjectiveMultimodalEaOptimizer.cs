@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa;
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class BiobjectiveMultimodalEaOptimizer :
     IMultimodalOptimizer<BiobjectiveMultimodalEaParameters>
-{
+{ // Keep the implementation and owned state for BiobjectiveMultimodalEaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -23,7 +23,7 @@ public sealed class BiobjectiveMultimodalEaOptimizer :
             Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     BiobjectiveMultimodalEaOptimizerReferences.Primary
@@ -41,7 +41,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         BiobjectiveMultimodalEaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -67,14 +67,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             List<MultimodalCandidate> offspring =
                 new(parameters.PopulationSize);
 
             while (offspring.Count < parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 MultimodalCandidate first =
                     population[
                         random.NextInt32(
@@ -106,7 +106,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         problem,
                         child,
                         ref evaluations));
-            }
+            } // Return to the condition before attempting another pass.
 
             List<MultimodalCandidate> union =
                 new(population.Count + offspring.Count);
@@ -121,7 +121,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     problem,
                     parameters.GradientStep,
                     ref evaluations);
-        }
+        } // Finish the current indexed update before advancing generation.
 
         return new MultimodalOptimizationResult(
             MultimodalToolkit.ExtractDistinctOptima(
@@ -132,7 +132,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             evaluations,
             parameters.MaximumGenerations,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static List<MultimodalCandidate> BuildBiobjectiveScores(
         IReadOnlyList<MultimodalCandidate> candidates,
@@ -161,7 +161,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         while (remaining.Count > 0 &&
                selected.Count < populationSize)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             List<int> front = new();
 
             foreach (int i in remaining)
@@ -225,7 +225,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
             foreach (int i in front)
                 remaining.Remove(i);
-        }
+        } // Return to the condition before attempting another pass.
 
         return selected;
     }
@@ -245,7 +245,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         double squaredNorm = 0.0;
 
         for (int d = 0; d < position.Length; d++) // Visit each element of position in index order.
-        {
+        { // Process the current item selected by the d index.
             double width =
                 upper[d] - lower[d];
 
@@ -287,9 +287,9 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
             squaredNorm +=
                 derivative * derivative;
-        }
+        } // Finish the current indexed update before advancing d.
 
         return Math.Sqrt(squaredNorm);
     }
 
-}
+} // End the scope of the members that make up BiobjectiveMultimodalEaOptimizer.

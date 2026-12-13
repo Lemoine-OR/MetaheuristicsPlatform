@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -16,7 +16,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 function Require-Contains(
     [string]$Relative,
@@ -24,12 +24,12 @@ function Require-Contains(
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
-    foreach($marker in $Markers) {
+    foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if(-not $text.Contains($marker)) {
             throw "Genetic Algorithm validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -40,69 +40,69 @@ if([version]([string]$version.version) -lt [version]"0.41.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-        "genetic-algorithm-generational"
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
+        "genetic-algorithm-generational" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
-        "genetic-algorithm-generational",
-        "GenerationalGeneticAlgorithmOptimizer<TSolution>",
-        "10.1007/978-3-662-05094-1_3"
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
+        "genetic-algorithm-generational", # Require this specific source or documentation marker in the checked file.
+        "GenerationalGeneticAlgorithmOptimizer<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "10.1007/978-3-662-05094-1_3" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GeneticAlgorithmContracts.cs" @(
-        "IGeneticPopulationInitializer",
-        "IGeneticParentSelectionMethod",
-        "IGeneticCrossoverMethod",
-        "IGeneticMutationMethod",
-        "GeneticOffspringPair",
-        "DelegateGeneticPopulationInitializer",
-        "DelegateGeneticCrossoverMethod",
-        "DelegateGeneticMutationMethod"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GeneticAlgorithmContracts.cs" @( # Resolve this input relative to the repository before testing its content.
+        "IGeneticPopulationInitializer", # Require this specific source or documentation marker in the checked file.
+        "IGeneticParentSelectionMethod", # Require this specific source or documentation marker in the checked file.
+        "IGeneticCrossoverMethod", # Require this specific source or documentation marker in the checked file.
+        "IGeneticMutationMethod", # Require this specific source or documentation marker in the checked file.
+        "GeneticOffspringPair", # Require this specific source or documentation marker in the checked file.
+        "DelegateGeneticPopulationInitializer", # Require this specific source or documentation marker in the checked file.
+        "DelegateGeneticCrossoverMethod", # Require this specific source or documentation marker in the checked file.
+        "DelegateGeneticMutationMethod" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\TournamentGeneticParentSelectionMethod.cs" @(
-        "TournamentSize",
-        "sampling with replacement",
-        "sense.IsBetter"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\TournamentGeneticParentSelectionMethod.cs" @( # Resolve this input relative to the repository before testing its content.
+        "TournamentSize", # Require this specific source or documentation marker in the checked file.
+        "sampling with replacement", # Require this specific source or documentation marker in the checked file.
+        "sense.IsBetter" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GenerationalGeneticAlgorithmOptimizer.cs" @(
-        "MetaheuristicAlgorithmIds.GeneticAlgorithm",
-        "CopyElites",
-        "ShouldApply",
-        "CrossoverProbability",
-        "MutationProbability",
-        "MaximumGenerations",
-        "solutionCloner.Clone",
-        "context.CompleteIteration"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GenerationalGeneticAlgorithmOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        "MetaheuristicAlgorithmIds.GeneticAlgorithm", # Require this specific source or documentation marker in the checked file.
+        "CopyElites", # Require this specific source or documentation marker in the checked file.
+        "ShouldApply", # Require this specific source or documentation marker in the checked file.
+        "CrossoverProbability", # Require this specific source or documentation marker in the checked file.
+        "MutationProbability", # Require this specific source or documentation marker in the checked file.
+        "MaximumGenerations", # Require this specific source or documentation marker in the checked file.
+        "solutionCloner.Clone", # Require this specific source or documentation marker in the checked file.
+        "context.CompleteIteration" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GeneticAlgorithmReferences.cs" @(
-        "10.1007/978-3-662-05094-1_3",
-        "10.1007/BF00175354",
-        "10.1162/EVCO.1996.4.4.361"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GeneticAlgorithmReferences.cs" @( # Resolve this input relative to the repository before testing its content.
+        "10.1007/978-3-662-05094-1_3", # Require the recorded publication DOI to remain present.
+        "10.1007/BF00175354", # Require the recorded publication DOI to remain present.
+        "10.1162/EVCO.1996.4.4.361" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\GeneticAlgorithmTests.cs" @(
-        "TournamentSelectionHonorsMinimization",
-        "TournamentSelectionHonorsMaximization",
-        "InitializationStopsAtEvaluationBudgetAndReturnsBest",
-        "ElitismCopiesMembersWithoutReevaluation",
-        "OddPopulationSizeIsFilledExactly",
-        "ZeroCrossoverProbabilitySkipsCrossover",
-        "ZeroMutationProbabilitySkipsMutation",
-        "UnitProbabilitiesInvokeExpectedVariationCounts",
-        "SameSeedProducesSameResult",
-        "PopulationOwnsInitializerSnapshots",
-        "StableIdSupportsTypedFactoryRegistration"
-    )
+    "tests\MetaheuristicsPlatform.Tests\GeneticAlgorithmTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "TournamentSelectionHonorsMinimization", # Require this specific source or documentation marker in the checked file.
+        "TournamentSelectionHonorsMaximization", # Require this specific source or documentation marker in the checked file.
+        "InitializationStopsAtEvaluationBudgetAndReturnsBest", # Require this specific source or documentation marker in the checked file.
+        "ElitismCopiesMembersWithoutReevaluation", # Require this specific source or documentation marker in the checked file.
+        "OddPopulationSizeIsFilledExactly", # Require this specific source or documentation marker in the checked file.
+        "ZeroCrossoverProbabilitySkipsCrossover", # Require this specific source or documentation marker in the checked file.
+        "ZeroMutationProbabilitySkipsMutation", # Require this specific source or documentation marker in the checked file.
+        "UnitProbabilitiesInvokeExpectedVariationCounts", # Require this specific source or documentation marker in the checked file.
+        "SameSeedProducesSameResult", # Require this specific source or documentation marker in the checked file.
+        "PopulationOwnsInitializerSnapshots", # Require this specific source or documentation marker in the checked file.
+        "StableIdSupportsTypedFactoryRegistration" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -127,8 +127,8 @@ if([string]$ga[0].doi -ne "10.1007/978-3-662-05094-1_3") {
 }
 
 Require-Contains `
-    "docs\pages\algorithms\genetic-algorithm-generational.md" @(
-        "@page genetic_algorithm_generational",
+    "docs\pages\algorithms\genetic-algorithm-generational.md" @( # Resolve this input relative to the repository before testing its content.
+        "@page genetic_algorithm_generational", # Require this specific source or documentation marker in the checked file.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
         "## Complexity", # Require an account of computational cost.
@@ -143,11 +143,11 @@ Require-Contains `
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "genetic-algorithm-generational",
-        "10.1007/978-3-662-05094-1_3",
-        "10.1007/BF00175354",
-        "10.1162/EVCO.1996.4.4.361"
-    )
+        "genetic-algorithm-generational", # Require this specific source or documentation marker in the checked file.
+        "10.1007/978-3-662-05094-1_3", # Require the recorded publication DOI to remain present.
+        "10.1007/BF00175354", # Require the recorded publication DOI to remain present.
+        "10.1162/EVCO.1996.4.4.361" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Write-Host `
     "Genetic Algorithm validation passed: generic fixed-size generational GA + tournament selection + representation-specific crossover/mutation + optional elitism + stable registration ID." `

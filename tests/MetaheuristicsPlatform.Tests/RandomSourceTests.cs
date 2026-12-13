@@ -11,9 +11,9 @@ public sealed class RandomSourceTests
         var second = new Xoshiro256StarStarRandomSource(123456789UL);
 
         for (int i = 0; i < 1000; i++)
-        {
+        { // Process the current item selected by the i index.
             Assert.Equal(first.NextUInt64(), second.NextUInt64());
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -31,11 +31,11 @@ public sealed class RandomSourceTests
         var random = new Xoshiro256StarStarRandomSource(42UL);
 
         for (int i = 0; i < 10000; i++)
-        {
+        { // Process the current item selected by the i index.
             double value = random.NextDouble();
             Assert.True(value >= 0.0);
             Assert.True(value < 1.0);
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -44,10 +44,10 @@ public sealed class RandomSourceTests
         var random = new Xoshiro256StarStarRandomSource(42UL);
 
         for (int i = 0; i < 10000; i++)
-        {
+        { // Process the current item selected by the i index.
             int value = random.NextInt32(-17, 23);
             Assert.InRange(value, -17, 22);
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

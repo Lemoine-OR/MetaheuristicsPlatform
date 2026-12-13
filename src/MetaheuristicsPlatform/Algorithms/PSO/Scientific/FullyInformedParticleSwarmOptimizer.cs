@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 /// <remarks>Catalog applicability: Bounded continuous optimization where every particle is influenced by all informers rather than a single neighborhood best</remarks>
 public sealed class FullyInformedParticleSwarmOptimizer :
     IMetaheuristic<double[], FullyInformedPsoParameters>
-{
+{ // Keep the implementation and owned state for FullyInformedParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -49,7 +49,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -75,34 +75,34 @@ public sealed class FullyInformedParticleSwarmOptimizer :
             options, callback, cancellationToken);
 
         var state = new FullyInformedPsoState(0, n, null);
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < n; particle++)
-        {
+        { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
             for (int d = 0; d < dimension; d++)
-            {
+            { // Process the current item selected by the d index.
                 double maxVelocity =
                     (upper[d] - lower[d]) * parameters.InitialVelocityRangeFraction;
                 velocities[particle][d] =
                     (2.0 * context.Random.NextDouble() - 1.0) * maxVelocity;
-            }
+            } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state);
             RequireFinite(fitness);
             personalBestFitness[particle] = fitness;
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) return context.Complete(stop, state);
-        }
+        } // Finish the current indexed update before advancing particle.
 
         var dynamics = new ClercKennedyConstrictionDynamics(
             parameters.TotalAccelerationCoefficient,
             parameters.Kappa);
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             PsoVelocityCoefficients coefficients =
@@ -118,19 +118,19 @@ public sealed class FullyInformedParticleSwarmOptimizer :
                 iteration - 1, n, personalBestFitness[bestIndex]);
 
             for (int particle = 0; particle < n; particle++)
-            {
+            { // Process the current item selected by the particle index.
                 for (int d = 0; d < dimension; d++)
-                {
+                { // Process the current item selected by the d index.
                     double attraction = 0.0;
                     double current = positions[particle][d];
 
                     for (int informer = 0; informer < n; informer++)
-                    {
+                    { // Process the current item selected by the informer index.
                         attraction +=
                             coefficientPerInformer *
                             context.Random.NextDouble() *
                             (personalBest[informer][d] - current);
-                    }
+                    } // Finish the current indexed update before advancing informer.
 
                     velocities[particle][d] =
                         coefficients.PreviousVelocityMultiplier *
@@ -139,7 +139,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
                             attraction;
 
                     positions[particle][d] += velocities[particle][d];
-                }
+                } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(positions[particle]);
                 double fitness = context.Evaluate(positions[particle], state);
@@ -151,9 +151,9 @@ public sealed class FullyInformedParticleSwarmOptimizer :
                     Array.Copy(positions[particle], personalBest[particle], dimension);
                 }
 
-                StoppingDecision stop = context.EvaluateStopping(state);
+                StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) return context.Complete(stop, state);
-            }
+            } // Finish the current indexed update before advancing particle.
 
             bestIndex = BestIndex(personalBestFitness, problem.Sense);
             state = new FullyInformedPsoState(iteration, n, personalBestFitness[bestIndex]);
@@ -161,19 +161,19 @@ public sealed class FullyInformedParticleSwarmOptimizer :
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop("MaximumFipsIterations", "The configured FIPS iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreateMatrix(int rows, int columns)
-    {
+    { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++) result[row] = new double[columns];
         return result;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
@@ -188,4 +188,4 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         if (!double.IsFinite(value))
             throw new InvalidOperationException("FIPS requires finite objective values.");
     }
-}
+} // End the scope of the members that make up FullyInformedParticleSwarmOptimizer.

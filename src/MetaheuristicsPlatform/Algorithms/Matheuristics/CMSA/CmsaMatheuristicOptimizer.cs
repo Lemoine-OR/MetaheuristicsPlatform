@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA;
 /// <remarks>Catalog applicability: Component-based combinatorial optimization where candidate solutions identify active binary components and a reduced instance can be solved exactly.</remarks>
 public sealed class CmsaMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<CmsaMatheuristicParameters>
-{
+{ // Keep the implementation and owned state for CmsaMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -18,11 +18,11 @@ public sealed class CmsaMatheuristicOptimizer :
             Id = MetaheuristicAlgorithmIds.CmsaMatheuristic,
             Name = "Construct, Merge, Solve & Adapt",
             Acronym = "CMSA",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families =
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Decomposition,
@@ -33,7 +33,7 @@ public sealed class CmsaMatheuristicOptimizer :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     CmsaMatheuristicOptimizerReferences.Primary
@@ -51,7 +51,7 @@ public sealed class CmsaMatheuristicOptimizer :
         CmsaMatheuristicParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -79,7 +79,7 @@ public sealed class CmsaMatheuristicOptimizer :
             for (int construction = 0;
                  construction < parameters.ConstructionsPerIteration;
                  construction++)
-            {
+            { // Process the current item selected by the construction index.
                 MatheuristicPoint sample =
                     ExactRepairToolkit.Initialize(
                         domain,
@@ -90,7 +90,7 @@ public sealed class CmsaMatheuristicOptimizer :
                         domain,
                         sample))
                     components.Add(active);
-            }
+            } // Finish the current indexed update before advancing construction.
 
             MatheuristicSolveResult exactResult =
                 ExactRepairToolkit.SolveExact(
@@ -111,7 +111,7 @@ public sealed class CmsaMatheuristicOptimizer :
             {
                 MatheuristicPoint candidate =
                     exactResult.Point ??
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "CMSA exact solve returned no point.");
 
                 foreach (int active in
@@ -138,14 +138,14 @@ public sealed class CmsaMatheuristicOptimizer :
             relaxationSolves,
             iteration,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static void UpdateComponentAges(
         IEnumerable<int> components,
         IReadOnlySet<int> used,
         Dictionary<int, int> ages,
         int maximumAge)
-    {
+    { // Keep the intermediate state for UpdateComponentAges local to this update.
         foreach (int component in components)
         { // Handle the current component from the input sequence.
             if (used.Contains(component))
@@ -170,5 +170,5 @@ public sealed class CmsaMatheuristicOptimizer :
 
         foreach (int component in expired)
             ages.Remove(component);
-    }
-}
+    } // Finish the update before the next search step observes the resulting state.
+} // End the scope of the members that make up CmsaMatheuristicOptimizer.

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 /// </summary>
 public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
     ILargeNeighborhoodAcceptancePolicy
-{
+{ // Keep the implementation and owned state for TrajectoryAcceptanceLargeNeighborhoodAdapter within this type.
     private readonly ITrajectoryAcceptancePolicy _policy;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -48,11 +48,11 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
                 in trajectoryContext,
                 random);
     }
-}
+} // End the scope of the members that make up TrajectoryAcceptanceLargeNeighborhoodAdapter.
 
 /// <summary>Convenience constructors for acceptance criteria studied in advanced ALNS.</summary>
 public static class AdvancedAdaptiveLargeNeighborhoodAcceptance // Convenience constructors for acceptance criteria studied in advanced ALNS.
-{
+{ // Keep the implementation and owned state for AdvancedAdaptiveLargeNeighborhoodAcceptance within this type.
     /// <summary>Creates a policy that bounds deterioration relative to the incumbent.</summary>
     /// <param name="threshold">The permitted deterioration relative to the incumbent objective.</param>
     /// <returns>The threshold acceptance policy.</returns>
@@ -78,4 +78,4 @@ public static class AdvancedAdaptiveLargeNeighborhoodAcceptance // Convenience c
         ITrajectoryAcceptancePolicy policy) => // The trajectory acceptance policy to adapt.
         new TrajectoryAcceptanceLargeNeighborhoodAdapter(
             policy);
-}
+} // End the scope of the members that make up AdvancedAdaptiveLargeNeighborhoodAcceptance.

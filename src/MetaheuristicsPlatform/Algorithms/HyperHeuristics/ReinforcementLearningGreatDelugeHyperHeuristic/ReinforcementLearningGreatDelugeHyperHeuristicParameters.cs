@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearnin
 
 /// <summary>Defines the settings passed to the Reinforcement Learning Great Deluge Hyper Heuristic implementation.</summary>
 public sealed class ReinforcementLearningGreatDelugeHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ReinforcementLearningGreatDelugeHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -32,4 +32,4 @@ public sealed class ReinforcementLearningGreatDelugeHyperHeuristicParameters : I
 
         if (!double.IsFinite(RainSpeed) || RainSpeed <= 0.0) throw new ArgumentOutOfRangeException(nameof(RainSpeed));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ReinforcementLearningGreatDelugeHyperHeuristicParameters.

@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// Uses a caller-provided immutable communication graph.
 /// </summary>
 public sealed class CustomGraphTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for CustomGraphTopology within this type.
     private readonly NeighborhoodGraph _graph;
 
     /// <summary>Creates the communication topology with the supplied structure.</summary>
@@ -39,16 +39,16 @@ public sealed class CustomGraphTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_graph.NodeCount != context.SwarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Custom graph node count must equal swarm size.");
         }
 
         return _graph;
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up CustomGraphTopology.

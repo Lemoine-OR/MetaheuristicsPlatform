@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </summary>
 internal sealed class DeFitnessIndexComparer :
     IComparer<int>
-{
+{ // Keep the implementation and owned state for DeFitnessIndexComparer within this type.
     private readonly DePopulationBuffers _population;
     private readonly OptimizationSense _sense;
 
@@ -56,4 +56,4 @@ internal sealed class DeFitnessIndexComparer :
 
         return left.CompareTo(right);
     }
-}
+} // End the scope of the members that make up DeFitnessIndexComparer.

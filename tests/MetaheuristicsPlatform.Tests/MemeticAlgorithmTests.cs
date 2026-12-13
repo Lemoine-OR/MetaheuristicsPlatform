@@ -18,23 +18,23 @@ public sealed class MemeticAlgorithmTests
             CreateOptimizer(
                 new SingleStepImprover());
 
-        Assert.Equal(
-            MetaheuristicAlgorithmIds.MemeticAlgorithm,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            MetaheuristicAlgorithmIds.MemeticAlgorithm, // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Families.HasFlag(
                 MetaheuristicFamily.Evolutionary));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Families.HasFlag(
                 MetaheuristicFamily.LocalSearch));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Families.HasFlag(
                 MetaheuristicFamily.Hybrid));
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -239,17 +239,17 @@ public sealed class MemeticAlgorithmTests
         OptimizationResult<int> second =
             RunSeeded(123456789UL);
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.Statistics.Evaluations,
-            second.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Evaluations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Evaluations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -379,7 +379,7 @@ public sealed class MemeticAlgorithmTests
             new MaxEvaluationsStoppingCriterion(1000),
             new OptimizationOptions
             {
-                Seed = seed
+                Seed = seed // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.

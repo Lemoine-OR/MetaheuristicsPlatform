@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </summary>
 public sealed class FixedDeParameterAdaptationPolicy :
     IDeParameterAdaptationPolicy
-{
+{ // Keep the implementation and owned state for FixedDeParameterAdaptationPolicy within this type.
     private readonly DeControlParameters _parameters;
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -39,7 +39,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
     public void Initialize( // Initializes adaptation for a new run.
         DeParameterBuffers buffers, // Workspace for target-specific control parameters.
         int activePopulationSize) // Number of active targets when the run starts.
-    {
+    { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
@@ -49,7 +49,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
         for (int target = 0;
              target < activePopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             buffers.SetParent(
                 target,
                 in _parameters);
@@ -57,8 +57,8 @@ public sealed class FixedDeParameterAdaptationPolicy :
             buffers.SetTrial(
                 target,
                 in _parameters);
-        }
-    }
+        } // Finish the current indexed update before advancing target.
+    } // End initialization after setting up the initial search state.
 
     /// <summary>Prepares control parameters for the active targets of the upcoming generation.</summary>
     /// <param name="context">Generation state used by the adaptation policy.</param>
@@ -79,11 +79,11 @@ public sealed class FixedDeParameterAdaptationPolicy :
         for (int target = 0;
              target < context.ActivePopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             buffers.SetTrial(
                 target,
                 in _parameters);
-        }
+        } // Finish the current indexed update before advancing target.
     }
 
     /// <summary>Consumes selection feedback after a generation finishes.</summary>
@@ -104,7 +104,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
         if (feedback.Length !=
             context.ActivePopulationSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.",
                 nameof(feedback));
         }
@@ -119,8 +119,8 @@ public sealed class FixedDeParameterAdaptationPolicy :
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up FixedDeParameterAdaptationPolicy.

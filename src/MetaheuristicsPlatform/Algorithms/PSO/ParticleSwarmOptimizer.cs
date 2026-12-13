@@ -19,7 +19,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO;
 /// </summary>
 public sealed class ParticleSwarmOptimizer :
     IMetaheuristic<double[], PsoParameters>
-{
+{ // Keep the implementation and owned state for ParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -31,7 +31,7 @@ public sealed class ParticleSwarmOptimizer :
                 MetaheuristicSolutionModel.Population,
             Families =
                 MetaheuristicFamily.SwarmIntelligence,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Swarm |
                 MetaheuristicMechanism.Adaptive,
             SearchSpaces =
@@ -67,7 +67,7 @@ public sealed class ParticleSwarmOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -118,7 +118,7 @@ public sealed class ParticleSwarmOptimizer :
                 RandomStreamSeed.Derive(
                     runtimeOptions.Seed,
                     0x50534F5F544F504FUL)) ??
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Random-source factory returned null for the topology stream.");
 
         double[] velocityLimits =
@@ -138,7 +138,7 @@ public sealed class ParticleSwarmOptimizer :
                 stoppingCriterion,
                 runtimeOptions,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         PsoIterationState algorithmState =
             CreateIterationState(
@@ -152,26 +152,26 @@ public sealed class ParticleSwarmOptimizer :
             continuousProblem.SearchSpace,
             parameters,
             randomStreams,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         EvaluateAndInitializePersonalBest(
             continuousProblem,
             parameters,
             buffers,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         CommitEvaluations(
             context,
             buffers);
 
         StoppingDecision stop =
-            context.EvaluateStopping(
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                 algorithmState);
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                stop,
+                stop, // Attach the current termination decision when finalizing the run.
                 algorithmState);
         }
 
@@ -179,7 +179,7 @@ public sealed class ParticleSwarmOptimizer :
             new();
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             bool implicitFullyConnectedCanonical =
@@ -233,7 +233,7 @@ public sealed class ParticleSwarmOptimizer :
                     socialContext,
                     parameters.Topology,
                     parameters.MovementExecution,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
             }
 
             MovePopulation(
@@ -246,13 +246,13 @@ public sealed class ParticleSwarmOptimizer :
                 bounds,
                 velocityLimits,
                 attractionScratch,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             EvaluateAndUpdatePersonalBest(
                 continuousProblem,
                 parameters,
                 buffers,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             CommitEvaluations(
                 context,
@@ -268,13 +268,13 @@ public sealed class ParticleSwarmOptimizer :
                 algorithmState);
 
             stop =
-                context.EvaluateStopping(
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     algorithmState);
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
+                    stop, // Attach the current termination decision when finalizing the run.
                     algorithmState);
             }
 
@@ -287,8 +287,8 @@ public sealed class ParticleSwarmOptimizer :
             {
                 graphHolder.Graph = null;
             }
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     private static void InitializeSwarm(
         PsoSwarmBuffers buffers,
@@ -296,7 +296,7 @@ public sealed class ParticleSwarmOptimizer :
         PsoParameters parameters,
         PsoParticleRandomStreams randomStreams,
         CancellationToken cancellationToken)
-    {
+    { // Prepare the state consumed by the first search update.
         double[] lower =
             searchSpace.LowerBounds.ToArray();
 
@@ -312,7 +312,7 @@ public sealed class ParticleSwarmOptimizer :
                 for (int particle = start;
                      particle < end;
                      particle++)
-                {
+                { // Process the current item selected by the particle index.
                     IRandomSource random =
                         randomStreams.Get(particle);
 
@@ -329,7 +329,7 @@ public sealed class ParticleSwarmOptimizer :
                     for (int d = 0;
                          d < buffers.Dimension;
                          d++)
-                    {
+                    { // Process the current item selected by the d index.
                         double maxInitialVelocity =
                             (upper[d] - lower[d]) *
                             parameters.InitialVelocityRangeFraction;
@@ -339,18 +339,18 @@ public sealed class ParticleSwarmOptimizer :
                               random.NextDouble()) -
                              1.0) *
                             maxInitialVelocity;
-                    }
-                }
+                    } // Finish the current indexed update before advancing d.
+                } // Finish the current indexed update before advancing particle.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // End initialization after setting up the initial search state.
 
     private static void EvaluateAndInitializePersonalBest(
         ISpanContinuousOptimizationProblem problem,
         PsoParameters parameters,
         PsoSwarmBuffers buffers,
         CancellationToken cancellationToken)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         EvaluationExecutionOptions execution =
             ResolveEvaluationExecution(
                 parameters);
@@ -370,7 +370,7 @@ public sealed class ParticleSwarmOptimizer :
                 for (int particle = start;
                      particle < end;
                      particle++)
-                {
+                { // Process the current item selected by the particle index.
                     ReadOnlySpan<double> position =
                         buffers.GetPositionReadOnly(
                             particle);
@@ -388,17 +388,17 @@ public sealed class ParticleSwarmOptimizer :
 
                     buffers.PersonalBestFitness[particle] =
                         fitness;
-                }
+                } // Finish the current indexed update before advancing particle.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // Finish this evaluation path before returning control to the caller.
 
     private static void EvaluateAndUpdatePersonalBest(
         ISpanContinuousOptimizationProblem problem,
         PsoParameters parameters,
         PsoSwarmBuffers buffers,
         CancellationToken cancellationToken)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         EvaluationExecutionOptions execution =
             ResolveEvaluationExecution(
                 parameters);
@@ -421,7 +421,7 @@ public sealed class ParticleSwarmOptimizer :
                 for (int particle = start;
                      particle < end;
                      particle++)
-                {
+                { // Process the current item selected by the particle index.
                     ReadOnlySpan<double> position =
                         buffers.GetPositionReadOnly(
                             particle);
@@ -450,10 +450,10 @@ public sealed class ParticleSwarmOptimizer :
                             particle] =
                             fitness;
                     }
-                }
+                } // Finish the current indexed update before advancing particle.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // Finish this evaluation path before returning control to the caller.
 
     private static EvaluationExecutionOptions
         ResolveEvaluationExecution(
@@ -496,7 +496,7 @@ public sealed class ParticleSwarmOptimizer :
         for (int particle = 0;
              particle < buffers.SwarmSize;
              particle++)
-        {
+        { // Process the current item selected by the particle index.
             double fitness =
                 buffers.CurrentFitness[particle];
 
@@ -516,7 +516,7 @@ public sealed class ParticleSwarmOptimizer :
                 context.RegisterExternalEvaluation(
                     fitness);
             }
-        }
+        } // Finish the current indexed update before advancing particle.
     }
 
     private static void EnsureGraph(
@@ -581,13 +581,13 @@ public sealed class ParticleSwarmOptimizer :
                     parameters.BoundaryHandling,
                     attractionScratch);
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
 
     private static double[] CreateVelocityLimits(
         IBoundedContinuousSearchSpace searchSpace,
         double? rangeFraction)
-    {
+    { // Prepare the inputs and configuration assembled by CreateVelocityLimits.
         if (!rangeFraction.HasValue)
         {
             return Array.Empty<double>();
@@ -605,14 +605,14 @@ public sealed class ParticleSwarmOptimizer :
         for (int d = 0;
              d < limits.Length;
              d++)
-        {
+        { // Process the current item selected by the d index.
             limits[d] =
                 (upper[d] - lower[d]) *
                 rangeFraction.Value;
-        }
+        } // Finish the current indexed update before advancing d.
 
         return limits;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static PsoIterationState CreateIterationState(
         PsoParameters parameters,
@@ -625,8 +625,8 @@ public sealed class ParticleSwarmOptimizer :
             parameters.VelocityDynamics.Id);
 
     private sealed class NeighborhoodGraphHolder
-    {
+    { // Keep the implementation and owned state for NeighborhoodGraphHolder within this type.
         public MetaheuristicsPlatform.Graphs.NeighborhoodGraph?
             Graph { get; set; }
-    }
-}
+    } // End the scope of the members that make up NeighborhoodGraphHolder.
+} // End the scope of the members that make up ParticleSwarmOptimizer.

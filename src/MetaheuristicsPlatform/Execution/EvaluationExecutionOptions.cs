@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Execution;
 /// Reusable by PSO, GA, DE, ACO, local-search populations and future hybrids.
 /// </summary>
 public sealed class EvaluationExecutionOptions
-{
+{ // Keep the implementation and owned state for EvaluationExecutionOptions within this type.
     /// <summary>Gets the requested scheduling mode, with automatic selection by default.</summary>
     public EvaluationExecutionMode Mode { get; init; } =
         EvaluationExecutionMode.Auto;
@@ -28,15 +28,15 @@ public sealed class EvaluationExecutionOptions
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaxDegreeOfParallelism));
         }
 
         // Coarse partitioning requires a positive range budget per available worker.
         if (RangesPerWorker <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RangesPerWorker));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up EvaluationExecutionOptions.

@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
 
 /// <summary>Dispatches independent differential-evolution target ranges.</summary>
 public static class DeRangeExecutor // Dispatches independent differential-evolution target ranges.
-{
+{ // Keep the implementation and owned state for DeRangeExecutor within this type.
     /// <summary>Runs the generation operation for each target using the selected execution policy.</summary>
     /// <param name="populationSize">The number of candidates in the population.</param>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
@@ -18,13 +18,13 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
     {
         if (populationSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -95,4 +95,4 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
                 action(start, end);
             });
     }
-}
+} // End the scope of the members that make up DeRangeExecutor.

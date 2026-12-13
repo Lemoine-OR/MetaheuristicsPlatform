@@ -40,7 +40,7 @@ public sealed class ReactiveTabuSearchOptimizer<
     IMetaheuristic<TSolution, ReactiveTabuSearchParameters>
     where TAttribute : notnull
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for ReactiveTabuSearchOptimizer within this type.
     private readonly ITabuSearchInitialSolutionGenerator<TSolution>
         _initialSolutionGenerator;
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator>
@@ -101,11 +101,11 @@ public sealed class ReactiveTabuSearchOptimizer<
             Id = "reactive-tabu-search-battiti-tecchiolli-1994",
             Name = "Reactive Tabu Search",
             Acronym = "RTS",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families =
                 MetaheuristicFamily.TrajectoryBased |
                 MetaheuristicFamily.LocalSearch,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
                 MetaheuristicMechanism.Trajectory |
                 MetaheuristicMechanism.MemoryBased |
@@ -118,7 +118,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     TabuSearchReferences.BattitiTecchiolli1994,
@@ -150,7 +150,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -165,7 +165,7 @@ public sealed class ReactiveTabuSearchOptimizer<
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         TSolution solution =
             _initialSolutionGenerator.Create(problem, context.Random);
@@ -284,7 +284,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         }
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             long iteration =
@@ -354,7 +354,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                         StoppingDecision.Stop(
                             "NeighborhoodExhausted",
                             "The diversification neighborhood contained no applicable move."),
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
 
                 state = CreateState(
@@ -413,7 +413,7 @@ public sealed class ReactiveTabuSearchOptimizer<
             int admissibleThisIteration = 0;
 
             while (enumerator.MoveNext(out TMove move))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                 movesExamined++;
 
@@ -580,7 +580,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                             in solution,
                             in move);
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             if (!selected)
             {
@@ -623,12 +623,12 @@ public sealed class ReactiveTabuSearchOptimizer<
                     StoppingDecision.Stop(
                         code,
                         message),
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
             if (admissibleThisIteration <= 0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A selected Reactive Tabu Search move requires at least one admissible candidate.");
             }
 
@@ -757,11 +757,11 @@ public sealed class ReactiveTabuSearchOptimizer<
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     private bool TryExecuteDiversificationMove(
         IOptimizationProblem<TSolution> problem,
@@ -802,7 +802,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         TAttribute selectedAttributeToForbid = default!;
 
         while (enumerator.MoveNext(out TMove move))
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             movesExamined++;
 
@@ -833,7 +833,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 _attributeProvider.GetAttributeToForbid(
                     in solution,
                     in move);
-        }
+        } // Return to the condition before attempting another pass.
 
         if (!selected)
         {
@@ -984,14 +984,14 @@ public sealed class ReactiveTabuSearchOptimizer<
 
         if (reaction.TabuTenure <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The reactive tabu-tenure policy returned a non-positive tenure.");
         }
 
         if (reaction.DiversificationRequested &&
             reaction.DiversificationMoves <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "A reactive diversification request must contain a positive move count.");
         }
 
@@ -1023,7 +1023,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         double currentObjective,
         in TMove move,
         out bool usedDelta)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
                 in solution,
@@ -1047,9 +1047,9 @@ public sealed class ReactiveTabuSearchOptimizer<
             in move);
 
         try
-        {
+        { // Protect this work with the cleanup that follows.
             return problem.Evaluate(solution);
-        }
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(
@@ -1057,12 +1057,12 @@ public sealed class ReactiveTabuSearchOptimizer<
                 in move,
                 in undo);
         } // Complete cleanup before control leaves the protected operation.
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private ITabuMemory<TAttribute> CreateMemory(
         int initialCapacity) =>
         _memoryFactory(initialCapacity) ??
-        throw new InvalidOperationException(
+        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "The tabu-memory factory returned null.");
 
     private static double ApplyFrequencyPenalty(
@@ -1087,7 +1087,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
         if (!double.IsFinite(score))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The frequency-diversification score became non-finite.");
         }
 
@@ -1142,4 +1142,4 @@ public sealed class ReactiveTabuSearchOptimizer<
             diversificationMoves,
             diversificationMovesRemaining,
             iterationsSinceBestImprovement);
-}
+} // End the scope of the members that make up ReactiveTabuSearchOptimizer.

@@ -20,7 +20,7 @@ public sealed record ReproducibilityManifest(
     string DatasetFingerprint, // Fingerprint of the recorded dataset.
     string ProvenanceFingerprint, // Canonical fingerprint of the scientific provenance record.
     string RuntimeId) // Identifier of the runtime associated with the run.
-{
+{ // Keep the implementation and owned state for ReproducibilityManifest within this type.
     /// <summary>Checks that the reproducibility manifest contains consistent run metadata.</summary>
     public void Validate() // Checks that the reproducibility manifest contains consistent run metadata.
     { // Check the preconditions handled by Validate.
@@ -60,8 +60,8 @@ public sealed record ReproducibilityManifest(
     private static void Require(string value, string name)
     {
         if (string.IsNullOrWhiteSpace(value))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reproducibility manifest fields must not be empty.",
                 name);
     }
-}
+} // End the scope of the members that make up ReproducibilityManifest.

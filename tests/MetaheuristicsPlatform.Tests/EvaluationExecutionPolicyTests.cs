@@ -43,7 +43,7 @@ public sealed class EvaluationExecutionPolicyTests
                 cheap,
                 16));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             EvaluationExecutionPolicy.ShouldAutoParallelize(
                 64,
                 32,
@@ -60,7 +60,7 @@ public sealed class EvaluationExecutionPolicyTests
                 EvaluationCostHint.Heavy,
                 EvaluationVariabilityHint.High);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             EvaluationExecutionPolicy.ShouldAutoParallelize(
                 4,
                 1,

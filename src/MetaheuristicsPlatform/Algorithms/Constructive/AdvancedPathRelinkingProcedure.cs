@@ -18,7 +18,7 @@ public sealed class AdvancedPathRelinkingProcedure<
     TUndo,
     TEnumerator> : IAdvancedPathRelinkingProcedure<TSolution>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for AdvancedPathRelinkingProcedure within this type.
     private readonly IPathRelinkingNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
     private readonly IPathRelinkingDistance<TSolution> _distance;
     private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
@@ -61,7 +61,7 @@ public sealed class AdvancedPathRelinkingProcedure<
             context,
             solutionCloner,
             maximumPathSteps,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
 
     /// <inheritdoc />
@@ -163,7 +163,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                 context,
                 solutionCloner,
                 maximumPathSteps,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         if (backward.StoppingDecision.ShouldStop)
         {
@@ -181,7 +181,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                 context,
                 solutionCloner,
                 maximumPathSteps,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         TSolution bestSolution;
         double bestFitness;
@@ -236,7 +236,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         while (currentDistance > 0 &&
                pathSteps < maximumPathSteps &&
                initialDistance - currentDistance < requiredReduction)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MoveSelectionResult selected =
@@ -247,7 +247,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     moveSelection,
                     greedyRandomizedAlpha,
                     context,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             candidateEvaluations += selected.CandidateEvaluations;
 
@@ -264,7 +264,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             if (!selected.Selected)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Path relinking has positive remaining distance but the domain " +
                     "neighborhood exposed no target-directed move.");
             }
@@ -278,7 +278,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             if (nextDistance >= currentDistance)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The selected path-relinking move did not strictly decrease " +
                     "the distance to the guiding solution.");
             }
@@ -300,7 +300,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                 bestFitness = currentFitness;
             }
 
-            StoppingDecision stop = context.EvaluateStopping();
+            StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return new PathRelinkingProcedureResult<TSolution>(
@@ -311,7 +311,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     currentDistance == 0,
                     stop);
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return new PathRelinkingProcedureResult<TSolution>(
             best,
@@ -369,7 +369,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         while (currentDistance > 0 &&
                pathSteps < maximumPathSteps &&
                initialDistance - currentDistance < requiredReduction)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MoveSelectionResult selected;
@@ -383,7 +383,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     options.MoveSelection,
                     options.GreedyRandomizedAlpha,
                     context,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
             }
             else
             { // Handle the complementary case after the preceding condition failed.
@@ -394,7 +394,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     options.MoveSelection,
                     options.GreedyRandomizedAlpha,
                     context,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
             }
 
             candidateEvaluations += selected.CandidateEvaluations;
@@ -412,7 +412,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             if (!selected.Selected)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Mixed path relinking has positive remaining endpoint distance but " +
                     "the active endpoint exposed no target-directed move.");
             }
@@ -435,7 +435,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             if (nextDistance >= currentDistance)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The selected mixed path-relinking move did not strictly decrease " +
                     "the distance between active endpoints.");
             }
@@ -476,7 +476,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             advanceLeft = !advanceLeft;
 
-            StoppingDecision stop = context.EvaluateStopping();
+            StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return new PathRelinkingProcedureResult<TSolution>(
@@ -487,7 +487,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     currentDistance == 0,
                     stop);
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return new PathRelinkingProcedureResult<TSolution>(
             best,
@@ -550,7 +550,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         long candidateEvaluations = 0;
 
         while (enumerator.MoveNext(out TMove move))
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double candidateFitness =
@@ -585,7 +585,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                 selectedFitness = candidateFitness;
                 selectedEvaluationIndex = evaluationIndex;
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return new MoveSelectionResult(
             selected,
@@ -613,12 +613,12 @@ public sealed class AdvancedPathRelinkingProcedure<
         long candidateEvaluations = 0;
 
         try
-        {
+        { // Protect this work with the cleanup that follows.
             TEnumerator enumerator =
                 _neighborhood.GetEnumerator(in current, in target, context.Problem);
 
             while (enumerator.MoveNext(out TMove move))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double candidateFitness =
@@ -630,7 +630,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
                 if (!double.IsFinite(candidateFitness))
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Greedy-randomized path relinking requires finite candidate objectives.");
                 }
 
@@ -681,7 +681,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                         worst = candidateFitness;
                     }
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             if (count == 0)
             {
@@ -701,23 +701,23 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             int eligibleCount = 0;
             for (int i = 0; i < count; i++)
-            {
+            { // Process the current item selected by the i index.
                 if (IsEligible(buffer[i].Fitness, threshold, context.Problem.Sense))
                 {
                     eligibleCount++;
                 }
-            }
+            } // Finish the current indexed update before advancing i.
 
             if (eligibleCount <= 0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The greedy-randomized path-relinking restricted candidate list is empty.");
             }
 
             int selectedOrdinal = context.Random.NextInt32(eligibleCount);
 
             for (int i = 0; i < count; i++)
-            {
+            { // Process the current item selected by the i index.
                 CandidateProbe probe = buffer[i];
                 if (!IsEligible(probe.Fitness, threshold, context.Problem.Sense))
                 {
@@ -736,11 +736,11 @@ public sealed class AdvancedPathRelinkingProcedure<
                 }
 
                 selectedOrdinal--;
-            }
+            } // Finish the current indexed update before advancing i.
 
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to select a greedy-randomized path-relinking move.");
-        }
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             ReturnBuffer(buffer);
@@ -794,7 +794,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
         if (distance < 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Path-relinking distance must be non-negative.");
         }
 
@@ -806,7 +806,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         ref TSolution solution,
         double currentFitness,
         in TMove move)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
                 in solution,
@@ -816,7 +816,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         {
             if (double.IsNaN(candidateFitness))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The path-relinking delta evaluator returned NaN.");
             }
 
@@ -827,22 +827,22 @@ public sealed class AdvancedPathRelinkingProcedure<
         _moveOperator.Apply(ref solution, in move);
 
         try
-        {
+        { // Protect this work with the cleanup that follows.
             double evaluatedFitness = problem.Evaluate(solution);
 
             if (double.IsNaN(evaluatedFitness))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The objective returned NaN during path relinking.");
             }
 
             return evaluatedFitness;
-        }
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(ref solution, in move, in undo);
         } // Complete cleanup before control leaves the protected operation.
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private static void ValidateCommon(
         double initiatingFitness,
@@ -881,4 +881,4 @@ public sealed class AdvancedPathRelinkingProcedure<
         long EvaluationIndex,
         long CandidateEvaluations,
         StoppingDecision StoppingDecision);
-}
+} // End the scope of the members that make up AdvancedPathRelinkingProcedure.

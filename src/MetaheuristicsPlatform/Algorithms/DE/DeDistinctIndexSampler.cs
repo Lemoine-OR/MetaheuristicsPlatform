@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE;
 /// Allocation-free distinct DE donor-index sampling.
 /// </summary>
 public static class DeDistinctIndexSampler
-{
+{ // Keep the implementation and owned state for DeDistinctIndexSampler within this type.
     /// <summary>Draws three distinct donor indices other than the excluded target.</summary>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <param name="populationSize">The number of candidates in the population.</param>
@@ -23,7 +23,7 @@ public static class DeDistinctIndexSampler
         out int r1, // Receives the first donor index.
         out int r2, // Receives the second donor index.
         out int r3) // Receives the third donor index.
-    {
+    { // Draw the values required by the sampling operation.
         r1 =
             NextDifferent(
                 random,
@@ -50,7 +50,7 @@ public static class DeDistinctIndexSampler
         }
         while (r3 == r1 ||
                r3 == r2);
-    }
+    } // End the sampling operation with the resulting value or output slots.
 
     /// <summary>Draws five distinct donor indices other than the excluded target.</summary>
     /// <param name="random">Run-owned random source available to the operation.</param>
@@ -71,7 +71,7 @@ public static class DeDistinctIndexSampler
         out int r3, // Receives the third donor index.
         out int r4, // Receives the fourth donor index.
         out int r5) // Receives the fifth donor index.
-    {
+    { // Draw the values required by the sampling operation.
         Sample3(
             random,
             populationSize,
@@ -104,7 +104,7 @@ public static class DeDistinctIndexSampler
                r5 == r2 ||
                r5 == r3 ||
                r5 == r4);
-    }
+    } // End the sampling operation with the resulting value or output slots.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static int NextDifferent(
@@ -124,4 +124,4 @@ public static class DeDistinctIndexSampler
 
         return candidate;
     }
-}
+} // End the scope of the members that make up DeDistinctIndexSampler.

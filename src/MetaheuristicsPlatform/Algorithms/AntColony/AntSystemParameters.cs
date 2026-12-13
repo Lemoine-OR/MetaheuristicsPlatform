@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony;
 
 /// <summary>Parameters of the canonical Ant System foundation.</summary>
 public sealed class AntSystemParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for AntSystemParameters within this type.
     /// <summary>Number of ants constructing complete solutions per full iteration.</summary>
     public int AntCount { get; init; } = 20; // Number of ants constructing complete solutions per full iteration.
 
@@ -53,7 +53,7 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
             EvaporationRate <= 0.0 ||
             EvaporationRate >= 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(EvaporationRate),
                 "EvaporationRate must belong to the open interval (0,1).");
         }
@@ -69,4 +69,4 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up AntSystemParameters.

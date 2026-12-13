@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// Parameters of the canonical Harmony Search algorithm of Geem, Kim and Loganathan.
 /// </summary>
 public sealed class HarmonySearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for HarmonySearchParameters within this type.
     /// <summary>Gets the number of harmonies stored in Harmony Memory (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 20; // Gets the number of harmonies stored in Harmony Memory (HMS).
 
@@ -29,7 +29,7 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
@@ -37,7 +37,7 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
 
         if (MaximumImprovisations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
@@ -54,7 +54,7 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
         if (!double.IsFinite(PitchAdjustmentBandwidth) ||
             PitchAdjustmentBandwidth < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidth),
                 PitchAdjustmentBandwidth,
                 "Pitch-adjustment bandwidth must be finite and non-negative.");
@@ -69,10 +69,10 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
             value < 0.0 ||
             value > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName,
                 value,
                 "Probability parameters must be finite and in [0,1].");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up HarmonySearchParameters.

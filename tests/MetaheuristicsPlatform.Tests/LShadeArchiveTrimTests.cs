@@ -21,7 +21,7 @@ public sealed class LShadeArchiveTrimTests
         for (int i = 0;
              i < 10;
              i++)
-        {
+        { // Process the current item selected by the i index.
             double[] vector =
                 new[]
                 {
@@ -32,18 +32,18 @@ public sealed class LShadeArchiveTrimTests
             archive.Add(
                 vector,
                 random);
-        }
+        } // Finish the current indexed update before advancing i.
 
         archive.TrimToCount(
             maxCount: 4,
             random);
 
-        Assert.Equal(
-            4,
-            archive.Count);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            4, // Supply the expected value from the fixture's contract.
+            archive.Count); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            10,
-            archive.Capacity);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            archive.Capacity); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for LShadeArchiveTrimTests.

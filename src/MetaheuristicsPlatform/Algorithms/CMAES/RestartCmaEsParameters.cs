@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES;
 
 /// <summary>Parameters shared by IPOP-CMA-ES and BIPOP-CMA-ES.</summary>
 public sealed class RestartCmaEsParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for RestartCmaEsParameters within this type.
     /// <summary>
     /// Population size of the initial run. Zero selects
     /// 4 + floor(3 ln(n)).
@@ -61,7 +61,7 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
 
         if (InitialPopulationSize == 1)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialPopulationSize),
                 "Restart CMA-ES requires population size zero or at least two.");
         }
@@ -73,7 +73,7 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
 
         if (MaximumGenerationsPerRestart <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumGenerationsPerRestart));
         }
 
@@ -93,28 +93,28 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
         if (!double.IsFinite(MinimumCovarianceEigenvalue) ||
             MinimumCovarianceEigenvalue <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumCovarianceEigenvalue));
         }
 
         if (!double.IsFinite(RestartConditionNumberThreshold) ||
             RestartConditionNumberThreshold <= 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RestartConditionNumberThreshold));
         }
 
         if (InitialMean is not null)
         {
             for (int i = 0; i < InitialMean.Length; i++) // Visit each element of InitialMean in index order.
-            {
+            { // Process the current item selected by the i index.
                 if (!double.IsFinite(InitialMean[i]))
                 {
-                    throw new ArgumentOutOfRangeException(
+                    throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(InitialMean),
                         $"InitialMean[{i}] must be finite.");
                 }
-            }
+            } // Finish the current indexed update before advancing i.
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up RestartCmaEsParameters.

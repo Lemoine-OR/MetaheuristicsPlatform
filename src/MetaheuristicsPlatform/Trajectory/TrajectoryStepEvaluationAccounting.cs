@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Trajectory;
 /// even when that candidate improves the current state.
 /// </remarks>
 public static class TrajectoryStepEvaluationAccounting
-{
+{ // Keep the implementation and owned state for TrajectoryStepEvaluationAccounting within this type.
     /// <summary>Registers an evaluated step and its objective with the run accounting.</summary>
     /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
     /// <param name="context">Search state used by this operation.</param>
@@ -46,4 +46,4 @@ public static class TrajectoryStepEvaluationAccounting
 
         return evaluationIndex;
     }
-}
+} // End the scope of the members that make up TrajectoryStepEvaluationAccounting.

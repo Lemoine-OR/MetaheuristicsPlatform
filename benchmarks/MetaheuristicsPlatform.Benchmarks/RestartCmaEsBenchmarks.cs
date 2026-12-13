@@ -16,7 +16,7 @@ public class RestartCmaEsBenchmarks
                 -5.0,
                 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private readonly ArraySolutionCloner<double> _cloner =
         new();
@@ -33,30 +33,30 @@ public class RestartCmaEsBenchmarks
     [Benchmark] // Include this operation in the benchmark workload.
     public double IpopCmaEs() =>
         new IpopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters,
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(350),
             new OptimizationOptions { Seed = 123UL }).BestFitness;
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double BipopCmaEs() =>
         new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters,
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(350),
             new OptimizationOptions { Seed = 123UL }).BestFitness;
 
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

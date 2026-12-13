@@ -17,7 +17,7 @@ public delegate void ContinuousConstraintEvaluator(ReadOnlySpan<double> solution
 
 /// <summary>Provides the bounded domain, objective, and constraint evaluation contract for continuous constrained search.</summary>
 public interface IContinuousConstrainedOptimizationProblem // Provides the bounded domain, objective, and constraint evaluation contract for continuous constrained search.
-{
+{ // Keep the implementation and owned state for IContinuousConstrainedOptimizationProblem within this type.
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
     IBoundedContinuousSearchSpace SearchSpace { get; } // Domain and coordinate dimensions of the problem.
     /// <summary>Direction in which objective values are compared.</summary>
@@ -37,11 +37,11 @@ public interface IContinuousConstrainedOptimizationProblem // Provides the bound
     /// <param name="inequalities">Caller-owned buffer receiving inequality constraint values.</param>
     /// <param name="equalities">Caller-owned buffer receiving equality constraint values.</param>
     void EvaluateConstraints(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities); // Evaluates constraint values for a candidate into caller-supplied buffers.
-}
+} // End the scope of the members that make up IContinuousConstrainedOptimizationProblem.
 
 /// <summary>Wraps continuous objective and constraint callbacks in the platform&apos;s constrained problem contract.</summary>
 public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstrainedOptimizationProblem
-{
+{ // Keep the implementation and owned state for ContinuousConstrainedOptimizationProblem within this type.
     private readonly ContinuousConstrainedObjective _objective;
     private readonly ContinuousConstraintEvaluator _constraints;
 
@@ -95,36 +95,36 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The objective value of the candidate.</returns>
     public double EvaluateObjective(ReadOnlySpan<double> solution) // Evaluates the objective for one candidate solution.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         RequireDimension(solution);
         double value = _objective(solution);
         if (!double.IsFinite(value)) throw new InvalidOperationException("Objective evaluation must be finite.");
         return value;
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>Evaluates constraint values for a candidate into caller-supplied buffers.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="inequalities">Caller-owned buffer receiving inequality constraint values.</param>
     /// <param name="equalities">Caller-owned buffer receiving equality constraint values.</param>
     public void EvaluateConstraints(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities) // Evaluates constraint values for a candidate into caller-supplied buffers.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         RequireDimension(solution);
         if (inequalities.Length != InequalityCount || equalities.Length != EqualityCount)
             throw new ArgumentException("Constraint vector dimensions do not match the problem.");
         _constraints(solution, inequalities, equalities);
         for (int i = 0; i < inequalities.Length; i++) if (!double.IsFinite(inequalities[i])) throw new InvalidOperationException("Inequality evaluation must be finite.");
         for (int i = 0; i < equalities.Length; i++) if (!double.IsFinite(equalities[i])) throw new InvalidOperationException("Equality evaluation must be finite.");
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private void RequireDimension(ReadOnlySpan<double> solution)
     {
         if (solution.Length != SearchSpace.Dimension) throw new ArgumentException("Solution dimension does not match the search space.", nameof(solution));
     }
-}
+} // End the scope of the members that make up ContinuousConstrainedOptimizationProblem.
 
 /// <summary>Stores evaluated constraints and the resulting feasibility information.</summary>
 public sealed class ConstraintEvaluation // Stores evaluated constraints and the resulting feasibility information.
-{
+{ // Keep the implementation and owned state for ConstraintEvaluation within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="inequalities">Values recorded for the inequality constraints.</param>
     /// <param name="equalities">Values recorded for the equality constraints.</param>
@@ -162,11 +162,11 @@ public sealed class ConstraintEvaluation // Stores evaluated constraints and the
         for (int i = 0; i < Equalities.Length; i++) values[Inequalities.Length + i] = Math.Max(0.0, Math.Abs(Equalities[i]) - EqualityTolerance);
         return values;
     }
-}
+} // End the scope of the members that make up ConstraintEvaluation.
 
 /// <summary>Pairs a continuous candidate with its objective and constraint evaluation.</summary>
 public sealed class ConstrainedPoint // Pairs a continuous candidate with its objective and constraint evaluation.
-{
+{ // Keep the implementation and owned state for ConstrainedPoint within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="solution">Solution represented by this entry.</param>
     /// <param name="objective">Objective value associated with the solution.</param>
@@ -184,11 +184,11 @@ public sealed class ConstrainedPoint // Pairs a continuous candidate with its ob
     public double Objective { get; } // Objective value associated with this entry.
     /// <summary>The evaluated constraint information associated with the point.</summary>
     public ConstraintEvaluation Constraints { get; } // The evaluated constraint information associated with the point.
-}
+} // End the scope of the members that make up ConstrainedPoint.
 
 /// <summary>Stores the selected point and accounting data from a constrained optimization run.</summary>
 public sealed class ConstrainedOptimizationResult // Stores the selected point and accounting data from a constrained optimization run.
-{
+{ // Keep the implementation and owned state for ConstrainedOptimizationResult within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="best">Best point recorded for the optimization run.</param>
     /// <param name="evaluations">Number of objective evaluations recorded by the run.</param>
@@ -207,12 +207,12 @@ public sealed class ConstrainedOptimizationResult // Stores the selected point a
     public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; } // Random seed recorded for the run.
-}
+} // End the scope of the members that make up ConstrainedOptimizationResult.
 
 /// <summary>Defines an optimizer that runs against a constrained continuous problem.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IConstrainedOptimizer<in TParameters> where TParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IConstrainedOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="problem">Continuous objective and constraints evaluated during the search.</param>
     /// <param name="parameters">Algorithm-specific settings for this run.</param>
@@ -220,39 +220,39 @@ public interface IConstrainedOptimizer<in TParameters> where TParameters : IMeta
     /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
     /// <returns>The result, including the outcome recorded by the implementation.</returns>
     ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, TParameters parameters, OptimizationOptions? options = null, CancellationToken cancellationToken = default); // Runs the optimizer for the supplied problem or domain.
-}
+} // End the scope of the members that make up IConstrainedOptimizer.
 
 internal sealed class ConstrainedCandidate
-{
+{ // Keep the implementation and owned state for ConstrainedCandidate within this type.
     public ConstrainedCandidate(double[] position, double objective, ConstraintEvaluation constraints) { Position = position; Objective = objective; Constraints = constraints; }
     public double[] Position { get; }
     public double Objective { get; }
     public ConstraintEvaluation Constraints { get; }
     public double Score { get; set; }
-}
+} // End the scope of the members that make up ConstrainedCandidate.
 
 internal static class ConstraintToolkit
-{
+{ // Keep the implementation and owned state for ConstraintToolkit within this type.
     public static IRandomSource CreateRandom(OptimizationOptions? options, out ulong seed)
-    {
+    { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions(); options.Validate(); seed = options.Seed; return options.RandomSourceFactory.Create(seed);
-    }
+    } // Finish construction before returning the requested component or value.
     public static double ObjectiveKey(double objective, OptimizationSense sense) => sense == OptimizationSense.Minimize ? objective : -objective;
     public static ConstrainedCandidate Evaluate(IContinuousConstrainedOptimizationProblem problem, double[] position, ref int evaluations)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         double objective = problem.EvaluateObjective(position);
         double[] inequalities = new double[problem.InequalityCount];
         double[] equalities = new double[problem.EqualityCount];
         problem.EvaluateConstraints(position, inequalities, equalities);
         evaluations++;
         return new ConstrainedCandidate(position, objective, new ConstraintEvaluation(inequalities, equalities, problem.EqualityTolerance));
-    }
+    } // Finish this evaluation path before returning control to the caller.
     public static List<ConstrainedCandidate> Initialize(IContinuousConstrainedOptimizationProblem problem, int size, IRandomSource random, ref int evaluations)
-    {
+    { // Prepare the state consumed by the first search update.
         List<ConstrainedCandidate> population = new(size);
         for (int i = 0; i < size; i++) { double[] position = new double[problem.SearchSpace.Dimension]; problem.SearchSpace.Sample(random, position); population.Add(Evaluate(problem, position, ref evaluations)); }
         return population;
-    }
+    } // End initialization after setting up the initial search state.
     public static int DebCompare(ConstrainedCandidate left, ConstrainedCandidate right, OptimizationSense sense)
     {
         if (left.Constraints.IsFeasible && !right.Constraints.IsFeasible) return -1;
@@ -295,4 +295,4 @@ internal static class ConstraintToolkit
     }
     public static ConstrainedPoint ToPoint(ConstrainedCandidate candidate)=>new(candidate.Position,candidate.Objective,candidate.Constraints);
     public static double ViolationPower(ConstrainedCandidate candidate,double power){double total=0.0;foreach(double v in candidate.Constraints.ViolationVector())total+=Math.Pow(v,power);return total;}
-}
+} // End the scope of the members that make up ConstraintToolkit.

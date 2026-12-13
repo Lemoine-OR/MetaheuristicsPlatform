@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -205,7 +205,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $optimizerSource.Contains($marker)) {
         throw "SA cooling catalog validation: optimizer integration marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $versionPath =
     Join-Path $Root "version.json"

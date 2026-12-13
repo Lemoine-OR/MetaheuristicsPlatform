@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// </summary>
 public sealed class ParameterSettingFreeHarmonySearchParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ParameterSettingFreeHarmonySearchParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 30; // Gets Harmony Memory Size (HMS).
 
@@ -37,7 +37,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
@@ -45,7 +45,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
 
         if (MaximumImprovisations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
@@ -53,7 +53,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
 
         if (RehearsalMemoryCycles <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RehearsalMemoryCycles),
                 RehearsalMemoryCycles,
                 "Rehearsal memory cycles must be positive.");
@@ -62,7 +62,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         if (!double.IsFinite(PitchAdjustmentBandwidthFractionOfRange) ||
             PitchAdjustmentBandwidthFractionOfRange < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidthFractionOfRange),
                 PitchAdjustmentBandwidthFractionOfRange,
                 "Pitch-adjustment bandwidth fraction must be finite and nonnegative.");
@@ -83,4 +83,4 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
             requested,
             MaximumImprovisations);
     }
-}
+} // End the scope of the members that make up ParameterSettingFreeHarmonySearchParameters.

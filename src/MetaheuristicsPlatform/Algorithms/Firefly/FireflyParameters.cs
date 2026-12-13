@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Firefly;
 
 /// <summary>Parameters of the canonical continuous Firefly Algorithm.</summary>
 public sealed class FireflyParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for FireflyParameters within this type.
     /// <summary>Number of fireflies in the population.</summary>
     public int PopulationSize { get; init; } = 20; // Number of fireflies in the population.
 
@@ -54,4 +54,4 @@ public sealed class FireflyParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(RandomizationAmplitude));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up FireflyParameters.

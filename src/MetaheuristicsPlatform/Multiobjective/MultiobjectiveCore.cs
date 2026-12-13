@@ -14,7 +14,7 @@ public delegate void ContinuousMultiobjectiveEvaluator(
 
 /// <summary>Supplies the bounded search space and objective vector for continuous multiobjective search.</summary>
 public interface IContinuousMultiobjectiveOptimizationProblem // Supplies the bounded search space and objective vector for continuous multiobjective search.
-{
+{ // Keep the implementation and owned state for IContinuousMultiobjectiveOptimizationProblem within this type.
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
     IBoundedContinuousSearchSpace SearchSpace { get; } // Domain and coordinate dimensions of the problem.
     /// <summary>Number of objectives evaluated per candidate.</summary>
@@ -25,12 +25,12 @@ public interface IContinuousMultiobjectiveOptimizationProblem // Supplies the bo
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="objectives">Caller-owned buffer receiving the objective values.</param>
     void Evaluate(ReadOnlySpan<double> solution, Span<double> objectives); // Evaluates the candidate and writes its objective values into caller-supplied storage.
-}
+} // End the scope of the members that make up IContinuousMultiobjectiveOptimizationProblem.
 
 /// <summary>Wraps the objective-vector evaluator and bounds of a continuous multiobjective problem.</summary>
 public sealed class ContinuousMultiobjectiveOptimizationProblem :
     IContinuousMultiobjectiveOptimizationProblem
-{
+{ // Keep the implementation and owned state for ContinuousMultiobjectiveOptimizationProblem within this type.
     private readonly OptimizationSense[] _senses;
     private readonly ContinuousMultiobjectiveEvaluator _evaluator;
 
@@ -49,7 +49,7 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
         ArgumentNullException.ThrowIfNull(evaluator); // Require the delegate that evaluates candidate quality.
 
         if (objectiveSenses.Count < 2)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "A multiobjective problem requires at least two objectives.",
                 nameof(objectiveSenses));
 
@@ -69,14 +69,14 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="objectives">Caller-owned buffer receiving the objective values.</param>
     public void Evaluate(ReadOnlySpan<double> solution, Span<double> objectives) // Evaluates the candidate and writes its objective values into caller-supplied storage.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (solution.Length != SearchSpace.Dimension)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Solution dimension does not match the search space.",
                 nameof(solution));
 
         if (objectives.Length != ObjectiveCount)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Objective vector has the wrong dimension.",
                 nameof(objectives));
 
@@ -84,14 +84,14 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
 
         for (int i = 0; i < objectives.Length; i++) // Visit each element of objectives in index order.
             if (!double.IsFinite(objectives[i]))
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Multiobjective evaluation must return finite objective values.");
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up ContinuousMultiobjectiveOptimizationProblem.
 
 /// <summary>Stores the decision coordinates and objective vector of a multiobjective candidate.</summary>
 public sealed class MultiobjectivePoint // Stores the decision coordinates and objective vector of a multiobjective candidate.
-{
+{ // Keep the implementation and owned state for MultiobjectivePoint within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="solution">Solution represented by this entry.</param>
     /// <param name="objectives">Objective values associated with the candidate.</param>
@@ -108,11 +108,11 @@ public sealed class MultiobjectivePoint // Stores the decision coordinates and o
     public double[] Solution { get; } // Solution represented by this entry.
     /// <summary>Objective values associated with the candidate.</summary>
     public double[] Objectives { get; } // Objective values associated with the candidate.
-}
+} // End the scope of the members that make up MultiobjectivePoint.
 
 /// <summary>Stores the reported Pareto front and run accounting.</summary>
 public sealed class MultiobjectiveOptimizationResult // Stores the reported Pareto front and run accounting.
-{
+{ // Keep the implementation and owned state for MultiobjectiveOptimizationResult within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="paretoFront">Collection of solutions reported on the resulting Pareto front.</param>
     /// <param name="evaluations">Number of objective evaluations recorded by the run.</param>
@@ -140,13 +140,13 @@ public sealed class MultiobjectiveOptimizationResult // Stores the reported Pare
     public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; } // Random seed recorded for the run.
-}
+} // End the scope of the members that make up MultiobjectiveOptimizationResult.
 
 /// <summary>Defines the execution contract for a multiobjective optimizer.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IMultiobjectiveOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IMultiobjectiveOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="problem">Bounded problem and its objective directions used for multiobjective search.</param>
     /// <param name="parameters">Algorithm-specific settings for this run.</param>
@@ -158,11 +158,11 @@ public interface IMultiobjectiveOptimizer<in TParameters>
         TParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
-}
+} // End the scope of the members that make up IMultiobjectiveOptimizer.
 
 /// <summary>Compares objective vectors using their configured optimization directions.</summary>
 public static class ParetoDominance // Compares objective vectors using their configured optimization directions.
-{
+{ // Keep the implementation and owned state for ParetoDominance within this type.
     /// <summary>Compares objective vectors using the sense of each objective.</summary>
     /// <param name="left">The first objective vector in the comparison.</param>
     /// <param name="right">The second objective vector in the comparison.</param>
@@ -177,14 +177,14 @@ public static class ParetoDominance // Compares objective vectors using their co
 
         if (left.Length != right.Length ||
             left.Length != senses.Count)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Objective dimensions must agree.");
 
         bool leftBetter = false;
         bool rightBetter = false;
 
         for (int i = 0; i < left.Length; i++) // Visit each element of left in index order.
-        {
+        { // Process the current item selected by the i index.
             if (senses[i] == OptimizationSense.Minimize)
             {
                 if (left[i] < right[i]) leftBetter = true;
@@ -198,15 +198,15 @@ public static class ParetoDominance // Compares objective vectors using their co
 
             if (leftBetter && rightBetter)
                 return 0;
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (leftBetter == rightBetter) return 0;
         return leftBetter ? -1 : 1;
     }
-}
+} // End the scope of the members that make up ParetoDominance.
 
 internal sealed class MoCandidate
-{
+{ // Keep the implementation and owned state for MoCandidate within this type.
     public MoCandidate(double[] position, double[] objectives)
     { // Establish the initial state of MoCandidate.
         Position = position;
@@ -219,49 +219,49 @@ internal sealed class MoCandidate
     public double Crowding { get; set; }
     public double Fitness { get; set; }
     public double[]? Velocity { get; set; }
-}
+} // End the scope of the members that make up MoCandidate.
 
 internal static class MultiobjectiveToolkit
-{
+{ // Keep the implementation and owned state for MultiobjectiveToolkit within this type.
     public static IRandomSource CreateRandom(
         OptimizationOptions? options,
         out ulong seed)
-    {
+    { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
         seed = options.Seed;
         return options.RandomSourceFactory.Create(seed);
-    }
+    } // Finish construction before returning the requested component or value.
 
     public static MoCandidate Evaluate(
         IContinuousMultiobjectiveOptimizationProblem problem,
         double[] position,
         ref int evaluations)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         double[] objectives = new double[problem.ObjectiveCount];
         problem.Evaluate(position, objectives);
         evaluations++;
         return new MoCandidate(position, objectives);
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     public static List<MoCandidate> Initialize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         int size,
         IRandomSource random,
         ref int evaluations)
-    {
+    { // Prepare the state consumed by the first search update.
         List<MoCandidate> population = new(size);
         int dimension = problem.SearchSpace.Dimension;
 
         for (int i = 0; i < size; i++)
-        {
+        { // Process the current item selected by the i index.
             double[] x = new double[dimension];
             problem.SearchSpace.Sample(random, x);
             population.Add(Evaluate(problem, x, ref evaluations));
-        }
+        } // Finish the current indexed update before advancing i.
 
         return population;
-    }
+    } // End initialization after setting up the initial search state.
 
     public static List<List<MoCandidate>> SortFronts(
         IReadOnlyList<MoCandidate> population,
@@ -271,13 +271,13 @@ internal static class MultiobjectiveToolkit
         List<int>[] dominates = new List<int>[n];
         int[] dominatedBy = new int[n];
 
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
             dominates[i] = new List<int>();
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             for (int j = i + 1; j < n; j++)
-            {
+            { // Process the current item selected by the j index.
                 int comparison = ParetoDominance.Compare(
                     population[i].Objectives,
                     population[j].Objectives,
@@ -293,20 +293,20 @@ internal static class MultiobjectiveToolkit
                     dominates[j].Add(i);
                     dominatedBy[i]++;
                 }
-            }
-        }
+            } // Finish the current indexed update before advancing j.
+        } // Finish the current indexed update before advancing i.
 
         List<List<MoCandidate>> fronts = new();
         List<int> current = new();
 
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
             if (dominatedBy[i] == 0)
                 current.Add(i);
 
         int rank = 0;
 
         while (current.Count > 0)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             List<MoCandidate> front = new(current.Count);
             List<int> next = new();
 
@@ -327,7 +327,7 @@ internal static class MultiobjectiveToolkit
             fronts.Add(front);
             current = next;
             rank++;
-        }
+        } // Return to the condition before attempting another pass.
 
         return fronts;
     }
@@ -352,7 +352,7 @@ internal static class MultiobjectiveToolkit
         int objectiveCount = front[0].Objectives.Length;
 
         for (int objective = 0; objective < objectiveCount; objective++)
-        {
+        { // Process the current item selected by the objective index.
             int index = objective;
             List<MoCandidate> ordered =
                 front.OrderBy(
@@ -377,7 +377,7 @@ internal static class MultiobjectiveToolkit
                 continue;
 
             for (int i = 1; i < ordered.Count - 1; i++)
-            {
+            { // Process the current item selected by the i index.
                 if (double.IsPositiveInfinity(ordered[i].Crowding))
                     continue;
 
@@ -390,8 +390,8 @@ internal static class MultiobjectiveToolkit
                     senses[index]);
 
                 ordered[i].Crowding += (next - previous) / span;
-            }
-        }
+            } // Finish the current indexed update before advancing i.
+        } // Finish the current indexed update before advancing objective.
     }
 
     public static List<MoCandidate> NsgaEnvironmentalSelection(
@@ -458,7 +458,7 @@ internal static class MultiobjectiveToolkit
         for (int coordinate = 0;
              coordinate < child.Length;
              coordinate++)
-        {
+        { // Process the current item selected by the coordinate index.
             if (random.NextDouble() > 0.5 ||
                 Math.Abs(
                     firstParent[coordinate] -
@@ -543,7 +543,7 @@ internal static class MultiobjectiveToolkit
                 random.NextDouble() < 0.5
                     ? firstChild
                     : secondChild;
-        }
+        } // Finish the current indexed update before advancing coordinate.
 
         return child;
     }
@@ -561,7 +561,7 @@ internal static class MultiobjectiveToolkit
         for (int coordinate = 0;
              coordinate < position.Length;
              coordinate++)
-        {
+        { // Process the current item selected by the coordinate index.
             if (random.NextDouble() > probability)
                 continue;
 
@@ -628,7 +628,7 @@ internal static class MultiobjectiveToolkit
                     delta * width,
                     lower[coordinate],
                     upper[coordinate]);
-        }
+        } // Finish the current indexed update before advancing coordinate.
     }
 
     public static bool InsertArchive(
@@ -638,7 +638,7 @@ internal static class MultiobjectiveToolkit
         IReadOnlyList<OptimizationSense> senses)
     {
         for (int i = archive.Count - 1; i >= 0; i--)
-        {
+        { // Process the current item selected by the i index.
             int comparison =
                 ParetoDominance.Compare(
                     candidate.Objectives,
@@ -654,7 +654,7 @@ internal static class MultiobjectiveToolkit
                          candidate.Objectives,
                          archive[i].Objectives))
                 return false;
-        }
+        } // Finish the current indexed update before advancing i.
 
         archive.Add(Clone(candidate));
 
@@ -684,7 +684,7 @@ internal static class MultiobjectiveToolkit
         IRandomSource random)
     {
         for (int i = archive.Count - 1; i >= 0; i--)
-        {
+        { // Process the current item selected by the i index.
             int comparison =
                 ParetoDominance.Compare(
                     candidate.Objectives,
@@ -700,12 +700,12 @@ internal static class MultiobjectiveToolkit
                          candidate.Objectives,
                          archive[i].Objectives))
                 return false;
-        }
+        } // Finish the current indexed update before advancing i.
 
         archive.Add(Clone(candidate));
 
         while (archive.Count > capacity)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             GridSnapshot grid =
                 BuildGrid(
                     archive,
@@ -743,7 +743,7 @@ internal static class MultiobjectiveToolkit
                 occupants[
                     random.NextInt32(
                         occupants.Length)]);
-        }
+        } // Return to the condition before attempting another pass.
 
         return true;
     }
@@ -755,7 +755,7 @@ internal static class MultiobjectiveToolkit
         IRandomSource random)
     {
         if (archive.Count == 0)
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Adaptive-grid archive cannot be empty.");
 
         GridSnapshot grid =
@@ -777,14 +777,14 @@ internal static class MultiobjectiveToolkit
         for (int i = 0;
              i < occupiedCells.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             weights[i] =
                 1.0 /
                 grid.Densities[
                     occupiedCells[i]];
 
             total += weights[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         double draw =
             random.NextDouble() *
@@ -796,7 +796,7 @@ internal static class MultiobjectiveToolkit
         for (int i = 0;
              i < occupiedCells.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             draw -= weights[i];
 
             if (draw <= 0.0)
@@ -805,7 +805,7 @@ internal static class MultiobjectiveToolkit
                     occupiedCells[i];
                 break;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         int[] members =
             Enumerable.Range(
@@ -881,7 +881,7 @@ internal static class MultiobjectiveToolkit
         for (int i = 0;
              i < objectives.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             double normalized =
                 Normalize(
                     objectives[i],
@@ -899,7 +899,7 @@ internal static class MultiobjectiveToolkit
                     Math.Abs(
                         normalized -
                         ideal[i]));
-        }
+        } // Finish the current indexed update before advancing i.
 
         return worst;
     }
@@ -936,13 +936,13 @@ internal static class MultiobjectiveToolkit
     }
 
     private sealed class GridSnapshot
-    {
+    { // Keep the implementation and owned state for GridSnapshot within this type.
         public int[] CellIds { get; init; } =
             Array.Empty<int>();
 
         public Dictionary<int, int> Densities { get; init; } =
             new();
-    }
+    } // End the scope of the members that make up GridSnapshot.
 
     private static GridSnapshot BuildGrid(
         IReadOnlyList<MoCandidate> archive,
@@ -959,14 +959,14 @@ internal static class MultiobjectiveToolkit
         for (int objective = 0;
              objective < objectives;
              objective++)
-        {
+        { // Process the current item selected by the objective index.
             double min = double.PositiveInfinity;
             double max = double.NegativeInfinity;
 
             for (int i = 0;
                  i < archive.Count;
                  i++)
-            {
+            { // Process the current item selected by the i index.
                 double value =
                     Normalize(
                         archive[i].Objectives[objective],
@@ -974,7 +974,7 @@ internal static class MultiobjectiveToolkit
 
                 if (value < min) min = value;
                 if (value > max) max = value;
-            }
+            } // Finish the current indexed update before advancing i.
 
             double span = max - min;
             double margin =
@@ -987,7 +987,7 @@ internal static class MultiobjectiveToolkit
 
             maximum[objective] =
                 max + margin;
-        }
+        } // Finish the current indexed update before advancing objective.
 
         int[] ids =
             new int[archive.Count];
@@ -998,14 +998,14 @@ internal static class MultiobjectiveToolkit
         for (int i = 0;
              i < archive.Count;
              i++)
-        {
+        { // Process the current item selected by the i index.
             int id = 0;
             int multiplier = 1;
 
             for (int objective = 0;
                  objective < objectives;
                  objective++)
-            {
+            { // Process the current item selected by the objective index.
                 int cell =
                     Cell(
                         Normalize(
@@ -1020,7 +1020,7 @@ internal static class MultiobjectiveToolkit
                     cell;
 
                 multiplier *= divisions;
-            }
+            } // Finish the current indexed update before advancing objective.
 
             ids[i] = id;
 
@@ -1031,7 +1031,7 @@ internal static class MultiobjectiveToolkit
                     count + 1;
             else
                 densities[id] = 1;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return new GridSnapshot
         {
@@ -1077,4 +1077,4 @@ internal static class MultiobjectiveToolkit
 
         return true;
     }
-}
+} // End the scope of the members that make up MultiobjectiveToolkit.

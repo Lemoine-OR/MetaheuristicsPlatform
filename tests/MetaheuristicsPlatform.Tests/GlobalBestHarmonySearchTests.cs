@@ -16,15 +16,15 @@ public sealed class GlobalBestHarmonySearchTests
         var optimizer =
             new GlobalBestHarmonySearchOptimizer();
 
-        Assert.Equal(
-            "global-best-harmony-search-omran-mahdavi-2008",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "global-best-harmony-search-omran-mahdavi-2008", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Families.HasFlag(
                 MetaheuristicFamily.Other));
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -46,14 +46,14 @@ public sealed class GlobalBestHarmonySearchTests
             0.01 +
             ((0.99 - 0.01) / 100.0);
 
-        Assert.Equal(
-            expectedAtOne,
-            parameters.GetPitchAdjustmentRate(1),
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expectedAtOne, // Supply the expected value from the fixture's contract.
+            parameters.GetPitchAdjustmentRate(1), // Read the observed result to compare against the expectation.
             12);
 
-        Assert.Equal(
-            0.99,
-            parameters.GetPitchAdjustmentRate(100),
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.99, // Supply the expected value from the fixture's contract.
+            parameters.GetPitchAdjustmentRate(100), // Read the observed result to compare against the expectation.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -94,17 +94,17 @@ public sealed class GlobalBestHarmonySearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            5,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            5, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "MaximumGlobalBestHarmonySearchImprovisations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumGlobalBestHarmonySearchImprovisations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -124,17 +124,17 @@ public sealed class GlobalBestHarmonySearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            3,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            3, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "MaxEvaluations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaxEvaluations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -156,13 +156,13 @@ public sealed class GlobalBestHarmonySearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            7,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            7, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            4,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            4, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -174,17 +174,17 @@ public sealed class GlobalBestHarmonySearchTests
         OptimizationResult<double[]> second =
             RunDeterministic();
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.Statistics.Evaluations,
-            second.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Evaluations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Evaluations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -269,19 +269,19 @@ public sealed class GlobalBestHarmonySearchTests
                 -5.0,
                 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum +=
                 x[i] *
                 x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

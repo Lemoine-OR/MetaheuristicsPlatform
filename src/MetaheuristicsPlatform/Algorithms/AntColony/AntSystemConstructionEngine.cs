@@ -15,7 +15,7 @@ internal sealed class AntSystemConstructionEngine<
     TEnumerator>
     where TPheromoneKey : notnull
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent>
-{
+{ // Keep the implementation and owned state for AntSystemConstructionEngine within this type.
     private readonly IAntColonyConstructionModel<
         TSolution,
         TComponent,
@@ -60,12 +60,12 @@ internal sealed class AntSystemConstructionEngine<
         long transitionEvaluations = 0;
 
         while (!_model.IsComplete(in solution, problem))
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (steps >= maximumConstructionSteps)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Ant construction exceeded MaximumConstructionSteps before producing a complete solution.");
             }
 
@@ -77,7 +77,7 @@ internal sealed class AntSystemConstructionEngine<
             var logWeights = new List<double>();
 
             while (enumerator.MoveNext(out TComponent component))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 TPheromoneKey key =
@@ -91,7 +91,7 @@ internal sealed class AntSystemConstructionEngine<
 
                 if (!double.IsFinite(tau) || tau <= 0.0)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Ant Colony Optimization requires finite strictly-positive pheromone values.");
                 }
 
@@ -110,7 +110,7 @@ internal sealed class AntSystemConstructionEngine<
 
                     if (!double.IsFinite(eta) || eta <= 0.0)
                     {
-                        throw new InvalidOperationException(
+                        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "Ant Colony Optimization requires finite strictly-positive heuristic information when Beta is positive.");
                     }
 
@@ -122,11 +122,11 @@ internal sealed class AntSystemConstructionEngine<
                 keys.Add(key);
                 logWeights.Add(logWeight);
                 transitionEvaluations++;
-            }
+            } // Return to the condition before attempting another pass.
 
             if (components.Count == 0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Ant construction reached an incomplete solution with no feasible candidate.");
             }
 
@@ -138,12 +138,12 @@ internal sealed class AntSystemConstructionEngine<
                 selectedIndex = 0;
 
                 for (int i = 1; i < logWeights.Count; i++)
-                {
+                { // Process the current item selected by the i index.
                     if (logWeights[i] > logWeights[selectedIndex])
                     {
                         selectedIndex = i;
                     }
-                }
+                } // Finish the current indexed update before advancing i.
             }
             else
             { // Handle the complementary case after the preceding condition failed.
@@ -153,12 +153,12 @@ internal sealed class AntSystemConstructionEngine<
                 double selectedScore = double.NegativeInfinity;
 
                 for (int i = 0; i < logWeights.Count; i++)
-                {
+                { // Process the current item selected by the i index.
                     double u = random.NextDouble();
 
                     if (!double.IsFinite(u) || u < 0.0 || u >= 1.0)
                     {
-                        throw new InvalidOperationException(
+                        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "The random source returned a value outside [0,1).");
                     }
 
@@ -175,7 +175,7 @@ internal sealed class AntSystemConstructionEngine<
                         selectedScore = score;
                         selectedIndex = i;
                     }
-                }
+                } // Finish the current indexed update before advancing i.
             }
 
             TComponent selectedComponent =
@@ -192,7 +192,7 @@ internal sealed class AntSystemConstructionEngine<
             path.Add(selectedKey);
             selectedKeyUpdate?.Invoke(selectedKey);
             steps++;
-        }
+        } // Return to the condition before attempting another pass.
 
         return new AntColonyConstructionResult<TSolution, TPheromoneKey>(
             solution,
@@ -200,4 +200,4 @@ internal sealed class AntSystemConstructionEngine<
             steps,
             transitionEvaluations);
     }
-}
+} // End the scope of the members that make up AntSystemConstructionEngine.

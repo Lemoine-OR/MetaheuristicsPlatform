@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa;
 /// <summary>Implements Dominance-Based Tournament Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
 public sealed class DominanceTournamentGaOptimizer : IConstrainedOptimizer<DominanceTournamentGaParameters>
-{
+{ // Keep the implementation and owned state for DominanceTournamentGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
@@ -25,7 +25,7 @@ public sealed class DominanceTournamentGaOptimizer : IConstrainedOptimizer<Domin
 /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
 /// <returns>The recorded optimization outcome.</returns>
 public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, DominanceTournamentGaParameters parameters, OptimizationOptions? options=null, CancellationToken cancellationToken=default) // Runs this optimizer for the supplied problem and algorithm configuration.
-{
+{ // Enter the optimization pipeline for the supplied problem and controls.
     ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);parameters.Validate();
     IRandomSource random=ConstraintToolkit.CreateRandom(options,out ulong seed);int evaluations=0;
     List<ConstrainedCandidate> population=ConstraintToolkit.Initialize(problem,parameters.PopulationSize,random,ref evaluations);
@@ -35,10 +35,10 @@ public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimization
         double[] child=ConstraintToolkit.SbxChild(first.Position,second.Position,problem.SearchSpace,random,parameters.CrossoverProbability,parameters.DistributionIndex);ConstraintToolkit.PolynomialMutate(child,problem.SearchSpace,random,mutationProbability,parameters.DistributionIndex);offspring.Add(ConstraintToolkit.Evaluate(problem,child,ref evaluations));}
         population=ConstraintToolkit.Select(population.Concat(offspring),parameters.PopulationSize,(left,right)=>{int order=DominanceCompare(left,right,problem.Sense);return order!=0?order:ConstraintToolkit.DebCompare(left,right,problem.Sense);});}
     ConstrainedCandidate best=ConstraintToolkit.BestByDeb(population,problem.Sense);return new ConstrainedOptimizationResult(ConstraintToolkit.ToPoint(best),evaluations,parameters.MaximumGenerations,seed);
-}
+} // End the run after its result or stopping path has been resolved.
 private static int DominanceCompare(ConstrainedCandidate left, ConstrainedCandidate right, OptimizationSense sense)
 {
     double lf=ConstraintToolkit.ObjectiveKey(left.Objective,sense), rf=ConstraintToolkit.ObjectiveKey(right.Objective,sense); double lv=left.Constraints.TotalViolation, rv=right.Constraints.TotalViolation;
     bool l=lf<=rf&&lv<=rv, r=rf<=lf&&rv<=lv; if(l&&!r)return -1;if(r&&!l)return 1;return 0;
 }
-}
+} // End the scope of the members that make up DominanceTournamentGaOptimizer.

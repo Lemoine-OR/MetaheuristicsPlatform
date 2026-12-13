@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Stopping;
 
 /// <summary>Stops after a maximum number of objective evaluations.</summary>
 public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
-{
+{ // Keep the implementation and owned state for MaxEvaluationsStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxEvaluations">Positive number of objective evaluations to allow.</param>
     /// <exception cref="ArgumentOutOfRangeException">The evaluation limit is zero or negative.</exception>
@@ -35,4 +35,4 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
         evaluations >= MaxEvaluations
             ? StoppingDecision.Stop(Name, $"Maximum number of evaluations ({MaxEvaluations}) reached.")
             : StoppingDecision.Continue(Name);
-}
+} // End the scope of the members that make up MaxEvaluationsStoppingCriterion.

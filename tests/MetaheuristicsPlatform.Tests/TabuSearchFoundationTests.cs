@@ -92,10 +92,10 @@ public sealed class TabuSearchFoundationTests
         var random = new Xoshiro256StarStarRandomSource(123UL);
 
         for (int i = 0; i < 100; i++)
-        {
+        { // Process the current item selected by the i index.
             int tenure = policy.GetTenure(in context, random);
             Assert.InRange(tenure, 3, 6);
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

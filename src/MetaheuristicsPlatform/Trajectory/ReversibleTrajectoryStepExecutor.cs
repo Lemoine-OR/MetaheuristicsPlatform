@@ -21,7 +21,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
     TSolution,
     TMove,
     TUndo>
-{
+{ // Keep the implementation and owned state for ReversibleTrajectoryStepExecutor within this type.
     private readonly IReversibleMoveOperator<
         TSolution,
         TMove,
@@ -157,7 +157,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
         bool undoAttempted = false;
 
         try
-        {
+        { // Protect this work with the cleanup that follows.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double candidateObjective =
@@ -208,7 +208,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                             : currentObjective,
                     Quality:
                         fullContext.Quality);
-        }
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             if (!keepAppliedMove &&
@@ -221,4 +221,4 @@ public sealed class ReversibleTrajectoryStepExecutor<
             }
         } // Complete cleanup before control leaves the protected operation.
     }
-}
+} // End the scope of the members that make up ReversibleTrajectoryStepExecutor.

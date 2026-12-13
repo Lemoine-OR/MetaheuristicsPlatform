@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// implements the hash-table alternative with expected O(1) observation.
 /// </remarks>
 public sealed class ConfigurationRepetitionMemory
-{
+{ // Keep the implementation and owned state for ConfigurationRepetitionMemory within this type.
     private readonly Dictionary<ulong, Entry> _entries;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -46,7 +46,7 @@ public sealed class ConfigurationRepetitionMemory
             long cycleLength = iteration - previous.LastIteration;
             if (cycleLength <= 0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A repeated configuration must be observed at a strictly later iteration.");
             }
 
@@ -73,7 +73,7 @@ public sealed class ConfigurationRepetitionMemory
     public void Clear() => _entries.Clear(); // Discards the stored observations and resets the memory.
 
     private readonly struct Entry
-    {
+    { // Keep the implementation and owned state for Entry within this type.
         public Entry(long lastIteration, long visitCount)
         { // Establish the initial state of Entry.
             LastIteration = lastIteration;
@@ -82,5 +82,5 @@ public sealed class ConfigurationRepetitionMemory
 
         public long LastIteration { get; }
         public long VisitCount { get; }
-    }
-}
+    } // End the scope of the members that make up Entry.
+} // End the scope of the members that make up ConfigurationRepetitionMemory.

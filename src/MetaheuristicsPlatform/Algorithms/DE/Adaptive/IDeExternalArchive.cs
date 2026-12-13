@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// External vector archive contract for JADE/SHADE-family mutation.
 /// </summary>
 public interface IDeExternalArchive
-{
+{ // Keep the implementation and owned state for IDeExternalArchive within this type.
     /// <summary>Gets the current number of vectors in the archive.</summary>
     int Count { get; } // Gets the current number of vectors in the archive.
 
@@ -32,4 +32,4 @@ public interface IDeExternalArchive
     void CopyRandomTo( // Copies a sampled archive vector into caller-owned storage.
         IRandomSource random, // Run-owned source used to choose an archive entry.
         Span<double> destination); // Storage receiving the sampled coordinates.
-}
+} // End the scope of the members that make up IDeExternalArchive.

@@ -15,7 +15,7 @@ namespace MetaheuristicsPlatform.Algorithms.CrossEntropy;
 /// </summary>
 public sealed class ContinuousCrossEntropyOptimizer :
     IMetaheuristic<double[], ContinuousCrossEntropyParameters>
-{
+{ // Keep the implementation and owned state for ContinuousCrossEntropyOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -25,12 +25,12 @@ public sealed class ContinuousCrossEntropyOptimizer :
             Acronym = "CE",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.MemoryBased,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 CrossEntropyReferences.KroesePorotskyRubinstein2006,
                 CrossEntropyReferences.Rubinstein1999,
@@ -60,7 +60,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -82,7 +82,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
 
         if (dimension <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Continuous Cross-Entropy requires a positive dimension.");
         }
 
@@ -118,12 +118,12 @@ public sealed class ContinuousCrossEntropyOptimizer :
             new int[sampleCount];
 
         for (int i = 0; i < sampleCount; i++)
-        {
+        { // Process the current item selected by the i index.
             samples[i] =
                 new double[dimension];
 
             order[i] = i;
-        }
+        } // Finish the current indexed update before advancing i.
 
         double[] eliteMean =
             new double[dimension];
@@ -142,7 +142,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         (double minSigma, double maxSigma) =
             GetSigmaRange(
@@ -161,12 +161,12 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 MaximumCoordinateStandardDeviation: maxSigma,
                 IterationBestFitness: null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             state =
@@ -183,27 +183,27 @@ public sealed class ContinuousCrossEntropyOptimizer :
             for (int sampleIndex = 0;
                  sampleIndex < sampleCount;
                  sampleIndex++)
-            {
+            { // Process the current item selected by the sampleIndex index.
                 double[] sample =
                     samples[sampleIndex];
 
                 for (int coordinate = 0;
                      coordinate < dimension;
                      coordinate++)
-                {
+                { // Process the current item selected by the coordinate index.
                     sample[coordinate] =
                         mean[coordinate] +
                         (standardDeviation[coordinate] *
                          gaussian.Next(context.Random));
-                }
+                } // Finish the current indexed update before advancing coordinate.
 
                 searchSpace.Clamp(
                     sample.AsSpan());
 
                 double objective =
-                    context.Evaluate(
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         sample,
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(
                     objective);
@@ -221,8 +221,8 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 }
 
                 StoppingDecision partialStop =
-                    context.EvaluateStopping(
-                        state);
+                    context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (partialStop.ShouldStop)
                 {
@@ -230,9 +230,9 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     // iteration. This preserves exact CE generation semantics.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         partialStop,
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
-            }
+            } // Finish the current indexed update before advancing sampleIndex.
 
             Array.Sort(
                 order,
@@ -250,26 +250,26 @@ public sealed class ContinuousCrossEntropyOptimizer :
             for (int rank = 0;
                  rank < eliteCount;
                  rank++)
-            {
+            { // Process the current item selected by the rank index.
                 double[] elite =
                     samples[order[rank]];
 
                 for (int coordinate = 0;
                      coordinate < dimension;
                      coordinate++)
-                {
+                { // Process the current item selected by the coordinate index.
                     eliteMean[coordinate] +=
                         elite[coordinate];
-                }
-            }
+                } // Finish the current indexed update before advancing coordinate.
+            } // Finish the current indexed update before advancing rank.
 
             for (int coordinate = 0;
                  coordinate < dimension;
                  coordinate++)
-            {
+            { // Process the current item selected by the coordinate index.
                 eliteMean[coordinate] /=
                     eliteCount;
-            }
+            } // Finish the current indexed update before advancing coordinate.
 
             Array.Clear(
                 eliteStandardDeviation,
@@ -279,14 +279,14 @@ public sealed class ContinuousCrossEntropyOptimizer :
             for (int rank = 0;
                  rank < eliteCount;
                  rank++)
-            {
+            { // Process the current item selected by the rank index.
                 double[] elite =
                     samples[order[rank]];
 
                 for (int coordinate = 0;
                      coordinate < dimension;
                      coordinate++)
-                {
+                { // Process the current item selected by the coordinate index.
                     double delta =
                         elite[coordinate] -
                         eliteMean[coordinate];
@@ -294,18 +294,18 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     eliteStandardDeviation[coordinate] +=
                         delta *
                         delta;
-                }
-            }
+                } // Finish the current indexed update before advancing coordinate.
+            } // Finish the current indexed update before advancing rank.
 
             for (int coordinate = 0;
                  coordinate < dimension;
                  coordinate++)
-            {
+            { // Process the current item selected by the coordinate index.
                 eliteStandardDeviation[coordinate] =
                     Math.Sqrt(
                         eliteStandardDeviation[coordinate] /
                         eliteCount);
-            }
+            } // Finish the current indexed update before advancing coordinate.
 
             double betaT =
                 ResolveDynamicStandardDeviationSmoothing(
@@ -324,7 +324,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
             for (int coordinate = 0;
                  coordinate < dimension;
                  coordinate++)
-            {
+            { // Process the current item selected by the coordinate index.
                 mean[coordinate] =
                     (parameters.MeanSmoothing *
                      eliteMean[coordinate]) +
@@ -340,7 +340,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 if (!double.IsFinite(updatedSigma) ||
                     updatedSigma < 0.0)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Continuous Cross-Entropy produced an invalid standard deviation.");
                 }
 
@@ -348,7 +348,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     Math.Max(
                         parameters.MinimumStandardDeviation,
                         updatedSigma);
-            }
+            } // Finish the current indexed update before advancing coordinate.
 
             (minSigma, maxSigma) =
                 GetSigmaRange(
@@ -371,14 +371,14 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 state);
 
             StoppingDecision globalStop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (globalStop.ShouldStop)
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     globalStop,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
             if (maxSigma <=
@@ -389,16 +389,16 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     StoppingDecision.Stop(
                         "CrossEntropyDistributionConverged",
                         "All coordinate standard deviations reached the configured numerical floor."),
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumCrossEntropyIterations",
                 "The configured continuous Cross-Entropy iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static double[] ResolveInitialMean(
         IBoundedContinuousSearchSpace searchSpace,
@@ -411,7 +411,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
         {
             if (configured.Length != dimension)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "InitialMean dimension does not match the search space.",
                     nameof(configured));
             }
@@ -421,7 +421,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
 
             if (!searchSpace.Contains(result))
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(configured),
                     "InitialMean must belong to the bounded search space.");
             }
@@ -441,12 +441,12 @@ public sealed class ContinuousCrossEntropyOptimizer :
         for (int coordinate = 0;
              coordinate < dimension;
              coordinate++)
-        {
+        { // Process the current item selected by the coordinate index.
             center[coordinate] =
                 0.5 *
                 (lower[coordinate] +
                  upper[coordinate]);
-        }
+        } // Finish the current indexed update before advancing coordinate.
 
         return center;
     }
@@ -468,7 +468,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
         for (int coordinate = 0;
              coordinate < result.Length;
              coordinate++)
-        {
+        { // Process the current item selected by the coordinate index.
             double width =
                 upper[coordinate] -
                 lower[coordinate];
@@ -476,7 +476,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
             if (!double.IsFinite(width) ||
                 width < 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Continuous Cross-Entropy requires finite ordered bounds.");
             }
 
@@ -485,7 +485,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     minimum,
                     scale *
                     width);
-        }
+        } // Finish the current indexed update before advancing coordinate.
 
         return result;
     }
@@ -509,7 +509,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
             betaT <= 0.0 ||
             betaT > beta)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Dynamic Cross-Entropy smoothing produced an invalid coefficient.");
         }
 
@@ -529,7 +529,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
         for (int i = 0;
              i < standardDeviation.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             double value =
                 standardDeviation[i];
 
@@ -542,7 +542,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 Math.Max(
                     maximum,
                     value);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return (minimum, maximum);
     }
@@ -570,13 +570,13 @@ public sealed class ContinuousCrossEntropyOptimizer :
     {
         if (!double.IsFinite(objective))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Continuous Cross-Entropy requires finite objective values.");
         }
     }
 
     private sealed class GaussianSampler
-    {
+    { // Keep the implementation and owned state for GaussianSampler within this type.
         private bool _hasSpare;
         private double _spare;
 
@@ -604,7 +604,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                 u2 < 0.0 ||
                 u2 >= 1.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The random source returned an invalid uniform variate.");
             }
 
@@ -629,5 +629,5 @@ public sealed class ContinuousCrossEntropyOptimizer :
             _hasSpare = true;
             return first;
         }
-    }
-}
+    } // End the scope of the members that make up GaussianSampler.
+} // End the scope of the members that make up ContinuousCrossEntropyOptimizer.

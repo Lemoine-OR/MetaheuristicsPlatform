@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 public readonly record struct DeControlParameters(
     double DifferentialWeight,
     double CrossoverProbability)
-{
+{ // Keep the implementation and owned state for DeControlParameters within this type.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
@@ -14,7 +14,7 @@ public readonly record struct DeControlParameters(
             DifferentialWeight <= 0.0 ||
             DifferentialWeight > 2.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DifferentialWeight));
         }
 
@@ -22,8 +22,8 @@ public readonly record struct DeControlParameters(
             CrossoverProbability < 0.0 ||
             CrossoverProbability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CrossoverProbability));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up DeControlParameters.

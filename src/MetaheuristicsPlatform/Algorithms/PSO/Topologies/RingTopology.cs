@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// Radius 1 gives the classical two adjacent neighbors.
 /// </summary>
 public sealed class RingTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for RingTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="radius">Number of offsets considered in each direction around the ring.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
@@ -48,29 +48,29 @@ public sealed class RingTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;
         var builder = new UndirectedGraphBuilder(n);
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             for (int d = 1; d <= Radius; d++)
-            {
+            { // Process the current item selected by the d index.
                 builder.AddEdge(i, Mod(i - d, n));
                 builder.AddEdge(i, Mod(i + d, n));
-            }
-        }
+            } // Finish the current indexed update before advancing d.
+        } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int Mod(int value, int modulus)
     {
         int result = value % modulus;
         return result < 0 ? result + modulus : result;
     }
-}
+} // End the scope of the members that make up RingTopology.

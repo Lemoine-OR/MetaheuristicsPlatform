@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
 /// <summary>Defines the settings passed to the Smpso implementation.</summary>
 public sealed class SmpsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for SmpsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 100; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured size of the algorithm archive.</summary>
@@ -30,4 +30,4 @@ public sealed class SmpsoParameters : IMetaheuristicParameters
             MinAcceleration <= 0 || MaxAcceleration < MinAcceleration) throw new ArgumentOutOfRangeException(nameof(MinAcceleration));
         if (!double.IsFinite(MutationDistributionIndex) || MutationDistributionIndex <= 0) throw new ArgumentOutOfRangeException(nameof(MutationDistributionIndex));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up SmpsoParameters.

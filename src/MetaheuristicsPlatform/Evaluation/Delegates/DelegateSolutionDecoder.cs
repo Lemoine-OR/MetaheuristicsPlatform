@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates;
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
     ISolutionDecoder<TCandidate, TSolution>
-{
+{ // Keep the implementation and owned state for DelegateSolutionDecoder within this type.
     private readonly SolutionDecoderDelegate<TCandidate, TSolution> _decode;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -29,5 +29,5 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
         CancellationToken cancellationToken = default) => // Token the decoding operation can observe.
         _decode(
             candidate,
-            cancellationToken);
-}
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+} // End the scope of the members that make up DelegateSolutionDecoder.

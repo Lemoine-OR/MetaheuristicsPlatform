@@ -15,7 +15,7 @@ public sealed record LockedScientificReference(
 
 /// <summary>Normalizes and checks the identifiers used by locked scientific references.</summary>
 public static class ScientificReferenceIntegrity // Normalizes and checks the identifiers used by locked scientific references.
-{
+{ // Keep the implementation and owned state for ScientificReferenceIntegrity within this type.
     private static readonly Regex DoiPattern =
         new(
             @"^10\.\d{4,9}/\S+$",
@@ -27,7 +27,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
     public static string NormalizeDoi(string value) // Normalizes a DOI for comparison and reference validation.
     {
         if (string.IsNullOrWhiteSpace(value))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "DOI must not be empty.",
                 nameof(value));
 
@@ -55,14 +55,14 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
         ArgumentNullException.ThrowIfNull(references);
         LockedScientificReference[] items = references.ToArray();
         if (items.Length == 0)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reference set must not be empty.",
                 nameof(references));
 
         if (items.Any(x =>
                 string.IsNullOrWhiteSpace(x.StableId) ||
                 string.IsNullOrWhiteSpace(x.Citation)))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Scientific reference identity fields must not be empty.");
 
         string[] canonical = items
@@ -77,10 +77,10 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
             .ToArray();
 
         if (canonical.Select(x => x.Split('|')[0]).Distinct(StringComparer.Ordinal).Count() != canonical.Length)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Stable IDs must be unique in a scientific reference set.");
         if (items.Select(x => NormalizeDoi(x.PrimaryIdentifier)).Distinct(StringComparer.Ordinal).Count() != items.Length)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Primary identifiers must be unique in a scientific reference set.");
 
         return Convert.ToHexString(
@@ -89,4 +89,4 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
                         string.Join("\n", canonical))))
             .ToLowerInvariant();
     }
-}
+} // End the scope of the members that make up ScientificReferenceIntegrity.

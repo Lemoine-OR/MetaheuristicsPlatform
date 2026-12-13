@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm;
 
 /// <summary>Defines the settings passed to the Bat Algorithm implementation.</summary>
 public sealed class BatAlgorithmParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for BatAlgorithmParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 25; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -46,4 +46,4 @@ public sealed class BatAlgorithmParameters : IMetaheuristicParameters
         if (!double.IsFinite(PulseGrowth) || PulseGrowth <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(PulseGrowth));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BatAlgorithmParameters.

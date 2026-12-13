@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Paes;
 /// <summary>Defines the settings passed to the Paes implementation.</summary>
 public sealed class PaesParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for PaesParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured size of the algorithm archive.</summary>
@@ -22,4 +22,4 @@ public sealed class PaesParameters : IMetaheuristicParameters
         if (!double.IsFinite(MutationProbability) || MutationProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(MutationProbability));
         if (!double.IsFinite(MutationDistributionIndex) || MutationDistributionIndex <= 0.0) throw new ArgumentOutOfRangeException(nameof(MutationDistributionIndex));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up PaesParameters.

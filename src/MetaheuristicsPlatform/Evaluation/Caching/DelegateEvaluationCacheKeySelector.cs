@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     IEvaluationCacheKeySelector<TCandidate, TKey>
     where TKey : notnull
-{
+{ // Keep the implementation and owned state for DelegateEvaluationCacheKeySelector within this type.
     private readonly Func<TCandidate, TKey> _selector;
 
     /// <summary>Stores the function used for candidate lookup keys.</summary>
@@ -26,4 +26,4 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     /// <returns>The function's cache key for this candidate.</returns>
     public TKey GetKey(TCandidate candidate) => // Invokes the configured key function.
         _selector(candidate);
-}
+} // End the scope of the members that make up DelegateEvaluationCacheKeySelector.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
 
 /// <summary>Defines the settings passed to the Cooperative Pso implementation.</summary>
 public sealed class CooperativePsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for CooperativePsoParameters within this type.
     /// <summary>Gets the configured subswarm count for the search.</summary>
     /// <remarks>The property initializer supplies <c>6</c>.</remarks>
     public int SubswarmCount { get; init; } = 6; // Gets the configured subswarm count for the search.
@@ -39,4 +39,4 @@ public sealed class CooperativePsoParameters : IMetaheuristicParameters
         if (!double.IsFinite(value) || value < 0.0)
             throw new ArgumentOutOfRangeException(name);
     }
-}
+} // End the scope of the members that make up CooperativePsoParameters.

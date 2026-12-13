@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Reactive Tabu Search counters exposed through OptimizationContext.
 /// </summary>
 public readonly struct ReactiveTabuSearchState
-{
+{ // Keep the implementation and owned state for ReactiveTabuSearchState within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>
     /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
@@ -125,4 +125,4 @@ public readonly struct ReactiveTabuSearchState
     public int DiversificationMovesRemaining { get; } // The remaining move budget of the current diversification phase.
     /// <summary>The iterations elapsed since the best objective last improved.</summary>
     public long IterationsSinceBestImprovement { get; } // The iterations elapsed since the best objective last improved.
-}
+} // End the scope of the members that make up ReactiveTabuSearchState.

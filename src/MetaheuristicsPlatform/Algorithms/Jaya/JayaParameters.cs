@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Jaya;
 
 /// <summary>Defines the settings passed to the Jaya implementation.</summary>
 public sealed class JayaParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for JayaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -15,4 +15,4 @@ public sealed class JayaParameters : IMetaheuristicParameters
         if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up JayaParameters.

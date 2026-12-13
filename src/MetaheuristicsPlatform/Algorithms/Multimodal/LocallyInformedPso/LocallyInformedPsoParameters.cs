@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso;
 
 /// <summary>Defines the settings passed to the Locally Informed Pso implementation.</summary>
 public sealed class LocallyInformedPsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for LocallyInformedPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 80; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -41,4 +41,4 @@ public sealed class LocallyInformedPsoParameters : IMetaheuristicParameters
         if (NeighborhoodSize < 2)
             throw new ArgumentOutOfRangeException(nameof(NeighborhoodSize));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LocallyInformedPsoParameters.

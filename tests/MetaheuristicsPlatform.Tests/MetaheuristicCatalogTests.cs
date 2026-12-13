@@ -18,9 +18,9 @@ public sealed class MetaheuristicCatalogTests
                 Assert.False(
                     string.IsNullOrWhiteSpace(id)));
 
-        Assert.Equal(
-            ids.Length,
-            ids.Distinct(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            ids.Length, // Supply the expected value from the fixture's contract.
+            ids.Distinct( // Read the observed result to compare against the expectation.
                     StringComparer.Ordinal)
                 .Count());
     } // End the scenario after all assertions have been evaluated.
@@ -28,20 +28,20 @@ public sealed class MetaheuristicCatalogTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void CurrentPublicAlgorithmsAreCatalogued()
     { // Set up the input and exercise the contract under test.
-        Assert.Contains(
-            MetaheuristicCatalog.All,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry =>
                 entry.Id ==
                 MetaheuristicAlgorithmIds.ParticleSwarm);
 
-        Assert.Contains(
-            MetaheuristicCatalog.All,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry =>
                 entry.Id ==
                 MetaheuristicAlgorithmIds.DifferentialEvolution);
 
-        Assert.Contains(
-            MetaheuristicCatalog.All,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry =>
                 entry.Id ==
                 MetaheuristicAlgorithmIds.SimulatedAnnealing);

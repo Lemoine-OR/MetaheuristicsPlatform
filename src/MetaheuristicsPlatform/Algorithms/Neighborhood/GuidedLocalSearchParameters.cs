@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
 /// <summary>Parameters for canonical Guided Local Search.</summary>
 public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for GuidedLocalSearchParameters within this type.
     /// <summary>
     /// Penalty weight lambda in the augmented objective.
     /// For maximization the implementation subtracts the penalty term so that
@@ -39,7 +39,7 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
 
         if (MaximumAcceptedMovesPerPenaltyPhase <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumAcceptedMovesPerPenaltyPhase));
         }
 
@@ -48,4 +48,4 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(SelectionPolicy));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up GuidedLocalSearchParameters.

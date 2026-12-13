@@ -9,9 +9,9 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// reference types and value-type solution representations.
 /// </remarks>
 public interface ISolutionImprover<TSolution>
-{
+{ // Keep the implementation and owned state for ISolutionImprover within this type.
     /// <returns>True when the improvement stage changed or replaced the solution.</returns>
     bool Improve(
         ref TSolution solution,
         CancellationToken cancellationToken = default);
-}
+} // End the scope of the members that make up ISolutionImprover.

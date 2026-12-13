@@ -12,7 +12,7 @@ public interface IReversibleMoveOperator<
     TMove,
     TUndo> :
     IMoveOperator<TSolution, TMove>
-{
+{ // Keep the implementation and owned state for IReversibleMoveOperator within this type.
     /// <summary>Reads the pre-move state needed for rollback.</summary>
     /// <param name="solution">Solution immediately before the move.</param>
     /// <param name="move">Move about to be applied.</param>
@@ -29,4 +29,4 @@ public interface IReversibleMoveOperator<
         ref TSolution solution, // Solution immediately after the move.
         in TMove move, // Previously applied move.
         in TUndo undo); // Token captured immediately before applying that move.
-}
+} // End the scope of the members that make up IReversibleMoveOperator.

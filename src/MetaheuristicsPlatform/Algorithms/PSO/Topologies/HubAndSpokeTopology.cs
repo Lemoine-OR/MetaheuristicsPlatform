@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// Kennedy and Mendes (2002) call this structure "star".
 /// </summary>
 public sealed class HubAndSpokeTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for HubAndSpokeTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="hubIndex">Index of the particle that acts as the hub.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
@@ -45,13 +45,13 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (HubIndex >= context.SwarmSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HubIndex),
                 "Hub index must be smaller than swarm size.");
         }
@@ -59,14 +59,14 @@ public sealed class HubAndSpokeTopology : IPsoTopology
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 
         for (int i = 0; i < context.SwarmSize; i++)
-        {
+        { // Process the current item selected by the i index.
             if (i != HubIndex)
             {
                 builder.AddEdge(HubIndex, i);
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up HubAndSpokeTopology.

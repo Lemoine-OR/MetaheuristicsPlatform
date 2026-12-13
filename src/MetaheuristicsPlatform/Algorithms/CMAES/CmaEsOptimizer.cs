@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES;
 /// </summary>
 public sealed class CmaEsOptimizer :
     IMetaheuristic<double[], CmaEsParameters>
-{
+{ // Keep the implementation and owned state for CmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -25,14 +25,14 @@ public sealed class CmaEsOptimizer :
                 MetaheuristicSolutionModel.Population,
             Families =
                 MetaheuristicFamily.Evolutionary,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.MemoryBased,
             SearchSpaces =
                 SearchSpaceKind.Continuous,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 CmaEsReferences.HansenOstermeier2001,
                 CmaEsReferences.HansenMullerKoumoutsakos2003
@@ -61,7 +61,7 @@ public sealed class CmaEsOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -81,7 +81,7 @@ public sealed class CmaEsOptimizer :
 
         if (dimension <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "CMA-ES requires a positive search-space dimension.");
         }
 
@@ -103,7 +103,7 @@ public sealed class CmaEsOptimizer :
 
         if (mu <= 0 || mu > lambda)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parameters.ParentCount),
                 "Resolved CMA-ES parent count must lie in [1,lambda].");
         }
@@ -114,11 +114,11 @@ public sealed class CmaEsOptimizer :
         double squaredWeightSum = 0.0;
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
-        {
+        { // Process the current item selected by the i index.
             squaredWeightSum +=
                 weights[i] *
                 weights[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         double muEffective =
             1.0 /
@@ -188,11 +188,11 @@ public sealed class CmaEsOptimizer :
             new double[dimension];
 
         for (int i = 0; i < dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             covariance[(i * dimension) + i] = 1.0;
             eigenvectors[(i * dimension) + i] = 1.0;
             axisScales[i] = 1.0;
-        }
+        } // Finish the current indexed update before advancing i.
 
         double conditionNumber = 1.0;
 
@@ -215,7 +215,7 @@ public sealed class CmaEsOptimizer :
             new int[lambda];
 
         for (int k = 0; k < lambda; k++)
-        {
+        { // Process the current item selected by the k index.
             population[k] =
                 new double[dimension];
 
@@ -223,7 +223,7 @@ public sealed class CmaEsOptimizer :
                 new double[dimension];
 
             order[k] = k;
-        }
+        } // Finish the current indexed update before advancing k.
 
         double[] z =
             new double[dimension];
@@ -248,7 +248,7 @@ public sealed class CmaEsOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         CmaEsState state =
             new(
@@ -259,12 +259,12 @@ public sealed class CmaEsOptimizer :
                 ConditionNumberEstimate: conditionNumber,
                 GenerationBestFitness: null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int generation = 1;
              generation <= parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double[] oldMean =
@@ -274,7 +274,7 @@ public sealed class CmaEsOptimizer :
                 null;
 
             for (int k = 0; k < lambda; k++)
-            {
+            { // Process the current item selected by the k index.
                 gaussian.Fill(
                     context.Random,
                     z);
@@ -289,11 +289,11 @@ public sealed class CmaEsOptimizer :
                     population[k];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     candidate[i] =
                         oldMean[i] +
                         (sigma * transformed[i]);
-                }
+                } // Finish the current indexed update before advancing i.
 
                 continuousProblem.SearchSpace.Clamp(
                     candidate.AsSpan());
@@ -302,12 +302,12 @@ public sealed class CmaEsOptimizer :
                     normalizedSteps[k];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     step[i] =
                         (candidate[i] -
                          oldMean[i]) /
                         sigma;
-                }
+                } // Finish the current indexed update before advancing i.
 
                 state =
                     new CmaEsState(
@@ -319,13 +319,13 @@ public sealed class CmaEsOptimizer :
                         GenerationBestFitness: generationBest);
 
                 double objective =
-                    context.Evaluate(
-                        candidate,
-                        state);
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                        candidate, // Evaluate the proposed candidate through the run's accounting context.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (!double.IsFinite(objective))
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "CMA-ES requires finite objective values.");
                 }
 
@@ -349,9 +349,9 @@ public sealed class CmaEsOptimizer :
                     // No covariance/mean update from a partial generation.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         partialStop,
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
-            }
+            } // Finish the current indexed update before advancing k.
 
             Array.Sort(
                 order,
@@ -367,7 +367,7 @@ public sealed class CmaEsOptimizer :
                 mean.Length);
 
             for (int rank = 0; rank < mu; rank++)
-            {
+            { // Process the current item selected by the rank index.
                 int index =
                     order[rank];
 
@@ -378,20 +378,20 @@ public sealed class CmaEsOptimizer :
                     population[index];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     mean[i] +=
                         weight *
                         candidate[i];
-                }
-            }
+                } // Finish the current indexed update before advancing i.
+            } // Finish the current indexed update before advancing rank.
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 deltaMean[i] =
                     (mean[i] -
                      oldMean[i]) /
                     sigma;
-            }
+            } // Finish the current indexed update before advancing i.
 
             CmaEsSymmetricEigenSolver.ApplyInverseSquareRoot(
                 eigenvectors,
@@ -406,13 +406,13 @@ public sealed class CmaEsOptimizer :
                     muEffective);
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 pSigma[i] =
                     ((1.0 - cSigma) *
                      pSigma[i]) +
                     (sigmaPathScale *
                      whitenedDelta[i]);
-            }
+            } // Finish the current indexed update before advancing i.
 
             double pSigmaNorm =
                 EuclideanNorm(pSigma);
@@ -442,13 +442,13 @@ public sealed class CmaEsOptimizer :
                     : 0.0;
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 pC[i] =
                     ((1.0 - cC) *
                      pC[i]) +
                     (covariancePathScale *
                      deltaMean[i]);
-            }
+            } // Finish the current indexed update before advancing i.
 
             double oldCovarianceFactor =
                 1.0 -
@@ -463,11 +463,11 @@ public sealed class CmaEsOptimizer :
             for (int row = 0;
                  row < dimension;
                  row++)
-            {
+            { // Process the current item selected by the row index.
                 for (int column = 0;
                      column <= row;
                      column++)
-                {
+                { // Process the current item selected by the column index.
                     int rc =
                         (row * dimension) +
                         column;
@@ -486,7 +486,7 @@ public sealed class CmaEsOptimizer :
                     for (int rank = 0;
                          rank < mu;
                          rank++)
-                    {
+                    { // Process the current item selected by the rank index.
                         int index =
                             order[rank];
 
@@ -497,7 +497,7 @@ public sealed class CmaEsOptimizer :
                             weights[rank] *
                             step[row] *
                             step[column];
-                    }
+                    } // Finish the current indexed update before advancing rank.
 
                     updated +=
                         cMu *
@@ -505,7 +505,7 @@ public sealed class CmaEsOptimizer :
 
                     if (!double.IsFinite(updated))
                     {
-                        throw new InvalidOperationException(
+                        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "CMA-ES covariance update became non-finite.");
                     }
 
@@ -516,8 +516,8 @@ public sealed class CmaEsOptimizer :
                         (column * dimension) +
                         row] =
                         updated;
-                }
-            }
+                } // Finish the current indexed update before advancing column.
+            } // Finish the current indexed update before advancing row.
 
             sigma *=
                 Math.Exp(
@@ -528,7 +528,7 @@ public sealed class CmaEsOptimizer :
             if (!double.IsFinite(sigma) ||
                 sigma <= 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "CMA-ES step-size adaptation produced an invalid sigma.");
             }
 
@@ -548,7 +548,7 @@ public sealed class CmaEsOptimizer :
             if (!double.IsFinite(conditionNumber) ||
                 conditionNumber <= 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "CMA-ES covariance condition estimate is invalid.");
             }
 
@@ -572,16 +572,16 @@ public sealed class CmaEsOptimizer :
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     generationStop,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing generation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumCmaEsGenerations",
                 "The configured CMA-ES generation limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static double[] BuildPositiveWeights(
         int parentCount)
@@ -594,7 +594,7 @@ public sealed class CmaEsOptimizer :
         for (int rank = 0;
              rank < parentCount;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             double weight =
                 Math.Log(
                     parentCount + 0.5) -
@@ -605,15 +605,15 @@ public sealed class CmaEsOptimizer :
 
             sum +=
                 weight;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         for (int rank = 0;
              rank < parentCount;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             weights[rank] /=
                 sum;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         return weights;
     }
@@ -629,7 +629,7 @@ public sealed class CmaEsOptimizer :
         {
             if (parameters.InitialMean.Length != dimension)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "InitialMean dimension does not match the search space.",
                     nameof(parameters));
             }
@@ -639,7 +639,7 @@ public sealed class CmaEsOptimizer :
 
             if (!searchSpace.Contains(mean))
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(parameters),
                     "InitialMean must belong to the bounded search space.");
             }
@@ -657,11 +657,11 @@ public sealed class CmaEsOptimizer :
             searchSpace.UpperBounds;
 
         for (int i = 0; i < dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             center[i] =
                 0.5 *
                 (lower[i] + upper[i]);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return center;
     }
@@ -684,14 +684,14 @@ public sealed class CmaEsOptimizer :
         double squaredWidthSum = 0.0;
 
         for (int i = 0; i < searchSpace.Dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             double width =
                 upper[i] -
                 lower[i];
 
             squaredWidthSum +=
                 width * width;
-        }
+        } // Finish the current indexed update before advancing i.
 
         double rmsWidth =
             Math.Sqrt(
@@ -705,7 +705,7 @@ public sealed class CmaEsOptimizer :
         if (!double.IsFinite(sigma) ||
             sigma <= 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to derive a valid default CMA-ES initial step size.");
         }
 
@@ -718,11 +718,11 @@ public sealed class CmaEsOptimizer :
         double squared = 0.0;
 
         for (int i = 0; i < vector.Length; i++) // Visit each element of vector in index order.
-        {
+        { // Process the current item selected by the i index.
             squared +=
                 vector[i] *
                 vector[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(squared);
     }
@@ -744,4 +744,4 @@ public sealed class CmaEsOptimizer :
 
         return 0;
     }
-}
+} // End the scope of the members that make up CmaEsOptimizer.

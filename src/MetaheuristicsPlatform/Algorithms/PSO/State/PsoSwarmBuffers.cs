@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.State;
 /// Allocation occurs once when the swarm is created; particle views are zero-allocation spans.
 /// </summary>
 public sealed class PsoSwarmBuffers
-{
+{ // Keep the implementation and owned state for PsoSwarmBuffers within this type.
     private readonly double[] _positions;
     private readonly double[] _velocities;
     private readonly double[] _personalBestPositions;
@@ -156,10 +156,10 @@ public sealed class PsoSwarmBuffers
     {
         if ((uint)particle >= (uint)SwarmSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(particle));
         }
 
         return particle * Dimension;
     }
-}
+} // End the scope of the members that make up PsoSwarmBuffers.

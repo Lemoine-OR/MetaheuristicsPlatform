@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Hype;
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class HypeOptimizer :
     IMultiobjectiveOptimizer<HypeParameters>
-{
+{ // Keep the implementation and owned state for HypeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -38,7 +38,7 @@ public sealed class HypeOptimizer :
         HypeParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -65,7 +65,7 @@ public sealed class HypeOptimizer :
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignEstimatedHypervolumeFitness(
@@ -79,7 +79,7 @@ public sealed class HypeOptimizer :
 
             while (offspring.Count <
                    parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
@@ -117,7 +117,7 @@ public sealed class HypeOptimizer :
                         problem,
                         child,
                         ref evaluations));
-            }
+            } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
                 new(population.Count + offspring.Count);
@@ -132,7 +132,7 @@ public sealed class HypeOptimizer :
                     parameters.HypervolumeSamples,
                     problem.ObjectiveSenses,
                     random);
-        }
+        } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
@@ -141,7 +141,7 @@ public sealed class HypeOptimizer :
             evaluations,
             parameters.MaximumGenerations,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static List<MoCandidate> EnvironmentalSelection(
         IReadOnlyList<MoCandidate> union,
@@ -156,7 +156,7 @@ public sealed class HypeOptimizer :
                 .ToList();
 
         while (working.Count > size)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             List<List<MoCandidate>> fronts =
                 MultiobjectiveToolkit.SortFronts(
                     working,
@@ -184,7 +184,7 @@ public sealed class HypeOptimizer :
                     .First();
 
             working.Remove(remove);
-        }
+        } // Return to the condition before attempting another pass.
 
         return working;
     }
@@ -215,14 +215,14 @@ public sealed class HypeOptimizer :
             new double[candidates.Count][];
 
         for (int i = 0; i < candidates.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             points[i] =
                 new double[objectives];
 
             for (int objective = 0;
                  objective < objectives;
                  objective++)
-            {
+            { // Process the current item selected by the objective index.
                 double value =
                     MultiobjectiveToolkit.Normalize(
                         candidates[i].Objectives[objective],
@@ -238,13 +238,13 @@ public sealed class HypeOptimizer :
                     Math.Max(
                         upper[objective],
                         value);
-            }
-        }
+            } // Finish the current indexed update before advancing objective.
+        } // Finish the current indexed update before advancing i.
 
         for (int objective = 0;
              objective < objectives;
              objective++)
-        {
+        { // Process the current item selected by the objective index.
             double span =
                 upper[objective] -
                 lower[objective];
@@ -256,7 +256,7 @@ public sealed class HypeOptimizer :
                     Math.Max(
                         span,
                         1e-9));
-        }
+        } // Finish the current indexed update before advancing objective.
 
         double[] contribution =
             new double[candidates.Count];
@@ -267,7 +267,7 @@ public sealed class HypeOptimizer :
         int[] dominators = new int[points.Length];
 
         for (int draw = 0; draw < samples; draw++)
-        {
+        { // Process the current item selected by the draw index.
             for (int objective = 0;
                  objective < objectives;
                  objective++)
@@ -281,7 +281,7 @@ public sealed class HypeOptimizer :
             int dominatorCount = 0;
 
             for (int i = 0; i < points.Length; i++) // Visit each element of points in index order.
-            {
+            { // Process the current item selected by the i index.
                 bool dominates = true;
 
                 for (int objective = 0;
@@ -296,7 +296,7 @@ public sealed class HypeOptimizer :
 
                 if (dominates)
                     dominators[dominatorCount++] = i;
-            }
+            } // Finish the current indexed update before advancing i.
 
             if (dominatorCount == 0)
                 continue;
@@ -307,11 +307,11 @@ public sealed class HypeOptimizer :
 
             for (int i = 0; i < dominatorCount; i++)
                 contribution[dominators[i]] += credit;
-        }
+        } // Finish the current indexed update before advancing draw.
 
         for (int i = 0; i < candidates.Count; i++)
             candidates[i].Fitness =
                 contribution[i] /
                 samples;
     }
-}
+} // End the scope of the members that make up HypeOptimizer.

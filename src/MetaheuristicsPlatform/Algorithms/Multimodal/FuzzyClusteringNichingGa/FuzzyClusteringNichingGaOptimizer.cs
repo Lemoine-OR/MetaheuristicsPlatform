@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa;
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class FuzzyClusteringNichingGaOptimizer :
     IMultimodalOptimizer<FuzzyClusteringNichingGaParameters>
-{
+{ // Keep the implementation and owned state for FuzzyClusteringNichingGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -23,7 +23,7 @@ public sealed class FuzzyClusteringNichingGaOptimizer :
             Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     FuzzyClusteringNichingGaOptimizerReferences.Primary
@@ -41,7 +41,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     FuzzyClusteringNichingGaParameters parameters, // Algorithm-specific configuration for this run.
     OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
     CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-{
+{ // Enter the optimization pipeline for the supplied problem and controls.
     ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
     ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
     parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -68,14 +68,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     for (int generation = 0;
          generation < parameters.MaximumGenerations;
          generation++)
-    {
+    { // Process the current item selected by the generation index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         List<MultimodalCandidate> offspring =
             new(parameters.PopulationSize);
 
         while (offspring.Count < parameters.PopulationSize)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             MultimodalCandidate first =
                 population[
                     random.NextInt32(
@@ -107,7 +107,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     problem,
                     child,
                     ref evaluations));
-        }
+        } // Return to the condition before attempting another pass.
 
         List<MultimodalCandidate> union =
             new(population.Count + offspring.Count);
@@ -117,7 +117,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         population =
             SelectByFuzzyClusters(union, parameters.PopulationSize, parameters.ClusterCount, parameters.Fuzziness, problem.Sense);
-    }
+    } // Finish the current indexed update before advancing generation.
 
     return new MultimodalOptimizationResult(
         MultimodalToolkit.ExtractDistinctOptima(
@@ -128,7 +128,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         evaluations,
         parameters.MaximumGenerations,
         seed);
-}
+} // End the run after its result or stopping path has been resolved.
 
     private static List<MultimodalCandidate> SelectByFuzzyClusters(
         IReadOnlyList<MultimodalCandidate> population,
@@ -201,7 +201,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             new int[population.Count];
 
         for (int iteration = 0; iteration < 5; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             double[][] weighted =
                 centers
                     .Select(center =>
@@ -212,14 +212,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 new double[clusterCount];
 
             for (int i = 0; i < population.Count; i++)
-            {
+            { // Process the current item selected by the i index.
                 double[] memberships =
                     new double[clusterCount];
 
                 double sum = 0.0;
 
                 for (int c = 0; c < clusterCount; c++)
-                {
+                { // Process the current item selected by the c index.
                     double distance =
                         Math.Max(
                             MultimodalToolkit.Distance(
@@ -233,13 +233,13 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                             2.0 / (fuzziness - 1.0));
 
                     sum += memberships[c];
-                }
+                } // Finish the current indexed update before advancing c.
 
                 int best = 0;
                 double bestMembership = -1.0;
 
                 for (int c = 0; c < clusterCount; c++)
-                {
+                { // Process the current item selected by the c index.
                     double membership =
                         memberships[c] / sum;
 
@@ -262,10 +262,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         weighted[c][d] +=
                             weight *
                             population[i].Position[d];
-                }
+                } // Finish the current indexed update before advancing c.
 
                 assignment[i] = best;
-            }
+            } // Finish the current indexed update before advancing i.
 
             for (int c = 0; c < clusterCount; c++)
                 if (weights[c] > 0.0)
@@ -275,9 +275,9 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         centers[c][d] =
                             weighted[c][d] /
                             weights[c];
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return assignment;
     }
 
-}
+} // End the scope of the members that make up FuzzyClusteringNichingGaOptimizer.

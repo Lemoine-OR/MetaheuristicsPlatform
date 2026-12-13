@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     ISimulatedAnnealingStatisticalCoolingSchedule
-{
+{ // Keep the implementation and owned state for AartsVanLaarhovenStatisticalCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="delta">Parameter controlling the magnitude of the statistical temperature update.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -20,7 +20,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         if (!double.IsFinite(delta) ||
             delta <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(delta));
         }
 
@@ -68,7 +68,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     {
         if (context.LevelObjectiveSamples < 2)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Aarts-van Laarhoven cooling requires at least two objective samples in the completed temperature level.");
         }
 
@@ -78,7 +78,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         if (!double.IsFinite(variance) ||
             variance < 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Aarts-van Laarhoven cooling requires a finite non-negative level objective variance.");
         }
 
@@ -88,4 +88,4 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
                     0.0,
                     variance));
     }
-}
+} // End the scope of the members that make up AartsVanLaarhovenStatisticalCoolingSchedule.

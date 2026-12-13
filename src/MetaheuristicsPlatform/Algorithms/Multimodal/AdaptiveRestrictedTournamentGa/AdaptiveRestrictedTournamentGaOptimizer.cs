@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournam
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class AdaptiveRestrictedTournamentGaOptimizer :
     IMultimodalOptimizer<AdaptiveRestrictedTournamentGaParameters>
-{
+{ // Keep the implementation and owned state for AdaptiveRestrictedTournamentGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -23,7 +23,7 @@ public sealed class AdaptiveRestrictedTournamentGaOptimizer :
             Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     AdaptiveRestrictedTournamentGaOptimizerReferences.Primary
@@ -41,7 +41,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         AdaptiveRestrictedTournamentGaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -65,7 +65,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int window =
@@ -83,7 +83,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             for (int childIndex = 0;
                  childIndex < parameters.PopulationSize;
                  childIndex++)
-            {
+            { // Process the current item selected by the childIndex index.
                 MultimodalCandidate first =
                     population[random.NextInt32(population.Count)];
 
@@ -124,8 +124,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         population[competitor].Objective,
                         problem.Sense))
                     population[competitor] = offspring;
-            }
-        }
+            } // Finish the current indexed update before advancing childIndex.
+        } // Finish the current indexed update before advancing generation.
 
         return new MultimodalOptimizationResult(
             MultimodalToolkit.ExtractDistinctOptima(
@@ -136,7 +136,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             evaluations,
             parameters.MaximumGenerations,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static int AdaptiveRestrictedCompetitor(
         IReadOnlyList<MultimodalCandidate> population,
@@ -153,7 +153,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 offspring);
 
         for (int i = 1; i < window; i++)
-        {
+        { // Process the current item selected by the i index.
             int index =
                 random.NextInt32(population.Count);
 
@@ -167,8 +167,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 bestDistance = distance;
                 best = index;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return best;
     }
-}
+} // End the scope of the members that make up AdaptiveRestrictedTournamentGaOptimizer.

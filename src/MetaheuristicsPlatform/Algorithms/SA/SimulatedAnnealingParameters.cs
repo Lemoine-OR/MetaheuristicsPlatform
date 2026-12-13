@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// <summary>Defines the settings passed to the Simulated Annealing implementation.</summary>
 public sealed class SimulatedAnnealingParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for SimulatedAnnealingParameters within this type.
     /// <summary>Effective temperature supplied at the start of cooling.</summary>
     public double InitialTemperature { get; init; } =
         1.0;
@@ -91,7 +91,7 @@ public sealed class SimulatedAnnealingParameters :
                 InitialTemperature) ||
             InitialTemperature <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialTemperature));
         }
 
@@ -99,27 +99,27 @@ public sealed class SimulatedAnnealingParameters :
                 MinimumTemperature) ||
             MinimumTemperature <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumTemperature));
         }
 
         if (MinimumTemperature >=
             InitialTemperature)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumTemperature),
                 "Minimum temperature must be smaller than initial temperature.");
         }
 
         if (TransitionsPerTemperatureLevel <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(TransitionsPerTemperatureLevel));
         }
 
         if (MaximumConsecutiveSamplingFailures <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumConsecutiveSamplingFailures));
         }
 
@@ -129,7 +129,7 @@ public sealed class SimulatedAnnealingParameters :
         if (schedule is ISimulatedAnnealingStatisticalCoolingSchedule &&
             TransitionsPerTemperatureLevel < 2)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(TransitionsPerTemperatureLevel),
                 "Statistical cooling schedules require at least two transitions per temperature level.");
         }
@@ -137,7 +137,7 @@ public sealed class SimulatedAnnealingParameters :
 
     internal ISimulatedAnnealingCoolingSchedule
         CreateCoolingSchedule()
-    {
+    { // Prepare the inputs and configuration assembled by CreateCoolingSchedule.
         if (CustomCoolingSchedule is not null)
         {
             return
@@ -187,8 +187,8 @@ public sealed class SimulatedAnnealingParameters :
                         TrikiTargetMeanObjectiveDecrease),
 
                 _ =>
-                    throw new ArgumentOutOfRangeException(
+                    throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(CoolingSchedule))
             };
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up SimulatedAnnealingParameters.

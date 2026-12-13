@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// <typeparam name="TCandidate">Search representation to update.</typeparam>
 /// <typeparam name="TSolution">Decoded solution accepted by the feedback operator.</typeparam>
 public interface ILamarckianFeedback<TCandidate, in TSolution>
-{
+{ // Keep the implementation and owned state for ILamarckianFeedback within this type.
     /// <summary>Writes an improvement back into the candidate representation.</summary>
     /// <param name="improvedSolution">Improved decoded solution to project.</param>
     /// <param name="candidate">Candidate that receives the projected state.</param>
@@ -15,4 +15,4 @@ public interface ILamarckianFeedback<TCandidate, in TSolution>
         TSolution improvedSolution, // Improved decoded solution to project.
         ref TCandidate candidate, // Candidate that receives the projected state.
         CancellationToken cancellationToken = default); // Token the feedback operator can observe.
-}
+} // End the scope of the members that make up ILamarckianFeedback.

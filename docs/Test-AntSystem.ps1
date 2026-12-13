@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -16,7 +16,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 $requiredFiles = @(
     "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonyContracts.cs",
@@ -56,7 +56,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $optimizer.Contains($marker)) {
         throw "Ant System validation: optimizer is missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $engine =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs"
@@ -72,7 +72,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $engine.Contains($marker)) {
         throw "Ant System validation: construction engine is missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $memory =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs"
@@ -86,7 +86,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $memory.Contains($marker)) {
         throw "Ant System validation: pheromone memory is missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $deposit =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemDepositPolicies.cs"
@@ -100,7 +100,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $deposit.Contains($marker)) {
         throw "Ant System validation: deposit policies are missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AntSystemTests.cs"
@@ -115,7 +115,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $tests.Contains($marker)) {
         throw "Ant System validation: focused test '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\ant-colony-optimization-catalog.json") |
@@ -179,7 +179,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Ant System validation: scientific page is missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 
 # ACO Markdown/Doxygen delimiter regression guard

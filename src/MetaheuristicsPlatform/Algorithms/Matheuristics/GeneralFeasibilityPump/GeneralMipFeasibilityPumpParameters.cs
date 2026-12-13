@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump
 
 /// <summary>Defines the settings passed to the General Mip Feasibility Pump implementation.</summary>
 public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for GeneralMipFeasibilityPumpParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 24; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured perturbation fraction for the search.</summary>
@@ -23,4 +23,4 @@ public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParamete
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up GeneralMipFeasibilityPumpParameters.

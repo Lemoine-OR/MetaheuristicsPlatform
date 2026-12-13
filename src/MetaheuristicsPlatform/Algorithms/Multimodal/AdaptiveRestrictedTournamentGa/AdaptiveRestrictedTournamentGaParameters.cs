@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournam
 
 /// <summary>Defines the settings passed to the Adaptive Restricted Tournament Ga implementation.</summary>
 public sealed class AdaptiveRestrictedTournamentGaParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for AdaptiveRestrictedTournamentGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
@@ -46,4 +46,4 @@ public sealed class AdaptiveRestrictedTournamentGaParameters : IMetaheuristicPar
         if (MinimumTournamentWindow < 2)
             throw new ArgumentOutOfRangeException(nameof(MinimumTournamentWindow));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up AdaptiveRestrictedTournamentGaParameters.

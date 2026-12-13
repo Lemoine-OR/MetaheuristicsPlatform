@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.IlsBanditHyperHeuris
 
 /// <summary>Defines the settings passed to the Ils Bandit Hyper Heuristic implementation.</summary>
 public sealed class IlsBanditHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IlsBanditHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -36,4 +36,4 @@ public sealed class IlsBanditHyperHeuristicParameters : IMetaheuristicParameters
         if (SubsetSize <= 0) throw new ArgumentOutOfRangeException(nameof(SubsetSize));
         if (PerturbationPeriod <= 0) throw new ArgumentOutOfRangeException(nameof(PerturbationPeriod));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up IlsBanditHyperHeuristicParameters.

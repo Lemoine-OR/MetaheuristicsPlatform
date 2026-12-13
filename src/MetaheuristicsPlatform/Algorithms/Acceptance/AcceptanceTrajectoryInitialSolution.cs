@@ -5,18 +5,18 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
 /// <summary>Creates the starting solution for stochastic acceptance-based trajectories.</summary>
 public interface IAcceptanceTrajectoryInitialSolutionGenerator<TSolution>
-{
+{ // Keep the implementation and owned state for IAcceptanceTrajectoryInitialSolutionGenerator within this type.
     /// <summary>Produces a starting solution for the supplied problem.</summary>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The starting solution.</returns>
     TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random); // Produces a starting solution for the supplied problem.
-}
+} // End the scope of the members that make up IAcceptanceTrajectoryInitialSolutionGenerator.
 
 /// <summary>Delegate-backed acceptance-trajectory initial-solution generator.</summary>
 public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSolution> :
     IAcceptanceTrajectoryInitialSolutionGenerator<TSolution>
-{
+{ // Keep the implementation and owned state for DelegateAcceptanceTrajectoryInitialSolutionGenerator within this type.
     private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -33,9 +33,9 @@ public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSoluti
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The starting solution.</returns>
     public TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random) // Produces a starting solution for the supplied problem.
-    {
+    { // Prepare the inputs and configuration assembled by Create.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         return _factory(problem, random);
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up DelegateAcceptanceTrajectoryInitialSolutionGenerator.

@@ -10,25 +10,25 @@ public sealed class AdvancedScatterSearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void AdvancedComponentIdsAreStable()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "ss.refset.update.dynamic-refresh",
-            ScatterSearchComponentIds.DynamicRefSetRefresh);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ss.refset.update.dynamic-refresh", // Supply the expected value from the fixture's contract.
+            ScatterSearchComponentIds.DynamicRefSetRefresh); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "ss.refset.update.two-tier",
-            ScatterSearchComponentIds.TwoTierRefSetUpdate);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ss.refset.update.two-tier", // Supply the expected value from the fixture's contract.
+            ScatterSearchComponentIds.TwoTierRefSetUpdate); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "ss.refset.rebuild.max-min",
-            ScatterSearchComponentIds.MaxMinRefSetRebuild);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ss.refset.rebuild.max-min", // Supply the expected value from the fixture's contract.
+            ScatterSearchComponentIds.MaxMinRefSetRebuild); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "ss.diversity.minimum-distance",
-            ScatterSearchComponentIds.MinimumDiversity);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ss.diversity.minimum-distance", // Supply the expected value from the fixture's contract.
+            ScatterSearchComponentIds.MinimumDiversity); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "ss.subsets.glover-types-1-4",
-            ScatterSearchComponentIds.GloverSubsetTypesOneToFour);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ss.subsets.glover-types-1-4", // Supply the expected value from the fixture's contract.
+            ScatterSearchComponentIds.GloverSubsetTypesOneToFour); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -77,8 +77,8 @@ public sealed class AdvancedScatterSearchTests
                 new ImmutableSolutionCloner<int>());
 
         Assert.True(accepted);
-        Assert.Contains(
-            referenceSet.Skip(2),
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            referenceSet.Skip(2), // Supply the value or collection used by this containment assertion.
             point => point.Solution == 500);
     } // End the scenario after all assertions have been evaluated.
 
@@ -250,8 +250,8 @@ public sealed class AdvancedScatterSearchTests
         Assert.DoesNotContain(
             referenceSet.Skip(2),
             point => point.Solution == 100);
-        Assert.Contains(
-            referenceSet.Skip(2),
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            referenceSet.Skip(2), // Supply the value or collection used by this containment assertion.
             point => point.Solution == 105);
     } // End the scenario after all assertions have been evaluated.
 

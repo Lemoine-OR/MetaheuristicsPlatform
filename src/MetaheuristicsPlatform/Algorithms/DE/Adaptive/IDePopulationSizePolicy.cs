@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 
 /// <summary>Defines how an adaptive DE run selects its target population size.</summary>
 public interface IDePopulationSizePolicy // Defines how an adaptive DE run selects its target population size.
-{
+{ // Keep the implementation and owned state for IDePopulationSizePolicy within this type.
     /// <summary>Gets the stable identifier of the population-size policy.</summary>
     string Id { get; } // Gets the stable identifier of the population-size policy.
 
@@ -11,4 +11,4 @@ public interface IDePopulationSizePolicy // Defines how an adaptive DE run selec
     /// <returns>The target number of active candidates.</returns>
     int GetTargetPopulationSize( // Selects the target population size for the supplied run state.
         in DePopulationSizeContext context); // Run state available to the population-size schedule.
-}
+} // End the scope of the members that make up IDePopulationSizePolicy.

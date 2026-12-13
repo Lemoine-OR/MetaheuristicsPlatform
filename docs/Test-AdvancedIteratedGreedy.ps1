@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -15,16 +15,16 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
-function Require-Contains([string]$Relative,[string[]]$Markers) {
+function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
-    foreach($marker in $Markers) {
+    foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if(-not $text.Contains($marker)) {
             throw "Advanced Iterated Greedy validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -35,35 +35,35 @@ if([version]([string]$version.version) -lt [version]"0.38.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\AdvancedIteratedGreedyStrategies.cs" @(
-        "IIteratedGreedyDestructionSizePolicy",
-        "FixedIteratedGreedyDestructionSizePolicy",
-        "StagnationEscalatingIteratedGreedyDestructionSizePolicy",
-        "IIteratedGreedyPartialSolutionImprovement",
-        "DelegateIteratedGreedyPartialSolutionImprovement"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\AdvancedIteratedGreedyStrategies.cs" @( # Resolve this input relative to the repository before testing its content.
+        "IIteratedGreedyDestructionSizePolicy", # Require this specific source or documentation marker in the checked file.
+        "FixedIteratedGreedyDestructionSizePolicy", # Require this specific source or documentation marker in the checked file.
+        "StagnationEscalatingIteratedGreedyDestructionSizePolicy", # Require this specific source or documentation marker in the checked file.
+        "IIteratedGreedyPartialSolutionImprovement", # Require this specific source or documentation marker in the checked file.
+        "DelegateIteratedGreedyPartialSolutionImprovement" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyOptimizer.cs" @(
-        "_destructionSizePolicy",
-        "_partialSolutionImprovement",
-        "IteratedGreedyDestructionSizeContext",
-        "_destructionSizePolicy.SelectDestructionSize",
-        "_partialSolutionImprovement?.Improve",
-        "candidateObjective,",
-        "context.EvaluateStopping(state)",
-        "improvementCountBeforeIteration"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        "_destructionSizePolicy", # Require this specific source or documentation marker in the checked file.
+        "_partialSolutionImprovement", # Require this specific source or documentation marker in the checked file.
+        "IteratedGreedyDestructionSizeContext", # Require this specific source or documentation marker in the checked file.
+        "_destructionSizePolicy.SelectDestructionSize", # Require this specific source or documentation marker in the checked file.
+        "_partialSolutionImprovement?.Improve", # Require this specific source or documentation marker in the checked file.
+        "candidateObjective,", # Require this specific source or documentation marker in the checked file.
+        "context.EvaluateStopping(state)", # Require this specific source or documentation marker in the checked file.
+        "improvementCountBeforeIteration" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\AdvancedIteratedGreedyTests.cs" @(
-        "StagnationEscalatingDestructionSizeIncreasesAndCaps",
-        "LegacyConstructorKeepsFixedParameterDestructionSize",
-        "AdaptiveDestructionUsesBestSoFarStagnation",
-        "PartialImprovementRunsStrictlyBetweenDestroyAndReconstruct",
-        "StoppingAfterCandidateEvaluationSeesFiniteLastCandidateObjective",
-        "ReviewedReferenceAuthorsAreExact"
-    )
+    "tests\MetaheuristicsPlatform.Tests\AdvancedIteratedGreedyTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "StagnationEscalatingDestructionSizeIncreasesAndCaps", # Require this specific source or documentation marker in the checked file.
+        "LegacyConstructorKeepsFixedParameterDestructionSize", # Require this specific source or documentation marker in the checked file.
+        "AdaptiveDestructionUsesBestSoFarStagnation", # Require this specific source or documentation marker in the checked file.
+        "PartialImprovementRunsStrictlyBetweenDestroyAndReconstruct", # Require this specific source or documentation marker in the checked file.
+        "StoppingAfterCandidateEvaluationSeesFiniteLastCandidateObjective", # Require this specific source or documentation marker in the checked file.
+        "ReviewedReferenceAuthorsAreExact" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $references =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyReferences.cs"
@@ -86,7 +86,7 @@ foreach($marker in @( # Check each required content marker against the generated
     if(-not $references.Contains($marker)) {
         throw "Advanced Iterated Greedy validation: reference source is missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if($references.Contains("Reviewed advanced Iterated Greedy lineage") -or
    $references.Contains("Reviewed adaptive Iterated Greedy lineage")) {
@@ -131,26 +131,26 @@ foreach($id in @(
 }
 
 Require-Contains `
-    "docs\pages\components\advanced-iterated-greedy-strategies.md" @(
-        "@page advanced_iterated_greedy_strategies",
-        "## Executable generic components",
-        "ig.destruction.stagnation-escalating",
-        "ig.partial-improvement.hook",
-        "10.1016/j.eswa.2025.130422"
-    )
+    "docs\pages\components\advanced-iterated-greedy-strategies.md" @( # Resolve this input relative to the repository before testing its content.
+        "@page advanced_iterated_greedy_strategies", # Require this specific source or documentation marker in the checked file.
+        "## Executable generic components", # Require the named section in the checked documentation.
+        "ig.destruction.stagnation-escalating", # Require the stable component key used by discovery and documentation.
+        "ig.partial-improvement.hook", # Require the stable component key used by discovery and documentation.
+        "10.1016/j.eswa.2025.130422" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\Build-AdvancedIteratedGreedyDocumentation.ps1" @(
-        "advanced-iterated-greedy-catalog.json",
-        "advanced-iterated-greedy-strategies.html",
-        "formulaMode",
+    "docs\Build-AdvancedIteratedGreedyDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
+        "advanced-iterated-greedy-catalog.json", # Require this specific source or documentation marker in the checked file.
+        "advanced-iterated-greedy-strategies.html", # Require this specific source or documentation marker in the checked file.
+        "formulaMode", # Require this specific source or documentation marker in the checked file.
         "formula-note", # Require the documented markup used for prose attached to a formula.
-        "mathjax@3.2.2/es5/tex-chtml.js",
-        "headingMarker",
-        "sectionMarker",
-        "LastIndexOf",
-        "Insert("
-    )
+        "mathjax@3.2.2/es5/tex-chtml.js", # Require this specific source or documentation marker in the checked file.
+        "headingMarker", # Require this specific source or documentation marker in the checked file.
+        "sectionMarker", # Require this specific source or documentation marker in the checked file.
+        "LastIndexOf", # Require this specific source or documentation marker in the checked file.
+        "Insert(" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $documentationBuilder =
     Read-Utf8 "docs\Build-AdvancedIteratedGreedyDocumentation.ps1"
@@ -163,14 +163,14 @@ if($documentationBuilder.Contains($legacyRenderedMarker)) {
 }
 
 Require-Contains `
-    "docs\pages\algorithms\iterated-greedy-ruiz-stutzle-2007.md" @(
-        "@subpage advanced_iterated_greedy_strategies"
-    )
+    "docs\pages\algorithms\iterated-greedy-ruiz-stutzle-2007.md" @( # Resolve this input relative to the repository before testing its content.
+        "@subpage advanced_iterated_greedy_strategies" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "README.md" @(
-    "Advanced Iterated Greedy Strategies",
-    "components/advanced-iterated-greedy-strategies.html",
-    "ig.*"
-)
+    "Advanced Iterated Greedy Strategies", # Require this specific source or documentation marker in the checked file.
+    "components/advanced-iterated-greedy-strategies.html", # Require this specific source or documentation marker in the checked file.
+    "ig.*" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Write-Host "Advanced Iterated Greedy validation passed: 5 executable generic ig.* components + 9 scientifically reviewed complete variants; v0.37 audit fixes incorporated without changing the canonical public algorithm count." -ForegroundColor Green

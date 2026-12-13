@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// in the provider rather than assuming that an arbitrary hash is injective.
 /// </remarks>
 public interface ITabuSearchSolutionSignatureProvider<TSolution>
-{
+{ // Keep the implementation and owned state for ITabuSearchSolutionSignatureProvider within this type.
     /// <summary>Computes the domain-owned repetition key for a solution.</summary>
     /// <param name="solution">Visited solution whose configuration is represented.</param>
     /// <returns>The stable 64-bit configuration signature.</returns>
     ulong GetSignature(in TSolution solution); // Computes the domain-owned repetition key for a solution.
-}
+} // End the scope of the members that make up ITabuSearchSolutionSignatureProvider.

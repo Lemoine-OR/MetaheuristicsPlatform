@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Knea;
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class KneaOptimizer :
     IMultiobjectiveOptimizer<KneaParameters>
-{
+{ // Keep the implementation and owned state for KneaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -38,7 +38,7 @@ public sealed class KneaOptimizer :
         KneaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -65,7 +65,7 @@ public sealed class KneaOptimizer :
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignKneeFitness(
@@ -79,7 +79,7 @@ public sealed class KneaOptimizer :
 
             while (offspring.Count <
                    parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
@@ -115,7 +115,7 @@ public sealed class KneaOptimizer :
                         problem,
                         child,
                         ref evaluations));
-            }
+            } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
                 new(population.Count + offspring.Count);
@@ -130,7 +130,7 @@ public sealed class KneaOptimizer :
                     parameters.KneeNeighbors,
                     parameters.KneePreference,
                     problem.ObjectiveSenses);
-        }
+        } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
@@ -139,7 +139,7 @@ public sealed class KneaOptimizer :
             evaluations,
             parameters.MaximumGenerations,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static List<MoCandidate> EnvironmentalSelection(
         IReadOnlyList<MoCandidate> candidates,
@@ -204,7 +204,7 @@ public sealed class KneaOptimizer :
                 .ToArray();
 
         for (int i = 0; i < candidates.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double convergence =
                 normalized[i].Sum();
 
@@ -263,7 +263,7 @@ public sealed class KneaOptimizer :
                 convergence -
                 preference *
                 kneeBonus;
-        }
+        } // Finish the current indexed update before advancing i.
     }
 
     private static double Euclidean(
@@ -273,11 +273,11 @@ public sealed class KneaOptimizer :
         double sum = 0.0;
 
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
-        {
+        { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
             sum += delta * delta;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(sum);
     }
-}
+} // End the scope of the members that make up KneaOptimizer.

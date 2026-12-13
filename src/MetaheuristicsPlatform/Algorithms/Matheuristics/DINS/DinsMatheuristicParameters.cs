@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS;
 
 /// <summary>Defines the settings passed to the Dins Matheuristic implementation.</summary>
 public sealed class DinsMatheuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for DinsMatheuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 4; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured agreement tolerance for the search.</summary>
@@ -23,4 +23,4 @@ public sealed class DinsMatheuristicParameters : IMetaheuristicParameters
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up DinsMatheuristicParameters.

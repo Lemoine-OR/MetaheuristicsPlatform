@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic;
 
 /// <summary>Parameters of the canonical GA-backed memetic algorithm.</summary>
 public sealed class MemeticAlgorithmParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for MemeticAlgorithmParameters within this type.
     /// <summary>
     /// Canonical generational GA parameters. The evolutionary engine is shared with
     /// <see cref="GenerationalGeneticAlgorithmOptimizer{TSolution}"/>.
@@ -19,4 +19,4 @@ public sealed class MemeticAlgorithmParameters : IMetaheuristicParameters
         ArgumentNullException.ThrowIfNull(GeneticAlgorithm);
         GeneticAlgorithm.Validate();
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up MemeticAlgorithmParameters.

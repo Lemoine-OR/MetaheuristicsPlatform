@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Core;
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public sealed class OptimizationContext<TSolution>
-{
+{ // Keep the implementation and owned state for OptimizationContext within this type.
     private readonly MetaheuristicDescriptor _descriptor;
     private readonly IOptimizationProblem<TSolution> _problem;
     private readonly ISolutionCloner<TSolution> _solutionCloner;
@@ -109,7 +109,7 @@ public sealed class OptimizationContext<TSolution>
     /// then returns the objective value.
     /// </summary>
     public double Evaluate(TSolution solution, object? algorithmData = null)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         EnsureRunning();
 
         double fitness = _problem.Evaluate(solution);
@@ -139,7 +139,7 @@ public sealed class OptimizationContext<TSolution>
         }
 
         return fitness;
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>
     /// Returns whether <paramref name="fitness"/> would strictly improve the
@@ -169,7 +169,7 @@ public sealed class OptimizationContext<TSolution>
 
         if (WouldImprove(fitness))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "An improving external evaluation must provide its candidate solution.");
         }
 
@@ -351,7 +351,7 @@ public sealed class OptimizationContext<TSolution>
     /// Algorithm-specific criteria use the same interface and may inspect State.AlgorithmState.
     /// </summary>
     public StoppingDecision EvaluateStopping(object? algorithmState = null)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         EnsureRunning();
         _algorithmState = algorithmState;
 
@@ -371,7 +371,7 @@ public sealed class OptimizationContext<TSolution>
 
         OptimizationState state = State;
         return _stoppingCriterion.Evaluate(in state, _problem.Sense);
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>Completes the lifecycle and creates the common result.</summary>
     public OptimizationResult<TSolution> Complete(StoppingDecision stopDecision, object? algorithmData = null) // Completes the lifecycle and creates the common result.
@@ -455,4 +455,4 @@ public sealed class OptimizationContext<TSolution>
             throw new InvalidOperationException("Optimization context has already been completed.");
         }
     }
-}
+} // End the scope of the members that make up OptimizationContext.

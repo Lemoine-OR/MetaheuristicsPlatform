@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Trajectory.Acceptance;
 /// </summary>
 public sealed class GreedyAcceptancePolicy :
     ITrajectoryAcceptancePolicy
-{
+{ // Keep the implementation and owned state for GreedyAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="acceptEqual">Whether objective ties are accepted by the greedy policy.</param>
     public GreedyAcceptancePolicy( // Creates the policy with the supplied configuration.
@@ -44,4 +44,4 @@ public sealed class GreedyAcceptancePolicy :
                 throw new ArgumentOutOfRangeException()
         };
     }
-}
+} // End the scope of the members that make up GreedyAcceptancePolicy.

@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Chooses how many future iterations a registered attribute remains tabu.
 /// </summary>
 public interface ITabuTenurePolicy
-{
+{ // Keep the implementation and owned state for ITabuTenurePolicy within this type.
     /// <summary>Selects the tenure for a tabu registration.</summary>
     /// <param name="context">Move and trajectory information available to the policy.</param>
     /// <param name="random">Run-owned source available for randomized tenure.</param>
@@ -14,4 +14,4 @@ public interface ITabuTenurePolicy
     int GetTenure( // Selects the tenure for a tabu registration.
         in TabuTenureContext context, // Move and trajectory information available to the policy.
         IRandomSource random); // Run-owned source available for randomized tenure.
-}
+} // End the scope of the members that make up ITabuTenurePolicy.

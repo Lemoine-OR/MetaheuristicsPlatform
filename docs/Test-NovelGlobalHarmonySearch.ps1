@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -17,7 +17,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -75,7 +75,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $optimizer.Contains($marker)) {
         throw "NGHS validation: implementation marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ($parameters.Contains("HarmonyMemoryConsiderationRate") -or
     $parameters.Contains("PitchAdjustmentRate") -or
@@ -192,7 +192,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "NGHS validation: page marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 Write-Host `
     "NGHS validation passed: Zou-Gao-Wu-Li 2010 bounded reflected-best position update, low-probability mutation and unconditional worst-harmony replacement executable." `

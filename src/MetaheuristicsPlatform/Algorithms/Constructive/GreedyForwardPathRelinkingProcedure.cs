@@ -17,7 +17,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
     TUndo,
     TEnumerator> : IPathRelinkingProcedure<TSolution>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for GreedyForwardPathRelinkingProcedure within this type.
     private readonly IPathRelinkingNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
     private readonly IPathRelinkingDistance<TSolution> _distance;
     private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
@@ -85,7 +85,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
         while (currentDistance > 0 &&
                pathSteps < maximumPathSteps)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TEnumerator enumerator =
@@ -100,7 +100,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             long selectedEvaluationIndex = 0;
 
             while (enumerator.MoveNext(out TMove move))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double candidateFitness =
@@ -140,11 +140,11 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                     selectedFitness = candidateFitness;
                     selectedEvaluationIndex = evaluationIndex;
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             if (!selected)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Path relinking has positive remaining distance but the domain " +
                     "neighborhood exposed no target-directed move.");
             }
@@ -161,7 +161,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
             if (nextDistance >= currentDistance)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The selected path-relinking move did not strictly decrease " +
                     "the distance to the guiding solution.");
             }
@@ -204,7 +204,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                     currentDistance == 0,
                     stepStop);
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return new PathRelinkingProcedureResult<TSolution>(
             best,
@@ -231,7 +231,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
         if (distance < 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Path-relinking distance must be non-negative.");
         }
 
@@ -243,7 +243,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         ref TSolution solution,
         double currentFitness,
         in TMove move)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
                 in solution,
@@ -253,7 +253,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         {
             if (double.IsNaN(candidateFitness))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The path-relinking delta evaluator returned NaN.");
             }
 
@@ -270,18 +270,18 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             in move);
 
         try
-        {
+        { // Protect this work with the cleanup that follows.
             double evaluatedFitness =
                 problem.Evaluate(solution);
 
             if (double.IsNaN(evaluatedFitness))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The objective returned NaN during path relinking.");
             }
 
             return evaluatedFitness;
-        }
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(
@@ -289,5 +289,5 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                 in move,
                 in undo);
         } // Complete cleanup before control leaves the protected operation.
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up GreedyForwardPathRelinkingProcedure.

@@ -26,8 +26,8 @@ public class SmpsoBenchmarks
     public int Optimize()
     {
         return new SmpsoOptimizer()
-            .Optimize(
-                _problem,
+            .Optimize( // Measure or verify the production search with the configured fixture.
+                _problem, // Supply the objective, search space, and optimization sense for this run.
                 new SmpsoParameters { MaximumIterations = 5 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions { Seed = 123456UL })
             .ParetoFront.Count;

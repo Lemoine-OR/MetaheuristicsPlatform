@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 /// </summary>
 public sealed class ClercKennedyConstrictionDynamics :
     IPsoVelocityDynamics
-{
+{ // Keep the implementation and owned state for ClercKennedyConstrictionDynamics within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="phi">Sum of the acceleration coefficients used in the constriction calculation.</param>
     /// <param name="kappa">Scaling coefficient in the constriction calculation.</param>
@@ -39,4 +39,4 @@ public sealed class ClercKennedyConstrictionDynamics :
         new(
             Chi,
             Chi);
-}
+} // End the scope of the members that make up ClercKennedyConstrictionDynamics.

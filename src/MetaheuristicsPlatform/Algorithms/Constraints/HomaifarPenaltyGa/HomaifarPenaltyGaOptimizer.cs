@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa;
 /// <summary>Implements Homaifar-Qi-Lai Penalty Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
 public sealed class HomaifarPenaltyGaOptimizer : IConstrainedOptimizer<HomaifarPenaltyGaParameters>
-{
+{ // Keep the implementation and owned state for HomaifarPenaltyGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {

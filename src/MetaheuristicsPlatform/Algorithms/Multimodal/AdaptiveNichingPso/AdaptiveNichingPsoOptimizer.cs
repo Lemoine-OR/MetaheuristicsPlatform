@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso;
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class AdaptiveNichingPsoOptimizer :
     IMultimodalOptimizer<AdaptiveNichingPsoParameters>
-{
+{ // Keep the implementation and owned state for AdaptiveNichingPsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -23,7 +23,7 @@ public sealed class AdaptiveNichingPsoOptimizer :
             Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     AdaptiveNichingPsoOptimizerReferences.Primary
@@ -41,7 +41,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     AdaptiveNichingPsoParameters parameters, // Algorithm-specific configuration for this run.
     OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
     CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-{
+{ // Enter the optimization pipeline for the supplied problem and controls.
     ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
     ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
     parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -68,21 +68,21 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     for (int iteration = 0;
          iteration < parameters.MaximumIterations;
          iteration++)
-    {
+    { // Process the current item selected by the iteration index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         double adaptiveRadius =
         AdaptiveNicheRadius(swarm);
 
         for (int i = 0; i < swarm.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double[] leaderPosition =
                 swarm[AdaptiveLeader(swarm, i, adaptiveRadius, problem.Sense)].PersonalBest;
 
             for (int d = 0;
                  d < swarm[i].Position.Length;
                  d++)
-            {
+            { // Process the current item selected by the d index.
                 swarm[i].Velocity[d] =
                     parameters.Inertia *
                     swarm[i].Velocity[d] +
@@ -101,7 +101,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         swarm[i].Velocity[d],
                         lower[d],
                         upper[d]);
-            }
+            } // Finish the current indexed update before advancing d.
 
             swarm[i].Objective =
                 problem.Evaluate(
@@ -122,8 +122,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     swarm[i].PersonalBest,
                     swarm[i].Position.Length);
             }
-        }
-    }
+        } // Finish the current indexed update before advancing i.
+    } // Finish the current indexed update before advancing iteration.
 
     List<MultimodalCandidate> archive =
         swarm
@@ -145,7 +145,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         evaluations,
         parameters.MaximumIterations,
         seed);
-}
+} // End the run after its result or stopping path has been resolved.
 
     private static double AdaptiveNicheRadius(
         IReadOnlyList<MultimodalCandidate> swarm)
@@ -169,7 +169,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 sense);
 
         for (int j = 0; j < swarm.Count; j++)
-        {
+        { // Process the current item selected by the j index.
             if (MultimodalToolkit.Distance(
                     swarm[index].Position,
                     swarm[j].Position) > radius)
@@ -185,9 +185,9 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 best = j;
                 bestKey = key;
             }
-        }
+        } // Finish the current indexed update before advancing j.
 
         return best;
     }
 
-}
+} // End the scope of the members that make up AdaptiveNichingPsoOptimizer.

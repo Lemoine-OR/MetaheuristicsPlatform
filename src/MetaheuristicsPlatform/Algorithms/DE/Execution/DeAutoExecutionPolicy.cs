@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
 /// population-metaheuristic threshold.
 /// </summary>
 public static class DeAutoExecutionPolicy
-{
+{ // Keep the implementation and owned state for DeAutoExecutionPolicy within this type.
     /// <summary>Decides whether to dispatch the iteration concurrently under the execution policy.</summary>
     /// <param name="populationSize">The number of candidates in the population.</param>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
@@ -60,7 +60,7 @@ public static class DeAutoExecutionPolicy
     {
         if (processorCount <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(processorCount));
         }
 
@@ -78,7 +78,7 @@ public static class DeAutoExecutionPolicy
     {
         if (processorCount <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(processorCount));
         }
 
@@ -86,4 +86,4 @@ public static class DeAutoExecutionPolicy
             768L,
             96L * processorCount);
     }
-}
+} // End the scope of the members that make up DeAutoExecutionPolicy.

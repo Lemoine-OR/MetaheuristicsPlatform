@@ -28,12 +28,12 @@ public class LocallyInformedPsoOptimizerBenchmarks
     public double Optimize()
     {
         return new LocallyInformedPsoOptimizer()
-            .Optimize(
-                _problem,
+            .Optimize( // Measure or verify the production search with the configured fixture.
+                _problem, // Supply the objective, search space, and optimization sense for this run.
                 new LocallyInformedPsoParameters { MaximumIterations = 2, SwarmSize = 24, NeighborhoodSize = 4 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .Optima[0].Objective;
     }

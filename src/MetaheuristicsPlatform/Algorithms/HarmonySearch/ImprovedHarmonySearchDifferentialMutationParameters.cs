@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
 /// <summary>Defines the settings passed to the Improved Harmony Search Differential Mutation implementation.</summary>
 public sealed class ImprovedHarmonySearchDifferentialMutationParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ImprovedHarmonySearchDifferentialMutationParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
     /// <summary>Configured limit on newly improvised harmonies.</summary>
@@ -36,10 +36,10 @@ public sealed class ImprovedHarmonySearchDifferentialMutationParameters : IMetah
         }
         if (HarmonyMemorySize < 3)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 "IHSDE requires at least three harmonies.");
         }
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ImprovedHarmonySearchDifferentialMutationParameters.

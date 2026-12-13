@@ -17,13 +17,13 @@ public sealed class ScatterSearchTests
                 static subset =>
                     new[] { Average(subset) });
 
-        Assert.Equal(
-            "scatter-search-marti-laguna-glover-2006",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "scatter-search-marti-laguna-glover-2006", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Equal(
-            "10.1016/j.ejor.2004.08.004",
-            ScatterSearchReferences.MartiLagunaGlover2006.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1016/j.ejor.2004.08.004", // Supply the expected value from the fixture's contract.
+            ScatterSearchReferences.MartiLagunaGlover2006.Doi); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry metadata =
             MetaheuristicCatalog.GetRequired(
@@ -87,8 +87,8 @@ public sealed class ScatterSearchTests
         Assert.All(
             subsets,
             subset =>
-                Assert.Contains(
-                    subset.Members,
+                Assert.Contains( // Require the collection or text to contain the expected evidence.
+                    subset.Members, // Supply the value or collection used by this containment assertion.
                     member => member.Solution == 2));
     } // End the scenario after all assertions have been evaluated.
 
@@ -245,9 +245,9 @@ public sealed class ScatterSearchTests
                 new MaxEvaluationsStoppingCriterion(100),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(
-            "ReferenceSetStable",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ReferenceSetStable", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
 
         Assert.True(result.Statistics.Iterations < 50);
     } // End the scenario after all assertions have been evaluated.

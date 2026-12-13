@@ -165,9 +165,9 @@ public sealed class GraspTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndRuntimeCatalogExposeCanonicalGrasp()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "grasp-feo-resende-1995",
-            MetaheuristicAlgorithmIds.Grasp);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "grasp-feo-resende-1995", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.Grasp); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired(
@@ -185,11 +185,11 @@ public sealed class GraspTests
                 new FixedConstructionProcedure(5),
                 new TargetLocalSearchProcedure());
 
-        Assert.Equal(
-            "grasp-feo-resende-1995",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "grasp-feo-resende-1995", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1007/BF01096763");

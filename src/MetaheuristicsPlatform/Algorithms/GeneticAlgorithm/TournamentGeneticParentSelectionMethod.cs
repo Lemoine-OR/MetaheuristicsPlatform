@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// </summary>
 public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
-{
+{ // Keep the implementation and owned state for TournamentGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="tournamentSize">Number of candidates compared in a selection tournament.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -39,7 +39,7 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
 
         if (population.Count == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Tournament selection requires a non-empty population.",
                 nameof(population));
         }
@@ -50,7 +50,7 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
         for (int draw = 1;
              draw < TournamentSize;
              draw++)
-        {
+        { // Process the current item selected by the draw index.
             int challengerIndex =
                 random.NextInt32(population.Count);
 
@@ -61,8 +61,8 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
                 bestIndex =
                     challengerIndex;
             }
-        }
+        } // Finish the current indexed update before advancing draw.
 
         return bestIndex;
     }
-}
+} // End the scope of the members that make up TournamentGeneticParentSelectionMethod.

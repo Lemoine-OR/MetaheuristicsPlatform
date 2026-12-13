@@ -2,12 +2,12 @@
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
     [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site") # Default generated site output to the repository's documentation directory.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Path) {
+function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this script.
     if (-not (Test-Path -LiteralPath $Path)) {
         throw "Memetic documentation: missing '$Path'."
     }
@@ -15,9 +15,9 @@ function Read-Utf8([string]$Path) {
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $Path,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
-function Write-Utf8([string]$Path,[string]$Text) {
+function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $Path
     if ($directory -and -not (Test-Path -LiteralPath $directory)) {
         New-Item -ItemType Directory -Path $directory -Force | Out-Null
@@ -27,11 +27,11 @@ function Write-Utf8([string]$Path,[string]$Text) {
         $Path,
         $Text,
         [System.Text.UTF8Encoding]::new($false))
-}
+} # Finish writing the generated text before continuing with downstream checks.
 
-function Html([string]$Value) {
+function Html([string]$Value) { # Encode data before inserting it into HTML.
     return [System.Net.WebUtility]::HtmlEncode($Value)
-}
+} # Keep the HTML encoding local to this helper.
 
 $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\memetic-algorithm-catalog.json"

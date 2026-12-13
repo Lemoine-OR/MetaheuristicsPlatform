@@ -39,7 +39,7 @@ public sealed class LargeNeighborhoodSearchTests
                 11.0,
                 11.0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             ImprovingOnlyLargeNeighborhoodAcceptancePolicy.Instance.ShouldAccept(
                 in minimizeImproving,
                 random));
@@ -49,14 +49,14 @@ public sealed class LargeNeighborhoodSearchTests
                 in minimizeEqual,
                 random));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             ImprovingOnlyLargeNeighborhoodAcceptancePolicy.Instance.ShouldAccept(
                 in maximizeImproving,
                 random));
 
-        Assert.Equal(
-            0,
-            random.NextDoubleCalls);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            random.NextDoubleCalls); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -84,25 +84,25 @@ public sealed class LargeNeighborhoodSearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            new[] { "destroy:2", "repair:2" },
-            trace);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { "destroy:2", "repair:2" }, // Supply the expected value from the fixture's contract.
+            trace); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            9,
-            result.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            9, // Supply the expected value from the fixture's contract.
+            result.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            2,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "MaximumLargeNeighborhoodSearchIterations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumLargeNeighborhoodSearchIterations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -126,9 +126,9 @@ public sealed class LargeNeighborhoodSearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            9,
-            result.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            9, // Supply the expected value from the fixture's contract.
+            result.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -153,21 +153,21 @@ public sealed class LargeNeighborhoodSearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            2,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "MaxEvaluations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaxEvaluations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            9,
-            result.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            9, // Supply the expected value from the fixture's contract.
+            result.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -192,13 +192,13 @@ public sealed class LargeNeighborhoodSearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            10,
-            result.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            result.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            10.0,
-            result.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10.0, // Supply the expected value from the fixture's contract.
+            result.BestFitness); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -210,36 +210,36 @@ public sealed class LargeNeighborhoodSearchTests
         OptimizationResult<int> second =
             RunSeeded();
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.Statistics.Evaluations,
-            second.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Evaluations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Evaluations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdCatalogAndTypedFactoryRegistrationAreAvailable()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "large-neighborhood-search-shaw-1998",
-            MetaheuristicAlgorithmIds.LargeNeighborhoodSearch);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "large-neighborhood-search-shaw-1998", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.LargeNeighborhoodSearch); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired(
                 MetaheuristicAlgorithmIds.LargeNeighborhoodSearch);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             entry.RequiresComposition);
 
-        Assert.Equal(
-            "10.1007/3-540-49481-2_30",
-            entry.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1007/3-540-49481-2_30", // Supply the expected value from the fixture's contract.
+            entry.Doi); // Read the observed result to compare against the expectation.
 
         var configured =
             new LargeNeighborhoodSearchOptimizer<int,int>(
@@ -384,7 +384,7 @@ public sealed class LargeNeighborhoodSearchTests
         {
             if (solution < 0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A partial solution was evaluated.");
             }
 

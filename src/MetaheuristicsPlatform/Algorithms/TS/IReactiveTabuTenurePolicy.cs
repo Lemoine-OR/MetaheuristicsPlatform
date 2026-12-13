@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Stateful feedback controller for Reactive Tabu Search tenure and escape requests.
 /// </summary>
 public interface IReactiveTabuTenurePolicy
-{
+{ // Keep the implementation and owned state for IReactiveTabuTenurePolicy within this type.
     /// <summary>Tabu tenure currently used by the policy.</summary>
     int CurrentTenure { get; } // Tabu tenure currently used by the policy.
     /// <summary>Moving estimate of the length of repetition cycles.</summary>
@@ -20,4 +20,4 @@ public interface IReactiveTabuTenurePolicy
 
     /// <summary>Informs the tenure policy that diversification has been acknowledged.</summary>
     void AcknowledgeDiversification(); // Informs the tenure policy that diversification has been acknowledged.
-}
+} // End the scope of the members that make up IReactiveTabuTenurePolicy.

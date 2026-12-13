@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 /// required by the matching repair operator.
 /// </summary>
 public interface ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for ILargeNeighborhoodDestroyOperator within this type.
     /// <summary>Removes selected components as part of the destruction phase.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
     /// <param name="destructionSize">Number of components requested for removal.</param>
@@ -20,13 +20,13 @@ public interface ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
         int destructionSize, // Number of components requested for removal.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random); // Run-owned random source available to the operation.
-}
+} // End the scope of the members that make up ILargeNeighborhoodDestroyOperator.
 
 /// <summary>
 /// Restores a complete evaluable solution after a Large Neighborhood Search destruction.
 /// </summary>
 public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for ILargeNeighborhoodRepairOperator within this type.
     /// <summary>Repairs the candidate after its destruction step.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
     /// <param name="removedComponents">Components removed during the preceding destruction.</param>
@@ -37,7 +37,7 @@ public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
         in TRemoved removedComponents, // Components removed during the preceding destruction.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random); // Run-owned random source available to the operation.
-}
+} // End the scope of the members that make up ILargeNeighborhoodRepairOperator.
 
 /// <summary>Delegate signature for a domain-defined LNS destruction operator.</summary>
 public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>(
@@ -49,7 +49,7 @@ public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>(
 /// <summary>Delegate-backed LNS destruction operator.</summary>
 public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved> :
     ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for DelegateLargeNeighborhoodDestroyOperator within this type.
     private readonly LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> _destroy;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -79,7 +79,7 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
             destructionSize,
             problem,
             random);
-}
+} // End the scope of the members that make up DelegateLargeNeighborhoodDestroyOperator.
 
 /// <summary>Delegate signature for a domain-defined LNS repair operator.</summary>
 public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>(
@@ -91,7 +91,7 @@ public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>(
 /// <summary>Delegate-backed LNS repair operator.</summary>
 public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> :
     ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for DelegateLargeNeighborhoodRepairOperator within this type.
     private readonly LargeNeighborhoodRepairDelegate<TSolution,TRemoved> _repair;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -120,7 +120,7 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
             in removedComponents,
             problem,
             random);
-}
+} // End the scope of the members that make up DelegateLargeNeighborhoodRepairOperator.
 
 /// <summary>Context supplied to an LNS incumbent-acceptance policy.</summary>
 public readonly record struct LargeNeighborhoodAcceptanceContext(
@@ -134,7 +134,7 @@ public readonly record struct LargeNeighborhoodAcceptanceContext(
 /// Decides whether a fully repaired and evaluated LNS candidate replaces the incumbent.
 /// </summary>
 public interface ILargeNeighborhoodAcceptancePolicy
-{
+{ // Keep the implementation and owned state for ILargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
@@ -142,7 +142,7 @@ public interface ILargeNeighborhoodAcceptancePolicy
     bool ShouldAccept( // Decides whether to retain the proposed transition.
         in LargeNeighborhoodAcceptanceContext context, // Search state used by this operation.
         IRandomSource random); // Run-owned random source available to the operation.
-}
+} // End the scope of the members that make up ILargeNeighborhoodAcceptancePolicy.
 
 /// <summary>
 /// Canonical deterministic LNS acceptance: replace the incumbent only on strict
@@ -150,7 +150,7 @@ public interface ILargeNeighborhoodAcceptancePolicy
 /// </summary>
 public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
     ILargeNeighborhoodAcceptancePolicy
-{
+{ // Keep the implementation and owned state for ImprovingOnlyLargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static ImprovingOnlyLargeNeighborhoodAcceptancePolicy Instance { get; } =
         new();
@@ -173,4 +173,4 @@ public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
             context.CandidateObjective,
             context.CurrentObjective);
     }
-}
+} // End the scope of the members that make up ImprovingOnlyLargeNeighborhoodAcceptancePolicy.

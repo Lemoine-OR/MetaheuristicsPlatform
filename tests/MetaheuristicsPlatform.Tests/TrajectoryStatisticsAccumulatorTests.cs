@@ -40,44 +40,44 @@ public sealed class TrajectoryStatisticsAccumulatorTests
         statistics.Record(
             in worsening);
 
-        Assert.Equal(
-            2,
-            statistics.Attempts);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            statistics.Attempts); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            statistics.Accepted);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            statistics.Accepted); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            statistics.Rejected);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            statistics.Rejected); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            statistics.Improving);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            statistics.Improving); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            statistics.Worsening);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            statistics.Worsening); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            statistics.DeltaEvaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            statistics.DeltaEvaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            statistics.FullEvaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            statistics.FullEvaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            2,
-            statistics.AppliedMoves);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            statistics.AppliedMoves); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            statistics.UndoneMoves);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            statistics.UndoneMoves); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.5,
-            statistics.AcceptanceRatio);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.5, // Supply the expected value from the fixture's contract.
+            statistics.AcceptanceRatio); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for TrajectoryStatisticsAccumulatorTests.

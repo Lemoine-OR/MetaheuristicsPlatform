@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -15,7 +15,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 function Require-Contains(
     [string]$Relative,
@@ -23,12 +23,12 @@ function Require-Contains(
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
-    foreach ($marker in $Markers) {
+    foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if (-not $text.Contains($marker)) {
             throw "Memetic Algorithm validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -39,96 +39,96 @@ if ([version]([string]$version.version) -lt [version]"0.43.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GenerationalGeneticAlgorithmOptimizer.cs" @(
-        "IGeneticAlgorithmExecutionExtension<TSolution>",
-        "ProcessCompletedGeneration",
-        "CreateAlgorithmState",
-        "improvementsBeforeGeneration"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GenerationalGeneticAlgorithmOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        "IGeneticAlgorithmExecutionExtension<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "ProcessCompletedGeneration", # Require this specific source or documentation marker in the checked file.
+        "CreateAlgorithmState", # Require this specific source or documentation marker in the checked file.
+        "improvementsBeforeGeneration" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmOptimizer.cs" @(
-        "MemeticAlgorithmOptimizer<TSolution>",
-        "MetaheuristicAlgorithmIds.MemeticAlgorithm",
-        "EveryOffspringMemeticLocalSearchPolicy",
-        "LamarckianMemeticLearningPolicy",
-        "MemeticGeneticExecutionExtension<TSolution>"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        "MemeticAlgorithmOptimizer<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "MetaheuristicAlgorithmIds.MemeticAlgorithm", # Require this specific source or documentation marker in the checked file.
+        "EveryOffspringMemeticLocalSearchPolicy", # Require this specific source or documentation marker in the checked file.
+        "LamarckianMemeticLearningPolicy", # Require this specific source or documentation marker in the checked file.
+        "MemeticGeneticExecutionExtension<TSolution>" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticGeneticExecutionExtension.cs" @(
-        "ILocalSearchProcedure<TSolution>",
-        "ProcessCompletedGeneration",
-        "state.EliteCount",
-        "InheritImprovedPhenotype",
-        "_successfulLocalSearches",
-        "_cumulativeLocalSearchGain",
-        "_consecutiveNonImprovingGenerations"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticGeneticExecutionExtension.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ILocalSearchProcedure<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "ProcessCompletedGeneration", # Require this specific source or documentation marker in the checked file.
+        "state.EliteCount", # Require this specific source or documentation marker in the checked file.
+        "InheritImprovedPhenotype", # Require this specific source or documentation marker in the checked file.
+        "_successfulLocalSearches", # Require this specific source or documentation marker in the checked file.
+        "_cumulativeLocalSearchGain", # Require this specific source or documentation marker in the checked file.
+        "_consecutiveNonImprovingGenerations" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticLocalSearchPolicies.cs" @(
-        "EveryOffspringMemeticLocalSearchPolicy",
-        "PeriodicMemeticLocalSearchPolicy",
-        "ProbabilisticMemeticLocalSearchPolicy",
-        "TopFractionMemeticLocalSearchPolicy",
-        "StagnationAdaptiveMemeticLocalSearchPolicy",
-        "RequiresRanking"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticLocalSearchPolicies.cs" @( # Resolve this input relative to the repository before testing its content.
+        "EveryOffspringMemeticLocalSearchPolicy", # Require this specific source or documentation marker in the checked file.
+        "PeriodicMemeticLocalSearchPolicy", # Require this specific source or documentation marker in the checked file.
+        "ProbabilisticMemeticLocalSearchPolicy", # Require this specific source or documentation marker in the checked file.
+        "TopFractionMemeticLocalSearchPolicy", # Require this specific source or documentation marker in the checked file.
+        "StagnationAdaptiveMemeticLocalSearchPolicy", # Require this specific source or documentation marker in the checked file.
+        "RequiresRanking" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmState.cs" @(
-        "LocalSearchInvocations",
-        "SuccessfulLocalSearches",
-        "AcceptedLocalSearchMoves",
-        "CumulativeLocalSearchGain",
-        "ConsecutiveNonImprovingGenerations",
-        "LocalSearchSuccessRate"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmState.cs" @( # Resolve this input relative to the repository before testing its content.
+        "LocalSearchInvocations", # Require this specific source or documentation marker in the checked file.
+        "SuccessfulLocalSearches", # Require this specific source or documentation marker in the checked file.
+        "AcceptedLocalSearchMoves", # Require this specific source or documentation marker in the checked file.
+        "CumulativeLocalSearchGain", # Require this specific source or documentation marker in the checked file.
+        "ConsecutiveNonImprovingGenerations", # Require this specific source or documentation marker in the checked file.
+        "LocalSearchSuccessRate" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticLearningPolicies.cs" @(
-        "LamarckianMemeticLearningPolicy",
-        "BaldwinianMemeticLearningPolicy",
-        "InheritImprovedPhenotype",
-        "SelectionObjective"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticLearningPolicies.cs" @( # Resolve this input relative to the repository before testing its content.
+        "LamarckianMemeticLearningPolicy", # Require this specific source or documentation marker in the checked file.
+        "BaldwinianMemeticLearningPolicy", # Require this specific source or documentation marker in the checked file.
+        "InheritImprovedPhenotype", # Require this specific source or documentation marker in the checked file.
+        "SelectionObjective" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmReferences.cs" @(
-        "Moscato1989",
-        "KrasnogorSmith2005",
-        "10.1109/TEVC.2005.850260",
-        "Report 826"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmReferences.cs" @( # Resolve this input relative to the repository before testing its content.
+        "Moscato1989", # Require this specific source or documentation marker in the checked file.
+        "KrasnogorSmith2005", # Require this specific source or documentation marker in the checked file.
+        "10.1109/TEVC.2005.850260", # Require the recorded publication DOI to remain present.
+        "Report 826" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-        "MemeticAlgorithm",
-        '"memetic-algorithm-moscato-1989"'
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
+        "MemeticAlgorithm", # Require this specific source or documentation marker in the checked file.
+        '"memetic-algorithm-moscato-1989"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
-        '"memetic-algorithm-moscato-1989"',
-        "MemeticAlgorithmOptimizer<TSolution>",
-        "hybrid-methods",
-        "10.1109/TEVC.2005.850260"
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
+        '"memetic-algorithm-moscato-1989"', # Require this specific source or documentation marker in the checked file.
+        "MemeticAlgorithmOptimizer<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "hybrid-methods", # Require this specific source or documentation marker in the checked file.
+        "10.1109/TEVC.2005.850260" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\MemeticAlgorithmTests.cs" @(
-        "DisabledLocalSearchMatchesGaEvaluationAccounting",
-        "EveryOffspringRunsLocalSearchOnAllGeneratedChildren",
-        "PeriodicPolicyRunsOnlyOnMatchingGeneration",
-        "TopFractionPolicyImprovesOnlyBestHalfOfOffspring",
-        "LocalSearchEvaluationsConsumeGlobalBudget",
-        "LamarckianLearningPassesImprovedGenotypeToNextGeneration",
-        "BaldwinianLearningKeepsGenotypeWhileSelectionUsesLearnedFitness",
-        "BaldwinianLearningDoesNotMutateInheritedArrayGenotype",
-        "SameSeedProducesSameMemeticResult",
-        "StableIdSupportsTypedFactoryRegistration"
-    )
+    "tests\MetaheuristicsPlatform.Tests\MemeticAlgorithmTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "DisabledLocalSearchMatchesGaEvaluationAccounting", # Require this specific source or documentation marker in the checked file.
+        "EveryOffspringRunsLocalSearchOnAllGeneratedChildren", # Require this specific source or documentation marker in the checked file.
+        "PeriodicPolicyRunsOnlyOnMatchingGeneration", # Require this specific source or documentation marker in the checked file.
+        "TopFractionPolicyImprovesOnlyBestHalfOfOffspring", # Require this specific source or documentation marker in the checked file.
+        "LocalSearchEvaluationsConsumeGlobalBudget", # Require this specific source or documentation marker in the checked file.
+        "LamarckianLearningPassesImprovedGenotypeToNextGeneration", # Require this specific source or documentation marker in the checked file.
+        "BaldwinianLearningKeepsGenotypeWhileSelectionUsesLearnedFitness", # Require this specific source or documentation marker in the checked file.
+        "BaldwinianLearningDoesNotMutateInheritedArrayGenotype", # Require this specific source or documentation marker in the checked file.
+        "SameSeedProducesSameMemeticResult", # Require this specific source or documentation marker in the checked file.
+        "StableIdSupportsTypedFactoryRegistration" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\memetic-algorithm-catalog.json") |
@@ -160,19 +160,19 @@ foreach ($entry in @($catalog.entries)) {
 }
 
 Require-Contains `
-    "docs\pages\components\memetic-algorithm-components.md" @(
-        "@page memetic_algorithm_components",
-        "## Executable local-improvement policies",
-        "## Executable learning policies",
-        "## Reviewed / deferred extensions",
-        "ma.local-search.adaptive-stagnation",
-        "ma.learning.lamarckian",
-        "ma.learning.baldwinian",
-        "10.1109/TEVC.2005.850260"
-    )
+    "docs\pages\components\memetic-algorithm-components.md" @( # Resolve this input relative to the repository before testing its content.
+        "@page memetic_algorithm_components", # Require this specific source or documentation marker in the checked file.
+        "## Executable local-improvement policies", # Require the named section in the checked documentation.
+        "## Executable learning policies", # Require the named section in the checked documentation.
+        "## Reviewed / deferred extensions", # Require the named section in the checked documentation.
+        "ma.local-search.adaptive-stagnation", # Require the stable component key used by discovery and documentation.
+        "ma.learning.lamarckian", # Require the stable component key used by discovery and documentation.
+        "ma.learning.baldwinian", # Require the stable component key used by discovery and documentation.
+        "10.1109/TEVC.2005.850260" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\pages\algorithms\memetic-algorithm-moscato-1989.md" @(
+    "docs\pages\algorithms\memetic-algorithm-moscato-1989.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
         "## Complexity", # Require an account of computational cost.
@@ -187,26 +187,26 @@ Require-Contains `
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "@subpage memetic_algorithm_components",
-        "memetic-algorithm-moscato-1989"
-    )
+        "@subpage memetic_algorithm_components", # Require this specific source or documentation marker in the checked file.
+        "memetic-algorithm-moscato-1989" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\Build-MemeticAlgorithmDocumentation.ps1" @(
-        "Memetic Algorithm Components",
-        "memetic-algorithm-components.html",
-        "memetic-algorithm-catalog.json",
-        "formulaMode",
+    "docs\Build-MemeticAlgorithmDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
+        "Memetic Algorithm Components", # Require this specific source or documentation marker in the checked file.
+        "memetic-algorithm-components.html", # Require this specific source or documentation marker in the checked file.
+        "memetic-algorithm-catalog.json", # Require this specific source or documentation marker in the checked file.
+        "formulaMode", # Require this specific source or documentation marker in the checked file.
         "formula-note", # Require the documented markup used for prose attached to a formula.
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
-    )
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "README.md" @(
-        "Memetic Algorithm - Moscato",
-        "memetic-algorithm-moscato-1989",
-        "components/memetic-algorithm-components.html"
-    )
+    "README.md" @( # Resolve this input relative to the repository before testing its content.
+        "Memetic Algorithm - Moscato", # Require this specific source or documentation marker in the checked file.
+        "memetic-algorithm-moscato-1989", # Require this specific source or documentation marker in the checked file.
+        "components/memetic-algorithm-components.html" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 # Memetic builder PowerShell-5.1 safety
 $memeticBuilderSafety =

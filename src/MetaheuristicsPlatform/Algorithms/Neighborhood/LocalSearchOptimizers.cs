@@ -18,7 +18,7 @@ public abstract class LocalSearchOptimizerBase<
     TUndo,
     TEnumerator> : IMetaheuristic<TSolution, LocalSearchParameters>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for LocalSearchOptimizerBase within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
     private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
@@ -72,7 +72,7 @@ public abstract class LocalSearchOptimizerBase<
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -87,7 +87,7 @@ public abstract class LocalSearchOptimizerBase<
         TSolution solution = _initialGenerator.Create(problem, context.Random);
         double fitness = context.Evaluate(solution);
 
-        StoppingDecision stop = context.EvaluateStopping();
+        StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             return context.Complete(stop);
 
@@ -104,7 +104,7 @@ public abstract class LocalSearchOptimizerBase<
             fitness,
             context,
             solutionCloner,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         if (result.StoppingDecision.ShouldStop)
             return context.Complete(result.StoppingDecision);
@@ -114,8 +114,8 @@ public abstract class LocalSearchOptimizerBase<
             ? "No strictly improving move remains in the configured neighborhood."
             : "The configured accepted-move limit was reached.";
         return context.Complete(StoppingDecision.Stop(criterion, message));
-    }
-}
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up LocalSearchOptimizerBase.
 
 /// <summary>Steepest-descent / best-improvement local search.</summary>
 public sealed class BestImprovementLocalSearchOptimizer<
@@ -124,7 +124,7 @@ public sealed class BestImprovementLocalSearchOptimizer<
     TUndo,
     TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for BestImprovementLocalSearchOptimizer within this type.
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
     /// <param name="neighborhood">Neighborhood used to produce moves from the current solution.</param>
@@ -147,7 +147,7 @@ public sealed class BestImprovementLocalSearchOptimizer<
         Id = "local-search-best-improvement",
         Name = "Local Search - Best Improvement",
         Acronym = "LS-BI",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
@@ -155,7 +155,7 @@ public sealed class BestImprovementLocalSearchOptimizer<
         IsStochastic = false,
         References = new[] { NeighborhoodSearchReferences.Talbi2009 }
     };
-}
+} // End the scope of the members that make up BestImprovementLocalSearchOptimizer.
 
 /// <summary>First-descent / first-improvement local search.</summary>
 public sealed class FirstImprovementLocalSearchOptimizer<
@@ -164,7 +164,7 @@ public sealed class FirstImprovementLocalSearchOptimizer<
     TUndo,
     TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for FirstImprovementLocalSearchOptimizer within this type.
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
     /// <param name="neighborhood">Neighborhood used to produce moves from the current solution.</param>
@@ -187,7 +187,7 @@ public sealed class FirstImprovementLocalSearchOptimizer<
         Id = "local-search-first-improvement",
         Name = "Local Search - First Improvement",
         Acronym = "LS-FI",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
@@ -195,4 +195,4 @@ public sealed class FirstImprovementLocalSearchOptimizer<
         IsStochastic = false,
         References = new[] { NeighborhoodSearchReferences.Talbi2009 }
     };
-}
+} // End the scope of the members that make up FirstImprovementLocalSearchOptimizer.

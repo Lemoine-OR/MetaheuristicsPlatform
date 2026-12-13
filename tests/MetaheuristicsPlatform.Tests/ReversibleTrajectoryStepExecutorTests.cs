@@ -49,7 +49,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests
         Assert.False(
             result.Accepted);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.UsedDeltaEvaluation);
 
         Assert.False(
@@ -58,17 +58,17 @@ public sealed class ReversibleTrajectoryStepExecutorTests
         Assert.False(
             result.MoveUndone);
 
-        Assert.Equal(
-            10,
-            solution.Value);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            solution.Value); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            moveOperator.ApplyCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            moveOperator.ApplyCount); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            moveOperator.UndoCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            moveOperator.UndoCount); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -109,20 +109,20 @@ public sealed class ReversibleTrajectoryStepExecutorTests
                 random,
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.Accepted);
 
-        Assert.Equal(
-            7,
-            solution.Value);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            7, // Supply the expected value from the fixture's contract.
+            solution.Value); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            moveOperator.ApplyCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            moveOperator.ApplyCount); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            moveOperator.UndoCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            moveOperator.UndoCount); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -168,23 +168,23 @@ public sealed class ReversibleTrajectoryStepExecutorTests
         Assert.False(
             result.UsedDeltaEvaluation);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.MoveApplied);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.MoveUndone);
 
-        Assert.Equal(
-            10,
-            solution.Value);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            solution.Value); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            moveOperator.ApplyCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            moveOperator.ApplyCount); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            moveOperator.UndoCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            moveOperator.UndoCount); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -201,7 +201,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests
                 moveOperator,
                 static (
                     in IntSolution _) =>
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "test"),
                 new GreedyAcceptancePolicy());
 
@@ -226,13 +226,13 @@ public sealed class ReversibleTrajectoryStepExecutorTests
                     random,
                     TestContext.Current.CancellationToken));
 
-        Assert.Equal(
-            10,
-            solution.Value);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            solution.Value); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            moveOperator.UndoCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            moveOperator.UndoCount); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static IRandomSource CreateRandom() =>

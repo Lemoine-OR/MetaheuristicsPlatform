@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 /// <summary>Applies temperature-dependent acceptance to large-neighborhood proposals with geometric cooling.</summary>
 public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy :
     ILargeNeighborhoodAcceptancePolicy
-{
+{ // Keep the implementation and owned state for GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialTemperature">Temperature used when the acceptance policy starts.</param>
     /// <param name="coolingRate">Factor used when the policy reduces temperature.</param>
@@ -67,4 +67,4 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
 
         return random.NextDouble() < Math.Exp(-degradation / temperature);
     }
-}
+} // End the scope of the members that make up GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy.

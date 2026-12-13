@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.State;
 /// Flat target-major DE buffers.
 /// </summary>
 public sealed class DePopulationBuffers
-{
+{ // Keep the implementation and owned state for DePopulationBuffers within this type.
     private readonly double[] _population;
     private readonly double[] _trialPopulation;
     private readonly double[] _fitness;
@@ -22,13 +22,13 @@ public sealed class DePopulationBuffers
     { // Establish the initial state of DePopulationBuffers.
         if (populationSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -179,8 +179,8 @@ public sealed class DePopulationBuffers
         if ((uint)target >=
             (uint)PopulationSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(target));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up DePopulationBuffers.

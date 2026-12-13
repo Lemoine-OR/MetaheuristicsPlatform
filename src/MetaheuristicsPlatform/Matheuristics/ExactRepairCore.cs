@@ -35,7 +35,7 @@ public readonly record struct MatheuristicVariableBound(double Lower, double Upp
 
 /// <summary>Stores coordinates and solver information for a matheuristic point.</summary>
 public sealed class MatheuristicPoint // Stores coordinates and solver information for a matheuristic point.
-{
+{ // Keep the implementation and owned state for MatheuristicPoint within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="values">Coordinate values associated with the point.</param>
     /// <param name="objective">Objective value associated with the solution.</param>
@@ -71,11 +71,11 @@ public sealed class MatheuristicPoint // Stores coordinates and solver informati
     public bool IsIntegerFeasible { get; } // Whether the point satisfies the domain's integer feasibility criterion.
     /// <summary>Reduced costs reported by the solver, when available.</summary>
     public IReadOnlyList<double> ReducedCosts { get; } // Reduced costs reported by the solver, when available.
-}
+} // End the scope of the members that make up MatheuristicPoint.
 
 /// <summary>Describes the domain and restrictions supplied to an exact-repair solve.</summary>
 public sealed class ExactRepairRequest // Describes the domain and restrictions supplied to an exact-repair solve.
-{
+{ // Keep the implementation and owned state for ExactRepairRequest within this type.
     /// <summary>Mode selected for this component.</summary>
     public MatheuristicSolveMode Mode { get; init; } = MatheuristicSolveMode.OriginalObjective; // Mode selected for this component.
     /// <summary>Values that the exact repair must keep at their specified variable indices.</summary>
@@ -98,11 +98,11 @@ public sealed class ExactRepairRequest // Describes the domain and restrictions 
     public double OriginalObjectiveWeight { get; init; } // Weight of the original objective in the subproblem objective.
     /// <summary>Node limit supplied to the exact subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000; // Node limit supplied to the exact subproblem solve.
-}
+} // End the scope of the members that make up ExactRepairRequest.
 
 /// <summary>Records the outcome of an exact or relaxation solve.</summary>
 public sealed class MatheuristicSolveResult // Records the outcome of an exact or relaxation solve.
-{
+{ // Keep the implementation and owned state for MatheuristicSolveResult within this type.
     private MatheuristicSolveResult(bool hasSolution, MatheuristicPoint? point, int exploredNodes)
     { // Establish the initial state of MatheuristicSolveResult.
         HasSolution = hasSolution;
@@ -132,11 +132,11 @@ public sealed class MatheuristicSolveResult // Records the outcome of an exact o
         ArgumentNullException.ThrowIfNull(point);
         return new MatheuristicSolveResult(true, point, exploredNodes);
     }
-}
+} // End the scope of the members that make up MatheuristicSolveResult.
 
 /// <summary>Supplies problem data and solver operations needed by an exact-repair matheuristic.</summary>
 public interface IExactRepairMatheuristicDomain // Supplies problem data and solver operations needed by an exact-repair matheuristic.
-{
+{ // Keep the implementation and owned state for IExactRepairMatheuristicDomain within this type.
     /// <summary>Direction in which objective values are compared.</summary>
     OptimizationSense Sense { get; } // Direction in which objective values are compared.
     /// <summary>Domain classification of the problem variables.</summary>
@@ -172,11 +172,11 @@ public interface IExactRepairMatheuristicDomain // Supplies problem data and sol
     MatheuristicSolveResult SolveExact( // Submits an exact subproblem request to the configured solver.
         ExactRepairRequest request, // Subproblem request supplied to the solver.
         CancellationToken cancellationToken); // Token the operation may observe for cancellation.
-}
+} // End the scope of the members that make up IExactRepairMatheuristicDomain.
 
 /// <summary>Stores the selected solution and solve trace from an exact-repair run.</summary>
 public sealed class MatheuristicOptimizationResult // Stores the selected solution and solve trace from an exact-repair run.
-{
+{ // Keep the implementation and owned state for MatheuristicOptimizationResult within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="best">Best point recorded for the optimization run.</param>
     /// <param name="exactRepairTrace">Trace of solver-assisted repair operations.</param>
@@ -224,13 +224,13 @@ public sealed class MatheuristicOptimizationResult // Stores the selected soluti
     public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; } // Random seed recorded for the run.
-}
+} // End the scope of the members that make up MatheuristicOptimizationResult.
 
 /// <summary>Defines the execution contract for an optimizer that uses exact repair.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IExactRepairMatheuristicOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IExactRepairMatheuristicOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
     /// <param name="parameters">Algorithm-specific settings for this run.</param>
@@ -242,17 +242,17 @@ public interface IExactRepairMatheuristicOptimizer<in TParameters>
         TParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
-}
+} // End the scope of the members that make up IExactRepairMatheuristicOptimizer.
 
 internal static class ExactRepairToolkit
-{
+{ // Keep the implementation and owned state for ExactRepairToolkit within this type.
     public static IRandomSource CreateRandom(OptimizationOptions? options, out ulong seed)
-    {
+    { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
         seed = options.Seed;
         return options.RandomSourceFactory.Create(seed);
-    }
+    } // Finish construction before returning the requested component or value.
 
     public static void ValidateDomain(IExactRepairMatheuristicDomain domain)
     { // Check the preconditions handled by ValidateDomain.
@@ -260,7 +260,7 @@ internal static class ExactRepairToolkit
         ArgumentNullException.ThrowIfNull(domain.VariableKinds);
 
         if (domain.VariableKinds.Count == 0)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "An exact-repair matheuristic domain requires at least one variable.",
                 nameof(domain));
     } // Return normally once the applicable validation checks have passed.
@@ -268,11 +268,11 @@ internal static class ExactRepairToolkit
     public static MatheuristicPoint Initialize(
         IExactRepairMatheuristicDomain domain,
         IRandomSource random)
-    {
+    { // Prepare the state consumed by the first search update.
         MatheuristicPoint initial = domain.CreateInitial(random);
         ValidatePoint(domain, initial, requireIntegerFeasible: true);
         return initial;
-    }
+    } // End initialization after setting up the initial search state.
 
     public static MatheuristicSolveResult SolveRelaxation(
         IExactRepairMatheuristicDomain domain,
@@ -291,14 +291,14 @@ internal static class ExactRepairToolkit
         if (result.HasSolution)
         {
             if (result.Point is null)
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Relaxation solver reported a solution without a point.");
 
             ValidatePoint(domain, result.Point, requireIntegerFeasible: false);
 
             if (result.Point.ReducedCosts.Count != 0 &&
                 result.Point.ReducedCosts.Count != domain.VariableKinds.Count)
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Relaxation reduced costs must be empty or match the variable count.");
         }
 
@@ -322,7 +322,7 @@ internal static class ExactRepairToolkit
         if (result.HasSolution)
         {
             if (result.Point is null)
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Exact solver reported a solution without a point.");
 
             ValidatePoint(domain, result.Point, requireIntegerFeasible: true);
@@ -338,7 +338,7 @@ internal static class ExactRepairToolkit
         double[] values = relaxation.Values.ToArray();
 
         for (int index = 0; index < values.Length; index++) // Visit each element of values in index order.
-        {
+        { // Process the current item selected by the index index.
             switch (domain.VariableKinds[index])
             {
                 case MatheuristicVariableKind.Binary:
@@ -350,12 +350,12 @@ internal static class ExactRepairToolkit
                         Math.Round(values[index], MidpointRounding.AwayFromZero);
                     break;
             }
-        }
+        } // Finish the current indexed update before advancing index.
 
         double objective = domain.Evaluate(values);
 
         if (!double.IsFinite(objective))
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Rounded objective must be finite.");
 
         return new MatheuristicPoint(
@@ -385,7 +385,7 @@ internal static class ExactRepairToolkit
         IReadOnlyList<double> second)
     {
         if (first.Count != second.Count)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Distance vectors must have the same dimension.");
 
         double distance = 0.0;
@@ -403,19 +403,19 @@ internal static class ExactRepairToolkit
     {
         if (first.Count != second.Count ||
             first.Count != kinds.Count)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Hamming vectors and variable kinds must have the same dimension.");
 
         int distance = 0;
 
         for (int index = 0; index < first.Count; index++)
-        {
+        { // Process the current item selected by the index index.
             if (kinds[index] != MatheuristicVariableKind.Binary)
                 continue;
 
             if ((first[index] >= 0.5) != (second[index] >= 0.5))
                 distance++;
-        }
+        } // Finish the current indexed update before advancing index.
 
         return distance;
     }
@@ -455,17 +455,17 @@ internal static class ExactRepairToolkit
         ArgumentNullException.ThrowIfNull(point);
 
         if (point.Values.Count != domain.VariableKinds.Count)
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Matheuristic point dimension does not match the domain variable count.");
 
         if (!double.IsFinite(point.Objective))
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Matheuristic point objective must be finite.");
 
         if (requireIntegerFeasible &&
             (!point.IsIntegerFeasible ||
              !domain.IsIntegerFeasible(point.Values)))
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Exact-repair point must be integer feasible.");
     } // Return normally once the applicable validation checks have passed.
 
@@ -481,18 +481,18 @@ internal static class ExactRepairToolkit
         if (!double.IsFinite(request.OriginalObjectiveWeight) ||
             request.OriginalObjectiveWeight < 0.0 ||
             request.OriginalObjectiveWeight > 1.0)
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(request.OriginalObjectiveWeight));
 
         if (request.TargetValues is not null &&
             request.TargetValues.Count != domain.VariableKinds.Count)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Target vector dimension mismatch.",
                 nameof(request));
 
         if (request.ReferenceValues is not null &&
             request.ReferenceValues.Count != domain.VariableKinds.Count)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reference vector dimension mismatch.",
                 nameof(request));
 
@@ -501,7 +501,7 @@ internal static class ExactRepairToolkit
             if (fixedValue.Key < 0 ||
                 fixedValue.Key >= domain.VariableKinds.Count ||
                 !double.IsFinite(fixedValue.Value))
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Invalid exact-repair fixing.",
                     nameof(request));
         } // Finish the current fixedValue before advancing the sequence.
@@ -513,7 +513,7 @@ internal static class ExactRepairToolkit
                 !double.IsFinite(bound.Value.Lower) ||
                 !double.IsFinite(bound.Value.Upper) ||
                 bound.Value.Lower > bound.Value.Upper)
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Invalid exact-repair variable bound.",
                     nameof(request));
         } // Finish the current bound before advancing the sequence.
@@ -523,10 +523,10 @@ internal static class ExactRepairToolkit
             foreach (int index in request.AllowedActiveIndices)
             { // Handle the current index from the input sequence.
                 if (index < 0 || index >= domain.VariableKinds.Count)
-                    throw new ArgumentException(
+                    throw new ArgumentException( // Fail before using arguments that violate the input contract.
                         "Invalid allowed-active variable index.",
                         nameof(request));
             } // Finish the current index before advancing the sequence.
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ExactRepairToolkit.

@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 11,866 |
-| Test C# | 224 | 30,341 | 7,476 |
-| Benchmark C# | 145 | 10,418 | 1,963 |
+| Library C# | 809 | 66,672 | 19,408 |
+| Test C# | 224 | 30,341 | 9,604 |
+| Benchmark C# | 145 | 10,418 | 2,466 |
 | Tool C# | 2 | 149 | 0 |
-| PowerShell | 196 | 19,470 | 3,726 |
-| **Total** | **1,376** | **127,050** | **25,031** |
+| PowerShell | 196 | 19,470 | 5,369 |
+| **Total** | **1,376** | **127,050** | **36,847** |
 
 ### Cross-cutting contracts
 
@@ -78,9 +78,13 @@ This batch adds 16,212 English inline comments in 1,044 files. It explains share
 
 ### Workflow lines and code contracts
 
-The next batch adds 4,642 same-line C# and PowerShell comments across 794 files. It surfaces existing member and argument contracts at their declaration lines, identifies indexed iteration, and explains how the documentation scripts locate and validate their inputs. The line audit reports 102,019 C# and PowerShell code lines without a same-line comment.
+The next batch adds 4,642 same-line C# and PowerShell comments across 794 files. It surfaces existing member and argument contracts at their declaration lines, identifies indexed iteration, and explains how the documentation scripts locate and validate their inputs. That batch left 102,019 C# and PowerShell code lines without a same-line comment.
 
 All three GitHub Actions workflows have English annotations for each of their 463 nonblank original lines. Of these, 415 have same-line comments. The other 48 release lines have adjacent notes to keep quoted jq programs, Bash continuations, and the topology marker intact. Removing the new comments reproduces the previous workflow sources. The embedded PowerShell token check, Bash syntax check, and repository topology check passed. The checks were local and did not publish a release or deploy Pages.
+
+### Catalog records and verification fixtures
+
+This batch adds 11,816 English inline comments in 1,002 files. All 2,192 code lines of the main algorithm catalog now carry same-line comments, including lookup behavior and each positional metadata field. The recorded citations and scientific metadata are preserved. Other additions describe common optimizer call arguments, validation and lifecycle checkpoints, test expectations, benchmark input preparation, and required evidence in PowerShell validation scripts. The audit reports 36,847 of 127,050 lines with an inline comment and 90,203 remaining.
 
 ## Source equivalence
 
@@ -92,7 +96,7 @@ The Release solution build succeeded with zero errors and zero warnings. All 887
 
 ## Remaining work
 
-This draft adds English documentation to 766 library C# files and selected test, benchmark, and PowerShell files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, detailed API contract review, test and script intent, and the literature and implementation review for the catalog remain open.
+This draft adds English documentation to 773 library C# files and selected test, benchmark, and PowerShell files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, detailed API contract review, test and script intent, and the literature and implementation review for the catalog remain open.
 
 ### Public options, callbacks, and algorithm state
 

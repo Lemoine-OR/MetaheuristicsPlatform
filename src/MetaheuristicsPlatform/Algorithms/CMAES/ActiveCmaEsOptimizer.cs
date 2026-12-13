@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES;
 /// </summary>
 public sealed class ActiveCmaEsOptimizer :
     IMetaheuristic<double[], CmaEsParameters>
-{
+{ // Keep the implementation and owned state for ActiveCmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -22,13 +22,13 @@ public sealed class ActiveCmaEsOptimizer :
             Acronym = "aCMA-ES",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.MemoryBased,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 CmaEsReferences.HansenRos2010,
                 CmaEsReferences.JastrebskiArnold2006,
@@ -61,11 +61,11 @@ public sealed class ActiveCmaEsOptimizer :
         AdvancedCmaEsKernel.Optimize(
             Descriptor,
             AdvancedCmaEsMode.ActiveFullCovariance,
-            problem,
-            parameters,
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
+            problem, // Supply the objective, search space, and optimization sense for this run.
+            parameters, // Apply the method-specific configuration selected by the caller.
+            solutionCloner, // Use the selected cloning policy when a solution snapshot must be retained.
+            stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.
+            options, // Forward the run-wide controls without rechoosing the seed.
+            callback, // Forward the observer for the optimization lifecycle.
             cancellationToken);
-}
+} // End the scope of the members that make up ActiveCmaEsOptimizer.

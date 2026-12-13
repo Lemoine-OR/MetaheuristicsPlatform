@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Overrides tabu status when a candidate strictly improves the global best objective.
 /// </summary>
 public sealed class BestSoFarAspirationCriterion : ITabuAspirationCriterion
-{
+{ // Keep the implementation and owned state for BestSoFarAspirationCriterion within this type.
     /// <summary>Gets whether a tabu candidate objective must be evaluated before the criterion can reject it. False enables a zero-evaluation fast rejection path.</summary>
     public bool RequiresCandidateObjective => true; // Gets whether a tabu candidate objective must be evaluated before the criterion can reject it. False enables a zero-evaluation fast rejection path.
 
@@ -20,4 +20,4 @@ public sealed class BestSoFarAspirationCriterion : ITabuAspirationCriterion
         sense.IsBetter(
             context.CandidateObjective,
             context.BestObjective);
-}
+} // End the scope of the members that make up BestSoFarAspirationCriterion.

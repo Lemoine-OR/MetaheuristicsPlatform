@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Core;
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public sealed record OptimizationResult<TSolution>
-{
+{ // Keep the implementation and owned state for OptimizationResult within this type.
     /// <summary>Gets the descriptor of the algorithm that produced the result.</summary>
     public required MetaheuristicDescriptor Algorithm { get; init; } // Gets the descriptor of the algorithm that produced the result.
     /// <summary>Gets the best solution recorded by the run.</summary>
@@ -23,4 +23,4 @@ public sealed record OptimizationResult<TSolution>
     public required ulong Seed { get; init; } // Gets the seed used to initialize the run's random stream.
     /// <summary>Gets the identifier of the configured random-source factory.</summary>
     public required string RandomSourceId { get; init; } // Gets the identifier of the configured random-source factory.
-}
+} // End the scope of the members that make up OptimizationResult.

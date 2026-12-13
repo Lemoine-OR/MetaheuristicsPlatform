@@ -7,9 +7,9 @@ public sealed class ScientificReferenceIntegrityTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void NormalizeDoi_ProducesCanonicalIdentity_AndFingerprintIsStable()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "10.1007/s10107-003-0395-5",
-            ScientificReferenceIntegrity.NormalizeDoi("https://doi.org/10.1007/s10107-003-0395-5"));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1007/s10107-003-0395-5", // Supply the expected value from the fixture's contract.
+            ScientificReferenceIntegrity.NormalizeDoi("https://doi.org/10.1007/s10107-003-0395-5")); // Read the observed result to compare against the expectation.
 
         var refs = new[]
         {

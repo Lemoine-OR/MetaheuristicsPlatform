@@ -17,25 +17,25 @@ public sealed class AdvancedIteratedGreedyTests
                 stagnationWindow: 3,
                 increment: 2);
 
-        Assert.Equal(
-            2,
-            Select(policy, 0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            Select(policy, 0)); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            2,
-            Select(policy, 2));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            Select(policy, 2)); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            4,
-            Select(policy, 3));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            4, // Supply the expected value from the fixture's contract.
+            Select(policy, 3)); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            5,
-            Select(policy, 6));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            5, // Supply the expected value from the fixture's contract.
+            Select(policy, 6)); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            5,
-            Select(policy, 100));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            5, // Supply the expected value from the fixture's contract.
+            Select(policy, 100)); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -61,9 +61,9 @@ public sealed class AdvancedIteratedGreedyTests
             new MaxEvaluationsStoppingCriterion(100),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(
-            new[] { 3, 3 },
-            observed);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { 3, 3 }, // Supply the expected value from the fixture's contract.
+            observed); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -96,9 +96,9 @@ public sealed class AdvancedIteratedGreedyTests
             new MaxEvaluationsStoppingCriterion(100),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(
-            new[] { 1, 2, 3 },
-            observed);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { 1, 2, 3 }, // Supply the expected value from the fixture's contract.
+            observed); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -126,14 +126,14 @@ public sealed class AdvancedIteratedGreedyTests
             new MaxEvaluationsStoppingCriterion(100),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(
-            new[]
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] // Supply the expected value from the fixture's contract.
             {
                 "destroy",
                 "partial-improve",
                 "reconstruct"
             },
-            trace);
+            trace); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -158,29 +158,29 @@ public sealed class AdvancedIteratedGreedyTests
                 new CandidateObjectiveAwareStoppingCriterion(),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(
-            "CandidateObjectiveObserved",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "CandidateObjectiveObserved", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ReviewedReferenceAuthorsAreExact()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "Kuo-Ching Ying; Shih-Wei Lin; Chen-Yang Cheng; Cheng-Ding He",
-            IteratedGreedyReferences.IteratedReferenceGreedy2017.Authors);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "Kuo-Ching Ying; Shih-Wei Lin; Chen-Yang Cheng; Cheng-Ding He", // Supply the expected value from the fixture's contract.
+            IteratedGreedyReferences.IteratedReferenceGreedy2017.Authors); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "Xue-Lei Jing; Quan-Ke Pan; Liang Gao; Yu-Long Wang",
-            IteratedGreedyReferences.JingPanGaoWang2020.Authors);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "Xue-Lei Jing; Quan-Ke Pan; Liang Gao; Yu-Long Wang", // Supply the expected value from the fixture's contract.
+            IteratedGreedyReferences.JingPanGaoWang2020.Authors); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "Yuan-Zhen Li; Quan-Ke Pan; Jun-Qing Li; Liang Gao; Mehmet Fatih Tasgetiren",
-            IteratedGreedyReferences.LiPanLiGaoTasgetiren2021.Authors);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "Yuan-Zhen Li; Quan-Ke Pan; Jun-Qing Li; Liang Gao; Mehmet Fatih Tasgetiren", // Supply the expected value from the fixture's contract.
+            IteratedGreedyReferences.LiPanLiGaoTasgetiren2021.Authors); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.1016/j.eswa.2025.130422",
-            IteratedGreedyReferences.ZhangQianHuLiYang2026.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1016/j.eswa.2025.130422", // Supply the expected value from the fixture's contract.
+            IteratedGreedyReferences.ZhangQianHuLiYang2026.Doi); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -380,7 +380,7 @@ public sealed class AdvancedIteratedGreedyTests
             if (state.AlgorithmState is not IteratedGreedyState igState ||
                 !double.IsFinite(igState.LastCandidateObjective))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Stopping criterion received stale Iterated Greedy candidate state.");
             }
 

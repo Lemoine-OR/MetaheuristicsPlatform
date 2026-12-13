@@ -13,9 +13,9 @@ public sealed class OptimizationContextRandomTests
         OptimizationContext<double> second = CreateContext(20260814UL);
 
         for (int i = 0; i < 100; i++)
-        {
+        { // Process the current item selected by the i index.
             Assert.Equal(first.Random.NextUInt64(), second.Random.NextUInt64());
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationContext<double> CreateContext(ulong seed)
@@ -24,7 +24,7 @@ public sealed class OptimizationContextRandomTests
         {
             Id = "test",
             Name = "Test Algorithm",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other,
             SearchSpaces = SearchSpaceKind.Continuous
         };

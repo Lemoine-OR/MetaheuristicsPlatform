@@ -158,9 +158,9 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 0.0);
         _ = policy.Observe(in secondContext);
 
-        Assert.Equal(
-            6.0,
-            policy.MovingAverageCycleLength,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            6.0, // Supply the expected value from the fixture's contract.
+            policy.MovingAverageCycleLength, // Read the observed result to compare against the expectation.
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -264,7 +264,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 0.0,
                 0.0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             policy.Observe(in context)
                 .DiversificationRequested);
 
@@ -315,12 +315,12 @@ public sealed class ReactiveTabuSearchAdvancedTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void TabuComponentCatalogHasAtLeastTenUniqueExecutableIds()
     { // Set up the input and exercise the contract under test.
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             TabuSearchComponentCatalog.All.Count >= 10);
 
-        Assert.Equal(
-            TabuSearchComponentCatalog.All.Count,
-            TabuSearchComponentCatalog.All
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            TabuSearchComponentCatalog.All.Count, // Supply the expected value from the fixture's contract.
+            TabuSearchComponentCatalog.All // Read the observed result to compare against the expectation.
                 .Select(static entry => entry.Id)
                 .Distinct(StringComparer.Ordinal)
                 .Count());
@@ -333,9 +333,9 @@ public sealed class ReactiveTabuSearchAdvancedTests
             TabuSearchComponentCatalog.GetRequired(
                 TabuSearchComponentIds.ReactiveTenure);
 
-        Assert.Equal(
-            "ReactiveTabuTenurePolicy",
-            descriptor.ImplementationType);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ReactiveTabuTenurePolicy", // Supply the expected value from the fixture's contract.
+            descriptor.ImplementationType); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -345,13 +345,13 @@ public sealed class ReactiveTabuSearchAdvancedTests
             MetaheuristicCatalog.GetRequired(
                 MetaheuristicAlgorithmIds.ReactiveTabuSearch);
 
-        Assert.Equal(
-            "reactive-tabu-search-battiti-tecchiolli-1994",
-            entry.Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "reactive-tabu-search-battiti-tecchiolli-1994", // Supply the expected value from the fixture's contract.
+            entry.Id); // Read the observed result to compare against the expectation.
         Assert.True(entry.RequiresComposition);
-        Assert.Equal(
-            "10.1287/ijoc.6.2.126",
-            entry.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1287/ijoc.6.2.126", // Supply the expected value from the fixture's contract.
+            entry.Doi); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -362,15 +362,15 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 new CountingMoveOperator(),
                 new NeverTabuMemory<int>());
 
-        Assert.Equal(
-            MetaheuristicAlgorithmIds.ReactiveTabuSearch,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            MetaheuristicAlgorithmIds.ReactiveTabuSearch, // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             (optimizer.Descriptor.Mechanisms &
              MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive) != 0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             (optimizer.Descriptor.Mechanisms &
              MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased) != 0);
     } // End the scenario after all assertions have been evaluated.
@@ -461,7 +461,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
             },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(1),
-            callback: callback,
+            callback: callback, // Forward the observer for the optimization lifecycle.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -541,14 +541,14 @@ public sealed class ReactiveTabuSearchAdvancedTests
             },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(2),
-            callback: callback,
+            callback: callback, // Forward the observer for the optimization lifecycle.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(finalState.HasValue);
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             finalState.Value.RepeatedConfigurations >= 1);
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             finalState.Value.CurrentTabuTenure > 1);
     } // End the scenario after all assertions have been evaluated.
 
@@ -585,14 +585,14 @@ public sealed class ReactiveTabuSearchAdvancedTests
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(3),
             options: new OptimizationOptions { Seed = 123UL },
-            callback: callback,
+            callback: callback, // Forward the observer for the optimization lifecycle.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(finalState.HasValue);
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             finalState.Value.DiversificationPhases >= 1);
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             finalState.Value.DiversificationMoves >= 1);
     } // End the scenario after all assertions have been evaluated.
 
@@ -627,17 +627,17 @@ public sealed class ReactiveTabuSearchAdvancedTests
             },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(1),
-            callback: callback,
+            callback: callback, // Forward the observer for the optimization lifecycle.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(finalState.HasValue);
-        Assert.Equal(
-            1,
-            finalState.Value.IntensificationRestarts);
-        Assert.Equal(
-            0.0,
-            finalState.Value.CurrentObjective,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            finalState.Value.IntensificationRestarts); // Read the observed result to compare against the expectation.
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            finalState.Value.CurrentObjective, // Read the observed result to compare against the expectation.
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -666,9 +666,9 @@ public sealed class ReactiveTabuSearchAdvancedTests
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            1,
-            moveOperator.LastAppliedDelta);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            moveOperator.LastAppliedDelta); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static ReactiveTabuSearchOptimizer<

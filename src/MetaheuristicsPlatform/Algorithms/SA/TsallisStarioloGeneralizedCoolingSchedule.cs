@@ -15,7 +15,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
-{
+{ // Keep the implementation and owned state for TsallisStarioloGeneralizedCoolingSchedule within this type.
     private const double LogarithmicLimitTolerance =
         1e-10;
 
@@ -29,7 +29,7 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
             visitingQ < 1.0 ||
             visitingQ >= 3.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(visitingQ),
                 "The implemented Tsallis-Stariolo visiting-q range is 1 <= q < 3.");
         }
@@ -88,4 +88,4 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
             numerator /
             denominator;
     }
-}
+} // End the scope of the members that make up TsallisStarioloGeneralizedCoolingSchedule.

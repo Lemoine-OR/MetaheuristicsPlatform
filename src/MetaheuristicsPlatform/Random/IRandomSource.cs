@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Random;
 /// High-performance deterministic pseudo-random source consumed by metaheuristics.
 /// </summary>
 public interface IRandomSource
-{
+{ // Keep the implementation and owned state for IRandomSource within this type.
     /// <summary>Gets the seed from which this source was initialized.</summary>
     ulong Seed { get; } // Gets the seed from which this source was initialized.
 
@@ -24,4 +24,4 @@ public interface IRandomSource
 
     /// <summary>Fills a byte buffer with pseudo-random bytes.</summary>
     void Fill(Span<byte> buffer); // Fills a byte buffer with pseudo-random bytes.
-}
+} // End the scope of the members that make up IRandomSource.

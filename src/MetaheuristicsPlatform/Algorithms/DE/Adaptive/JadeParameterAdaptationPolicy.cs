@@ -18,7 +18,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </remarks>
 public sealed class JadeParameterAdaptationPolicy :
     IDeParameterAdaptationPolicy
-{
+{ // Keep the implementation and owned state for JadeParameterAdaptationPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialMeanDifferentialWeight">Starting mean of the adaptive differential-weight distribution.</param>
     /// <param name="initialMeanCrossoverProbability">Starting mean of the adaptive crossover distribution.</param>
@@ -41,7 +41,7 @@ public sealed class JadeParameterAdaptationPolicy :
 
         if (initialMeanDifferentialWeight <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialMeanDifferentialWeight));
         }
 
@@ -49,14 +49,14 @@ public sealed class JadeParameterAdaptationPolicy :
             adaptationRate <= 0.0 ||
             adaptationRate > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(adaptationRate));
         }
 
         if (!double.IsFinite(distributionScale) ||
             distributionScale <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(distributionScale));
         }
 
@@ -99,7 +99,7 @@ public sealed class JadeParameterAdaptationPolicy :
     public void Initialize( // Initializes adaptation for a new run.
         DeParameterBuffers buffers, // Workspace for target-specific control parameters.
         int activePopulationSize) // Number of active targets when the run starts.
-    {
+    { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
@@ -114,7 +114,7 @@ public sealed class JadeParameterAdaptationPolicy :
         for (int target = 0;
              target < activePopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             buffers.SetParent(
                 target,
                 in initial);
@@ -122,8 +122,8 @@ public sealed class JadeParameterAdaptationPolicy :
             buffers.SetTrial(
                 target,
                 in initial);
-        }
-    }
+        } // Finish the current indexed update before advancing target.
+    } // End initialization after setting up the initial search state.
 
     /// <summary>Prepares control parameters for the active targets of the upcoming generation.</summary>
     /// <param name="context">Generation state used by the adaptation policy.</param>
@@ -144,7 +144,7 @@ public sealed class JadeParameterAdaptationPolicy :
         for (int target = 0;
              target < context.ActivePopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             var random =
                 randomStreams.Get(target);
 
@@ -184,7 +184,7 @@ public sealed class JadeParameterAdaptationPolicy :
             buffers.SetTrial(
                 target,
                 in trial);
-        }
+        } // Finish the current indexed update before advancing target.
     }
 
     /// <summary>Consumes selection feedback after a generation finishes.</summary>
@@ -205,7 +205,7 @@ public sealed class JadeParameterAdaptationPolicy :
         if (feedback.Length !=
             context.ActivePopulationSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.",
                 nameof(feedback));
         }
@@ -218,13 +218,13 @@ public sealed class JadeParameterAdaptationPolicy :
         for (int target = 0;
              target < feedback.Length;
              target++)
-        {
+        { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
 
             if (item.TargetIndex != target)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Selection feedback must be ordered by target index.",
                     nameof(feedback));
             }
@@ -249,7 +249,7 @@ public sealed class JadeParameterAdaptationPolicy :
             sumFSquared +=
                 successful.DifferentialWeight *
                 successful.DifferentialWeight;
-        }
+        } // Finish the current indexed update before advancing target.
 
         if (successes == 0)
         {
@@ -283,7 +283,7 @@ public sealed class JadeParameterAdaptationPolicy :
             value < 0.0 ||
             value > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName);
         }
     } // Return normally once the applicable validation checks have passed.
@@ -295,8 +295,8 @@ public sealed class JadeParameterAdaptationPolicy :
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up JadeParameterAdaptationPolicy.

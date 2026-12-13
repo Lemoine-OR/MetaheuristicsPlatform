@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.CrossEntropy;
 /// Parameters of the diagonal-normal continuous Cross-Entropy Method.
 /// </summary>
 public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ContinuousCrossEntropyParameters within this type.
     /// <summary>Number of sampled candidates per complete CE iteration.</summary>
     public int SampleCount { get; init; } = 100; // Number of sampled candidates per complete CE iteration.
 
@@ -78,42 +78,42 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
             StandardDeviationSmoothingBase <= 0.0 ||
             StandardDeviationSmoothingBase >= 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(StandardDeviationSmoothingBase));
         }
 
         if (!double.IsFinite(DynamicSmoothingExponent) ||
             DynamicSmoothingExponent <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DynamicSmoothingExponent));
         }
 
         if (!double.IsFinite(InitialStandardDeviationScale) ||
             InitialStandardDeviationScale <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialStandardDeviationScale));
         }
 
         if (!double.IsFinite(MinimumStandardDeviation) ||
             MinimumStandardDeviation <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumStandardDeviation));
         }
 
         if (InitialMean is not null)
         {
             for (int i = 0; i < InitialMean.Length; i++) // Visit each element of InitialMean in index order.
-            {
+            { // Process the current item selected by the i index.
                 if (!double.IsFinite(InitialMean[i]))
                 {
-                    throw new ArgumentOutOfRangeException(
+                    throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(InitialMean),
                         $"InitialMean[{i}] must be finite.");
                 }
-            }
+            } // Finish the current indexed update before advancing i.
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ContinuousCrossEntropyParameters.

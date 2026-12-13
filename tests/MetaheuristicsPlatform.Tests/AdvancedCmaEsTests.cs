@@ -14,11 +14,11 @@ public sealed class AdvancedCmaEsTests
     { // Set up the input and exercise the contract under test.
         var optimizer = new ActiveCmaEsOptimizer();
 
-        Assert.Equal(
-            "active-cma-es-hansen-ros-2010",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "active-cma-es-hansen-ros-2010", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -30,11 +30,11 @@ public sealed class AdvancedCmaEsTests
     { // Set up the input and exercise the contract under test.
         var optimizer = new SeparableCmaEsOptimizer();
 
-        Assert.Equal(
-            "separable-cma-es-ros-hansen-2008",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "separable-cma-es-ros-hansen-2008", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -60,7 +60,7 @@ public sealed class AdvancedCmaEsTests
             active
                 ? new ActiveCmaEsOptimizer().Optimize(
                     CreateSphere(4),
-                    parameters,
+                    parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
                     new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
@@ -68,7 +68,7 @@ public sealed class AdvancedCmaEsTests
                         TestContext.Current.CancellationToken)
                 : new SeparableCmaEsOptimizer().Optimize(
                     CreateSphere(4),
-                    parameters,
+                    parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
                     new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
@@ -77,9 +77,9 @@ public sealed class AdvancedCmaEsTests
 
         Assert.Equal(7, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaxEvaluations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaxEvaluations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -102,9 +102,9 @@ public sealed class AdvancedCmaEsTests
         // lambda = 4 + floor(3 ln(3)) = 7.
         Assert.Equal(7, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaximumActiveCmaEsGenerations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumActiveCmaEsGenerations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -208,7 +208,7 @@ public sealed class AdvancedCmaEsTests
                 -10.0,
                 10.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem
         CreateRotatedLikeQuadratic(int dimension) =>
@@ -223,12 +223,12 @@ public sealed class AdvancedCmaEsTests
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }
@@ -239,7 +239,7 @@ public sealed class AdvancedCmaEsTests
         double sum = 0.0;
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             double coupled =
                 x[i] +
                 (i == 0
@@ -250,7 +250,7 @@ public sealed class AdvancedCmaEsTests
                 (1.0 + i) *
                 coupled *
                 coupled;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

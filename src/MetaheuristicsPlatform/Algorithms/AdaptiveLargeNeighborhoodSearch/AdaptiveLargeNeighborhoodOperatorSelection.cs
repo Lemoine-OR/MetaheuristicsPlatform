@@ -13,7 +13,7 @@ public readonly record struct AdaptiveLargeNeighborhoodOperatorSelection(
 /// Stateless factory for one run-local ALNS operator-selection session.
 /// </summary>
 public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
-{
+{ // Keep the implementation and owned state for IAdaptiveLargeNeighborhoodOperatorSelectionStrategy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; } // Identifier exposed by the component for lookup and reporting.
 
@@ -26,13 +26,13 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
         int destroyOperatorCount, // Number of destroy operators available to the session.
         int repairOperatorCount, // Number of repair operators available to the session.
         AdaptiveLargeNeighborhoodSearchParameters parameters); // Settings supplied to the session.
-}
+} // End the scope of the members that make up IAdaptiveLargeNeighborhoodOperatorSelectionStrategy.
 
 /// <summary>
 /// Run-local mutable state of an ALNS operator-selection strategy.
 /// </summary>
 public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
-{
+{ // Keep the implementation and owned state for IAdaptiveLargeNeighborhoodOperatorSelectionSession within this type.
     /// <summary>Identifier of the selection or adaptation strategy.</summary>
     string StrategyId { get; } // Identifier of the selection or adaptation strategy.
 
@@ -66,14 +66,14 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
     AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics( // Collects the current metrics for the selected pair.
         in AdaptiveLargeNeighborhoodOperatorSelection selection, // The selected destroy and repair operator pair and its metadata.
         int iteration); // Search iteration at which this operation is invoked.
-}
+} // End the scope of the members that make up IAdaptiveLargeNeighborhoodOperatorSelectionSession.
 
 /// <summary>
 /// Canonical Ropke-Pisinger independently weighted segmented roulette selection.
 /// </summary>
 public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
-{
+{ // Keep the implementation and owned state for IndependentSegmentedRouletteOperatorSelectionStrategy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static IndependentSegmentedRouletteOperatorSelectionStrategy Instance { get; } =
         new();
@@ -95,7 +95,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         int destroyOperatorCount, // Number of destroy operators available to the session.
         int repairOperatorCount, // Number of repair operators available to the session.
         AdaptiveLargeNeighborhoodSearchParameters parameters) // Settings supplied to the session.
-    {
+    { // Prepare the inputs and configuration assembled by CreateSession.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
         if (destroyOperatorCount <= 0)
@@ -108,11 +108,11 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             destroyOperatorCount,
             repairOperatorCount,
             parameters);
-    }
+    } // Finish construction before returning the requested component or value.
 
     private sealed class Session :
         IAdaptiveLargeNeighborhoodOperatorSelectionSession
-    {
+    { // Keep the implementation and owned state for Session within this type.
         private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters;
         private readonly double[] _destroyWeights;
         private readonly double[] _repairWeights;
@@ -241,7 +241,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         private static double[] CreateUniform(
             int length,
             double value)
-        {
+        { // Prepare the inputs and configuration assembled by CreateUniform.
             var result =
                 new double[length];
 
@@ -250,16 +250,16 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 value);
 
             return result;
-        }
+        } // Finish construction before returning the requested component or value.
 
         private static void Update(
             double[] weights,
             double[] scores,
             int[] usage,
             double reactionFactor)
-        {
+        { // Keep the intermediate state for Update local to this update.
             for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
-            {
+            { // Process the current item selected by the i index.
                 weights[i] =
                     AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(
                         weights[i],
@@ -272,7 +272,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
 
                 usage[i] =
                     0;
-            }
-        }
-    }
-}
+            } // Finish the current indexed update before advancing i.
+        } // Finish the update before the next search step observes the resulting state.
+    } // End the scope of the members that make up Session.
+} // End the scope of the members that make up IndependentSegmentedRouletteOperatorSelectionStrategy.

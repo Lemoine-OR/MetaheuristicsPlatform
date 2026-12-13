@@ -15,11 +15,11 @@ public sealed class BAScientificTests
         var optimizer =
             new BatAlgorithmOptimizer();
 
-        Assert.Equal(
-            MetaheuristicAlgorithmIds.BatAlgorithm,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            MetaheuristicAlgorithmIds.BatAlgorithm, // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -39,21 +39,21 @@ public sealed class BAScientificTests
         OptimizationResult<double[]> second =
             Run(12345UL);
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.Statistics.Evaluations,
-            second.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Evaluations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.Statistics.Iterations,
-            second.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Iterations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Iterations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -73,13 +73,13 @@ public sealed class BAScientificTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            12,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            12, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -143,12 +143,12 @@ public sealed class BAScientificTests
                 -5.0,
                 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
             sum += x[i] * x[i];

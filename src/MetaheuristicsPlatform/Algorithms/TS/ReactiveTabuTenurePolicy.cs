@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// than pretending that one universal set of constants was prescribed by the paper.
 /// </remarks>
 public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
-{
+{ // Keep the implementation and owned state for ReactiveTabuTenurePolicy within this type.
     private readonly int _minimumTenure;
     private readonly int _maximumTenure;
     private readonly double _increaseFactor;
@@ -79,7 +79,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
 
         if (decreaseAfterIterationsWithoutRepetition <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(decreaseAfterIterationsWithoutRepetition));
         }
 
@@ -92,20 +92,20 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
 
         if (diversificationRepetitionThreshold <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(diversificationRepetitionThreshold));
         }
 
         if (!double.IsFinite(diversificationCycleMultiplier) ||
             diversificationCycleMultiplier <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(diversificationCycleMultiplier));
         }
 
         if (maximumDiversificationMoves <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(maximumDiversificationMoves));
         }
 
@@ -236,4 +236,4 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     {
         _repetitionsSinceDiversification = 0;
     }
-}
+} // End the scope of the members that make up ReactiveTabuTenurePolicy.

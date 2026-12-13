@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </summary>
 public interface ITabuMemory<TAttribute>
     where TAttribute : notnull
-{
+{ // Keep the implementation and owned state for ITabuMemory within this type.
     /// <summary>Gets the number of attributes currently retained in memory.</summary>
     int Count { get; } // Gets the number of attributes currently retained in memory.
 
@@ -27,4 +27,4 @@ public interface ITabuMemory<TAttribute>
     void Register( // Registers a tabu restriction for one domain attribute.
         in TAttribute attribute, // Domain attribute to forbid.
         long tabuUntilIteration); // Iteration boundary stored for the restriction.
-}
+} // End the scope of the members that make up ITabuMemory.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS;
 /// <remarks>Catalog applicability: MIP/MINLP-style domains exposing a relaxation and exact restricted solve.</remarks>
 public sealed class RensMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<RensMatheuristicParameters>
-{
+{ // Keep the implementation and owned state for RensMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -18,11 +18,11 @@ public sealed class RensMatheuristicOptimizer :
             Id = MetaheuristicAlgorithmIds.RensMatheuristic,
             Name = "Relaxation Enforced Neighborhood Search",
             Acronym = "RENS",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families =
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Decomposition,
@@ -33,7 +33,7 @@ public sealed class RensMatheuristicOptimizer :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     RensMatheuristicOptimizerReferences.Primary
@@ -51,7 +51,7 @@ public sealed class RensMatheuristicOptimizer :
         RensMatheuristicParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -78,7 +78,7 @@ public sealed class RensMatheuristicOptimizer :
         {
             MatheuristicPoint relaxation =
                 relaxationResult.Point ??
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "RENS relaxation returned no point.");
 
             ExactRepairRequest request =
@@ -101,7 +101,7 @@ public sealed class RensMatheuristicOptimizer :
             {
                 MatheuristicPoint candidate =
                     exactResult.Point ??
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "RENS exact rounding returned no point.");
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
@@ -116,7 +116,7 @@ public sealed class RensMatheuristicOptimizer :
             relaxationSolves,
             1,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest BuildRensBounds(
         IExactRepairMatheuristicDomain domain,
@@ -128,7 +128,7 @@ public sealed class RensMatheuristicOptimizer :
         Dictionary<int, MatheuristicVariableBound> bounds = new();
 
         for (int index = 0; index < domain.VariableKinds.Count; index++)
-        {
+        { // Process the current item selected by the index index.
             if (domain.VariableKinds[index] ==
                     MatheuristicVariableKind.Continuous)
                 continue;
@@ -148,7 +148,7 @@ public sealed class RensMatheuristicOptimizer :
                     new MatheuristicVariableBound(
                         Math.Floor(value),
                         Math.Ceiling(value));
-        }
+        } // Finish the current indexed update before advancing index.
 
         return new ExactRepairRequest
         {
@@ -157,4 +157,4 @@ public sealed class RensMatheuristicOptimizer :
             NodeLimit = nodeLimit
         };
     }
-}
+} // End the scope of the members that make up RensMatheuristicOptimizer.

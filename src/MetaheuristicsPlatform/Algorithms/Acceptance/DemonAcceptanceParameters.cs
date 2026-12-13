@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
 /// <summary>Defines the settings passed to the Demon Acceptance implementation.</summary>
 public sealed class DemonAcceptanceParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for DemonAcceptanceParameters within this type.
     /// <summary>
     /// Initial non-negative Demon credit/energy. The default is a library convenience;
     /// the meaningful scale is problem dependent.
@@ -23,4 +23,4 @@ public sealed class DemonAcceptanceParameters : IMetaheuristicParameters
         if (MaximumConsecutiveSamplingFailures <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumConsecutiveSamplingFailures));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up DemonAcceptanceParameters.

@@ -4,11 +4,11 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repos
 $ErrorActionPreference="Stop"
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$r){
+function Read-Utf8([string]$r){ # Define the UTF-8 reader shared by this script.
 $p=Join-Path $Root $r
 if(-not(Test-Path -LiteralPath $p)){throw "Dueck acceptance validation: missing '$r'."}
 [System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8)
-}
+} # Return to the caller after decoding the requested file.
 function C([string]$r,[string[]]$m){
 $t=Read-Utf8 $r
 foreach($x in $m){if(-not$t.Contains($x)){throw "Dueck acceptance validation: '$r' missing '$x'."}}

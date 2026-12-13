@@ -36,12 +36,12 @@ public sealed class ThresholdAcceptingTests
                 10.0,
                 9.0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             policy.ShouldAccept(
                 in improving,
                 random));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             policy.ShouldAccept(
                 in equal,
                 random));
@@ -72,7 +72,7 @@ public sealed class ThresholdAcceptingTests
                 12.0001,
                 9.0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             policy.ShouldAccept(
                 in boundary,
                 random));
@@ -82,9 +82,9 @@ public sealed class ThresholdAcceptingTests
                 in outside,
                 random));
 
-        Assert.Equal(
-            0,
-            random.NextDoubleCalls);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            random.NextDoubleCalls); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -112,7 +112,7 @@ public sealed class ThresholdAcceptingTests
                 8.4,
                 12.0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             policy.ShouldAccept(
                 in accepted,
                 random));
@@ -157,9 +157,9 @@ public sealed class ThresholdAcceptingTests
                 1.0,
                 0.2);
 
-        Assert.Equal(
-            0.0,
-            schedule.GetNextThreshold(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            schedule.GetNextThreshold( // Read the observed result to compare against the expectation.
                 in context));
     } // End the scenario after all assertions have been evaluated.
 
@@ -177,9 +177,9 @@ public sealed class ThresholdAcceptingTests
                 10.0,
                 5.0);
 
-        Assert.Equal(
-            4.0,
-            schedule.GetNextThreshold(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            4.0, // Supply the expected value from the fixture's contract.
+            schedule.GetNextThreshold( // Read the observed result to compare against the expectation.
                 in context),
             12);
     } // End the scenario after all assertions have been evaluated.
@@ -221,14 +221,14 @@ public sealed class ThresholdAcceptingTests
                 1.0,
                 0.3);
 
-        Assert.Equal(
-            0.8,
-            schedule.GetNextThreshold(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.8, // Supply the expected value from the fixture's contract.
+            schedule.GetNextThreshold( // Read the observed result to compare against the expectation.
                 in first));
 
-        Assert.Equal(
-            0.0,
-            schedule.GetNextThreshold(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            schedule.GetNextThreshold( // Read the observed result to compare against the expectation.
                 in third));
     } // End the scenario after all assertions have been evaluated.
 
@@ -263,21 +263,21 @@ public sealed class ThresholdAcceptingTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            "MaxEvaluations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaxEvaluations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            result.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            result.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            moveOperator.ApplyCalls);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            moveOperator.ApplyCalls); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            moveOperator.UndoCalls);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            moveOperator.UndoCalls); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -311,27 +311,27 @@ public sealed class ThresholdAcceptingTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            "MinimumThreshold",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MinimumThreshold", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            3,
-            result.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            3, // Supply the expected value from the fixture's contract.
+            result.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdCatalogAndDescriptorExposeThresholdAccepting()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "threshold-accepting-dueck-scheuer-1990",
-            MetaheuristicAlgorithmIds.ThresholdAccepting);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "threshold-accepting-dueck-scheuer-1990", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.ThresholdAccepting); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired(
                 MetaheuristicAlgorithmIds.ThresholdAccepting);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             entry.RequiresComposition);
 
         var optimizer =
@@ -344,11 +344,11 @@ public sealed class ThresholdAcceptingTests
                 new CountingIntMoveOperator(),
                 new IntDeltaEvaluator());
 
-        Assert.Equal(
-            MetaheuristicAlgorithmIds.ThresholdAccepting,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            MetaheuristicAlgorithmIds.ThresholdAccepting, // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==

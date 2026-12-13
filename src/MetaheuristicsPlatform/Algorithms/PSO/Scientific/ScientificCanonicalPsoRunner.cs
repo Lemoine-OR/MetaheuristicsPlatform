@@ -8,7 +8,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
 internal static class ScientificCanonicalPsoRunner
-{
+{ // Keep the implementation and owned state for ScientificCanonicalPsoRunner within this type.
     internal static OptimizationResult<double[]> Optimize(
         MetaheuristicDescriptor descriptor,
         string variant,
@@ -24,7 +24,7 @@ internal static class ScientificCanonicalPsoRunner
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(dynamics);
@@ -51,17 +51,17 @@ internal static class ScientificCanonicalPsoRunner
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new ScientificCanonicalPsoState(0, variant, swarmSize, null);
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < swarmSize; particle++)
-        {
+        { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
 
             for (int d = 0; d < dimension; d++)
-            {
+            { // Process the current item selected by the d index.
                 double maxVelocity =
                     (upper[d] - lower[d]) *
                     initialVelocityRangeFraction;
@@ -69,22 +69,22 @@ internal static class ScientificCanonicalPsoRunner
                 velocities[particle][d] =
                     (2.0 * context.Random.NextDouble() - 1.0) *
                     maxVelocity;
-            }
+            } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state);
             RequireFinite(fitness);
             personalBestFitness[particle] = fitness;
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-        }
+        } // Finish the current indexed update before advancing particle.
 
         double[] globalBest = new double[dimension];
 
         for (int iteration = 1; iteration <= maximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex = BestIndex(personalBestFitness, problem.Sense);
@@ -100,9 +100,9 @@ internal static class ScientificCanonicalPsoRunner
                 personalBestFitness[bestIndex]);
 
             for (int particle = 0; particle < swarmSize; particle++)
-            {
+            { // Process the current item selected by the particle index.
                 for (int d = 0; d < dimension; d++)
-                {
+                { // Process the current item selected by the d index.
                     double attraction =
                         cognitiveCoefficient *
                             context.Random.NextDouble() *
@@ -118,7 +118,7 @@ internal static class ScientificCanonicalPsoRunner
                             attraction;
 
                     positions[particle][d] += velocities[particle][d];
-                }
+                } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(positions[particle]);
 
@@ -131,10 +131,10 @@ internal static class ScientificCanonicalPsoRunner
                     Array.Copy(positions[particle], personalBest[particle], dimension);
                 }
 
-                StoppingDecision stop = context.EvaluateStopping(state);
+                StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Finish the current indexed update before advancing particle.
 
             bestIndex = BestIndex(personalBestFitness, problem.Sense);
             state = new ScientificCanonicalPsoState(
@@ -148,22 +148,22 @@ internal static class ScientificCanonicalPsoRunner
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop)
                 return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumScientificPsoIterations",
                 "The configured scientific PSO iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreateMatrix(int rows, int columns)
-    {
+    { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++)
             result[row] = new double[columns];
         return result;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
@@ -179,4 +179,4 @@ internal static class ScientificCanonicalPsoRunner
         if (!double.IsFinite(value))
             throw new InvalidOperationException("Scientific PSO variants require finite objective values.");
     }
-}
+} // End the scope of the members that make up ScientificCanonicalPsoRunner.

@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
 /// Immutable box-constrained continuous search space.
 /// </summary>
 public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
-{
+{ // Keep the implementation and owned state for BoundedContinuousSearchSpace within this type.
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
 
@@ -35,40 +35,40 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         _upperBounds = new double[upperBounds.Count];
 
         for (int i = 0; i < lowerBounds.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double lower = lowerBounds[i];
             double upper = upperBounds[i];
 
             if (!double.IsFinite(lower))
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(lowerBounds),
                     $"Lower bound at dimension {i} must be finite.");
             }
 
             if (!double.IsFinite(upper))
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(upperBounds),
                     $"Upper bound at dimension {i} must be finite.");
             }
 
             if (lower >= upper)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"Lower bound must be strictly smaller than upper bound at dimension {i}.");
             }
 
             double width = upper - lower;
             if (!double.IsFinite(width))
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"The interval width at dimension {i} must be finite.");
             }
 
             _lowerBounds[i] = lower;
             _upperBounds[i] = upper;
-        }
+        } // Finish the current indexed update before advancing i.
     } // Complete BoundedContinuousSearchSpace construction after its initialization steps.
 
     /// <summary>Creates a search space using the same bounds in every dimension.</summary>
@@ -101,17 +101,17 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 
     /// <inheritdoc />
     public void Sample(IRandomSource random, Span<double> destination)
-    {
+    { // Draw the values required by the sampling operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         ValidateDimension(destination.Length, nameof(destination));
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
-        {
+        { // Process the current item selected by the i index.
             double lower = _lowerBounds[i];
             double upper = _upperBounds[i];
             destination[i] = lower + ((upper - lower) * random.NextDouble());
-        }
-    }
+        } // Finish the current indexed update before advancing i.
+    } // End the sampling operation with the resulting value or output slots.
 
     /// <inheritdoc />
     public bool Contains(ReadOnlySpan<double> position)
@@ -122,7 +122,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         }
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
-        {
+        { // Process the current item selected by the i index.
             double value = position[i];
             if (double.IsNaN(value) ||
                 value < _lowerBounds[i] ||
@@ -130,7 +130,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             {
                 return false;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return true;
     }
@@ -141,27 +141,27 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         ValidateDimension(position.Length, nameof(position));
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
-        {
+        { // Process the current item selected by the i index.
             double value = position[i];
 
             if (double.IsNaN(value))
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"Position contains NaN at dimension {i}.",
                     nameof(position));
             }
 
             position[i] = Math.Clamp(value, _lowerBounds[i], _upperBounds[i]);
-        }
+        } // Finish the current indexed update before advancing i.
     }
 
     private void ValidateDimension(int dimension, string parameterName)
     { // Check the preconditions handled by ValidateDimension.
         if (dimension != _lowerBounds.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected dimension {_lowerBounds.Length}, received {dimension}.",
                 parameterName);
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BoundedContinuousSearchSpace.

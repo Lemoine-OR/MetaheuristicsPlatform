@@ -15,7 +15,7 @@ namespace MetaheuristicsPlatform.Algorithms.TA;
 /// </remarks>
 public sealed class ThresholdAcceptancePolicy :
     ITrajectoryAcceptancePolicy
-{
+{ // Keep the implementation and owned state for ThresholdAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="threshold">Acceptance threshold used when the policy starts.</param>
     public ThresholdAcceptancePolicy( // Creates the policy with the supplied configuration.
@@ -35,7 +35,7 @@ public sealed class ThresholdAcceptancePolicy :
         if (!double.IsFinite(threshold) ||
             threshold < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(threshold));
         }
 
@@ -67,4 +67,4 @@ public sealed class ThresholdAcceptancePolicy :
             degradation <=
             Threshold;
     }
-}
+} // End the scope of the members that make up ThresholdAcceptancePolicy.

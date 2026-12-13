@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.BanditAosHyperHeuris
 
 /// <summary>Defines the settings passed to the Bandit Aos Hyper Heuristic implementation.</summary>
 public sealed class BanditAosHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for BanditAosHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -30,4 +30,4 @@ public sealed class BanditAosHyperHeuristicParameters : IMetaheuristicParameters
 
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BanditAosHyperHeuristicParameters.

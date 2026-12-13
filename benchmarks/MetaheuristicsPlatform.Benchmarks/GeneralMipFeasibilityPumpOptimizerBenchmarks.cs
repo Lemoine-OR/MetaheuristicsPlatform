@@ -15,12 +15,12 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
     public double Optimize()
     {
         return new GeneralMipFeasibilityPumpOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new GeneralMipFeasibilityPumpParameters(),
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .BestObjective;
     }
@@ -91,7 +91,7 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
             int selected = 0;
 
             for (int index = 0; index < values.Count; index++)
-            {
+            { // Process the current item selected by the index index.
                 double rounded =
                     Math.Round(
                         values[index],
@@ -106,7 +106,7 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
 
                 if (rounded == 1.0)
                     selected++;
-            }
+            } // Finish the current indexed update before advancing index.
 
             return selected == 2;
         }
@@ -195,7 +195,7 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
                 double.PositiveInfinity;
 
             for (int mask = 0; mask < 16; mask++)
-            {
+            { // Process the current item selected by the mask index.
                 double[] values =
                     new double[4];
 
@@ -308,7 +308,7 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
                             objective,
                             true);
                 }
-            }
+            } // Finish the current indexed update before advancing mask.
 
             return best is null
                 ? MatheuristicSolveResult.NoSolution(16)

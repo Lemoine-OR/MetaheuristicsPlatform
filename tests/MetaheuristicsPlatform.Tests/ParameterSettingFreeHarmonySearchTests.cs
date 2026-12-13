@@ -17,15 +17,15 @@ public sealed class ParameterSettingFreeHarmonySearchTests
         var optimizer =
             new ParameterSettingFreeHarmonySearchOptimizer();
 
-        Assert.Equal(
-            "parameter-setting-free-harmony-search-geem-sim-2010",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "parameter-setting-free-harmony-search-geem-sim-2010", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Families.HasFlag(
                 MetaheuristicFamily.Other));
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -38,23 +38,23 @@ public sealed class ParameterSettingFreeHarmonySearchTests
         var parameters =
             new ParameterSettingFreeHarmonySearchParameters();
 
-        Assert.Equal(
-            30,
-            parameters.HarmonyMemorySize);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            30, // Supply the expected value from the fixture's contract.
+            parameters.HarmonyMemorySize); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            3,
-            parameters.RehearsalMemoryCycles);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            3, // Supply the expected value from the fixture's contract.
+            parameters.RehearsalMemoryCycles); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.5,
-            ParameterSettingFreeHarmonySearchParameters
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.5, // Supply the expected value from the fixture's contract.
+            ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
                 .RehearsalHarmonyMemoryConsiderationRate,
             12);
 
-        Assert.Equal(
-            0.5,
-            ParameterSettingFreeHarmonySearchParameters
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.5, // Supply the expected value from the fixture's contract.
+            ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
                 .RehearsalPitchAdjustmentRate,
             12);
     } // End the scenario after all assertions have been evaluated.
@@ -62,18 +62,18 @@ public sealed class ParameterSettingFreeHarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void RehearsalCountIsMemoryCyclesTimesHmsCappedByNi()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            12,
-            new ParameterSettingFreeHarmonySearchParameters
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            12, // Supply the expected value from the fixture's contract.
+            new ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
             {
                 HarmonyMemorySize = 4,
                 RehearsalMemoryCycles = 3,
                 MaximumImprovisations = 20
             }.GetRehearsalImprovisations());
 
-        Assert.Equal(
-            5,
-            new ParameterSettingFreeHarmonySearchParameters
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            5, // Supply the expected value from the fixture's contract.
+            new ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
             {
                 HarmonyMemorySize = 4,
                 RehearsalMemoryCycles = 3,
@@ -100,50 +100,50 @@ public sealed class ParameterSettingFreeHarmonySearchTests
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 404UL }, // Control the input random stream so repeated runs can be compared.
-                callback,
+                callback, // Forward the observer for the optimization lifecycle.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            4,
-            callback.CompletedStates.Count);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            4, // Supply the expected value from the fixture's contract.
+            callback.CompletedStates.Count); // Read the observed result to compare against the expectation.
 
         ParameterSettingFreeHarmonySearchState performanceState =
             callback.CompletedStates[^1];
 
-        Assert.Equal(
-            ParameterSettingFreeHarmonySearchStage.Performance,
-            performanceState.Stage);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            ParameterSettingFreeHarmonySearchStage.Performance, // Supply the expected value from the fixture's contract.
+            performanceState.Stage); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            6,
-            performanceState.RandomOperationCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            6, // Supply the expected value from the fixture's contract.
+            performanceState.RandomOperationCount); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            performanceState.MemoryOperationCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            performanceState.MemoryOperationCount); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            performanceState.PitchOperationCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            performanceState.PitchOperationCount); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.0,
-            performanceState.MinimumHarmonyMemoryConsiderationRate,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            performanceState.MinimumHarmonyMemoryConsiderationRate, // Read the observed result to compare against the expectation.
             12);
 
-        Assert.Equal(
-            0.0,
-            performanceState.MaximumHarmonyMemoryConsiderationRate,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            performanceState.MaximumHarmonyMemoryConsiderationRate, // Read the observed result to compare against the expectation.
             12);
 
-        Assert.Equal(
-            0.0,
-            performanceState.MinimumPitchAdjustmentRate,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            performanceState.MinimumPitchAdjustmentRate, // Read the observed result to compare against the expectation.
             12);
 
-        Assert.Equal(
-            0.0,
-            performanceState.MaximumPitchAdjustmentRate,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            performanceState.MaximumPitchAdjustmentRate, // Read the observed result to compare against the expectation.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -165,17 +165,17 @@ public sealed class ParameterSettingFreeHarmonySearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            5,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            5, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "MaximumParameterSettingFreeHarmonySearchImprovisations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumParameterSettingFreeHarmonySearchImprovisations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -195,13 +195,13 @@ public sealed class ParameterSettingFreeHarmonySearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            3,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            3, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -223,13 +223,13 @@ public sealed class ParameterSettingFreeHarmonySearchTests
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            7,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            7, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            4,
-            result.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            4, // Supply the expected value from the fixture's contract.
+            result.Statistics.Iterations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -241,13 +241,13 @@ public sealed class ParameterSettingFreeHarmonySearchTests
         OptimizationResult<double[]> second =
             RunDeterministic();
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -300,9 +300,9 @@ public sealed class ParameterSettingFreeHarmonySearchTests
                 .Descriptor.Id
         ];
 
-        Assert.Equal(
-            6,
-            ids.Distinct(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            6, // Supply the expected value from the fixture's contract.
+            ids.Distinct( // Read the observed result to compare against the expectation.
                 StringComparer.Ordinal).Count());
     } // End the scenario after all assertions have been evaluated.
 
@@ -330,7 +330,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests
                 -5.0,
                 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateConstantProblem(
         int dimension) =>
@@ -355,16 +355,16 @@ public sealed class ParameterSettingFreeHarmonySearchTests
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0;
              i < x.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             sum +=
                 x[i] *
                 x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

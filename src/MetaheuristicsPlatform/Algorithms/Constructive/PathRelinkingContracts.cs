@@ -9,13 +9,13 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 /// Zero means that the two solutions expose the same path-relinking attributes.
 /// </summary>
 public interface IPathRelinkingDistance<TSolution>
-{
+{ // Keep the implementation and owned state for IPathRelinkingDistance within this type.
     /// <summary>Returns a finite non-negative integral distance between two solutions.</summary>
     int GetDistance( // Returns a finite non-negative integral distance between two solutions.
         in TSolution first,
         in TSolution second,
         IOptimizationProblem<TSolution> problem);
-}
+} // End the scope of the members that make up IPathRelinkingDistance.
 
 /// <summary>
 /// Enumerates moves that introduce attributes of a guiding solution into the current solution.
@@ -27,13 +27,13 @@ public interface IPathRelinkingNeighborhood<
     TMove,
     TEnumerator>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
-{
+{ // Keep the implementation and owned state for IPathRelinkingNeighborhood within this type.
     /// <summary>Creates an allocation-free cursor over target-directed path moves.</summary>
     TEnumerator GetEnumerator( // Creates an allocation-free cursor over target-directed path moves.
         in TSolution current,
         in TSolution guiding,
         IOptimizationProblem<TSolution> problem);
-}
+} // End the scope of the members that make up IPathRelinkingNeighborhood.
 
 /// <summary>Result of one path-relinking invocation.</summary>
 public readonly record struct PathRelinkingProcedureResult<TSolution>(
@@ -49,7 +49,7 @@ public readonly record struct PathRelinkingProcedureResult<TSolution>(
 /// probes, callbacks, stopping and best-so-far promotion remain globally exact.
 /// </summary>
 public interface IPathRelinkingProcedure<TSolution>
-{
+{ // Keep the implementation and owned state for IPathRelinkingProcedure within this type.
     /// <summary>Explores a path from an initiating solution toward a guiding elite solution.</summary>
     PathRelinkingProcedureResult<TSolution> Relink( // Explores a path from an initiating solution toward a guiding elite solution.
         in TSolution initiatingSolution,
@@ -59,7 +59,7 @@ public interface IPathRelinkingProcedure<TSolution>
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
         CancellationToken cancellationToken);
-}
+} // End the scope of the members that make up IPathRelinkingProcedure.
 
 /// <summary>
 /// Optional advanced capability implemented by procedures that support direction,
@@ -69,7 +69,7 @@ public interface IPathRelinkingProcedure<TSolution>
 /// </summary>
 public interface IAdvancedPathRelinkingProcedure<TSolution> :
     IPathRelinkingProcedure<TSolution>
-{
+{ // Keep the implementation and owned state for IAdvancedPathRelinkingProcedure within this type.
     /// <summary>Explores one or more paths according to the supplied execution policies.</summary>
     PathRelinkingProcedureResult<TSolution> RelinkAdvanced( // Explores one or more paths according to the supplied execution policies.
         in TSolution initiatingSolution,
@@ -81,4 +81,4 @@ public interface IAdvancedPathRelinkingProcedure<TSolution> :
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps,
         CancellationToken cancellationToken);
-}
+} // End the scope of the members that make up IAdvancedPathRelinkingProcedure.

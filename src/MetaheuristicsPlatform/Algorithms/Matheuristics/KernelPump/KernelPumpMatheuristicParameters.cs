@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump;
 
 /// <summary>Defines the settings passed to the Kernel Pump Matheuristic implementation.</summary>
 public sealed class KernelPumpMatheuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for KernelPumpMatheuristicParameters within this type.
     /// <summary>Gets the configured bucket count for the search.</summary>
     /// <remarks>The property initializer supplies <c>3</c>.</remarks>
     public int BucketCount { get; init; } = 3; // Gets the configured bucket count for the search.
@@ -24,4 +24,4 @@ public sealed class KernelPumpMatheuristicParameters : IMetaheuristicParameters
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up KernelPumpMatheuristicParameters.

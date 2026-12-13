@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch;
 
 /// <summary>Defines the settings passed to the Proximity Search Matheuristic implementation.</summary>
 public sealed class ProximitySearchMatheuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ProximitySearchMatheuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 8; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured minimum improvement for the search.</summary>
@@ -23,4 +23,4 @@ public sealed class ProximitySearchMatheuristicParameters : IMetaheuristicParame
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ProximitySearchMatheuristicParameters.

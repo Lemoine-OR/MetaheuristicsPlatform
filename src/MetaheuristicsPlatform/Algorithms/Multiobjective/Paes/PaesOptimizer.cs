@@ -7,14 +7,14 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Paes;
 /// <summary>Implements Pareto Archived Evolution Strategy for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
-{
+{ // Keep the implementation and owned state for PaesOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.Paes,
         Name = "Pareto Archived Evolution Strategy",
         Acronym = "PAES",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.Evolutionary | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Adaptive,
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
@@ -32,7 +32,7 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
         PaesParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -46,7 +46,7 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
         MultiobjectiveToolkit.InsertGridArchive(archive, current, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         double pm = parameters.MutationProbability < 0.0 ? 1.0 / d : parameters.MutationProbability;
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             double[] y = (double[])current.Position.Clone();
             MultiobjectiveToolkit.PolynomialMutate(y, problem.SearchSpace, random, pm, parameters.MutationDistributionIndex);
@@ -63,9 +63,9 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
                 if (candidateDensity <= currentDensity) current = candidate;
             }
             MultiobjectiveToolkit.InsertGridArchive(archive, current, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
-        }
+        } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
             evaluations, parameters.MaximumIterations, seed);
-    }
-}
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up PaesOptimizer.

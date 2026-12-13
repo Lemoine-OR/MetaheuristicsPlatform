@@ -139,7 +139,7 @@ public sealed class GraspPathRelinkingTests
         Assert.True(pool.TryAdd(in ten, 10.0, out _));
         Assert.True(pool.TryAdd(in eight, 8.0, out _));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd(
                 in seven,
                 7.0,
@@ -148,7 +148,7 @@ public sealed class GraspPathRelinkingTests
         Assert.True(replaced);
         Assert.Equal(2, pool.Count);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TrySelectGuide(
                 in seven,
                 new FixedRandomSource(),
@@ -212,9 +212,9 @@ public sealed class GraspPathRelinkingTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndRuntimeCatalogExposeGraspPathRelinking()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "grasp-path-relinking",
-            MetaheuristicAlgorithmIds.GraspPathRelinking);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "grasp-path-relinking", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.GraspPathRelinking); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired(
@@ -234,16 +234,16 @@ public sealed class GraspPathRelinkingTests
                 CreateForwardProcedure(),
                 new IntDistance());
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1287/ijoc.1030.0059");
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Families.HasFlag(
                 MetaheuristicFamily.Hybrid));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Mechanisms.HasFlag(
                 MetaheuristicMechanism.MemoryBased));
     } // End the scenario after all assertions have been evaluated.
@@ -452,7 +452,7 @@ public sealed class GraspPathRelinkingTests
         int initiating = 10;
         Assert.True(pool.TryAdd(in elite, 7.0, out _));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TrySelectGuide(
                 in initiating,
                 new FixedRandomSource(),
@@ -498,7 +498,7 @@ public sealed class GraspPathRelinkingTests
         Assert.True(pool.TryAdd(in twenty, 20.0, out _));
         Assert.True(pool.TryAdd(in thirty, 30.0, out _));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAddEvolutionary(
                 in fifteen,
                 15.0,
@@ -509,10 +509,10 @@ public sealed class GraspPathRelinkingTests
         var values = new List<int>();
 
         for (int i = 0; i < pool.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             pool.GetAt(i, out int solution, out _);
             values.Add(solution);
-        }
+        } // Finish the current indexed update before advancing i.
 
         Assert.Contains(10, values);
         Assert.Contains(15, values);
@@ -551,17 +551,17 @@ public sealed class GraspPathRelinkingTests
         int nine = 9;
         int eleven = 11;
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd(
                 in one,
                 context.Evaluate(one),
                 out _));
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd(
                 in nine,
                 context.Evaluate(nine),
                 out _));
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd(
                 in eleven,
                 context.Evaluate(eleven),
@@ -646,9 +646,9 @@ public sealed class GraspPathRelinkingTests
                 new OptimizationOptions { Seed = 1UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(
-            "MaximumGraspPathRelinkingIterations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumGraspPathRelinkingIterations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
         Assert.Equal(5, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness);
     } // End the scenario after all assertions have been evaluated.
@@ -691,13 +691,13 @@ public sealed class GraspPathRelinkingTests
                 CreateForwardProcedure(),
                 new IntDistance());
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1023/B:HEUR.0000019986.96257.50");
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==

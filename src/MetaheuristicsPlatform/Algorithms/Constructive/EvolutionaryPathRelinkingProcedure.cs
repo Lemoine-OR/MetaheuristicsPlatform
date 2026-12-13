@@ -28,7 +28,7 @@ public readonly record struct EvolutionaryPathRelinkingResult<TSolution>(
 /// generation best, or when the configured safety cap/global stopping criterion is reached.
 /// </remarks>
 public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
-{
+{ // Keep the implementation and owned state for EvolutionaryPathRelinkingProcedure within this type.
     private readonly IPathRelinkingProcedure<TSolution> _pathRelinking;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
@@ -75,7 +75,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
         if (!pathRelinkingOptions.IsCanonicalGreedyForward &&
             _pathRelinking is not IAdvancedPathRelinkingProcedure<TSolution>)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Advanced evolutionary path-relinking options require an " +
                 "IAdvancedPathRelinkingProcedure<TSolution> implementation.");
         }
@@ -84,7 +84,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                 out TSolution bestSolution,
                 out double bestFitness))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Evolutionary path relinking requires a non-empty elite population.");
         }
 
@@ -119,14 +119,14 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
         for (int generation = 1;
              generation <= maximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!population.TryGetBest(
                     out _,
                     out double previousGenerationBest))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Evolutionary path-relinking population unexpectedly became empty.");
             }
 
@@ -153,7 +153,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             for (int firstIndex = 0;
                  firstIndex < populationCount - 1;
                  firstIndex++)
-            {
+            { // Process the current item selected by the firstIndex index.
                 population.GetAt(
                     firstIndex,
                     out TSolution first,
@@ -162,7 +162,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                 for (int secondIndex = firstIndex + 1;
                      secondIndex < populationCount;
                      secondIndex++)
-                {
+                { // Process the current item selected by the secondIndex index.
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                     population.GetAt(
@@ -187,7 +187,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                                 context,
                                 solutionCloner,
                                 maximumPathSteps,
-                                cancellationToken);
+                                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
                     }
                     else
                     { // Handle the complementary case after the preceding condition failed.
@@ -199,7 +199,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                                 context,
                                 solutionCloner,
                                 maximumPathSteps,
-                                cancellationToken);
+                                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
                     }
 
                     pathSteps +=
@@ -234,7 +234,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                                 offspringFitness,
                                 context,
                                 solutionCloner,
-                                cancellationToken);
+                                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                         offspringFitness =
                             localResult.Fitness;
@@ -290,8 +290,8 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                             elitePoolUpdates,
                             stop);
                     }
-                }
-            }
+                } // Finish the current indexed update before advancing secondIndex.
+            } // Finish the current indexed update before advancing firstIndex.
 
             if (!nextPopulation.TryGetBest(
                     out _,
@@ -329,7 +329,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
 
             population =
                 nextPopulation;
-        }
+        } // Finish the current indexed update before advancing generation.
 
         return CreateResult(
             bestSolution,
@@ -363,4 +363,4 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             acceptedLocalMoves,
             elitePoolUpdates,
             StoppingDecision.Continue(criterion));
-}
+} // End the scope of the members that make up EvolutionaryPathRelinkingProcedure.

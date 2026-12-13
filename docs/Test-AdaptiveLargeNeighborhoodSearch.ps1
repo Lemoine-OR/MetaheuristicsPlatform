@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -17,7 +17,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -69,7 +69,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $source.Contains($marker)) {
         throw "Adaptive Large Neighborhood Search validation: implementation marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $selection =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodOperatorSelection.cs"
@@ -84,7 +84,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $selection.Contains($marker)) {
         throw "Adaptive Large Neighborhood Search validation: canonical selection marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $adaptation =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodAdaptation.cs"
@@ -100,7 +100,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $adaptation.Contains($marker)) {
         throw "Adaptive Large Neighborhood Search validation: adaptation marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $acceptance =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchAcceptance.cs"
@@ -114,7 +114,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $acceptance.Contains($marker)) {
         throw "Adaptive Large Neighborhood Search validation: acceptance marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $references =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchReferences.cs"
@@ -147,7 +147,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $tests.Contains($marker)) {
         throw "Adaptive Large Neighborhood Search validation: focused test marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ($tests.Contains("FixedRandomSource")) {
     throw "Adaptive Large Neighborhood Search validation: tests reference undeclared helper 'FixedRandomSource'."

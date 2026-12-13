@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 /// <typeparam name="TValue">Outcome retained for the key.</typeparam>
 public interface IEvaluationCache<TKey, TValue>
     where TKey : notnull
-{
+{ // Keep the implementation and owned state for IEvaluationCache within this type.
     /// <summary>Gets the number of entries currently retained by the cache.</summary>
     int Count { get; } // Gets the number of entries currently retained by the cache.
 
@@ -29,4 +29,4 @@ public interface IEvaluationCache<TKey, TValue>
 
     /// <summary>Removes the entries retained by the cache.</summary>
     void Clear(); // Removes the entries retained by the cache.
-}
+} // End the scope of the members that make up IEvaluationCache.

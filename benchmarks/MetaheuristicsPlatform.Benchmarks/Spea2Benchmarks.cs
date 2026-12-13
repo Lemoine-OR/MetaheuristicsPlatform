@@ -40,8 +40,8 @@ public class Spea2Benchmarks
     public int Optimize()
     {
         return new Spea2Optimizer()
-            .Optimize(
-                _problem,
+            .Optimize( // Measure or verify the production search with the configured fixture.
+                _problem, // Supply the objective, search space, and optimization sense for this run.
                 new Spea2Parameters { MaximumGenerations = 4 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions { Seed = 123456UL })
             .ParetoFront.Count;

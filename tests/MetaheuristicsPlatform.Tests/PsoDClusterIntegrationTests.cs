@@ -28,11 +28,11 @@ public sealed class PsoDClusterIntegrationTests
                     for (int i = 0;
                          i < position.Length;
                          i++)
-                    {
+                    { // Process the current item selected by the i index.
                         sum +=
                             position[i] *
                             position[i];
-                    }
+                    } // Finish the current indexed update before advancing i.
 
                     return sum;
                 });
@@ -63,18 +63,18 @@ public sealed class PsoDClusterIntegrationTests
 
         OptimizationResult<double[]> result =
             optimizer.Optimize(
-                problem,
-                parameters,
+                problem, // Supply the objective, search space, and optimization sense for this run.
+                parameters, // Apply the method-specific configuration selected by the caller.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(5),
                 new OptimizationOptions
                 {
-                    Seed = 42UL
+                    Seed = 42UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             double.IsFinite(
                 result.BestFitness));
     } // End the scenario after all assertions have been evaluated.

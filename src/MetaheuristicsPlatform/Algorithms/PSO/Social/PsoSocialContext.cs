@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// Production execution uses flat particle-major buffers.
 /// </summary>
 public sealed class PsoSocialContext
-{
+{ // Keep the implementation and owned state for PsoSocialContext within this type.
     private readonly double[] _positions;
     private readonly double[] _personalBestPositions;
     private readonly double[] _personalBestFitness;
@@ -44,13 +44,13 @@ public sealed class PsoSocialContext
 
         if (swarmSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -63,7 +63,7 @@ public sealed class PsoSocialContext
             _personalBestFitness.Length != swarmSize ||
             graph.NodeCount != swarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Flat particle buffers, fitness buffer and graph dimensions must agree.");
         }
 
@@ -99,13 +99,13 @@ public sealed class PsoSocialContext
 
         if (swarmSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -116,7 +116,7 @@ public sealed class PsoSocialContext
             _personalBestPositions.Length != expectedVectorLength ||
             _personalBestFitness.Length != swarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Flat particle buffers and fitness buffer dimensions must agree.");
         }
 
@@ -145,7 +145,7 @@ public sealed class PsoSocialContext
 
         if (positions.Count == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one particle is required.",
                 nameof(positions));
         }
@@ -156,13 +156,13 @@ public sealed class PsoSocialContext
                 personalBestFitness.Length ||
             positions.Count != graph.NodeCount)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Particle state lengths and graph node count must agree.");
         }
 
         double[] first =
             positions[0] ??
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Position arrays cannot contain null.",
                 nameof(positions));
 
@@ -170,7 +170,7 @@ public sealed class PsoSocialContext
 
         if (dimension <= 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Particle dimension must be strictly positive.",
                 nameof(positions));
         }
@@ -197,23 +197,23 @@ public sealed class PsoSocialContext
         for (int particle = 0;
              particle < SwarmSize;
              particle++)
-        {
+        { // Process the current item selected by the particle index.
             double[] position =
                 positions[particle] ??
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Position arrays cannot contain null.",
                     nameof(positions));
 
             double[] personalBest =
                 personalBestPositions[particle] ??
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Personal-best arrays cannot contain null.",
                     nameof(personalBestPositions));
 
             if (position.Length != Dimension ||
                 personalBest.Length != Dimension)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "All current and personal-best positions must share one dimension.");
             }
 
@@ -224,7 +224,7 @@ public sealed class PsoSocialContext
             personalBest.CopyTo(
                 _personalBestPositions,
                 particle * Dimension);
-        }
+        } // Finish the current indexed update before advancing particle.
     } // Complete PsoSocialContext construction after its initialization steps.
 
     /// <summary>Number of particles represented by the swarm.</summary>
@@ -244,7 +244,7 @@ public sealed class PsoSocialContext
     /// </summary>
     public NeighborhoodGraph Graph =>
         _graph ??
-        throw new InvalidOperationException(
+        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "This PSO social context uses an implicit informer structure and has no materialized graph.");
 
     /// <summary>Direction used to compare objective values.</summary>
@@ -294,8 +294,8 @@ public sealed class PsoSocialContext
     { // Check the preconditions handled by ValidateParticle.
         if ((uint)particle >= (uint)SwarmSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(particle));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up PsoSocialContext.

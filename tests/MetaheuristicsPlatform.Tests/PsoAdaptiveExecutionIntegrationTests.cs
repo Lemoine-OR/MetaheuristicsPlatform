@@ -26,13 +26,13 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
                 PsoExecutionMode.Auto,
                 EvaluationParallelMode.Auto);
 
-        Assert.Equal(
-            sequential.BestFitness,
-            auto.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestFitness, // Supply the expected value from the fixture's contract.
+            auto.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            sequential.BestSolution,
-            auto.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestSolution, // Supply the expected value from the fixture's contract.
+            auto.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
@@ -53,7 +53,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
                     for (int i = 0;
                          i < position.Length;
                          i++)
-                    {
+                    { // Process the current item selected by the i index.
                         double x = position[i];
 
                         sum +=
@@ -64,7 +64,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
                                  2.0 *
                                  Math.PI *
                                  x));
-                    }
+                    } // Finish the current indexed update before advancing i.
 
                     return sum;
                 },
@@ -75,7 +75,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
                     EvaluationVariabilityHint.Uniform);
 
         return new ParticleSwarmOptimizer().Optimize(
-            problem,
+            problem, // Supply the objective, search space, and optimization sense for this run.
             new PsoParameters
             {
                 SwarmSize = 80,
@@ -103,7 +103,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
             new MaxIterationsStoppingCriterion(10),
             new OptimizationOptions
             {
-                Seed = 20260814UL
+                Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.

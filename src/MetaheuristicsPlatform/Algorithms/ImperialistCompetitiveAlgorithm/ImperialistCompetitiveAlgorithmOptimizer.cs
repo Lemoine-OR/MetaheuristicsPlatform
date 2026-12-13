@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm;
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using countries, empires, assimilation, revolution and imperialistic competition</remarks>
 public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     IMetaheuristic<double[], ImperialistCompetitiveAlgorithmParameters>
-{
+{ // Keep the implementation and owned state for ImperialistCompetitiveAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
@@ -48,7 +48,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -68,16 +68,16 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
 
         var context = new OptimizationContext<double[]>(Descriptor, problem, solutionCloner, stoppingCriterion, options, callback, cancellationToken);
         var state = new ImperialistCompetitiveAlgorithmState(0, ImperialistCompetitiveAlgorithmPhase.Initialization, parameters.InitialImperialistCount, null);
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, countries[i]);
             objectives[i] = context.Evaluate(countries[i], state);
             RequireFinite(objectives[i]);
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) return context.Complete(stop, state);
-        }
+        } // Finish the current indexed update before advancing i.
 
         List<Empire> empires = CreateInitialEmpires(objectives, problem.Sense, parameters.InitialImperialistCount, context.Random);
         double[] candidate = new double[dimension];
@@ -85,7 +85,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         double[] orthogonal = new double[dimension];
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Assimilation, empires.Count, null);
 
@@ -101,7 +101,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
                     objectives[colony] = value;
                     if (problem.Sense.IsBetter(objectives[colony], objectives[empire.ImperialistIndex]))
                         SwapCountries(countries, objectives, colony, empire.ImperialistIndex);
-                    StoppingDecision stop = context.EvaluateStopping(state);
+                    StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                     if (stop.ShouldStop) return context.Complete(stop, state);
                 } // Finish the current colony before advancing the sequence.
             } // Finish the current empire before advancing the sequence.
@@ -117,7 +117,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
                     RequireFinite(objectives[colony]);
                     if (problem.Sense.IsBetter(objectives[colony], objectives[empire.ImperialistIndex]))
                         SwapCountries(countries, objectives, colony, empire.ImperialistIndex);
-                    StoppingDecision stop = context.EvaluateStopping(state);
+                    StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                     if (stop.ShouldStop) return context.Complete(stop, state);
                 } // Finish the current colony before advancing the sequence.
             } // Finish the current empire before advancing the sequence.
@@ -131,10 +131,10 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
             context.CompleteIteration(state.BestFitness, state);
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete(StoppingDecision.Stop("MaximumICAIterations", "The configured ICA iteration limit was reached."), state);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static void Assimilate(double[] colony, double[] imperialist, double[] candidate, double[] direction, double[] orthogonal, ImperialistCompetitiveAlgorithmParameters parameters, IRandomSource random)
     {
@@ -157,7 +157,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     }
 
     private static List<Empire> CreateInitialEmpires(double[] objectives, OptimizationSense sense, int imperialistCount, IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateInitialEmpires.
         int[] order = Enumerable.Range(0, objectives.Length).OrderBy(i => OrientedCost(objectives[i], sense)).ToArray();
         var empires = new List<Empire>(imperialistCount);
         for (int i = 0; i < imperialistCount; i++) empires.Add(new Empire(order[i]));
@@ -167,7 +167,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         for (int i = 0; i < imperialistCount; i++) { power[i] = worst - OrientedCost(objectives[order[i]], sense) + 1e-12; total += power[i]; }
         for (int k = imperialistCount; k < order.Length; k++) empires[Roulette(power, total, random)].Colonies.Add(order[k]);
         return empires;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static void ImperialisticCompetition(List<Empire> empires, double[] objectives, OptimizationSense sense, double colonyWeight, IRandomSource random)
     {
@@ -213,4 +213,4 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     private static double[][] CreatePopulation(int count, int dimension) { var x=new double[count][]; for(int i=0;i<count;i++) x[i]=new double[dimension]; return x; }
     private static void RequireFinite(double value) { if (!double.IsFinite(value)) throw new InvalidOperationException("ICA requires finite objective values."); }
     private sealed class Empire(int imperialistIndex) { public int ImperialistIndex { get; } = imperialistIndex; public List<int> Colonies { get; } = []; }
-}
+} // End the scope of the members that make up ImperialistCompetitiveAlgorithmOptimizer.

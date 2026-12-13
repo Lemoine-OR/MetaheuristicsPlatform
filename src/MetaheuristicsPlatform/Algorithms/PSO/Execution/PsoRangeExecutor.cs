@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
 /// Executes independent particle work sequentially or in coarse contiguous ranges.
 /// </summary>
 public static class PsoRangeExecutor
-{
+{ // Keep the implementation and owned state for PsoRangeExecutor within this type.
     /// <summary>Runs the iteration operation for each particle using the selected execution policy.</summary>
     /// <param name="particleCount">The number of particles in the swarm.</param>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
@@ -22,13 +22,13 @@ public static class PsoRangeExecutor
     {
         if (particleCount <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(particleCount));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -123,8 +123,8 @@ public static class PsoRangeExecutor
         for (int particle = startInclusive;
              particle < endExclusive;
              particle++)
-        {
+        { // Process the current item selected by the particle index.
             particleAction(particle);
-        }
+        } // Finish the current indexed update before advancing particle.
     }
-}
+} // End the scope of the members that make up PsoRangeExecutor.

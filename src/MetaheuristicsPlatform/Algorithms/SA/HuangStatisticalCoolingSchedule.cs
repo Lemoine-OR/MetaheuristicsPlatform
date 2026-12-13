@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class HuangStatisticalCoolingSchedule :
     ISimulatedAnnealingStatisticalCoolingSchedule
-{
+{ // Keep the implementation and owned state for HuangStatisticalCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="lambda">Configured scale parameter of the Huang cooling law.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -22,7 +22,7 @@ public sealed class HuangStatisticalCoolingSchedule :
             lambda <= 0.0 ||
             lambda > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(lambda));
         }
 
@@ -64,7 +64,7 @@ public sealed class HuangStatisticalCoolingSchedule :
     {
         if (context.LevelObjectiveSamples < 2)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Huang cooling requires at least two objective samples in the completed temperature level.");
         }
 
@@ -74,7 +74,7 @@ public sealed class HuangStatisticalCoolingSchedule :
         if (!double.IsFinite(variance) ||
             variance < 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Huang cooling requires a finite non-negative level objective variance.");
         }
 
@@ -84,4 +84,4 @@ public sealed class HuangStatisticalCoolingSchedule :
                     0.0,
                     variance));
     }
-}
+} // End the scope of the members that make up HuangStatisticalCoolingSchedule.

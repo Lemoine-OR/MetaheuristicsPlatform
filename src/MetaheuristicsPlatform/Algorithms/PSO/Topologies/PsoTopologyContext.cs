@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// Arrays are borrowed for the duration of the topology operation and are not copied.
 /// </summary>
 public sealed class PsoTopologyContext
-{
+{ // Keep the implementation and owned state for PsoTopologyContext within this type.
     private readonly double[] _currentFitness;
     private readonly double[] _personalBestFitness;
     private readonly IReadOnlyList<double[]>? _positions;
@@ -36,7 +36,7 @@ public sealed class PsoTopologyContext
         if (_currentFitness.Length != 0 &&
             _currentFitness.Length != swarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Current-fitness length must equal swarm size.",
                 nameof(currentFitness));
         }
@@ -44,14 +44,14 @@ public sealed class PsoTopologyContext
         if (_personalBestFitness.Length != 0 &&
             _personalBestFitness.Length != swarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Personal-best-fitness length must equal swarm size.",
                 nameof(personalBestFitness));
         }
 
         if (_positions is not null && _positions.Count != swarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Position count must equal swarm size.",
                 nameof(positions));
         }
@@ -79,7 +79,7 @@ public sealed class PsoTopologyContext
         ValidateParticle(particle);
         if (!HasCurrentFitness)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Current fitness is required but was not supplied.");
         }
 
@@ -94,7 +94,7 @@ public sealed class PsoTopologyContext
         ValidateParticle(particle);
         if (!HasPersonalBestFitness)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Personal-best fitness is required but was not supplied.");
         }
 
@@ -109,7 +109,7 @@ public sealed class PsoTopologyContext
         ValidateParticle(particle);
         if (_positions is null)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Particle positions are required but were not supplied.");
         }
 
@@ -123,4 +123,4 @@ public sealed class PsoTopologyContext
             throw new ArgumentOutOfRangeException(nameof(particle));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up PsoTopologyContext.

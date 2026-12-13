@@ -6,15 +6,15 @@ namespace MetaheuristicsPlatform.HyperHeuristics;
 
 /// <summary>Represents a domain-owned solution used by the hyper-heuristic.</summary>
 public interface IHyperHeuristicSolution // Represents a domain-owned solution used by the hyper-heuristic.
-{
+{ // Keep the implementation and owned state for IHyperHeuristicSolution within this type.
     /// <summary>Copies the solution for independent use by the search.</summary>
     /// <returns>The copied solution.</returns>
     IHyperHeuristicSolution Clone(); // Copies the solution for independent use by the search.
-}
+} // End the scope of the members that make up IHyperHeuristicSolution.
 
 /// <summary>Defines a domain operation that can be selected by a hyper-heuristic.</summary>
 public interface ILowLevelHeuristic // Defines a domain operation that can be selected by a hyper-heuristic.
-{
+{ // Keep the implementation and owned state for ILowLevelHeuristic within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; } // Identifier exposed by the component for lookup and reporting.
 
@@ -24,11 +24,11 @@ public interface ILowLevelHeuristic // Defines a domain operation that can be se
     void Apply( // Applies this low-level heuristic to the supplied solution.
         IHyperHeuristicSolution solution, // Solution passed to the operation.
         IRandomSource random); // Run-owned random source available to the operation.
-}
+} // End the scope of the members that make up ILowLevelHeuristic.
 
 /// <summary>Supplies candidates, evaluation, and low-level heuristics to a hyper-heuristic run.</summary>
 public interface IHyperHeuristicDomain // Supplies candidates, evaluation, and low-level heuristics to a hyper-heuristic run.
-{
+{ // Keep the implementation and owned state for IHyperHeuristicDomain within this type.
     /// <summary>Direction in which objective values are compared.</summary>
     OptimizationSense Sense { get; } // Direction in which objective values are compared.
 
@@ -52,11 +52,11 @@ public interface IHyperHeuristicDomain // Supplies candidates, evaluation, and l
     /// <returns>The description used by the hyper-heuristic.</returns>
     double[] Describe( // Extracts the domain's description of the supplied solution.
         IHyperHeuristicSolution solution); // Solution passed to the operation.
-}
+} // End the scope of the members that make up IHyperHeuristicDomain.
 
 /// <summary>Stores the selected solution and accounting for a hyper-heuristic run.</summary>
 public sealed class HyperHeuristicOptimizationResult // Stores the selected solution and accounting for a hyper-heuristic run.
-{
+{ // Keep the implementation and owned state for HyperHeuristicOptimizationResult within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="bestSolution">Best candidate retained by the run.</param>
     /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
@@ -96,13 +96,13 @@ public sealed class HyperHeuristicOptimizationResult // Stores the selected solu
     public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; } // Random seed recorded for the run.
-}
+} // End the scope of the members that make up HyperHeuristicOptimizationResult.
 
 /// <summary>Defines the execution contract for a hyper-heuristic.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IHyperHeuristicOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IHyperHeuristicOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="domain">Domain that supplies objective evaluation and low-level heuristics.</param>
     /// <param name="parameters">Algorithm-specific settings for this run.</param>
@@ -114,10 +114,10 @@ public interface IHyperHeuristicOptimizer<in TParameters>
         TParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
-}
+} // End the scope of the members that make up IHyperHeuristicOptimizer.
 
 internal sealed class HyperHeuristicCandidate
-{
+{ // Keep the implementation and owned state for HyperHeuristicCandidate within this type.
     public HyperHeuristicCandidate(
         IHyperHeuristicSolution solution,
         double objective)
@@ -128,19 +128,19 @@ internal sealed class HyperHeuristicCandidate
 
     public IHyperHeuristicSolution Solution { get; }
     public double Objective { get; }
-}
+} // End the scope of the members that make up HyperHeuristicCandidate.
 
 internal static class HyperHeuristicToolkit
-{
+{ // Keep the implementation and owned state for HyperHeuristicToolkit within this type.
     public static IRandomSource CreateRandom(
         OptimizationOptions? options,
         out ulong seed)
-    {
+    { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
         seed = options.Seed;
         return options.RandomSourceFactory.Create(seed);
-    }
+    } // Finish construction before returning the requested component or value.
 
     public static void ValidateDomain(
         IHyperHeuristicDomain domain)
@@ -149,7 +149,7 @@ internal static class HyperHeuristicToolkit
         ArgumentNullException.ThrowIfNull(domain.Heuristics);
 
         if (domain.Heuristics.Count == 0)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "A hyper-heuristic domain requires at least one low-level heuristic.",
                 nameof(domain));
 
@@ -161,12 +161,12 @@ internal static class HyperHeuristicToolkit
             ArgumentNullException.ThrowIfNull(heuristic);
 
             if (string.IsNullOrWhiteSpace(heuristic.Id))
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Low-level heuristic IDs must be non-empty.",
                     nameof(domain));
 
             if (!ids.Add(heuristic.Id))
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Low-level heuristic IDs must be unique.",
                     nameof(domain));
         } // Finish the current heuristic before advancing the sequence.
@@ -176,7 +176,7 @@ internal static class HyperHeuristicToolkit
         IHyperHeuristicDomain domain,
         IRandomSource random,
         ref int evaluations)
-    {
+    { // Prepare the state consumed by the first search update.
         IHyperHeuristicSolution solution =
             domain.CreateInitial(random);
 
@@ -184,7 +184,7 @@ internal static class HyperHeuristicToolkit
             domain,
             solution,
             ref evaluations);
-    }
+    } // End initialization after setting up the initial search state.
 
     public static HyperHeuristicCandidate CloneAndApply(
         IHyperHeuristicDomain domain,
@@ -210,12 +210,12 @@ internal static class HyperHeuristicToolkit
         IHyperHeuristicDomain domain,
         IHyperHeuristicSolution solution,
         ref int evaluations)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         double objective =
             domain.Evaluate(solution);
 
         if (!double.IsFinite(objective))
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Hyper-heuristic domain evaluation must return a finite value.");
 
         evaluations++;
@@ -223,7 +223,7 @@ internal static class HyperHeuristicToolkit
         return new HyperHeuristicCandidate(
             solution,
             objective);
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     public static double Key(
         double objective,
@@ -301,13 +301,13 @@ internal static class HyperHeuristicToolkit
         double total = 0.0;
 
         for (int i = 0; i < first.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double delta =
                 first[i] - second[i];
 
             total +=
                 delta * delta;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(total);
     }
@@ -327,4 +327,4 @@ internal static class HyperHeuristicToolkit
             iterations,
             seed);
     }
-}
+} // End the scope of the members that make up HyperHeuristicToolkit.

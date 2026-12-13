@@ -17,7 +17,7 @@ public sealed class AntColonySystemOptimizer<
     IMetaheuristic<TSolution, AntColonySystemParameters>
     where TPheromoneKey : notnull
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent>
-{
+{ // Keep the implementation and owned state for AntColonySystemOptimizer within this type.
     private readonly AntSystemConstructionEngine<
         TSolution,TComponent,TPheromoneKey,TEnumerator> _construction;
     private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy;
@@ -57,7 +57,7 @@ public sealed class AntColonySystemOptimizer<
         Families =
             MetaheuristicFamily.SwarmIntelligence |
             MetaheuristicFamily.Constructive,
-        Mechanisms =
+        Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Swarm |
             MetaheuristicMechanism.Constructive |
             MetaheuristicMechanism.MemoryBased |
@@ -93,7 +93,7 @@ public sealed class AntColonySystemOptimizer<
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -109,7 +109,7 @@ public sealed class AntColonySystemOptimizer<
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         // ACS does not globally evaporate every trail at every iteration:
         // local updates affect traversed keys and global update affects the
@@ -121,7 +121,7 @@ public sealed class AntColonySystemOptimizer<
                 _pheromoneKeyComparer);
 
         AdvancedAntColonyState state = default;
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         TSolution? bestSolution = default;
         IReadOnlyList<TPheromoneKey>? bestPath = null;
@@ -138,14 +138,14 @@ public sealed class AntColonySystemOptimizer<
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double? iterationBest = null;
             bool improvedThisIteration = false;
 
             for (int ant = 0; ant < parameters.AntCount; ant++)
-            {
+            { // Process the current item selected by the ant index.
                 AntColonyConstructionResult<TSolution,TPheromoneKey> construction =
                     _construction.Construct(
                         problem,
@@ -209,11 +209,11 @@ public sealed class AntColonySystemOptimizer<
                 {
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
-            }
+            } // Finish the current indexed update before advancing ant.
 
             if (!hasBest || bestSolution is null || bestPath is null)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "ACS completed a colony without a valid best solution.");
             }
 
@@ -227,7 +227,7 @@ public sealed class AntColonySystemOptimizer<
 
             if (!double.IsFinite(delta) || delta < 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "ACS deposit policy returned an invalid global deposit.");
             }
 
@@ -267,12 +267,12 @@ public sealed class AntColonySystemOptimizer<
             {
                 return context.Complete(iterationStop, state);
             }
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumAntColonySystemIterations",
                 "The configured Ant Colony System iteration limit was reached."),
-            state);
-    }
-}
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up AntColonySystemOptimizer.

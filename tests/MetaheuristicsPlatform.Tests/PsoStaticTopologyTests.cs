@@ -19,9 +19,9 @@ public sealed class PsoStaticTopologyTests
             Random);
 
         for (int i = 0; i < 6; i++)
-        {
+        { // Process the current item selected by the i index.
             Assert.Equal(6, graph.GetNeighborCount(i));
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -32,9 +32,9 @@ public sealed class PsoStaticTopologyTests
             Context(8),
             Random);
 
-        Assert.Equal(
-            new[] { 0, 1, 7 },
-            graph.GetNeighbors(0).ToArray());
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { 0, 1, 7 }, // Supply the expected value from the fixture's contract.
+            graph.GetNeighbors(0).ToArray()); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -66,9 +66,9 @@ public sealed class PsoStaticTopologyTests
             Random);
 
         for (int i = 0; i < 20; i++)
-        {
+        { // Process the current item selected by the i index.
             Assert.Equal(5, graph.GetNeighborCount(i));
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -120,9 +120,9 @@ public sealed class PsoStaticTopologyTests
         Assert.Equal(30, graph.NodeCount);
 
         for (int i = 0; i < 30; i++)
-        {
+        { // Process the current item selected by the i index.
             Assert.True(graph.ContainsEdge(i, i));
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     private static PsoTopologyContext Context(int swarmSize) =>

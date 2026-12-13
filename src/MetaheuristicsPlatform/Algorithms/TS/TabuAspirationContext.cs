@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Candidate information supplied to a tabu aspiration criterion.
 /// </summary>
 public readonly struct TabuAspirationContext
-{
+{ // Keep the implementation and owned state for TabuAspirationContext within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="iteration">Search iteration associated with the observation.</param>
     /// <param name="evaluationIndex">Evaluation counter associated with this decision.</param>
@@ -35,4 +35,4 @@ public readonly struct TabuAspirationContext
     public double BestObjective { get; } // Best objective observed by the run at this checkpoint.
     /// <summary>Objective of the proposed candidate.</summary>
     public double CandidateObjective { get; } // Objective of the proposed candidate.
-}
+} // End the scope of the members that make up TabuAspirationContext.

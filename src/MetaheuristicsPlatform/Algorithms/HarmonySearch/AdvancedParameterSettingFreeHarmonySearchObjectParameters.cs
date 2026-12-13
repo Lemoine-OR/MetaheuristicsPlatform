@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// </summary>
 public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for AdvancedParameterSettingFreeHarmonySearchObjectParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 50; // Expose the capacity used when harmony memory is initialized.
 
@@ -44,19 +44,19 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize));
         }
 
         if (MaximumImprovisations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations));
         }
 
         if (!double.IsFinite(TargetObjective))
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(TargetObjective));
         }
 
@@ -72,7 +72,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             InitialPitchAdjustmentBandwidthFractionOfRange < 0.0 ||
             InitialPitchAdjustmentBandwidthFractionOfRange > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialPitchAdjustmentBandwidthFractionOfRange));
         }
     } // Return normally once the applicable validation checks have passed.
@@ -95,7 +95,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -106,7 +106,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         if (!(denominator > 0.0) ||
             !double.IsFinite(denominator))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Object PSF-HS requires Loss_start > Loss_obj while search continues.");
         }
 
@@ -139,13 +139,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             harmonyMemoryConsiderationRate < 0.0 ||
             harmonyMemoryConsiderationRate > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(harmonyMemoryConsiderationRate));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -179,7 +179,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         if (!(denominator > 0.0) ||
             !double.IsFinite(denominator))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Equation (9) requires Loss_start > Loss_obj.");
         }
 
@@ -209,7 +209,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             value < 0.0 ||
             value > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName);
         }
     } // Return normally once the applicable validation checks have passed.
@@ -219,4 +219,4 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         1.0 /
         (1.0 +
          Math.Exp(-value));
-}
+} // End the scope of the members that make up AdvancedParameterSettingFreeHarmonySearchObjectParameters.

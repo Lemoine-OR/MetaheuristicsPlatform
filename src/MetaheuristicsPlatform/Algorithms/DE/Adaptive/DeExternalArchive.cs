@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </summary>
 public sealed class DeExternalArchive :
     IDeExternalArchive
-{
+{ // Keep the implementation and owned state for DeExternalArchive within this type.
     private readonly double[] _storage;
     private int _count;
 
@@ -26,13 +26,13 @@ public sealed class DeExternalArchive :
     { // Establish the initial state of DeExternalArchive.
         if (capacity <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(capacity));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -71,7 +71,7 @@ public sealed class DeExternalArchive :
 
         if (vector.Length != Dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Archive vector dimension mismatch.",
                 nameof(vector));
         }
@@ -107,7 +107,7 @@ public sealed class DeExternalArchive :
     {
         if ((uint)index >= (uint)_count)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(index));
         }
 
@@ -127,12 +127,12 @@ public sealed class DeExternalArchive :
         if (maxCount < 0 ||
             maxCount > Capacity)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(maxCount));
         }
 
         while (_count > maxCount)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             int removedIndex =
                 random.NextInt32(
                     _count);
@@ -148,7 +148,7 @@ public sealed class DeExternalArchive :
             }
 
             _count--;
-        }
+        } // Return to the condition before attempting another pass.
     }
 
     /// <summary>Copies a sampled archive vector into caller-owned storage.</summary>
@@ -162,13 +162,13 @@ public sealed class DeExternalArchive :
 
         if (_count == 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Cannot sample an empty DE archive.");
         }
 
         if (destination.Length != Dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Destination dimension mismatch.",
                 nameof(destination));
         }
@@ -190,4 +190,4 @@ public sealed class DeExternalArchive :
         _storage.AsSpan(
             index * Dimension,
             Dimension);
-}
+} // End the scope of the members that make up DeExternalArchive.

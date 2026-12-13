@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </remarks>
 public sealed class AttributeFrequencyMemory<TAttribute>
     where TAttribute : notnull
-{
+{ // Keep the implementation and owned state for AttributeFrequencyMemory within this type.
     private readonly Dictionary<TAttribute, long> _frequency;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -54,4 +54,4 @@ public sealed class AttributeFrequencyMemory<TAttribute>
 
     /// <summary>Discards the stored observations and resets the memory.</summary>
     public void Clear() => _frequency.Clear(); // Discards the stored observations and resets the memory.
-}
+} // End the scope of the members that make up AttributeFrequencyMemory.

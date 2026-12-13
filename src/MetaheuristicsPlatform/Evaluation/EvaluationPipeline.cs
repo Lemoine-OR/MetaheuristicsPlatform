@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// </summary>
 public sealed class EvaluationPipeline<TCandidate, TSolution> :
     IEvaluationPipeline<TCandidate, TSolution>
-{
+{ // Keep the implementation and owned state for EvaluationPipeline within this type.
     private readonly ISolutionDecoder<TCandidate, TSolution> _decoder;
     private readonly ISolutionEvaluator<TSolution> _evaluator;
     private readonly ISolutionRepair<TSolution>? _repair;
@@ -55,7 +55,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         if (feedbackMode != ImprovementFeedbackMode.None &&
             improver is null)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Baldwinian or Lamarckian feedback requires an improvement stage.",
                 nameof(improver));
         }
@@ -63,7 +63,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         if (feedbackMode == ImprovementFeedbackMode.Lamarckian &&
             feedback is null)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Lamarckian feedback requires an ILamarckianFeedback implementation.",
                 nameof(feedback));
         }
@@ -91,30 +91,30 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     public EvaluationPipelineResult<TSolution> Evaluate( // Evaluates one candidate using the configured stages and feedback.
         ref TCandidate candidate, // Search representation. The pipeline may update it when its feedback policy writes back an improvement.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (_metricsSink is null)
         {
             return EvaluateUninstrumented(
                 ref candidate,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         }
 
         return EvaluateInstrumented(
             ref candidate,
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // Finish this evaluation path before returning control to the caller.
 
     private EvaluationPipelineResult<TSolution>
         EvaluateUninstrumented(
             ref TCandidate candidate,
             CancellationToken cancellationToken)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         TSolution solution =
             _decoder.Decode(
                 candidate,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         bool repaired = false;
 
@@ -123,7 +123,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             repaired =
                 _repair.Repair(
                     ref solution,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         }
 
         bool improved = false;
@@ -134,13 +134,13 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             improved =
                 _improver!.Improve(
                     ref solution,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         }
 
         double fitness =
             _evaluator.Evaluate(
                 solution,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         bool feedbackApplied = false;
 
@@ -150,7 +150,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             _feedback!.Apply(
                 solution,
                 ref candidate,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             feedbackApplied = true;
         }
@@ -161,13 +161,13 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             repaired,
             improved,
             feedbackApplied);
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private EvaluationPipelineResult<TSolution>
         EvaluateInstrumented(
             ref TCandidate candidate,
             CancellationToken cancellationToken)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         long totalStart =
@@ -179,7 +179,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         TSolution solution =
             _decoder.Decode(
                 candidate,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long decodeTicks =
             System.Diagnostics.Stopwatch.GetTimestamp() -
@@ -196,7 +196,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             repaired =
                 _repair.Repair(
                     ref solution,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             repairTicks =
                 System.Diagnostics.Stopwatch.GetTimestamp() -
@@ -215,7 +215,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             improved =
                 _improver!.Improve(
                     ref solution,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             improveTicks =
                 System.Diagnostics.Stopwatch.GetTimestamp() -
@@ -228,7 +228,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         double fitness =
             _evaluator.Evaluate(
                 solution,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long evaluateTicks =
             System.Diagnostics.Stopwatch.GetTimestamp() -
@@ -246,7 +246,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             _feedback!.Apply(
                 solution,
                 ref candidate,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             feedbackTicks =
                 System.Diagnostics.Stopwatch.GetTimestamp() -
@@ -280,5 +280,5 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             repaired,
             improved,
             feedbackApplied);
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up EvaluationPipeline.

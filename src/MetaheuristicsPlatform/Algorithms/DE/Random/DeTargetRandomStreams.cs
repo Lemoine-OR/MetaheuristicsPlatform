@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Random;
 /// Parallel scheduling therefore cannot change the random sequence of a target.
 /// </summary>
 public sealed class DeTargetRandomStreams
-{
+{ // Keep the implementation and owned state for DeTargetRandomStreams within this type.
     private readonly IRandomSource[] _streams;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -24,7 +24,7 @@ public sealed class DeTargetRandomStreams
     { // Establish the initial state of DeTargetRandomStreams.
         if (populationSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
         }
 
@@ -37,7 +37,7 @@ public sealed class DeTargetRandomStreams
         for (int target = 0;
              target < populationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             ulong streamSeed =
                 RandomStreamSeed.Derive(
                     rootSeed,
@@ -47,9 +47,9 @@ public sealed class DeTargetRandomStreams
             _streams[target] =
                 factory.Create(
                     streamSeed) ??
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Random-source factory returned null.");
-        }
+        } // Finish the current indexed update before advancing target.
     } // Complete DeTargetRandomStreams construction after its initialization steps.
 
     /// <summary>Retrieves the random stream reserved for a target.</summary>
@@ -58,4 +58,4 @@ public sealed class DeTargetRandomStreams
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Retrieves the random stream reserved for a target.
     public IRandomSource Get(int target) =>
         _streams[target];
-}
+} // End the scope of the members that make up DeTargetRandomStreams.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelSearch;
 
 /// <summary>Defines the settings passed to the Kernel Search Matheuristic implementation.</summary>
 public sealed class KernelSearchMatheuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for KernelSearchMatheuristicParameters within this type.
     /// <summary>Gets the configured kernel size for the search.</summary>
     /// <remarks>The property initializer supplies <c>2</c>.</remarks>
     public int KernelSize { get; init; } = 2; // Gets the configured kernel size for the search.
@@ -24,4 +24,4 @@ public sealed class KernelSearchMatheuristicParameters : IMetaheuristicParameter
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up KernelSearchMatheuristicParameters.

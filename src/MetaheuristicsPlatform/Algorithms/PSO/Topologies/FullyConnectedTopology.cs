@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// Complete communication graph. This is the graph underlying classical global-best (gbest) PSO.
 /// </summary>
 public sealed class FullyConnectedTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for FullyConnectedTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     public FullyConnectedTopology(bool includeSelf = true) // Creates the communication topology with the supplied structure.
@@ -38,21 +38,21 @@ public sealed class FullyConnectedTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 
         for (int i = 0; i < context.SwarmSize; i++)
-        {
+        { // Process the current item selected by the i index.
             for (int j = i + 1; j < context.SwarmSize; j++)
-            {
+            { // Process the current item selected by the j index.
                 builder.AddEdge(i, j);
-            }
-        }
+            } // Finish the current indexed update before advancing j.
+        } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up FullyConnectedTopology.

@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
 /// This controls movement/social kernels, not objective evaluation.
 /// </summary>
 public sealed class PsoExecutionOptions
-{
+{ // Keep the implementation and owned state for PsoExecutionOptions within this type.
     /// <summary>Mode selected for this component.</summary>
     public PsoExecutionMode Mode { get; init; } =
         PsoExecutionMode.Auto;
@@ -29,19 +29,19 @@ public sealed class PsoExecutionOptions
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaxDegreeOfParallelism));
         }
 
         if (MinimumParallelWork < 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumParallelWork));
         }
 
         if (RangesPerWorker <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RangesPerWorker));
         }
     } // Return normally once the applicable validation checks have passed.
@@ -77,4 +77,4 @@ public sealed class PsoExecutionOptions
             _ => throw new ArgumentOutOfRangeException()
         };
     }
-}
+} // End the scope of the members that make up PsoExecutionOptions.

@@ -53,7 +53,7 @@ public sealed class PsoParallelDeterminismTests
                 for (int particle = start;
                      particle < end;
                      particle++)
-                {
+                { // Process the current item selected by the particle index.
                     IRandomSource random =
                         streams.Get(particle);
 
@@ -62,12 +62,12 @@ public sealed class PsoParallelDeterminismTests
                     for (int d = 0;
                          d < dimension;
                          d++)
-                    {
+                    { // Process the current item selected by the d index.
                         sum += random.NextDouble();
-                    }
+                    } // Finish the current indexed update before advancing d.
 
                     result[particle] = sum;
-                }
+                } // Finish the current indexed update before advancing particle.
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 

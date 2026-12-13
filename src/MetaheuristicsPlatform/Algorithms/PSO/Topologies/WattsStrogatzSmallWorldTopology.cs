@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// PSO runtime exposes stagnation and convergence state.
 /// </remarks>
 public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for WattsStrogatzSmallWorldTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="neighborhoodSize">Configured number of neighbors associated with the base topology.</param>
     /// <param name="rewiringProbability">Probability of rewiring an eligible edge.</param>
@@ -25,7 +25,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     { // Establish the initial state of WattsStrogatzSmallWorldTopology.
         if (neighborhoodSize <= 0 || (neighborhoodSize & 1) != 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(neighborhoodSize),
                 "Neighborhood size must be a positive even integer.");
         }
@@ -62,7 +62,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -70,26 +70,26 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
         if (NeighborhoodSize >= n)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Neighborhood size must be smaller than swarm size.");
         }
 
         HashSet<ulong> edges = [];
         int half = NeighborhoodSize / 2;
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             for (int d = 1; d <= half; d++)
-            {
+            { // Process the current item selected by the d index.
                 int target = (i + d) % n;
                 edges.Add(UndirectedGraphBuilder.Encode(i, target));
-            }
-        }
+            } // Finish the current indexed update before advancing d.
+        } // Finish the current indexed update before advancing i.
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             for (int d = 1; d <= half; d++)
-            {
+            { // Process the current item selected by the d index.
                 int originalTarget = (i + d) % n;
                 ulong original = UndirectedGraphBuilder.Encode(i, originalTarget);
 
@@ -101,7 +101,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
                 List<int> candidates = [];
                 for (int candidate = 0; candidate < n; candidate++)
-                {
+                { // Process the current item selected by the candidate index.
                     if (candidate == i)
                     {
                         continue;
@@ -112,7 +112,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                     {
                         candidates.Add(candidate);
                     }
-                }
+                } // Finish the current indexed update before advancing candidate.
 
                 if (candidates.Count == 0)
                 {
@@ -124,8 +124,8 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
                 edges.Remove(original);
                 edges.Add(UndirectedGraphBuilder.Encode(i, replacement));
-            }
-        }
+            } // Finish the current indexed update before advancing d.
+        } // Finish the current indexed update before advancing i.
 
         var builder = new UndirectedGraphBuilder(n);
         foreach (ulong encoded in edges)
@@ -140,5 +140,5 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up WattsStrogatzSmallWorldTopology.

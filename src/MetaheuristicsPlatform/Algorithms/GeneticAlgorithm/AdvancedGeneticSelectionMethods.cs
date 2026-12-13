@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// </summary>
 public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
-{
+{ // Keep the implementation and owned state for TruncationGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="selectedFraction">Fraction of ranked candidates eligible for truncation selection.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -53,7 +53,7 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
 
         return ranked[random.NextInt32(eligible)];
     }
-}
+} // End the scope of the members that make up TruncationGeneticParentSelectionMethod.
 
 /// <summary>
 /// Linear rank selection with selective pressure in [1,2].
@@ -61,7 +61,7 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
 /// </summary>
 public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
-{
+{ // Keep the implementation and owned state for LinearRankingGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="selectivePressure">Ranking parameter controlling the bias toward higher-ranked candidates.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -107,12 +107,12 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         for (int rank = 0;
              rank < weights.Length;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             weights[rank] =
                 SelectivePressure -
                 (2.0 * (SelectivePressure - 1.0) * rank /
                  (weights.Length - 1));
-        }
+        } // Finish the current indexed update before advancing rank.
 
         int rankedIndex =
             GeneticSelectionUtilities.SampleWeights(
@@ -121,14 +121,14 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
 
         return ranked[rankedIndex];
     }
-}
+} // End the scope of the members that make up LinearRankingGeneticParentSelectionMethod.
 
 /// <summary>
 /// Exponential rank selection with weights exp(-decay * rank), rank zero being best.
 /// </summary>
 public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
-{
+{ // Keep the implementation and owned state for ExponentialRankingGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="decay">Decay factor used to downweight lower ranks.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -167,10 +167,10 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
         for (int rank = 0;
              rank < weights.Length;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             weights[rank] =
                 Math.Exp(-Decay * rank);
-        }
+        } // Finish the current indexed update before advancing rank.
 
         int rankedIndex =
             GeneticSelectionUtilities.SampleWeights(
@@ -179,7 +179,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
 
         return ranked[rankedIndex];
     }
-}
+} // End the scope of the members that make up ExponentialRankingGeneticParentSelectionMethod.
 
 /// <summary>
 /// Fitness-proportionate parent selection using explicit user-supplied non-negative weights.
@@ -187,7 +187,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
 /// </summary>
 public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
-{
+{ // Keep the implementation and owned state for ExplicitFitnessProportionateGeneticParentSelectionMethod within this type.
     private readonly Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> _weightSelector;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -219,7 +219,7 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
         for (int index = 0;
              index < population.Count;
              index++)
-        {
+        { // Process the current item selected by the index index.
             double weight =
                 _weightSelector(
                     population[index],
@@ -227,21 +227,21 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
 
             if (!double.IsFinite(weight) || weight < 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Fitness-proportionate selection requires finite non-negative explicit weights.");
             }
 
             weights[index] = weight;
-        }
+        } // Finish the current indexed update before advancing index.
 
         return GeneticSelectionUtilities.SampleWeights(
             weights,
             random);
     }
-}
+} // End the scope of the members that make up ExplicitFitnessProportionateGeneticParentSelectionMethod.
 
 internal static class GeneticSelectionUtilities
-{
+{ // Keep the implementation and owned state for GeneticSelectionUtilities within this type.
     public static void ValidatePopulation<TSolution>(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         IRandomSource random)
@@ -251,7 +251,7 @@ internal static class GeneticSelectionUtilities
 
         if (population.Count == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Parent selection requires a non-empty population.",
                 nameof(population));
         }
@@ -290,27 +290,27 @@ internal static class GeneticSelectionUtilities
     public static int SampleWeights(
         IReadOnlyList<double> weights,
         IRandomSource random)
-    {
+    { // Draw the values required by the sampling operation.
         double total = 0.0;
 
         for (int index = 0;
              index < weights.Count;
              index++)
-        {
+        { // Process the current item selected by the index index.
             double weight = weights[index];
 
             if (!double.IsFinite(weight) || weight < 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Selection weights must be finite and non-negative.");
             }
 
             total += weight;
-        }
+        } // Finish the current indexed update before advancing index.
 
         if (!double.IsFinite(total) || total <= 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "At least one strictly positive selection weight is required.");
         }
 
@@ -323,7 +323,7 @@ internal static class GeneticSelectionUtilities
         for (int index = 0;
              index < weights.Count;
              index++)
-        {
+        { // Process the current item selected by the index index.
             double weight = weights[index];
 
             if (weight > 0.0)
@@ -333,12 +333,12 @@ internal static class GeneticSelectionUtilities
 
             if (threshold < cumulative)
                 return index;
-        }
+        } // Finish the current indexed update before advancing index.
 
         if (lastPositive >= 0)
             return lastPositive;
 
-        throw new InvalidOperationException(
+        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "Weighted selection failed despite a positive total weight.");
-    }
-}
+    } // End the sampling operation with the resulting value or output slots.
+} // End the scope of the members that make up GeneticSelectionUtilities.

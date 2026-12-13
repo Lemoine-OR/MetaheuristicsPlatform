@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 /// Stored solutions are owned clones.
 /// </summary>
 public sealed class EliteSolutionPool<TSolution>
-{
+{ // Keep the implementation and owned state for EliteSolutionPool within this type.
     private readonly TSolution[] _solutions;
     private readonly double[] _fitness;
     private readonly int _minimumDistance;
@@ -185,7 +185,7 @@ public sealed class EliteSolutionPool<TSolution>
         int closestDistance = int.MaxValue;
 
         for (int i = 0; i < _count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (_problem.Sense.IsBetter(
                     _fitness[i],
                     fitness))
@@ -203,7 +203,7 @@ public sealed class EliteSolutionPool<TSolution>
                 closestDistance = distance;
                 replacementIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (replacementIndex < 0)
         {
@@ -285,7 +285,7 @@ public sealed class EliteSolutionPool<TSolution>
         int selectedIndex = -1;
 
         for (int i = 0; i < _count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (GetValidatedDistance(
                     in initiatingSolution,
                     in _solutions[i]) == 0)
@@ -299,7 +299,7 @@ public sealed class EliteSolutionPool<TSolution>
             {
                 selectedIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (selectedIndex < 0)
         {
@@ -325,14 +325,14 @@ public sealed class EliteSolutionPool<TSolution>
         in TSolution solution)
     {
         for (int i = 0; i < _count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (GetValidatedDistance(
                     in solution,
                     in _solutions[i]) == 0)
             {
                 return i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return -1;
     }
@@ -342,14 +342,14 @@ public sealed class EliteSolutionPool<TSolution>
         int bestIndex = 0;
 
         for (int i = 1; i < _count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (_problem.Sense.IsBetter(
                     _fitness[i],
                     _fitness[bestIndex]))
             {
                 bestIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return bestIndex;
     }
@@ -359,14 +359,14 @@ public sealed class EliteSolutionPool<TSolution>
         int worstIndex = 0;
 
         for (int i = 1; i < _count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (_problem.Sense.IsBetter(
                     _fitness[worstIndex],
                     _fitness[i]))
             {
                 worstIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return worstIndex;
     }
@@ -376,7 +376,7 @@ public sealed class EliteSolutionPool<TSolution>
         int excludedIndex)
     {
         for (int i = 0; i < _count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (i == excludedIndex)
             {
                 continue;
@@ -388,7 +388,7 @@ public sealed class EliteSolutionPool<TSolution>
             {
                 return false;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return true;
     }
@@ -458,10 +458,10 @@ public sealed class EliteSolutionPool<TSolution>
 
         if (distance < 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Elite-pool distance must be non-negative.");
         }
 
         return distance;
     }
-}
+} // End the scope of the members that make up EliteSolutionPool.

@@ -516,36 +516,36 @@ public sealed class AdvancedGeneticAlgorithmTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void AdvancedReferencesKeepVerifiedDoisAndExplicitNulls()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "10.1016/B978-0-08-050684-5.50008-2",
-            AdvancedGeneticAlgorithmReferences.GoldbergDeb1991.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1016/B978-0-08-050684-5.50008-2", // Supply the expected value from the fixture's contract.
+            AdvancedGeneticAlgorithmReferences.GoldbergDeb1991.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.5555/645512.657265",
-            AdvancedGeneticAlgorithmReferences.Syswerda1989.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.5555/645512.657265", // Supply the expected value from the fixture's contract.
+            AdvancedGeneticAlgorithmReferences.Syswerda1989.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.1016/B978-0-08-050684-5.50009-4",
-            AdvancedGeneticAlgorithmReferences.Syswerda1991.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1016/B978-0-08-050684-5.50009-4", // Supply the expected value from the fixture's contract.
+            AdvancedGeneticAlgorithmReferences.Syswerda1991.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.5555/645511.657095",
-            AdvancedGeneticAlgorithmReferences.GoldbergLingle1985.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.5555/645511.657095", // Supply the expected value from the fixture's contract.
+            AdvancedGeneticAlgorithmReferences.GoldbergLingle1985.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.5555/1625135.1625164",
-            AdvancedGeneticAlgorithmReferences.Davis1985.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.5555/1625135.1625164", // Supply the expected value from the fixture's contract.
+            AdvancedGeneticAlgorithmReferences.Davis1985.Doi); // Read the observed result to compare against the expectation.
 
         Assert.Null(
             AdvancedGeneticAlgorithmReferences.DebAgrawal1995.Doi);
 
-        Assert.Equal(
-            "10.1109/4235.996017",
-            AdvancedGeneticAlgorithmReferences.DebPratapAgarwalMeyarivan2002.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1109/4235.996017", // Supply the expected value from the fixture's contract.
+            AdvancedGeneticAlgorithmReferences.DebPratapAgarwalMeyarivan2002.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.1504/IJAISC.2014.059280",
-            AdvancedGeneticAlgorithmReferences.DebDeb2014.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1504/IJAISC.2014.059280", // Supply the expected value from the fixture's contract.
+            AdvancedGeneticAlgorithmReferences.DebDeb2014.Doi); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static GeneticPopulationMember<int>[] Population(

@@ -15,11 +15,11 @@ public sealed class CmaEsTests
         var optimizer =
             new CmaEsOptimizer();
 
-        Assert.Equal(
-            "cma-es-hansen-ostermeier-2001",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "cma-es-hansen-ostermeier-2001", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -84,9 +84,9 @@ public sealed class CmaEsTests
 
         Assert.Equal(24, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaximumCmaEsGenerations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumCmaEsGenerations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -113,9 +113,9 @@ public sealed class CmaEsTests
 
         Assert.Equal(5, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaxEvaluations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaxEvaluations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -129,9 +129,9 @@ public sealed class CmaEsTests
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
-        Assert.Equal(
-            first.Statistics.Evaluations,
-            second.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Evaluations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Evaluations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -192,17 +192,17 @@ public sealed class CmaEsTests
                 -10.0,
                 10.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

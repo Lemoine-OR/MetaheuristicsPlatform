@@ -30,13 +30,13 @@ public sealed class DifferentialEvolutionOptimizerTests
                 DeMutationStrategy.Rand1,
                 DeCrossoverStrategy.Binomial);
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -58,13 +58,13 @@ public sealed class DifferentialEvolutionOptimizerTests
                 DeMutationStrategy.Rand1,
                 DeCrossoverStrategy.Binomial);
 
-        Assert.Equal(
-            sequential.BestFitness,
-            parallel.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestFitness, // Supply the expected value from the fixture's contract.
+            parallel.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            sequential.BestSolution,
-            parallel.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestSolution, // Supply the expected value from the fixture's contract.
+            parallel.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Theory] // Run the scenario for each supplied input case.
@@ -106,7 +106,7 @@ public sealed class DifferentialEvolutionOptimizerTests
                     -5.12,
                     5.12));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             double.IsFinite(
                 result.BestFitness));
     } // End the scenario after all assertions have been evaluated.
@@ -131,7 +131,7 @@ public sealed class DifferentialEvolutionOptimizerTests
 
         OptimizationResult<double[]> result =
             optimizer.Optimize(
-                problem,
+                problem, // Supply the objective, search space, and optimization sense for this run.
                 new DifferentialEvolutionParameters
                 {
                     PopulationSize = populationSize,
@@ -158,14 +158,14 @@ public sealed class DifferentialEvolutionOptimizerTests
                 new MaxIterationsStoppingCriterion(50),
                 new OptimizationOptions
                 {
-                    Seed = seed,
+                    Seed = seed, // Fix the random stream for repeatable execution of this fixture.
                     RandomSourceFactory =
                         Xoshiro256StarStarRandomSourceFactory.Instance
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.BestFitness < initialBest,
             $"Expected DE to improve the initial best. " +
             $"Initial={initialBest:R}, Final={result.BestFitness:R}.");
@@ -192,7 +192,7 @@ public sealed class DifferentialEvolutionOptimizerTests
         for (int target = 0;
              target < populationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             problem.SearchSpace.Sample(
                 streams.Get(target),
                 candidate);
@@ -206,7 +206,7 @@ public sealed class DifferentialEvolutionOptimizerTests
                 best =
                     fitness;
             }
-        }
+        } // Finish the current indexed update before advancing target.
 
         return best;
     }
@@ -254,7 +254,7 @@ public sealed class DifferentialEvolutionOptimizerTests
             new MaxIterationsStoppingCriterion(20),
             new OptimizationOptions
             {
-                Seed = seed
+                Seed = seed // Fix the random stream for repeatable execution of this fixture.
             },
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -275,11 +275,11 @@ public sealed class DifferentialEvolutionOptimizerTests
                 for (int i = 0;
                      i < position.Length;
                      i++)
-                {
+                { // Process the current item selected by the i index.
                     sum +=
                         position[i] *
                         position[i];
-                }
+                } // Finish the current indexed update before advancing i.
 
                 return sum;
             },

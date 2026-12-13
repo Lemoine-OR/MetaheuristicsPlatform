@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony;
 /// </summary>
 public sealed class ConstantAntSystemDepositPolicy<TSolution> :
     IAntSystemDepositPolicy<TSolution>
-{
+{ // Keep the implementation and owned state for ConstantAntSystemDepositPolicy within this type.
     private readonly double _deposit;
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -35,7 +35,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
         int antCount,
         IOptimizationProblem<TSolution> problem) =>
         _deposit;
-}
+} // End the scope of the members that make up ConstantAntSystemDepositPolicy.
 
 /// <summary>
 /// Classical Ant-System-style Q/L deposit for positive minimization objectives.
@@ -43,7 +43,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
 /// </summary>
 public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
     IAntSystemDepositPolicy<TSolution>
-{
+{ // Keep the implementation and owned state for PositiveInverseObjectiveAntSystemDepositPolicy within this type.
     private readonly double _q;
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -74,16 +74,16 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
 
         if (problem.Sense != OptimizationSense.Minimize)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The Q/L Ant System deposit is defined here only for minimization problems.");
         }
 
         if (!double.IsFinite(objective) || objective <= 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The Q/L Ant System deposit requires a finite strictly-positive objective.");
         }
 
         return _q / objective;
     }
-}
+} // End the scope of the members that make up PositiveInverseObjectiveAntSystemDepositPolicy.

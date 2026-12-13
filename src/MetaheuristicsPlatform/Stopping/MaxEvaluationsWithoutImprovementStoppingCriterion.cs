@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Stopping;
 
 /// <summary>Stops after a maximum number of objective evaluations without strict best-so-far improvement.</summary>
 public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppingCriterion
-{
+{ // Keep the implementation and owned state for MaxEvaluationsWithoutImprovementStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxEvaluationsWithoutImprovement">Positive number of evaluations to allow since the last strict improvement.</param>
     /// <exception cref="ArgumentOutOfRangeException">The evaluation allowance is zero or negative.</exception>
@@ -29,7 +29,7 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
     /// <param name="sense">Optimization direction. The state already records strict improvement using the current objective sense.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when a best solution exists and the evaluation count since its last strict improvement reaches the limit.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (!state.HasBestSolution)
         {
             return StoppingDecision.Continue(Name);
@@ -41,5 +41,5 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
                 Name,
                 $"No strict improvement for {stagnantEvaluations} objective evaluations.")
             : StoppingDecision.Continue(Name);
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up MaxEvaluationsWithoutImprovementStoppingCriterion.

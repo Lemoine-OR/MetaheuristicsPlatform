@@ -79,7 +79,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
             new HashSet<(int Destroy,int Repair)>();
 
         for (int iteration = 1; iteration <= 4; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
                     random,
@@ -100,7 +100,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
 
             session.CompleteIteration(
                 iteration);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         Assert.Equal(4, seen.Count);
 
@@ -140,7 +140,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
                 13.0,
                 9.0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             acceptance.ShouldAccept(
                 in accepted,
                 random));
@@ -179,7 +179,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
                 12.0,
                 9.0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             acceptance.ShouldAccept(
                 in accepted,
                 random));

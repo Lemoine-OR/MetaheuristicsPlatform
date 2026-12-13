@@ -16,7 +16,7 @@ public sealed class DeDistinctIndexSamplerTests
         for (int repeat = 0;
              repeat < 100;
              repeat++)
-        {
+        { // Process the current item selected by the repeat index.
             DeDistinctIndexSampler.Sample5(
                 random,
                 20,
@@ -41,9 +41,9 @@ public sealed class DeDistinctIndexSamplerTests
                 7,
                 values);
 
-            Assert.Equal(
-                5,
-                values.Distinct().Count());
-        }
+            Assert.Equal( // Compare the observed result with the value required by this scenario.
+                5, // Supply the expected value from the fixture's contract.
+                values.Distinct().Count()); // Read the observed result to compare against the expectation.
+        } // Finish the current indexed update before advancing repeat.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DeDistinctIndexSamplerTests.

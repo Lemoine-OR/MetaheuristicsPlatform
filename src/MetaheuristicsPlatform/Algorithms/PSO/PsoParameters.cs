@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO;
 /// </summary>
 public sealed class PsoParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for PsoParameters within this type.
     private PsoExecutionOptions _movementExecution =
         new();
 
@@ -90,7 +90,7 @@ public sealed class PsoParameters :
     { // Check the preconditions handled by Validate.
         if (SwarmSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(SwarmSize));
         }
 
@@ -104,7 +104,7 @@ public sealed class PsoParameters :
                 InitialVelocityRangeFraction) ||
             InitialVelocityRangeFraction < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialVelocityRangeFraction));
         }
 
@@ -113,11 +113,11 @@ public sealed class PsoParameters :
                  VelocityLimitRangeFraction.Value) ||
              VelocityLimitRangeFraction.Value <= 0.0))
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(VelocityLimitRangeFraction));
         }
 
         MovementExecution.Validate();
         EvaluationExecution.Validate();
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up PsoParameters.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 
 /// <summary>Parameters of the generic Large Neighborhood Search foundation.</summary>
 public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for LargeNeighborhoodSearchParameters within this type.
     /// <summary>
     /// Domain-defined destruction size passed unchanged to the destroy operator.
     /// </summary>
@@ -26,4 +26,4 @@ public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LargeNeighborhoodSearchParameters.

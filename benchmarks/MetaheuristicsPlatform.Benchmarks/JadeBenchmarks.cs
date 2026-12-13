@@ -36,11 +36,11 @@ public class JadeBenchmarks
                     for (int i = 0;
                          i < position.Length;
                          i++)
-                    {
+                    { // Process the current item selected by the i index.
                         sum +=
                             position[i] *
                             position[i];
-                    }
+                    } // Finish the current indexed update before advancing i.
 
                     return sum;
                 },
@@ -63,8 +63,8 @@ public class JadeBenchmarks
     {
         OptimizationResult<double[]> result =
             new JadeOptimizer()
-                .Optimize(
-                    _problem,
+                .Optimize( // Measure or verify the production search with the configured fixture.
+                    _problem, // Supply the objective, search space, and optimization sense for this run.
                     new JadeParameters
                     {
                         PopulationSize =
@@ -76,7 +76,7 @@ public class JadeBenchmarks
                     new MaxIterationsStoppingCriterion(30),
                     new OptimizationOptions
                     {
-                        Seed = 20260814UL
+                        Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 
         return result.BestFitness;

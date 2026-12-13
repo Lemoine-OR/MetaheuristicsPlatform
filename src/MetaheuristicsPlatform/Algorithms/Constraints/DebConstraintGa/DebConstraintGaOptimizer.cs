@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa;
 /// <summary>Implements Deb Feasibility Rules Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
 public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstraintGaParameters>
-{
+{ // Keep the implementation and owned state for DebConstraintGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
@@ -25,7 +25,7 @@ public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstrai
 /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
 /// <returns>The recorded optimization outcome.</returns>
 public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, DebConstraintGaParameters parameters, OptimizationOptions? options=null, CancellationToken cancellationToken=default) // Runs this optimizer for the supplied problem and algorithm configuration.
-{
+{ // Enter the optimization pipeline for the supplied problem and controls.
     ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);parameters.Validate();
     IRandomSource random=ConstraintToolkit.CreateRandom(options,out ulong seed);int evaluations=0;
     List<ConstrainedCandidate> population=ConstraintToolkit.Initialize(problem,parameters.PopulationSize,random,ref evaluations);
@@ -35,5 +35,5 @@ public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimization
         double[] child=ConstraintToolkit.SbxChild(first.Position,second.Position,problem.SearchSpace,random,parameters.CrossoverProbability,parameters.DistributionIndex);ConstraintToolkit.PolynomialMutate(child,problem.SearchSpace,random,mutationProbability,parameters.DistributionIndex);offspring.Add(ConstraintToolkit.Evaluate(problem,child,ref evaluations));}
         population=ConstraintToolkit.Select(population.Concat(offspring),parameters.PopulationSize,(left,right)=>{int order=ConstraintToolkit.DebCompare(left,right,problem.Sense);return order!=0?order:ConstraintToolkit.DebCompare(left,right,problem.Sense);});}
     ConstrainedCandidate best=ConstraintToolkit.BestByDeb(population,problem.Sense);return new ConstrainedOptimizationResult(ConstraintToolkit.ToPoint(best),evaluations,parameters.MaximumGenerations,seed);
-}
-}
+} // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up DebConstraintGaOptimizer.

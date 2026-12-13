@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates;
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionEvaluator<TSolution> :
     ISolutionEvaluator<TSolution>
-{
+{ // Keep the implementation and owned state for DelegateSolutionEvaluator within this type.
     private readonly SolutionEvaluatorDelegate<TSolution> _evaluate;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -28,5 +28,5 @@ public sealed class DelegateSolutionEvaluator<TSolution> :
         CancellationToken cancellationToken = default) => // Token the objective evaluation can observe.
         _evaluate(
             solution,
-            cancellationToken);
-}
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+} // End the scope of the members that make up DelegateSolutionEvaluator.

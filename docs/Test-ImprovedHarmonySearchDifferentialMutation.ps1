@@ -25,7 +25,7 @@ foreach($marker in @( # Check each required content marker against the generated
     if(-not $science.Contains([string]$marker)){
         throw "IHSDE validation: scientific marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "ScaleFactorRangeIsPointSixToOne",
     "MaximizationIsRejected",
@@ -34,7 +34,7 @@ foreach($marker in @( # Check each required content marker against the generated
     if(-not $tests.Contains([string]$marker)){
         throw "IHSDE validation: focused test '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
@@ -42,5 +42,5 @@ foreach($marker in @( # Check each required content marker against the generated
     if(-not $page.Contains($marker)){
         throw "IHSDE validation: page marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 Write-Host "IHSDE scientific validation passed." -ForegroundColor Green

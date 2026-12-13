@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// This contract describes who can inform whom, not how neighbor information is aggregated.
 /// </summary>
 public interface IPsoTopology
-{
+{ // Keep the implementation and owned state for IPsoTopology within this type.
     /// <summary>Gets scientific and structural topology metadata.</summary>
     PsoTopologyDescriptor Descriptor { get; } // Gets scientific and structural topology metadata.
 
@@ -16,4 +16,4 @@ public interface IPsoTopology
     NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random);
-}
+} // End the scope of the members that make up IPsoTopology.

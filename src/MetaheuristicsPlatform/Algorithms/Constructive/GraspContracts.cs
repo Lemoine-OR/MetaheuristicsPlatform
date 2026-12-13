@@ -15,10 +15,10 @@ public enum GraspGreedyScoreSense // Direction in which the domain-defined GRASP
 
 /// <summary>Allocation-free cursor over constructive GRASP candidates.</summary>
 public interface IGraspCandidateEnumerator<TCandidate>
-{
+{ // Keep the implementation and owned state for IGraspCandidateEnumerator within this type.
     /// <summary>Moves to the next candidate.</summary>
     bool MoveNext(out TCandidate candidate); // Moves to the next candidate.
-}
+} // End the scope of the members that make up IGraspCandidateEnumerator.
 
 /// <summary>
 /// Domain model used by the canonical GRASP construction engine.
@@ -30,7 +30,7 @@ public interface IGraspConstructionModel<
     TCandidate,
     TEnumerator>
     where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate>
-{
+{ // Keep the implementation and owned state for IGraspConstructionModel within this type.
     /// <summary>Gets whether lower or higher greedy scores are preferred.</summary>
     GraspGreedyScoreSense GreedyScoreSense { get; } // Gets whether lower or higher greedy scores are preferred.
 
@@ -63,7 +63,7 @@ public interface IGraspConstructionModel<
         ref TSolution solution,
         in TCandidate candidate,
         IOptimizationProblem<TSolution> problem);
-}
+} // End the scope of the members that make up IGraspConstructionModel.
 
 /// <summary>Result of one canonical GRASP construction phase.</summary>
 public readonly record struct GraspConstructionResult<TSolution>(
@@ -73,7 +73,7 @@ public readonly record struct GraspConstructionResult<TSolution>(
 
 /// <summary>Reusable GRASP construction procedure.</summary>
 public interface IGraspConstructionProcedure<TSolution>
-{
+{ // Keep the implementation and owned state for IGraspConstructionProcedure within this type.
     /// <summary>Builds one complete randomized greedy solution.</summary>
     GraspConstructionResult<TSolution> Construct( // Builds one complete randomized greedy solution.
         IOptimizationProblem<TSolution> problem,
@@ -81,4 +81,4 @@ public interface IGraspConstructionProcedure<TSolution>
         double alpha,
         int maximumConstructionSteps,
         CancellationToken cancellationToken);
-}
+} // End the scope of the members that make up IGraspConstructionProcedure.

@@ -14,11 +14,11 @@ public sealed class AdvancedAntColonyTests
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateAcs();
 
-        Assert.Equal(
-            "ant-colony-system-dorigo-gambardella-1997",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ant-colony-system-dorigo-gambardella-1997", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1109/4235.585892");
@@ -29,11 +29,11 @@ public sealed class AdvancedAntColonyTests
     { // Set up the input and exercise the contract under test.
         var optimizer = CreateMmas();
 
-        Assert.Equal(
-            "max-min-ant-system-stutzle-hoos-2000",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "max-min-ant-system-stutzle-hoos-2000", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1016/S0167-739X(00)00043-1");

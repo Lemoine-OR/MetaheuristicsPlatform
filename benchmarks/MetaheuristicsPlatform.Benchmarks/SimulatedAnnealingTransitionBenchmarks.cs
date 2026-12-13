@@ -121,11 +121,11 @@ public class SimulatedAnnealingTransitionBenchmarks
         for (int i = 0;
              i < solution.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             sum +=
                 solution[i] *
                 solution[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// forcing an interface dispatch into every dimension of the DE hot loop.
 /// </summary>
 public interface IDeParameterAdaptationPolicy
-{
+{ // Keep the implementation and owned state for IDeParameterAdaptationPolicy within this type.
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
     string Id { get; } // Gets the stable identifier of the adaptation policy.
 
@@ -41,4 +41,4 @@ public interface IDeParameterAdaptationPolicy
         in DeGenerationAdaptationContext context, // State of the completed generation.
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback); // Selection feedback for the processed targets.
-}
+} // End the scope of the members that make up IDeParameterAdaptationPolicy.

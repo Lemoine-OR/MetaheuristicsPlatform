@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.TwoArch2;
 /// <summary>Defines the settings passed to the Two Arch2 implementation.</summary>
 public sealed class TwoArch2Parameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for TwoArch2Parameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured convergence archive size for the search.</summary>
@@ -34,4 +34,4 @@ public sealed class TwoArch2Parameters : IMetaheuristicParameters
         if (!double.IsFinite(MutationProbability) || MutationProbability > 1) throw new ArgumentOutOfRangeException(nameof(MutationProbability));
         if (!double.IsFinite(DistributionIndex) || DistributionIndex <= 0) throw new ArgumentOutOfRangeException(nameof(DistributionIndex));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up TwoArch2Parameters.

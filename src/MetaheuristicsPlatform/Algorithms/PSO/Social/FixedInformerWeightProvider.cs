@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// Intended for experiments and custom algorithms.
 /// </summary>
 public sealed class FixedInformerWeightProvider : IInformerWeightProvider
-{
+{ // Keep the implementation and owned state for FixedInformerWeightProvider within this type.
     private readonly Func<int, int, double> _weight;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -33,13 +33,13 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
 
         if (weights.Length != informers.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Weight buffer length must equal informer count.",
                 nameof(weights));
         }
 
         for (int i = 0; i < informers.Length; i++) // Visit each element of informers in index order.
-        {
+        { // Process the current item selected by the i index.
             double value = _weight(
                 particle,
                 informers[i]);
@@ -47,11 +47,11 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
             if (!double.IsFinite(value) ||
                 value < 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Informer weights must be finite and non-negative.");
             }
 
             weights[i] = value;
-        }
+        } // Finish the current indexed update before advancing i.
     }
-}
+} // End the scope of the members that make up FixedInformerWeightProvider.

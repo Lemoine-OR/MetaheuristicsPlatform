@@ -42,9 +42,9 @@ public sealed class TrajectoryObjectiveComparisonTests
         double current,
         TrajectoryTransitionQuality expected)
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            expected,
-            TrajectoryObjectiveComparison.Classify(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            TrajectoryObjectiveComparison.Classify( // Read the observed result to compare against the expectation.
                 sense,
                 candidate,
                 current));

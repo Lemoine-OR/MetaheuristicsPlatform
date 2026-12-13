@@ -28,7 +28,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </remarks>
 public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
     IMetaheuristic<double[], JdeParameters>
-{
+{ // Keep the implementation and owned state for SelfAdaptiveDifferentialEvolutionOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -40,13 +40,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 MetaheuristicSolutionModel.Population,
             Families =
                 MetaheuristicFamily.Evolutionary,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
                 MetaheuristicMechanism.Adaptive,
             SearchSpaces =
                 SearchSpaceKind.Continuous,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     DeAdaptiveReferences.BrestEtAl2006
@@ -75,7 +75,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -137,7 +137,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 stoppingCriterion,
                 runtimeOptions,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long functionEvaluations = 0;
 
@@ -148,21 +148,21 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 acceptedTrials: 0,
                 parameterBuffers);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         InitializePopulation(
             population,
             continuousProblem.SearchSpace,
             parameters.VariationExecution,
             randomStreams,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         EvaluatePopulation(
             continuousProblem,
             parameters.EvaluationExecution,
             population,
             useTrialPopulation: false,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         functionEvaluations +=
             populationSize;
@@ -173,20 +173,20 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             useTrialPopulation: false);
 
         StoppingDecision stop =
-            context.EvaluateStopping(
-                state);
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                stop,
-                state);
+                stop, // Attach the current termination decision when finalizing the run.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
         }
 
         int generation = 0;
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             generation++;
@@ -209,14 +209,14 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 continuousProblem.SearchSpace,
                 parameters,
                 randomStreams,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             EvaluatePopulation(
                 continuousProblem,
                 parameters.EvaluationExecution,
                 population,
                 useTrialPopulation: true,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             functionEvaluations +=
                 populationSize;
@@ -233,7 +233,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                     selectionFeedback,
                     problem.Sense,
                     parameters.VariationExecution,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             adaptation.CompleteGeneration(
                 in adaptationContext,
@@ -252,31 +252,31 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 state);
 
             stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     private static JdeIterationState CreateIterationState(
         int populationSize,
         int dimension,
         int acceptedTrials,
         DeParameterBuffers parameters)
-    {
+    { // Prepare the inputs and configuration assembled by CreateIterationState.
         double sumF = 0.0;
         double sumCr = 0.0;
 
         for (int target = 0;
              target < populationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             DeControlParameters values =
                 parameters.GetParent(
                     target);
@@ -286,7 +286,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
 
             sumCr +=
                 values.CrossoverProbability;
-        }
+        } // Finish the current indexed update before advancing target.
 
         return new JdeIterationState(
             populationSize,
@@ -294,7 +294,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             acceptedTrials,
             sumF / populationSize,
             sumCr / populationSize);
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static void InitializePopulation(
         DePopulationBuffers buffers,
@@ -302,7 +302,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
         DeExecutionOptions execution,
         DeTargetRandomStreams randomStreams,
         CancellationToken cancellationToken)
-    {
+    { // Prepare the state consumed by the first search update.
         DeRangeExecutor.ForTargets(
             buffers.PopulationSize,
             buffers.Dimension,
@@ -312,14 +312,14 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     searchSpace.Sample(
                         randomStreams.Get(target),
                         buffers.GetVector(target));
-                }
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // End initialization after setting up the initial search state.
 
     private static void EvaluatePopulation(
         ISpanContinuousOptimizationProblem problem,
@@ -327,7 +327,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
         DePopulationBuffers buffers,
         bool useTrialPopulation,
         CancellationToken cancellationToken)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         EvaluationExecutor.ForCandidates(
             buffers.PopulationSize,
             buffers.Dimension,
@@ -338,7 +338,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     ReadOnlySpan<double> vector =
                         useTrialPopulation
                             ? buffers.GetTrialVectorReadOnly(target)
@@ -360,10 +360,10 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                             target,
                             fitness);
                     }
-                }
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // Finish this evaluation path before returning control to the caller.
 
     private static void CommitPopulationEvaluations(
         OptimizationContext<double[]> context,
@@ -373,7 +373,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
         for (int target = 0;
              target < buffers.PopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             double value =
                 useTrialPopulation
                     ? buffers.GetTrialFitness(target)
@@ -396,7 +396,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 context.RegisterExternalEvaluation(
                     value);
             }
-        }
+        } // Finish the current indexed update before advancing target.
     }
 
     private static void BuildTrialPopulation(
@@ -422,7 +422,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     IRandomSource random =
                         randomStreams.Get(
                             target);
@@ -454,7 +454,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                     for (int d = 0;
                          d < buffers.Dimension;
                          d++)
-                    {
+                    { // Process the current item selected by the d index.
                         bool fromMutant =
                             d == jRandom ||
                             random.NextDouble() <
@@ -477,10 +477,10 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                                 lower[d],
                                 upper[d],
                                 parameters.BoundaryHandling);
-                    }
-                }
+                    } // Finish the current indexed update before advancing d.
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
 
     private static double HandleBoundary(
@@ -510,7 +510,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                     upper),
 
             _ =>
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(handling))
         };
     }
@@ -563,7 +563,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     double trialFitness =
                         buffers.GetTrialFitness(
                             target);
@@ -607,7 +607,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                         trialFitness);
 
                     localAccepted++;
-                }
+                } // Finish the current indexed update before advancing target.
 
                 if (localAccepted != 0)
                 {
@@ -616,8 +616,8 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                         localAccepted);
                 }
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         return accepted;
     }
-}
+} // End the scope of the members that make up SelfAdaptiveDifferentialEvolutionOptimizer.

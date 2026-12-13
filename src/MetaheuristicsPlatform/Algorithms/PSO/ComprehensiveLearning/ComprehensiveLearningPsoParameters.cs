@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
 
 /// <summary>Defines the settings passed to the Comprehensive Learning Pso implementation.</summary>
 public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ComprehensiveLearningPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -41,4 +41,4 @@ public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameter
         if (!double.IsFinite(value) || value <= 0.0)
             throw new ArgumentOutOfRangeException(name);
     }
-}
+} // End the scope of the members that make up ComprehensiveLearningPsoParameters.

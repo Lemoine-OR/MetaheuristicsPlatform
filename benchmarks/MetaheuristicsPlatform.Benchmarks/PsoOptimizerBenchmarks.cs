@@ -39,11 +39,11 @@ public class PsoOptimizerBenchmarks
                     for (int i = 0;
                          i < position.Length;
                          i++)
-                    {
+                    { // Process the current item selected by the i index.
                         sum +=
                             position[i] *
                             position[i];
-                    }
+                    } // Finish the current indexed update before advancing i.
 
                     return sum;
                 },
@@ -86,13 +86,13 @@ public class PsoOptimizerBenchmarks
             };
 
         return _optimizer.Optimize(
-            _problem,
-            parameters,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
+            parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(50),
             new OptimizationOptions
             {
-                Seed = 123UL,
+                Seed = 123UL, // Fix the random stream for repeatable execution of this fixture.
                 CallbackEvents =
                     MetaheuristicsPlatform.Callbacks
                         .OptimizationCallbackEvents.None

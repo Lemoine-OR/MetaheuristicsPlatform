@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates;
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
     ILamarckianFeedback<TCandidate, TSolution>
-{
+{ // Keep the implementation and owned state for DelegateLamarckianFeedback within this type.
     private readonly LamarckianFeedbackDelegate<TCandidate, TSolution> _apply;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -31,5 +31,5 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
         _apply(
             improvedSolution,
             ref candidate,
-            cancellationToken);
-}
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+} // End the scope of the members that make up DelegateLamarckianFeedback.

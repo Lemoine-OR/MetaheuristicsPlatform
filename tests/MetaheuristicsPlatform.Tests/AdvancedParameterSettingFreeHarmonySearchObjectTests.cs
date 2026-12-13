@@ -15,11 +15,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
         var optimizer =
             new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer();
 
-        Assert.Equal(
-            "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -50,9 +50,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
              (1.0 +
               Math.Exp(-argument)));
 
-        Assert.Equal(
-            expected,
-            parameters.GetObjectHarmonyMemoryConsiderationRate(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            parameters.GetObjectHarmonyMemoryConsiderationRate( // Read the observed result to compare against the expectation.
                 lossMean,
                 lossStart,
                 dimension),
@@ -70,9 +70,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
              Math.Exp(
                  -((4.0 / 32.0) - 2.0)));
 
-        Assert.Equal(
-            expected,
-            AdvancedParameterSettingFreeHarmonySearchObjectParameters
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            AdvancedParameterSettingFreeHarmonySearchObjectParameters // Read the observed result to compare against the expectation.
                 .GetPitchAdjustmentRate(
                     hmcr,
                     32),
@@ -88,9 +88,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                 TargetObjective = 0.0
             };
 
-        Assert.Equal(
-            0.01,
-            parameters.GetAdaptiveBandwidthFraction(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.01, // Supply the expected value from the fixture's contract.
+            parameters.GetAdaptiveBandwidthFraction( // Read the observed result to compare against the expectation.
                 previousBlockMean: 8.0,
                 currentBlockMean: 7.9,
                 lossStart: 10.0),
@@ -112,9 +112,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
               10.0)) *
             0.1;
 
-        Assert.Equal(
-            expected,
-            parameters.GetAdaptiveBandwidthFraction(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            parameters.GetAdaptiveBandwidthFraction( // Read the observed result to compare against the expectation.
                 previousBlockMean: 8.00001,
                 currentBlockMean: 8.0,
                 lossStart: 10.0),
@@ -130,9 +130,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                 TargetObjective = 0.0
             };
 
-        Assert.Equal(
-            0.5,
-            parameters.GetObjectHarmonyMemoryConsiderationRate(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.5, // Supply the expected value from the fixture's contract.
+            parameters.GetObjectHarmonyMemoryConsiderationRate( // Read the observed result to compare against the expectation.
                 lossMean: 5.0,
                 lossStart: 10.0,
                 dimension: 1),
@@ -145,7 +145,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
         Assert.Throws<NotSupportedException>(
             () =>
                 new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
-                    .Optimize(
+                    .Optimize( // Measure or verify the production search with the configured fixture.
                         CreateLinearProblem(
                             OptimizationSense.Maximize),
                         new AdvancedParameterSettingFreeHarmonySearchObjectParameters
@@ -166,7 +166,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
             new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
-                .Optimize(
+                .Optimize( // Measure or verify the production search with the configured fixture.
                     CreateConstantProblem(
                         value: 0.0),
                     new AdvancedParameterSettingFreeHarmonySearchObjectParameters
@@ -181,13 +181,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            1,
-            result.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            result.Statistics.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "AdvancedParameterSettingFreeHarmonySearchObjectTarget",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "AdvancedParameterSettingFreeHarmonySearchObjectTarget", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -199,17 +199,17 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
         OptimizationResult<double[]> second =
             RunDeterministic();
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.Statistics.Evaluations,
-            second.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Evaluations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Evaluations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -235,15 +235,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                 MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchObject).Descriptor.Id
         ];
 
-        Assert.Equal(
-            8,
-            ids.Distinct(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            8, // Supply the expected value from the fixture's contract.
+            ids.Distinct( // Read the observed result to compare against the expectation.
                 StringComparer.Ordinal).Count());
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() =>
         new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateShiftedSphere(
                     dimension: 5,
                     offset: 100.0),
@@ -296,16 +296,16 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0;
              i < x.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             sum +=
                 x[i] *
                 x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

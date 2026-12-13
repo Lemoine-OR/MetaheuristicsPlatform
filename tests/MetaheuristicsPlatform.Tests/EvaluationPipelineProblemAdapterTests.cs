@@ -34,9 +34,9 @@ public sealed class EvaluationPipelineProblemAdapterTests
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 pipeline);
 
-        Assert.Equal(
-            1.0,
-            problem.Evaluate(100));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1.0, // Supply the expected value from the fixture's contract.
+            problem.Evaluate(100)); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

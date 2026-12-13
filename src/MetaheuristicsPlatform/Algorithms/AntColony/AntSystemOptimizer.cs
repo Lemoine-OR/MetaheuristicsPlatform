@@ -20,7 +20,7 @@ public sealed class AntSystemOptimizer<
     IMetaheuristic<TSolution, AntSystemParameters>
     where TPheromoneKey : notnull
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent>
-{
+{ // Keep the implementation and owned state for AntSystemOptimizer within this type.
     private readonly AntSystemConstructionEngine<
         TSolution,
         TComponent,
@@ -70,7 +70,7 @@ public sealed class AntSystemOptimizer<
         Families =
             MetaheuristicFamily.SwarmIntelligence |
             MetaheuristicFamily.Constructive,
-        Mechanisms =
+        Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Swarm |
             MetaheuristicMechanism.Constructive |
             MetaheuristicMechanism.MemoryBased,
@@ -81,7 +81,7 @@ public sealed class AntSystemOptimizer<
             SearchSpaceKind.Combinatorial |
             SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References =
+        References = // Associate the descriptor with its existing scientific reference records.
         [
             AntSystemReferences.DorigoManiezzoColorni1996
         ]
@@ -108,7 +108,7 @@ public sealed class AntSystemOptimizer<
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -124,7 +124,7 @@ public sealed class AntSystemOptimizer<
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var pheromones =
             new AntSystemPheromoneMemory<TPheromoneKey>(
@@ -143,7 +143,7 @@ public sealed class AntSystemOptimizer<
                 PheromoneDepositApplications: 0,
                 LastIterationBestObjective: null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         long antsConstructed = 0;
         long constructionSteps = 0;
@@ -153,7 +153,7 @@ public sealed class AntSystemOptimizer<
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             var colony =
@@ -165,7 +165,7 @@ public sealed class AntSystemOptimizer<
             for (int ant = 0;
                  ant < parameters.AntCount;
                  ant++)
-            {
+            { // Process the current item selected by the ant index.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 AntColonyConstructionResult<TSolution, TPheromoneKey> construction =
@@ -176,7 +176,7 @@ public sealed class AntSystemOptimizer<
                         parameters.Alpha,
                         parameters.Beta,
                         parameters.MaximumConstructionSteps,
-                        cancellationToken);
+                        cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 antsConstructed++;
                 constructionSteps += construction.ConstructionSteps;
@@ -194,9 +194,9 @@ public sealed class AntSystemOptimizer<
                         iterationBest);
 
                 double objective =
-                    context.Evaluate(
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         construction.Solution,
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (!iterationBest.HasValue ||
                     problem.Sense.IsBetter(
@@ -230,14 +230,14 @@ public sealed class AntSystemOptimizer<
                 {
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
-            }
+            } // Finish the current indexed update before advancing ant.
 
             pheromones.Evaporate();
 
             for (int ant = 0;
                  ant < colony.Count;
                  ant++)
-            {
+            { // Process the current item selected by the ant index.
                 CompletedAnt completed =
                     colony[ant];
 
@@ -252,7 +252,7 @@ public sealed class AntSystemOptimizer<
                 if (!double.IsFinite(deposit) ||
                     deposit < 0.0)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         $"Ant System deposit policy '{_depositPolicy.Id}' returned an invalid deposit.");
                 }
 
@@ -261,7 +261,7 @@ public sealed class AntSystemOptimizer<
                     pheromones.Deposit(key, deposit);
                     depositApplications++;
                 } // Finish the current key before advancing the sequence.
-            }
+            } // Finish the current indexed update before advancing ant.
 
             state =
                 new AntSystemState(
@@ -285,17 +285,17 @@ public sealed class AntSystemOptimizer<
             {
                 return context.Complete(iterationStop, state);
             }
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumAntSystemIterations",
                 "The configured Ant System iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private sealed record CompletedAnt(
         TSolution Solution,
         IReadOnlyList<TPheromoneKey> PheromoneKeys,
         double Objective);
-}
+} // End the scope of the members that make up AntSystemOptimizer.

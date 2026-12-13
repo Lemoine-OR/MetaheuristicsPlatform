@@ -29,18 +29,18 @@ public sealed class SimulatedAnnealingOptimizerTests
                 new MaxIterationsStoppingCriterion(20),
                 new OptimizationOptions
                 {
-                    Seed = 20260814UL
+                    Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            0.0,
-            result.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            result.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            result.BestSolution.Value);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            result.BestSolution.Value); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -52,21 +52,21 @@ public sealed class SimulatedAnnealingOptimizerTests
         OptimizationResult<IntSolution> second =
             Run(123456UL);
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.Statistics.Iterations,
-            second.Statistics.Iterations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Iterations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Iterations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.Statistics.Evaluations,
-            second.Statistics.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.Statistics.Evaluations, // Supply the expected value from the fixture's contract.
+            second.Statistics.Evaluations); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -76,24 +76,24 @@ public sealed class SimulatedAnnealingOptimizerTests
             CreateOptimizer()
                 .Descriptor;
 
-        Assert.Equal(
-            "SA",
-            descriptor.Acronym);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "SA", // Supply the expected value from the fixture's contract.
+            descriptor.Acronym); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            MetaheuristicsPlatform.Classification.MetaheuristicSolutionModel.SingleSolution,
-            descriptor.SolutionModel);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            MetaheuristicsPlatform.Classification.MetaheuristicSolutionModel.SingleSolution, // Supply the expected value from the fixture's contract.
+            descriptor.SolutionModel); // Read the observed result to compare against the expectation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Families.HasFlag(
                 MetaheuristicsPlatform.Classification.MetaheuristicFamily.TrajectoryBased));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag(
                 MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Neighborhood));
 
-        Assert.Contains(
-            descriptor.References,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            descriptor.References, // Supply the value or collection used by this containment assertion.
             reference =>
                 reference.Doi ==
                 "10.1126/science.220.4598.671");
@@ -102,7 +102,7 @@ public sealed class SimulatedAnnealingOptimizerTests
     private static OptimizationResult<IntSolution>
         Run(ulong seed) =>
         CreateOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 new QuadraticProblem(),
                 new SimulatedAnnealingParameters
                 {
@@ -115,7 +115,7 @@ public sealed class SimulatedAnnealingOptimizerTests
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions
                 {
-                    Seed = seed
+                    Seed = seed // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.

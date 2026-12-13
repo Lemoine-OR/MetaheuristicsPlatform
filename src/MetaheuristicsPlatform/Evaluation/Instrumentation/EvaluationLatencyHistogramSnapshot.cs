@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
 /// Bucket i contains values in approximately [2^i, 2^(i+1)) ticks.
 /// </summary>
 public sealed class EvaluationLatencyHistogramSnapshot
-{
+{ // Keep the implementation and owned state for EvaluationLatencyHistogramSnapshot within this type.
     internal EvaluationLatencyHistogramSnapshot(long[] buckets)
     { // Establish the initial state of EvaluationLatencyHistogramSnapshot.
         Buckets = buckets;
@@ -22,9 +22,9 @@ public sealed class EvaluationLatencyHistogramSnapshot
             long total = 0;
 
             for (int i = 0; i < Buckets.Count; i++)
-            {
+            { // Process the current item selected by the i index.
                 total += Buckets[i];
-            }
+            } // Finish the current indexed update before advancing i.
 
             return total;
         }
@@ -37,7 +37,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
     {
         if ((uint)bucketIndex >= (uint)Buckets.Count)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(bucketIndex));
         }
 
@@ -50,4 +50,4 @@ public sealed class EvaluationLatencyHistogramSnapshot
             upperTicks /
             System.Diagnostics.Stopwatch.Frequency);
     }
-}
+} // End the scope of the members that make up EvaluationLatencyHistogramSnapshot.

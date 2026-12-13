@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moead;
 /// <summary>Implements MOEA/D for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
-{
+{ // Keep the implementation and owned state for MoeadOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
@@ -32,7 +32,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         MoeadParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -47,10 +47,10 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         double[] ideal = Enumerable.Repeat(double.PositiveInfinity, m).ToArray();
         UpdateIdeal(population, ideal, problem.ObjectiveSenses);
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            for (int i = 0; i < n; i++)
-            {
+            for (int i = 0; i < n; i++) // Process all n indexed items in order.
+            { // Process the current item selected by the i index.
                 int[] neighbors = neighborhoods[i];
                 int r1 = neighbors[random.NextInt32(neighbors.Length)];
                 int r2 = neighbors[random.NextInt32(neighbors.Length)];
@@ -72,17 +72,17 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
                     if (MultiobjectiveToolkit.Tchebycheff(candidate.Objectives, weights[neighbor], ideal, problem.ObjectiveSenses) <=
                         MultiobjectiveToolkit.Tchebycheff(population[neighbor].Objectives, weights[neighbor], ideal, problem.ObjectiveSenses))
                         population[neighbor] = MultiobjectiveToolkit.Clone(candidate);
-            }
-        }
+            } // Finish the current indexed update before advancing i.
+        } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
             evaluations, parameters.MaximumGenerations, seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
     private static double[][] CreateWeights(int n, int m, IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateWeights.
         double[][] weights = new double[n][];
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             weights[i] = new double[m];
             if (m == 2)
             {
@@ -93,48 +93,48 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
             { // Handle the complementary case after the preceding condition failed.
                 double sum = 0.0;
                 for (int j = 0; j < m; j++)
-                {
+                { // Process the current item selected by the j index.
                     weights[i][j] = -Math.Log(Math.Max(random.NextDouble(), double.Epsilon));
                     sum += weights[i][j];
-                }
+                } // Finish the current indexed update before advancing j.
                 for (int j = 0; j < m; j++) weights[i][j] /= sum;
             }
-        }
+        } // Finish the current indexed update before advancing i.
         return weights;
-    }
+    } // Finish construction before returning the requested component or value.
     private static int[][] CreateNeighborhoods(double[][] weights, int size)
-    {
+    { // Prepare the inputs and configuration assembled by CreateNeighborhoods.
         int n = weights.Length;
         int[][] result = new int[n][];
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             int index = i;
             result[i] = Enumerable.Range(0, n)
                 .OrderBy(j => SquaredDistance(weights[index], weights[j]))
                 .Take(size)
                 .ToArray();
-        }
+        } // Finish the current indexed update before advancing i.
         return result;
-    }
+    } // Finish construction before returning the requested component or value.
     private static double SquaredDistance(double[] first, double[] second)
     {
         double sum = 0.0;
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
-        {
+        { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
             sum += delta * delta;
-        }
+        } // Finish the current indexed update before advancing i.
         return sum;
     }
     private static void UpdateIdeal(
         IEnumerable<MoCandidate> candidates,
         double[] ideal,
         IReadOnlyList<OptimizationSense> senses)
-    {
+    { // Keep the intermediate state for UpdateIdeal local to this update.
         foreach (MoCandidate candidate in candidates)
             for (int objective = 0; objective < ideal.Length; objective++) // Visit each element of ideal in index order.
                 ideal[objective] = Math.Min(
                     ideal[objective],
                     MultiobjectiveToolkit.Normalize(candidate.Objectives[objective], senses[objective]));
-    }
-}
+    } // Finish the update before the next search step observes the resulting state.
+} // End the scope of the members that make up MoeadOptimizer.

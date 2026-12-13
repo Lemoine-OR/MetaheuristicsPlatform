@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// <remarks>Catalog applicability: Bounded continuous derivative-free minimization.</remarks>
 public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
     IMetaheuristic<double[], ImprovedHarmonySearchDifferentialMutationParameters>
-{
+{ // Keep the implementation and owned state for ImprovedHarmonySearchDifferentialMutationOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -49,7 +49,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -79,9 +79,9 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         double[][] harmonyMemory = new double[harmonyMemorySize][];
         double[] objectiveValues = new double[harmonyMemorySize];
         for (int i = 0; i < harmonyMemorySize; i++)
-        {
+        { // Process the current item selected by the i index.
             harmonyMemory[i] = new double[dimension];
-        }
+        } // Finish the current indexed update before advancing i.
 
         var context =
             new OptimizationContext<double[]>(
@@ -91,7 +91,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         HarmonySearchState state =
             new(
@@ -106,10 +106,10 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
                 MemoryBestFitness: null,
                 MemoryWorstFitness: null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int i = 0; i < harmonyMemorySize; i++)
-        {
+        { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, harmonyMemory[i]);
             objectiveValues[i] = context.Evaluate(harmonyMemory[i], state);
             RequireFiniteObjective(objectiveValues[i]);
@@ -119,14 +119,14 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
             {
                 return context.Complete(initializationStop, state);
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         double[] candidate = new double[dimension];
 
         for (int improvisation = 1;
              improvisation <= parameters.MaximumImprovisations;
              improvisation++)
-        {
+        { // Process the current item selected by the improvisation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
@@ -186,19 +186,19 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
 
             context.CompleteIteration(objectiveValues[bestIndex], state);
 
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
-        }
+        } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumImprovedHarmonySearchDifferentialMutationImprovisations",
                 "The configured scientific Harmony Search improvisation limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
 
     private static void ImproviseHarmony(
@@ -217,7 +217,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         ReadOnlySpan<double> upper = searchSpace.UpperBounds;
 
         for (int coordinate = 0; coordinate < destination.Length; coordinate++) // Visit each element of destination in index order.
-        {
+        { // Process the current item selected by the coordinate index.
             if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate)
             {
                 int j = random.NextInt32(harmonyMemory.Length);
@@ -251,7 +251,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
                     random.NextDouble() *
                     (upper[coordinate] - lower[coordinate]);
             }
-        }
+        } // Finish the current indexed update before advancing coordinate.
 
         searchSpace.Clamp(destination);
     }
@@ -263,12 +263,12 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
     {
         int index = 0;
         for (int i = 1; i < values.Length; i++)
-        {
+        { // Process the current item selected by the i index.
             if (sense.IsBetter(values[i], values[index]))
             {
                 index = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
         return index;
     }
 
@@ -278,12 +278,12 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
     {
         int index = 0;
         for (int i = 1; i < values.Length; i++)
-        {
+        { // Process the current item selected by the i index.
             if (sense.IsBetter(values[index], values[i]))
             {
                 index = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
         return index;
     }
 
@@ -291,9 +291,9 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
     {
         if (!double.IsFinite(value))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Harmony Search variant requires finite objective values.");
         }
     }
 
-}
+} // End the scope of the members that make up ImprovedHarmonySearchDifferentialMutationOptimizer.

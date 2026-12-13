@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.CrowSearch;
 
 /// <summary>Defines the settings passed to the Crow Search implementation.</summary>
 public sealed class CrowSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for CrowSearchParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 20; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -23,4 +23,4 @@ public sealed class CrowSearchParameters : IMetaheuristicParameters
         if (!double.IsFinite(FlightLength) || FlightLength <= 0.0) throw new ArgumentOutOfRangeException(nameof(FlightLength));
         if (!double.IsFinite(AwarenessProbability) || AwarenessProbability < 0.0 || AwarenessProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(AwarenessProbability));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up CrowSearchParameters.

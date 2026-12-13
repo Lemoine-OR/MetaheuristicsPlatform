@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.DynamicMabHyperHeuri
 
 /// <summary>Defines the settings passed to the Dynamic Mab Hyper Heuristic implementation.</summary>
 public sealed class DynamicMabHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for DynamicMabHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -32,4 +32,4 @@ public sealed class DynamicMabHyperHeuristicParameters : IMetaheuristicParameter
 
         if (!double.IsFinite(ChangeThreshold) || ChangeThreshold <= 0.0) throw new ArgumentOutOfRangeException(nameof(ChangeThreshold));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up DynamicMabHyperHeuristicParameters.

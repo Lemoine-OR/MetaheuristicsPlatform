@@ -15,7 +15,7 @@ public class ExtremeValueMabHyperHeuristicOptimizerBenchmarks
     public double Optimize()
     {
         return new ExtremeValueMabHyperHeuristicOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new ExtremeValueMabHyperHeuristicParameters
                 {
@@ -23,7 +23,7 @@ public class ExtremeValueMabHyperHeuristicOptimizerBenchmarks
                 },
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .BestObjective;
     }

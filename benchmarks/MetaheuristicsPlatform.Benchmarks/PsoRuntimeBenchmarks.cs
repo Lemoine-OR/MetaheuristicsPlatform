@@ -30,18 +30,18 @@ public class PsoRuntimeBenchmarks
         for (int particle = 0;
              particle < SwarmSize;
              particle++)
-        {
+        { // Process the current item selected by the particle index.
             Span<double> position =
                 _buffers.GetPosition(particle);
 
             for (int d = 0;
                  d < Dimension;
                  d++)
-            {
+            { // Process the current item selected by the d index.
                 position[d] =
                     particle + d * 0.001;
-            }
-        }
+            } // Finish the current indexed update before advancing d.
+        } // Finish the current indexed update before advancing particle.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)]
@@ -50,7 +50,7 @@ public class PsoRuntimeBenchmarks
         for (int particle = 0;
              particle < SwarmSize;
              particle++)
-        {
+        { // Process the current item selected by the particle index.
             ReadOnlySpan<double> position =
                 _buffers.GetPositionReadOnly(
                     particle);
@@ -60,13 +60,13 @@ public class PsoRuntimeBenchmarks
             for (int d = 0;
                  d < position.Length;
                  d++)
-            {
+            { // Process the current item selected by the d index.
                 sum += position[d] *
                     position[d];
-            }
+            } // Finish the current indexed update before advancing d.
 
             _result[particle] = sum;
-        }
+        } // Finish the current indexed update before advancing particle.
     }
 
     [Benchmark] // Include this operation in the benchmark workload.
@@ -84,7 +84,7 @@ public class PsoRuntimeBenchmarks
                 for (int particle = start;
                      particle < end;
                      particle++)
-                {
+                { // Process the current item selected by the particle index.
                     ReadOnlySpan<double> position =
                         _buffers.GetPositionReadOnly(
                             particle);
@@ -94,13 +94,13 @@ public class PsoRuntimeBenchmarks
                     for (int d = 0;
                          d < position.Length;
                          d++)
-                    {
+                    { // Process the current item selected by the d index.
                         sum += position[d] *
                             position[d];
-                    }
+                    } // Finish the current indexed update before advancing d.
 
                     _result[particle] = sum;
-                }
+                } // Finish the current indexed update before advancing particle.
             });
     }
 } // End the fixture scope for PsoRuntimeBenchmarks.

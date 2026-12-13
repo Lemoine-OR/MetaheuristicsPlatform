@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
 /// <summary>Parameters for GRASP with elite-memory path relinking.</summary>
 public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for GraspPathRelinkingParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; set; } = 100; // Expose the iteration budget used by the search loop.
 
@@ -149,4 +149,4 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
         CreatePathRelinkingExecutionOptions().Validate();
         CreateEvolutionaryPathRelinkingExecutionOptions().Validate();
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up GraspPathRelinkingParameters.

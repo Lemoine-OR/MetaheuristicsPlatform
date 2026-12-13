@@ -32,13 +32,13 @@ public sealed record ReferenceGradeGateReport(
 
 /// <summary>Runs consistency checks over scientific provenance, reproducibility, and reference records.</summary>
 public static class ReferenceGradeStabilityGate // Runs consistency checks over scientific provenance, reproducibility, and reference records.
-{
+{ // Keep the implementation and owned state for ReferenceGradeStabilityGate within this type.
     /// <summary>Checks the supplied evidence against the reference-grade stability rules.</summary>
     /// <param name="input">The evidence and criteria evaluated by the gate.</param>
     /// <returns>The gate report with the result of the checks.</returns>
     public static ReferenceGradeGateReport Evaluate( // Checks the supplied evidence against the reference-grade stability rules.
         ReferenceGradeGateInput input) // The evidence and criteria evaluated by the gate.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(input.Provenance);
         ArgumentNullException.ThrowIfNull(input.Reproducibility);
@@ -54,13 +54,13 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
         input.Composition.ValidateAcyclic();
 
         if (input.ParameterSchemas.AlgorithmIds.Count == 0)
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Reference-grade gate requires at least one parameter schema.");
         if (input.RandomTrace.Entries.Count == 0)
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Reference-grade gate requires at least one derived random stream.");
         if (input.References.Count == 0)
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Reference-grade gate requires at least one locked scientific reference.");
 
         string provenance = input.Provenance.ComputeFingerprint();
@@ -84,5 +84,5 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
             provenance,
             reproducibility,
             references);
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up ReferenceGradeStabilityGate.

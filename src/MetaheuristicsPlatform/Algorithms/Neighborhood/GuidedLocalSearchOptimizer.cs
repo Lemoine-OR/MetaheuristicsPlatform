@@ -24,7 +24,7 @@ public sealed class GuidedLocalSearchOptimizer<
     where TMoveEnumerator : struct, INeighborhoodEnumerator<TMove>
     where TFeature : notnull
     where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature>
-{
+{ // Keep the implementation and owned state for GuidedLocalSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TMoveEnumerator> _neighborhood;
     private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
@@ -77,7 +77,7 @@ public sealed class GuidedLocalSearchOptimizer<
         Id = "guided-local-search-voudouris-tsang-1999",
         Name = "Guided Local Search - Voudouris-Tsang",
         Acronym = "GLS",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood |
                      MetaheuristicMechanism.Trajectory |
@@ -108,7 +108,7 @@ public sealed class GuidedLocalSearchOptimizer<
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -122,7 +122,7 @@ public sealed class GuidedLocalSearchOptimizer<
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         context.Start();
 
@@ -139,7 +139,7 @@ public sealed class GuidedLocalSearchOptimizer<
         long acceptedMoves = 0;
         long totalPenaltyIncrements = 0;
 
-        StoppingDecision stop = context.EvaluateStopping(
+        StoppingDecision stop = context.EvaluateStopping( // Check whether the current evaluation counters or state require termination.
             CreateState(
                 0,
                 acceptedMoves,
@@ -166,7 +166,7 @@ public sealed class GuidedLocalSearchOptimizer<
             parameters,
             context,
             solutionCloner,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         currentObjective = initialDescent.Objective;
         currentPenaltySum = initialDescent.PenaltySum;
@@ -180,7 +180,7 @@ public sealed class GuidedLocalSearchOptimizer<
         for (int penaltyUpdate = 1;
              penaltyUpdate <= parameters.MaximumPenaltyUpdates;
              penaltyUpdate++)
-        {
+        { // Process the current item selected by the penaltyUpdate index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             maximumUtilityFeatures.Clear();
@@ -205,7 +205,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     StoppingDecision.Stop(
                         "NoPenalizableFeatures",
                         "No active feature with strictly positive GLS utility remains."),
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
             foreach (TFeature feature in maximumUtilityFeatures)
@@ -250,7 +250,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 parameters,
                 context,
                 solutionCloner,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             currentObjective = descent.Objective;
             currentPenaltySum = descent.PenaltySum;
@@ -260,7 +260,7 @@ public sealed class GuidedLocalSearchOptimizer<
             {
                 return context.Complete(descent.StoppingDecision);
             }
-        }
+        } // Finish the current indexed update before advancing penaltyUpdate.
 
         var finalState = CreateState(
             parameters.MaximumPenaltyUpdates,
@@ -277,7 +277,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 "MaximumGuidedPenaltyUpdates",
                 "The configured Guided Local Search penalty-update limit was reached."),
             finalState);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private GuidedDescentResult Descend(
         ref TSolution solution,
@@ -295,7 +295,7 @@ public sealed class GuidedLocalSearchOptimizer<
         int acceptedInPhase = 0;
 
         while (acceptedInPhase < parameters.MaximumAcceptedMovesPerPenaltyPhase)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double currentAugmented = Augment(
@@ -313,7 +313,7 @@ public sealed class GuidedLocalSearchOptimizer<
             double selectedAugmented = currentAugmented;
 
             while (enumerator.MoveNext(out TMove move))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 if (_moveApplicability is not null &&
@@ -333,7 +333,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
                 if (candidatePenaltySum < 0)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "A GLS penalty-delta evaluator returned a negative penalty sum.");
                 }
 
@@ -360,9 +360,9 @@ public sealed class GuidedLocalSearchOptimizer<
 
                     TSolution snapshot;
                     try
-                    {
+                    { // Protect this work with the cleanup that follows.
                         snapshot = solutionCloner.Clone(solution);
-                    }
+                    } // Leave the protected operation through its cleanup path.
                     finally
                     { // Enter the cleanup path on both normal and exceptional exit.
                         _moveOperator.Undo(
@@ -430,7 +430,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     selectedPenaltySum = candidatePenaltySum;
                     selectedAugmented = candidateAugmented;
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             if (!selected)
             {
@@ -473,7 +473,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     localOptimum: false,
                     stepStop);
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return new GuidedDescentResult(
             currentObjective,
@@ -491,7 +491,7 @@ public sealed class GuidedLocalSearchOptimizer<
         in TMove move,
         IReadOnlyDictionary<TFeature, int> penalties,
         IOptimizationProblem<TSolution> problem)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         double candidateObjective = default;
         bool hasObjective =
             _objectiveDeltaEvaluator is not null &&
@@ -521,7 +521,7 @@ public sealed class GuidedLocalSearchOptimizer<
         _moveOperator.Apply(ref solution, in move);
 
         try
-        {
+        { // Protect this work with the cleanup that follows.
             if (!hasObjective)
             {
                 candidateObjective = problem.Evaluate(solution);
@@ -534,7 +534,7 @@ public sealed class GuidedLocalSearchOptimizer<
             }
 
             return (candidateObjective, candidatePenaltySum);
-        }
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(
@@ -542,7 +542,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 in move,
                 in undo);
         } // Complete cleanup before control leaves the protected operation.
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private long ComputePenaltySum(
         in TSolution solution,
@@ -553,12 +553,12 @@ public sealed class GuidedLocalSearchOptimizer<
             _featureModel.GetEnumerator(in solution);
 
         while (enumerator.MoveNext(out TFeature feature))
-        {
+        { // Perform one pass while the loop condition still permits progress.
             if (penalties.TryGetValue(feature, out int penalty))
             {
                 sum = checked(sum + penalty);
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return sum;
     }
@@ -573,13 +573,13 @@ public sealed class GuidedLocalSearchOptimizer<
             _featureModel.GetEnumerator(in solution);
 
         while (enumerator.MoveNext(out TFeature feature))
-        {
+        { // Perform one pass while the loop condition still permits progress.
             double cost =
                 _featureModel.GetFeatureCost(in solution, in feature);
 
             if (!double.IsFinite(cost) || cost < 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "GLS feature costs must be finite and non-negative.");
             }
 
@@ -596,7 +596,7 @@ public sealed class GuidedLocalSearchOptimizer<
             {
                 maximumUtilityFeatures.Add(feature);
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return maximumUtility;
     }
@@ -636,7 +636,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 penaltyWeight));
 
     private readonly struct GuidedDescentResult
-    {
+    { // Keep the implementation and owned state for GuidedDescentResult within this type.
         public GuidedDescentResult(
             double objective,
             long penaltySum,
@@ -660,5 +660,5 @@ public sealed class GuidedLocalSearchOptimizer<
         public bool IsLocalOptimum { get; }
 
         public StoppingDecision StoppingDecision { get; }
-    }
-}
+    } // End the scope of the members that make up GuidedDescentResult.
+} // End the scope of the members that make up GuidedLocalSearchOptimizer.

@@ -23,16 +23,16 @@ public sealed class PsoParticleRandomStreamsTests
         for (int particle = 0;
              particle < 10;
              particle++)
-        {
+        { // Process the current item selected by the particle index.
             for (int draw = 0;
                  draw < 20;
                  draw++)
-            {
-                Assert.Equal(
-                    first.Get(particle).NextUInt64(),
-                    second.Get(particle).NextUInt64());
-            }
-        }
+            { // Process the current item selected by the draw index.
+                Assert.Equal( // Compare the observed result with the value required by this scenario.
+                    first.Get(particle).NextUInt64(), // Supply the expected value from the fixture's contract.
+                    second.Get(particle).NextUInt64()); // Read the observed result to compare against the expectation.
+            } // Finish the current indexed update before advancing draw.
+        } // Finish the current indexed update before advancing particle.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

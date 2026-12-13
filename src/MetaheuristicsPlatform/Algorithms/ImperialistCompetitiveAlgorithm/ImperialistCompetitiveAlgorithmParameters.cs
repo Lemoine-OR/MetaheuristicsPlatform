@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm;
 /// <summary>Defines the settings passed to the Imperialist Competitive Algorithm implementation.</summary>
 public sealed class ImperialistCompetitiveAlgorithmParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ImperialistCompetitiveAlgorithmParameters within this type.
  /// <summary>Gets the configured population size for the search.</summary>
  public int PopulationSize { get; init; }=40; // Gets the configured population size for the search.
      /// <summary>Number of imperialists selected when empires are initialized.</summary>
@@ -23,4 +23,4 @@ public sealed class ImperialistCompetitiveAlgorithmParameters : IMetaheuristicPa
          public double ColonyCostWeight { get; init; }=0.02; // Pass the configured population budget to the algorithm.
  /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
  public void Validate(){if(PopulationSize<3)throw new ArgumentOutOfRangeException(nameof(PopulationSize));if(InitialImperialistCount<2||InitialImperialistCount>=PopulationSize)throw new ArgumentOutOfRangeException(nameof(InitialImperialistCount));if(MaximumIterations<=0)throw new ArgumentOutOfRangeException(nameof(MaximumIterations));if(!double.IsFinite(AssimilationCoefficient)||AssimilationCoefficient<=1.0)throw new ArgumentOutOfRangeException(nameof(AssimilationCoefficient));if(!double.IsFinite(AssimilationAngleCoefficient)||AssimilationAngleCoefficient<0.0||AssimilationAngleCoefficient>Math.PI)throw new ArgumentOutOfRangeException(nameof(AssimilationAngleCoefficient));if(!double.IsFinite(RevolutionRate)||RevolutionRate<0.0||RevolutionRate>1.0)throw new ArgumentOutOfRangeException(nameof(RevolutionRate));if(!double.IsFinite(ColonyCostWeight)||ColonyCostWeight<0.0)throw new ArgumentOutOfRangeException(nameof(ColonyCostWeight));} // Keep parameter checks at the configuration boundary.
-}
+} // End the scope of the members that make up ImperialistCompetitiveAlgorithmParameters.

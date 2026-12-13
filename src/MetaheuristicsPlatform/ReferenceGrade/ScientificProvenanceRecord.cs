@@ -15,7 +15,7 @@ public sealed record ScientificProvenanceRecord(
     string PrimaryIdentifier, // Primary scientific identifier recorded for the entry.
     string ReproductionMode, // Mode declared for reproducing the scientific method.
     string AdaptationBoundary) // Description of the boundaries of the implementation's adaptation.
-{
+{ // Keep the implementation and owned state for ScientificProvenanceRecord within this type.
     /// <summary>Checks the scientific provenance record for consistency.</summary>
     public void Validate() // Checks the scientific provenance record for consistency.
     { // Check the preconditions handled by Validate.
@@ -26,7 +26,7 @@ public sealed record ScientificProvenanceRecord(
         Require(AdaptationBoundary, nameof(AdaptationBoundary));
 
         if (AdaptationBoundary.Trim().Length < 20)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Adaptation boundary is underspecified.",
                 nameof(AdaptationBoundary));
     } // Return normally once the applicable validation checks have passed.
@@ -57,8 +57,8 @@ public sealed record ScientificProvenanceRecord(
         string parameterName)
     {
         if (string.IsNullOrWhiteSpace(value))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reference-grade provenance fields must not be empty.",
                 parameterName);
     }
-}
+} // End the scope of the members that make up ScientificProvenanceRecord.

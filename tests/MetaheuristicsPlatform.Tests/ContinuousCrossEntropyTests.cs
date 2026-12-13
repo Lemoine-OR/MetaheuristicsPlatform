@@ -15,11 +15,11 @@ public sealed class ContinuousCrossEntropyTests
         var optimizer =
             new ContinuousCrossEntropyOptimizer();
 
-        Assert.Equal(
-            "cross-entropy-continuous-kroese-porotsky-rubinstein-2006",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "cross-entropy-continuous-kroese-porotsky-rubinstein-2006", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -47,9 +47,9 @@ public sealed class ContinuousCrossEntropyTests
 
         Assert.Equal(20, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(2, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaximumCrossEntropyIterations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumCrossEntropyIterations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -73,9 +73,9 @@ public sealed class ContinuousCrossEntropyTests
 
         Assert.Equal(13, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaxEvaluations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaxEvaluations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -171,19 +171,19 @@ public sealed class ContinuousCrossEntropyTests
                 -10.0,
                 10.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum +=
                 x[i] *
                 x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

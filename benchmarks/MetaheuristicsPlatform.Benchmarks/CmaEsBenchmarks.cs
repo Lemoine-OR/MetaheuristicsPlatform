@@ -18,7 +18,7 @@ public class CmaEsBenchmarks
                 -5.0,
                 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private readonly ArraySolutionCloner<double> _cloner =
         new();
@@ -28,7 +28,7 @@ public class CmaEsBenchmarks
     {
         OptimizationResult<double[]> result =
             _optimizer.Optimize(
-                _problem,
+                _problem, // Supply the objective, search space, and optimization sense for this run.
                 new CmaEsParameters
                 {
                     PopulationSize = 16,
@@ -36,7 +36,7 @@ public class CmaEsBenchmarks
                     MaximumGenerations = 20,
                     InitialStepSize = 1.0
                 },
-                _cloner,
+                _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
                 new MaxEvaluationsStoppingCriterion(320),
                 new OptimizationOptions { Seed = 123456UL });
 
@@ -46,12 +46,12 @@ public class CmaEsBenchmarks
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

@@ -16,7 +16,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// worsening moves spend it. Maximization mirrors the objective orientation.
 /// </remarks>
 public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
-{
+{ // Keep the implementation and owned state for DemonAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialCredit">Credit available to the acceptance policy before the first proposal.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -90,4 +90,4 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
             OptimizationSense.Maximize => currentObjective - candidateObjective,
             _ => throw new ArgumentOutOfRangeException(nameof(sense))
         };
-}
+} // End the scope of the members that make up DemonAcceptancePolicy.

@@ -33,7 +33,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class MetropolisAcceptancePolicy :
     ITrajectoryAcceptancePolicy
-{
+{ // Keep the implementation and owned state for MetropolisAcceptancePolicy within this type.
     /// <summary>Initializes a policy with the effective temperature of the first level.</summary>
     /// <param name="temperature">Finite, positive temperature in objective units.</param>
     /// <exception cref="ArgumentOutOfRangeException">The temperature is nonfinite or nonpositive.</exception>
@@ -56,7 +56,7 @@ public sealed class MetropolisAcceptancePolicy :
         if (!double.IsFinite(temperature) ||
             temperature <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(temperature));
         }
 
@@ -134,14 +134,14 @@ public sealed class MetropolisAcceptancePolicy :
         if (!double.IsFinite(degradation) ||
             degradation < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(degradation));
         }
 
         if (!double.IsFinite(temperature) ||
             temperature <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(temperature));
         }
 
@@ -156,4 +156,4 @@ public sealed class MetropolisAcceptancePolicy :
                 -degradation /
                 temperature);
     }
-}
+} // End the scope of the members that make up MetropolisAcceptancePolicy.

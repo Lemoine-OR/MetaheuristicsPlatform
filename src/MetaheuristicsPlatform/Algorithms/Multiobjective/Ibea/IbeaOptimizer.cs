@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea;
 /// <summary>Implements Indicator-Based Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
-{
+{ // Keep the implementation and owned state for IbeaOptimizer within this type.
     private const int MaximumCachedPopulation = 256;
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -35,7 +35,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         IbeaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -44,19 +44,19 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations);
         double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa);
             List<MoCandidate> children = new(parameters.PopulationSize);
             while (children.Count < parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 MoCandidate a = IndicatorTournament(population, random);
                 MoCandidate b = IndicatorTournament(population, random);
                 double[] child = MultiobjectiveToolkit.SbxChild(a.Position, b.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex);
                 MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
                 problem.SearchSpace.Clamp(child);
                 children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations));
-            }
+            } // Return to the condition before attempting another pass.
             population.AddRange(children);
             if (problem is ContinuousMultiobjectiveOptimizationProblem standardProblem &&
                 population.Count <= MaximumCachedPopulation)
@@ -67,33 +67,33 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             }
 
             while (population.Count > parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa);
                 int worst = Enumerable.Range(0, population.Count)
                     .OrderByDescending(index => population[index].Fitness)
                     .First();
                 population.RemoveAt(worst);
-            }
-        }
+            } // Return to the condition before attempting another pass.
+        } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
             evaluations, parameters.MaximumGenerations, seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
     private static void AssignFitness(
         IReadOnlyList<MoCandidate> population,
         IReadOnlyList<OptimizationSense> senses,
         double kappa)
     {
         for (int i = 0; i < population.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double sum = 0.0;
             for (int j = 0; j < population.Count; j++)
-            {
+            { // Process the current item selected by the j index.
                 if (i == j) continue;
                 sum += ComputeContribution(population[i], population[j], senses, kappa);
-            }
+            } // Finish the current indexed update before advancing j.
             population[i].Fitness = sum;
-        }
+        } // Finish the current indexed update before advancing i.
     }
     private static void TrimWithCachedContributions(
         List<MoCandidate> population,
@@ -104,25 +104,25 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         int count = population.Count;
         double[] contributions = ArrayPool<double>.Shared.Rent(count * count);
         try
-        {
+        { // Protect this work with the cleanup that follows.
             Span<int> survivors = stackalloc int[count];
             for (int i = 0; i < count; i++)
-            {
+            { // Process the current item selected by the i index.
                 survivors[i] = i;
                 int row = i * count;
                 for (int j = 0; j < count; j++)
-                {
+                { // Process the current item selected by the j index.
                     if (i != j)
                         contributions[row + j] = ComputeContribution(population[i], population[j], senses, kappa);
-                }
-            }
+                } // Finish the current indexed update before advancing j.
+            } // Finish the current indexed update before advancing i.
 
             while (survivors.Length > targetCount)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 int worst = 0;
                 double worstFitness = double.NaN;
                 for (int i = 0; i < survivors.Length; i++) // Visit each element of survivors in index order.
-                {
+                { // Process the current item selected by the i index.
                     int row = survivors[i] * count;
                     double sum = 0.0;
 
@@ -138,13 +138,13 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
                         worst = i;
                         worstFitness = sum;
                     }
-                }
+                } // Finish the current indexed update before advancing i.
 
                 population.RemoveAt(worst);
                 survivors[(worst + 1)..].CopyTo(survivors[worst..]);
                 survivors = survivors[..^1];
-            }
-        }
+            } // Return to the condition before attempting another pass.
+        } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             ArrayPool<double>.Shared.Return(contributions);
@@ -159,12 +159,12 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     {
         double indicator = double.NegativeInfinity;
         for (int objective = 0; objective < senses.Count; objective++)
-        {
+        { // Process the current item selected by the objective index.
             double value =
                 MultiobjectiveToolkit.Normalize(other.Objectives[objective], senses[objective]) -
                 MultiobjectiveToolkit.Normalize(candidate.Objectives[objective], senses[objective]);
             indicator = Math.Max(indicator, value);
-        }
+        } // Finish the current indexed update before advancing objective.
 
         return Math.Exp(-indicator / kappa);
     }
@@ -175,4 +175,4 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         MoCandidate b = population[random.NextInt32(population.Count)];
         return a.Fitness <= b.Fitness ? a : b;
     }
-}
+} // End the scope of the members that make up IbeaOptimizer.

@@ -180,9 +180,9 @@ public sealed class DemonBasedAcceptanceTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndCatalogExposeDemonBasedAcceptance()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "demon-based-acceptance-talbi-2009",
-            MetaheuristicAlgorithmIds.DemonBasedAcceptance);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "demon-based-acceptance-talbi-2009", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.DemonBasedAcceptance); // Read the observed result to compare against the expectation.
 
         var entry = MetaheuristicCatalog.GetRequired(
             MetaheuristicAlgorithmIds.DemonBasedAcceptance);

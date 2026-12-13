@@ -13,9 +13,9 @@ public sealed class DifferentialEvolutionParametersTests
         DeMutationStrategy strategy,
         int expected)
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            expected,
-            DifferentialEvolutionParameters
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            DifferentialEvolutionParameters // Read the observed result to compare against the expectation.
                 .MinimumPopulationSizeFor(
                     strategy));
     } // End the scenario after all assertions have been evaluated.

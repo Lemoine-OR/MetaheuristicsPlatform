@@ -14,28 +14,28 @@ public sealed record BenchmarkProtocol(
     int WarmupRuns, // Number of warm-up runs before measurement.
     int MeasuredRuns, // Number of runs designated for measurement.
     TimeSpan PerRunTimeout) // Time budget specified for each run.
-{
+{ // Keep the implementation and owned state for BenchmarkProtocol within this type.
     /// <summary>Checks that the benchmark protocol specifies a valid experimental design.</summary>
     public void Validate() // Checks that the benchmark protocol specifies a valid experimental design.
     { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(ProtocolId) ||
             string.IsNullOrWhiteSpace(DatasetId))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Benchmark protocol identifiers must not be empty.");
 
         if (Seeds is null || Seeds.Count == 0 ||
             Seeds.Distinct().Count() != Seeds.Count)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Benchmark seeds must be non-empty and unique.",
                 nameof(Seeds));
 
         if (WarmupRuns < 0 ||
             MeasuredRuns <= 0 ||
             PerRunTimeout <= TimeSpan.Zero)
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MeasuredRuns));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BenchmarkProtocol.
 
 /// <summary>Stores one named benchmark measurement and its unit.</summary>
 /// <param name="Name">Name used to identify the entry.</param>
@@ -45,17 +45,17 @@ public sealed record BenchmarkMetric(
     string Name, // Name used to identify the entry.
     double Value, // Numeric value recorded for the metric.
     string Unit) // Unit in which the recorded metric is expressed.
-{
+{ // Keep the implementation and owned state for BenchmarkMetric within this type.
     /// <summary>Checks the benchmark metric definition for consistency.</summary>
     public void Validate() // Checks the benchmark metric definition for consistency.
     { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(Name) ||
             string.IsNullOrWhiteSpace(Unit) ||
             !double.IsFinite(Value))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Benchmark metrics require a name, unit and finite value.");
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BenchmarkMetric.
 
 /// <summary>Associates a benchmark result with its protocol and reproducibility information.</summary>
 /// <param name="ProtocolId">Identifier of the benchmarking protocol.</param>
@@ -71,7 +71,7 @@ public sealed record BenchmarkResultEnvelope(
     ulong Seed, // Seed recorded for the optimization run.
     IReadOnlyList<BenchmarkMetric> Metrics, // Metrics recorded for the benchmark outcome.
     string ReproducibilityFingerprint) // Canonical fingerprint of the reproducibility manifest.
-{
+{ // Keep the implementation and owned state for BenchmarkResultEnvelope within this type.
     /// <summary>Checks the result envelope and its benchmark metadata for consistency.</summary>
     public void Validate() // Checks the result envelope and its benchmark metadata for consistency.
     { // Check the preconditions handled by Validate.
@@ -79,15 +79,15 @@ public sealed record BenchmarkResultEnvelope(
             string.IsNullOrWhiteSpace(AlgorithmId) ||
             string.IsNullOrWhiteSpace(LibraryVersion) ||
             string.IsNullOrWhiteSpace(ReproducibilityFingerprint))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Benchmark result identity fields must not be empty.");
 
         if (Metrics is null || Metrics.Count == 0)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Benchmark result must expose at least one metric.",
                 nameof(Metrics));
 
         foreach (BenchmarkMetric metric in Metrics)
             metric.Validate();
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BenchmarkResultEnvelope.

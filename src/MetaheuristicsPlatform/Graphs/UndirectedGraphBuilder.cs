@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Graphs;
 /// Intended for topology construction, not hot per-dimension PSO updates.
 /// </summary>
 public sealed class UndirectedGraphBuilder
-{
+{ // Keep the implementation and owned state for UndirectedGraphBuilder within this type.
     private readonly HashSet<ulong> _edges = [];
 
     /// <summary>Initializes a graph builder.</summary>
@@ -34,16 +34,16 @@ public sealed class UndirectedGraphBuilder
     public void AddSelfLoops() // Adds a self-loop to each node.
     {
         for (int i = 0; i < NodeCount; i++)
-        {
+        { // Process the current item selected by the i index.
             AddEdge(i, i);
-        }
+        } // Finish the current indexed update before advancing i.
     }
 
     /// <summary>Adds all pairwise edges in a clique.</summary>
     public void AddClique(ReadOnlySpan<int> nodes, bool includeSelf = false) // Adds all pairwise edges in a clique.
     {
         for (int i = 0; i < nodes.Length; i++) // Visit each element of nodes in index order.
-        {
+        { // Process the current item selected by the i index.
             ValidateNode(nodes[i]);
 
             if (includeSelf)
@@ -52,10 +52,10 @@ public sealed class UndirectedGraphBuilder
             }
 
             for (int j = i + 1; j < nodes.Length; j++)
-            {
+            { // Process the current item selected by the j index.
                 AddEdge(nodes[i], nodes[j]);
-            }
-        }
+            } // Finish the current indexed update before advancing j.
+        } // Finish the current indexed update before advancing i.
     }
 
     /// <summary>Builds the immutable CSR graph.</summary>
@@ -63,9 +63,9 @@ public sealed class UndirectedGraphBuilder
     {
         List<int>[] adjacency = new List<int>[NodeCount];
         for (int i = 0; i < adjacency.Length; i++) // Visit each element of adjacency in index order.
-        {
+        { // Process the current item selected by the i index.
             adjacency[i] = [];
-        }
+        } // Finish the current indexed update before advancing i.
 
         int selfLoopCount = 0;
 
@@ -89,11 +89,11 @@ public sealed class UndirectedGraphBuilder
         int totalArcs = 0;
 
         for (int i = 0; i < NodeCount; i++)
-        {
+        { // Process the current item selected by the i index.
             adjacency[i].Sort();
             offsets[i] = totalArcs;
             totalArcs += adjacency[i].Count;
-        }
+        } // Finish the current indexed update before advancing i.
 
         offsets[NodeCount] = totalArcs;
 
@@ -101,10 +101,10 @@ public sealed class UndirectedGraphBuilder
         int write = 0;
 
         for (int i = 0; i < NodeCount; i++)
-        {
+        { // Process the current item selected by the i index.
             adjacency[i].CopyTo(neighbors, write);
             write += adjacency[i].Count;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return new NeighborhoodGraph(
             NodeCount,
@@ -134,4 +134,4 @@ public sealed class UndirectedGraphBuilder
             throw new ArgumentOutOfRangeException(nameof(node));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up UndirectedGraphBuilder.

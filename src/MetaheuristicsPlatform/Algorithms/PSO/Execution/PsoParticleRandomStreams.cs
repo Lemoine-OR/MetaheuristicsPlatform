@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
 /// Stream identity is independent of thread identity and scheduling.
 /// </summary>
 public sealed class PsoParticleRandomStreams
-{
+{ // Keep the implementation and owned state for PsoParticleRandomStreams within this type.
     private readonly IRandomSource[] _streams;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -24,7 +24,7 @@ public sealed class PsoParticleRandomStreams
     { // Establish the initial state of PsoParticleRandomStreams.
         if (swarmSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
         }
 
@@ -39,7 +39,7 @@ public sealed class PsoParticleRandomStreams
         for (int particle = 0;
              particle < swarmSize;
              particle++)
-        {
+        { // Process the current item selected by the particle index.
             ulong streamSeed =
                 RandomStreamSeed.Derive(
                     rootSeed,
@@ -47,9 +47,9 @@ public sealed class PsoParticleRandomStreams
 
             _streams[particle] =
                 factory.Create(streamSeed) ??
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Random-source factory returned null.");
-        }
+        } // Finish the current indexed update before advancing particle.
     } // Complete PsoParticleRandomStreams construction after its initialization steps.
 
     /// <summary>Seed from which independent streams are derived.</summary>
@@ -68,10 +68,10 @@ public sealed class PsoParticleRandomStreams
         if ((uint)particle >=
             (uint)_streams.Length)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(particle));
         }
 
         return _streams[particle];
     }
-}
+} // End the scope of the members that make up PsoParticleRandomStreams.

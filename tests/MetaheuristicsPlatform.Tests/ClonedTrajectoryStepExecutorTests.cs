@@ -53,13 +53,13 @@ public sealed class ClonedTrajectoryStepExecutorTests
         Assert.False(
             result.Accepted);
 
-        Assert.Equal(
-            0,
-            cloneCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            cloneCount); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            10,
-            solution.Value);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            solution.Value); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -98,12 +98,12 @@ public sealed class ClonedTrajectoryStepExecutorTests
                 random,
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.Accepted);
 
-        Assert.Equal(
-            8,
-            solution.Value);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            8, // Supply the expected value from the fixture's contract.
+            solution.Value); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static IRandomSource CreateRandom() =>

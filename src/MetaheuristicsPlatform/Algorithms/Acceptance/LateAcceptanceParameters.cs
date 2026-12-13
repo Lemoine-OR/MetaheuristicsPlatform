@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
 /// <summary>Defines the settings passed to the Late Acceptance implementation.</summary>
 public sealed class LateAcceptanceParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for LateAcceptanceParameters within this type.
     /// <summary>
     /// Number of objective values retained in the circular late-acceptance history.
     /// The default is a library convenience, not a universal value prescribed by the paper.
@@ -23,4 +23,4 @@ public sealed class LateAcceptanceParameters : IMetaheuristicParameters
         if (MaximumConsecutiveSamplingFailures <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumConsecutiveSamplingFailures));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LateAcceptanceParameters.

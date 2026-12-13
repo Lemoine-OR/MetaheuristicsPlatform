@@ -16,11 +16,11 @@ public sealed class NeighborhoodContractsTests
             neighborhood.GetEnumerator(
                 in solution);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             cursor.MoveNext(
                 out int first));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             cursor.MoveNext(
                 out int second));
 
@@ -28,13 +28,13 @@ public sealed class NeighborhoodContractsTests
             cursor.MoveNext(
                 out _));
 
-        Assert.Equal(
-            -1,
-            first);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            -1, // Supply the expected value from the fixture's contract.
+            first); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            +1,
-            second);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            +1, // Supply the expected value from the fixture's contract.
+            second); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private sealed class IntegerNeighborhood :

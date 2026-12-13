@@ -12,18 +12,18 @@ public readonly record struct IteratedGreedyAcceptanceContext(
     double CurrentObjective,
     double CandidateObjective,
     double BestObjective)
-{
+{ // Keep the implementation and owned state for IteratedGreedyAcceptanceContext within this type.
     /// <summary>The signed change in objective expressed as deterioration in the optimization direction.</summary>
     public double Degradation =>
         TrajectoryObjectiveComparison.ComputeDegradation(
             Sense,
             CurrentObjective,
             CandidateObjective);
-}
+} // End the scope of the members that make up IteratedGreedyAcceptanceContext.
 
 /// <summary>Acceptance policy for a complete Iterated Greedy candidate.</summary>
 public interface IIteratedGreedyAcceptancePolicy // Acceptance policy for a complete Iterated Greedy candidate.
-{
+{ // Keep the implementation and owned state for IIteratedGreedyAcceptancePolicy within this type.
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
@@ -31,12 +31,12 @@ public interface IIteratedGreedyAcceptancePolicy // Acceptance policy for a comp
     bool ShouldAccept( // Decides whether to retain the proposed transition.
         in IteratedGreedyAcceptanceContext context, // Search state used by this operation.
         IRandomSource random); // Run-owned random source available to the operation.
-}
+} // End the scope of the members that make up IIteratedGreedyAcceptancePolicy.
 
 /// <summary>Deterministic strict-improvement acceptance.</summary>
 public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
     IIteratedGreedyAcceptancePolicy
-{
+{ // Keep the implementation and owned state for ImprovingOnlyIteratedGreedyAcceptancePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static ImprovingOnlyIteratedGreedyAcceptancePolicy Instance { get; } = new(); // Shared instance exposed by the component.
 
@@ -62,7 +62,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
                 context.CandidateObjective,
                 context.CurrentObjective);
     }
-}
+} // End the scope of the members that make up ImprovingOnlyIteratedGreedyAcceptancePolicy.
 
 /// <summary>
 /// Constant-temperature Metropolis acceptance used by the classical Ruiz-Stützle IG
@@ -70,7 +70,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
 /// </summary>
 public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     IIteratedGreedyAcceptancePolicy
-{
+{ // Keep the implementation and owned state for ConstantTemperatureIteratedGreedyAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="temperature">Temperature used by the acceptance rule.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -118,4 +118,4 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
 
         return random.NextDouble() < probability;
     }
-}
+} // End the scope of the members that make up ConstantTemperatureIteratedGreedyAcceptancePolicy.

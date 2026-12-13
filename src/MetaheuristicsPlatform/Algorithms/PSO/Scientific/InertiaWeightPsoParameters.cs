@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
 /// <summary>Defines the settings passed to the Inertia Weight Pso implementation.</summary>
 public sealed class InertiaWeightPsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for InertiaWeightPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -34,4 +34,4 @@ public sealed class InertiaWeightPsoParameters : IMetaheuristicParameters
         if (!double.IsFinite(value) || value < 0.0)
             throw new ArgumentOutOfRangeException(name);
     }
-}
+} // End the scope of the members that make up InertiaWeightPsoParameters.

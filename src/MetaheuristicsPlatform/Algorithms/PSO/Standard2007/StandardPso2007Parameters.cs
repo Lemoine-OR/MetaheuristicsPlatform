@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007;
 
 /// <summary>Defines the settings passed to the Standard Pso2007 implementation.</summary>
 public sealed class StandardPso2007Parameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for StandardPso2007Parameters within this type.
     /// <summary>Configured number of particles in the swarm.</summary>
     public int? SwarmSize { get; init; } // Configured number of particles in the swarm.
     /// <summary>Gets the configured expected informer count for the search.</summary>
@@ -41,4 +41,4 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
         if (!double.IsFinite(value) || value <= 0.0)
             throw new ArgumentOutOfRangeException(name);
     }
-}
+} // End the scope of the members that make up StandardPso2007Parameters.

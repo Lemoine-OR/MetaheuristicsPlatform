@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.FlowerPollination;
 
 /// <summary>Defines the settings passed to the Flower Pollination implementation.</summary>
 public sealed class FlowerPollinationParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for FlowerPollinationParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 25; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -30,4 +30,4 @@ public sealed class FlowerPollinationParameters : IMetaheuristicParameters
         if (!double.IsFinite(LevyScale) || LevyScale <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(LevyScale));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up FlowerPollinationParameters.

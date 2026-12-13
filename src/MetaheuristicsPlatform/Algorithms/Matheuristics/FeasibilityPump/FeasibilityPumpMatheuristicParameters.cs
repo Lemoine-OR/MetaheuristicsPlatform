@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.FeasibilityPump;
 
 /// <summary>Defines the settings passed to the Feasibility Pump Matheuristic implementation.</summary>
 public sealed class FeasibilityPumpMatheuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for FeasibilityPumpMatheuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 20; // Expose the iteration budget used by the search loop.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
@@ -18,4 +18,4 @@ public sealed class FeasibilityPumpMatheuristicParameters : IMetaheuristicParame
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up FeasibilityPumpMatheuristicParameters.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
 /// <summary>Defines the settings passed to the Adaptive Large Neighborhood Search implementation.</summary>
 public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for AdaptiveLargeNeighborhoodSearchParameters within this type.
     /// <summary>Gets the configured destruction size for the search.</summary>
     /// <remarks>The property initializer supplies <c>10</c>.</remarks>
     public int DestructionSize { get; init; } = 10; // Gets the configured destruction size for the search.
@@ -58,4 +58,4 @@ public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicPa
         if (!double.IsFinite(reward) || reward < 0.0)
             throw new ArgumentOutOfRangeException(name);
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up AdaptiveLargeNeighborhoodSearchParameters.

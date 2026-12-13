@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic
 
 /// <summary>Defines the settings passed to the Frrmab Hyper Heuristic implementation.</summary>
 public sealed class FrrmabHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for FrrmabHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -36,4 +36,4 @@ public sealed class FrrmabHyperHeuristicParameters : IMetaheuristicParameters
         if (SlidingWindow <= 0) throw new ArgumentOutOfRangeException(nameof(SlidingWindow));
         if (!double.IsFinite(Decay) || Decay <= 0.0 || Decay > 1.0) throw new ArgumentOutOfRangeException(nameof(Decay));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up FrrmabHyperHeuristicParameters.

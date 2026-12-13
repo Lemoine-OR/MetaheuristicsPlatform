@@ -23,7 +23,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </remarks>
 public sealed class LShadeOptimizer :
     IMetaheuristic<double[], LShadeParameters>
-{
+{ // Keep the implementation and owned state for LShadeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -36,14 +36,14 @@ public sealed class LShadeOptimizer :
                 MetaheuristicSolutionModel.VariablePopulation,
             Families =
                 MetaheuristicFamily.Evolutionary,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.MemoryBased,
             SearchSpaces =
                 SearchSpaceKind.Continuous,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     DeAdaptiveReferences.TanabeFukunaga2014
@@ -72,7 +72,7 @@ public sealed class LShadeOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -108,7 +108,7 @@ public sealed class LShadeOptimizer :
         if (maximumFunctionEvaluations <
             initialPopulationSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The L-SHADE evaluation budget must cover the initial population.",
                 nameof(parameters));
         }
@@ -189,7 +189,7 @@ public sealed class LShadeOptimizer :
                 stoppingCriterion,
                 runtimeOptions,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         int activePopulationSize =
             initialPopulationSize;
@@ -213,7 +213,7 @@ public sealed class LShadeOptimizer :
                 functionEvaluations,
                 maximumFunctionEvaluations);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         InitializePopulation(
             population,
@@ -221,7 +221,7 @@ public sealed class LShadeOptimizer :
             continuousProblem.SearchSpace,
             parameters.VariationExecution,
             randomStreams,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         EvaluatePopulation(
             continuousProblem,
@@ -229,7 +229,7 @@ public sealed class LShadeOptimizer :
             population,
             activePopulationSize,
             useTrialPopulation: false,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         functionEvaluations +=
             activePopulationSize;
@@ -248,21 +248,21 @@ public sealed class LShadeOptimizer :
             };
 
         StoppingDecision stop =
-            context.EvaluateStopping(
-                state);
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                stop,
-                state);
+                stop, // Attach the current termination decision when finalizing the run.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
         }
 
         int generation = 0;
         bool rankingIsCurrent = false;
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             generation++;
@@ -298,7 +298,7 @@ public sealed class LShadeOptimizer :
                 continuousProblem.SearchSpace,
                 parameters,
                 randomStreams,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             EvaluatePopulation(
                 continuousProblem,
@@ -306,7 +306,7 @@ public sealed class LShadeOptimizer :
                 population,
                 activePopulationSize,
                 useTrialPopulation: true,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             functionEvaluations +=
                 activePopulationSize;
@@ -326,7 +326,7 @@ public sealed class LShadeOptimizer :
                     successful,
                     problem.Sense,
                     parameters.VariationExecution,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             if (archive is not null)
             {
@@ -347,7 +347,7 @@ public sealed class LShadeOptimizer :
                 activePopulationSize,
                 selected,
                 parameters.VariationExecution,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             adaptation.CompleteGeneration(
                 in adaptationContext,
@@ -408,17 +408,17 @@ public sealed class LShadeOptimizer :
                 state);
 
             stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     private static LShadeIterationState CreateState(
         int initialPopulationSize,
@@ -450,9 +450,9 @@ public sealed class LShadeOptimizer :
         for (int i = 0;
              i < activePopulationSize;
              i++)
-        {
+        { // Process the current item selected by the i index.
             ranking[i] = i;
-        }
+        } // Finish the current indexed update before advancing i.
     }
 
     private static void InitializePopulation(
@@ -462,7 +462,7 @@ public sealed class LShadeOptimizer :
         DeExecutionOptions execution,
         DeTargetRandomStreams randomStreams,
         CancellationToken cancellationToken)
-    {
+    { // Prepare the state consumed by the first search update.
         DeRangeExecutor.ForTargets(
             activePopulationSize,
             buffers.Dimension,
@@ -472,14 +472,14 @@ public sealed class LShadeOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     searchSpace.Sample(
                         randomStreams.Get(target),
                         buffers.GetVector(target));
-                }
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // End initialization after setting up the initial search state.
 
     private static void EvaluatePopulation(
         ISpanContinuousOptimizationProblem problem,
@@ -488,7 +488,7 @@ public sealed class LShadeOptimizer :
         int activePopulationSize,
         bool useTrialPopulation,
         CancellationToken cancellationToken)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         EvaluationExecutor.ForCandidates(
             activePopulationSize,
             buffers.Dimension,
@@ -499,7 +499,7 @@ public sealed class LShadeOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     ReadOnlySpan<double> vector =
                         useTrialPopulation
                             ? buffers.GetTrialVectorReadOnly(
@@ -523,10 +523,10 @@ public sealed class LShadeOptimizer :
                             target,
                             fitness);
                     }
-                }
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
-    }
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // Finish this evaluation path before returning control to the caller.
 
     private static void CommitPopulationEvaluations(
         OptimizationContext<double[]> context,
@@ -537,7 +537,7 @@ public sealed class LShadeOptimizer :
         for (int target = 0;
              target < activePopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             double value =
                 useTrialPopulation
                     ? buffers.GetTrialFitness(
@@ -564,7 +564,7 @@ public sealed class LShadeOptimizer :
                 context.RegisterExternalEvaluation(
                     value);
             }
-        }
+        } // Finish the current indexed update before advancing target.
     }
 
     private static void BuildTrialPopulation(
@@ -604,7 +604,7 @@ public sealed class LShadeOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     IRandomSource random =
                         randomStreams.Get(target);
 
@@ -669,7 +669,7 @@ public sealed class LShadeOptimizer :
                     for (int d = 0;
                          d < buffers.Dimension;
                          d++)
-                    {
+                    { // Process the current item selected by the d index.
                         bool fromMutant =
                             d == forcedDimension ||
                             random.NextDouble() <=
@@ -699,10 +699,10 @@ public sealed class LShadeOptimizer :
                                 lower[d],
                                 upper[d],
                                 parameters.BoundaryHandling);
-                    }
-                }
+                    } // Finish the current indexed update before advancing d.
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
 
     private static void SelectR2(
@@ -719,7 +719,7 @@ public sealed class LShadeOptimizer :
             archiveCount;
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             int selected =
                 random.NextInt32(
                     unionCount);
@@ -744,7 +744,7 @@ public sealed class LShadeOptimizer :
                 activePopulationSize;
 
             return;
-        }
+        } // Return to the condition before attempting another pass.
     }
 
     private static double HandleBoundary(
@@ -782,7 +782,7 @@ public sealed class LShadeOptimizer :
                     upper),
 
             _ =>
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(handling))
         };
     }
@@ -848,7 +848,7 @@ public sealed class LShadeOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     double parentFitness =
                         buffers.GetFitness(
                             target);
@@ -889,7 +889,7 @@ public sealed class LShadeOptimizer :
                     {
                         localSuccesses++;
                     }
-                }
+                } // Finish the current indexed update before advancing target.
 
                 if (localSuccesses != 0)
                 {
@@ -898,7 +898,7 @@ public sealed class LShadeOptimizer :
                         localSuccesses);
                 }
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         return successCount;
     }
@@ -913,7 +913,7 @@ public sealed class LShadeOptimizer :
         for (int target = 0;
              target < activePopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             if (!successful[target])
             {
                 continue;
@@ -923,7 +923,7 @@ public sealed class LShadeOptimizer :
                 buffers.GetVectorReadOnly(
                     target),
                 archiveRandom);
-        }
+        } // Finish the current indexed update before advancing target.
     }
 
     private static void CommitSelectedTrials(
@@ -942,7 +942,7 @@ public sealed class LShadeOptimizer :
                 for (int target = start;
                      target < end;
                      target++)
-                {
+                { // Process the current item selected by the target index.
                     if (!selected[target])
                     {
                         continue;
@@ -959,9 +959,9 @@ public sealed class LShadeOptimizer :
                         target,
                         buffers.GetTrialFitness(
                             target));
-                }
+                } // Finish the current indexed update before advancing target.
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
 
     private static void RankPopulation(
@@ -982,17 +982,17 @@ public sealed class LShadeOptimizer :
         ReadOnlySpan<double> fitness = population.FitnessReadOnly;
         bool maximize = sense == OptimizationSense.Maximize;
         for (int i = 0; i < count; i++)
-        {
+        { // Process the current item selected by the i index.
             double value = fitness[i];
             keys[i] = double.IsNaN(value) ? double.PositiveInfinity : maximize ? -value : value;
-        }
+        } // Finish the current indexed update before advancing i.
 
         Array.Sort(keys, ranking, 0, count);
 
         // The primitive sort gives the fitness order. Resolve equal keys with
         // the canonical comparer, including the NaN and infinity group.
         for (int start = 0; start < count;)
-        {
+        { // Process the current item selected by the start index.
             int end = start + 1;
             while (end < count && keys[end] == keys[start])
                 end++;
@@ -1001,7 +1001,7 @@ public sealed class LShadeOptimizer :
                 Array.Sort(ranking, start, end - start, rankingComparer);
 
             start = end;
-        }
+        } // Finish the current indexed update before advancing start.
     }
 
 
@@ -1032,7 +1032,7 @@ public sealed class LShadeOptimizer :
 
         int write = 0;
         for (int read = 0; read < activePopulationSize; read++)
-        {
+        { // Process the current item selected by the read index.
             if (survivorIndices[read] < 0)
                 continue;
 
@@ -1065,11 +1065,11 @@ public sealed class LShadeOptimizer :
             }
 
             write++;
-        }
+        } // Finish the current indexed update before advancing read.
 
         if (write != targetPopulationSize)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "L-SHADE population compaction did not produce the requested size.");
         }
 
@@ -1078,4 +1078,4 @@ public sealed class LShadeOptimizer :
 
         return targetPopulationSize;
     }
-}
+} // End the scope of the members that make up LShadeOptimizer.

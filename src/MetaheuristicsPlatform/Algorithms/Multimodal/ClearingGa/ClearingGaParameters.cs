@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa;
 
 /// <summary>Defines the settings passed to the Clearing Ga implementation.</summary>
 public sealed class ClearingGaParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ClearingGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
@@ -45,4 +45,4 @@ public sealed class ClearingGaParameters : IMetaheuristicParameters
         if (NicheCapacity <= 0)
             throw new ArgumentOutOfRangeException(nameof(NicheCapacity));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ClearingGaParameters.

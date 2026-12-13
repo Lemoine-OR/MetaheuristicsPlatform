@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Stopping;
 
 /// <summary>Stops after a maximum elapsed wall-clock duration.</summary>
 public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
-{
+{ // Keep the implementation and owned state for MaxElapsedTimeStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxElapsed">Positive wall-clock duration to allow.</param>
     /// <exception cref="ArgumentOutOfRangeException">The duration is zero or negative.</exception>
@@ -32,4 +32,4 @@ public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
         state.Elapsed >= MaxElapsed
             ? StoppingDecision.Stop(Name, $"Maximum elapsed time ({MaxElapsed}) reached.")
             : StoppingDecision.Continue(Name);
-}
+} // End the scope of the members that make up MaxElapsedTimeStoppingCriterion.

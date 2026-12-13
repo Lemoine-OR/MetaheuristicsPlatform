@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa;
 
 /// <summary>Defines the settings passed to the Adaptive Penalty Ga implementation.</summary>
 public sealed class AdaptivePenaltyGaParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for AdaptivePenaltyGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
@@ -26,4 +26,4 @@ public sealed class AdaptivePenaltyGaParameters : IMetaheuristicParameters
         if (!double.IsFinite(DistributionIndex) || DistributionIndex <= 0.0) throw new ArgumentOutOfRangeException(nameof(DistributionIndex));
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up AdaptivePenaltyGaParameters.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates;
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionImprover<TSolution> :
     ISolutionImprover<TSolution>
-{
+{ // Keep the implementation and owned state for DelegateSolutionImprover within this type.
     private readonly SolutionMutationDelegate<TSolution>? _byValueImprove;
     private readonly RefSolutionMutationDelegate<TSolution>? _byRefImprove;
 
@@ -18,7 +18,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
 
         if (typeof(TSolution).IsValueType)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Value-type solutions require RefSolutionMutationDelegate<TSolution> " +
                 "so improved values propagate back to the pipeline.",
                 nameof(improve));
@@ -51,11 +51,11 @@ public sealed class DelegateSolutionImprover<TSolution> :
         {
             return _byRefImprove(
                 ref solution,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         }
 
         return _byValueImprove!(
             solution,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
-}
+} // End the scope of the members that make up DelegateSolutionImprover.

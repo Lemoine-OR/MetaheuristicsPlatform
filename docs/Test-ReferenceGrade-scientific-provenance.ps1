@@ -30,7 +30,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Reference-grade page marker missing: $marker"
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
         "public sealed record ScientificProvenanceRecord",
@@ -39,6 +39,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $source.Contains($marker)) {
         throw "Reference-grade source marker missing: $marker"
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 Write-Host "Reference-grade contract GREEN: reference-grade-scientific-provenance" -ForegroundColor Green

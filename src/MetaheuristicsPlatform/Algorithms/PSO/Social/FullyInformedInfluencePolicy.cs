@@ -18,7 +18,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// informer and dimension.
 /// </remarks>
 public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
-{
+{ // Keep the implementation and owned state for FullyInformedInfluencePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="totalAccelerationCoefficient">Total acceleration assigned across informers.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -28,7 +28,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         if (!double.IsFinite(totalAccelerationCoefficient) ||
             totalAccelerationCoefficient < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(totalAccelerationCoefficient));
         }
 
@@ -71,7 +71,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         if (destination.Length != context.Dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected destination dimension {context.Dimension}, " +
                 $"received {destination.Length}.",
                 nameof(destination));
@@ -82,7 +82,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         if (informers.IsEmpty)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");
         }
 
@@ -100,12 +100,12 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
                 context.GetPersonalBestPosition(informer);
 
             for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
-            {
+            { // Process the current item selected by the d index.
                 destination[d] +=
                     coefficientPerInformer *
                     random.NextDouble() *
                     (informerBest[d] - current[d]);
-            }
+            } // Finish the current indexed update before advancing d.
         } // Finish the current informer before advancing the sequence.
     }
-}
+} // End the scope of the members that make up FullyInformedInfluencePolicy.

@@ -24,13 +24,13 @@ public sealed class LShadeOptimizerTests
                 DeExecutionMode.Sequential,
                 EvaluationExecutionMode.Sequential);
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -48,13 +48,13 @@ public sealed class LShadeOptimizerTests
                 DeExecutionMode.Parallel,
                 EvaluationExecutionMode.Parallel);
 
-        Assert.Equal(
-            sequential.BestFitness,
-            parallel.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestFitness, // Supply the expected value from the fixture's contract.
+            parallel.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            sequential.BestSolution,
-            parallel.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestSolution, // Supply the expected value from the fixture's contract.
+            parallel.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -62,7 +62,7 @@ public sealed class LShadeOptimizerTests
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
             new LShadeOptimizer()
-                .Optimize(
+                .Optimize( // Measure or verify the production search with the configured fixture.
                     CreateSphereProblem(),
                     new LShadeParameters
                     {
@@ -85,12 +85,12 @@ public sealed class LShadeOptimizerTests
                     new MaxIterationsStoppingCriterion(50),
                     new OptimizationOptions
                     {
-                        Seed = 20260814UL
+                        Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     },
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.BestFitness < 1.0,
             $"Expected L-SHADE to make substantial progress on Sphere; " +
             $"final={result.BestFitness:R}.");
@@ -103,16 +103,16 @@ public sealed class LShadeOptimizerTests
             new LShadeOptimizer()
                 .Descriptor;
 
-        Assert.Equal(
-            "L-SHADE",
-            descriptor.Acronym);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "L-SHADE", // Supply the expected value from the fixture's contract.
+            descriptor.Acronym); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            MetaheuristicsPlatform.Classification.MetaheuristicSolutionModel.VariablePopulation,
-            descriptor.SolutionModel);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            MetaheuristicsPlatform.Classification.MetaheuristicSolutionModel.VariablePopulation, // Supply the expected value from the fixture's contract.
+            descriptor.SolutionModel); // Read the observed result to compare against the expectation.
 
-        Assert.Contains(
-            descriptor.References,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            descriptor.References, // Supply the value or collection used by this containment assertion.
             reference =>
                 reference.Doi ==
                 "10.1109/CEC.2014.6900380");
@@ -124,7 +124,7 @@ public sealed class LShadeOptimizerTests
         EvaluationExecutionMode evaluationMode)
     {
         return new LShadeOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
                 new LShadeParameters
                 {
@@ -147,7 +147,7 @@ public sealed class LShadeOptimizerTests
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions
                 {
-                    Seed = seed
+                    Seed = seed // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -168,11 +168,11 @@ public sealed class LShadeOptimizerTests
                 for (int i = 0;
                      i < position.Length;
                      i++)
-                {
+                { // Process the current item selected by the i index.
                     sum +=
                         position[i] *
                         position[i];
-                }
+                } // Finish the current indexed update before advancing i.
 
                 return sum;
             },

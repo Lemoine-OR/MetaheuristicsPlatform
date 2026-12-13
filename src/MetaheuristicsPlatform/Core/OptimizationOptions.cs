@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Core;
 /// Algorithm-specific parameters live in strongly typed parameter objects.
 /// </summary>
 public sealed class OptimizationOptions
-{
+{ // Keep the implementation and owned state for OptimizationOptions within this type.
     /// <summary>
     /// Gets or initializes the deterministic 64-bit seed used to create the run random source.
     /// </summary>
@@ -42,9 +42,9 @@ public sealed class OptimizationOptions
 
         if (IterationCallbackFrequency <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(IterationCallbackFrequency),
                 "Iteration callback frequency must be strictly positive.");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up OptimizationOptions.

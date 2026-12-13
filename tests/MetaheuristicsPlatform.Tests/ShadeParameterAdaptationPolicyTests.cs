@@ -12,25 +12,25 @@ public sealed class ShadeParameterAdaptationPolicyTests
         var policy =
             new ShadeParameterAdaptationPolicy();
 
-        Assert.Equal(
-            100,
-            policy.MemorySize);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            100, // Supply the expected value from the fixture's contract.
+            policy.MemorySize); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0,
-            policy.MemoryPosition);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            policy.MemoryPosition); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.1,
-            policy.DistributionScale);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.1, // Supply the expected value from the fixture's contract.
+            policy.DistributionScale); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.5,
-            policy.Memory.GetDifferentialWeight(0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.5, // Supply the expected value from the fixture's contract.
+            policy.Memory.GetDifferentialWeight(0)); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.5,
-            policy.Memory.GetCrossoverProbability(0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.5, // Supply the expected value from the fixture's contract.
+            policy.Memory.GetCrossoverProbability(0)); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -70,7 +70,7 @@ public sealed class ShadeParameterAdaptationPolicyTests
         for (int target = 0;
              target < populationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             DeControlParameters value =
                 buffers.GetTrial(
                     target);
@@ -84,7 +84,7 @@ public sealed class ShadeParameterAdaptationPolicyTests
                 value.CrossoverProbability,
                 0.0,
                 1.0);
-        }
+        } // Finish the current indexed update before advancing target.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -150,9 +150,9 @@ public sealed class ShadeParameterAdaptationPolicyTests
 
         // Weights = 0.25 and 0.75.
         // weighted arithmetic CR = 0.25*0.3 + 0.75*0.9 = 0.75.
-        Assert.Equal(
-            0.75,
-            policy.Memory.GetCrossoverProbability(0),
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.75, // Supply the expected value from the fixture's contract.
+            policy.Memory.GetCrossoverProbability(0), // Read the observed result to compare against the expectation.
             precision: 12);
 
         // weighted Lehmer F =
@@ -164,14 +164,14 @@ public sealed class ShadeParameterAdaptationPolicyTests
             (0.25 * 0.2 +
              0.75 * 0.8);
 
-        Assert.Equal(
-            expectedF,
-            policy.Memory.GetDifferentialWeight(0),
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expectedF, // Supply the expected value from the fixture's contract.
+            policy.Memory.GetDifferentialWeight(0), // Read the observed result to compare against the expectation.
             precision: 12);
 
-        Assert.Equal(
-            1,
-            policy.MemoryPosition);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            policy.MemoryPosition); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -211,16 +211,16 @@ public sealed class ShadeParameterAdaptationPolicyTests
             buffers,
             feedback);
 
-        Assert.Equal(
-            0,
-            policy.MemoryPosition);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            policy.MemoryPosition); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.5,
-            policy.Memory.GetDifferentialWeight(0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.5, // Supply the expected value from the fixture's contract.
+            policy.Memory.GetDifferentialWeight(0)); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.5,
-            policy.Memory.GetCrossoverProbability(0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.5, // Supply the expected value from the fixture's contract.
+            policy.Memory.GetCrossoverProbability(0)); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ShadeParameterAdaptationPolicyTests.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPum
 
 /// <summary>Defines the settings passed to the Improved Feasibility Pump implementation.</summary>
 public sealed class ImprovedFeasibilityPumpParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ImprovedFeasibilityPumpParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 20; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured objective weight for the search.</summary>
@@ -23,4 +23,4 @@ public sealed class ImprovedFeasibilityPumpParameters : IMetaheuristicParameters
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ImprovedFeasibilityPumpParameters.

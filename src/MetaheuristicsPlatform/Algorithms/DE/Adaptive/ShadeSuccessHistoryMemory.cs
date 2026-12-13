@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// DOI: 10.1109/CEC.2013.6557555.
 /// </remarks>
 public sealed class ShadeSuccessHistoryMemory
-{
+{ // Keep the implementation and owned state for ShadeSuccessHistoryMemory within this type.
     private readonly double[] _differentialWeights;
     private readonly double[] _crossoverProbabilities;
 
@@ -25,7 +25,7 @@ public sealed class ShadeSuccessHistoryMemory
     { // Establish the initial state of ShadeSuccessHistoryMemory.
         if (capacity <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(capacity));
         }
 
@@ -33,7 +33,7 @@ public sealed class ShadeSuccessHistoryMemory
             initialValue <= 0.0 ||
             initialValue > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialValue));
         }
 
@@ -98,12 +98,12 @@ public sealed class ShadeSuccessHistoryMemory
     public void Update( // Stores the successful-parameter means in history and advances the write position.
         double weightedArithmeticMeanCr, // The weighted arithmetic mean of successful crossover probabilities.
         double weightedLehmerMeanF) // The weighted Lehmer mean of successful differential weights.
-    {
+    { // Keep the intermediate state for Update local to this update.
         if (!double.IsFinite(weightedArithmeticMeanCr) ||
             weightedArithmeticMeanCr < 0.0 ||
             weightedArithmeticMeanCr > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedArithmeticMeanCr));
         }
 
@@ -111,7 +111,7 @@ public sealed class ShadeSuccessHistoryMemory
             weightedLehmerMeanF <= 0.0 ||
             weightedLehmerMeanF > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedLehmerMeanF));
         }
 
@@ -127,15 +127,15 @@ public sealed class ShadeSuccessHistoryMemory
         {
             Position = 0;
         }
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     private void ValidateIndex(int index)
     { // Check the preconditions handled by ValidateIndex.
         if ((uint)index >=
             (uint)Capacity)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(index));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ShadeSuccessHistoryMemory.

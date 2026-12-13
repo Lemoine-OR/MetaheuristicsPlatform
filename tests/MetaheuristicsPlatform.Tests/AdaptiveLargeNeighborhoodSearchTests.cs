@@ -38,9 +38,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
 
         Assert.Equal(2.5, updated, 12);
 
-        Assert.Equal(
-            2.0,
-            AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2.0, // Supply the expected value from the fixture's contract.
+            AdaptiveLargeNeighborhoodAdaptation.UpdateWeight( // Read the observed result to compare against the expectation.
                 currentWeight: 2.0,
                 accumulatedScore: 0.0,
                 usageCount: 0,
@@ -54,24 +54,24 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         var parameters =
             new AdaptiveLargeNeighborhoodSearchParameters();
 
-        Assert.Equal(
-            33.0,
-            AdaptiveLargeNeighborhoodAdaptation.DetermineReward(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            33.0, // Supply the expected value from the fixture's contract.
+            AdaptiveLargeNeighborhoodAdaptation.DetermineReward( // Read the observed result to compare against the expectation.
                 true, true, true, true, parameters));
 
-        Assert.Equal(
-            9.0,
-            AdaptiveLargeNeighborhoodAdaptation.DetermineReward(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            9.0, // Supply the expected value from the fixture's contract.
+            AdaptiveLargeNeighborhoodAdaptation.DetermineReward( // Read the observed result to compare against the expectation.
                 true, false, true, true, parameters));
 
-        Assert.Equal(
-            13.0,
-            AdaptiveLargeNeighborhoodAdaptation.DetermineReward(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            13.0, // Supply the expected value from the fixture's contract.
+            AdaptiveLargeNeighborhoodAdaptation.DetermineReward( // Read the observed result to compare against the expectation.
                 true, false, false, true, parameters));
 
-        Assert.Equal(
-            0.0,
-            AdaptiveLargeNeighborhoodAdaptation.DetermineReward(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            AdaptiveLargeNeighborhoodAdaptation.DetermineReward( // Read the observed result to compare against the expectation.
                 false, true, true, true, parameters));
     } // End the scenario after all assertions have been evaluated.
 
@@ -103,7 +103,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                 0.0,
                 10.0);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             acceptance.ShouldAccept(
                 in improvingMin,
                 random));
@@ -229,9 +229,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdCatalogAndTypedFactoryRegistrationAreAvailable()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "adaptive-large-neighborhood-search-ropke-pisinger-2006",
-            MetaheuristicAlgorithmIds.AdaptiveLargeNeighborhoodSearch);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "adaptive-large-neighborhood-search-ropke-pisinger-2006", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.AdaptiveLargeNeighborhoodSearch); // Read the observed result to compare against the expectation.
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired(

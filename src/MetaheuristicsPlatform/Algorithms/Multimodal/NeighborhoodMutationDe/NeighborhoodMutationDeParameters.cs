@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe;
 
 /// <summary>Defines the settings passed to the Neighborhood Mutation De implementation.</summary>
 public sealed class NeighborhoodMutationDeParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for NeighborhoodMutationDeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
@@ -39,4 +39,4 @@ public sealed class NeighborhoodMutationDeParameters : IMetaheuristicParameters
         if (NeighborhoodSize < 3)
             throw new ArgumentOutOfRangeException(nameof(NeighborhoodSize));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up NeighborhoodMutationDeParameters.

@@ -16,11 +16,11 @@ public readonly record struct MemeticAlgorithmState(
     int ConsecutiveNonImprovingGenerations,
     double LastLocalSearchProbability,
     MemeticLearningMode LearningMode)
-{
+{ // Keep the implementation and owned state for MemeticAlgorithmState within this type.
     /// <summary>The proportion of local-search attempts that improved their candidates.</summary>
     public double LocalSearchSuccessRate =>
         LocalSearchInvocations == 0
             ? 0.0
             : (double)SuccessfulLocalSearches /
               LocalSearchInvocations;
-}
+} // End the scope of the members that make up MemeticAlgorithmState.

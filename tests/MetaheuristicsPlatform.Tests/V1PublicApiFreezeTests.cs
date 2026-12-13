@@ -52,7 +52,7 @@ public sealed class V1PublicApiFreezeTests
             return;
         }
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             File.Exists(baselinePath),
             "The v1 public API baseline is missing.");
 
@@ -61,13 +61,13 @@ public sealed class V1PublicApiFreezeTests
 
         var rootElement = document.RootElement;
 
-        Assert.Equal(
-            "1.0.0",
-            rootElement.GetProperty("baselineRelease").GetString());
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "1.0.0", // Supply the expected value from the fixture's contract.
+            rootElement.GetProperty("baselineRelease").GetString()); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "7ac478247fc88052296565f22a2eb2d2809f0b5f",
-            rootElement.GetProperty("sourceCommit").GetString());
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "7ac478247fc88052296565f22a2eb2d2809f0b5f", // Supply the expected value from the fixture's contract.
+            rootElement.GetProperty("sourceCommit").GetString()); // Read the observed result to compare against the expectation.
 
         var baseline =
             rootElement
@@ -77,13 +77,13 @@ public sealed class V1PublicApiFreezeTests
                 .Where(value => value.Length != 0)
                 .ToArray();
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             baseline.Length > 100,
             "The v1 public API baseline is unexpectedly small.");
 
-        Assert.Equal(
-            baseline.Length,
-            baseline.Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            baseline.Length, // Supply the expected value from the fixture's contract.
+            baseline.Distinct(StringComparer.Ordinal).Count()); // Read the observed result to compare against the expectation.
 
         var actual =
             signatures.ToHashSet(StringComparer.Ordinal);
@@ -94,7 +94,7 @@ public sealed class V1PublicApiFreezeTests
                 .Take(40)
                 .ToArray();
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             missing.Length == 0,
             "Breaking v1 public API change detected. Missing baseline signature(s):" +
             Environment.NewLine +
@@ -107,7 +107,7 @@ public sealed class V1PublicApiFreezeTests
             new DirectoryInfo(AppContext.BaseDirectory);
 
         while (directory is not null)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             if (File.Exists(Path.Combine(directory.FullName, "version.json")) &&
                 Directory.Exists(Path.Combine(directory.FullName, "src")))
             {
@@ -115,9 +115,9 @@ public sealed class V1PublicApiFreezeTests
             }
 
             directory = directory.Parent;
-        }
+        } // Return to the condition before attempting another pass.
 
-        throw new InvalidOperationException(
+        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "Unable to locate the MetaheuristicsPlatform repository root.");
     }
 } // End the fixture scope for V1PublicApiFreezeTests.

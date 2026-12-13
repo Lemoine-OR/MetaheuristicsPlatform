@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII;
 /// <summary>Implements GENOCOP III for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
 public sealed class GenocopIIIOptimizer : IConstrainedOptimizer<GenocopIIIParameters>
-{
+{ // Keep the implementation and owned state for GenocopIIIOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
@@ -28,4 +28,4 @@ public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimization
     private static void EnsureReferencePopulation(IContinuousConstrainedOptimizationProblem problem,GenocopIIIParameters parameters,IRandomSource random,List<ConstrainedCandidate> referencePopulation,ref int evaluations){int attempts=0;while(referencePopulation.Count<parameters.ReferencePopulationSize&&attempts<parameters.MaximumReferenceAttempts){double[] position=new double[problem.SearchSpace.Dimension];problem.SearchSpace.Sample(random,position);var c=ConstraintToolkit.Evaluate(problem,position,ref evaluations);if(c.Constraints.IsFeasible)referencePopulation.Add(c);attempts++;}if(referencePopulation.Count==0)throw new InvalidOperationException("GENOCOP III requires at least one feasible reference point.");}
     private static double[] RepairTowardReference(IContinuousConstrainedOptimizationProblem problem,ReadOnlySpan<double> search,ReadOnlySpan<double> reference,int steps){double low=0.0,high=1.0;double[] best=reference.ToArray();for(int step=0;step<steps;step++){double alpha=0.5*(low+high);double[] trial=new double[search.Length];for(int i=0;i<trial.Length;i++)trial[i]=(1.0-alpha)*reference[i]+alpha*search[i];if(IsFeasible(problem,trial)){best=trial;low=alpha;}else high=alpha;}return best;}
     private static bool IsFeasible(IContinuousConstrainedOptimizationProblem problem,double[] position){double[] g=new double[problem.InequalityCount];double[] h=new double[problem.EqualityCount];problem.EvaluateConstraints(position,g,h);return new ConstraintEvaluation(g,h,problem.EqualityTolerance).IsFeasible;}
-}
+} // End the scope of the members that make up GenocopIIIOptimizer.

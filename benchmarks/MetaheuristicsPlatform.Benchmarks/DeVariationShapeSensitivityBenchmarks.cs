@@ -53,11 +53,11 @@ public class DeVariationShapeSensitivityBenchmarks
                     for (int i = 0;
                          i < position.Length;
                          i++)
-                    {
+                    { // Process the current item selected by the i index.
                         sum +=
                             position[i] *
                             position[i];
-                    }
+                    } // Finish the current indexed update before advancing i.
 
                     return sum;
                 },
@@ -83,7 +83,7 @@ public class DeVariationShapeSensitivityBenchmarks
     {
         OptimizationResult<double[]> result =
             _optimizer.Optimize(
-                _problem,
+                _problem, // Supply the objective, search space, and optimization sense for this run.
                 new DifferentialEvolutionParameters
                 {
                     PopulationSize =
@@ -113,7 +113,7 @@ public class DeVariationShapeSensitivityBenchmarks
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions
                 {
-                    Seed = 20260814UL
+                    Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                 });
 
         return result.BestFitness;

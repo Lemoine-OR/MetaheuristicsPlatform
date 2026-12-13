@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Grea;
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class GreaOptimizer :
     IMultiobjectiveOptimizer<GreaParameters>
-{
+{ // Keep the implementation and owned state for GreaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -38,7 +38,7 @@ public sealed class GreaOptimizer :
         GreaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -65,7 +65,7 @@ public sealed class GreaOptimizer :
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignGridFitness(
@@ -78,7 +78,7 @@ public sealed class GreaOptimizer :
 
             while (offspring.Count <
                    parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
@@ -114,7 +114,7 @@ public sealed class GreaOptimizer :
                         problem,
                         child,
                         ref evaluations));
-            }
+            } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
                 new(population.Count + offspring.Count);
@@ -128,7 +128,7 @@ public sealed class GreaOptimizer :
                     parameters.PopulationSize,
                     parameters.GridDivisions,
                     problem.ObjectiveSenses);
-        }
+        } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
@@ -137,7 +137,7 @@ public sealed class GreaOptimizer :
             evaluations,
             parameters.MaximumGenerations,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static void AssignGridFitness(
         IReadOnlyList<MoCandidate> population,
@@ -149,7 +149,7 @@ public sealed class GreaOptimizer :
         int[] gridRanks = new int[population.Count];
 
         for (int i = 0; i < population.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double[] normalized =
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives(
                     population[i],
@@ -162,7 +162,7 @@ public sealed class GreaOptimizer :
             for (int objective = 0;
                  objective < normalized.Length;
                  objective++)
-            {
+            { // Process the current item selected by the objective index.
                 coordinates[objective] =
                     Math.Clamp(
                         (int)Math.Floor(
@@ -172,7 +172,7 @@ public sealed class GreaOptimizer :
                         divisions - 1);
 
                 rank += coordinates[objective];
-            }
+            } // Finish the current indexed update before advancing objective.
 
             string cell =
                 string.Join(
@@ -188,10 +188,10 @@ public sealed class GreaOptimizer :
                     out int count)
                     ? count + 1
                     : 1;
-        }
+        } // Finish the current indexed update before advancing i.
 
         for (int i = 0; i < population.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double convergence =
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives(
                     population[i],
@@ -206,7 +206,7 @@ public sealed class GreaOptimizer :
                         population.Count,
                         1) +
                 1e-6 * convergence;
-        }
+        } // Finish the current indexed update before advancing i.
     }
 
     private static List<MoCandidate> EnvironmentalSelection(
@@ -235,4 +235,4 @@ public sealed class GreaOptimizer :
             .Take(size)
             .ToList();
     }
-}
+} // End the scope of the members that make up GreaOptimizer.

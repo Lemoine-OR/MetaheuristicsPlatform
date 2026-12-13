@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Disables aspiration. Tabu candidates can therefore be rejected before objective evaluation.
 /// </summary>
 public sealed class NoTabuAspirationCriterion : ITabuAspirationCriterion
-{
+{ // Keep the implementation and owned state for NoTabuAspirationCriterion within this type.
     /// <summary>Gets whether a tabu candidate objective must be evaluated before the criterion can reject it. False enables a zero-evaluation fast rejection path.</summary>
     public bool RequiresCandidateObjective => false; // Gets whether a tabu candidate objective must be evaluated before the criterion can reject it. False enables a zero-evaluation fast rejection path.
 
@@ -18,4 +18,4 @@ public sealed class NoTabuAspirationCriterion : ITabuAspirationCriterion
         in TabuAspirationContext context, // Candidate and trajectory state available to the aspiration rule.
         OptimizationSense sense) => // Optimization direction used for objective comparisons.
         false;
-}
+} // End the scope of the members that make up NoTabuAspirationCriterion.

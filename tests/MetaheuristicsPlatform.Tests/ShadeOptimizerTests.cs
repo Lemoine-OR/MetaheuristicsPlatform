@@ -26,13 +26,13 @@ public sealed class ShadeOptimizerTests
                 DeExecutionMode.Sequential,
                 EvaluationExecutionMode.Sequential);
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -50,13 +50,13 @@ public sealed class ShadeOptimizerTests
                 DeExecutionMode.Parallel,
                 EvaluationExecutionMode.Parallel);
 
-        Assert.Equal(
-            sequential.BestFitness,
-            parallel.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestFitness, // Supply the expected value from the fixture's contract.
+            parallel.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            sequential.BestSolution,
-            parallel.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestSolution, // Supply the expected value from the fixture's contract.
+            parallel.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -76,8 +76,8 @@ public sealed class ShadeOptimizerTests
 
         OptimizationResult<double[]> result =
             new ShadeOptimizer()
-                .Optimize(
-                    problem,
+                .Optimize( // Measure or verify the production search with the configured fixture.
+                    problem, // Supply the objective, search space, and optimization sense for this run.
                     new ShadeParameters
                     {
                         PopulationSize =
@@ -99,14 +99,14 @@ public sealed class ShadeOptimizerTests
                     new MaxIterationsStoppingCriterion(50),
                     new OptimizationOptions
                     {
-                        Seed = seed,
+                        Seed = seed, // Fix the random stream for repeatable execution of this fixture.
                         RandomSourceFactory =
                             Xoshiro256StarStarRandomSourceFactory.Instance
                     },
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.BestFitness < initialBest,
             $"Expected SHADE to improve its exact initial population. " +
             $"Initial={initialBest:R}; Final={result.BestFitness:R}.");
@@ -119,20 +119,20 @@ public sealed class ShadeOptimizerTests
             new ShadeOptimizer()
                 .Descriptor;
 
-        Assert.Equal(
-            "SHADE",
-            descriptor.Acronym);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "SHADE", // Supply the expected value from the fixture's contract.
+            descriptor.Acronym); // Read the observed result to compare against the expectation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag(
                 MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive));
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag(
                 MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased));
 
-        Assert.Contains(
-            descriptor.References,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            descriptor.References, // Supply the value or collection used by this containment assertion.
             reference =>
                 reference.Doi ==
                 "10.1109/CEC.2013.6557555");
@@ -144,7 +144,7 @@ public sealed class ShadeOptimizerTests
         EvaluationExecutionMode evaluationMode)
     {
         return new ShadeOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
                 new ShadeParameters
                 {
@@ -167,7 +167,7 @@ public sealed class ShadeOptimizerTests
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions
                 {
-                    Seed = seed
+                    Seed = seed // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -194,7 +194,7 @@ public sealed class ShadeOptimizerTests
         for (int target = 0;
              target < populationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             problem.SearchSpace.Sample(
                 streams.Get(target),
                 candidate);
@@ -207,7 +207,7 @@ public sealed class ShadeOptimizerTests
             {
                 best = fitness;
             }
-        }
+        } // Finish the current indexed update before advancing target.
 
         return best;
     }
@@ -227,11 +227,11 @@ public sealed class ShadeOptimizerTests
                 for (int i = 0;
                      i < position.Length;
                      i++)
-                {
+                { // Process the current item selected by the i index.
                     sum +=
                         position[i] *
                         position[i];
-                }
+                } // Finish the current indexed update before advancing i.
 
                 return sum;
             },

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 
 /// <summary>Parameters for the canonical Scatter Search foundation.</summary>
 public sealed class ScatterSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ScatterSearchParameters within this type.
     /// <summary>
     /// Number of diversified complete solutions generated before the initial RefSet is built.
     /// </summary>
@@ -56,14 +56,14 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(ReferenceSetSize));
 
         if (DiversificationPopulationSize < ReferenceSetSize)
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DiversificationPopulationSize),
                 "The diversified population must be at least as large as the reference set.");
 
         if (QualityReferenceSetSize <= 0 ||
             QualityReferenceSetSize >= ReferenceSetSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(QualityReferenceSetSize),
                 "The initial RefSet must reserve at least one position for quality and one for diversity.");
         }
@@ -79,8 +79,8 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
 
         if (RebuildDiversificationPopulationSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RebuildDiversificationPopulationSize));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ScatterSearchParameters.

@@ -118,11 +118,11 @@ public class MissingConstructiveBenchmarks
     {
         int subset = 0;
         while (BitOperations.PopCount((uint)subset) < SelectionSize)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             int bit = PickBit(pool, random);
             subset |= bit;
             pool ^= bit;
-        }
+        } // Return to the condition before attempting another pass.
 
         return subset;
     }
@@ -131,9 +131,9 @@ public class MissingConstructiveBenchmarks
     {
         int index = random.NextInt32(BitOperations.PopCount((uint)mask));
         for (int i = 0; i < index; i++)
-        {
+        { // Process the current item selected by the i index.
             mask &= mask - 1;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return mask & -mask;
     }
@@ -141,22 +141,22 @@ public class MissingConstructiveBenchmarks
     private static int GreedyComplete(int partial)
     {
         while (BitOperations.PopCount((uint)partial) < SelectionSize)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             var candidates = new BitEnumerator(ItemMask ^ partial);
             int bestBit = 0;
             int bestCost = int.MaxValue;
             while (candidates.MoveNext(out int bit))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 int cost = SubsetProblem.Cost(partial | bit);
                 if (cost < bestCost)
                 {
                     bestCost = cost;
                     bestBit = bit;
                 }
-            }
+            } // Return to the condition before attempting another pass.
 
             partial |= bestBit;
-        }
+        } // Return to the condition before attempting another pass.
 
         return partial;
     }
@@ -165,9 +165,9 @@ public class MissingConstructiveBenchmarks
         ref int subset, int destructionSize, IOptimizationProblem<int> problem, IRandomSource random)
     {
         for (int i = 0; i < destructionSize; i++)
-        {
+        { // Process the current item selected by the i index.
             subset ^= PickBit(subset, random);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return destructionSize;
     }
@@ -196,10 +196,10 @@ public class MissingConstructiveBenchmarks
             int cost = 1 + 7 * BitOperations.PopCount((uint)(subset & (subset >> 1)));
             var items = new BitEnumerator(subset);
             while (items.MoveNext(out int bit))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 int index = BitOperations.TrailingZeroCount((uint)bit);
                 cost += 1 + (11 * index) % 19;
-            }
+            } // Return to the condition before attempting another pass.
 
             return cost;
         }
@@ -246,7 +246,7 @@ public class MissingConstructiveBenchmarks
         {
             int added;
             while (!_additions.MoveNext(out added))
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 if (!_removals.MoveNext(out _removed))
                 {
                     move = 0;
@@ -254,7 +254,7 @@ public class MissingConstructiveBenchmarks
                 }
 
                 _additions = new BitEnumerator(additions);
-            }
+            } // Return to the condition before attempting another pass.
 
             move = _removed | added;
             return true;

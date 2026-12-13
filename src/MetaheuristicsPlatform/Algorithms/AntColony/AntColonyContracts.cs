@@ -5,10 +5,10 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony;
 
 /// <summary>Allocation-free cursor over feasible construction components for one ant.</summary>
 public interface IAntColonyCandidateEnumerator<TComponent>
-{
+{ // Keep the implementation and owned state for IAntColonyCandidateEnumerator within this type.
     /// <summary>Moves to the next feasible construction component.</summary>
     bool MoveNext(out TComponent component); // Moves to the next feasible construction component.
-}
+} // End the scope of the members that make up IAntColonyCandidateEnumerator.
 
 /// <summary>
 /// Domain contract used by the generic Ant System construction engine.
@@ -22,7 +22,7 @@ public interface IAntColonyConstructionModel<
     TEnumerator>
     where TPheromoneKey : notnull
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent>
-{
+{ // Keep the implementation and owned state for IAntColonyConstructionModel within this type.
     /// <summary>Creates a fresh empty/partial solution for one ant.</summary>
     TSolution CreateInitialSolution( // Creates a fresh empty/partial solution for one ant.
         IOptimizationProblem<TSolution> problem,
@@ -61,7 +61,7 @@ public interface IAntColonyConstructionModel<
         ref TSolution solution,
         in TComponent component,
         IOptimizationProblem<TSolution> problem);
-}
+} // End the scope of the members that make up IAntColonyConstructionModel.
 
 /// <summary>Result of one ant construction.</summary>
 public readonly record struct AntColonyConstructionResult<TSolution, TPheromoneKey>(
@@ -73,7 +73,7 @@ public readonly record struct AntColonyConstructionResult<TSolution, TPheromoneK
 
 /// <summary>Computes the non-negative pheromone deposit assigned to one completed ant.</summary>
 public interface IAntSystemDepositPolicy<TSolution>
-{
+{ // Keep the implementation and owned state for IAntSystemDepositPolicy within this type.
     /// <summary>Stable component identifier.</summary>
     string Id { get; } // Stable component identifier.
 
@@ -84,4 +84,4 @@ public interface IAntSystemDepositPolicy<TSolution>
         int antIndex,
         int antCount,
         IOptimizationProblem<TSolution> problem);
-}
+} // End the scope of the members that make up IAntSystemDepositPolicy.

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// detection and is intentionally outside this v0.21 foundation.
 /// </remarks>
 public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
-{
+{ // Keep the implementation and owned state for UniformRandomTabuTenurePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="minimumTenure">Lower bound on the tabu tenure.</param>
     /// <param name="maximumTenure">Upper bound on the tabu tenure.</param>
@@ -54,4 +54,4 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
             MinimumTenure,
             MaximumTenure + 1);
     }
-}
+} // End the scope of the members that make up UniformRandomTabuTenurePolicy.

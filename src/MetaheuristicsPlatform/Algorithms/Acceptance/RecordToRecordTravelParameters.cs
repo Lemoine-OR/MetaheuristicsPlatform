@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
 /// <summary>Defines the settings passed to the Record To Record Travel implementation.</summary>
 public sealed class RecordToRecordTravelParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for RecordToRecordTravelParameters within this type.
     /// <summary>Gets the configured deviation for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double Deviation { get; init; } = 1.0; // Gets the configured deviation for the search.
@@ -20,4 +20,4 @@ public sealed class RecordToRecordTravelParameters : IMetaheuristicParameters
         if (MaximumConsecutiveSamplingFailures <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumConsecutiveSamplingFailures));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up RecordToRecordTravelParameters.

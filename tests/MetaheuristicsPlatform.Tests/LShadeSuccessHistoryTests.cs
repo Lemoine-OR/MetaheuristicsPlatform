@@ -14,18 +14,18 @@ public sealed class LShadeSuccessHistoryTests
         for (int i = 0;
              i < 6;
              i++)
-        {
-            Assert.Equal(
-                0.5,
-                memory.GetDifferentialWeight(i));
+        { // Process the current item selected by the i index.
+            Assert.Equal( // Compare the observed result with the value required by this scenario.
+                0.5, // Supply the expected value from the fixture's contract.
+                memory.GetDifferentialWeight(i)); // Read the observed result to compare against the expectation.
 
-            Assert.Equal(
-                0.5,
-                memory.GetCrossoverProbability(i));
+            Assert.Equal( // Compare the observed result with the value required by this scenario.
+                0.5, // Supply the expected value from the fixture's contract.
+                memory.GetCrossoverProbability(i)); // Read the observed result to compare against the expectation.
 
             Assert.False(
                 memory.IsCrossoverTerminal(i));
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -37,23 +37,23 @@ public sealed class LShadeSuccessHistoryTests
 
         memory.UpdateTerminalCrossover();
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             memory.IsCrossoverTerminal(0));
 
-        Assert.Equal(
-            0.0,
-            memory.GetCrossoverProbability(0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            memory.GetCrossoverProbability(0)); // Read the observed result to compare against the expectation.
 
         memory.Update(
             weightedLehmerMeanCr: 0.8,
             weightedLehmerMeanF: 0.7);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             memory.IsCrossoverTerminal(0));
 
-        Assert.Equal(
-            0.0,
-            memory.GetCrossoverProbability(0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            memory.GetCrossoverProbability(0)); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -129,19 +129,19 @@ public sealed class LShadeSuccessHistoryTests
             (0.25 * 0.2 +
              0.75 * 0.8);
 
-        Assert.Equal(
-            expectedCr,
-            policy.Memory.GetCrossoverProbability(0),
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expectedCr, // Supply the expected value from the fixture's contract.
+            policy.Memory.GetCrossoverProbability(0), // Read the observed result to compare against the expectation.
             precision: 12);
 
-        Assert.Equal(
-            expectedF,
-            policy.Memory.GetDifferentialWeight(0),
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expectedF, // Supply the expected value from the fixture's contract.
+            policy.Memory.GetDifferentialWeight(0), // Read the observed result to compare against the expectation.
             precision: 12);
 
-        Assert.Equal(
-            1,
-            policy.MemoryPosition);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            policy.MemoryPosition); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -190,7 +190,7 @@ public sealed class LShadeSuccessHistoryTests
             buffers,
             feedback);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             policy.Memory.IsCrossoverTerminal(0));
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for LShadeSuccessHistoryTests.

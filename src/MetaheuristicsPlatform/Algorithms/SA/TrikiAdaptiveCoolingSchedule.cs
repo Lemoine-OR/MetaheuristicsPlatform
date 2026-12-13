@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class TrikiAdaptiveCoolingSchedule :
     ISimulatedAnnealingStatisticalCoolingSchedule
-{
+{ // Keep the implementation and owned state for TrikiAdaptiveCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="targetMeanObjectiveDecrease">Target mean objective decrease used by the adaptive cooling law.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -25,7 +25,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
                 targetMeanObjectiveDecrease) ||
             targetMeanObjectiveDecrease <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(targetMeanObjectiveDecrease));
         }
 
@@ -48,7 +48,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
     {
         if (context.LevelObjectiveSamples < 2)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Triki cooling requires at least two objective samples in the completed temperature level.");
         }
 
@@ -58,7 +58,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
         if (!double.IsFinite(variance) ||
             variance < 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Triki cooling requires a finite non-negative level objective variance.");
         }
 
@@ -82,4 +82,4 @@ public sealed class TrikiAdaptiveCoolingSchedule :
             context.CurrentTemperature *
             factor;
     }
-}
+} // End the scope of the members that make up TrikiAdaptiveCoolingSchedule.

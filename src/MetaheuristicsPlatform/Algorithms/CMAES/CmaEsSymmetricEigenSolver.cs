@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES;
 /// element (row,column) is vectors[(row*n)+column].
 /// </summary>
 internal static class CmaEsSymmetricEigenSolver
-{
+{ // Keep the implementation and owned state for CmaEsSymmetricEigenSolver within this type.
     public static double Decompose(
         ReadOnlySpan<double> matrix,
         int dimension,
@@ -23,7 +23,7 @@ internal static class CmaEsSymmetricEigenSolver
             eigenvectors.Length != dimension * dimension ||
             axisScales.Length != dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES eigensolver buffer dimensions are inconsistent.");
         }
 
@@ -38,9 +38,9 @@ internal static class CmaEsSymmetricEigenSolver
         eigenvectors.Clear();
 
         for (int i = 0; i < dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             eigenvectors[(i * dimension) + i] = 1.0;
-        }
+        } // Finish the current indexed update before advancing i.
 
         int maximumSweeps =
             Math.Max(
@@ -50,16 +50,16 @@ internal static class CmaEsSymmetricEigenSolver
         for (int sweep = 0;
              sweep < maximumSweeps;
              sweep++)
-        {
+        { // Process the current item selected by the sweep index.
             double offDiagonalMax = 0.0;
 
             for (int p = 0; p < dimension - 1; p++)
-            {
+            { // Process the current item selected by the p index.
                 int pOffset = p * dimension;
                 int pp = pOffset + p;
 
                 for (int q = p + 1; q < dimension; q++)
-                {
+                { // Process the current item selected by the q index.
                     int qOffset = q * dimension;
                     int qq = qOffset + q;
                     int pq = pOffset + q;
@@ -155,14 +155,14 @@ internal static class CmaEsSymmetricEigenSolver
                         eigenvectors[rp] = (c * vrp) - (s * vrq);
                         eigenvectors[rq] = (s * vrp) + (c * vrq);
                     }
-                }
-            }
+                } // Finish the current indexed update before advancing q.
+            } // Finish the current indexed update before advancing p.
 
             if (offDiagonalMax <= 1e-14)
             {
                 break;
             }
-        }
+        } // Finish the current indexed update before advancing sweep.
 
         double minEigenvalue =
             double.PositiveInfinity;
@@ -171,13 +171,13 @@ internal static class CmaEsSymmetricEigenSolver
             0.0;
 
         for (int i = 0; i < dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             double eigenvalue =
                 a[(i * dimension) + i];
 
             if (!double.IsFinite(eigenvalue))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "CMA-ES covariance eigendecomposition produced a non-finite eigenvalue.");
             }
 
@@ -198,7 +198,7 @@ internal static class CmaEsSymmetricEigenSolver
 
             axisScales[i] =
                 Math.Sqrt(eigenvalue);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return
             maxEigenvalue /
@@ -216,7 +216,7 @@ internal static class CmaEsSymmetricEigenSolver
         if (eigenvectors.Length != dimension * dimension ||
             matrix.Length != dimension * dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES reconstruction buffer dimensions are inconsistent.");
         }
 
@@ -225,7 +225,7 @@ internal static class CmaEsSymmetricEigenSolver
         for (int column = 0;
              column < dimension;
              column++)
-        {
+        { // Process the current item selected by the column index.
             double eigenvalue =
                 axisScales[column] *
                 axisScales[column];
@@ -233,7 +233,7 @@ internal static class CmaEsSymmetricEigenSolver
             for (int row = 0;
                  row < dimension;
                  row++)
-            {
+            { // Process the current item selected by the row index.
                 double vr =
                     eigenvectors[
                         (row * dimension) +
@@ -242,7 +242,7 @@ internal static class CmaEsSymmetricEigenSolver
                 for (int other = 0;
                      other <= row;
                      other++)
-                {
+                { // Process the current item selected by the other index.
                     double value =
                         matrix[
                             (row * dimension) +
@@ -262,9 +262,9 @@ internal static class CmaEsSymmetricEigenSolver
                         (other * dimension) +
                         row] =
                         value;
-                }
-            }
-        }
+                } // Finish the current indexed update before advancing other.
+            } // Finish the current indexed update before advancing row.
+        } // Finish the current indexed update before advancing column.
     }
 
     public static void Transform(
@@ -280,7 +280,7 @@ internal static class CmaEsSymmetricEigenSolver
             standardNormal.Length != dimension ||
             destination.Length != dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES transform buffer dimensions are inconsistent.");
         }
 
@@ -289,7 +289,7 @@ internal static class CmaEsSymmetricEigenSolver
         for (int column = 0;
              column < dimension;
              column++)
-        {
+        { // Process the current item selected by the column index.
             double scaled =
                 axisScales[column] *
                 standardNormal[column];
@@ -297,14 +297,14 @@ internal static class CmaEsSymmetricEigenSolver
             for (int row = 0;
                  row < dimension;
                  row++)
-            {
+            { // Process the current item selected by the row index.
                 destination[row] +=
                     eigenvectors[
                         (row * dimension) +
                         column] *
                     scaled;
-            }
-        }
+            } // Finish the current indexed update before advancing row.
+        } // Finish the current indexed update before advancing column.
     }
 
     public static void ApplyInverseSquareRoot(
@@ -320,7 +320,7 @@ internal static class CmaEsSymmetricEigenSolver
             vector.Length != dimension ||
             destination.Length != dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES inverse-square-root buffer dimensions are inconsistent.");
         }
 
@@ -330,44 +330,44 @@ internal static class CmaEsSymmetricEigenSolver
         for (int column = 0;
              column < dimension;
              column++)
-        {
+        { // Process the current item selected by the column index.
             double dot = 0.0;
 
             for (int row = 0;
                  row < dimension;
                  row++)
-            {
+            { // Process the current item selected by the row index.
                 dot +=
                     eigenvectors[
                         (row * dimension) +
                         column] *
                     vector[row];
-            }
+            } // Finish the current indexed update before advancing row.
 
             projected[column] =
                 dot /
                 axisScales[column];
-        }
+        } // Finish the current indexed update before advancing column.
 
         destination.Clear();
 
         for (int column = 0;
              column < dimension;
              column++)
-        {
+        { // Process the current item selected by the column index.
             double coefficient =
                 projected[column];
 
             for (int row = 0;
                  row < dimension;
                  row++)
-            {
+            { // Process the current item selected by the row index.
                 destination[row] +=
                     eigenvectors[
                         (row * dimension) +
                         column] *
                     coefficient;
-            }
-        }
+            } // Finish the current indexed update before advancing row.
+        } // Finish the current indexed update before advancing column.
     }
-}
+} // End the scope of the members that make up CmaEsSymmetricEigenSolver.

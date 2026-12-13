@@ -31,9 +31,9 @@ public sealed class GuidedLocalSearchTests
 
         Assert.Equal(2, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
-        Assert.Equal(
-            "MaximumGuidedPenaltyUpdates",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumGuidedPenaltyUpdates", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -95,7 +95,7 @@ public sealed class GuidedLocalSearchTests
             new PiecewiseObjectiveDeltaEvaluator());
 
         OptimizationResult<int> result = optimizer.Optimize(
-            problem,
+            problem, // Supply the objective, search space, and optimization sense for this run.
             new GuidedLocalSearchParameters
             {
                 PenaltyWeight = 2.0,
@@ -145,18 +145,18 @@ public sealed class GuidedLocalSearchTests
             MetaheuristicCatalog.GetRequired(
                 "guided-local-search-voudouris-tsang-1999");
 
-        Assert.Equal(
-            "guided-local-search-voudouris-tsang-1999",
-            entry.Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "guided-local-search-voudouris-tsang-1999", // Supply the expected value from the fixture's contract.
+            entry.Id); // Read the observed result to compare against the expectation.
         Assert.True(entry.RequiresComposition);
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void PublicAlgorithmIdsExposeGuidedLocalSearch()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "guided-local-search-voudouris-tsang-1999",
-            MetaheuristicAlgorithmIds.GuidedLocalSearch);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "guided-local-search-voudouris-tsang-1999", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.GuidedLocalSearch); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -167,12 +167,12 @@ public sealed class GuidedLocalSearchTests
             penaltyDeltaEvaluator: null,
             objectiveDeltaEvaluator: null);
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1016/S0167-6377(96)00042-9");
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1016/S0377-2217(98)00099-X");

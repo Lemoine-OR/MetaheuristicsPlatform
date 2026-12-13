@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
 /// <summary>Parameters for Reactive GRASP following Prais and Ribeiro.</summary>
 public sealed class ReactiveGraspParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ReactiveGraspParameters within this type.
     private double[] _alphaValues =
     [
         0.0, 0.1, 0.2, 0.3, 0.4,
@@ -44,32 +44,32 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
 
         if (_alphaValues.Length == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reactive GRASP requires at least one alpha value.",
                 nameof(AlphaValues));
         }
 
         for (int i = 0; i < _alphaValues.Length; i++) // Visit each element of _alphaValues in index order.
-        {
+        { // Process the current item selected by the i index.
             double alpha = _alphaValues[i];
 
             if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0)
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(AlphaValues),
                     "Every Reactive GRASP alpha value must be finite and lie in [0,1].");
             }
 
             for (int j = 0; j < i; j++)
-            {
+            { // Process the current item selected by the j index.
                 if (_alphaValues[j].Equals(alpha))
                 {
-                    throw new ArgumentException(
+                    throw new ArgumentException( // Fail before using arguments that violate the input contract.
                         "Reactive GRASP alpha values must be unique.",
                         nameof(AlphaValues));
                 }
-            }
-        }
+            } // Finish the current indexed update before advancing j.
+        } // Finish the current indexed update before advancing i.
 
         if (ProbabilityUpdatePeriod <= 0)
         {
@@ -81,4 +81,4 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ReactiveGraspParameters.

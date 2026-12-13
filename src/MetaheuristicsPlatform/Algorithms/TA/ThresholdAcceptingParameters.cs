@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.TA;
 /// <summary>Parameters for Dueck-Scheuer Threshold Accepting.</summary>
 public sealed class ThresholdAcceptingParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ThresholdAcceptingParameters within this type.
     /// <summary>Initial maximum accepted objective degradation.</summary>
     public double InitialThreshold { get; init; } =
         1.0;
@@ -55,7 +55,7 @@ public sealed class ThresholdAcceptingParameters :
         if (!double.IsFinite(InitialThreshold) ||
             InitialThreshold < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialThreshold));
         }
 
@@ -63,19 +63,19 @@ public sealed class ThresholdAcceptingParameters :
             MinimumThreshold < 0.0 ||
             MinimumThreshold > InitialThreshold)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumThreshold));
         }
 
         if (TransitionsPerThresholdLevel <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(TransitionsPerThresholdLevel));
         }
 
         if (MaximumConsecutiveSamplingFailures <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumConsecutiveSamplingFailures));
         }
 
@@ -87,7 +87,7 @@ public sealed class ThresholdAcceptingParameters :
             ExplicitThresholds.Count > 0 &&
             ExplicitThresholds[0] > InitialThreshold)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(ExplicitThresholds),
                 "The first explicit next threshold cannot exceed InitialThreshold.");
         }
@@ -95,7 +95,7 @@ public sealed class ThresholdAcceptingParameters :
 
     internal IThresholdAcceptingSchedule
         CreateThresholdSchedule()
-    {
+    { // Prepare the inputs and configuration assembled by CreateThresholdSchedule.
         if (CustomThresholdSchedule is not null)
         {
             return
@@ -116,12 +116,12 @@ public sealed class ThresholdAcceptingParameters :
                 ThresholdAcceptingScheduleKind.Explicit =>
                     new ExplicitThresholdSchedule(
                         ExplicitThresholds ??
-                        throw new InvalidOperationException(
+                        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "ExplicitThresholds must be supplied for the Explicit schedule.")),
 
                 _ =>
-                    throw new ArgumentOutOfRangeException(
+                    throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(ThresholdSchedule))
             };
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up ThresholdAcceptingParameters.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceHyperH
 
 /// <summary>Defines the settings passed to the Late Acceptance Hyper Heuristic implementation.</summary>
 public sealed class LateAcceptanceHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for LateAcceptanceHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -31,4 +31,4 @@ public sealed class LateAcceptanceHyperHeuristicParameters : IMetaheuristicParam
 
         if (HistoryLength <= 0) throw new ArgumentOutOfRangeException(nameof(HistoryLength));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LateAcceptanceHyperHeuristicParameters.

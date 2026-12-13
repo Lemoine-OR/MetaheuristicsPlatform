@@ -14,7 +14,7 @@ public sealed class CallbackTests
         {
             Id = "test",
             Name = "Test Algorithm",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other,
             SearchSpaces = SearchSpaceKind.Continuous
         };

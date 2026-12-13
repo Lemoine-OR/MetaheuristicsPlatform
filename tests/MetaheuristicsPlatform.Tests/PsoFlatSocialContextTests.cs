@@ -46,13 +46,13 @@ public sealed class PsoFlatSocialContextTests
                 graph,
                 OptimizationSense.Minimize);
 
-        Assert.Equal(
-            new[] { 4.0, 5.0 },
-            context.GetPosition(1).ToArray());
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { 4.0, 5.0 }, // Supply the expected value from the fixture's contract.
+            context.GetPosition(1).ToArray()); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            new[] { 8.0, 9.0 },
-            context.GetPersonalBestPosition(2).ToArray());
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { 8.0, 9.0 }, // Supply the expected value from the fixture's contract.
+            context.GetPersonalBestPosition(2).ToArray()); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoFlatSocialContextTests.
 

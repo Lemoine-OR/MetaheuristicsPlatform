@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// FourClusters adjacency matrix from Mendes et al. (2004).
 /// </remarks>
 public sealed class ClusteredTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for ClusteredTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="clusterCount">Number of clusters used to organize the topology.</param>
     /// <param name="gatewaysPerAdjacentPair">Number of gateways requested between adjacent clusters.</param>
@@ -61,13 +61,13 @@ public sealed class ClusteredTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (ClusterCount > context.SwarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Cluster count cannot exceed swarm size.");
         }
 
@@ -82,24 +82,24 @@ public sealed class ClusteredTopology : IPsoTopology
         if (clusters.Count > 1)
         {
             for (int cluster = 0; cluster < clusters.Count; cluster++)
-            {
+            { // Process the current item selected by the cluster index.
                 int next = (cluster + 1) % clusters.Count;
                 int gatewayCount = Math.Min(
                     GatewaysPerAdjacentPair,
                     Math.Min(clusters[cluster].Length, clusters[next].Length));
 
                 for (int gateway = 0; gateway < gatewayCount; gateway++)
-                {
+                { // Process the current item selected by the gateway index.
                     builder.AddEdge(
                         clusters[cluster][gateway],
                         clusters[next][gateway]);
-                }
-            }
+                } // Finish the current indexed update before advancing gateway.
+            } // Finish the current indexed update before advancing cluster.
         }
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
-    }
+    } // Finish construction before returning the requested component or value.
 
     private List<int[]> BuildClusters(int swarmSize)
     {
@@ -109,18 +109,18 @@ public sealed class ClusteredTopology : IPsoTopology
         int nextParticle = 0;
 
         for (int cluster = 0; cluster < ClusterCount; cluster++)
-        {
+        { // Process the current item selected by the cluster index.
             int size = baseSize + (cluster < remainder ? 1 : 0);
             int[] members = new int[size];
 
             for (int i = 0; i < size; i++)
-            {
+            { // Process the current item selected by the i index.
                 members[i] = nextParticle++;
-            }
+            } // Finish the current indexed update before advancing i.
 
             clusters.Add(members);
-        }
+        } // Finish the current indexed update before advancing cluster.
 
         return clusters;
     }
-}
+} // End the scope of the members that make up ClusteredTopology.

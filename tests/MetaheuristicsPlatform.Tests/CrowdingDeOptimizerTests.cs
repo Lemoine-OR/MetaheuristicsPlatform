@@ -26,11 +26,11 @@ public sealed class CrowdingDeOptimizerTests
 
         MultimodalOptimizationResult result =
             new CrowdingDeOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                problem,
+                problem, // Supply the objective, search space, and optimization sense for this run.
                 new CrowdingDeParameters { MaximumGenerations = 4, PopulationSize = 24 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions
                 {
-                    Seed = 55667788UL
+                    Seed = 55667788UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
@@ -46,7 +46,7 @@ public sealed class CrowdingDeOptimizerTests
 
         for (int i = 0; i < result.Optima.Count; i++)
         for (int j = i + 1; j < result.Optima.Count; j++)
-            Assert.True(
+            Assert.True( // Require the predicate below to hold for the resulting state.
                 MultimodalDistance(
                     result.Optima[i].Solution,
                     result.Optima[j].Solution) > 0.0);
@@ -56,13 +56,13 @@ public sealed class CrowdingDeOptimizerTests
         IReadOnlyList<double> first,
         IReadOnlyList<double> second)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < first.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
             sum += delta * delta;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(sum);
     }

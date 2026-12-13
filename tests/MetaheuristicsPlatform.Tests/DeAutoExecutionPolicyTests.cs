@@ -25,22 +25,22 @@ public sealed class DeAutoExecutionPolicyTests
                 dimension,
                 processorCount: 16);
 
-        Assert.Equal(
-            expected,
-            actual);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            actual); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ReferenceSixteenThreadThresholds_AreExpected()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            32,
-            DeAutoExecutionPolicy.GetMinimumPopulation(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            32, // Supply the expected value from the fixture's contract.
+            DeAutoExecutionPolicy.GetMinimumPopulation( // Read the observed result to compare against the expectation.
                 processorCount: 16));
 
-        Assert.Equal(
-            1536,
-            DeAutoExecutionPolicy.GetMinimumWork(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1536, // Supply the expected value from the fixture's contract.
+            DeAutoExecutionPolicy.GetMinimumWork( // Read the observed result to compare against the expectation.
                 processorCount: 16));
     } // End the scenario after all assertions have been evaluated.
 
@@ -71,7 +71,7 @@ public sealed class DeAutoExecutionPolicyTests
 
         if (Environment.ProcessorCount > 1)
         {
-            Assert.True(
+            Assert.True( // Require the predicate below to hold for the resulting state.
                 options.ShouldParallelize(
                     populationSize: 2,
                     dimension: 1));

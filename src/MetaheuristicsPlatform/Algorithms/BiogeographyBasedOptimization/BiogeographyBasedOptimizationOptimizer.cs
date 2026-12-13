@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization;
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using rank-based immigration, emigration, mutation and elitism</remarks>
 public sealed class BiogeographyBasedOptimizationOptimizer :
     IMetaheuristic<double[], BiogeographyBasedOptimizationParameters>
-{
+{ // Keep the implementation and owned state for BiogeographyBasedOptimizationOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -49,7 +49,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -67,7 +67,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         int n = parameters.PopulationSize;
         double[][] population = new double[n][];
         double[] objectives = new double[n];
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
             population[i] = new double[dimension];
 
         var context = new OptimizationContext<double[]>(
@@ -78,18 +78,18 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
             0, BiogeographyBasedOptimizationPhase.Initialization,
             n, 0, 0, null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, population[i]);
             objectives[i] = context.Evaluate(population[i], state);
             RequireFinite(objectives[i]);
 
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-        }
+        } // Finish the current indexed update before advancing i.
 
         double[] speciesProbabilities =
             BuildEquilibriumSpeciesProbabilities(
@@ -104,7 +104,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int[] order = Rank(objectives, problem.Sense);
@@ -116,14 +116,14 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
             double[][] sourcePopulation = ClonePopulation(population);
             double[] emigrationWeights = new double[n];
 
-            for (int i = 0; i < n; i++)
-            {
+            for (int i = 0; i < n; i++) // Process all n indexed items in order.
+            { // Process the current item selected by the i index.
                 int species = speciesByHabitat[i];
                 emigrationWeights[i] =
                     parameters.MaximumEmigrationRate *
                     species /
                     (n - 1.0);
-            }
+            } // Finish the current indexed update before advancing i.
 
             double pMax = speciesProbabilities.Max();
 
@@ -135,20 +135,20 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
                 mutationEvents,
                 BestObjective(objectives, problem.Sense));
 
-            for (int i = 0; i < n; i++)
-            {
+            for (int i = 0; i < n; i++) // Process all n indexed items in order.
+            { // Process the current item selected by the i index.
                 bool elite = false;
 
                 for (int rank = 0;
                      rank < parameters.EliteCount;
                      rank++)
-                {
+                { // Process the current item selected by the rank index.
                     if (order[rank] == i)
                     {
                         elite = true;
                         break;
                     }
-                }
+                } // Finish the current indexed update before advancing rank.
 
                 if (elite)
                     continue;
@@ -160,7 +160,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
                     (1.0 - species / (n - 1.0));
 
                 for (int d = 0; d < dimension; d++)
-                {
+                { // Process the current item selected by the d index.
                     if (context.Random.NextDouble() < immigrationRate)
                     {
                         int source =
@@ -190,14 +190,14 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
                         mutationEvents++;
                     }
-                }
+                } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(population[i].AsSpan());
 
                 objectives[i] =
-                    context.Evaluate(
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         population[i],
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(objectives[i]);
 
@@ -212,7 +212,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Finish the current indexed update before advancing i.
 
             state =
                 new BiogeographyBasedOptimizationState(
@@ -232,14 +232,14 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
             if (iterationStop.ShouldStop)
                 return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumBboIterations",
                 "The configured BBO iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static int[] Rank(
         ReadOnlySpan<double> values,
@@ -288,10 +288,10 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         double total = 0.0;
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
-        {
+        { // Process the current item selected by the i index.
             if (i != excludedIndex)
                 total += weights[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (!(total > 0.0) || !double.IsFinite(total))
         {
@@ -313,7 +313,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         double cumulative = 0.0;
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
-        {
+        { // Process the current item selected by the i index.
             if (i == excludedIndex)
                 continue;
 
@@ -321,15 +321,15 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
             if (threshold <= cumulative)
                 return i;
-        }
+        } // Finish the current indexed update before advancing i.
 
         for (int i = weights.Length - 1; i >= 0; i--)
-        {
+        { // Process the current item selected by the i index.
             if (i != excludedIndex)
                 return i;
-        }
+        } // Finish the current indexed update before advancing i.
 
-        throw new InvalidOperationException(
+        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "BBO source selection failed.");
     }
 
@@ -349,7 +349,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         for (int species = 1;
              species <= maximumSpecies;
              species++)
-        {
+        { // Process the current item selected by the species index.
             double lambdaPrevious =
                 maximumImmigration *
                 (1.0 - (species - 1.0) / maximumSpecies);
@@ -363,23 +363,23 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
                 probabilities[species - 1] *
                 lambdaPrevious /
                 muCurrent;
-        }
+        } // Finish the current indexed update before advancing species.
 
         double sum =
             probabilities.Sum();
 
         if (!(sum > 0.0) || !double.IsFinite(sum))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "BBO species-probability normalization failed.");
         }
 
         for (int species = 0;
              species < probabilities.Length;
              species++)
-        {
+        { // Process the current item selected by the species index.
             probabilities[species] /= sum;
-        }
+        } // Finish the current indexed update before advancing species.
 
         return probabilities;
     }
@@ -391,10 +391,10 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         double best = values[0];
 
         for (int i = 1; i < values.Length; i++)
-        {
+        { // Process the current item selected by the i index.
             if (sense.IsBetter(values[i], best))
                 best = values[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return best;
     }
@@ -403,8 +403,8 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
     {
         if (!double.IsFinite(value))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "BBO requires finite objective values.");
         }
     }
-}
+} // End the scope of the members that make up BiogeographyBasedOptimizationOptimizer.

@@ -21,13 +21,13 @@ public sealed class PsoSwarmBuffersTests
         first.Fill(1.0);
         second.Fill(2.0);
 
-        Assert.Equal(
-            new[]
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] // Supply the expected value from the fixture's contract.
             {
                 1.0, 1.0, 1.0, 1.0,
                 2.0, 2.0, 2.0, 2.0
             },
-            buffers.Positions[..8]);
+            buffers.Positions[..8]); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -41,8 +41,8 @@ public sealed class PsoSwarmBuffersTests
 
         best[0] = 7.0;
 
-        Assert.Equal(
-            7.0,
-            buffers.PersonalBestPositions[3]);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            7.0, // Supply the expected value from the fixture's contract.
+            buffers.PersonalBestPositions[3]); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoSwarmBuffersTests.

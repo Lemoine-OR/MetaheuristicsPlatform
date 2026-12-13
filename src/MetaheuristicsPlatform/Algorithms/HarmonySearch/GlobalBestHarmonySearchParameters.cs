@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// Parameters of Global-best Harmony Search (GHS) following Omran and Mahdavi (2008).
 /// </summary>
 public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for GlobalBestHarmonySearchParameters within this type.
     /// <summary>Gets the Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 5; // Gets the Harmony Memory Size (HMS).
 
@@ -27,7 +27,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
@@ -35,7 +35,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
 
         if (MaximumImprovisations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
@@ -56,7 +56,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
         if (MinimumPitchAdjustmentRate >
             MaximumPitchAdjustmentRate)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "PAR_min must not exceed PAR_max.");
         }
     } // Return normally once the applicable validation checks have passed.
@@ -73,7 +73,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
         if (generation < 1 ||
             generation > MaximumImprovisations)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation),
                 generation,
                 $"Generation must be in [1,{MaximumImprovisations}].");
@@ -98,10 +98,10 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
             value < 0.0 ||
             value > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName,
                 value,
                 "Probability parameters must be finite and in [0,1].");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up GlobalBestHarmonySearchParameters.

@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
 /// </summary>
 public sealed class CooperativeParticleSwarmOptimizer :
     IMetaheuristic<double[], CooperativePsoParameters>
-{
+{ // Keep the implementation and owned state for CooperativeParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -50,7 +50,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -85,12 +85,12 @@ public sealed class CooperativeParticleSwarmOptimizer :
             options, callback, cancellationToken);
 
         var state = new CooperativePsoState(0, subSwarmCount, subSwarmSize, null);
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         searchSpace.Sample(context.Random, contextVector);
 
         for (int s = 0; s < subSwarmCount; s++)
-        {
+        { // Process the current item selected by the s index.
             int length = lengths[s];
             positions[s] = CreateMatrix(subSwarmSize, length);
             velocities[s] = CreateMatrix(subSwarmSize, length);
@@ -99,9 +99,9 @@ public sealed class CooperativeParticleSwarmOptimizer :
             bestComponent[s] = new double[length];
 
             for (int p = 0; p < subSwarmSize; p++)
-            {
+            { // Process the current item selected by the p index.
                 for (int d = 0; d < length; d++)
-                {
+                { // Process the current item selected by the d index.
                     int globalD = starts[s] + d;
                     positions[s][p][d] =
                         lower[globalD] +
@@ -114,7 +114,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
                     velocities[s][p][d] =
                         (2.0 * context.Random.NextDouble() - 1.0) * vmax;
-                }
+                } // Finish the current indexed update before advancing d.
 
                 Compose(candidate, contextVector, positions[s][p], starts[s], length);
                 double fitness = context.Evaluate(candidate, state);
@@ -122,34 +122,34 @@ public sealed class CooperativeParticleSwarmOptimizer :
                 personalBestFitness[s][p] = fitness;
                 Array.Copy(positions[s][p], personalBest[s][p], length);
 
-                StoppingDecision stop = context.EvaluateStopping(state);
+                StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) return context.Complete(stop, state);
-            }
+            } // Finish the current indexed update before advancing p.
 
             int best = BestIndex(personalBestFitness[s], problem.Sense);
             Array.Copy(personalBest[s][best], bestComponent[s], length);
             CopyComponent(bestComponent[s], contextVector, starts[s], length);
-        }
+        } // Finish the current indexed update before advancing s.
 
         double contextFitness = EvaluateContext(contextVector, context, state);
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             state = new CooperativePsoState(
                 iteration - 1, subSwarmCount, subSwarmSize, contextFitness);
 
             for (int s = 0; s < subSwarmCount; s++)
-            {
+            { // Process the current item selected by the s index.
                 int length = lengths[s];
                 int best = BestIndex(personalBestFitness[s], problem.Sense);
                 Array.Copy(personalBest[s][best], bestComponent[s], length);
 
                 for (int p = 0; p < subSwarmSize; p++)
-                {
+                { // Process the current item selected by the p index.
                     for (int d = 0; d < length; d++)
-                    {
+                    { // Process the current item selected by the d index.
                         velocities[s][p][d] =
                             parameters.InertiaWeight * velocities[s][p][d] +
                             parameters.CognitiveCoefficient *
@@ -164,7 +164,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
                         int globalD = starts[s] + d;
                         positions[s][p][d] =
                             Math.Clamp(positions[s][p][d], lower[globalD], upper[globalD]);
-                    }
+                    } // Finish the current indexed update before advancing d.
 
                     Compose(candidate, contextVector, positions[s][p], starts[s], length);
                     double fitness = context.Evaluate(candidate, state);
@@ -176,9 +176,9 @@ public sealed class CooperativeParticleSwarmOptimizer :
                         Array.Copy(positions[s][p], personalBest[s][p], length);
                     }
 
-                    StoppingDecision stop = context.EvaluateStopping(state);
+                    StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                     if (stop.ShouldStop) return context.Complete(stop, state);
-                }
+                } // Finish the current indexed update before advancing p.
 
                 best = BestIndex(personalBestFitness[s], problem.Sense);
                 Array.Copy(personalBest[s][best], bestComponent[s], length);
@@ -187,7 +187,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
                 StoppingDecision contextStop = context.EvaluateStopping(state);
                 if (contextStop.ShouldStop) return context.Complete(contextStop, state);
-            }
+            } // Finish the current indexed update before advancing s.
 
             state = new CooperativePsoState(
                 iteration, subSwarmCount, subSwarmSize, contextFitness);
@@ -195,24 +195,24 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumCpsoIterations",
                 "The configured CPSO-SK iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static double EvaluateContext(
         double[] vector,
         OptimizationContext<double[]> context,
         CooperativePsoState state)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         double value = context.Evaluate(vector, state);
         RequireFinite(value);
         return value;
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private static void BuildBalancedPartition(
         int dimension,
@@ -225,12 +225,12 @@ public sealed class CooperativeParticleSwarmOptimizer :
         int offset = 0;
 
         for (int group = 0; group < groups; group++)
-        {
+        { // Process the current item selected by the group index.
             int length = baseLength + (group < remainder ? 1 : 0);
             starts[group] = offset;
             lengths[group] = length;
             offset += length;
-        }
+        } // Finish the current indexed update before advancing group.
     }
 
     private static void Compose(
@@ -252,12 +252,12 @@ public sealed class CooperativeParticleSwarmOptimizer :
         Array.Copy(component, 0, context, start, length);
 
     private static double[][] CreateMatrix(int rows, int columns)
-    {
+    { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++)
             result[row] = new double[columns];
         return result;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
@@ -273,4 +273,4 @@ public sealed class CooperativeParticleSwarmOptimizer :
         if (!double.IsFinite(value))
             throw new InvalidOperationException("CPSO-SK requires finite objective values.");
     }
-}
+} // End the scope of the members that make up CooperativeParticleSwarmOptimizer.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuris
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class CaseBasedHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<CaseBasedHyperHeuristicParameters>
-{
+{ // Keep the implementation and owned state for CaseBasedHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -18,11 +18,11 @@ public sealed class CaseBasedHyperHeuristicOptimizer :
             Id = MetaheuristicAlgorithmIds.CaseBasedHyperHeuristic,
             Name = "Case-Based Heuristic Selection",
             Acronym = "CB-HH",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families =
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Hybrid,
@@ -34,7 +34,7 @@ public sealed class CaseBasedHyperHeuristicOptimizer :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     CaseBasedHyperHeuristicOptimizerReferences.Primary
@@ -52,7 +52,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         CaseBasedHyperHeuristicParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -71,7 +71,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         List<CaseRecord> cases = new();
 
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int selected = RetrieveCase(cases, domain.Describe(current.Solution), count, random);
@@ -95,11 +95,11 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                         current.Objective);
 
             trace.Add(domain.Heuristics[selected].Id);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return HyperHeuristicToolkit.Result(
             best, trace, evaluations, parameters.MaximumIterations, seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static int RetrieveCase(IReadOnlyList<CaseRecord> cases, IReadOnlyList<double> features, int count, IRandomSource random)
     {
@@ -108,4 +108,4 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     }
 
     private sealed record CaseRecord(double[] Features, int HeuristicIndex, double Reward);
-}
+} // End the scope of the members that make up CaseBasedHyperHeuristicOptimizer.

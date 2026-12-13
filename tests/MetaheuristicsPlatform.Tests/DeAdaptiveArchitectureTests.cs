@@ -28,9 +28,9 @@ public sealed class DeAdaptiveArchitectureTests
 
         buffers.AcceptTrial(1);
 
-        Assert.Equal(
-            trial,
-            buffers.GetParent(1));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            trial, // Supply the expected value from the fixture's contract.
+            buffers.GetParent(1)); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -51,15 +51,15 @@ public sealed class DeAdaptiveArchitectureTests
         for (int target = 0;
              target < 8;
              target++)
-        {
-            Assert.Equal(
-                new DeControlParameters(0.7, 0.9),
-                buffers.GetParent(target));
+        { // Process the current item selected by the target index.
+            Assert.Equal( // Compare the observed result with the value required by this scenario.
+                new DeControlParameters(0.7, 0.9), // Supply the expected value from the fixture's contract.
+                buffers.GetParent(target)); // Read the observed result to compare against the expectation.
 
-            Assert.Equal(
-                new DeControlParameters(0.7, 0.9),
-                buffers.GetTrial(target));
-        }
+            Assert.Equal( // Compare the observed result with the value required by this scenario.
+                new DeControlParameters(0.7, 0.9), // Supply the expected value from the fixture's contract.
+                buffers.GetTrial(target)); // Read the observed result to compare against the expectation.
+        } // Finish the current indexed update before advancing target.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -102,9 +102,9 @@ public sealed class DeAdaptiveArchitectureTests
             buffers,
             streams);
 
-        Assert.Equal(
-            new DeControlParameters(0.6, 0.4),
-            buffers.GetTrial(0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new DeControlParameters(0.6, 0.4), // Supply the expected value from the fixture's contract.
+            buffers.GetTrial(0)); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -133,19 +133,19 @@ public sealed class DeAdaptiveArchitectureTests
                 FunctionEvaluations = 1000
             };
 
-        Assert.Equal(
-            100,
-            policy.GetTargetPopulationSize(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            100, // Supply the expected value from the fixture's contract.
+            policy.GetTargetPopulationSize( // Read the observed result to compare against the expectation.
                 in start));
 
-        Assert.Equal(
-            52,
-            policy.GetTargetPopulationSize(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            52, // Supply the expected value from the fixture's contract.
+            policy.GetTargetPopulationSize( // Read the observed result to compare against the expectation.
                 in middle));
 
-        Assert.Equal(
-            4,
-            policy.GetTargetPopulationSize(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            4, // Supply the expected value from the fixture's contract.
+            policy.GetTargetPopulationSize( // Read the observed result to compare against the expectation.
                 in end));
     } // End the scenario after all assertions have been evaluated.
 
@@ -178,9 +178,9 @@ public sealed class DeAdaptiveArchitectureTests
             random,
             sampled);
 
-        Assert.Equal(
-            new[] { 1.0, 2.0 },
-            sampled);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new[] { 1.0, 2.0 }, // Supply the expected value from the fixture's contract.
+            sampled); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -199,7 +199,7 @@ public sealed class DeAdaptiveArchitectureTests
         for (int i = 0;
              i < 100;
              i++)
-        {
+        { // Process the current item selected by the i index.
             double[] vector =
                 new[]
                 {
@@ -216,30 +216,30 @@ public sealed class DeAdaptiveArchitectureTests
                 archive.Count,
                 1,
                 archive.Capacity);
-        }
+        } // Finish the current indexed update before advancing i.
 
-        Assert.Equal(
-            4,
-            archive.Count);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            4, // Supply the expected value from the fixture's contract.
+            archive.Count); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void AdaptiveReferences_ContainCanonicalDois()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "10.1109/TEVC.2006.872133",
-            DeAdaptiveReferences.BrestEtAl2006.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1109/TEVC.2006.872133", // Supply the expected value from the fixture's contract.
+            DeAdaptiveReferences.BrestEtAl2006.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.1109/TEVC.2009.2014613",
-            DeAdaptiveReferences.ZhangSanderson2009.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1109/TEVC.2009.2014613", // Supply the expected value from the fixture's contract.
+            DeAdaptiveReferences.ZhangSanderson2009.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.1109/CEC.2013.6557555",
-            DeAdaptiveReferences.TanabeFukunaga2013.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1109/CEC.2013.6557555", // Supply the expected value from the fixture's contract.
+            DeAdaptiveReferences.TanabeFukunaga2013.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "10.1109/CEC.2014.6900380",
-            DeAdaptiveReferences.TanabeFukunaga2014.Doi);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "10.1109/CEC.2014.6900380", // Supply the expected value from the fixture's contract.
+            DeAdaptiveReferences.TanabeFukunaga2014.Doi); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DeAdaptiveArchitectureTests.

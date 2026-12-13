@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -56,11 +56,11 @@ $requiredMarkers = @(
     "components/cma-es-components.html"
 )
 
-foreach ($marker in $requiredMarkers) {
+foreach ($marker in $requiredMarkers) { # Visit each required marker and report it precisely if absent.
     if (-not $readme.Contains($marker)) {
         throw "README historical compatibility: missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 # Aggregate counts are current-product invariants owned by Test-ReadmeQuality.ps1.
 # Historical algorithm validators may keep lower-bound catalog assertions, but they must

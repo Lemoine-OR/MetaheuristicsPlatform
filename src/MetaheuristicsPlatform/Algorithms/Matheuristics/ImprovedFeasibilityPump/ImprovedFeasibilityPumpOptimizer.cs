@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPum
 /// <remarks>Catalog applicability: MIP feasibility search where objective quality matters in addition to attaining integrality.</remarks>
 public sealed class ImprovedFeasibilityPumpOptimizer :
     IExactRepairMatheuristicOptimizer<ImprovedFeasibilityPumpParameters>
-{
+{ // Keep the implementation and owned state for ImprovedFeasibilityPumpOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -18,11 +18,11 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
             Id = MetaheuristicAlgorithmIds.ImprovedFeasibilityPump,
             Name = "Improved Feasibility Pump",
             Acronym = "IFP",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families =
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Decomposition,
@@ -33,7 +33,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     ImprovedFeasibilityPumpOptimizerReferences.Primary
@@ -51,7 +51,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         ImprovedFeasibilityPumpParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -83,7 +83,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
 
         while (relaxation is not null &&
                iteration < parameters.MaximumIterations)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             MatheuristicPoint rounded =
                 ExactRepairToolkit.RoundRelaxation(
                     domain,
@@ -123,7 +123,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                     : null;
 
             iteration++;
-        }
+        } // Return to the condition before attempting another pass.
 
         return ExactRepairToolkit.Result(
             best,
@@ -132,7 +132,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
             relaxationSolves,
             iteration,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest WeightedPumpStep(
         IReadOnlyList<double> target,
@@ -145,4 +145,4 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
             OriginalObjectiveWeight = objectiveWeight,
             NodeLimit = nodeLimit
         };
-}
+} // End the scope of the members that make up ImprovedFeasibilityPumpOptimizer.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Parameters;
 /// Parameter object for algorithms that require no algorithm-specific configuration.
 /// </summary>
 public sealed class NoMetaheuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for NoMetaheuristicParameters within this type.
     private NoMetaheuristicParameters()
     { // Establish the initial state of NoMetaheuristicParameters.
     } // Complete NoMetaheuristicParameters construction after its initialization steps.
@@ -16,4 +16,4 @@ public sealed class NoMetaheuristicParameters : IMetaheuristicParameters
     public void Validate()
     { // Check the preconditions handled by Validate.
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up NoMetaheuristicParameters.

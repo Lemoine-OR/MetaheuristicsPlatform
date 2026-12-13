@@ -20,20 +20,20 @@ public readonly record struct IteratedGreedyDestructionSizeContext(
 /// Selects the destruction size used by one Iterated Greedy cycle.
 /// </summary>
 public interface IIteratedGreedyDestructionSizePolicy
-{
+{ // Keep the implementation and owned state for IIteratedGreedyDestructionSizePolicy within this type.
     /// <summary>Selects the number of components to remove at the current search step.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The number of components selected for destruction.</returns>
     int SelectDestructionSize( // Selects the number of components to remove at the current search step.
         in IteratedGreedyDestructionSizeContext context); // Search state used by this operation.
-}
+} // End the scope of the members that make up IIteratedGreedyDestructionSizePolicy.
 
 /// <summary>
 /// Preserves the canonical fixed destruction size supplied by IteratedGreedyParameters.
 /// </summary>
 public sealed class FixedIteratedGreedyDestructionSizePolicy :
     IIteratedGreedyDestructionSizePolicy
-{
+{ // Keep the implementation and owned state for FixedIteratedGreedyDestructionSizePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static FixedIteratedGreedyDestructionSizePolicy Instance { get; } = new(); // Shared instance exposed by the component.
 
@@ -52,7 +52,7 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
 
         return context.BaseDestructionSize;
     }
-}
+} // End the scope of the members that make up FixedIteratedGreedyDestructionSizePolicy.
 
 /// <summary>
 /// Generic stagnation-responsive destruction-size controller.
@@ -61,7 +61,7 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
 /// </summary>
 public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
     IIteratedGreedyDestructionSizePolicy
-{
+{ // Keep the implementation and owned state for StagnationEscalatingIteratedGreedyDestructionSizePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="minimumDestructionSize">Lower bound on the number of components selected for destruction.</param>
     /// <param name="maximumDestructionSize">Upper bound on the number of components selected for destruction.</param>
@@ -108,7 +108,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
         in IteratedGreedyDestructionSizeContext context) // Search state used by this operation.
     {
         if (context.ConsecutiveNonImprovingIterations < 0)
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context),
                 "The stagnation counter cannot be negative.");
 
@@ -124,7 +124,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
             MaximumDestructionSize,
             requested);
     }
-}
+} // End the scope of the members that make up StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
 /// <summary>Improves the partial candidate after destruction and before reconstruction.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -149,7 +149,7 @@ public delegate void IteratedGreedyPartialSolutionImprovementDelegate<TSolution,
 /// scientifically valid partial-solution model.
 /// </summary>
 public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for IIteratedGreedyPartialSolutionImprovement within this type.
     /// <summary>Improves a partial solution before reconstruction.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
     /// <param name="removedComponents">Components removed during the preceding destruction.</param>
@@ -162,12 +162,12 @@ public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random, // Run-owned random source available to the operation.
         CancellationToken cancellationToken); // Token the operation may observe for cancellation.
-}
+} // End the scope of the members that make up IIteratedGreedyPartialSolutionImprovement.
 
 /// <summary>Delegate-backed partial-solution improvement hook.</summary>
 public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> :
     IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for DelegateIteratedGreedyPartialSolutionImprovement within this type.
     private readonly IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> _improvement;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -198,5 +198,5 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
             in removedComponents,
             problem,
             random,
-            cancellationToken);
-}
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+} // End the scope of the members that make up DelegateIteratedGreedyPartialSolutionImprovement.

@@ -38,7 +38,7 @@ public readonly record struct PathRelinkingExecutionOptions(
     PathRelinkingMoveSelectionStrategy MoveSelection,
     double PathFraction,
     double GreedyRandomizedAlpha)
-{
+{ // Keep the implementation and owned state for PathRelinkingExecutionOptions within this type.
     /// <summary>Canonical v0.30.x behavior.</summary>
     public static PathRelinkingExecutionOptions CanonicalForward { get; } =
         new(
@@ -80,4 +80,4 @@ public readonly record struct PathRelinkingExecutionOptions(
             throw new ArgumentOutOfRangeException(nameof(GreedyRandomizedAlpha));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up PathRelinkingExecutionOptions.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuri
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class GraphBasedHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<GraphBasedHyperHeuristicParameters>
-{
+{ // Keep the implementation and owned state for GraphBasedHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -18,11 +18,11 @@ public sealed class GraphBasedHyperHeuristicOptimizer :
             Id = MetaheuristicAlgorithmIds.GraphBasedHyperHeuristic,
             Name = "Graph-Based Hyper-Heuristic",
             Acronym = "GB-HH",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families =
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Hybrid,
@@ -34,7 +34,7 @@ public sealed class GraphBasedHyperHeuristicOptimizer :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     GraphBasedHyperHeuristicOptimizerReferences.Primary
@@ -52,7 +52,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         GraphBasedHyperHeuristicParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -72,13 +72,13 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         List<string> trace = new();
 
         for (int iteration=0; iteration<parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             SequenceEvaluation? chosen = null;
             string? chosenMove = null;
 
             for (int trial=0; trial<Math.Max(4,count); trial++)
-            {
+            { // Process the current item selected by the trial index.
                 int i=random.NextInt32(count);
                 int j;
                 do { j=random.NextInt32(count); } while(j==i);
@@ -91,7 +91,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                 if(tabu && !aspiration) continue;
                 if(chosen is null || HyperHeuristicToolkit.Better(candidate.Objective,chosen.Objective,domain.Sense))
                 { chosen=candidate; chosenMove=move; }
-            }
+            } // Finish the current indexed update before advancing trial.
 
             if(chosen is null || chosenMove is null) continue;
             current=chosen;
@@ -99,33 +99,33 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             tabuUntil[chosenMove]=iteration+parameters.TabuTenure;
             if(HyperHeuristicToolkit.Better(current.Objective,best.Objective,domain.Sense)) best=current;
             foreach(int index in permutation) trace.Add(domain.Heuristics[index].Id);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return new HyperHeuristicOptimizationResult(
             best.Solution,best.Objective,trace,evaluations,parameters.MaximumIterations,seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static SequenceEvaluation EvaluateHeuristicPermutation(
         IHyperHeuristicDomain domain,
         IReadOnlyList<int> permutation,
         IRandomSource random,
         ref int evaluations)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         IHyperHeuristicSolution solution=domain.CreateInitial(random);
         foreach(int index in permutation) domain.Heuristics[index].Apply(solution,random);
         double objective=domain.Evaluate(solution);
         if(!double.IsFinite(objective)) throw new InvalidOperationException("Graph-based hyper-heuristic evaluation must be finite.");
         evaluations++;
         return new SequenceEvaluation(permutation.ToArray(),solution,objective);
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     private static void Shuffle(Span<int> values, IRandomSource random)
     {
         for(int i=values.Length-1;i>0;i--)
-        {
+        { // Process the current item selected by the i index.
             int j=random.NextInt32(i+1);
             (values[i],values[j])=(values[j],values[i]);
-        }
+        } // Finish the current indexed update before advancing i.
     }
 
     private static string MoveKey(int first,int second)
@@ -136,7 +136,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     }
 
     private sealed class SequenceEvaluation
-    {
+    { // Keep the implementation and owned state for SequenceEvaluation within this type.
         public SequenceEvaluation(int[] permutation,IHyperHeuristicSolution solution,double objective)
         { // Establish the initial state of SequenceEvaluation.
             Permutation=permutation; Solution=solution.Clone(); Objective=objective;
@@ -144,5 +144,5 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         public int[] Permutation { get; }
         public IHyperHeuristicSolution Solution { get; }
         public double Objective { get; }
-    }
-}
+    } // End the scope of the members that make up SequenceEvaluation.
+} // End the scope of the members that make up GraphBasedHyperHeuristicOptimizer.

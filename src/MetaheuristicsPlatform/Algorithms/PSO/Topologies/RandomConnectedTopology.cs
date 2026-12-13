@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// then additional undirected edges are sampled independently.
 /// </summary>
 public sealed class RandomConnectedTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for RandomConnectedTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="extraEdgeProbability">Probability of adding an edge beyond the required connected structure.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
@@ -46,7 +46,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -57,32 +57,32 @@ public sealed class RandomConnectedTopology : IPsoTopology
         Shuffle(order, random);
 
         for (int i = 1; i < n; i++)
-        {
+        { // Process the current item selected by the i index.
             int parent = order[random.NextInt32(i)];
             builder.AddEdge(order[i], parent);
-        }
+        } // Finish the current indexed update before advancing i.
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             for (int j = i + 1; j < n; j++)
-            {
+            { // Process the current item selected by the j index.
                 if (random.NextDouble() < ExtraEdgeProbability)
                 {
                     builder.AddEdge(i, j);
                 }
-            }
-        }
+            } // Finish the current indexed update before advancing j.
+        } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static void Shuffle(int[] values, IRandomSource random)
     {
         for (int i = values.Length - 1; i > 0; i--)
-        {
+        { // Process the current item selected by the i index.
             int j = random.NextInt32(i + 1);
             (values[i], values[j]) = (values[j], values[i]);
-        }
+        } // Finish the current indexed update before advancing i.
     }
-}
+} // End the scope of the members that make up RandomConnectedTopology.

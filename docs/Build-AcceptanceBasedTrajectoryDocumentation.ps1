@@ -2,17 +2,17 @@
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
     [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site") # Default generated site output to the repository's documentation directory.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Html([string]$Value) { [System.Net.WebUtility]::HtmlEncode($Value) }
-function Write-Utf8File([string]$p,[string]$c) {
+function Write-Utf8File([string]$p,[string]$c) { # Define how the script writes generated text to disk.
     $d=Split-Path -Parent $p
     if ($d -and -not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
     [System.IO.File]::WriteAllText($p,$c,[System.Text.UTF8Encoding]::new($false))
-}
+} # Finish the write before subsequent steps consume the generated artifact.
 
 $catalogPath=Join-Path $Root "docs\acceptance-based-trajectory-catalog.json"
 $catalog=[System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8)|ConvertFrom-Json

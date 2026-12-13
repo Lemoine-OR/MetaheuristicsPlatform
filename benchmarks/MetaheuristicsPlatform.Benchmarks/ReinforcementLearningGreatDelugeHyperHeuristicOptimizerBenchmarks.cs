@@ -15,7 +15,7 @@ public class ReinforcementLearningGreatDelugeHyperHeuristicOptimizerBenchmarks
     public double Optimize()
     {
         return new ReinforcementLearningGreatDelugeHyperHeuristicOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new ReinforcementLearningGreatDelugeHyperHeuristicParameters
                 {
@@ -23,7 +23,7 @@ public class ReinforcementLearningGreatDelugeHyperHeuristicOptimizerBenchmarks
                 },
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .BestObjective;
     }

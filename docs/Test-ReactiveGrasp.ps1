@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -16,7 +16,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 function Require-Contains(
     [string]$Relative,
@@ -24,12 +24,12 @@ function Require-Contains(
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
-    foreach ($marker in $Markers) {
+    foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if (-not $text.Contains($marker)) {
             throw "Reactive GRASP validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -40,67 +40,67 @@ if ([version]([string]$version.version) -lt [version]"0.29.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\ReactiveGraspOptimizer.cs" @(
-        'Id = "reactive-grasp-prais-ribeiro-2000"',
-        "PraisRibeiroReactiveAlphaController",
-        "MetaheuristicMechanism.Adaptive",
-        "controller.Observe",
-        "context.CompleteIteration",
-        "MaximumReactiveGraspIterations"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\ReactiveGraspOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        'Id = "reactive-grasp-prais-ribeiro-2000"', # Require this specific source or documentation marker in the checked file.
+        "PraisRibeiroReactiveAlphaController", # Require this specific source or documentation marker in the checked file.
+        "MetaheuristicMechanism.Adaptive", # Require this specific source or documentation marker in the checked file.
+        "controller.Observe", # Require this specific source or documentation marker in the checked file.
+        "context.CompleteIteration", # Require this specific source or documentation marker in the checked file.
+        "MaximumReactiveGraspIterations" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\PraisRibeiroReactiveAlphaController.cs" @(
-        "_bestObjective / average",
-        "average / _bestObjective",
-        "_probabilities[i] *= inverse",
-        "_distinctObserved == _alphas.Length",
-        "strictly positive objective values"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\PraisRibeiroReactiveAlphaController.cs" @( # Resolve this input relative to the repository before testing its content.
+        "_bestObjective / average", # Require this specific source or documentation marker in the checked file.
+        "average / _bestObjective", # Require this specific source or documentation marker in the checked file.
+        "_probabilities[i] *= inverse", # Require this specific source or documentation marker in the checked file.
+        "_distinctObserved == _alphas.Length", # Require this specific source or documentation marker in the checked file.
+        "strictly positive objective values" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\ReactiveGraspParameters.cs" @(
-        "AlphaValues",
-        "ProbabilityUpdatePeriod",
-        "MaximumConstructionSteps",
-        "0.0, 0.1, 0.2"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\ReactiveGraspParameters.cs" @( # Resolve this input relative to the repository before testing its content.
+        "AlphaValues", # Require this specific source or documentation marker in the checked file.
+        "ProbabilityUpdatePeriod", # Require this specific source or documentation marker in the checked file.
+        "MaximumConstructionSteps", # Require this specific source or documentation marker in the checked file.
+        "0.0, 0.1, 0.2" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspReferences.cs" @(
-        "PraisRibeiro2000",
-        "10.1287/ijoc.12.3.164.12639"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspReferences.cs" @( # Resolve this input relative to the repository before testing its content.
+        "PraisRibeiro2000", # Require this specific source or documentation marker in the checked file.
+        "10.1287/ijoc.12.3.164.12639" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspOptimizer.cs" @(
-        "context.CompleteIteration"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        "context.CompleteIteration" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\ReactiveGraspTests.cs" @(
-        "MinimizationRatioUpdateFavorsLowerAverageObjective",
-        "MaximizationMirrorRatioFavorsHigherAverageObjective",
-        "CanonicalRatioUpdateRejectsZeroOrNegativeObjectives",
-        "ReactiveOptimizerUsesCommonIterationStoppingLifecycle",
-        "CanonicalGraspNowUsesCommonIterationStoppingLifecycle",
-        "StableIdAndRuntimeCatalogExposeReactiveGrasp"
-    )
+    "tests\MetaheuristicsPlatform.Tests\ReactiveGraspTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "MinimizationRatioUpdateFavorsLowerAverageObjective", # Require this specific source or documentation marker in the checked file.
+        "MaximizationMirrorRatioFavorsHigherAverageObjective", # Require this specific source or documentation marker in the checked file.
+        "CanonicalRatioUpdateRejectsZeroOrNegativeObjectives", # Require this specific source or documentation marker in the checked file.
+        "ReactiveOptimizerUsesCommonIterationStoppingLifecycle", # Require this specific source or documentation marker in the checked file.
+        "CanonicalGraspNowUsesCommonIterationStoppingLifecycle", # Require this specific source or documentation marker in the checked file.
+        "StableIdAndRuntimeCatalogExposeReactiveGrasp" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-        '"reactive-grasp-prais-ribeiro-2000"'
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
+        '"reactive-grasp-prais-ribeiro-2000"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
-        '"reactive-grasp-prais-ribeiro-2000"',
-        '"constructive-methods"',
-        '"10.1287/ijoc.12.3.164.12639"'
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
+        '"reactive-grasp-prais-ribeiro-2000"', # Require this specific source or documentation marker in the checked file.
+        '"constructive-methods"', # Require this specific source or documentation marker in the checked file.
+        '"10.1287/ijoc.12.3.164.12639"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\pages\algorithms\reactive-grasp-prais-ribeiro-2000.md" @(
+    "docs\pages\algorithms\reactive-grasp-prais-ribeiro-2000.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
         "## Complexity", # Require an account of computational cost.
@@ -115,10 +115,10 @@ Require-Contains `
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "reactive-grasp-prais-ribeiro-2000",
-        "10.1287/ijoc.12.3.164.12639",
-        "\f["
-    )
+        "reactive-grasp-prais-ribeiro-2000", # Require this specific source or documentation marker in the checked file.
+        "10.1287/ijoc.12.3.164.12639", # Require the recorded publication DOI to remain present.
+        "\f[" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\grasp-catalog.json") |
@@ -151,12 +151,12 @@ if (@($algorithms | Where-Object id -eq "reactive-grasp-prais-ribeiro-2000").Cou
 }
 
 Require-Contains `
-    "README.md" @(
-        "public algorithms",
-        "### Constructive methods",
-        "grasp-feo-resende-1995",
-        "reactive-grasp-prais-ribeiro-2000"
-    )
+    "README.md" @( # Resolve this input relative to the repository before testing its content.
+        "public algorithms", # Require this specific source or documentation marker in the checked file.
+        "### Constructive methods", # Require the named section in the checked documentation.
+        "grasp-feo-resende-1995", # Require this specific source or documentation marker in the checked file.
+        "reactive-grasp-prais-ribeiro-2000" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Write-Host `
     "Reactive GRASP validation passed: Prais-Ribeiro adaptive alpha probabilities + exact common iteration lifecycle." `

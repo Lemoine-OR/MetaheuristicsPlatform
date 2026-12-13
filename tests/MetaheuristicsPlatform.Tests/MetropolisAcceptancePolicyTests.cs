@@ -14,9 +14,9 @@ public sealed class MetropolisAcceptancePolicyTests
                 degradation: 2.0,
                 temperature: 2.0);
 
-        Assert.Equal(
-            Math.Exp(-1.0),
-            probability,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            Math.Exp(-1.0), // Supply the expected value from the fixture's contract.
+            probability, // Read the observed result to compare against the expectation.
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -48,9 +48,9 @@ public sealed class MetropolisAcceptancePolicyTests
         double candidate,
         double expected)
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            expected,
-            MetropolisAcceptancePolicy.ComputeDegradation(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            MetropolisAcceptancePolicy.ComputeDegradation( // Read the observed result to compare against the expectation.
                 sense,
                 current,
                 candidate));
@@ -72,9 +72,9 @@ public sealed class MetropolisAcceptancePolicyTests
                     degradation: 5.0,
                     temperature);
 
-        Assert.Equal(
-            0.8,
-            recovered,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.8, // Supply the expected value from the fixture's contract.
+            recovered, // Read the observed result to compare against the expectation.
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for MetropolisAcceptancePolicyTests.

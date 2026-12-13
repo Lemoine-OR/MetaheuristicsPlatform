@@ -10,10 +10,10 @@ namespace MetaheuristicsPlatform.Core;
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public interface IMetaheuristic<TSolution>
-{
+{ // Keep the implementation and owned state for IMetaheuristic within this type.
     /// <summary>Gets metadata and scientific classification for this algorithm implementation.</summary>
     MetaheuristicDescriptor Descriptor { get; } // Gets metadata and scientific classification for this algorithm implementation.
-}
+} // End the scope of the members that make up IMetaheuristic.
 
 /// <summary>
 /// Strongly typed execution contract for a metaheuristic.
@@ -22,7 +22,7 @@ public interface IMetaheuristic<TSolution>
 /// <typeparam name="TParameters">Algorithm-specific parameter type.</typeparam>
 public interface IMetaheuristic<TSolution, TParameters> : IMetaheuristic<TSolution>
     where TParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IMetaheuristic within this type.
     /// <summary>Creates the recommended default algorithm-specific parameters.</summary>
     TParameters CreateDefaultParameters(); // Creates the recommended default algorithm-specific parameters.
 
@@ -35,4 +35,4 @@ public interface IMetaheuristic<TSolution, TParameters> : IMetaheuristic<TSoluti
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
         CancellationToken cancellationToken = default);
-}
+} // End the scope of the members that make up IMetaheuristic.

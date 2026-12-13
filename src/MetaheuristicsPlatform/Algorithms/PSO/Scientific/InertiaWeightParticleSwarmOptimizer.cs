@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using the 1998 constant inertia-weight PSO mechanism</remarks>
 public sealed class InertiaWeightParticleSwarmOptimizer :
     IMetaheuristic<double[], InertiaWeightPsoParameters>
-{
+{ // Keep the implementation and owned state for InertiaWeightParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -48,24 +48,24 @@ public sealed class InertiaWeightParticleSwarmOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         return ScientificCanonicalPsoRunner.Optimize(
             Descriptor,
             "Shi-Eberhart-1998-constant-inertia",
-            problem,
+            problem, // Supply the objective, search space, and optimization sense for this run.
             parameters.SwarmSize,
             parameters.MaximumIterations,
             parameters.CognitiveCoefficient,
             parameters.SocialCoefficient,
             parameters.InitialVelocityRangeFraction,
             new ConstantInertiaDynamics(parameters.InertiaWeight),
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
+            solutionCloner, // Use the selected cloning policy when a solution snapshot must be retained.
+            stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.
+            options, // Forward the run-wide controls without rechoosing the seed.
+            callback, // Forward the observer for the optimization lifecycle.
             cancellationToken);
-    }
-}
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up InertiaWeightParticleSwarmOptimizer.

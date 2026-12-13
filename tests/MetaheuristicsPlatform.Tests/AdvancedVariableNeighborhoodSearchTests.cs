@@ -224,17 +224,17 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void PublicAlgorithmIdsExposeAdvancedVariableNeighborhoodMethods()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "reduced-variable-neighborhood-search",
-            MetaheuristicAlgorithmIds.ReducedVariableNeighborhoodSearch);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "reduced-variable-neighborhood-search", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.ReducedVariableNeighborhoodSearch); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "general-variable-neighborhood-search",
-            MetaheuristicAlgorithmIds.GeneralVariableNeighborhoodSearch);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "general-variable-neighborhood-search", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.GeneralVariableNeighborhoodSearch); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "skewed-variable-neighborhood-search-hansen-mladenovic-2001",
-            MetaheuristicAlgorithmIds.SkewedVariableNeighborhoodSearch);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "skewed-variable-neighborhood-search-hansen-mladenovic-2001", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.SkewedVariableNeighborhoodSearch); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -256,12 +256,12 @@ public sealed class AdvancedVariableNeighborhoodSearchTests
             new IdentityLocalSearch(),
             new AbsoluteDistance());
 
-        Assert.Contains(
-            rvns.Descriptor.References,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            rvns.Descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => reference.Doi == "10.1007/s13675-016-0075-x");
 
-        Assert.Contains(
-            svns.Descriptor.References,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            svns.Descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => reference.Doi == "10.1016/S0377-2217(00)00100-4");
     } // End the scenario after all assertions have been evaluated.
 

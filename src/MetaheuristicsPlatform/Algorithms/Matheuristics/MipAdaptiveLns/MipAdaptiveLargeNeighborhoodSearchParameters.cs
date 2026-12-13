@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns;
 
 /// <summary>Defines the settings passed to the Mip Adaptive Large Neighborhood Search implementation.</summary>
 public sealed class MipAdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for MipAdaptiveLargeNeighborhoodSearchParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 16; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured destroy fraction for the search.</summary>
@@ -23,4 +23,4 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchParameters : IMetaheuristi
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up MipAdaptiveLargeNeighborhoodSearchParameters.

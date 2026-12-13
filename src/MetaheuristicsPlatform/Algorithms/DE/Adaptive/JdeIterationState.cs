@@ -12,11 +12,11 @@ public readonly record struct JdeIterationState(
     int AcceptedTrials, // Number of differential evolution trials accepted by selection.
     double MeanDifferentialWeight, // Mean differential weight recorded for the iteration.
     double MeanCrossoverProbability) // Mean crossover probability recorded for the iteration.
-{
+{ // Keep the implementation and owned state for JdeIterationState within this type.
     /// <summary>Fraction of trials accepted in the recorded population, or zero when it is empty.</summary>
     public double AcceptanceRatio =>
         PopulationSize == 0
             ? 0.0
             : (double)AcceptedTrials /
               PopulationSize;
-}
+} // End the scope of the members that make up JdeIterationState.

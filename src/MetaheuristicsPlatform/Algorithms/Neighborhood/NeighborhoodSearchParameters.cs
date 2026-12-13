@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
 /// <summary>Parameters shared by first- and best-improvement local search.</summary>
 public sealed class LocalSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for LocalSearchParameters within this type.
     /// <summary>Maximum number of improving moves accepted by the standalone descent.</summary>
     public int MaximumAcceptedMoves { get; init; } = int.MaxValue; // Maximum number of improving moves accepted by the standalone descent.
 
@@ -16,11 +16,11 @@ public sealed class LocalSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumAcceptedMoves));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LocalSearchParameters.
 
 /// <summary>Parameters for sequential multi-start local search.</summary>
 public sealed class MultiStartLocalSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for MultiStartLocalSearchParameters within this type.
     /// <summary>
     /// Maximum number of independently generated starts. This is an algorithmic safety cap;
     /// problem-dependent stopping criteria remain available through the common platform lifecycle.
@@ -35,11 +35,11 @@ public sealed class MultiStartLocalSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumStarts));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up MultiStartLocalSearchParameters.
 
 /// <summary>Parameters for the Lourenço-Martin-Stützle iterated-local-search framework.</summary>
 public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IteratedLocalSearchParameters within this type.
     /// <summary>
     /// Maximum number of perturbation/local-search cycles after the initial descent.
     /// </summary>
@@ -62,4 +62,4 @@ public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(Acceptance));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up IteratedLocalSearchParameters.

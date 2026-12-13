@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic;
 /// </summary>
 public sealed class MemeticAlgorithmOptimizer<TSolution> :
     IMetaheuristic<TSolution,MemeticAlgorithmParameters>
-{
+{ // Keep the implementation and owned state for MemeticAlgorithmOptimizer within this type.
     private readonly MemeticGeneticExecutionExtension<TSolution> _memeticExtension;
     private readonly GenerationalGeneticAlgorithmOptimizer<TSolution> _engine;
 
@@ -92,7 +92,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             MetaheuristicFamily.Evolutionary |
             MetaheuristicFamily.LocalSearch |
             MetaheuristicFamily.Hybrid,
-        Mechanisms =
+        Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.EvolutionaryOperators |
             MetaheuristicMechanism.Hybrid |
             MetaheuristicMechanism.Adaptive,
@@ -104,7 +104,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             SearchSpaceKind.Combinatorial |
             SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References =
+        References = // Associate the descriptor with its existing scientific reference records.
         [
             MemeticAlgorithmReferences.Moscato1989,
             MemeticAlgorithmReferences.KrasnogorSmith2005
@@ -132,19 +132,19 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         _memeticExtension.Reset();
 
         return _engine.Optimize(
-            problem,
+            problem, // Supply the objective, search space, and optimization sense for this run.
             parameters.GeneticAlgorithm,
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
+            solutionCloner, // Use the selected cloning policy when a solution snapshot must be retained.
+            stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.
+            options, // Forward the run-wide controls without rechoosing the seed.
+            callback, // Forward the observer for the optimization lifecycle.
             cancellationToken);
-    }
-}
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up MemeticAlgorithmOptimizer.

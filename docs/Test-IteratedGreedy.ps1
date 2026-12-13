@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -15,16 +15,16 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
-function Require-Contains([string]$Relative,[string[]]$Markers) {
+function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
-    foreach($marker in $Markers) {
+    foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if(-not $text.Contains($marker)) {
             throw "Iterated Greedy validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
 if([version]([string]$version.version) -lt [version]"0.37.0") {
@@ -32,47 +32,47 @@ if([version]([string]$version.version) -lt [version]"0.37.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyContracts.cs" @(
-        "IIteratedGreedyDestruction",
-        "IIteratedGreedyConstruction",
-        "DelegateIteratedGreedyDestruction",
-        "DelegateIteratedGreedyConstruction"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyContracts.cs" @( # Resolve this input relative to the repository before testing its content.
+        "IIteratedGreedyDestruction", # Require this specific source or documentation marker in the checked file.
+        "IIteratedGreedyConstruction", # Require this specific source or documentation marker in the checked file.
+        "DelegateIteratedGreedyDestruction", # Require this specific source or documentation marker in the checked file.
+        "DelegateIteratedGreedyConstruction" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyAcceptance.cs" @(
-        "ImprovingOnlyIteratedGreedyAcceptancePolicy",
-        "ConstantTemperatureIteratedGreedyAcceptancePolicy",
-        "Math.Exp(-context.Degradation / Temperature)",
-        "TrajectoryObjectiveComparison.ComputeDegradation"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyAcceptance.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ImprovingOnlyIteratedGreedyAcceptancePolicy", # Require this specific source or documentation marker in the checked file.
+        "ConstantTemperatureIteratedGreedyAcceptancePolicy", # Require this specific source or documentation marker in the checked file.
+        "Math.Exp(-context.Degradation / Temperature)", # Require this specific source or documentation marker in the checked file.
+        "TrajectoryObjectiveComparison.ComputeDegradation" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyOptimizer.cs" @(
-        "iterated-greedy-ruiz-stutzle-2007",
-        "IIteratedGreedyDestruction",
-        "IIteratedGreedyConstruction",
-        "ILocalSearchProcedure",
-        "_destruction.Destroy",
-        "_construction.Reconstruct",
-        "context.Evaluate(",
-        "candidate,",
-        "_acceptance.ShouldAccept",
-        "IteratedGreedyReferences.RuizStutzle2007",
-        "IteratedGreedyReferences.StutzleRuiz2025"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        "iterated-greedy-ruiz-stutzle-2007", # Require this specific source or documentation marker in the checked file.
+        "IIteratedGreedyDestruction", # Require this specific source or documentation marker in the checked file.
+        "IIteratedGreedyConstruction", # Require this specific source or documentation marker in the checked file.
+        "ILocalSearchProcedure", # Require this specific source or documentation marker in the checked file.
+        "_destruction.Destroy", # Require this specific source or documentation marker in the checked file.
+        "_construction.Reconstruct", # Require this specific source or documentation marker in the checked file.
+        "context.Evaluate(", # Require this specific source or documentation marker in the checked file.
+        "candidate,", # Require this specific source or documentation marker in the checked file.
+        "_acceptance.ShouldAccept", # Require this specific source or documentation marker in the checked file.
+        "IteratedGreedyReferences.RuizStutzle2007", # Require this specific source or documentation marker in the checked file.
+        "IteratedGreedyReferences.StutzleRuiz2025" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\IteratedGreedyTests.cs" @(
-        "DestructionPrecedesReconstructionAndImprovingCandidateIsAccepted",
-        "PartialSolutionIsNeverEvaluatedBeforeReconstruction",
-        "OptionalLocalSearchRunsOnInitialAndReconstructedSolutions",
-        "ConstantTemperatureAcceptanceMirrorsMaximization",
-        "StableIdAndCatalogExposeIteratedGreedy"
-    )
+    "tests\MetaheuristicsPlatform.Tests\IteratedGreedyTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "DestructionPrecedesReconstructionAndImprovingCandidateIsAccepted", # Require this specific source or documentation marker in the checked file.
+        "PartialSolutionIsNeverEvaluatedBeforeReconstruction", # Require this specific source or documentation marker in the checked file.
+        "OptionalLocalSearchRunsOnInitialAndReconstructedSolutions", # Require this specific source or documentation marker in the checked file.
+        "ConstantTemperatureAcceptanceMirrorsMaximization", # Require this specific source or documentation marker in the checked file.
+        "StableIdAndCatalogExposeIteratedGreedy" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\pages\algorithms\iterated-greedy-ruiz-stutzle-2007.md" @(
+    "docs\pages\algorithms\iterated-greedy-ruiz-stutzle-2007.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
         "## Complexity", # Require an account of computational cost.
@@ -87,17 +87,17 @@ Require-Contains `
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "10.1016/j.ejor.2005.12.009",
-        "10.1007/978-3-032-00385-0_10",
-        "10.1016/j.omega.2018.03.004",
-        "10.1016/j.cie.2017.06.025",
-        "10.1016/j.asoc.2020.106629"
-    )
+        "10.1016/j.ejor.2005.12.009", # Require the recorded publication DOI to remain present.
+        "10.1007/978-3-032-00385-0_10", # Require the recorded publication DOI to remain present.
+        "10.1016/j.omega.2018.03.004", # Require the recorded publication DOI to remain present.
+        "10.1016/j.cie.2017.06.025", # Require the recorded publication DOI to remain present.
+        "10.1016/j.asoc.2020.106629" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-        "iterated-greedy-ruiz-stutzle-2007"
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
+        "iterated-greedy-ruiz-stutzle-2007" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json
 $entry = @(
@@ -118,7 +118,7 @@ if(-not [bool]$entry[0].requiresComposition) {
 }
 
 Require-Contains "README.md" @(
-    "iterated-greedy-ruiz-stutzle-2007"
-)
+    "iterated-greedy-ruiz-stutzle-2007" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Write-Host "Iterated Greedy validation passed: generic Ruiz-Stutzle destruction/reconstruction core executable; optional local search and constant-temperature acceptance supported; advanced components may be layered by later releases." -ForegroundColor Green

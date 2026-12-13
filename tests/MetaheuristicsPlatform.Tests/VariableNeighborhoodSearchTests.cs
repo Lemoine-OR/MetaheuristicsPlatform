@@ -159,13 +159,13 @@ public sealed class VariableNeighborhoodSearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void PublicAlgorithmIdsExposeVariableNeighborhoodMethods()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "variable-neighborhood-descent",
-            MetaheuristicAlgorithmIds.VariableNeighborhoodDescent);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "variable-neighborhood-descent", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.VariableNeighborhoodDescent); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "variable-neighborhood-search-mladenovic-hansen",
-            MetaheuristicAlgorithmIds.VariableNeighborhoodSearch);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "variable-neighborhood-search-mladenovic-hansen", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.VariableNeighborhoodSearch); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -179,11 +179,11 @@ public sealed class VariableNeighborhoodSearchTests
             },
             new IdentityLocalSearch());
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1016/S0305-0548(97)00031-2");
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1016/S0377-2217(00)00100-4");
     } // End the scenario after all assertions have been evaluated.

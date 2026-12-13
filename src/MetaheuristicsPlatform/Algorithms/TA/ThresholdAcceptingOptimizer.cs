@@ -28,7 +28,7 @@ public sealed class ThresholdAcceptingOptimizer<
     IMetaheuristic<
         TSolution,
         ThresholdAcceptingParameters>
-{
+{ // Keep the implementation and owned state for ThresholdAcceptingOptimizer within this type.
     private readonly IThresholdAcceptingInitialSolutionGenerator<TSolution>
         _initialSolutionGenerator;
 
@@ -98,7 +98,7 @@ public sealed class ThresholdAcceptingOptimizer<
             Families =
                 MetaheuristicFamily.TrajectoryBased |
                 MetaheuristicFamily.LocalSearch,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
                 MetaheuristicMechanism.Trajectory,
             SearchSpaces =
@@ -110,7 +110,7 @@ public sealed class ThresholdAcceptingOptimizer<
                 SearchSpaceKind.Mixed,
             IsStochastic =
                 true,
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 ThresholdAcceptingReferences.DueckScheuer1990,
                 ThresholdAcceptingReferences.WinkerFang1997
@@ -140,7 +140,7 @@ public sealed class ThresholdAcceptingOptimizer<
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -156,7 +156,7 @@ public sealed class ThresholdAcceptingOptimizer<
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         TSolution solution =
             _initialSolutionGenerator.Create(
@@ -226,7 +226,7 @@ public sealed class ThresholdAcceptingOptimizer<
             initialState);
 
         double currentObjective =
-            context.Evaluate(
+            context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                 solution,
                 initialState);
 
@@ -241,15 +241,15 @@ public sealed class ThresholdAcceptingOptimizer<
                 consecutiveSamplingFailures);
 
         StoppingDecision stop =
-            context.EvaluateStopping(
-                state);
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return
                 context.Complete(
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
         }
 
         if (parameters.StopAtMinimumThreshold &&
@@ -260,13 +260,13 @@ public sealed class ThresholdAcceptingOptimizer<
                     StoppingDecision.Stop(
                         "MinimumThreshold",
                         "The Threshold Accepting threshold is already at the configured minimum."),
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
         }
 
         long transitionIndex = 0;
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(
@@ -294,19 +294,19 @@ public sealed class ThresholdAcceptingOptimizer<
                             StoppingDecision.Stop(
                                 "NeighborhoodExhausted",
                                 "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
-                            state);
+                            state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
 
                 stop =
-                    context.EvaluateStopping(
-                        state);
+                    context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
                     return
                         context.Complete(
-                            stop,
-                            state);
+                            stop, // Attach the current termination decision when finalizing the run.
+                            state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
 
                 continue;
@@ -327,7 +327,7 @@ public sealed class ThresholdAcceptingOptimizer<
                     transitionIndex,
                     problem.Sense,
                     context.Random,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
                 context,
@@ -368,13 +368,13 @@ public sealed class ThresholdAcceptingOptimizer<
                 if (!double.IsFinite(nextThreshold) ||
                     nextThreshold < 0.0)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The Threshold Accepting schedule returned a non-finite or negative threshold.");
                 }
 
                 if (nextThreshold > threshold)
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The v0.33 monotone Threshold Accepting schedule returned a threshold larger than the current threshold. Non-monotone threshold control is reserved for dedicated acceptance methods.");
                 }
 
@@ -409,22 +409,22 @@ public sealed class ThresholdAcceptingOptimizer<
                         StoppingDecision.Stop(
                             "MinimumThreshold",
                             "The Threshold Accepting threshold reached the configured minimum."),
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
             stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return
                     context.Complete(
-                        stop,
-                        state);
+                        stop, // Attach the current termination decision when finalizing the run.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     private static ThresholdAcceptingState CreateState(
         double currentObjective,
@@ -448,4 +448,4 @@ public sealed class ThresholdAcceptingOptimizer<
             statistics.DeltaEvaluations,
             statistics.FullEvaluations,
             consecutiveSamplingFailures);
-}
+} // End the scope of the members that make up ThresholdAcceptingOptimizer.

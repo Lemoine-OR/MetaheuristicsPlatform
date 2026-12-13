@@ -18,7 +18,7 @@ namespace MetaheuristicsPlatform.Trajectory;
 public sealed class ClonedTrajectoryStepExecutor<
     TSolution,
     TMove>
-{
+{ // Keep the implementation and owned state for ClonedTrajectoryStepExecutor within this type.
     private readonly IMoveOperator<
         TSolution,
         TMove> _moveOperator;
@@ -206,4 +206,4 @@ public sealed class ClonedTrajectoryStepExecutor<
                 Quality:
                     fullContext.Quality);
     }
-}
+} // End the scope of the members that make up ClonedTrajectoryStepExecutor.

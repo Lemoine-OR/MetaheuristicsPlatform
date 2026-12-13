@@ -15,7 +15,7 @@ public class CaseBasedHyperHeuristicOptimizerBenchmarks
     public double Optimize()
     {
         return new CaseBasedHyperHeuristicOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new CaseBasedHyperHeuristicParameters
                 {
@@ -23,7 +23,7 @@ public class CaseBasedHyperHeuristicOptimizerBenchmarks
                 },
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .BestObjective;
     }

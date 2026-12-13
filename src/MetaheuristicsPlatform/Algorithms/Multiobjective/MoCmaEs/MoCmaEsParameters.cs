@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs;
 /// <summary>Defines the settings passed to the Mo Cma Es implementation.</summary>
 public sealed class MoCmaEsParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for MoCmaEsParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 40; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
@@ -29,4 +29,4 @@ public sealed class MoCmaEsParameters : IMetaheuristicParameters
         if (!double.IsFinite(SuccessTarget) || SuccessTarget <= 0 || SuccessTarget >= 1) throw new ArgumentOutOfRangeException(nameof(SuccessTarget));
         if (!double.IsFinite(StepSizeDamping) || StepSizeDamping <= 0) throw new ArgumentOutOfRangeException(nameof(StepSizeDamping));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up MoCmaEsParameters.

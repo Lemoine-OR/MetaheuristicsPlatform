@@ -10,9 +10,9 @@ public sealed class PsoDynamicsTests
         double chi =
             PsoConstrictionFactor.Compute(4.10);
 
-        Assert.Equal(
-            0.7298437881283576,
-            chi,
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.7298437881283576, // Supply the expected value from the fixture's contract.
+            chi, // Read the observed result to compare against the expectation.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -25,13 +25,13 @@ public sealed class PsoDynamicsTests
         PsoVelocityCoefficients coefficients =
             dynamics.GetCoefficients(100);
 
-        Assert.Equal(
-            0.7,
-            coefficients.PreviousVelocityMultiplier);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.7, // Supply the expected value from the fixture's contract.
+            coefficients.PreviousVelocityMultiplier); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1.0,
-            coefficients.AttractionMultiplier);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1.0, // Supply the expected value from the fixture's contract.
+            coefficients.AttractionMultiplier); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -43,21 +43,21 @@ public sealed class PsoDynamicsTests
                 0.4,
                 100);
 
-        Assert.Equal(
-            0.9,
-            dynamics.GetCoefficients(0)
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.9, // Supply the expected value from the fixture's contract.
+            dynamics.GetCoefficients(0) // Read the observed result to compare against the expectation.
                 .PreviousVelocityMultiplier,
             12);
 
-        Assert.Equal(
-            0.65,
-            dynamics.GetCoefficients(50)
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.65, // Supply the expected value from the fixture's contract.
+            dynamics.GetCoefficients(50) // Read the observed result to compare against the expectation.
                 .PreviousVelocityMultiplier,
             12);
 
-        Assert.Equal(
-            0.4,
-            dynamics.GetCoefficients(200)
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.4, // Supply the expected value from the fixture's contract.
+            dynamics.GetCoefficients(200) // Read the observed result to compare against the expectation.
                 .PreviousVelocityMultiplier,
             12);
     } // End the scenario after all assertions have been evaluated.

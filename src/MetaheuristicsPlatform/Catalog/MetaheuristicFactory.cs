@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Catalog;
 /// This preserves strong typing instead of returning a weak common object API.
 /// </remarks>
 public static class MetaheuristicFactory
-{
+{ // Keep the implementation and owned state for MetaheuristicFactory within this type.
     private static readonly ConcurrentDictionary<string, Func<object>>
         Registrations =
         new(StringComparer.Ordinal);
@@ -549,7 +549,7 @@ public static class MetaheuristicFactory
                 id,
                 boxedFactory))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"A factory is already registered for algorithm id '{id}'.");
         }
     }
@@ -561,7 +561,7 @@ public static class MetaheuristicFactory
     public static TAlgorithm Create<TAlgorithm>( // Instantiates the optimizer associated with the catalog identifier.
         string id) // Stable identifier to look up.
         where TAlgorithm : class
-    {
+    { // Prepare the inputs and configuration assembled by Create.
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
 
         MetaheuristicCatalogEntry metadata =
@@ -576,7 +576,7 @@ public static class MetaheuristicFactory
                     ? " Register a typed factory after supplying the required neighborhood/move/domain components."
                     : string.Empty;
 
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"No runtime factory is registered for algorithm id '{id}'.{compositionHint}");
         }
 
@@ -585,13 +585,13 @@ public static class MetaheuristicFactory
 
         if (instance is not TAlgorithm typed)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Algorithm id '{id}' is registered as '{instance.GetType().FullName}', " +
                 $"which cannot be returned as '{typeof(TAlgorithm).FullName}'.");
         }
 
         return typed;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static void RegisterAssemblyType(
         string id,
@@ -616,7 +616,7 @@ public static class MetaheuristicFactory
             id,
             () =>
                 Activator.CreateInstance(type) ??
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     $"Unable to instantiate '{fullTypeName}'."));
     }
-}
+} // End the scope of the members that make up MetaheuristicFactory.

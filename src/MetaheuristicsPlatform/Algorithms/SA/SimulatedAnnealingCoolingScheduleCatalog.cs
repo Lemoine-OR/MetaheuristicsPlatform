@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// Canonical runtime catalog of built-in SA cooling laws.
 /// </summary>
 public static class SimulatedAnnealingCoolingScheduleCatalog
-{
+{ // Keep the implementation and owned state for SimulatedAnnealingCoolingScheduleCatalog within this type.
     private static readonly ReadOnlyCollection<
         SimulatedAnnealingCoolingScheduleDescriptor> Entries =
         Array.AsReadOnly(
@@ -153,7 +153,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
             }
         } // Finish the current entry before advancing the sequence.
 
-        throw new ArgumentOutOfRangeException(
+        throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
             nameof(kind));
     }
 
@@ -165,7 +165,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
     {
         if (string.IsNullOrWhiteSpace(id))
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "A cooling-schedule ID is required.",
                 nameof(id));
         }
@@ -185,4 +185,4 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
         throw new KeyNotFoundException(
             $"Unknown simulated-annealing cooling-schedule ID '{id}'.");
     }
-}
+} // End the scope of the members that make up SimulatedAnnealingCoolingScheduleCatalog.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
 /// <summary>Defines the settings passed to the Adaptive Harmony Search Differential Evolution implementation.</summary>
 public sealed class AdaptiveHarmonySearchDifferentialEvolutionParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for AdaptiveHarmonySearchDifferentialEvolutionParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 90; // Expose the capacity used when harmony memory is initialized.
     /// <summary>Configured limit on newly improvised harmonies.</summary>
@@ -64,7 +64,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionParameters : IMeta
             MaximumFunctionEvaluationsPerDimension <= 0 ||
             LearningPeriod <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumHarmonyMemorySizePerDimension));
         }
         if (!double.IsFinite(PitchAdjustmentBandwidth) ||
@@ -74,4 +74,4 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionParameters : IMeta
         }
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up AdaptiveHarmonySearchDifferentialEvolutionParameters.

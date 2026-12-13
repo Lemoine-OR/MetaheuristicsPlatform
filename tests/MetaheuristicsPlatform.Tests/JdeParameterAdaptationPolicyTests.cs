@@ -12,25 +12,25 @@ public sealed class JdeParameterAdaptationPolicyTests
         var policy =
             new JdeParameterAdaptationPolicy();
 
-        Assert.Equal(
-            new DeControlParameters(0.5, 0.9),
-            policy.InitialParameters);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new DeControlParameters(0.5, 0.9), // Supply the expected value from the fixture's contract.
+            policy.InitialParameters); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.1,
-            policy.DifferentialWeightLowerBound);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.1, // Supply the expected value from the fixture's contract.
+            policy.DifferentialWeightLowerBound); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.9,
-            policy.DifferentialWeightRange);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.9, // Supply the expected value from the fixture's contract.
+            policy.DifferentialWeightRange); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.1,
-            policy.DifferentialWeightAdaptationProbability);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.1, // Supply the expected value from the fixture's contract.
+            policy.DifferentialWeightAdaptationProbability); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            0.1,
-            policy.CrossoverAdaptationProbability);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.1, // Supply the expected value from the fixture's contract.
+            policy.CrossoverAdaptationProbability); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -73,7 +73,7 @@ public sealed class JdeParameterAdaptationPolicyTests
         for (int target = 0;
              target < populationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             DeControlParameters trial =
                 buffers.GetTrial(
                     target);
@@ -93,12 +93,12 @@ public sealed class JdeParameterAdaptationPolicyTests
 
             observedChangedCr |=
                 trial.CrossoverProbability != 0.9;
-        }
+        } // Finish the current indexed update before advancing target.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             observedChangedF);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             observedChangedCr);
     } // End the scenario after all assertions have been evaluated.
 
@@ -162,12 +162,12 @@ public sealed class JdeParameterAdaptationPolicyTests
             buffers,
             feedback);
 
-        Assert.Equal(
-            acceptedTrial,
-            buffers.GetParent(0));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            acceptedTrial, // Supply the expected value from the fixture's contract.
+            buffers.GetParent(0)); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            new DeControlParameters(0.5, 0.9),
-            buffers.GetParent(1));
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            new DeControlParameters(0.5, 0.9), // Supply the expected value from the fixture's contract.
+            buffers.GetParent(1)); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for JdeParameterAdaptationPolicyTests.

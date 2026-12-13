@@ -115,12 +115,12 @@ public sealed class RestartIteratedLocalSearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void PublicAlgorithmIdsExposeRestartAndIls()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "multi-start-local-search",
-            MetaheuristicAlgorithmIds.MultiStartLocalSearch);
-        Assert.Equal(
-            "iterated-local-search-lourenco-martin-stutzle",
-            MetaheuristicAlgorithmIds.IteratedLocalSearch);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "multi-start-local-search", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.MultiStartLocalSearch); // Read the observed result to compare against the expectation.
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "iterated-local-search-lourenco-martin-stutzle", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.IteratedLocalSearch); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -133,7 +133,7 @@ public sealed class RestartIteratedLocalSearchTests
                 static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) =>
                     solution++));
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1007/0-306-48056-5_11");
     } // End the scenario after all assertions have been evaluated.

@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 /// to reconstruct it. The partially destroyed solution is never evaluated by the core.
 /// </summary>
 public interface IIteratedGreedyDestruction<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for IIteratedGreedyDestruction within this type.
     /// <summary>Removes selected components as part of the destruction phase.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
     /// <param name="destructionSize">Number of components requested for removal.</param>
@@ -20,14 +20,14 @@ public interface IIteratedGreedyDestruction<TSolution,TRemoved>
         int destructionSize, // Number of components requested for removal.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random); // Run-owned random source available to the operation.
-}
+} // End the scope of the members that make up IIteratedGreedyDestruction.
 
 /// <summary>
 /// Reconstructs a complete solution from a partially destroyed owned solution and the
 /// removed-component state returned by the destruction operator.
 /// </summary>
 public interface IIteratedGreedyConstruction<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for IIteratedGreedyConstruction within this type.
     /// <summary>Reconstructs a full solution after destruction.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
     /// <param name="removedComponents">Components removed during the preceding destruction.</param>
@@ -38,7 +38,7 @@ public interface IIteratedGreedyConstruction<TSolution,TRemoved>
         in TRemoved removedComponents, // Components removed during the preceding destruction.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random); // Run-owned random source available to the operation.
-}
+} // End the scope of the members that make up IIteratedGreedyConstruction.
 
 /// <summary>Removes components from the supplied candidate for later reconstruction.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -70,7 +70,7 @@ public delegate void IteratedGreedyConstructionDelegate<TSolution,TRemoved>(
 /// <summary>Delegate-backed Iterated Greedy destruction operator.</summary>
 public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
     IIteratedGreedyDestruction<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for DelegateIteratedGreedyDestruction within this type.
     private readonly IteratedGreedyDestructionDelegate<TSolution,TRemoved> _destruction;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -94,12 +94,12 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
         _destruction(ref partialSolution, destructionSize, problem, random);
-}
+} // End the scope of the members that make up DelegateIteratedGreedyDestruction.
 
 /// <summary>Delegate-backed Iterated Greedy reconstruction operator.</summary>
 public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
     IIteratedGreedyConstruction<TSolution,TRemoved>
-{
+{ // Keep the implementation and owned state for DelegateIteratedGreedyConstruction within this type.
     private readonly IteratedGreedyConstructionDelegate<TSolution,TRemoved> _construction;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -122,4 +122,4 @@ public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
         _construction(ref partialSolution, in removedComponents, problem, random);
-}
+} // End the scope of the members that make up DelegateIteratedGreedyConstruction.

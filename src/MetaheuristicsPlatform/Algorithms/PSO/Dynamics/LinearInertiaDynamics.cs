@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 /// </summary>
 public sealed class LinearInertiaDynamics :
     IPsoVelocityDynamics
-{
+{ // Keep the implementation and owned state for LinearInertiaDynamics within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="initialWeight">Inertia weight used at the beginning of the transition.</param>
     /// <param name="finalWeight">Inertia weight used at the end of the transition.</param>
@@ -19,20 +19,20 @@ public sealed class LinearInertiaDynamics :
         if (!double.IsFinite(initialWeight) ||
             initialWeight < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialWeight));
         }
 
         if (!double.IsFinite(finalWeight) ||
             finalWeight < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(finalWeight));
         }
 
         if (transitionIterations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(transitionIterations));
         }
 
@@ -74,4 +74,4 @@ public sealed class LinearInertiaDynamics :
             weight,
             1.0);
     }
-}
+} // End the scope of the members that make up LinearInertiaDynamics.

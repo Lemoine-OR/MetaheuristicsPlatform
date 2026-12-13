@@ -14,11 +14,11 @@ public readonly record struct TrajectoryAcceptanceContext(
     double CurrentObjective, // Objective of the current search state.
     double CandidateObjective, // Objective of the proposed candidate.
     double BestObjective) // Best objective observed by the run at this checkpoint.
-{
+{ // Keep the implementation and owned state for TrajectoryAcceptanceContext within this type.
     /// <summary>Classification of the candidate objective relative to the current objective.</summary>
     public TrajectoryTransitionQuality Quality =>
         TrajectoryObjectiveComparison.Classify(
             Sense,
             CandidateObjective,
             CurrentObjective);
-}
+} // End the scope of the members that make up TrajectoryAcceptanceContext.

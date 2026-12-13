@@ -6,7 +6,7 @@ param( # Allow callers to select the inputs used by the documentation script.
         "EndToEnd",
         "All")]
     [string]$Suite = "VariationCrossover"
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 

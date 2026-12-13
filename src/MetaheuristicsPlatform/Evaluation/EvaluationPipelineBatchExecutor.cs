@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// Batch execution helper for independent candidates.
 /// </summary>
 public static class EvaluationPipelineBatchExecutor
-{
+{ // Keep the implementation and owned state for EvaluationPipelineBatchExecutor within this type.
     /// <summary>Evaluates a candidate batch under the selected execution policy and writes the fitness values.</summary>
     /// <typeparam name="TCandidate">Candidate or encoding supplied to the operation.</typeparam>
     /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -23,7 +23,7 @@ public static class EvaluationPipelineBatchExecutor
         IEvaluationPipeline<TCandidate, TSolution> pipeline, // The evaluation pipeline used for each candidate.
         EvaluationExecutionOptions executionOptions, // The settings that govern evaluation dispatch.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         ArgumentNullException.ThrowIfNull(candidates);
         ArgumentNullException.ThrowIfNull(fitness);
         ArgumentNullException.ThrowIfNull(pipeline);
@@ -31,14 +31,14 @@ public static class EvaluationPipelineBatchExecutor
 
         if (candidates.Length == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Candidate batch cannot be empty.",
                 nameof(candidates));
         }
 
         if (fitness.Length != candidates.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Fitness buffer length must equal candidate count.",
                 nameof(fitness));
         }
@@ -53,19 +53,19 @@ public static class EvaluationPipelineBatchExecutor
                 for (int candidateIndex = start;
                      candidateIndex < end;
                      candidateIndex++)
-                {
+                { // Process the current item selected by the candidateIndex index.
                     ref TCandidate candidate =
                         ref candidates[candidateIndex];
 
                     EvaluationPipelineResult<TSolution> result =
                         pipeline.Evaluate(
                             ref candidate,
-                            cancellationToken);
+                            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                     fitness[candidateIndex] =
                         result.Fitness;
-                }
+                } // Finish the current indexed update before advancing candidateIndex.
             },
-            cancellationToken);
-    }
-}
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up EvaluationPipelineBatchExecutor.

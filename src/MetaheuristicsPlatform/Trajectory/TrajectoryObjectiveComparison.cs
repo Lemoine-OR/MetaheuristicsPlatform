@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Trajectory;
 
 /// <summary>Compares trajectory objective values and classifies proposed transitions.</summary>
 public static class TrajectoryObjectiveComparison // Compares trajectory objective values and classifies proposed transitions.
-{
+{ // Keep the implementation and owned state for TrajectoryObjectiveComparison within this type.
     /// <summary>Tests for strict improvement in the configured optimization direction.</summary>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="candidate">Candidate considered by the operation.</param>
@@ -25,7 +25,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
                 candidate > reference,
 
             _ =>
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(sense))
         };
 
@@ -61,7 +61,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
                     candidateObjective,
 
                 _ =>
-                    throw new ArgumentOutOfRangeException(
+                    throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(sense))
             };
 
@@ -101,4 +101,4 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         return
             TrajectoryTransitionQuality.Worsening;
     }
-}
+} // End the scope of the members that make up TrajectoryObjectiveComparison.

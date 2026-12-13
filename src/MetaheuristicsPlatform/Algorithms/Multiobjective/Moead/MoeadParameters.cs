@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moead;
 /// <summary>Defines the settings passed to the Moead implementation.</summary>
 public sealed class MoeadParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for MoeadParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
@@ -22,4 +22,4 @@ public sealed class MoeadParameters : IMetaheuristicParameters
         if (!double.IsFinite(DifferentialWeight) || DifferentialWeight <= 0 || DifferentialWeight > 2) throw new ArgumentOutOfRangeException(nameof(DifferentialWeight));
         if (!double.IsFinite(CrossoverProbability) || CrossoverProbability < 0 || CrossoverProbability > 1) throw new ArgumentOutOfRangeException(nameof(CrossoverProbability));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up MoeadParameters.

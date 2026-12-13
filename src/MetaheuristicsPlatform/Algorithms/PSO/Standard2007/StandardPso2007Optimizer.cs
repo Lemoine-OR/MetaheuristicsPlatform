@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007;
 /// </summary>
 public sealed class StandardPso2007Optimizer :
     IMetaheuristic<double[], StandardPso2007Parameters>
-{
+{ // Keep the implementation and owned state for StandardPso2007Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -50,7 +50,7 @@ public sealed class StandardPso2007Optimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -80,34 +80,34 @@ public sealed class StandardPso2007Optimizer :
 
         var state = new StandardPso2007State(
             0, n, parameters.ExpectedInformerCount, null);
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < n; particle++)
-        {
+        { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
 
             for (int d = 0; d < dimension; d++)
-            {
+            { // Process the current item selected by the d index.
                 velocities[particle][d] =
                     (lower[d] - positions[particle][d]) +
                     context.Random.NextDouble() *
                     (upper[d] - lower[d]);
-            }
+            } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state);
             RequireFinite(fitness);
             personalBestFitness[particle] = fitness;
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) return context.Complete(stop, state);
-        }
+        } // Finish the current indexed update before advancing particle.
 
         RandomizeInformerGraph(informs, parameters.ExpectedInformerCount, context);
         double previousGlobalBest = personalBestFitness[BestIndex(personalBestFitness, problem.Sense)];
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int globalBestIndex = BestIndex(personalBestFitness, problem.Sense);
@@ -117,7 +117,7 @@ public sealed class StandardPso2007Optimizer :
                 iteration - 1, n, parameters.ExpectedInformerCount, globalBestFitness);
 
             for (int particle = 0; particle < n; particle++)
-            {
+            { // Process the current item selected by the particle index.
                 int neighborhoodBest =
                     BestInformerForTarget(
                         particle,
@@ -126,7 +126,7 @@ public sealed class StandardPso2007Optimizer :
                         problem.Sense);
 
                 for (int d = 0; d < dimension; d++)
-                {
+                { // Process the current item selected by the d index.
                     velocities[particle][d] =
                         parameters.InertiaWeight * velocities[particle][d] +
                         parameters.AccelerationCoefficient *
@@ -137,7 +137,7 @@ public sealed class StandardPso2007Optimizer :
                             (personalBest[neighborhoodBest][d] - positions[particle][d]);
 
                     positions[particle][d] += velocities[particle][d];
-                }
+                } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(positions[particle]);
 
@@ -150,9 +150,9 @@ public sealed class StandardPso2007Optimizer :
                     Array.Copy(positions[particle], personalBest[particle], dimension);
                 }
 
-                StoppingDecision stop = context.EvaluateStopping(state);
+                StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) return context.Complete(stop, state);
-            }
+            } // Finish the current indexed update before advancing particle.
 
             globalBestIndex = BestIndex(personalBestFitness, problem.Sense);
             globalBestFitness = personalBestFitness[globalBestIndex];
@@ -168,14 +168,14 @@ public sealed class StandardPso2007Optimizer :
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumSpso2007Iterations",
                 "The configured SPSO-2007 iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static void RandomizeInformerGraph(
         bool[][] informs,
@@ -188,15 +188,15 @@ public sealed class StandardPso2007Optimizer :
             Array.Clear(informs[source]);
 
         for (int source = 0; source < n; source++)
-        {
+        { // Process the current item selected by the source index.
             informs[source][source] = true;
 
             for (int attempt = 0; attempt < informingAttempts; attempt++)
-            {
+            { // Process the current item selected by the attempt index.
                 int target = NextIndex(context, n);
                 informs[source][target] = true;
-            }
-        }
+            } // Finish the current indexed update before advancing attempt.
+        } // Finish the current indexed update before advancing source.
     }
 
     private static int NextIndex(
@@ -221,7 +221,7 @@ public sealed class StandardPso2007Optimizer :
         bool found = false;
 
         for (int source = 0; source < informs.Length; source++) // Visit each element of informs in index order.
-        {
+        { // Process the current item selected by the source index.
             if (!informs[source][target])
                 continue;
 
@@ -233,28 +233,28 @@ public sealed class StandardPso2007Optimizer :
                 best = source;
                 found = true;
             }
-        }
+        } // Finish the current indexed update before advancing source.
 
         return best;
     }
 
     private static bool[][] CreateInformerGraph(int swarmSize)
-    {
+    { // Prepare the inputs and configuration assembled by CreateInformerGraph.
         bool[][] result = new bool[swarmSize][];
 
         for (int row = 0; row < swarmSize; row++)
             result[row] = new bool[swarmSize];
 
         return result;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static double[][] CreateMatrix(int rows, int columns)
-    {
+    { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++)
             result[row] = new double[columns];
         return result;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
@@ -270,4 +270,4 @@ public sealed class StandardPso2007Optimizer :
         if (!double.IsFinite(value))
             throw new InvalidOperationException("SPSO-2007 requires finite objective values.");
     }
-}
+} // End the scope of the members that make up StandardPso2007Optimizer.

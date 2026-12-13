@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
 /// <summary>Tracks scores and weights for adaptive destroy and repair selection.</summary>
 public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and weights for adaptive destroy and repair selection.
-{
+{ // Keep the implementation and owned state for AdaptiveLargeNeighborhoodAdaptation within this type.
     /// <summary>Samples an index using the supplied weights.</summary>
     /// <param name="weights">Weights used or written by the operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
@@ -19,12 +19,12 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
 
         double total = 0.0;
         for (int i = 0; i < weights.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double weight = weights[i];
             if (!double.IsFinite(weight) || weight < 0.0)
                 throw new ArgumentOutOfRangeException(nameof(weights));
             total += weight;
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (!double.IsFinite(total))
             throw new InvalidOperationException("Adaptive LNS operator-weight sum is non-finite.");
@@ -36,11 +36,11 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         double cumulative = 0.0;
 
         for (int i = 0; i < weights.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             cumulative += weights[i];
             if (target < cumulative)
                 return i;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return weights.Count - 1;
     }
@@ -56,7 +56,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         double accumulatedScore, // The accumulated rewards for the operator during the adaptation window.
         int usageCount, // The number of operator uses during the adaptation window.
         double reactionFactor) // The weight assigned to the observed average reward.
-    {
+    { // Keep the intermediate state for UpdateWeight local to this update.
         if (!double.IsFinite(currentWeight) || currentWeight < 0.0)
             throw new ArgumentOutOfRangeException(nameof(currentWeight));
         if (!double.IsFinite(accumulatedScore) || accumulatedScore < 0.0)
@@ -73,7 +73,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
 
         return ((1.0 - reactionFactor) * currentWeight) +
                (reactionFactor * averageScore);
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     /// <summary>Chooses a reward from the candidate outcome and novelty flags.</summary>
     /// <param name="isNovel">Whether the candidate qualifies as a new solution.</param>
@@ -97,4 +97,4 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         if (accepted) return parameters.AcceptedReward;
         return 0.0;
     }
-}
+} // End the scope of the members that make up AdaptiveLargeNeighborhoodAdaptation.

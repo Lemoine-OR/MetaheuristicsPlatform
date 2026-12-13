@@ -146,9 +146,9 @@ public sealed class IteratedGreedyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndCatalogExposeIteratedGreedy()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "iterated-greedy-ruiz-stutzle-2007",
-            MetaheuristicAlgorithmIds.IteratedGreedy);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "iterated-greedy-ruiz-stutzle-2007", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.IteratedGreedy); // Read the observed result to compare against the expectation.
 
         var entry = MetaheuristicCatalog.GetRequired(
             MetaheuristicAlgorithmIds.IteratedGreedy);

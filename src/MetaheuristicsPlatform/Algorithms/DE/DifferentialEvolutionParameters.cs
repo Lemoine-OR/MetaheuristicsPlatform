@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE;
 /// </summary>
 public sealed class DifferentialEvolutionParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for DifferentialEvolutionParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
         50;
@@ -49,7 +49,7 @@ public sealed class DifferentialEvolutionParameters :
     { // Check the preconditions handled by Validate.
         if (PopulationSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PopulationSize));
         }
 
@@ -57,7 +57,7 @@ public sealed class DifferentialEvolutionParameters :
             DifferentialWeight <= 0.0 ||
             DifferentialWeight > 2.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DifferentialWeight),
                 "F must be finite and in (0, 2].");
         }
@@ -66,7 +66,7 @@ public sealed class DifferentialEvolutionParameters :
             CrossoverProbability < 0.0 ||
             CrossoverProbability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CrossoverProbability),
                 "CR must be finite and in [0, 1].");
         }
@@ -77,7 +77,7 @@ public sealed class DifferentialEvolutionParameters :
 
         if (PopulationSize < minimum)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PopulationSize),
                 $"Mutation strategy {MutationStrategy} requires at least {minimum} individuals.");
         }
@@ -106,4 +106,4 @@ public sealed class DifferentialEvolutionParameters :
             _ => throw new ArgumentOutOfRangeException(
                 nameof(strategy))
         };
-}
+} // End the scope of the members that make up DifferentialEvolutionParameters.

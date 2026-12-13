@@ -104,8 +104,8 @@ public sealed class DClusterTopologyTests
 
         Assert.True(topology.Descriptor.IsPublishedExactVariant);
 
-        Assert.Contains(
-            topology.Descriptor.References,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            topology.Descriptor.References, // Supply the value or collection used by this containment assertion.
             reference =>
                 reference.Doi == "10.1007/s11047-014-9465-2");
     } // End the scenario after all assertions have been evaluated.

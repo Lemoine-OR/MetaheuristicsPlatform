@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -16,17 +16,17 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
-function Require-Contains([string]$Relative,[string[]]$Markers) {
+function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
-    foreach($marker in $Markers) {
+    foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if(-not $text.Contains($marker)) {
             throw "Scatter Search validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -37,66 +37,66 @@ if([version]([string]$version.version) -lt [version]"0.39.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchContracts.cs" @(
-        "IScatterSearchDiversificationGenerationMethod",
-        "IScatterSearchImprovementMethod",
-        "IScatterSearchReferenceSetUpdateMethod",
-        "IScatterSearchSubsetGenerationMethod",
-        "IScatterSearchSolutionCombinationMethod",
-        "IScatterSearchDistance"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
+        "IScatterSearchDiversificationGenerationMethod", # Require this specific source or documentation marker in the checked file.
+        "IScatterSearchImprovementMethod", # Require this specific source or documentation marker in the checked file.
+        "IScatterSearchReferenceSetUpdateMethod", # Require this specific source or documentation marker in the checked file.
+        "IScatterSearchSubsetGenerationMethod", # Require this specific source or documentation marker in the checked file.
+        "IScatterSearchSolutionCombinationMethod", # Require this specific source or documentation marker in the checked file.
+        "IScatterSearchDistance" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ClassicalScatterSearchReferenceSetUpdateMethod.cs" @(
-        "qualityReferenceSetSize",
-        "MinimumDistance",
-        "DuplicateDistanceTolerance",
-        "sense.IsBetter",
-        "solutionCloner.Clone"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ClassicalScatterSearchReferenceSetUpdateMethod.cs" @( # Resolve this input relative to the repository before testing its content.
+        "qualityReferenceSetSize", # Require this specific source or documentation marker in the checked file.
+        "MinimumDistance", # Require this specific source or documentation marker in the checked file.
+        "DuplicateDistanceTolerance", # Require this specific source or documentation marker in the checked file.
+        "sense.IsBetter", # Require this specific source or documentation marker in the checked file.
+        "solutionCloner.Clone" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\PairwiseNewScatterSearchSubsetGenerationMethod.cs" @(
-        "referenceSet[i].IsNew",
-        "referenceSet[j].IsNew",
-        "ScatterSearchSubset"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\PairwiseNewScatterSearchSubsetGenerationMethod.cs" @( # Resolve this input relative to the repository before testing its content.
+        "referenceSet[i].IsNew", # Require this specific source or documentation marker in the checked file.
+        "referenceSet[j].IsNew", # Require this specific source or documentation marker in the checked file.
+        "ScatterSearchSubset" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchOptimizer.cs" @(
-        "scatter-search-marti-laguna-glover-2006",
-        "MetaheuristicSolutionModel.Population",
-        "MetaheuristicFamily.Evolutionary",
-        "MetaheuristicMechanism.MemoryBased",
-        "_diversification.Generate",
-        "_referenceSetUpdate.Initialize",
-        "_subsetGeneration.Generate",
-        "_combination.Combine",
-        "_referenceSetUpdate.TryUpdate",
-        "ReferenceSetStable"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        "scatter-search-marti-laguna-glover-2006", # Require this specific source or documentation marker in the checked file.
+        "MetaheuristicSolutionModel.Population", # Require this specific source or documentation marker in the checked file.
+        "MetaheuristicFamily.Evolutionary", # Require this specific source or documentation marker in the checked file.
+        "MetaheuristicMechanism.MemoryBased", # Require this specific source or documentation marker in the checked file.
+        "_diversification.Generate", # Require this specific source or documentation marker in the checked file.
+        "_referenceSetUpdate.Initialize", # Require this specific source or documentation marker in the checked file.
+        "_subsetGeneration.Generate", # Require this specific source or documentation marker in the checked file.
+        "_combination.Combine", # Require this specific source or documentation marker in the checked file.
+        "_referenceSetUpdate.TryUpdate", # Require this specific source or documentation marker in the checked file.
+        "ReferenceSetStable" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchReferences.cs" @(
-        "Rafael Martí; Manuel Laguna; Fred Glover",
-        "10.1016/j.ejor.2004.08.004",
-        "10.1007/978-1-4615-0337-8",
-        "10.1007/978-3-540-39930-8_4"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchReferences.cs" @( # Resolve this input relative to the repository before testing its content.
+        "Rafael Martí; Manuel Laguna; Fred Glover", # Require this specific source or documentation marker in the checked file.
+        "10.1016/j.ejor.2004.08.004", # Require the recorded publication DOI to remain present.
+        "10.1007/978-1-4615-0337-8", # Require the recorded publication DOI to remain present.
+        "10.1007/978-3-540-39930-8_4" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\ScatterSearchTests.cs" @(
-        "InitialReferenceSetBlendsQualityAndMaxMinDiversity",
-        "PairwiseSubsetGenerationUsesAtLeastOneNewReferencePoint",
-        "StrictlyBetterDistinctCandidateReplacesWorstReferencePoint",
-        "ReferenceSetUpdateMirrorsMaximization",
-        "StableReferenceSetTerminatesWithoutBurningMaximumIterations",
-        "NonFiniteDistanceIsRejected",
-        "CombinationAliasingCannotMutateReferenceSetThroughImprovement"
-    )
+    "tests\MetaheuristicsPlatform.Tests\ScatterSearchTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "InitialReferenceSetBlendsQualityAndMaxMinDiversity", # Require this specific source or documentation marker in the checked file.
+        "PairwiseSubsetGenerationUsesAtLeastOneNewReferencePoint", # Require this specific source or documentation marker in the checked file.
+        "StrictlyBetterDistinctCandidateReplacesWorstReferencePoint", # Require this specific source or documentation marker in the checked file.
+        "ReferenceSetUpdateMirrorsMaximization", # Require this specific source or documentation marker in the checked file.
+        "StableReferenceSetTerminatesWithoutBurningMaximumIterations", # Require this specific source or documentation marker in the checked file.
+        "NonFiniteDistanceIsRejected", # Require this specific source or documentation marker in the checked file.
+        "CombinationAliasingCannotMutateReferenceSetThroughImprovement" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\pages\algorithms\scatter-search-marti-laguna-glover-2006.md" @(
+    "docs\pages\algorithms\scatter-search-marti-laguna-glover-2006.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
         "## Complexity", # Require an account of computational cost.
@@ -111,22 +111,22 @@ Require-Contains `
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "scatter-search-marti-laguna-glover-2006",
-        "10.1016/j.ejor.2004.08.004",
-        "Advanced Scatter Search"
-    )
+        "scatter-search-marti-laguna-glover-2006", # Require this specific source or documentation marker in the checked file.
+        "10.1016/j.ejor.2004.08.004", # Require the recorded publication DOI to remain present.
+        "Advanced Scatter Search" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-        'ScatterSearch =',
-        '"scatter-search-marti-laguna-glover-2006"'
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
+        'ScatterSearch =', # Require this specific source or documentation marker in the checked file.
+        '"scatter-search-marti-laguna-glover-2006"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "README.md" @(
-        "Scatter Search",
-        "scatter-search-marti-laguna-glover-2006"
-    )
+    "README.md" @( # Resolve this input relative to the repository before testing its content.
+        "Scatter Search", # Require this specific source or documentation marker in the checked file.
+        "scatter-search-marti-laguna-glover-2006" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |

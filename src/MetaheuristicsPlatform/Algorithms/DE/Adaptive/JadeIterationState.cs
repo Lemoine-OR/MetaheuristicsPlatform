@@ -14,11 +14,11 @@ public readonly record struct JadeIterationState(
     int ArchiveCount, // Number of entries retained in the archive.
     double MeanDifferentialWeight, // Mean differential weight recorded by the adaptation policy.
     double MeanCrossoverProbability) // Mean crossover probability recorded by the adaptation policy.
-{
+{ // Keep the implementation and owned state for JadeIterationState within this type.
     /// <summary>Fraction of trials classified as successful.</summary>
     public double SuccessRatio =>
         PopulationSize == 0
             ? 0.0
             : (double)SuccessfulTrials /
               PopulationSize;
-}
+} // End the scope of the members that make up JadeIterationState.

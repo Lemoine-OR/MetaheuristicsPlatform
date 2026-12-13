@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso;
 
 /// <summary>Defines the settings passed to the Vector Niche Pso implementation.</summary>
 public sealed class VectorNichePsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for VectorNichePsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 80; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -39,4 +39,4 @@ public sealed class VectorNichePsoParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumOptima));
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up VectorNichePsoParameters.

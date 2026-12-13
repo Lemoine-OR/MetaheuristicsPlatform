@@ -66,6 +66,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $pageText.Contains($marker)) {
         throw "Scientific contract: page marker missing for spea2-zitzler-laumanns-thiele-2001: $marker"
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 Write-Host "Scientific structured contract GREEN: spea2-zitzler-laumanns-thiele-2001"

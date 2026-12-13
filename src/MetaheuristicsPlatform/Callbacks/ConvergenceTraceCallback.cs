@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Callbacks;
 /// No convergence history is allocated by the Core unless this callback is attached.
 /// </summary>
 public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<TSolution>
-{
+{ // Keep the implementation and owned state for ConvergenceTraceCallback within this type.
     private readonly List<ConvergencePoint> _points = [];
     private readonly object _gate = new();
     private readonly int? _maxPoints;
@@ -67,4 +67,4 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
                 optimizationEvent.CurrentFitness));
         } // Release exclusive access after the protected work.
     }
-}
+} // End the scope of the members that make up ConvergenceTraceCallback.

@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Execution;
 /// expensive/high-variability evaluation.
 /// </summary>
 public static class EvaluationExecutor
-{
+{ // Keep the implementation and owned state for EvaluationExecutor within this type.
     /// <summary>Invokes an action over disjoint half-open ranges covering the candidate batch.</summary>
     /// <param name="candidateCount">Positive number of candidate indices to visit.</param>
     /// <param name="representationDimension">Positive dimension used by the automatic policy.</param>
@@ -29,13 +29,13 @@ public static class EvaluationExecutor
     {
         if (candidateCount <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(candidateCount));
         }
 
         if (representationDimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(representationDimension));
         }
 
@@ -140,4 +140,4 @@ public static class EvaluationExecutor
                 action(start, end);
             });
     }
-}
+} // End the scope of the members that make up EvaluationExecutor.

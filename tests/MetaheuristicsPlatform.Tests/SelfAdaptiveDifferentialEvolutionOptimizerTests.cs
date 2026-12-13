@@ -24,13 +24,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
                 DeExecutionMode.Sequential,
                 EvaluationExecutionMode.Sequential);
 
-        Assert.Equal(
-            first.BestFitness,
-            second.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestFitness, // Supply the expected value from the fixture's contract.
+            second.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            first.BestSolution,
-            second.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            first.BestSolution, // Supply the expected value from the fixture's contract.
+            second.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -48,13 +48,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
                 DeExecutionMode.Parallel,
                 EvaluationExecutionMode.Parallel);
 
-        Assert.Equal(
-            sequential.BestFitness,
-            parallel.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestFitness, // Supply the expected value from the fixture's contract.
+            parallel.BestFitness); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            sequential.BestSolution,
-            parallel.BestSolution);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            sequential.BestSolution, // Supply the expected value from the fixture's contract.
+            parallel.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -62,7 +62,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
             new SelfAdaptiveDifferentialEvolutionOptimizer()
-                .Optimize(
+                .Optimize( // Measure or verify the production search with the configured fixture.
                     CreateSphereProblem(),
                     new JdeParameters
                     {
@@ -84,12 +84,12 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
                     new MaxIterationsStoppingCriterion(100),
                     new OptimizationOptions
                     {
-                        Seed = 20260814UL
+                        Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     },
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             result.BestFitness < 1.0,
             $"Expected canonical jDE to make substantial progress on Sphere; final={result.BestFitness:R}.");
     } // End the scenario after all assertions have been evaluated.
@@ -101,16 +101,16 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
             new SelfAdaptiveDifferentialEvolutionOptimizer()
                 .Descriptor;
 
-        Assert.Equal(
-            "jDE",
-            descriptor.Acronym);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "jDE", // Supply the expected value from the fixture's contract.
+            descriptor.Acronym); // Read the observed result to compare against the expectation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             descriptor.Mechanisms.HasFlag(
                 MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive));
 
-        Assert.Contains(
-            descriptor.References,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            descriptor.References, // Supply the value or collection used by this containment assertion.
             reference =>
                 reference.Doi ==
                 "10.1109/TEVC.2006.872133");
@@ -122,7 +122,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
         EvaluationExecutionMode evaluationMode)
     {
         return new SelfAdaptiveDifferentialEvolutionOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
                 new JdeParameters
                 {
@@ -144,7 +144,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions
                 {
-                    Seed = seed
+                    Seed = seed // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -165,11 +165,11 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
                 for (int i = 0;
                      i < position.Length;
                      i++)
-                {
+                { // Process the current item selected by the i index.
                     sum +=
                         position[i] *
                         position[i];
-                }
+                } // Finish the current indexed update before advancing i.
 
                 return sum;
             },

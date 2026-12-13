@@ -197,12 +197,12 @@ public sealed class LocalSearchFoundationTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void PublicAlgorithmIdsExposeLocalSearchCore()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "local-search-best-improvement",
-            MetaheuristicAlgorithmIds.LocalSearchBestImprovement);
-        Assert.Equal(
-            "local-search-first-improvement",
-            MetaheuristicAlgorithmIds.LocalSearchFirstImprovement);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "local-search-best-improvement", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.LocalSearchBestImprovement); // Read the observed result to compare against the expectation.
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "local-search-first-improvement", // Supply the expected value from the fixture's contract.
+            MetaheuristicAlgorithmIds.LocalSearchFirstImprovement); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>

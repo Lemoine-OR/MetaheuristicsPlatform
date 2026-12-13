@@ -24,7 +24,7 @@ public enum TabuAspirationCriterionKind // Selects the default rule for overridi
 /// Parameters for the generic short-term-memory Tabu Search engine.
 /// </summary>
 public sealed class TabuSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for TabuSearchParameters within this type.
     /// <summary>Gets the configured tenure policy kind for the search.</summary>
     /// <remarks>The property initializer supplies <c>TabuTenurePolicyKind.Fixed</c>.</remarks>
     public TabuTenurePolicyKind TenurePolicyKind { get; init; } =
@@ -117,4 +117,4 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
                 new NoTabuAspirationCriterion(),
             _ => throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind))
         });
-}
+} // End the scope of the members that make up TabuSearchParameters.

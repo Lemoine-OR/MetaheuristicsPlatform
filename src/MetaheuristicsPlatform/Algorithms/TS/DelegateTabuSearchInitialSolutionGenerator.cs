@@ -16,7 +16,7 @@ public delegate TSolution TabuSearchInitialSolutionFactory<TSolution>(
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
     ITabuSearchInitialSolutionGenerator<TSolution>
-{
+{ // Keep the implementation and owned state for DelegateTabuSearchInitialSolutionGenerator within this type.
     private readonly TabuSearchInitialSolutionFactory<TSolution> _factory;
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
@@ -35,9 +35,9 @@ public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
     public TSolution Create( // Produces the solution used to start the tabu trajectory.
         IOptimizationProblem<TSolution> problem, // Problem whose domain and objective define the search.
         IRandomSource random) // Run-owned source available for stochastic initialization.
-    {
+    { // Prepare the inputs and configuration assembled by Create.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         return _factory(problem, random);
-    }
-}
+    } // Finish construction before returning the requested component or value.
+} // End the scope of the members that make up DelegateTabuSearchInitialSolutionGenerator.

@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// </summary>
 public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for SelfAdaptiveGlobalBestHarmonySearchParameters within this type.
     /// <summary>The lower bound for the sampled memory consideration rate.</summary>
     public const double HarmonyMemoryConsiderationRateMinimum = 0.9;
     /// <summary>The upper bound for the sampled memory consideration rate.</summary>
@@ -54,7 +54,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
@@ -62,7 +62,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
 
         if (MaximumImprovisations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
@@ -70,7 +70,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
 
         if (LearningPeriod <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(LearningPeriod),
                 LearningPeriod,
                 "Learning period must be positive.");
@@ -91,7 +91,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         if (!double.IsFinite(MinimumPitchAdjustmentBandwidth) ||
             MinimumPitchAdjustmentBandwidth <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumPitchAdjustmentBandwidth),
                 MinimumPitchAdjustmentBandwidth,
                 "BWmin must be finite and strictly positive.");
@@ -100,7 +100,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         if (!double.IsFinite(MaximumPitchAdjustmentBandwidthFractionOfRange) ||
             MaximumPitchAdjustmentBandwidthFractionOfRange <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumPitchAdjustmentBandwidthFractionOfRange),
                 MaximumPitchAdjustmentBandwidthFractionOfRange,
                 "The BWmax range fraction must be finite and strictly positive.");
@@ -123,7 +123,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         if (generation < 1 ||
             generation > MaximumImprovisations)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation),
                 generation,
                 $"Generation must be in [1,{MaximumImprovisations}].");
@@ -132,7 +132,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         if (!double.IsFinite(coordinateSpan) ||
             coordinateSpan <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(coordinateSpan),
                 coordinateSpan,
                 "Coordinate span must be finite and strictly positive.");
@@ -145,7 +145,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         if (maximumBandwidth <
             MinimumPitchAdjustmentBandwidth)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The configured SGHS BWmin exceeds the coordinate-wise BWmax. " +
                 "Lower BWmin or increase the BWmax fraction.");
         }
@@ -173,10 +173,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
             value < minimum ||
             value > maximum)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName,
                 value,
                 $"Value must be finite and in [{minimum},{maximum}].");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up SelfAdaptiveGlobalBestHarmonySearchParameters.

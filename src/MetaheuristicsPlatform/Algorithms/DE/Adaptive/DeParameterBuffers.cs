@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// values proposed for the current generation.
 /// </summary>
 public sealed class DeParameterBuffers
-{
+{ // Keep the implementation and owned state for DeParameterBuffers within this type.
     private readonly double[] _parentF;
     private readonly double[] _parentCr;
     private readonly double[] _trialF;
@@ -21,7 +21,7 @@ public sealed class DeParameterBuffers
     { // Establish the initial state of DeParameterBuffers.
         if (capacity <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(capacity));
         }
 
@@ -142,8 +142,8 @@ public sealed class DeParameterBuffers
         if ((uint)target >=
             (uint)Capacity)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(target));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up DeParameterBuffers.

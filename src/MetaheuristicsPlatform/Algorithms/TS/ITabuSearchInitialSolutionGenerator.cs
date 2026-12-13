@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Creates the starting point of a Tabu Search trajectory.
 /// </summary>
 public interface ITabuSearchInitialSolutionGenerator<TSolution>
-{
+{ // Keep the implementation and owned state for ITabuSearchInitialSolutionGenerator within this type.
     /// <summary>Produces the solution used to start the tabu trajectory.</summary>
     /// <param name="problem">Problem whose domain and objective define the search.</param>
     /// <param name="random">Run-owned source available for stochastic initialization.</param>
@@ -15,4 +15,4 @@ public interface ITabuSearchInitialSolutionGenerator<TSolution>
     TSolution Create( // Produces the solution used to start the tabu trajectory.
         IOptimizationProblem<TSolution> problem, // Problem whose domain and objective define the search.
         IRandomSource random); // Run-owned source available for stochastic initialization.
-}
+} // End the scope of the members that make up ITabuSearchInitialSolutionGenerator.

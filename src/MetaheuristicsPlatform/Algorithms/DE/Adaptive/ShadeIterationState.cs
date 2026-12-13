@@ -16,11 +16,11 @@ public readonly record struct ShadeIterationState(
     int MemoryPosition, // Current index in the adaptation memory.
     double MeanMemoryDifferentialWeight, // Mean differential weight in adaptation memory.
     double MeanMemoryCrossoverProbability) // Mean crossover probability in adaptation memory.
-{
+{ // Keep the implementation and owned state for ShadeIterationState within this type.
     /// <summary>Fraction of trials classified as successful.</summary>
     public double SuccessRatio =>
         PopulationSize == 0
             ? 0.0
             : (double)SuccessfulTrials /
               PopulationSize;
-}
+} // End the scope of the members that make up ShadeIterationState.

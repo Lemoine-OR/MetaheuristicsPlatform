@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
 /// Calibrated from the first benchmark campaign and intentionally conservative.
 /// </summary>
 public static class PsoAutoExecutionPolicy
-{
+{ // Keep the implementation and owned state for PsoAutoExecutionPolicy within this type.
     /// <summary>Decides whether to dispatch the iteration concurrently under the execution policy.</summary>
     /// <param name="particleCount">The number of particles in the swarm.</param>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
@@ -41,4 +41,4 @@ public static class PsoAutoExecutionPolicy
             particleCount >= minimumParticles &&
             work >= minimumWork;
     }
-}
+} // End the scope of the members that make up PsoAutoExecutionPolicy.

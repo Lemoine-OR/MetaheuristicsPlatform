@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// </summary>
 public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for AdvancedParameterSettingFreeHarmonySearchIterationParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 50; // Gets Harmony Memory Size (HMS).
 
@@ -27,7 +27,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
@@ -35,7 +35,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
 
         if (MaximumImprovisations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
@@ -44,7 +44,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         if (!double.IsFinite(PitchAdjustmentBandwidthFractionOfRange) ||
             PitchAdjustmentBandwidthFractionOfRange < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidthFractionOfRange),
                 PitchAdjustmentBandwidthFractionOfRange,
                 "Bandwidth fraction must be finite and nonnegative.");
@@ -88,13 +88,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
             harmonyMemoryConsiderationRate < 0.0 ||
             harmonyMemoryConsiderationRate > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(harmonyMemoryConsiderationRate));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -112,13 +112,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         if (improvisation <= 0 ||
             improvisation > MaximumImprovisations)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(improvisation));
         }
 
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
     } // Return normally once the applicable validation checks have passed.
@@ -128,4 +128,4 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         1.0 /
         (1.0 +
          Math.Exp(-value));
-}
+} // End the scope of the members that make up AdvancedParameterSettingFreeHarmonySearchIterationParameters.

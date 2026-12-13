@@ -6,15 +6,15 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
 /// <summary>Creates a starting solution for neighborhood-based metaheuristics.</summary>
 public interface INeighborhoodSearchInitialSolutionGenerator<TSolution>
-{
+{ // Keep the implementation and owned state for INeighborhoodSearchInitialSolutionGenerator within this type.
     /// <summary>Creates one starting solution.</summary>
     TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random); // Creates one starting solution.
-}
+} // End the scope of the members that make up INeighborhoodSearchInitialSolutionGenerator.
 
 /// <summary>Delegate-backed initial solution generator.</summary>
 public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution> :
     INeighborhoodSearchInitialSolutionGenerator<TSolution>
-{
+{ // Keep the implementation and owned state for DelegateNeighborhoodSearchInitialSolutionGenerator within this type.
     private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory;
 
     /// <summary>Creates a delegate-backed generator.</summary>
@@ -27,7 +27,7 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
     /// <inheritdoc />
     public TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random) =>
         _factory(problem, random);
-}
+} // End the scope of the members that make up DelegateNeighborhoodSearchInitialSolutionGenerator.
 
 /// <summary>Search policy used inside move-based local search.</summary>
 public enum LocalSearchSelectionPolicy // Search policy used inside move-based local search.
@@ -60,13 +60,13 @@ public enum NeighborhoodAcceptanceKind
 /// The supplied solution is an owned clone and may therefore be mutated in place.
 /// </summary>
 public interface ISolutionPerturbation<TSolution>
-{
+{ // Keep the implementation and owned state for ISolutionPerturbation within this type.
     /// <summary>Perturbs an owned candidate solution in place.</summary>
     void Perturb( // Perturbs an owned candidate solution in place.
         ref TSolution solution,
         IOptimizationProblem<TSolution> problem,
         IRandomSource random);
-}
+} // End the scope of the members that make up ISolutionPerturbation.
 
 /// <summary>Delegate signature for a domain-owned ILS perturbation.</summary>
 public delegate void SolutionPerturbationDelegate<TSolution>(
@@ -76,7 +76,7 @@ public delegate void SolutionPerturbationDelegate<TSolution>(
 
 /// <summary>Delegate-backed solution perturbation.</summary>
 public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbation<TSolution>
-{
+{ // Keep the implementation and owned state for DelegateSolutionPerturbation within this type.
     private readonly SolutionPerturbationDelegate<TSolution> _perturbation;
 
     /// <summary>Creates a delegate-backed perturbation.</summary>
@@ -91,11 +91,11 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
         IOptimizationProblem<TSolution> problem,
         IRandomSource random) =>
         _perturbation(ref solution, problem, random);
-}
+} // End the scope of the members that make up DelegateSolutionPerturbation.
 
 /// <summary>Result returned by a reusable local-search procedure.</summary>
 public readonly struct LocalSearchProcedureResult // Result returned by a reusable local-search procedure.
-{
+{ // Keep the implementation and owned state for LocalSearchProcedureResult within this type.
     /// <summary>Creates a local-search procedure result.</summary>
     public LocalSearchProcedureResult( // Creates a local-search procedure result.
         double fitness,
@@ -120,14 +120,14 @@ public readonly struct LocalSearchProcedureResult // Result returned by a reusab
 
     /// <summary>Common stopping decision observed while improving the solution.</summary>
     public StoppingDecision StoppingDecision { get; } // Common stopping decision observed while improving the solution.
-}
+} // End the scope of the members that make up LocalSearchProcedureResult.
 
 /// <summary>
 /// Reusable local-improvement procedure. Implementations use the common OptimizationContext
 /// so objective probes, callbacks, cancellation, best-so-far state and stopping stay exact.
 /// </summary>
 public interface ILocalSearchProcedure<TSolution>
-{
+{ // Keep the implementation and owned state for ILocalSearchProcedure within this type.
     /// <summary>Improves <paramref name="solution"/> in place from its known objective value.</summary>
     LocalSearchProcedureResult Improve(
         ref TSolution solution,
@@ -135,4 +135,4 @@ public interface ILocalSearchProcedure<TSolution>
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         CancellationToken cancellationToken);
-}
+} // End the scope of the members that make up ILocalSearchProcedure.

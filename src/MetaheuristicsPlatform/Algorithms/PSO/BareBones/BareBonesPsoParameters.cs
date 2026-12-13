@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones;
 
 /// <summary>Defines the settings passed to the Bare Bones Pso implementation.</summary>
 public sealed class BareBonesPsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for BareBonesPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -16,4 +16,4 @@ public sealed class BareBonesPsoParameters : IMetaheuristicParameters
         if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BareBonesPsoParameters.

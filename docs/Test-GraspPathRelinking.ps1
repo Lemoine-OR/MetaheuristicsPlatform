@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -12,16 +12,16 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         throw "GRASP Path Relinking validation: missing '$Relative'."
     }
     return [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
-}
+} # Return to the caller after decoding the requested file.
 
-function Require-Contains([string]$Relative, [string[]]$Markers) {
+function Require-Contains([string]$Relative, [string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
-    foreach ($marker in $Markers) {
+    foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if (-not $text.Contains($marker)) {
             throw "GRASP Path Relinking validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
 if ([version]([string]$version.version) -lt [version]"0.32.0") {
@@ -29,82 +29,82 @@ if ([version]([string]$version.version) -lt [version]"0.32.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\AdvancedPathRelinkingProcedure.cs" @(
-        "IAdvancedPathRelinkingProcedure<TSolution>",
-        "PathRelinkingDirectionStrategy.Backward",
-        "PathRelinkingDirectionStrategy.BackAndForward",
-        "PathRelinkingDirectionStrategy.Mixed",
-        "PathRelinkingMoveSelectionStrategy.GreedyRandomizedAdaptive",
-        "ArrayPool<CandidateProbe>",
-        "RegisterExternalProbeEvaluation",
-        "PromoteOwnedExternalProbeSnapshot",
-        "PathRelinkingTruncatedFractionCompleted"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\AdvancedPathRelinkingProcedure.cs" @( # Resolve this input relative to the repository before testing its content.
+        "IAdvancedPathRelinkingProcedure<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "PathRelinkingDirectionStrategy.Backward", # Require this specific source or documentation marker in the checked file.
+        "PathRelinkingDirectionStrategy.BackAndForward", # Require this specific source or documentation marker in the checked file.
+        "PathRelinkingDirectionStrategy.Mixed", # Require this specific source or documentation marker in the checked file.
+        "PathRelinkingMoveSelectionStrategy.GreedyRandomizedAdaptive", # Require this specific source or documentation marker in the checked file.
+        "ArrayPool<CandidateProbe>", # Require this specific source or documentation marker in the checked file.
+        "RegisterExternalProbeEvaluation", # Require this specific source or documentation marker in the checked file.
+        "PromoteOwnedExternalProbeSnapshot", # Require this specific source or documentation marker in the checked file.
+        "PathRelinkingTruncatedFractionCompleted" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\EvolutionaryPathRelinkingProcedure.cs" @(
-        "EvolutionaryPathRelinkingResult<TSolution>",
-        "for (int firstIndex = 0;",
-        "for (int secondIndex = firstIndex + 1;",
-        "CreateEmptySibling",
-        "TryAddEvolutionary",
-        "_localSearch.Improve",
-        "EvolutionaryPathRelinkingConverged",
-        "MaximumEvolutionaryPathRelinkingGenerations"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\EvolutionaryPathRelinkingProcedure.cs" @( # Resolve this input relative to the repository before testing its content.
+        "EvolutionaryPathRelinkingResult<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "for (int firstIndex = 0;", # Require this specific source or documentation marker in the checked file.
+        "for (int secondIndex = firstIndex + 1;", # Require this specific source or documentation marker in the checked file.
+        "CreateEmptySibling", # Require this specific source or documentation marker in the checked file.
+        "TryAddEvolutionary", # Require this specific source or documentation marker in the checked file.
+        "_localSearch.Improve", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathRelinkingConverged", # Require this specific source or documentation marker in the checked file.
+        "MaximumEvolutionaryPathRelinkingGenerations" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\EliteSolutionPool.cs" @(
-        "TryAddEvolutionary",
-        "improvesBest",
-        "improvesWorst",
-        "replacementIndex",
-        "closestDistance",
-        "TryGetBest",
-        "GetAt",
-        "CreateEmptySibling"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\EliteSolutionPool.cs" @( # Resolve this input relative to the repository before testing its content.
+        "TryAddEvolutionary", # Require this specific source or documentation marker in the checked file.
+        "improvesBest", # Require this specific source or documentation marker in the checked file.
+        "improvesWorst", # Require this specific source or documentation marker in the checked file.
+        "replacementIndex", # Require this specific source or documentation marker in the checked file.
+        "closestDistance", # Require this specific source or documentation marker in the checked file.
+        "TryGetBest", # Require this specific source or documentation marker in the checked file.
+        "GetAt", # Require this specific source or documentation marker in the checked file.
+        "CreateEmptySibling" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspPathRelinkingParameters.cs" @(
-        "EvolutionaryPathRelinkingEnabled",
-        "MaximumEvolutionaryGenerations",
-        "MaximumEvolutionaryPathSteps",
-        "ImproveEvolutionaryOffspring",
-        "EvolutionaryPathDirection",
-        "PathRelinkingDirectionStrategy.Mixed",
-        "EvolutionaryPathMoveSelection",
-        "PathRelinkingMoveSelectionStrategy.GreedyRandomizedAdaptive",
-        "CreateEvolutionaryPathRelinkingExecutionOptions"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspPathRelinkingParameters.cs" @( # Resolve this input relative to the repository before testing its content.
+        "EvolutionaryPathRelinkingEnabled", # Require this specific source or documentation marker in the checked file.
+        "MaximumEvolutionaryGenerations", # Require this specific source or documentation marker in the checked file.
+        "MaximumEvolutionaryPathSteps", # Require this specific source or documentation marker in the checked file.
+        "ImproveEvolutionaryOffspring", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathDirection", # Require this specific source or documentation marker in the checked file.
+        "PathRelinkingDirectionStrategy.Mixed", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathMoveSelection", # Require this specific source or documentation marker in the checked file.
+        "PathRelinkingMoveSelectionStrategy.GreedyRandomizedAdaptive", # Require this specific source or documentation marker in the checked file.
+        "CreateEvolutionaryPathRelinkingExecutionOptions" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspPathRelinkingOptimizer.cs" @(
-        'Id = "grasp-path-relinking"',
-        "EvolutionaryPathRelinkingProcedure<TSolution>",
-        "EvolutionaryPathRelinkingEnabled",
-        "evolutionaryProcedure.Evolve",
-        "ResendeWerneck2004",
-        "ResendeMartiGallegoDuarte2010",
-        "EvolutionaryGenerationsCompleted"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspPathRelinkingOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        'Id = "grasp-path-relinking"', # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathRelinkingProcedure<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathRelinkingEnabled", # Require this specific source or documentation marker in the checked file.
+        "evolutionaryProcedure.Evolve", # Require this specific source or documentation marker in the checked file.
+        "ResendeWerneck2004", # Require this specific source or documentation marker in the checked file.
+        "ResendeMartiGallegoDuarte2010", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryGenerationsCompleted" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
-        "optional EvPR adds O(E^2*C_PR)",
-        "Resende & Werneck (2004)",
-        "Resende, Marti, Gallego & Duarte (2010)",
-        "EvolutionaryPathRelinkingProcedure<TSolution>"
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
+        "optional EvPR adds O(E^2*C_PR)", # Require this specific source or documentation marker in the checked file.
+        "Resende & Werneck (2004)", # Require this specific source or documentation marker in the checked file.
+        "Resende, Marti, Gallego & Duarte (2010)", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathRelinkingProcedure<TSolution>" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\GraspPathRelinkingTests.cs" @(
-        "EvolutionaryAdmissionReplacesClosestDominatedElite",
-        "EvolutionaryAllPairsFindsInteriorImprovement",
-        "OptimizerRunsEvolutionaryPathRelinkingPostOptimization",
-        "EvolutionaryParametersRejectInvalidGenerationAndPathLimits",
-        "DescriptorCarriesResendeWerneckEvolutionaryReference"
-    )
+    "tests\MetaheuristicsPlatform.Tests\GraspPathRelinkingTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "EvolutionaryAdmissionReplacesClosestDominatedElite", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryAllPairsFindsInteriorImprovement", # Require this specific source or documentation marker in the checked file.
+        "OptimizerRunsEvolutionaryPathRelinkingPostOptimization", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryParametersRejectInvalidGenerationAndPathLimits", # Require this specific source or documentation marker in the checked file.
+        "DescriptorCarriesResendeWerneckEvolutionaryReference" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = (Read-Utf8 "docs\path-relinking-strategy-catalog.json") | ConvertFrom-Json
 
@@ -133,42 +133,42 @@ foreach ($entry in @($catalog.implemented)) {
 }
 
 Require-Contains `
-    "docs\pages\components\path-relinking-strategies.md" @(
-        "@page path_relinking_strategies",
-        "## Evolutionary path relinking",
-        "all unordered pairs",
-        "TryAddEvolutionary",
-        "10.1023/B:HEUR.0000019986.96257.50",
-        "10.1016/j.cor.2008.05.011",
-        "10.1007/s10732-011-9167-1",
-        "\f["
-    )
+    "docs\pages\components\path-relinking-strategies.md" @( # Resolve this input relative to the repository before testing its content.
+        "@page path_relinking_strategies", # Require this specific source or documentation marker in the checked file.
+        "## Evolutionary path relinking", # Require the named section in the checked documentation.
+        "all unordered pairs", # Require this specific source or documentation marker in the checked file.
+        "TryAddEvolutionary", # Require this specific source or documentation marker in the checked file.
+        "10.1023/B:HEUR.0000019986.96257.50", # Require the recorded publication DOI to remain present.
+        "10.1016/j.cor.2008.05.011", # Require the recorded publication DOI to remain present.
+        "10.1007/s10732-011-9167-1", # Require the recorded publication DOI to remain present.
+        "\f[" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\pages\algorithms\grasp-path-relinking.md" @(
-        "EvolutionaryPathRelinkingProcedure",
-        "EvolutionaryPathRelinkingEnabled",
-        "MaximumEvolutionaryGenerations",
-        "EvolutionaryPathDirection",
-        "EvolutionaryPathMoveSelection",
-        "EvolutionaryGenerationsCompleted",
-        "@subpage path_relinking_strategies",
-        "10.1023/B:HEUR.0000019986.96257.50"
-    )
+    "docs\pages\algorithms\grasp-path-relinking.md" @( # Resolve this input relative to the repository before testing its content.
+        "EvolutionaryPathRelinkingProcedure", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathRelinkingEnabled", # Require this specific source or documentation marker in the checked file.
+        "MaximumEvolutionaryGenerations", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathDirection", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryPathMoveSelection", # Require this specific source or documentation marker in the checked file.
+        "EvolutionaryGenerationsCompleted", # Require this specific source or documentation marker in the checked file.
+        "@subpage path_relinking_strategies", # Require this specific source or documentation marker in the checked file.
+        "10.1023/B:HEUR.0000019986.96257.50" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\Build-PathRelinkingStrategyDocumentation.ps1" @(
-        "Seven executable path-relinking strategies",
-        "generational evolutionary PR",
-        "formulaMode",
+    "docs\Build-PathRelinkingStrategyDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
+        "Seven executable path-relinking strategies", # Require this specific source or documentation marker in the checked file.
+        "generational evolutionary PR", # Require this specific source or documentation marker in the checked file.
+        "formulaMode", # Require this specific source or documentation marker in the checked file.
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
-    )
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "README.md" @(
-        "7 executable strategies",
-        "generational Evolutionary Path Relinking"
-    )
+    "README.md" @( # Resolve this input relative to the repository before testing its content.
+        "7 executable strategies", # Require this specific source or documentation marker in the checked file.
+        "generational Evolutionary Path Relinking" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Write-Host `
     "GRASP Path Relinking validation passed: 6 pairwise/path policies + generational Evolutionary Path Relinking executable." `

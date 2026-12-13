@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
 /// <summary>Implements SMPSO for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
-{
+{ // Keep the implementation and owned state for SmpsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
@@ -32,7 +32,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
         SmpsoParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -48,11 +48,11 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
         ReadOnlySpan<double> lower = problem.SearchSpace.LowerBounds;
         ReadOnlySpan<double> upper = problem.SearchSpace.UpperBounds;
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.AssignCrowding(archive, problem.ObjectiveSenses);
             for (int i = 0; i < swarm.Count; i++)
-            {
+            { // Process the current item selected by the i index.
                 MoCandidate leader = SelectLeader(archive, random);
                 double c1 = parameters.MinAcceleration +
                     (parameters.MaxAcceleration - parameters.MinAcceleration) * random.NextDouble();
@@ -64,7 +64,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                     : 1.0;
                 double[] velocity = swarm[i].Velocity!;
                 for (int coordinate = 0; coordinate < dimension; coordinate++)
-                {
+                { // Process the current item selected by the coordinate index.
                     double delta = 0.5 * (upper[coordinate] - lower[coordinate]);
                     velocity[coordinate] = chi * (
                         parameters.InertiaWeight * velocity[coordinate] +
@@ -72,7 +72,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                         c2 * random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]));
                     velocity[coordinate] = Math.Clamp(velocity[coordinate], -delta, delta);
                     swarm[i].Position[coordinate] += velocity[coordinate];
-                }
+                } // Finish the current indexed update before advancing coordinate.
                 if (i % 3 == 0)
                     MultiobjectiveToolkit.PolynomialMutate(
                         swarm[i].Position, problem.SearchSpace, random,
@@ -87,12 +87,12 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                 if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5))
                     personalBest[i] = MultiobjectiveToolkit.Clone(evaluated);
                 MultiobjectiveToolkit.InsertArchive(archive, evaluated, parameters.ArchiveSize, problem.ObjectiveSenses);
-            }
-        }
+            } // Finish the current indexed update before advancing i.
+        } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
             evaluations, parameters.MaximumIterations, seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
     private static MoCandidate SelectLeader(IReadOnlyList<MoCandidate> archive, IRandomSource random)
     {
         int first = random.NextInt32(archive.Count);
@@ -101,4 +101,4 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
             ? archive[first]
             : archive[second];
     }
-}
+} // End the scope of the members that make up SmpsoOptimizer.

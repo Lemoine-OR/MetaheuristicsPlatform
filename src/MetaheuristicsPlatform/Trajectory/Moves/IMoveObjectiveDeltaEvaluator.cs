@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Trajectory.Moves;
 /// evaluation would return after applying the move.
 /// </remarks>
 public interface IMoveObjectiveDeltaEvaluator<TSolution, TMove>
-{
+{ // Keep the implementation and owned state for IMoveObjectiveDeltaEvaluator within this type.
     /// <summary>Attempts to evaluate the proposed point through the pre-move state.</summary>
     /// <param name="solution">Current solution. The evaluator must preserve its state.</param>
     /// <param name="currentObjective">Exact objective associated with the current solution.</param>
@@ -22,4 +22,4 @@ public interface IMoveObjectiveDeltaEvaluator<TSolution, TMove>
         double currentObjective, // Exact objective associated with the current solution.
         in TMove move, // Proposed move to evaluate.
         out double candidateObjective); // Absolute objective of the proposed solution when successful.
-}
+} // End the scope of the members that make up IMoveObjectiveDeltaEvaluator.

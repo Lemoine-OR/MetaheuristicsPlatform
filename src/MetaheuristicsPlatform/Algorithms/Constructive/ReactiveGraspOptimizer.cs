@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 /// </summary>
 public sealed class ReactiveGraspOptimizer<TSolution> :
     IMetaheuristic<TSolution, ReactiveGraspParameters>
-{
+{ // Keep the implementation and owned state for ReactiveGraspOptimizer within this type.
     private readonly IGraspConstructionProcedure<TSolution> _construction;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
@@ -34,11 +34,11 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         Id = "reactive-grasp-prais-ribeiro-2000",
         Name = "Reactive GRASP - Prais-Ribeiro",
         Acronym = "R-GRASP",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families =
             MetaheuristicFamily.Constructive |
             MetaheuristicFamily.LocalSearch,
-        Mechanisms =
+        Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Constructive |
             MetaheuristicMechanism.Neighborhood |
             MetaheuristicMechanism.Adaptive,
@@ -50,7 +50,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             SearchSpaceKind.Mixed |
             SearchSpaceKind.Continuous,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References =
+        References = // Associate the descriptor with its existing scientific reference records.
         [
             GraspReferences.FeoResende1995,
             GraspReferences.PraisRibeiro2000
@@ -69,7 +69,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -84,7 +84,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var controller =
             new PraisRibeiroReactiveAlphaController(
@@ -101,7 +101,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             DistinctAlphaValuesObserved: 0,
             ProbabilityUpdates: 0);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         long totalConstructionSteps = 0;
         long totalGreedyScoreEvaluations = 0;
@@ -110,7 +110,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         for (int outerIteration = 1;
              outerIteration <= parameters.MaximumIterations;
              outerIteration++)
-        {
+        { // Process the current item selected by the outerIteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int alphaIndex =
@@ -125,7 +125,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                     context.Random,
                     alpha,
                     parameters.MaximumConstructionSteps,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             totalConstructionSteps +=
                 constructionResult.ConstructionSteps;
@@ -145,9 +145,9 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 constructionResult.Solution;
 
             double fitness =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     solution,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             StoppingDecision stop =
                 context.EvaluateStopping(state);
@@ -163,7 +163,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                     fitness,
                     context,
                     solutionCloner,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             fitness = localResult.Fitness;
             totalAcceptedLocalMoves +=
@@ -182,7 +182,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     localResult.StoppingDecision,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
             controller.Observe(
@@ -209,7 +209,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             {
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
-        }
+        } // Finish the current indexed update before advancing outerIteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
@@ -223,8 +223,8 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 state.CurrentAlpha,
                 controller.DistinctObserved,
                 controller.ProbabilityUpdates));
-    }
-}
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up ReactiveGraspOptimizer.
 
 /// <summary>Observable Reactive GRASP state for callbacks and custom stopping criteria.</summary>
 public readonly record struct ReactiveGraspState(

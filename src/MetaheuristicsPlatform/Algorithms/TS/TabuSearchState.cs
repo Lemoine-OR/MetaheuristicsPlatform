@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Algorithm-specific counters exposed through the common OptimizationContext state.
 /// </summary>
 public readonly struct TabuSearchState
-{
+{ // Keep the implementation and owned state for TabuSearchState within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>
     /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
@@ -85,4 +85,4 @@ public readonly struct TabuSearchState
     public int ActiveTabuAttributes { get; } // Number of attributes currently restricted by tabu memory.
     /// <summary>The tenure recorded for the most recent tabu registration.</summary>
     public int LastTabuTenure { get; } // The tenure recorded for the most recent tabu registration.
-}
+} // End the scope of the members that make up TabuSearchState.

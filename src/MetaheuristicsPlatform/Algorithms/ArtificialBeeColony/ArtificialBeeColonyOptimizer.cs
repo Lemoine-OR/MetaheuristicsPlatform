@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
 /// </summary>
 public sealed class ArtificialBeeColonyOptimizer :
     IMetaheuristic<double[], ArtificialBeeColonyParameters>
-{
+{ // Keep the implementation and owned state for ArtificialBeeColonyOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -26,7 +26,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 ArtificialBeeColonyReferences.KarabogaBasturk2007,
                 ArtificialBeeColonyReferences.KarabogaBasturk2008
@@ -55,7 +55,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -74,7 +74,7 @@ public sealed class ArtificialBeeColonyOptimizer :
 
         if (dimension <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Artificial Bee Colony requires a positive search-space dimension.");
         }
 
@@ -103,10 +103,10 @@ public sealed class ArtificialBeeColonyOptimizer :
             new double[dimension];
 
         for (int i = 0; i < sourceCount; i++)
-        {
+        { // Process the current item selected by the i index.
             sources[i] =
                 new double[dimension];
-        }
+        } // Finish the current indexed update before advancing i.
 
         var context =
             new OptimizationContext<double[]>(
@@ -116,7 +116,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         ArtificialBeeColonyState state =
             new(
@@ -127,40 +127,40 @@ public sealed class ArtificialBeeColonyOptimizer :
                 ScoutReinitializations: 0,
                 CycleBestFitness: null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int i = 0; i < sourceCount; i++)
-        {
+        { // Process the current item selected by the i index.
             continuousProblem.SearchSpace.Sample(
                 context.Random,
                 sources[i]);
 
             objectiveValues[i] =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     sources[i],
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFinite(
                 objectiveValues[i]);
 
             StoppingDecision stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         int scoutReinitializations = 0;
 
         for (int cycle = 1;
              cycle <= parameters.MaximumCycles;
              cycle++)
-        {
+        { // Process the current item selected by the cycle index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double? cycleBest = null;
@@ -177,7 +177,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             for (int source = 0;
                  source < sourceCount;
                  source++)
-            {
+            { // Process the current item selected by the source index.
                 BuildNeighborCandidate(
                     sources,
                     source,
@@ -186,9 +186,9 @@ public sealed class ArtificialBeeColonyOptimizer :
                     context.Random);
 
                 double candidateObjective =
-                    context.Evaluate(
-                        candidate,
-                        state);
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                        candidate, // Evaluate the proposed candidate through the run's accounting context.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(
                     candidateObjective);
@@ -208,16 +208,16 @@ public sealed class ArtificialBeeColonyOptimizer :
                     candidateObjective);
 
                 StoppingDecision stop =
-                    context.EvaluateStopping(
-                        state);
+                    context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        stop,
-                        state);
+                        stop, // Attach the current termination decision when finalizing the run.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
-            }
+            } // Finish the current indexed update before advancing source.
 
             BuildSelectionWeights(
                 objectiveValues,
@@ -236,7 +236,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             for (int onlooker = 0;
                  onlooker < sourceCount;
                  onlooker++)
-            {
+            { // Process the current item selected by the onlooker index.
                 int source =
                     SelectSource(
                         selectionWeights,
@@ -250,9 +250,9 @@ public sealed class ArtificialBeeColonyOptimizer :
                     context.Random);
 
                 double candidateObjective =
-                    context.Evaluate(
-                        candidate,
-                        state);
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                        candidate, // Evaluate the proposed candidate through the run's accounting context.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(
                     candidateObjective);
@@ -272,16 +272,16 @@ public sealed class ArtificialBeeColonyOptimizer :
                     candidateObjective);
 
                 StoppingDecision stop =
-                    context.EvaluateStopping(
-                        state);
+                    context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        stop,
-                        state);
+                        stop, // Attach the current termination decision when finalizing the run.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
-            }
+            } // Finish the current indexed update before advancing onlooker.
 
             int scoutIndex =
                 FindAbandonedSource(
@@ -304,9 +304,9 @@ public sealed class ArtificialBeeColonyOptimizer :
                     sources[scoutIndex]);
 
                 objectiveValues[scoutIndex] =
-                    context.Evaluate(
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         sources[scoutIndex],
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(
                     objectiveValues[scoutIndex]);
@@ -321,14 +321,14 @@ public sealed class ArtificialBeeColonyOptimizer :
                         objectiveValues[scoutIndex]);
 
                 StoppingDecision stop =
-                    context.EvaluateStopping(
-                        state);
+                    context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        stop,
-                        state);
+                        stop, // Attach the current termination decision when finalizing the run.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
             }
 
@@ -346,23 +346,23 @@ public sealed class ArtificialBeeColonyOptimizer :
                 state);
 
             StoppingDecision cycleStop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (cycleStop.ShouldStop)
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     cycleStop,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing cycle.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumArtificialBeeColonyCycles",
                 "The configured Artificial Bee Colony cycle limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static int ResolveAbandonmentLimit(
         ArtificialBeeColonyParameters parameters,
@@ -380,7 +380,7 @@ public sealed class ArtificialBeeColonyOptimizer :
 
         if (derived > int.MaxValue)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Derived ABC abandonment limit exceeds Int32 capacity.");
         }
 
@@ -474,7 +474,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         for (int i = 0;
              i < objectiveValues.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             double fitness =
                 CanonicalFitness(
                     objectiveValues[i],
@@ -487,7 +487,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 Math.Max(
                     maxFitness,
                     fitness);
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (!double.IsFinite(maxFitness) ||
             maxFitness <= 0.0)
@@ -501,13 +501,13 @@ public sealed class ArtificialBeeColonyOptimizer :
         for (int i = 0;
              i < weights.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             weights[i] /=
                 maxFitness;
 
             scaledSum +=
                 weights[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (!double.IsFinite(scaledSum) ||
             scaledSum <= 0.0)
@@ -546,10 +546,10 @@ public sealed class ArtificialBeeColonyOptimizer :
         for (int i = 0;
              i < weights.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             sum +=
                 weights[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (!double.IsFinite(sum) ||
             sum <= 0.0)
@@ -567,7 +567,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         for (int i = 0;
              i < weights.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             cumulative +=
                 weights[i];
 
@@ -575,7 +575,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             {
                 return i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return weights.Length - 1;
     }
@@ -590,7 +590,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         for (int i = 0;
              i < trials.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             if (trials[i] > bestTrials)
             {
                 bestTrials =
@@ -598,7 +598,7 @@ public sealed class ArtificialBeeColonyOptimizer :
 
                 bestIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return bestIndex;
     }
@@ -607,7 +607,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         OptimizationSense sense,
         double? current,
         double candidate)
-    {
+    { // Keep the intermediate state for UpdateBest local to this update.
         if (!current.HasValue ||
             sense.IsBetter(
                 candidate,
@@ -617,15 +617,15 @@ public sealed class ArtificialBeeColonyOptimizer :
         }
 
         return current;
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     private static void RequireFinite(
         double objective)
     {
         if (!double.IsFinite(objective))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Artificial Bee Colony requires finite objective values.");
         }
     }
-}
+} // End the scope of the members that make up ArtificialBeeColonyOptimizer.

@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
 /// </summary>
 public sealed class SpeciesBasedParticleSwarmOptimizer :
     IMetaheuristic<double[], SpeciesBasedPsoParameters>
-{
+{ // Keep the implementation and owned state for SpeciesBasedParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -51,7 +51,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -74,10 +74,10 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
 
         double diagonal = 0.0;
         for (int d = 0; d < dimension; d++)
-        {
+        { // Process the current item selected by the d index.
             double width = upper[d] - lower[d];
             diagonal += width * width;
-        }
+        } // Finish the current indexed update before advancing d.
         double speciesRadius = Math.Sqrt(diagonal) * parameters.SpeciesRadiusFraction;
 
         var context = new OptimizationContext<double[]>(
@@ -85,33 +85,33 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
             options, callback, cancellationToken);
 
         var state = new SpeciesBasedPsoState(0, n, 0, null);
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < n; particle++)
-        {
+        { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
 
             for (int d = 0; d < dimension; d++)
-            {
+            { // Process the current item selected by the d index.
                 double vmax =
                     (upper[d] - lower[d]) *
                     parameters.InitialVelocityRangeFraction;
 
                 velocities[particle][d] =
                     (2.0 * context.Random.NextDouble() - 1.0) * vmax;
-            }
+            } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state);
             RequireFinite(fitness);
             personalBestFitness[particle] = fitness;
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) return context.Complete(stop, state);
-        }
+        } // Finish the current indexed update before advancing particle.
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int[] seedForParticle =
@@ -128,11 +128,11 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
                 iteration - 1, n, speciesCount, personalBestFitness[globalBest]);
 
             for (int particle = 0; particle < n; particle++)
-            {
+            { // Process the current item selected by the particle index.
                 int seed = seedForParticle[particle];
 
                 for (int d = 0; d < dimension; d++)
-                {
+                { // Process the current item selected by the d index.
                     velocities[particle][d] =
                         parameters.InertiaWeight * velocities[particle][d] +
                         parameters.CognitiveCoefficient *
@@ -143,7 +143,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
                             (personalBest[seed][d] - positions[particle][d]);
 
                     positions[particle][d] += velocities[particle][d];
-                }
+                } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(positions[particle]);
 
@@ -156,9 +156,9 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
                     Array.Copy(positions[particle], personalBest[particle], dimension);
                 }
 
-                StoppingDecision stop = context.EvaluateStopping(state);
+                StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) return context.Complete(stop, state);
-            }
+            } // Finish the current indexed update before advancing particle.
 
             globalBest = BestIndex(personalBestFitness, problem.Sense);
             state = new SpeciesBasedPsoState(
@@ -167,22 +167,22 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumSpeciesPsoIterations",
                 "The configured species-based PSO iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreateMatrix(int rows, int columns)
-    {
+    { // Prepare the inputs and configuration assembled by CreateMatrix.
         double[][] result = new double[rows][];
         for (int row = 0; row < rows; row++)
             result[row] = new double[columns];
         return result;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
@@ -198,4 +198,4 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         if (!double.IsFinite(value))
             throw new InvalidOperationException("Species-based PSO requires finite objective values.");
     }
-}
+} // End the scope of the members that make up SpeciesBasedParticleSwarmOptimizer.

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
 public interface ISpanContinuousOptimizationProblem :
     IOptimizationProblem<double[]>,
     IEvaluationCharacteristicsProvider
-{
+{ // Keep the implementation and owned state for ISpanContinuousOptimizationProblem within this type.
     /// <summary>Gets the configured bounds and dimension of the problem.</summary>
     IBoundedContinuousSearchSpace SearchSpace { get; } // Gets the configured bounds and dimension of the problem.
 
@@ -22,4 +22,4 @@ public interface ISpanContinuousOptimizationProblem :
     /// <param name="solution">Coordinates with the dimension required by the search space.</param>
     /// <returns>The objective value in the problem’s configured optimization sense.</returns>
     double Evaluate(ReadOnlySpan<double> solution); // Evaluates a candidate from caller-owned coordinates.
-}
+} // End the scope of the members that make up ISpanContinuousOptimizationProblem.

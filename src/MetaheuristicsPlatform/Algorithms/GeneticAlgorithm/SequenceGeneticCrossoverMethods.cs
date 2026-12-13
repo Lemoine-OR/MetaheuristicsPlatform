@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// <summary>Classical one-point crossover for equal-length array representations.</summary>
 public sealed class OnePointGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
-{
+{ // Keep the implementation and owned state for OnePointGeneticCrossoverMethod within this type.
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
     /// <param name="secondParent">Second parent supplied to crossover.</param>
@@ -33,10 +33,10 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
         for (int index = cut;
              index < firstParent.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             firstChild[index] = secondParent[index];
             secondChild[index] = firstParent[index];
-        }
+        } // Finish the current indexed update before advancing index.
 
         return new(firstChild, secondChild);
     }
@@ -52,16 +52,16 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
 
         if (firstParent.Length != secondParent.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Sequence crossover requires parents with equal lengths.");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up OnePointGeneticCrossoverMethod.
 
 /// <summary>Classical two-point crossover for equal-length array representations.</summary>
 public sealed class TwoPointGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
-{
+{ // Keep the implementation and owned state for TwoPointGeneticCrossoverMethod within this type.
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
     /// <param name="secondParent">Second parent supplied to crossover.</param>
@@ -96,19 +96,19 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
         for (int index = left;
              index < right;
              index++)
-        {
+        { // Process the current item selected by the index index.
             firstChild[index] = secondParent[index];
             secondChild[index] = firstParent[index];
-        }
+        } // Finish the current indexed update before advancing index.
 
         return new(firstChild, secondChild);
     }
-}
+} // End the scope of the members that make up TwoPointGeneticCrossoverMethod.
 
 /// <summary>Uniform crossover with an explicit per-locus exchange probability.</summary>
 public sealed class UniformGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
-{
+{ // Keep the implementation and owned state for UniformGeneticCrossoverMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="exchangeProbability">Probability of exchanging a coordinate between parents.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -151,14 +151,14 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         for (int index = 0;
              index < firstParent.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (random.NextDouble() < ExchangeProbability)
             {
                 firstChild[index] = secondParent[index];
                 secondChild[index] = firstParent[index];
             }
-        }
+        } // Finish the current indexed update before advancing index.
 
         return new(firstChild, secondChild);
     }
-}
+} // End the scope of the members that make up UniformGeneticCrossoverMethod.

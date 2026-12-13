@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// </summary>
 public sealed class NovelGlobalHarmonySearchParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for NovelGlobalHarmonySearchParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 5; // Gets Harmony Memory Size (HMS).
 
@@ -27,7 +27,7 @@ public sealed class NovelGlobalHarmonySearchParameters :
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
@@ -35,7 +35,7 @@ public sealed class NovelGlobalHarmonySearchParameters :
 
         if (MaximumImprovisations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
@@ -45,10 +45,10 @@ public sealed class NovelGlobalHarmonySearchParameters :
             MutationProbability < 0.0 ||
             MutationProbability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MutationProbability),
                 MutationProbability,
                 "Mutation probability must be finite and in [0,1].");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up NovelGlobalHarmonySearchParameters.

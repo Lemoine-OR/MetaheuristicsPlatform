@@ -17,7 +17,7 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
     long EvaluateTicks,
     long FeedbackTicks,
     long TotalTicks)
-{
+{ // Keep the implementation and owned state for EvaluationPipelineMetricsSnapshot within this type.
     /// <summary>The fraction of cache lookups that found a stored evaluation.</summary>
     public double CacheHitRatio =>
         CacheHitCount + CacheMissCount == 0
@@ -53,4 +53,4 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
         TimeSpan.FromSeconds(
             (double)ticks /
             System.Diagnostics.Stopwatch.Frequency);
-}
+} // End the scope of the members that make up EvaluationPipelineMetricsSnapshot.

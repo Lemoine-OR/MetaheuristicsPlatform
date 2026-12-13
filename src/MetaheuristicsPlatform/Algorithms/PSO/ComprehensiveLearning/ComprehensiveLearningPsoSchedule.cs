@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
 
 /// <summary>Provides the learning schedule used to configure comprehensive-learning particle updates.</summary>
 public static class ComprehensiveLearningPsoSchedule // Provides the learning schedule used to configure comprehensive-learning particle updates.
-{
+{ // Keep the implementation and owned state for ComprehensiveLearningPsoSchedule within this type.
     /// <summary>Computes an index-dependent probability of learning from another particle.</summary>
     /// <param name="particleIndex">The zero-based index of the particle.</param>
     /// <param name="swarmSize">The number of particles in the swarm.</param>
@@ -38,4 +38,4 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
         double progress = Math.Clamp((double)completedIterations / maximumIterations, 0.0, 1.0);
         return initialWeight + (finalWeight - initialWeight) * progress;
     }
-}
+} // End the scope of the members that make up ComprehensiveLearningPsoSchedule.

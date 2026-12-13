@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Random;
 /// Stable deterministic derivation of independent stream seeds from one run seed.
 /// </summary>
 public static class RandomStreamSeed
-{
+{ // Keep the implementation and owned state for RandomStreamSeed within this type.
     /// <summary>
     /// Derives a deterministic 64-bit stream seed from a root seed and stream identifier.
     /// </summary>
@@ -28,4 +28,4 @@ public static class RandomStreamSeed
 
         return value ^ (value >> 31);
     }
-}
+} // End the scope of the members that make up RandomStreamSeed.

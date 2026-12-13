@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 /// </summary>
 public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
-{
+{ // Keep the implementation and owned state for PairCoupledSegmentedRouletteOperatorSelectionStrategy within this type.
     /// <summary>Gets the component identifier reported as <c>alns.advanced.selection.pair-coupled-segmented-roulette</c>.</summary>
     public string Id =>
         "alns.advanced.selection.pair-coupled-segmented-roulette";
@@ -21,7 +21,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
         int destroyOperatorCount, // Number of destroy operators available to the session.
         int repairOperatorCount, // Number of repair operators available to the session.
         AdaptiveLargeNeighborhoodSearchParameters parameters) // Settings supplied to the session.
-    {
+    { // Prepare the inputs and configuration assembled by CreateSession.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
         if (destroyOperatorCount <= 0)
@@ -34,11 +34,11 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             destroyOperatorCount,
             repairOperatorCount,
             parameters);
-    }
+    } // Finish construction before returning the requested component or value.
 
     private sealed class Session :
         IAdaptiveLargeNeighborhoodOperatorSelectionSession
-    {
+    { // Keep the implementation and owned state for Session within this type.
         private readonly int _repairOperatorCount;
         private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters;
         private readonly double[] _pairWeights;
@@ -140,7 +140,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                 return;
 
             for (int i = 0; i < _pairWeights.Length; i++) // Visit each element of _pairWeights in index order.
-            {
+            { // Process the current item selected by the i index.
                 _pairWeights[i] =
                     AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(
                         _pairWeights[i],
@@ -153,7 +153,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
 
                 _pairUsage[i] =
                     0;
-            }
+            } // Finish the current indexed update before advancing i.
 
             SegmentUpdateCount++;
         }
@@ -179,15 +179,15 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                 pairWeight,
                 pairWeight);
         }
-    }
-}
+    } // End the scope of the members that make up Session.
+} // End the scope of the members that make up PairCoupledSegmentedRouletteOperatorSelectionStrategy.
 
 /// <summary>
 /// Hendel (2022) alpha-UCB operator-pair selection adapted to generic ALNS destroy/repair pairs.
 /// </summary>
 public sealed class AlphaUcbOperatorPairSelectionStrategy :
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
-{
+{ // Keep the implementation and owned state for AlphaUcbOperatorPairSelectionStrategy within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="alpha">Coefficient supplied to the policy&apos;s update rule.</param>
     /// <param name="initialAverageReward">Initial estimate of an operator pair&apos;s mean reward.</param>
@@ -235,7 +235,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         int destroyOperatorCount, // Number of destroy operators available to the session.
         int repairOperatorCount, // Number of repair operators available to the session.
         AdaptiveLargeNeighborhoodSearchParameters parameters) // Settings supplied to the session.
-    {
+    { // Prepare the inputs and configuration assembled by CreateSession.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
         if (destroyOperatorCount <= 0)
@@ -249,11 +249,11 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             repairOperatorCount,
             Alpha,
             InitialAverageReward);
-    }
+    } // Finish construction before returning the requested component or value.
 
     private sealed class Session :
         IAdaptiveLargeNeighborhoodOperatorSelectionSession
-    {
+    { // Keep the implementation and owned state for Session within this type.
         private readonly int _repairOperatorCount;
         private readonly double _alpha;
         private readonly double[] _averageReward;
@@ -389,10 +389,10 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                 new List<int>();
 
             for (int i = 0; i < _plays.Length; i++) // Visit each element of _plays in index order.
-            {
+            { // Process the current item selected by the i index.
                 if (_plays[i] == 0)
                     unseen.Add(i);
-            }
+            } // Finish the current indexed update before advancing i.
 
             if (unseen.Count > 0)
             {
@@ -410,7 +410,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                     iteration);
 
             for (int i = 1; i < _plays.Length; i++)
-            {
+            { // Process the current item selected by the i index.
                 double score =
                     ComputeScore(
                         i,
@@ -424,7 +424,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                     bestIndex =
                         i;
                 }
-            }
+            } // Finish the current indexed update before advancing i.
 
             return bestIndex;
         }
@@ -445,5 +445,5 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                 _averageReward[pairIndex] +
                 exploration;
         }
-    }
-}
+    } // End the scope of the members that make up Session.
+} // End the scope of the members that make up AlphaUcbOperatorPairSelectionStrategy.

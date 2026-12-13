@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea;
 
 /// <summary>Defines the settings passed to the Spea implementation.</summary>
 public sealed class SpeaParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for SpeaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured size of the algorithm archive.</summary>
@@ -43,4 +43,4 @@ public sealed class SpeaParameters : IMetaheuristicParameters
             DistributionIndex <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(DistributionIndex));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up SpeaParameters.

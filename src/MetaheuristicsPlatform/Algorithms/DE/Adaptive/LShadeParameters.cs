@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </summary>
 public sealed class LShadeParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for LShadeParameters within this type.
     /// <summary>
     /// Explicit N_init. Zero resolves to round(D * InitialPopulationSizeMultiplier).
     /// </summary>
@@ -80,7 +80,7 @@ public sealed class LShadeParameters :
     { // Check the preconditions handled by Validate.
         if (InitialPopulationSize < 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialPopulationSize));
         }
 
@@ -88,13 +88,13 @@ public sealed class LShadeParameters :
                 InitialPopulationSizeMultiplier) ||
             InitialPopulationSizeMultiplier <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialPopulationSizeMultiplier));
         }
 
         if (MinimumPopulationSize < 4)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumPopulationSize),
                 "current-to-pbest/1 requires at least four individuals.");
         }
@@ -102,7 +102,7 @@ public sealed class LShadeParameters :
         if (!double.IsFinite(ArchiveSizeRatio) ||
             ArchiveSizeRatio <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(ArchiveSizeRatio));
         }
 
@@ -110,25 +110,25 @@ public sealed class LShadeParameters :
             PBestFraction <= 0.0 ||
             PBestFraction > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PBestFraction));
         }
 
         if (MemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MemorySize));
         }
 
         if (MaximumFunctionEvaluations < 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumFunctionEvaluations));
         }
 
         if (FunctionEvaluationsPerDimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(FunctionEvaluationsPerDimension));
         }
 
@@ -156,7 +156,7 @@ public sealed class LShadeParameters :
     {
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -171,7 +171,7 @@ public sealed class LShadeParameters :
 
         if (resolved < MinimumPopulationSize)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Resolved initial population is smaller than the minimum population.");
         }
 
@@ -186,7 +186,7 @@ public sealed class LShadeParameters :
     {
         if (dimension <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(dimension));
         }
 
@@ -205,7 +205,7 @@ public sealed class LShadeParameters :
     {
         if (populationSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
         }
 
@@ -217,4 +217,4 @@ public sealed class LShadeParameters :
                     ArchiveSizeRatio,
                     MidpointRounding.AwayFromZero)));
     }
-}
+} // End the scope of the members that make up LShadeParameters.

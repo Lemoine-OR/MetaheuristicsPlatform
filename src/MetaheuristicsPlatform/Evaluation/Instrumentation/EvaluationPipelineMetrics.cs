@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
 /// </summary>
 public sealed class EvaluationPipelineMetrics :
     IEvaluationPipelineMetricsSink
-{
+{ // Keep the implementation and owned state for EvaluationPipelineMetrics within this type.
     private const int HistogramBucketCount = 64;
 
     private long _evaluationCount;
@@ -133,11 +133,11 @@ public sealed class EvaluationPipelineMetrics :
         for (int i = 0;
              i < copy.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             copy[i] =
                 Interlocked.Read(
                     ref _totalLatencyBuckets[i]);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return new EvaluationLatencyHistogramSnapshot(
             copy);
@@ -197,11 +197,11 @@ public sealed class EvaluationPipelineMetrics :
         for (int i = 0;
              i < _totalLatencyBuckets.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             Interlocked.Exchange(
                 ref _totalLatencyBuckets[i],
                 0);
-        }
+        } // Finish the current indexed update before advancing i.
     }
 
     private static int GetHistogramBucket(
@@ -220,4 +220,4 @@ public sealed class EvaluationPipelineMetrics :
             HistogramBucketCount - 1,
             bucket);
     }
-}
+} // End the scope of the members that make up EvaluationPipelineMetrics.

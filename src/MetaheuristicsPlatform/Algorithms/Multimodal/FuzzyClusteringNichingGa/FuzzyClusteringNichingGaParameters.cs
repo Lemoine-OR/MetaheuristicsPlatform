@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa;
 
 /// <summary>Defines the settings passed to the Fuzzy Clustering Niching Ga implementation.</summary>
 public sealed class FuzzyClusteringNichingGaParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for FuzzyClusteringNichingGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
@@ -51,4 +51,4 @@ public sealed class FuzzyClusteringNichingGaParameters : IMetaheuristicParameter
         if (!double.IsFinite(Fuzziness) || Fuzziness <= 1.0)
             throw new ArgumentOutOfRangeException(nameof(Fuzziness));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up FuzzyClusteringNichingGaParameters.

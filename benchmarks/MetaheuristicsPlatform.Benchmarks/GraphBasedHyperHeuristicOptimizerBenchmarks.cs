@@ -15,7 +15,7 @@ public class GraphBasedHyperHeuristicOptimizerBenchmarks
     public double Optimize()
     {
         return new GraphBasedHyperHeuristicOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new GraphBasedHyperHeuristicParameters
                 {
@@ -23,7 +23,7 @@ public class GraphBasedHyperHeuristicOptimizerBenchmarks
                 },
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .BestObjective;
     }

@@ -5,10 +5,10 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 /// Active features must be unique within one enumeration.
 /// </summary>
 public interface IGuidedLocalSearchFeatureEnumerator<TFeature>
-{
+{ // Keep the implementation and owned state for IGuidedLocalSearchFeatureEnumerator within this type.
     /// <summary>Moves to the next active feature.</summary>
     bool MoveNext(out TFeature feature); // Moves to the next active feature.
-}
+} // End the scope of the members that make up IGuidedLocalSearchFeatureEnumerator.
 
 /// <summary>
 /// Domain-owned feature model used by Guided Local Search.
@@ -20,7 +20,7 @@ public interface IGuidedLocalSearchFeatureModel<
     TFeatureEnumerator>
     where TFeature : notnull
     where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature>
-{
+{ // Keep the implementation and owned state for IGuidedLocalSearchFeatureModel within this type.
     /// <summary>Returns an allocation-free cursor over the unique active features.</summary>
     TFeatureEnumerator GetEnumerator(in TSolution solution); // Returns an allocation-free cursor over the unique active features.
 
@@ -29,7 +29,7 @@ public interface IGuidedLocalSearchFeatureModel<
     /// c_i / (1 + p_i). The value must be finite.
     /// </summary>
     double GetFeatureCost(in TSolution solution, in TFeature feature);
-}
+} // End the scope of the members that make up IGuidedLocalSearchFeatureModel.
 
 /// <summary>
 /// Optional exact fast path for the unscaled GLS penalty sum after applying a move.
@@ -39,7 +39,7 @@ public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
     TMove,
     TFeature>
     where TFeature : notnull
-{
+{ // Keep the implementation and owned state for IGuidedLocalSearchPenaltyDeltaEvaluator within this type.
     /// <summary>
     /// Attempts to compute the candidate value of
     /// sum_i p_i I_i(x) without applying the move or rescanning all active features.
@@ -50,7 +50,7 @@ public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
         in TMove move,
         IReadOnlyDictionary<TFeature, int> penalties,
         out long candidatePenaltySum);
-}
+} // End the scope of the members that make up IGuidedLocalSearchPenaltyDeltaEvaluator.
 
 /// <summary>Observable state exposed to common stopping criteria during Guided Local Search.</summary>
 public readonly record struct GuidedLocalSearchState(

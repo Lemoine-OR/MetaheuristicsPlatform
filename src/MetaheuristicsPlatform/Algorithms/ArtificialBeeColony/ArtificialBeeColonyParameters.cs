@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
 
 /// <summary>Parameters of the canonical continuous Artificial Bee Colony algorithm.</summary>
 public sealed class ArtificialBeeColonyParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ArtificialBeeColonyParameters within this type.
     /// <summary>
     /// Number of food sources. The employed-bee count and the onlooker-bee count
     /// both equal this value.
@@ -28,21 +28,21 @@ public sealed class ArtificialBeeColonyParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (FoodSourceCount < 2)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(FoodSourceCount),
                 "Artificial Bee Colony requires at least two food sources.");
         }
 
         if (MaximumCycles <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumCycles));
         }
 
         if (AbandonmentLimit < 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(AbandonmentLimit));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ArtificialBeeColonyParameters.

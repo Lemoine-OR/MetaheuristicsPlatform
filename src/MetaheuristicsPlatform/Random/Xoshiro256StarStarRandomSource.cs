@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Random;
 /// This generator is intended for high-performance non-cryptographic workloads.
 /// </remarks>
 public sealed class Xoshiro256StarStarRandomSource : IRandomSource
-{
+{ // Keep the implementation and owned state for Xoshiro256StarStarRandomSource within this type.
     private const double DoubleUnit = 1.0 / 9007199254740992.0; // 2^53
 
     private ulong _s0;
@@ -78,7 +78,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     {
         if (inclusiveMin >= exclusiveMax)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(exclusiveMax),
                 "exclusiveMax must be strictly greater than inclusiveMin.");
         }
@@ -94,12 +94,12 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
         int offset = 0;
 
         while (buffer.Length - offset >= sizeof(ulong))
-        {
+        { // Perform one pass while the loop condition still permits progress.
             BinaryPrimitives.WriteUInt64LittleEndian(
                 buffer.Slice(offset, sizeof(ulong)),
                 NextUInt64());
             offset += sizeof(ulong);
-        }
+        } // Return to the condition before attempting another pass.
 
         int remaining = buffer.Length - offset;
         if (remaining == 0)
@@ -119,13 +119,13 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
         ulong threshold = unchecked(0UL - exclusiveUpperBound) % exclusiveUpperBound;
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             ulong value = NextUInt64();
             if (value >= threshold)
             {
                 return value % exclusiveUpperBound;
             }
-        }
+        } // Return to the condition before attempting another pass.
     }
 
     private static ulong NextSplitMix64(ref ulong state)
@@ -136,4 +136,4 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
         z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
         return z ^ (z >> 31);
     }
-}
+} // End the scope of the members that make up Xoshiro256StarStarRandomSource.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 /// <typeparam name="T">Value accepted and returned by the snapshot function.</typeparam>
 public sealed class DelegateEvaluationSnapshotCloner<T> :
     IEvaluationSnapshotCloner<T>
-{
+{ // Keep the implementation and owned state for DelegateEvaluationSnapshotCloner within this type.
     private readonly Func<T, T> _clone;
 
     /// <summary>Stores the function used to capture snapshots.</summary>
@@ -24,4 +24,4 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
     /// <returns>The snapshot function's result.</returns>
     public T Clone(T value) => // Captures a snapshot through the configured function.
         _clone(value);
-}
+} // End the scope of the members that make up DelegateEvaluationSnapshotCloner.

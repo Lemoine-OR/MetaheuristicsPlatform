@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa;
 
 /// <summary>Defines the settings passed to the Homaifar Penalty Ga implementation.</summary>
 public sealed class HomaifarPenaltyGaParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for HomaifarPenaltyGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
@@ -30,4 +30,4 @@ public sealed class HomaifarPenaltyGaParameters : IMetaheuristicParameters
         if (ViolationLevelUpperBounds.Count == 0 || PenaltyCoefficients.Count != ViolationLevelUpperBounds.Count) throw new ArgumentException("One level/coefficient vector is required per constrained component.");
         for(int j=0;j<ViolationLevelUpperBounds.Count;j++){var bounds=ViolationLevelUpperBounds[j];var coefficients=PenaltyCoefficients[j];if(bounds.Count==0||coefficients.Count!=bounds.Count)throw new ArgumentException("Each constrained component requires aligned level and coefficient vectors.");double previous=0.0;for(int i=0;i<bounds.Count;i++){if(!double.IsFinite(bounds[i])||bounds[i]<=previous)throw new ArgumentException("Violation level bounds must be finite and strictly increasing.");if(!double.IsFinite(coefficients[i])||coefficients[i]<0.0)throw new ArgumentException("Penalty coefficients must be finite and nonnegative.");previous=bounds[i];}}
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up HomaifarPenaltyGaParameters.

@@ -73,7 +73,7 @@ public sealed class GSAScientificTests
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static x => 1.0);
         OptimizationResult<double[]> result = new GravitationalSearchOptimizer().Optimize(
-            problem,
+            problem, // Supply the objective, search space, and optimization sense for this run.
             new GravitationalSearchParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -100,7 +100,7 @@ public sealed class GSAScientificTests
 
     private static double Sphere(ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
         return sum;
     }

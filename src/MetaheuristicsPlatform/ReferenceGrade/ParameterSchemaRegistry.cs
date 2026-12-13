@@ -14,27 +14,27 @@ public sealed record ReferenceParameterDescriptor(
     string Description, // Description associated with the entry.
     double? Minimum = null, // Optional lower bound recorded in the parameter schema.
     double? Maximum = null) // Optional upper bound recorded in the parameter schema.
-{
+{ // Keep the implementation and owned state for ReferenceParameterDescriptor within this type.
     /// <summary>Checks the declared parameter metadata for consistency.</summary>
     public void Validate() // Checks the declared parameter metadata for consistency.
     { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(Name) ||
             string.IsNullOrWhiteSpace(TypeName) ||
             string.IsNullOrWhiteSpace(Description))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Parameter schema fields must not be empty.");
 
         if (Minimum is not null &&
             Maximum is not null &&
             Minimum > Maximum)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Parameter minimum must not exceed maximum.");
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ReferenceParameterDescriptor.
 
 /// <summary>Stores parameter schemas keyed by stable algorithm identifiers.</summary>
 public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by stable algorithm identifiers.
-{
+{ // Keep the implementation and owned state for ParameterSchemaRegistry within this type.
     private readonly Dictionary<string, IReadOnlyList<ReferenceParameterDescriptor>> _schemas =
         new(StringComparer.Ordinal);
 
@@ -49,7 +49,7 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
         IEnumerable<ReferenceParameterDescriptor> descriptors) // The parameter descriptors registered for the algorithm.
     {
         if (string.IsNullOrWhiteSpace(algorithmId))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Algorithm ID must not be empty.",
                 nameof(algorithmId));
 
@@ -60,12 +60,12 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
             item.Validate();
 
         if (items.Select(x => x.Name).Distinct(StringComparer.Ordinal).Count() != items.Length)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Parameter names must be unique within one algorithm schema.",
                 nameof(descriptors));
 
         if (!_schemas.TryAdd(algorithmId.Trim(), items))
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "A parameter schema is already registered for this stable algorithm ID.");
     }
 
@@ -80,4 +80,4 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
 
         return schema;
     }
-}
+} // End the scope of the members that make up ParameterSchemaRegistry.

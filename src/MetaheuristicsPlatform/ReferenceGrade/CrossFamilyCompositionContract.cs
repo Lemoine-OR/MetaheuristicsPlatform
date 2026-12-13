@@ -37,7 +37,7 @@ public sealed record ReferenceCompositionEdge(
 
 /// <summary>Describes a directed composition of registered algorithms and component roles.</summary>
 public sealed class CrossFamilyCompositionContract // Describes a directed composition of registered algorithms and component roles.
-{
+{ // Keep the implementation and owned state for CrossFamilyCompositionContract within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="nodes">Nodes of the composition graph.</param>
     /// <param name="edges">Directed connections between the composition nodes.</param>
@@ -63,22 +63,22 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
     public void ValidateAcyclic() // Checks composition dependencies for cycles.
     { // Check the preconditions handled by ValidateAcyclic.
         if (Nodes.Count == 0)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "A reference composition requires at least one node.");
 
         if (Nodes.Any(x =>
                 string.IsNullOrWhiteSpace(x.NodeId) ||
                 string.IsNullOrWhiteSpace(x.StableAlgorithmId)))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Composition node identities must not be empty.");
 
         if (Nodes.Select(x => x.NodeId).Distinct(StringComparer.Ordinal).Count() != Nodes.Count)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Composition node IDs must be unique.");
 
         HashSet<string> ids = Nodes.Select(x => x.NodeId).ToHashSet(StringComparer.Ordinal);
         if (Edges.Any(x => !ids.Contains(x.FromNodeId) || !ids.Contains(x.ToNodeId)))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Composition edges must reference declared nodes.");
 
         Dictionary<string, List<string>> graph =
@@ -102,7 +102,7 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
         if (visited.Contains(id))
             return;
         if (!visiting.Add(id))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Cross-family composition must be acyclic.");
 
         foreach (string next in graph[id])
@@ -111,4 +111,4 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
         visiting.Remove(id);
         visited.Add(id);
     }
-}
+} // End the scope of the members that make up CrossFamilyCompositionContract.

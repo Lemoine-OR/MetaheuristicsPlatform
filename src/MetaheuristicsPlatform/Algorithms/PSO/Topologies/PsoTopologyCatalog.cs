@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// Parameterized methods expose conservative representative defaults.
 /// </summary>
 public static class PsoTopologyCatalog
-{
+{ // Keep the implementation and owned state for PsoTopologyCatalog within this type.
     /// <summary>Creates representative built-in topology instances.</summary>
     public static IReadOnlyList<IPsoTopology> CreateDefaults() => // Creates representative built-in topology instances.
         new IPsoTopology[]
@@ -19,4 +19,4 @@ public static class PsoTopologyCatalog
             new WattsStrogatzSmallWorldTopology(),
             new BarabasiAlbertScaleFreeTopology()
         };
-}
+} // End the scope of the members that make up PsoTopologyCatalog.

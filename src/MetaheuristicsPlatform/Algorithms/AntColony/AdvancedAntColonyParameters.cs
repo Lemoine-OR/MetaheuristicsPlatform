@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony;
 
 /// <summary>Canonical Ant Colony System parameters.</summary>
 public sealed class AntColonySystemParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for AntColonySystemParameters within this type.
     /// <summary>Number of ants used by the colony.</summary>
     public int AntCount { get; init; } = 10; // Number of ants used by the colony.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -49,7 +49,7 @@ public sealed class AntColonySystemParameters : IMetaheuristicParameters
         if (MaximumConstructionSteps <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up AntColonySystemParameters.
 
 /// <summary>Best source used by the MMAS selective global update.</summary>
 public enum MaxMinAntSystemBestSource // Best source used by the MMAS selective global update.
@@ -62,7 +62,7 @@ public enum MaxMinAntSystemBestSource // Best source used by the MMAS selective 
 
 /// <summary>Canonical MAX-MIN Ant System parameters.</summary>
 public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for MaxMinAntSystemParameters within this type.
     /// <summary>Number of ants used by the colony.</summary>
     public int AntCount { get; init; } = 20; // Number of ants used by the colony.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -121,4 +121,4 @@ public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
         if (MaximumConstructionSteps <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up MaxMinAntSystemParameters.

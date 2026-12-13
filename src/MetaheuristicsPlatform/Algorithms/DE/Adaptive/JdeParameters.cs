@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </summary>
 public sealed class JdeParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for JdeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
         100;
@@ -60,7 +60,7 @@ public sealed class JdeParameters :
     { // Check the preconditions handled by Validate.
         if (PopulationSize < 4)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PopulationSize),
                 "Canonical jDE uses DE/rand/1/bin and therefore requires at least four individuals.");
         }
@@ -86,4 +86,4 @@ public sealed class JdeParameters :
             DifferentialWeightRange,
             DifferentialWeightAdaptationProbability,
             CrossoverAdaptationProbability);
-}
+} // End the scope of the members that make up JdeParameters.

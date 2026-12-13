@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump
 /// <remarks>Catalog applicability: Mixed binary/general-integer feasibility search with exact or relaxation repair callbacks.</remarks>
 public sealed class GeneralMipFeasibilityPumpOptimizer :
     IExactRepairMatheuristicOptimizer<GeneralMipFeasibilityPumpParameters>
-{
+{ // Keep the implementation and owned state for GeneralMipFeasibilityPumpOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -18,11 +18,11 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             Id = MetaheuristicAlgorithmIds.GeneralMipFeasibilityPump,
             Name = "General-MIP Feasibility Pump",
             Acronym = "GFP",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families =
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Decomposition,
@@ -33,7 +33,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     GeneralMipFeasibilityPumpOptimizerReferences.Primary
@@ -51,7 +51,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         GeneralMipFeasibilityPumpParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -84,7 +84,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
 
         while (relaxation is not null &&
                iteration < parameters.MaximumIterations)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             MatheuristicPoint rounded =
                 ExactRepairToolkit.RoundRelaxation(
                     domain,
@@ -133,7 +133,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     ? relaxationResult.Point
                     : null;
             iteration++;
-        }
+        } // Return to the condition before attempting another pass.
 
         if ((relaxation is null ||
              !ExactRepairToolkit.RoundRelaxation(
@@ -159,7 +159,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             {
                 MatheuristicPoint candidate =
                     exactResult.Point ??
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "General Feasibility Pump exact finish returned no point.");
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
@@ -174,7 +174,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             relaxationSolves,
             iteration,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static void PerturbTarget(
         IExactRepairMatheuristicDomain domain,
@@ -201,7 +201,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     integerIndices.Length));
 
         for (int change = 0; change < changes; change++)
-        {
+        { // Process the current item selected by the change index.
             int index =
                 integerIndices[
                     random.NextInt32(
@@ -218,7 +218,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     random.NextDouble() < 0.5
                         ? -1.0
                         : 1.0;
-        }
+        } // Finish the current indexed update before advancing change.
     }
 
     private static bool EqualTargets(
@@ -228,4 +228,4 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         !left.Where(
             (value, index) =>
                 value != right[index]).Any();
-}
+} // End the scope of the members that make up GeneralMipFeasibilityPumpOptimizer.

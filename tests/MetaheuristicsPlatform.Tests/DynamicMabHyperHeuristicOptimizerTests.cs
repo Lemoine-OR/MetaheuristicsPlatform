@@ -22,7 +22,7 @@ public sealed class DynamicMabHyperHeuristicOptimizerTests
                 },
                 new OptimizationOptions
                 {
-                    Seed = 44556677UL
+                    Seed = 44556677UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 

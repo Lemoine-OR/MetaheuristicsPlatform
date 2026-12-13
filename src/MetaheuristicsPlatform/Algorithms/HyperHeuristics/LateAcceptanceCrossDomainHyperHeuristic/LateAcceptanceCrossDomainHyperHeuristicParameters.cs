@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossD
 
 /// <summary>Defines the settings passed to the Late Acceptance Cross Domain Hyper Heuristic implementation.</summary>
 public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for LateAcceptanceCrossDomainHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -35,4 +35,4 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheu
         if (HistoryLength <= 0) throw new ArgumentOutOfRangeException(nameof(HistoryLength));
         if (!double.IsFinite(ChoiceRecencyWeight) || ChoiceRecencyWeight < 0.0) throw new ArgumentOutOfRangeException(nameof(ChoiceRecencyWeight));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LateAcceptanceCrossDomainHyperHeuristicParameters.

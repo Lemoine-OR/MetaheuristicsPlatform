@@ -8,9 +8,9 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// reference types and value-type solution representations.
 /// </remarks>
 public interface ISolutionRepair<TSolution>
-{
+{ // Keep the implementation and owned state for ISolutionRepair within this type.
     /// <returns>True when the repair changed or replaced the solution.</returns>
     bool Repair(
         ref TSolution solution,
         CancellationToken cancellationToken = default);
-}
+} // End the scope of the members that make up ISolutionRepair.

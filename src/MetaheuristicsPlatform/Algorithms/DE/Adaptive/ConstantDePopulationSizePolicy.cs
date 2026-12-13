@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// <summary>Keeps the differential-evolution population budget constant.</summary>
 public sealed class ConstantDePopulationSizePolicy :
     IDePopulationSizePolicy
-{
+{ // Keep the implementation and owned state for ConstantDePopulationSizePolicy within this type.
     /// <summary>Gets the stable identifier of the population-size policy.</summary>
     public string Id =>
         "constant";
@@ -25,7 +25,7 @@ public sealed class ConstantDePopulationSizePolicy :
     { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
         }
 
@@ -33,8 +33,8 @@ public sealed class ConstantDePopulationSizePolicy :
             context.MinimumPopulationSize >
                 context.InitialPopulationSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ConstantDePopulationSizePolicy.

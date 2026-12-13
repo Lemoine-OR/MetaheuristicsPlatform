@@ -13,7 +13,7 @@ public delegate double ContinuousMultimodalEvaluator(
 
 /// <summary>Supplies objective evaluation and bounds for a search that retains distinct optima.</summary>
 public interface IContinuousMultimodalOptimizationProblem // Supplies objective evaluation and bounds for a search that retains distinct optima.
-{
+{ // Keep the implementation and owned state for IContinuousMultimodalOptimizationProblem within this type.
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
     IBoundedContinuousSearchSpace SearchSpace { get; } // Domain and coordinate dimensions of the problem.
     /// <summary>Direction in which objective values are compared.</summary>
@@ -22,12 +22,12 @@ public interface IContinuousMultimodalOptimizationProblem // Supplies objective 
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The result of evaluating the solution.</returns>
     double Evaluate(ReadOnlySpan<double> solution); // Evaluates the supplied solution using the configured objective or evaluator.
-}
+} // End the scope of the members that make up IContinuousMultimodalOptimizationProblem.
 
 /// <summary>Wraps a continuous bounded objective for multimodal optimization.</summary>
 public sealed class ContinuousMultimodalOptimizationProblem :
     IContinuousMultimodalOptimizationProblem
-{
+{ // Keep the implementation and owned state for ContinuousMultimodalOptimizationProblem within this type.
     private readonly ContinuousMultimodalEvaluator _evaluator;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -56,25 +56,25 @@ public sealed class ContinuousMultimodalOptimizationProblem :
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The result of evaluating the solution.</returns>
     public double Evaluate(ReadOnlySpan<double> solution) // Evaluates the supplied solution using the configured objective or evaluator.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (solution.Length != SearchSpace.Dimension)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Solution dimension does not match the search space.",
                 nameof(solution));
 
         double value = _evaluator(solution);
 
         if (!double.IsFinite(value))
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Multimodal objective evaluation must be finite.");
 
         return value;
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up ContinuousMultimodalOptimizationProblem.
 
 /// <summary>Pairs a candidate solution with its objective value in a multimodal result.</summary>
 public sealed class MultimodalPoint // Pairs a candidate solution with its objective value in a multimodal result.
-{
+{ // Keep the implementation and owned state for MultimodalPoint within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="solution">Solution represented by this entry.</param>
     /// <param name="objective">Objective value associated with the solution.</param>
@@ -90,11 +90,11 @@ public sealed class MultimodalPoint // Pairs a candidate solution with its objec
     public double[] Solution { get; } // Solution represented by this entry.
     /// <summary>Objective value associated with this entry.</summary>
     public double Objective { get; } // Objective value associated with this entry.
-}
+} // End the scope of the members that make up MultimodalPoint.
 
 /// <summary>Stores the optima and run accounting produced by a multimodal search.</summary>
 public sealed class MultimodalOptimizationResult // Stores the optima and run accounting produced by a multimodal search.
-{
+{ // Keep the implementation and owned state for MultimodalOptimizationResult within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="optima">Collection of distinct optima found by the search.</param>
     /// <param name="evaluations">Number of objective evaluations recorded by the run.</param>
@@ -122,13 +122,13 @@ public sealed class MultimodalOptimizationResult // Stores the optima and run ac
     public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; } // Random seed recorded for the run.
-}
+} // End the scope of the members that make up MultimodalOptimizationResult.
 
 /// <summary>Defines the execution contract for a multimodal optimizer.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IMultimodalOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for IMultimodalOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
     /// <param name="problem">Bounded objective used to search for distinct optima.</param>
     /// <param name="parameters">Algorithm-specific settings for this run.</param>
@@ -140,10 +140,10 @@ public interface IMultimodalOptimizer<in TParameters>
         TParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
-}
+} // End the scope of the members that make up IMultimodalOptimizer.
 
 internal sealed class MultimodalCandidate
-{
+{ // Keep the implementation and owned state for MultimodalCandidate within this type.
     public MultimodalCandidate(double[] position, double objective)
     { // Establish the initial state of MultimodalCandidate.
         Position = position;
@@ -160,19 +160,19 @@ internal sealed class MultimodalCandidate
     public double[] Velocity { get; }
     public double Score { get; set; }
     public bool Cleared { get; set; }
-}
+} // End the scope of the members that make up MultimodalCandidate.
 
 internal static class MultimodalToolkit
-{
+{ // Keep the implementation and owned state for MultimodalToolkit within this type.
     public static IRandomSource CreateRandom(
         OptimizationOptions? options,
         out ulong seed)
-    {
+    { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
         seed = options.Seed;
         return options.RandomSourceFactory.Create(seed);
-    }
+    } // Finish construction before returning the requested component or value.
 
     public static double Key(
         double objective,
@@ -195,29 +195,29 @@ internal static class MultimodalToolkit
         IContinuousMultimodalOptimizationProblem problem,
         double[] position,
         ref int evaluations)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         double objective = problem.Evaluate(position);
         evaluations++;
         return new MultimodalCandidate(position, objective);
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     public static List<MultimodalCandidate> Initialize(
         IContinuousMultimodalOptimizationProblem problem,
         int size,
         IRandomSource random,
         ref int evaluations)
-    {
+    { // Prepare the state consumed by the first search update.
         List<MultimodalCandidate> population = new(size);
 
         for (int i = 0; i < size; i++)
-        {
+        { // Process the current item selected by the i index.
             double[] position = new double[problem.SearchSpace.Dimension];
             problem.SearchSpace.Sample(random, position);
             population.Add(Evaluate(problem, position, ref evaluations));
-        }
+        } // Finish the current indexed update before advancing i.
 
         return population;
-    }
+    } // End initialization after setting up the initial search state.
 
     public static double Distance(
         ReadOnlySpan<double> left,
@@ -225,10 +225,10 @@ internal static class MultimodalToolkit
     {
         double sum = 0.0;
         for (int i = 0; i < left.Length; i++) // Visit each element of left in index order.
-        {
+        { // Process the current item selected by the i index.
             double delta = left[i] - right[i];
             sum += delta * delta;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(sum);
     }
@@ -242,7 +242,7 @@ internal static class MultimodalToolkit
             Distance(population[0].Position, position);
 
         for (int i = 1; i < population.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double distance =
                 Distance(population[i].Position, position);
 
@@ -251,7 +251,7 @@ internal static class MultimodalToolkit
                 bestDistance = distance;
                 best = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         return best;
     }
@@ -280,11 +280,11 @@ internal static class MultimodalToolkit
         double[] nearest = new double[population.Count];
 
         for (int i = 0; i < population.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double best = double.PositiveInfinity;
 
             for (int j = 0; j < population.Count; j++)
-            {
+            { // Process the current item selected by the j index.
                 if (i == j)
                     continue;
 
@@ -293,10 +293,10 @@ internal static class MultimodalToolkit
                     Distance(
                         population[i].Position,
                         population[j].Position));
-            }
+            } // Finish the current indexed update before advancing j.
 
             nearest[i] = best;
-        }
+        } // Finish the current indexed update before advancing i.
 
         Array.Sort(nearest);
         return nearest[nearest.Length / 2];
@@ -319,7 +319,7 @@ internal static class MultimodalToolkit
         ReadOnlySpan<double> upper = space.UpperBounds;
 
         for (int i = 0; i < child.Length; i++) // Visit each element of child in index order.
-        {
+        { // Process the current item selected by the i index.
             if (random.NextDouble() > 0.5)
                 continue;
 
@@ -340,7 +340,7 @@ internal static class MultimodalToolkit
                      (1.0 - beta) * second[i]),
                     lower[i],
                     upper[i]);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return child;
     }
@@ -356,7 +356,7 @@ internal static class MultimodalToolkit
         ReadOnlySpan<double> upper = space.UpperBounds;
 
         for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
-        {
+        { // Process the current item selected by the i index.
             if (random.NextDouble() > probability)
                 continue;
 
@@ -380,7 +380,7 @@ internal static class MultimodalToolkit
                     position[i] + delta * width,
                     lower[i],
                     upper[i]);
-        }
+        } // Finish the current indexed update before advancing i.
     }
 
     public static double[] DifferentialTrial(
@@ -399,7 +399,7 @@ internal static class MultimodalToolkit
                 .ToArray();
 
         if (available.Length < 3)
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Differential mutation requires at least three donor indices distinct from the target.",
                 nameof(pool));
 
@@ -437,7 +437,7 @@ internal static class MultimodalToolkit
         ReadOnlySpan<double> upper = space.UpperBounds;
 
         for (int d = 0; d < trial.Length; d++) // Visit each element of trial in index order.
-        {
+        { // Process the current item selected by the d index.
             if (d != forced &&
                 random.NextDouble() > crossoverProbability)
                 continue;
@@ -450,7 +450,7 @@ internal static class MultimodalToolkit
 
             trial[d] =
                 Math.Clamp(trial[d], lower[d], upper[d]);
-        }
+        } // Finish the current indexed update before advancing d.
 
         return trial;
     }
@@ -486,4 +486,4 @@ internal static class MultimodalToolkit
 
         return optima;
     }
-}
+} // End the scope of the members that make up MultimodalToolkit.

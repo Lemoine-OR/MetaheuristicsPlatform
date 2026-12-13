@@ -24,7 +24,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// Its j-th particle is connected to the worst particle of outer cluster j.
 /// </remarks>
 public sealed class DClusterTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for DClusterTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="clusterSize">Configured cluster size for the topology.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
@@ -64,13 +64,13 @@ public sealed class DClusterTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!context.HasCurrentFitness)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "DCluster requires current fitness values.");
         }
 
@@ -79,7 +79,7 @@ public sealed class DClusterTopology : IPsoTopology
 
         if (context.SwarmSize != expectedSwarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Exact DCluster with cluster size {ClusterSize} requires swarm size " +
                 $"{expectedSwarmSize} = p(p+1), but received {context.SwarmSize}.");
         }
@@ -103,14 +103,14 @@ public sealed class DClusterTopology : IPsoTopology
         for (int cluster = 0;
              cluster < numberOfClusters;
              cluster++)
-        {
+        { // Process the current item selected by the cluster index.
             ReadOnlySpan<int> members =
                 ranked.AsSpan(
                     cluster * ClusterSize,
                     ClusterSize);
 
             builder.AddClique(members);
-        }
+        } // Finish the current indexed update before advancing cluster.
 
         // The first ranked cluster is the central (worst) cluster.
         // Each central particle is linked to the worst member (first ranked
@@ -118,7 +118,7 @@ public sealed class DClusterTopology : IPsoTopology
         for (int outer = 1;
              outer < numberOfClusters;
              outer++)
-        {
+        { // Process the current item selected by the outer index.
             int centralParticle = ranked[outer - 1];
             int outerWorstParticle =
                 ranked[outer * ClusterSize];
@@ -126,14 +126,14 @@ public sealed class DClusterTopology : IPsoTopology
             builder.AddEdge(
                 centralParticle,
                 outerWorstParticle);
-        }
+        } // Finish the current indexed update before advancing outer.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(
             builder,
             IncludeSelf);
 
         return builder.Build();
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int CompareWorstFirst(
         PsoTopologyContext context,
@@ -174,4 +174,4 @@ public sealed class DClusterTopology : IPsoTopology
             ? comparison
             : first.CompareTo(second);
     }
-}
+} // End the scope of the members that make up DClusterTopology.

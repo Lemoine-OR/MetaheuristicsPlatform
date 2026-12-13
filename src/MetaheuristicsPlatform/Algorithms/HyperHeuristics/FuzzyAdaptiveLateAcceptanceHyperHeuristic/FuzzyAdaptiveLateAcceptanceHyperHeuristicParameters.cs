@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FuzzyAdaptiveLateAcc
 
 /// <summary>Defines the settings passed to the Fuzzy Adaptive Late Acceptance Hyper Heuristic implementation.</summary>
 public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
@@ -36,4 +36,4 @@ public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters : IMetah
         if (MinimumHistoryLength <= 0) throw new ArgumentOutOfRangeException(nameof(MinimumHistoryLength));
         if (MaximumHistoryLength < MinimumHistoryLength) throw new ArgumentOutOfRangeException(nameof(MaximumHistoryLength));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters.

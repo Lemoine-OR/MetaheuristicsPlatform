@@ -31,11 +31,11 @@ public class LShadeBenchmarks
                     for (int i = 0;
                          i < position.Length;
                          i++)
-                    {
+                    { // Process the current item selected by the i index.
                         sum +=
                             position[i] *
                             position[i];
-                    }
+                    } // Finish the current indexed update before advancing i.
 
                     return sum;
                 },
@@ -47,8 +47,8 @@ public class LShadeBenchmarks
     {
         OptimizationResult<double[]> result =
             new ShadeOptimizer()
-                .Optimize(
-                    _problem,
+                .Optimize( // Measure or verify the production search with the configured fixture.
+                    _problem, // Supply the objective, search space, and optimization sense for this run.
                     new ShadeParameters
                     {
                         PopulationSize =
@@ -60,7 +60,7 @@ public class LShadeBenchmarks
                     new MaxIterationsStoppingCriterion(20),
                     new OptimizationOptions
                     {
-                        Seed = 20260814UL
+                        Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 
         return result.BestFitness;
@@ -71,8 +71,8 @@ public class LShadeBenchmarks
     {
         OptimizationResult<double[]> result =
             new LShadeOptimizer()
-                .Optimize(
-                    _problem,
+                .Optimize( // Measure or verify the production search with the configured fixture.
+                    _problem, // Supply the objective, search space, and optimization sense for this run.
                     new LShadeParameters
                     {
                         MaximumFunctionEvaluations =
@@ -82,7 +82,7 @@ public class LShadeBenchmarks
                     new MaxIterationsStoppingCriterion(20),
                     new OptimizationOptions
                     {
-                        Seed = 20260814UL
+                        Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 
         return result.BestFitness;

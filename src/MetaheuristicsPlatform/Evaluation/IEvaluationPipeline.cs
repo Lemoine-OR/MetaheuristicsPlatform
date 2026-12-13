@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// <typeparam name="TSolution">Decoded solution consumed by the objective.</typeparam>
 public interface IEvaluationPipeline<TCandidate, TSolution> :
     IEvaluationCharacteristicsProvider
-{
+{ // Keep the implementation and owned state for IEvaluationPipeline within this type.
     /// <summary>Gets whether and how the pipeline propagates improvements back to the search representation.</summary>
     ImprovementFeedbackMode FeedbackMode { get; } // Gets whether and how the pipeline propagates improvements back to the search representation.
 
@@ -20,4 +20,4 @@ public interface IEvaluationPipeline<TCandidate, TSolution> :
     EvaluationPipelineResult<TSolution> Evaluate( // Evaluates one candidate using the configured stages and feedback.
         ref TCandidate candidate, // Search representation. The pipeline may update it when its feedback policy writes back an improvement.
         CancellationToken cancellationToken = default); // Token supplied to the evaluation stages.
-}
+} // End the scope of the members that make up IEvaluationPipeline.

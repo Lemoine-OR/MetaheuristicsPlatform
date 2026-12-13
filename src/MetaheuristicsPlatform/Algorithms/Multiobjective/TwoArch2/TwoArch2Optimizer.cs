@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.TwoArch2;
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class TwoArch2Optimizer :
     IMultiobjectiveOptimizer<TwoArch2Parameters>
-{
+{ // Keep the implementation and owned state for TwoArch2Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -38,7 +38,7 @@ public sealed class TwoArch2Optimizer :
         TwoArch2Parameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -79,7 +79,7 @@ public sealed class TwoArch2Optimizer :
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             List<MoCandidate> mating =
@@ -99,7 +99,7 @@ public sealed class TwoArch2Optimizer :
 
             while (offspring.Count <
                    parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     MultiobjectiveToolkit.Tournament(
                         mating,
@@ -133,7 +133,7 @@ public sealed class TwoArch2Optimizer :
                         problem,
                         child,
                         ref evaluations));
-            }
+            } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
                 new(
@@ -160,7 +160,7 @@ public sealed class TwoArch2Optimizer :
                     problem.ObjectiveSenses);
 
             population = offspring;
-        }
+        } // Finish the current indexed update before advancing generation.
 
         List<MoCandidate> final =
             new(
@@ -177,13 +177,13 @@ public sealed class TwoArch2Optimizer :
             evaluations,
             parameters.MaximumGenerations,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static List<MoCandidate> UpdateConvergenceArchive(
         IReadOnlyList<MoCandidate> candidates,
         int size,
         IReadOnlyList<OptimizationSense> senses)
-    {
+    { // Keep the intermediate state for UpdateConvergenceArchive local to this update.
         List<MoCandidate> nondominated =
             MultiobjectiveAdvancedToolkit.Nondominated(
                 candidates,
@@ -200,7 +200,7 @@ public sealed class TwoArch2Optimizer :
                 .ToList();
 
         while (working.Count > size)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             double[] ideal =
                 MultiobjectiveAdvancedToolkit.IdealPoint(
                     working,
@@ -218,10 +218,10 @@ public sealed class TwoArch2Optimizer :
                     .First();
 
             working.RemoveAt(remove);
-        }
+        } // Return to the condition before attempting another pass.
 
         return working;
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     private static List<MoCandidate> UpdateDiversityArchive(
         IReadOnlyList<MoCandidate> candidates,
@@ -229,7 +229,7 @@ public sealed class TwoArch2Optimizer :
         int size,
         double exponent,
         IReadOnlyList<OptimizationSense> senses)
-    {
+    { // Keep the intermediate state for UpdateDiversityArchive local to this update.
         List<MoCandidate> pool =
             MultiobjectiveAdvancedToolkit.Nondominated(
                 candidates,
@@ -244,13 +244,13 @@ public sealed class TwoArch2Optimizer :
 
         while (selected.Count < size &&
                pool.Count > 0)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             int bestIndex = 0;
             double bestDistance =
                 double.NegativeInfinity;
 
             for (int i = 0; i < pool.Count; i++)
-            {
+            { // Process the current item selected by the i index.
                 double[] direction =
                     MultiobjectiveAdvancedToolkit.UnitDirection(
                         pool[i],
@@ -307,12 +307,12 @@ public sealed class TwoArch2Optimizer :
                     bestDistance = nearest;
                     bestIndex = i;
                 }
-            }
+            } // Finish the current indexed update before advancing i.
 
             selected.Add(pool[bestIndex]);
             pool.RemoveAt(bestIndex);
-        }
+        } // Return to the condition before attempting another pass.
 
         return selected;
-    }
-}
+    } // Finish the update before the next search step observes the resulting state.
+} // End the scope of the members that make up TwoArch2Optimizer.

@@ -14,7 +14,7 @@ public sealed class DifferentialHarmonySearchTests
     { // Set up the input and exercise the contract under test.
         var optimizer = new DifferentialHarmonySearchOptimizer();
         Assert.Equal("differential-harmony-search-chakraborty-roy-das-jain-abraham-2009", optimizer.Descriptor.Id);
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.3233/FI-2009-157");
     } // End the scenario after all assertions have been evaluated.
@@ -89,7 +89,7 @@ public sealed class DifferentialHarmonySearchTests
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateLinear(
         OptimizationSense sense) =>
@@ -100,11 +100,11 @@ public sealed class DifferentialHarmonySearchTests
 
     private static double Sphere(ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
         return sum;
     }
 

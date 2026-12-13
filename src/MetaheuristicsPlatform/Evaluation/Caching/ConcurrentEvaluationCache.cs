@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     IEvaluationCache<TKey, TValue>
     where TKey : notnull
-{
+{ // Keep the implementation and owned state for ConcurrentEvaluationCache within this type.
     private readonly ConcurrentDictionary<TKey, Lazy<TValue>> _entries;
 
     /// <summary>Creates an empty concurrent evaluation cache.</summary>
@@ -152,4 +152,4 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 out _);
         }
     }
-}
+} // End the scope of the members that make up ConcurrentEvaluationCache.

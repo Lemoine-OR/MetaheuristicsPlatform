@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 /// <summary>Parameters for Reduced Variable Neighborhood Search (RVNS).</summary>
 public sealed class ReducedVariableNeighborhoodSearchParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ReducedVariableNeighborhoodSearchParameters within this type.
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>
     public int MaximumCycles { get; init; } = 100; // Maximum number of complete shaking-neighborhood cycles.
 
@@ -17,12 +17,12 @@ public sealed class ReducedVariableNeighborhoodSearchParameters :
             throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ReducedVariableNeighborhoodSearchParameters.
 
 /// <summary>Parameters for General Variable Neighborhood Search (GVNS).</summary>
 public sealed class GeneralVariableNeighborhoodSearchParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for GeneralVariableNeighborhoodSearchParameters within this type.
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>
     public int MaximumCycles { get; init; } = 100; // Maximum number of complete shaking-neighborhood cycles.
 
@@ -42,12 +42,12 @@ public sealed class GeneralVariableNeighborhoodSearchParameters :
             throw new ArgumentOutOfRangeException(nameof(MaximumNeighborhoodRestarts));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up GeneralVariableNeighborhoodSearchParameters.
 
 /// <summary>Parameters for Skewed Variable Neighborhood Search (SVNS).</summary>
 public sealed class SkewedVariableNeighborhoodSearchParameters :
     IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for SkewedVariableNeighborhoodSearchParameters within this type.
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>
     public int MaximumCycles { get; init; } = 100; // Maximum number of complete shaking-neighborhood cycles.
 
@@ -70,4 +70,4 @@ public sealed class SkewedVariableNeighborhoodSearchParameters :
             throw new ArgumentOutOfRangeException(nameof(Alpha));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up SkewedVariableNeighborhoodSearchParameters.

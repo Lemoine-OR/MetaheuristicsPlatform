@@ -21,13 +21,13 @@ public sealed class OptimizationContextExternalEvaluationTests
         context.RegisterExternalEvaluation(
             2.0);
 
-        Assert.Equal(
-            2,
-            context.State.Evaluations);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            context.State.Evaluations); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1.0,
-            context.State.BestFitness);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1.0, // Supply the expected value from the fixture's contract.
+            context.State.BestFitness); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

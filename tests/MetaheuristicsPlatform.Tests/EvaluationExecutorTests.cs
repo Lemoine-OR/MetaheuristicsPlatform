@@ -24,9 +24,9 @@ public sealed class EvaluationExecutorTests
             (start, end) =>
             {
                 for (int i = start; i < end; i++)
-                {
+                { // Process the current item selected by the i index.
                     visits[i]++;
-                }
+                } // Finish the current indexed update before advancing i.
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -57,10 +57,10 @@ public sealed class EvaluationExecutorTests
             (start, end) =>
             {
                 for (int i = start; i < end; i++)
-                {
+                { // Process the current item selected by the i index.
                     Interlocked.Increment(
                         ref visits[i]);
-                }
+                } // Finish the current indexed update before advancing i.
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 

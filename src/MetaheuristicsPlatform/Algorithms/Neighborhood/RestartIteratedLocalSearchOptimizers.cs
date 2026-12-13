@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 /// </summary>
 public sealed class MultiStartLocalSearchOptimizer<TSolution> :
     IMetaheuristic<TSolution, MultiStartLocalSearchParameters>
-{
+{ // Keep the implementation and owned state for MultiStartLocalSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
@@ -31,7 +31,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
         Id = "multi-start-local-search",
         Name = "Multi-Start Local Search",
         Acronym = "MSLS",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
@@ -56,7 +56,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -70,14 +70,14 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         context.Start();
 
         long acceptedMoves = 0;
 
         for (int start = 1; start <= parameters.MaximumStarts; start++)
-        {
+        { // Process the current item selected by the start index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TSolution solution = _initialGenerator.Create(problem, context.Random);
@@ -85,7 +85,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
                 solution,
                 new MultiStartLocalSearchState(start, acceptedMoves));
 
-            StoppingDecision stop = context.EvaluateStopping(
+            StoppingDecision stop = context.EvaluateStopping( // Check whether the current evaluation counters or state require termination.
                 new MultiStartLocalSearchState(start, acceptedMoves));
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
@@ -97,7 +97,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
                 fitness,
                 context,
                 solutionCloner,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             acceptedMoves += localResult.AcceptedMoves;
 
@@ -112,15 +112,15 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
             {
                 return context.Complete(stop);
             }
-        }
+        } // Finish the current indexed update before advancing start.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumStarts",
                 "The configured multi-start limit was reached."),
             new MultiStartLocalSearchState(parameters.MaximumStarts, acceptedMoves));
-    }
-}
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up MultiStartLocalSearchOptimizer.
 
 /// <summary>
 /// Iterated Local Search following the decomposition of Lourenço, Martin and Stützle:
@@ -128,7 +128,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 /// </summary>
 public sealed class IteratedLocalSearchOptimizer<TSolution> :
     IMetaheuristic<TSolution, IteratedLocalSearchParameters>
-{
+{ // Keep the implementation and owned state for IteratedLocalSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
     private readonly ISolutionPerturbation<TSolution> _perturbation;
@@ -150,7 +150,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         Id = "iterated-local-search-lourenco-martin-stutzle",
         Name = "Iterated Local Search - Lourenço-Martin-Stützle",
         Acronym = "ILS",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
@@ -175,7 +175,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -189,14 +189,14 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         context.Start();
 
         TSolution current = _initialGenerator.Create(problem, context.Random);
         double currentFitness = context.Evaluate(current);
 
-        StoppingDecision stop = context.EvaluateStopping();
+        StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete(stop);
@@ -207,7 +207,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             currentFitness,
             context,
             solutionCloner,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         currentFitness = initialLocalResult.Fitness;
 
         if (initialLocalResult.StoppingDecision.ShouldStop)
@@ -219,7 +219,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         int acceptedCandidates = 0;
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TSolution candidate = solutionCloner.Clone(current);
@@ -244,7 +244,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                 candidateFitness,
                 context,
                 solutionCloner,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
             candidateFitness = localResult.Fitness;
             acceptedLocalMoves += localResult.AcceptedMoves;
 
@@ -275,7 +275,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             {
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
@@ -286,7 +286,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                 acceptedCandidates,
                 acceptedLocalMoves,
                 parameters.Acceptance));
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static bool ShouldAccept(
         OptimizationSense sense,
@@ -310,7 +310,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             _ => throw new ArgumentOutOfRangeException(nameof(acceptance))
         };
     }
-}
+} // End the scope of the members that make up IteratedLocalSearchOptimizer.
 
 /// <summary>Observable algorithm state supplied to custom stopping criteria during multi-start search.</summary>
 public readonly record struct MultiStartLocalSearchState(

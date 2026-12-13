@@ -20,7 +20,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </remarks>
 public sealed class ShadeParameterAdaptationPolicy :
     IDeParameterAdaptationPolicy
-{
+{ // Keep the implementation and owned state for ShadeParameterAdaptationPolicy within this type.
     private readonly ShadeSuccessHistoryMemory _memory;
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -36,7 +36,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         if (!double.IsFinite(distributionScale) ||
             distributionScale <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(distributionScale));
         }
 
@@ -78,7 +78,7 @@ public sealed class ShadeParameterAdaptationPolicy :
     public void Initialize( // Initializes adaptation for a new run.
         DeParameterBuffers buffers, // Workspace for target-specific control parameters.
         int activePopulationSize) // Number of active targets when the run starts.
-    {
+    { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
@@ -93,7 +93,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         for (int target = 0;
              target < activePopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             buffers.SetParent(
                 target,
                 in initial);
@@ -101,8 +101,8 @@ public sealed class ShadeParameterAdaptationPolicy :
             buffers.SetTrial(
                 target,
                 in initial);
-        }
-    }
+        } // Finish the current indexed update before advancing target.
+    } // End initialization after setting up the initial search state.
 
     /// <summary>Prepares control parameters for the active targets of the upcoming generation.</summary>
     /// <param name="context">Generation state used by the adaptation policy.</param>
@@ -123,7 +123,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         for (int target = 0;
              target < context.ActivePopulationSize;
              target++)
-        {
+        { // Process the current item selected by the target index.
             var random =
                 randomStreams.Get(target);
 
@@ -175,7 +175,7 @@ public sealed class ShadeParameterAdaptationPolicy :
             buffers.SetTrial(
                 target,
                 in trial);
-        }
+        } // Finish the current indexed update before advancing target.
     }
 
     /// <summary>Consumes selection feedback after a generation finishes.</summary>
@@ -196,7 +196,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         if (feedback.Length !=
             context.ActivePopulationSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Feedback length must match the active population size.",
                 nameof(feedback));
         }
@@ -207,13 +207,13 @@ public sealed class ShadeParameterAdaptationPolicy :
         for (int target = 0;
              target < feedback.Length;
              target++)
-        {
+        { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
 
             if (item.TargetIndex != target)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Selection feedback must be ordered by target index.",
                     nameof(feedback));
             }
@@ -226,7 +226,7 @@ public sealed class ShadeParameterAdaptationPolicy :
             if (!double.IsFinite(item.Improvement) ||
                 item.Improvement <= 0.0)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "A strict successful SHADE trial must have a positive finite improvement.",
                     nameof(feedback));
             }
@@ -235,7 +235,7 @@ public sealed class ShadeParameterAdaptationPolicy :
                 item.Improvement;
 
             successCount++;
-        }
+        } // Finish the current indexed update before advancing target.
 
         if (successCount == 0)
         {
@@ -245,7 +245,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         if (!double.IsFinite(totalImprovement) ||
             totalImprovement <= 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "SHADE success weights require positive finite total improvement.");
         }
 
@@ -256,7 +256,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         for (int target = 0;
              target < feedback.Length;
              target++)
-        {
+        { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
 
@@ -287,7 +287,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
             weightedF +=
                 weight * f;
-        }
+        } // Finish the current indexed update before advancing target.
 
         double weightedLehmerF =
             weightedFSquared /
@@ -311,8 +311,8 @@ public sealed class ShadeParameterAdaptationPolicy :
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ShadeParameterAdaptationPolicy.

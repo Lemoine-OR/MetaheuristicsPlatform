@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// <remarks>Catalog applicability: Bounded continuous derivative-free minimization.</remarks>
 public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     IMetaheuristic<double[], AdaptiveHarmonySearchDifferentialEvolutionParameters>
-{
+{ // Keep the implementation and owned state for AdaptiveHarmonySearchDifferentialEvolutionOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -22,7 +22,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             Acronym = "aHSDE",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Other,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Hybrid,
@@ -52,7 +52,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -82,9 +82,9 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         double[][] memory = new double[initialHms][];
         double[] fitness = new double[initialHms];
         for (int i = 0; i < initialHms; i++)
-        {
+        { // Process the current item selected by the i index.
             memory[i] = new double[dimension];
-        }
+        } // Finish the current indexed update before advancing i.
 
         var context =
             new OptimizationContext<double[]>(
@@ -94,7 +94,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         HarmonySearchState state =
             new(
@@ -108,11 +108,11 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth,
                 MemoryBestFitness: null,
                 MemoryWorstFitness: null);
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         int nfe = 0;
         for (int i = 0; i < initialHms; i++)
-        {
+        { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, memory[i]);
             fitness[i] = context.Evaluate(memory[i], state);
             RequireFiniteObjective(fitness[i]);
@@ -123,7 +123,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             {
                 return context.Complete(initStop, state);
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         int activeHms = initialHms;
         int maxNfe =
@@ -140,7 +140,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
              improvisation <= parameters.MaximumImprovisations &&
              nfe < maxNfe;
              improvisation++)
-        {
+        { // Process the current item selected by the improvisation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double par = ClampAdaptiveSample(
@@ -216,7 +216,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     maximumHms);
 
             while (activeHms > targetHms)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 int remove = FindWorstIndex(fitness, activeHms);
                 int last = activeHms - 1;
                 if (remove != last)
@@ -225,7 +225,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     fitness[remove] = fitness[last];
                 }
                 activeHms--;
-            }
+            } // Return to the condition before attempting another pass.
 
             best = FindBestIndex(fitness, activeHms);
             worst = FindWorstIndex(fitness, activeHms);
@@ -244,19 +244,19 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     MemoryWorstFitness: fitness[worst]);
 
             context.CompleteIteration(fitness[best], state);
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
-        }
+        } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumAdaptiveHarmonySearchDifferentialEvolutionBudget",
                 "The configured aHSDE scientific NFE/improvisation budget was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static void Improvise(
         double[][] memory,
@@ -276,7 +276,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         int[] r = SelectFourDistinct(activeHms, random);
 
         for (int i = 0; i < candidate.Length; i++) // Visit each element of candidate in index order.
-        {
+        { // Process the current item selected by the i index.
             if (random.NextDouble() < hmcr)
             {
                 candidate[i] =
@@ -299,7 +299,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     lower[i] +
                     random.NextDouble() * (upper[i] - lower[i]);
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         searchSpace.Clamp(candidate);
     }
@@ -310,13 +310,13 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     {
         if (count < 5)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "aHSDE requires at least five active harmonies.");
         }
 
         int[] result = new int[4];
         for (int i = 0; i < result.Length; i++) // Visit each element of result in index order.
-        {
+        { // Process the current item selected by the i index.
             int value;
             bool duplicate;
             do
@@ -324,17 +324,17 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 value = random.NextInt32(count);
                 duplicate = false;
                 for (int j = 0; j < i; j++)
-                {
+                { // Process the current item selected by the j index.
                     if (result[j] == value)
                     {
                         duplicate = true;
                         break;
                     }
-                }
+                } // Finish the current indexed update before advancing j.
             }
             while (duplicate);
             result[i] = value;
-        }
+        } // Finish the current indexed update before advancing i.
         return result;
     }
 
@@ -377,11 +377,11 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         double numerator = 0.0;
         double denominator = 0.0;
         for (int i = 0; i < samples.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             double weight = improvements[i] / improvementTotal;
             numerator += weight * samples[i] * samples[i];
             denominator += weight * samples[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return denominator > 0.0
             ? numerator / denominator
@@ -392,12 +392,12 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     {
         int index = 0;
         for (int i = 1; i < count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (values[i] < values[index])
             {
                 index = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
         return index;
     }
 
@@ -405,12 +405,12 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     {
         int index = 0;
         for (int i = 1; i < count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (values[i] > values[index])
             {
                 index = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
         return index;
     }
 
@@ -418,8 +418,8 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     {
         if (!double.IsFinite(value))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "aHSDE requires finite objective values.");
         }
     }
-}
+} // End the scope of the members that make up AdaptiveHarmonySearchDifferentialEvolutionOptimizer.

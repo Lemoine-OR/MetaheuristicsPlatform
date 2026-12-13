@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 /// </summary>
 public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     IMetaheuristic<TSolution,LargeNeighborhoodSearchParameters>
-{
+{ // Keep the implementation and owned state for LargeNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial;
     private readonly ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> _destroy;
     private readonly ILargeNeighborhoodRepairOperator<TSolution,TRemoved> _repair;
@@ -71,9 +71,9 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             Id = MetaheuristicAlgorithmIds.LargeNeighborhoodSearch,
             Name = "Large Neighborhood Search - Shaw",
             Acronym = "LNS",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.TrajectoryBased,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
                 MetaheuristicMechanism.Trajectory |
                 MetaheuristicMechanism.Constructive,
@@ -84,7 +84,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
             [
                 LargeNeighborhoodSearchReferences.Shaw1998,
                 LargeNeighborhoodSearchReferences.PisingerRopke2010
@@ -113,7 +113,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -129,7 +129,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long destroyInvocations = 0;
         long repairInvocations = 0;
@@ -156,7 +156,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 context.Random);
 
         double currentObjective =
-            context.Evaluate(
+            context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                 current,
                 initialState);
 
@@ -176,20 +176,20 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 rejectedCandidates);
 
         StoppingDecision stop =
-            context.EvaluateStopping(
-                state);
+            context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                stop,
-                state);
+                stop, // Attach the current termination decision when finalizing the run.
+                state); // Supply the algorithm's state snapshot for this lifecycle operation.
         }
 
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TSolution candidate =
@@ -226,9 +226,9 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     rejectedCandidates);
 
             double candidateObjective =
-                context.Evaluate(
-                    candidate,
-                    state);
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                    candidate, // Evaluate the proposed candidate through the run's accounting context.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFiniteObjective(
                 candidateObjective);
@@ -246,16 +246,16 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     rejectedCandidates);
 
             stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 // The candidate was fully repaired and evaluated, but the
                 // destroy-repair-accept cycle is incomplete and is not counted.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
             var acceptanceContext =
@@ -300,23 +300,23 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 state);
 
             stop =
-                context.EvaluateStopping(
-                    state);
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    stop,
-                    state);
+                    stop, // Attach the current termination decision when finalizing the run.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumLargeNeighborhoodSearchIterations",
                 "The configured Large Neighborhood Search iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static LargeNeighborhoodSearchState CreateState(
         int iterationsCompleted,
@@ -344,8 +344,8 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     {
         if (!double.IsFinite(objective))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Large Neighborhood Search requires finite objective values.");
         }
     }
-}
+} // End the scope of the members that make up LargeNeighborhoodSearchOptimizer.

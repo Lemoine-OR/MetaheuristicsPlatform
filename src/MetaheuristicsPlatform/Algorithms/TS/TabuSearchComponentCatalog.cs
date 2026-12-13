@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Canonical runtime catalog for executable Tabu Search memory and control components.
 /// </summary>
 public static class TabuSearchComponentCatalog
-{
+{ // Keep the implementation and owned state for TabuSearchComponentCatalog within this type.
     private static readonly TabuSearchComponentDescriptor[] Entries =
     [
         new()
@@ -150,4 +150,4 @@ public static class TabuSearchComponentCatalog
 
         return descriptor!;
     }
-}
+} // End the scope of the members that make up TabuSearchComponentCatalog.

@@ -25,7 +25,7 @@ public readonly record struct MemeticLearningDecision(
 
 /// <summary>Defines how a local improvement is incorporated into the candidate and its evaluation.</summary>
 public interface IMemeticLearningPolicy // Defines how a local improvement is incorporated into the candidate and its evaluation.
-{
+{ // Keep the implementation and owned state for IMemeticLearningPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; } // Identifier exposed by the component for lookup and reporting.
 
@@ -37,14 +37,14 @@ public interface IMemeticLearningPolicy // Defines how a local improvement is in
     /// <returns>The decision selected by the policy.</returns>
     MemeticLearningDecision Decide( // Computes the policy decision for the supplied state.
         in MemeticLearningContext context); // Search state used by this operation.
-}
+} // End the scope of the members that make up IMemeticLearningPolicy.
 
 /// <summary>
 /// Lamarckian learning: the locally improved phenotype replaces the inherited genotype.
 /// </summary>
 public sealed class LamarckianMemeticLearningPolicy :
     IMemeticLearningPolicy
-{
+{ // Keep the implementation and owned state for LamarckianMemeticLearningPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id =>
         MemeticAlgorithmComponentIds.LamarckianLearning;
@@ -61,7 +61,7 @@ public sealed class LamarckianMemeticLearningPolicy :
         new(
             InheritImprovedPhenotype: true,
             SelectionObjective: context.PhenotypeObjective);
-}
+} // End the scope of the members that make up LamarckianMemeticLearningPolicy.
 
 /// <summary>
 /// Baldwinian learning: the genotype is retained while selection observes the learned
@@ -69,7 +69,7 @@ public sealed class LamarckianMemeticLearningPolicy :
 /// </summary>
 public sealed class BaldwinianMemeticLearningPolicy :
     IMemeticLearningPolicy
-{
+{ // Keep the implementation and owned state for BaldwinianMemeticLearningPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id =>
         MemeticAlgorithmComponentIds.BaldwinianLearning;
@@ -86,4 +86,4 @@ public sealed class BaldwinianMemeticLearningPolicy :
         new(
             InheritImprovedPhenotype: false,
             SelectionObjective: context.PhenotypeObjective);
-}
+} // End the scope of the members that make up BaldwinianMemeticLearningPolicy.

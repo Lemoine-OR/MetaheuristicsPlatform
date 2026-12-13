@@ -17,15 +17,15 @@ public class CSAScientificBenchmarks
     [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize() =>
         new CrowSearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters,
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(5000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
 
     private static double Sphere(ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
         return sum;
     }

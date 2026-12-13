@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </summary>
 public sealed class LinearDePopulationSizeReductionPolicy :
     IDePopulationSizePolicy
-{
+{ // Keep the implementation and owned state for LinearDePopulationSizeReductionPolicy within this type.
     /// <summary>Gets the stable identifier of the population-size policy.</summary>
     public string Id =>
         "linear-evaluation-budget";
@@ -54,7 +54,7 @@ public sealed class LinearDePopulationSizeReductionPolicy :
     { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
         }
 
@@ -62,14 +62,14 @@ public sealed class LinearDePopulationSizeReductionPolicy :
             context.MinimumPopulationSize >
                 context.InitialPopulationSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
         }
 
         if (context.MaximumFunctionEvaluations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LinearDePopulationSizeReductionPolicy.

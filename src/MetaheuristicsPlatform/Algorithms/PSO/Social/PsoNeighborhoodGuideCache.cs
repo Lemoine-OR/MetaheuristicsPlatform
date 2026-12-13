@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// Precomputes the best informer used by canonical PSO.
 /// </summary>
 internal static class PsoNeighborhoodGuideCache
-{
+{ // Keep the implementation and owned state for PsoNeighborhoodGuideCache within this type.
     internal static void Fill(
         int[] guides,
         PsoSocialContext context,
@@ -18,7 +18,7 @@ internal static class PsoNeighborhoodGuideCache
     {
         if (guides.Length != context.SwarmSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Guide buffer length must equal swarm size.",
                 nameof(guides));
         }
@@ -32,7 +32,7 @@ internal static class PsoNeighborhoodGuideCache
             for (int particle = 1;
                  particle < context.SwarmSize;
                  particle++)
-            {
+            { // Process the current item selected by the particle index.
                 double fitness =
                     context.GetPersonalBestFitness(
                         particle);
@@ -44,7 +44,7 @@ internal static class PsoNeighborhoodGuideCache
                     globalBest = particle;
                     globalBestFitness = fitness;
                 }
-            }
+            } // Finish the current indexed update before advancing particle.
 
             Array.Fill(
                 guides,
@@ -62,13 +62,13 @@ internal static class PsoNeighborhoodGuideCache
                 for (int particle = start;
                      particle < end;
                      particle++)
-                {
+                { // Process the current item selected by the particle index.
                     guides[particle] =
                         BestNeighborhoodGuideSelector.Select(
                             particle,
                             context);
-                }
+                } // Finish the current indexed update before advancing particle.
             },
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
-}
+} // End the scope of the members that make up PsoNeighborhoodGuideCache.

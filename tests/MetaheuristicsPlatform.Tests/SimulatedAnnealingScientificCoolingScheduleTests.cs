@@ -21,9 +21,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 completedLevels: 1,
                 currentTemperature: 10.0);
 
-        Assert.Equal(
-            7.5,
-            schedule.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            7.5, // Supply the expected value from the fixture's contract.
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
 
@@ -32,9 +32,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 completedLevels: 2,
                 currentTemperature: 1.0);
 
-        Assert.Equal(
-            0.0,
-            schedule.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -55,9 +55,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
             Math.Log(2.0) /
             Math.Log(3.0);
 
-        Assert.Equal(
-            expected,
-            schedule.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -73,9 +73,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 completedLevels: 1,
                 currentTemperature: 10.0);
 
-        Assert.Equal(
-            5.0,
-            schedule.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            5.0, // Supply the expected value from the fixture's contract.
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -93,10 +93,10 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 completedLevels: 4,
                 currentTemperature: 10.0);
 
-        Assert.Equal(
-            10.0 *
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10.0 * // Supply the expected value from the fixture's contract.
             Math.Exp(-1.0),
-            schedule.GetNextTemperature(
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -116,10 +116,10 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 completedLevels: 5,
                 currentTemperature: 3.0);
 
-        Assert.Equal(
-            fast.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            fast.GetNextTemperature( // Supply the expected value from the fixture's contract.
                 in context),
-            generalized.GetNextTemperature(
+            generalized.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -139,10 +139,10 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 completedLevels: 7,
                 currentTemperature: 2.0);
 
-        Assert.Equal(
-            logarithmic.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            logarithmic.GetNextTemperature( // Supply the expected value from the fixture's contract.
                 in context),
-            generalized.GetNextTemperature(
+            generalized.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -166,9 +166,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
              Math.Log(1.1) /
              6.0);
 
-        Assert.Equal(
-            expected,
-            schedule.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            expected, // Supply the expected value from the fixture's contract.
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -185,10 +185,10 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 currentTemperature: 10.0,
                 variance: 4.0);
 
-        Assert.Equal(
-            10.0 *
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10.0 * // Supply the expected value from the fixture's contract.
             Math.Exp(-3.0),
-            schedule.GetNextTemperature(
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -205,9 +205,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 currentTemperature: 10.0,
                 variance: 4.0);
 
-        Assert.Equal(
-            9.5,
-            schedule.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            9.5, // Supply the expected value from the fixture's contract.
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -220,21 +220,21 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 currentTemperature: 10.0,
                 variance: 0.0);
 
-        Assert.Equal(
-            0.0,
-            new AartsVanLaarhovenStatisticalCoolingSchedule()
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            new AartsVanLaarhovenStatisticalCoolingSchedule() // Read the observed result to compare against the expectation.
                 .GetNextTemperature(
                     in context));
 
-        Assert.Equal(
-            0.0,
-            new HuangStatisticalCoolingSchedule()
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            new HuangStatisticalCoolingSchedule() // Read the observed result to compare against the expectation.
                 .GetNextTemperature(
                     in context));
 
-        Assert.Equal(
-            0.0,
-            new TrikiAdaptiveCoolingSchedule(0.01)
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0.0, // Supply the expected value from the fixture's contract.
+            new TrikiAdaptiveCoolingSchedule(0.01) // Read the observed result to compare against the expectation.
                 .GetNextTemperature(
                     in context));
     } // End the scenario after all assertions have been evaluated.
@@ -246,21 +246,21 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
             SimulatedAnnealingCoolingScheduleDescriptor> catalog =
             SimulatedAnnealingCoolingScheduleCatalog.All;
 
-        Assert.Equal(
-            10,
-            catalog.Count);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            catalog.Count); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            10,
-            catalog.Select(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            catalog.Select( // Read the observed result to compare against the expectation.
                     entry => entry.Id)
                 .Distinct(
                     StringComparer.Ordinal)
                 .Count());
 
-        Assert.Equal(
-            10,
-            catalog.Select(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10, // Supply the expected value from the fixture's contract.
+            catalog.Select( // Read the observed result to compare against the expectation.
                     entry => entry.Kind)
                 .Distinct()
                 .Count());
@@ -269,61 +269,61 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void NewBuiltInSchedulesExposeCanonicalCatalogIds()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            SimulatedAnnealingCoolingScheduleIds.Linear,
-            new LinearCoolingSchedule(0.1).Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            SimulatedAnnealingCoolingScheduleIds.Linear, // Supply the expected value from the fixture's contract.
+            new LinearCoolingSchedule(0.1).Id); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            SimulatedAnnealingCoolingScheduleIds.Hajek1988,
-            new HajekLogarithmicCoolingSchedule().Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            SimulatedAnnealingCoolingScheduleIds.Hajek1988, // Supply the expected value from the fixture's contract.
+            new HajekLogarithmicCoolingSchedule().Id); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            SimulatedAnnealingCoolingScheduleIds.SzuHartley1987,
-            new SzuHartleyFastCauchyCoolingSchedule().Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            SimulatedAnnealingCoolingScheduleIds.SzuHartley1987, // Supply the expected value from the fixture's contract.
+            new SzuHartleyFastCauchyCoolingSchedule().Id); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            SimulatedAnnealingCoolingScheduleIds.Ingber1989,
-            new IngberVeryFastCoolingSchedule(1, 1.0).Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            SimulatedAnnealingCoolingScheduleIds.Ingber1989, // Supply the expected value from the fixture's contract.
+            new IngberVeryFastCoolingSchedule(1, 1.0).Id); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            SimulatedAnnealingCoolingScheduleIds.TsallisStariolo1996,
-            new TsallisStarioloGeneralizedCoolingSchedule(2.0).Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            SimulatedAnnealingCoolingScheduleIds.TsallisStariolo1996, // Supply the expected value from the fixture's contract.
+            new TsallisStarioloGeneralizedCoolingSchedule(2.0).Id); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            SimulatedAnnealingCoolingScheduleIds.AartsVanLaarhoven1985,
-            new AartsVanLaarhovenStatisticalCoolingSchedule().Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            SimulatedAnnealingCoolingScheduleIds.AartsVanLaarhoven1985, // Supply the expected value from the fixture's contract.
+            new AartsVanLaarhovenStatisticalCoolingSchedule().Id); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            SimulatedAnnealingCoolingScheduleIds.HuangEtAl1986,
-            new HuangStatisticalCoolingSchedule().Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            SimulatedAnnealingCoolingScheduleIds.HuangEtAl1986, // Supply the expected value from the fixture's contract.
+            new HuangStatisticalCoolingSchedule().Id); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            SimulatedAnnealingCoolingScheduleIds.TrikiEtAl2005,
-            new TrikiAdaptiveCoolingSchedule(0.01).Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            SimulatedAnnealingCoolingScheduleIds.TrikiEtAl2005, // Supply the expected value from the fixture's contract.
+            new TrikiAdaptiveCoolingSchedule(0.01).Id); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void HistoricalScheduleInstanceIdsRemainBackwardCompatible()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            "geometric",
-            new GeometricCoolingSchedule().Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "geometric", // Supply the expected value from the fixture's contract.
+            new GeometricCoolingSchedule().Id); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            "lundy-mees-1986",
-            new LundyMeesCoolingSchedule(0.01).Id);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "lundy-mees-1986", // Supply the expected value from the fixture's contract.
+            new LundyMeesCoolingSchedule(0.01).Id); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ExistingCoolingEnumNumericValuesRemainStable()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(
-            0,
-            (int)SimulatedAnnealingCoolingScheduleKind.Geometric);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            0, // Supply the expected value from the fixture's contract.
+            (int)SimulatedAnnealingCoolingScheduleKind.Geometric); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            1,
-            (int)SimulatedAnnealingCoolingScheduleKind.LundyMees);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            (int)SimulatedAnnealingCoolingScheduleKind.LundyMees); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -359,28 +359,28 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests
                 new MaxIterationsStoppingCriterion(2),
                 new OptimizationOptions
                 {
-                    Seed = 20260815UL
+                    Seed = 20260815UL // Fix the random stream for repeatable execution of this fixture.
                 },
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(
-            1,
-            schedule.CallCount);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            schedule.CallCount); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            2,
-            schedule.LastContext.LevelAttemptedTransitions);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            schedule.LastContext.LevelAttemptedTransitions); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            2,
-            schedule.LastContext.LevelAcceptedTransitions);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            schedule.LastContext.LevelAcceptedTransitions); // Read the observed result to compare against the expectation.
 
-        Assert.Equal(
-            2,
-            schedule.LastContext.LevelObjectiveSamples);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            2, // Supply the expected value from the fixture's contract.
+            schedule.LastContext.LevelObjectiveSamples); // Read the observed result to compare against the expectation.
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             double.IsFinite(
                 schedule.LastContext.LevelObjectiveVariance));
     } // End the scenario after all assertions have been evaluated.

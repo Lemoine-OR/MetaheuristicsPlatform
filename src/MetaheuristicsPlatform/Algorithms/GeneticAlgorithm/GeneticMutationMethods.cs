@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// <summary>Independent per-bit mutation for boolean arrays.</summary>
 public sealed class BitFlipGeneticMutationMethod :
     IGeneticMutationMethod<bool[]>
-{
+{ // Keep the implementation and owned state for BitFlipGeneticMutationMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="perBitProbability">Probability of attempting to flip each bit.</param>
     public BitFlipGeneticMutationMethod( // Initializes the component with the supplied settings.
@@ -38,10 +38,10 @@ public sealed class BitFlipGeneticMutationMethod :
         for (int index = 0;
              index < solution.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (random.NextDouble() < PerBitProbability)
                 solution[index] = !solution[index];
-        }
+        } // Finish the current indexed update before advancing index.
 
         return solution;
     }
@@ -57,7 +57,7 @@ public sealed class BitFlipGeneticMutationMethod :
             throw new ArgumentOutOfRangeException(parameterName);
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BitFlipGeneticMutationMethod.
 
 /// <summary>
 /// Per-gene uniform random resetting for bounded integer vectors.
@@ -65,7 +65,7 @@ public sealed class BitFlipGeneticMutationMethod :
 /// </summary>
 public sealed class IntegerRandomResetGeneticMutationMethod :
     IGeneticMutationMethod<int[]>
-{
+{ // Keep the implementation and owned state for IntegerRandomResetGeneticMutationMethod within this type.
     private readonly int[] _inclusiveLowerBounds;
     private readonly int[] _exclusiveUpperBounds;
 
@@ -84,7 +84,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
 
         if (inclusiveLowerBounds.Count != exclusiveUpperBounds.Count)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Integer mutation bound vectors must have equal lengths.");
         }
 
@@ -98,11 +98,11 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         for (int index = 0;
              index < _inclusiveLowerBounds.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (_exclusiveUpperBounds[index] <=
                 _inclusiveLowerBounds[index])
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Each integer mutation interval must be non-empty.");
             }
 
@@ -112,10 +112,10 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
 
             if (intervalWidth > int.MaxValue)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Each integer mutation interval width must fit the IRandomSource.NextInt32 contract.");
             }
-        }
+        } // Finish the current indexed update before advancing index.
 
         PerGeneProbability = perGeneProbability;
     } // Complete IntegerRandomResetGeneticMutationMethod construction after its initialization steps.
@@ -138,7 +138,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
 
         if (solution.Length != _inclusiveLowerBounds.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Integer solution and bound vectors must have equal lengths.",
                 nameof(solution));
         }
@@ -146,14 +146,14 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         for (int index = 0;
              index < solution.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             int lower = _inclusiveLowerBounds[index];
             int upper = _exclusiveUpperBounds[index];
             int current = solution[index];
 
             if (current < lower || current >= upper)
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(solution),
                     "Integer mutation requires the current solution inside configured bounds.");
             }
@@ -174,16 +174,16 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
                     : sampled;
 
             solution[index] = lower + newOffset;
-        }
+        } // Finish the current indexed update before advancing index.
 
         return solution;
     }
-}
+} // End the scope of the members that make up IntegerRandomResetGeneticMutationMethod.
 
 /// <summary>Swaps two distinct positions in an array once per mutation invocation.</summary>
 public sealed class SwapGeneticMutationMethod<T> :
     IGeneticMutationMethod<T[]>
-{
+{ // Keep the implementation and owned state for SwapGeneticMutationMethod within this type.
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -211,12 +211,12 @@ public sealed class SwapGeneticMutationMethod<T> :
 
         return solution;
     }
-}
+} // End the scope of the members that make up SwapGeneticMutationMethod.
 
 /// <summary>Reverses one non-empty contiguous segment once per mutation invocation.</summary>
 public sealed class InversionGeneticMutationMethod<T> :
     IGeneticMutationMethod<T[]>
-{
+{ // Keep the implementation and owned state for InversionGeneticMutationMethod within this type.
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -243,23 +243,23 @@ public sealed class InversionGeneticMutationMethod<T> :
         int high = right - 1;
 
         while (low < high)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             (solution[low], solution[high]) =
                 (solution[high], solution[low]);
             low++;
             high--;
-        }
+        } // Return to the condition before attempting another pass.
 
         return solution;
     }
-}
+} // End the scope of the members that make up InversionGeneticMutationMethod.
 
 /// <summary>
 /// Independent bounded Gaussian mutation for real vectors, using projection to configured bounds.
 /// </summary>
 public sealed class BoundedGaussianGeneticMutationMethod :
     IGeneticMutationMethod<double[]>
-{
+{ // Keep the implementation and owned state for BoundedGaussianGeneticMutationMethod within this type.
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
 
@@ -315,7 +315,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         for (int index = 0;
              index < solution.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (random.NextDouble() >= PerGeneProbability)
                 continue;
 
@@ -333,16 +333,16 @@ public sealed class BoundedGaussianGeneticMutationMethod :
                     solution[index] + StandardDeviation * z,
                     _lowerBounds[index],
                     _upperBounds[index]);
-        }
+        } // Finish the current indexed update before advancing index.
 
         return solution;
     }
-}
+} // End the scope of the members that make up BoundedGaussianGeneticMutationMethod.
 
 /// <summary>Bounded polynomial mutation for real vectors.</summary>
 public sealed class BoundedPolynomialGeneticMutationMethod :
     IGeneticMutationMethod<double[]>
-{
+{ // Keep the implementation and owned state for BoundedPolynomialGeneticMutationMethod within this type.
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
 
@@ -401,7 +401,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         for (int index = 0;
              index < solution.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (random.NextDouble() >= PerGeneProbability)
                 continue;
 
@@ -449,14 +449,14 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
                     value + deltaQ * range,
                     lower,
                     upper);
-        }
+        } // Finish the current indexed update before advancing index.
 
         return solution;
     }
-}
+} // End the scope of the members that make up BoundedPolynomialGeneticMutationMethod.
 
 internal static class RealMutationUtilities
-{
+{ // Keep the implementation and owned state for RealMutationUtilities within this type.
     public static (double[] Lower,double[] Upper) CopyAndValidateBounds(
         IReadOnlyList<double> lowerBounds,
         IReadOnlyList<double> upperBounds)
@@ -466,7 +466,7 @@ internal static class RealMutationUtilities
 
         if (lowerBounds.Count != upperBounds.Count)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Real mutation bound vectors must have equal lengths.");
         }
 
@@ -476,15 +476,15 @@ internal static class RealMutationUtilities
         for (int index = 0;
              index < lower.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (!double.IsFinite(lower[index]) ||
                 !double.IsFinite(upper[index]) ||
                 lower[index] > upper[index])
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Real mutation bounds must be finite and lower <= upper.");
             }
-        }
+        } // Finish the current indexed update before advancing index.
 
         return (lower, upper);
     }
@@ -500,7 +500,7 @@ internal static class RealMutationUtilities
 
         if (solution.Length != lowerBounds.Count)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Real solution and bound vectors must have equal lengths.",
                 nameof(solution));
         }
@@ -508,16 +508,16 @@ internal static class RealMutationUtilities
         for (int index = 0;
              index < solution.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (!double.IsFinite(solution[index]) ||
                 solution[index] < lowerBounds[index] ||
                 solution[index] > upperBounds[index])
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(solution),
                     "Real mutation requires a finite solution inside configured bounds.");
             }
-        }
+        } // Finish the current indexed update before advancing index.
     } // Return normally once the applicable validation checks have passed.
 
     public static double NextStandardNormal(
@@ -529,4 +529,4 @@ internal static class RealMutationUtilities
         return Math.Sqrt(-2.0 * Math.Log(u1)) *
                Math.Cos(2.0 * Math.PI * u2);
     }
-}
+} // End the scope of the members that make up RealMutationUtilities.

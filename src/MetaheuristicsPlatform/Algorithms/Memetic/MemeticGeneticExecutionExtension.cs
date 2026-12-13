@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic;
 /// </summary>
 internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     IGeneticAlgorithmExecutionExtension<TSolution>
-{
+{ // Keep the implementation and owned state for MemeticGeneticExecutionExtension within this type.
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
     private readonly IMemeticLocalSearchPolicy _localSearchPolicy;
     private readonly IMemeticLearningPolicy _learningPolicy;
@@ -115,7 +115,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         for (int index = firstOffspringIndex;
              index < nextPopulation.Count;
              index++)
-        {
+        { // Process the current item selected by the index index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             GeneticPopulationMember<TSolution> member =
@@ -152,7 +152,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 localSearchDecision.Probability < 0.0 ||
                 localSearchDecision.Probability > 1.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The memetic local-search policy returned an invalid probability.");
             }
 
@@ -172,7 +172,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     member.Objective,
                     context,
                     solutionCloner,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             _localSearchInvocations++;
             _acceptedLocalSearchMoves +=
@@ -182,7 +182,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     member.Objective,
                     localResult.Fitness))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A memetic local-search procedure returned a solution worse than its starting objective.");
             }
 
@@ -221,7 +221,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             if (double.IsNaN(
                     learningDecision.SelectionObjective))
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The memetic learning policy returned NaN as its selection objective.");
             }
 
@@ -238,12 +238,12 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             }
 
             StoppingDecision stop =
-                context.EvaluateStopping(
+                context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     CreateAlgorithmState(state));
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return stop;
-        }
+        } // Finish the current indexed update before advancing index.
 
         return StoppingDecision.Continue(
             "MemeticGenerationImproved");
@@ -289,10 +289,10 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         for (int rank = 0;
              rank < indices.Length;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             ranks[indices[rank]] =
                 rank;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         return ranks;
     }
@@ -307,7 +307,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         for (int index = 1;
              index < population.Count;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (sense.IsBetter(
                     population[index].Objective,
                     best))
@@ -315,7 +315,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 best =
                     population[index].Objective;
             }
-        }
+        } // Finish the current indexed update before advancing index.
 
         return best;
     }
@@ -333,4 +333,4 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
         return 0;
     }
-}
+} // End the scope of the members that make up MemeticGeneticExecutionExtension.

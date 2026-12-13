@@ -1,14 +1,14 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     return [System.IO.File]::ReadAllText((Join-Path $Root $Relative))
-}
+} # Return to the caller after decoding the requested file.
 
 function Get-PropertyValue([object]$Object, [string]$Name) {
     $property = $Object.PSObject.Properties[$Name]
@@ -43,9 +43,9 @@ if ($repoVersion -lt [System.Version]::new(0, 23, 0)) {
 }
 
 $contracts = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchContracts.cs"
-foreach ($marker in @("LocalSearchSelectionPolicy", "FirstImprovement", "BestImprovement", "ILocalSearchProcedure")) {
+foreach ($marker in @("LocalSearchSelectionPolicy", "FirstImprovement", "BestImprovement", "ILocalSearchProcedure")) { # Visit each required marker and report it precisely if absent.
     if (-not $contracts.Contains($marker)) { throw "Local Search core: contracts missing '$marker'." }
-}
+} # Finish checking this marker before advancing the required list.
 
 
 $parameters = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchParameters.cs"
@@ -65,7 +65,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "ThrowIfCancellationRequested"
 )) {
     if (-not $engine.Contains($marker)) { throw "Local Search core: move engine missing '$marker'." }
-}
+} # Finish checking this marker before advancing the required list.
 
 $localSource = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\LocalSearchOptimizers.cs"
 $ids = @("local-search-best-improvement", "local-search-first-improvement")
@@ -121,9 +121,9 @@ $pageMarkers = @(
 )
 foreach ($entry in $catalogEntries) {
     $page = Read-Utf8 ([string]$entry.page)
-    foreach ($marker in $pageMarkers) {
+    foreach ($marker in $pageMarkers) { # Visit each required marker and report it precisely if absent.
         if (-not $page.Contains($marker)) { throw "Local Search core: '$($entry.id)' page missing '$marker'." }
-    }
+    } # Finish checking this marker before advancing the required list.
     if (-not $page.Contains([string]$entry.id) -or -not $page.Contains([string]$entry.doi)) {
         throw "Local Search core: '$($entry.id)' page missing stable ID or DOI."
     }

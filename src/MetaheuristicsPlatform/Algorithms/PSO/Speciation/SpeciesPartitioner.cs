@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
 
 /// <summary>Groups particles into species using a distance rule and representative fitness.</summary>
 public static class SpeciesPartitioner // Groups particles into species using a distance rule and representative fitness.
-{
+{ // Keep the implementation and owned state for SpeciesPartitioner within this type.
     /// <summary>Groups personal best positions around fitness-ranked seeds within the species radius.</summary>
     /// <param name="personalBestPositions">The coordinates of each particle&apos;s best historical position.</param>
     /// <param name="personalBestFitness">The objective values at the personal best positions.</param>
@@ -75,11 +75,11 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         double sum = 0.0;
 
         for (int d = 0; d < left.Length; d++) // Visit each element of left in index order.
-        {
+        { // Process the current item selected by the d index.
             double delta = left[d] - right[d];
             sum += delta * delta;
-        }
+        } // Finish the current indexed update before advancing d.
 
         return sum;
     }
-}
+} // End the scope of the members that make up SpeciesPartitioner.

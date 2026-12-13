@@ -22,7 +22,7 @@ public readonly record struct LShadeIterationState(
     int MemoryPosition, // Current index in the adaptation memory.
     long FunctionEvaluations, // Number of objective evaluations recorded so far.
     long MaximumFunctionEvaluations) // Objective-evaluation budget supplied to the schedule.
-{
+{ // Keep the implementation and owned state for LShadeIterationState within this type.
     /// <summary>Fraction of the evaluation budget consumed, clamped to the unit interval.</summary>
     public double EvaluationProgress =>
         MaximumFunctionEvaluations <= 0
@@ -32,4 +32,4 @@ public readonly record struct LShadeIterationState(
                 MaximumFunctionEvaluations,
                 0.0,
                 1.0);
-}
+} // End the scope of the members that make up LShadeIterationState.

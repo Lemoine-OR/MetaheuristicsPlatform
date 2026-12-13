@@ -28,12 +28,12 @@ public class BiobjectiveMultimodalEaOptimizerBenchmarks
     public double Optimize()
     {
         return new BiobjectiveMultimodalEaOptimizer()
-            .Optimize(
-                _problem,
+            .Optimize( // Measure or verify the production search with the configured fixture.
+                _problem, // Supply the objective, search space, and optimization sense for this run.
                 new BiobjectiveMultimodalEaParameters { MaximumGenerations = 2, PopulationSize = 24 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .Optima[0].Objective;
     }

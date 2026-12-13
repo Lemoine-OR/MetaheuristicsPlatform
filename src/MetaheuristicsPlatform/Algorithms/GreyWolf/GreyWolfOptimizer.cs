@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.GreyWolf;
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using alpha/beta/delta leadership and encircling dynamics</remarks>
 public sealed class GreyWolfOptimizer :
     IMetaheuristic<double[], GreyWolfOptimizerParameters>
-{
+{ // Keep the implementation and owned state for GreyWolfOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -48,7 +48,7 @@ public sealed class GreyWolfOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -66,7 +66,7 @@ public sealed class GreyWolfOptimizer :
             searchSpace.Dimension;
 
         if (dimension <= 0)
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "GWO requires a positive dimension.");
 
         int n =
@@ -81,14 +81,14 @@ public sealed class GreyWolfOptimizer :
         double[] objectives =
             new double[n];
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             wolves[i] =
                 new double[dimension];
 
             next[i] =
                 new double[dimension];
-        }
+        } // Finish the current indexed update before advancing i.
 
         var context =
             new OptimizationContext<double[]>(
@@ -98,7 +98,7 @@ public sealed class GreyWolfOptimizer :
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state =
             new GreyWolfOptimizerState(
@@ -110,18 +110,18 @@ public sealed class GreyWolfOptimizer :
                 null,
                 null);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             searchSpace.Sample(
                 context.Random,
                 wolves[i]);
 
             objectives[i] =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     wolves[i],
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFinite(objectives[i]);
 
@@ -130,12 +130,12 @@ public sealed class GreyWolfOptimizer :
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-        }
+        } // Finish the current indexed update before advancing i.
 
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int[] leaders =
@@ -172,10 +172,10 @@ public sealed class GreyWolfOptimizer :
                     objectives[leaders[1]],
                     objectives[leaders[2]]);
 
-            for (int i = 0; i < n; i++)
-            {
+            for (int i = 0; i < n; i++) // Process all n indexed items in order.
+            { // Process the current item selected by the i index.
                 for (int d = 0; d < dimension; d++)
-                {
+                { // Process the current item selected by the d index.
                     double x1 =
                         Encircle(
                             alpha[d],
@@ -203,15 +203,15 @@ public sealed class GreyWolfOptimizer :
                     next[i][d] =
                         (x1 + x2 + x3) /
                         3.0;
-                }
+                } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(
                     next[i].AsSpan());
 
                 double nextObjective =
-                    context.Evaluate(
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         next[i],
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(nextObjective);
 
@@ -223,7 +223,7 @@ public sealed class GreyWolfOptimizer :
 
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-            }
+            } // Finish the current indexed update before advancing i.
 
             (wolves, next) =
                 (next, wolves);
@@ -252,14 +252,14 @@ public sealed class GreyWolfOptimizer :
 
             if (iterationStop.ShouldStop)
                 return context.Complete(iterationStop, state);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumGreyWolfIterations",
                 "The configured GWO iteration limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static double Encircle(
         double leader,
@@ -323,8 +323,8 @@ public sealed class GreyWolfOptimizer :
     {
         if (!double.IsFinite(value))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "GWO requires finite objective values.");
         }
     }
-}
+} // End the scope of the members that make up GreyWolfOptimizer.

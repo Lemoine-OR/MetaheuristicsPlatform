@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
 /// Objective evaluation uses the generic EvaluationExecutionOptions separately.
 /// </summary>
 public sealed class DeExecutionOptions
-{
+{ // Keep the implementation and owned state for DeExecutionOptions within this type.
     /// <summary>Mode selected for this component.</summary>
     public DeExecutionMode Mode { get; init; } =
         DeExecutionMode.Auto;
@@ -33,19 +33,19 @@ public sealed class DeExecutionOptions
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaxDegreeOfParallelism));
         }
 
         if (RangesPerWorker <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(RangesPerWorker));
         }
 
         if (MinimumParallelWork < 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumParallelWork));
         }
     } // Return normally once the applicable validation checks have passed.
@@ -89,4 +89,4 @@ public sealed class DeExecutionOptions
                 throw new ArgumentOutOfRangeException()
         };
     }
-}
+} // End the scope of the members that make up DeExecutionOptions.

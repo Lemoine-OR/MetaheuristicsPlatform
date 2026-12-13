@@ -10,11 +10,11 @@ public sealed class PsoSocialDescriptorTests
         var fips =
             new FullyInformedInfluencePolicy(4.1);
 
-        Assert.True(
+        Assert.True( // Require the predicate below to hold for the resulting state.
             fips.Descriptor.IsPublishedExactStructure);
 
-        Assert.Contains(
-            fips.Descriptor.References,
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
+            fips.Descriptor.References, // Supply the value or collection used by this containment assertion.
             reference =>
                 reference.Doi ==
                 "10.1109/TEVC.2004.826074");

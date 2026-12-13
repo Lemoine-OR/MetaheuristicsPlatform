@@ -13,7 +13,7 @@ public class AdaptiveHarmonySearchDifferentialEvolutionBenchmarks
         new(
             BoundedContinuousSearchSpace.Uniform(10, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private readonly ArraySolutionCloner<double> _cloner = new();
     private readonly AdaptiveHarmonySearchDifferentialEvolutionParameters _parameters = new AdaptiveHarmonySearchDifferentialEvolutionParameters { HarmonyMemorySize = 90, MaximumImprovisations = 25, MaximumHarmonyMemorySizePerDimension = 5, MaximumFunctionEvaluationsPerDimension = 100 };
@@ -21,21 +21,21 @@ public class AdaptiveHarmonySearchDifferentialEvolutionBenchmarks
     [Benchmark] // Include this operation in the benchmark workload.
     public double AdaptiveHarmonySearchDifferentialEvolution() =>
         new AdaptiveHarmonySearchDifferentialEvolutionOptimizer()
-            .Optimize(
-                _problem,
+            .Optimize( // Measure or verify the production search with the configured fixture.
+                _problem, // Supply the objective, search space, and optimization sense for this run.
                 _parameters,
-                _cloner,
+                _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
                 new MaxEvaluationsStoppingCriterion(500),
                 new OptimizationOptions { Seed = 123456UL })
             .BestFitness;
 
     private static double Sphere(ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
         return sum;
     }
 } // End the fixture scope for AdaptiveHarmonySearchDifferentialEvolutionBenchmarks.

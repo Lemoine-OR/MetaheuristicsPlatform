@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII;
 /// <summary>Implements NSGA-III for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameters>
-{
+{ // Keep the implementation and owned state for NsgaIIIOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
@@ -32,7 +32,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         NsgaIIIParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -42,28 +42,28 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         double[][] references = ReferenceDirectionUtilities.DasDennis(problem.ObjectiveCount, parameters.ReferenceDivisions);
         double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
             List<MoCandidate> children = new(parameters.PopulationSize);
             while (children.Count < parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 MoCandidate a = MultiobjectiveToolkit.Tournament(population, random);
                 MoCandidate b = MultiobjectiveToolkit.Tournament(population, random);
                 double[] child = MultiobjectiveToolkit.SbxChild(a.Position, b.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex);
                 MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
                 problem.SearchSpace.Clamp(child);
                 children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations));
-            }
+            } // Return to the condition before attempting another pass.
             List<MoCandidate> combined = new(population.Count + children.Count);
             combined.AddRange(population);
             combined.AddRange(children);
             population = Select(combined, parameters.PopulationSize, problem.ObjectiveSenses, references, random);
-        }
+        } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
             evaluations, parameters.MaximumGenerations, seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
     private static List<MoCandidate> Select(
         IReadOnlyList<MoCandidate> candidates,
         int size,
@@ -92,16 +92,16 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         double[][] normalized = ReferenceDirectionUtilities.NormalizeObjectives(pool, senses);
         Dictionary<MoCandidate, (int Reference, double Distance)> association = new();
         for (int i = 0; i < pool.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             var item = ReferenceDirectionUtilities.Associate(normalized[i], references);
             association[pool[i]] = item;
-        }
+        } // Finish the current indexed update before advancing i.
         int[] nicheCount = new int[references.Length];
         foreach (MoCandidate candidate in selected)
             nicheCount[association[candidate].Reference]++;
         List<MoCandidate> remaining = new(lastFront);
         while (selected.Count < size && remaining.Count > 0)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             int minimum = remaining.Min(candidate => nicheCount[association[candidate].Reference]);
             int[] eligibleReferences = remaining
                 .Select(candidate => association[candidate].Reference)
@@ -118,7 +118,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             selected.Add(chosen);
             remaining.Remove(chosen);
             nicheCount[reference]++;
-        }
+        } // Return to the condition before attempting another pass.
         return selected;
     }
-}
+} // End the scope of the members that make up NsgaIIIOptimizer.

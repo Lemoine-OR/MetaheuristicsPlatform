@@ -22,8 +22,8 @@ public sealed class CoreArchitectureConformanceTests
         context.Evaluate(current);
 
         while (true)
-        {
-            StoppingDecision stop = context.EvaluateStopping();
+        { // Perform one pass while the loop condition still permits progress.
+            StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 OptimizationResult<double> result = context.Complete(stop);
@@ -35,7 +35,7 @@ public sealed class CoreArchitectureConformanceTests
             current -= 1.0;
             context.Evaluate(current);
             context.CompleteIteration(current);
-        }
+        } // Return to the condition before attempting another pass.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -67,7 +67,7 @@ public sealed class CoreArchitectureConformanceTests
             context.CompleteIteration();
         } // Finish the current population before advancing the sequence.
 
-        StoppingDecision stop = context.EvaluateStopping();
+        StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         OptimizationResult<double> result = context.Complete(stop);
 
         Assert.True(stop.ShouldStop);
@@ -92,7 +92,7 @@ public sealed class CoreArchitectureConformanceTests
         context.Evaluate(current);
 
         for (int iteration = 0; iteration < 3; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             double left = current - 1.0;
             double right = current + 1.0;
 
@@ -101,9 +101,9 @@ public sealed class CoreArchitectureConformanceTests
 
             current = leftFitness <= rightFitness ? left : right;
             context.CompleteIteration(current);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
-        StoppingDecision stop = context.EvaluateStopping();
+        StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         OptimizationResult<double> result = context.Complete(stop);
 
         Assert.True(stop.ShouldStop);

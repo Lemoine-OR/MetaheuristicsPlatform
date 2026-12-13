@@ -34,7 +34,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
             0;
 
         for (int iteration = 1; iteration <= 1000; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
                     random,
@@ -50,7 +50,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
 
             session.CompleteIteration(
                 iteration);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return checksum;
     }
@@ -73,7 +73,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
             0;
 
         for (int iteration = 1; iteration <= 1000; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
                     random,
@@ -89,7 +89,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
 
             session.CompleteIteration(
                 iteration);
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         return checksum;
     }

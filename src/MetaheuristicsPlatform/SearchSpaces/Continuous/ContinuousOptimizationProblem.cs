@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
 /// </summary>
 public sealed class ContinuousOptimizationProblem :
     ISpanContinuousOptimizationProblem
-{
+{ // Keep the implementation and owned state for ContinuousOptimizationProblem within this type.
     private readonly ContinuousObjective _objective;
 
     /// <summary>Creates a bounded continuous problem around a span-based objective.</summary>
@@ -69,10 +69,10 @@ public sealed class ContinuousOptimizationProblem :
     /// <exception cref="ArgumentNullException">The array is null.</exception>
     /// <exception cref="ArgumentException">The array length differs from the search-space dimension.</exception>
     public double Evaluate(double[] solution) // Evaluates an array through the span overload without copying its coordinates.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         ArgumentNullException.ThrowIfNull(solution);
         return Evaluate(solution.AsSpan());
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>Evaluates a coordinate span of the configured dimension.</summary>
     /// <param name="solution">Candidate coordinates consumed by the objective callback.</param>
@@ -81,11 +81,11 @@ public sealed class ContinuousOptimizationProblem :
     /// <remarks>The wrapper checks the dimension. The caller supplies coordinates that satisfy the domain's bounds.</remarks>
     public double Evaluate( // Evaluates a coordinate span of the configured dimension.
         ReadOnlySpan<double> solution) // Candidate coordinates consumed by the objective callback.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         if (solution.Length !=
             SearchSpace.Dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected solution dimension {SearchSpace.Dimension}, " +
                 $"received {solution.Length}.",
                 nameof(solution));
@@ -93,5 +93,5 @@ public sealed class ContinuousOptimizationProblem :
 
         // Forward the original span once its dimension matches the objective contract.
         return _objective(solution);
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up ContinuousOptimizationProblem.

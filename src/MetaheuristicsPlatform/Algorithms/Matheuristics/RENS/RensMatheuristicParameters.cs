@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS;
 
 /// <summary>Defines the settings passed to the Rens Matheuristic implementation.</summary>
 public sealed class RensMatheuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for RensMatheuristicParameters within this type.
     /// <summary>Gets the configured integrality tolerance for the search.</summary>
     /// <remarks>The property initializer supplies <c>1e-6</c>.</remarks>
     public double IntegralityTolerance { get; init; } = 1e-6; // Gets the configured integrality tolerance for the search.
@@ -19,4 +19,4 @@ public sealed class RensMatheuristicParameters : IMetaheuristicParameters
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up RensMatheuristicParameters.

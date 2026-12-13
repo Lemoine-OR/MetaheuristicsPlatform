@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Core;
 /// Provides comparison helpers consistent across all metaheuristics.
 /// </summary>
 public static class OptimizationSenseExtensions
-{
+{ // Keep the implementation and owned state for OptimizationSenseExtensions within this type.
     /// <summary>
     /// Returns whether <paramref name="candidate"/> improves on <paramref name="incumbent"/>.
     /// NaN candidates are never considered improvements.
@@ -70,4 +70,4 @@ public static class OptimizationSenseExtensions
             OptimizationSense.Maximize => double.NegativeInfinity,
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.")
         };
-}
+} // End the scope of the members that make up OptimizationSenseExtensions.

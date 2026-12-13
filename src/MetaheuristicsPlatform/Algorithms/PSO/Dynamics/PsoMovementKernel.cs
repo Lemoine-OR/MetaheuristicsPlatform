@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 /// Fused particle movement kernels for built-in PSO influence policies.
 /// </summary>
 internal static class PsoMovementKernel
-{
+{ // Keep the implementation and owned state for PsoMovementKernel within this type.
     internal static void UpdateRange(
         int start,
         int end,
@@ -26,11 +26,11 @@ internal static class PsoMovementKernel
         ReadOnlySpan<double> velocityLimits,
         PsoBoundaryHandling boundaryHandling,
         double[] attractionScratch)
-    {
+    { // Keep the intermediate state for UpdateRange local to this update.
         for (int particle = start;
              particle < end;
              particle++)
-        {
+        { // Process the current item selected by the particle index.
             if (influencePolicy is
                 CanonicalBestInfluencePolicy canonical)
             {
@@ -88,8 +88,8 @@ internal static class PsoMovementKernel
                 upperBounds,
                 velocityLimits,
                 boundaryHandling);
-        }
-    }
+        } // Finish the current indexed update before advancing particle.
+    } // Finish the update before the next search step observes the resulting state.
 
     private static void UpdateCanonical(
         int particle,
@@ -103,7 +103,7 @@ internal static class PsoMovementKernel
         ReadOnlySpan<double> upperBounds,
         ReadOnlySpan<double> velocityLimits,
         PsoBoundaryHandling boundaryHandling)
-    {
+    { // Keep the intermediate state for UpdateCanonical local to this update.
         Span<double> position =
             buffers.GetPosition(particle);
 
@@ -121,7 +121,7 @@ internal static class PsoMovementKernel
         for (int d = 0;
              d < position.Length;
              d++)
-        {
+        { // Process the current item selected by the d index.
             double attraction =
                 policy.CognitiveCoefficient *
                     random.NextDouble() *
@@ -157,8 +157,8 @@ internal static class PsoMovementKernel
 
             velocity[d] = nextVelocity;
             position[d] = nextPosition;
-        }
-    }
+        } // Finish the current indexed update before advancing d.
+    } // Finish the update before the next search step observes the resulting state.
 
     private static void UpdateFips(
         int particle,
@@ -171,7 +171,7 @@ internal static class PsoMovementKernel
         ReadOnlySpan<double> upperBounds,
         ReadOnlySpan<double> velocityLimits,
         PsoBoundaryHandling boundaryHandling)
-    {
+    { // Keep the intermediate state for UpdateFips local to this update.
         Span<double> position =
             buffers.GetPosition(particle);
 
@@ -183,7 +183,7 @@ internal static class PsoMovementKernel
 
         if (informers.IsEmpty)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");
         }
 
@@ -194,7 +194,7 @@ internal static class PsoMovementKernel
         for (int d = 0;
              d < position.Length;
              d++)
-        {
+        { // Process the current item selected by the d index.
             double current =
                 position[d];
 
@@ -238,8 +238,8 @@ internal static class PsoMovementKernel
 
             velocity[d] = nextVelocity;
             position[d] = nextPosition;
-        }
-    }
+        } // Finish the current indexed update before advancing d.
+    } // Finish the update before the next search step observes the resulting state.
 
     private static void ApplyAttraction(
         int particle,
@@ -260,7 +260,7 @@ internal static class PsoMovementKernel
         for (int d = 0;
              d < position.Length;
              d++)
-        {
+        { // Process the current item selected by the d index.
             double nextVelocity =
                 dynamics.PreviousVelocityMultiplier *
                     velocity[d] +
@@ -286,7 +286,7 @@ internal static class PsoMovementKernel
 
             velocity[d] = nextVelocity;
             position[d] = nextPosition;
-        }
+        } // Finish the current indexed update before advancing d.
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -353,7 +353,7 @@ internal static class PsoMovementKernel
                 return;
 
             default:
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(policy));
         }
     }
@@ -369,7 +369,7 @@ internal static class PsoMovementKernel
 
         if (!(width > 0.0))
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Search-space width must be strictly positive.");
         }
 
@@ -400,4 +400,4 @@ internal static class PsoMovementKernel
         // Reflection changes the direction of travel at the boundary.
         velocity = -velocity;
     }
-}
+} // End the scope of the members that make up PsoMovementKernel.

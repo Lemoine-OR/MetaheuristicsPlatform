@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe;
 /// <summary>Defines the settings passed to the Epsilon Constrained De implementation.</summary>
 public sealed class EpsilonConstrainedDeParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for EpsilonConstrainedDeParameters within this type.
     /// <summary>Configured population size for the search.</summary>
     public int PopulationSize { get; init; }=80; // Configured population size for the search.
     /// <summary>Configured generation limit.</summary>

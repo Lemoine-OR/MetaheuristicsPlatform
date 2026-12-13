@@ -15,7 +15,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// </summary>
 public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
     IMetaheuristic<TSolution,DemonAcceptanceParameters>
-{
+{ // Keep the implementation and owned state for DemonBasedAcceptanceOptimizer within this type.
     private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial;
     private readonly IStochasticNeighborhood<TSolution,TMove> _neighborhood;
     private readonly IReversibleMoveOperator<TSolution,TMove,TUndo> _moveOperator;
@@ -45,7 +45,7 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
         Id = "demon-based-acceptance-talbi-2009",
         Name = "Demon-Based Acceptance",
         Acronym = "DA",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch,
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory,
         SearchSpaces =
@@ -76,7 +76,7 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -114,14 +114,14 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
             in statistics,
             failures);
 
-        StoppingDecision stop = context.EvaluateStopping(state);
+        StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
         long transition = 0;
 
         while (true)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(in solution, context.Random, out TMove move))
@@ -140,7 +140,7 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
                         StoppingDecision.Stop(
                             "NeighborhoodExhausted",
                             "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
-                        state);
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
 
                 stop = context.EvaluateStopping(state);
@@ -161,7 +161,7 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
                 transition,
                 problem.Sense,
                 context.Random,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
                 context,
@@ -184,8 +184,8 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
             stop = context.EvaluateStopping(state);
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End the run after its result or stopping path has been resolved.
 
     private static DemonAcceptanceState CreateState(
         double current,
@@ -206,4 +206,4 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
             statistics.DeltaEvaluations,
             statistics.FullEvaluations,
             failures);
-}
+} // End the scope of the members that make up DemonBasedAcceptanceOptimizer.

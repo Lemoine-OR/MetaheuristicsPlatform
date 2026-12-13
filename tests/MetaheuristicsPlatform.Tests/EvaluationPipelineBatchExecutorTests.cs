@@ -65,17 +65,17 @@ public sealed class EvaluationPipelineBatchExecutorTests
         for (int i = 0;
              i < candidates.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             int expected = i + 1;
 
-            Assert.Equal(
-                expected,
-                candidates[i]);
+            Assert.Equal( // Compare the observed result with the value required by this scenario.
+                expected, // Supply the expected value from the fixture's contract.
+                candidates[i]); // Read the observed result to compare against the expectation.
 
-            Assert.Equal(
-                expected * expected,
-                fitness[i]);
-        }
+            Assert.Equal( // Compare the observed result with the value required by this scenario.
+                expected * expected, // Supply the expected value from the fixture's contract.
+                fitness[i]); // Read the observed result to compare against the expectation.
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     private sealed class MutableSolution

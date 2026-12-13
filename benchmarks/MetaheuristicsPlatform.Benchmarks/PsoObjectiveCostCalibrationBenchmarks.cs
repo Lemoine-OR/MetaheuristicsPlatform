@@ -51,9 +51,9 @@ public class PsoObjectiveCostCalibrationBenchmarks
                 double sum = 0.0;
 
                 for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
-                {
+                { // Process the current item selected by the i index.
                     sum += position[i] * position[i];
-                }
+                } // Finish the current indexed update before advancing i.
 
                 return sum;
             },
@@ -71,7 +71,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
                 double sum = 0.0;
 
                 for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
-                {
+                { // Process the current item selected by the i index.
                     double x = position[i];
 
                     // Deliberately more CPU-intensive but deterministic/pure.
@@ -79,7 +79,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
                     local += 10.0 * (1.0 - Math.Cos(2.0 * Math.PI * x));
                     local += Math.Abs(Math.Sin(x)) * 0.01;
                     sum += local;
-                }
+                } // Finish the current indexed update before advancing i.
 
                 return sum;
             },
@@ -144,8 +144,8 @@ public class PsoObjectiveCostCalibrationBenchmarks
         ContinuousOptimizationProblem problem,
         PsoParameters parameters) =>
         _optimizer.Optimize(
-            problem,
-            parameters,
+            problem, // Supply the objective, search space, and optimization sense for this run.
+            parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             _stopping,
             _runtime);

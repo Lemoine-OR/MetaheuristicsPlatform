@@ -5,27 +5,27 @@ namespace MetaheuristicsPlatform.Core;
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public interface ISolutionCloner<TSolution>
-{
+{ // Keep the implementation and owned state for ISolutionCloner within this type.
     /// <summary>Creates an independent or immutable snapshot of <paramref name="solution"/>.</summary>
     TSolution Clone(TSolution solution);
-}
+} // End the scope of the members that make up ISolutionCloner.
 
 /// <summary>
 /// Uses identity as the snapshot operation. This is safe only for immutable solution representations.
 /// </summary>
 /// <typeparam name="TSolution">Immutable solution representation.</typeparam>
 public sealed class ImmutableSolutionCloner<TSolution> : ISolutionCloner<TSolution>
-{
+{ // Keep the implementation and owned state for ImmutableSolutionCloner within this type.
     /// <inheritdoc />
     public TSolution Clone(TSolution solution) => solution;
-}
+} // End the scope of the members that make up ImmutableSolutionCloner.
 
 /// <summary>
 /// Adapts a cloning delegate to <see cref="ISolutionCloner{TSolution}"/>.
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public sealed class DelegateSolutionCloner<TSolution> : ISolutionCloner<TSolution>
-{
+{ // Keep the implementation and owned state for DelegateSolutionCloner within this type.
     private readonly Func<TSolution, TSolution> _clone;
 
     /// <summary>Initializes the cloner.</summary>
@@ -36,4 +36,4 @@ public sealed class DelegateSolutionCloner<TSolution> : ISolutionCloner<TSolutio
 
     /// <inheritdoc />
     public TSolution Clone(TSolution solution) => _clone(solution);
-}
+} // End the scope of the members that make up DelegateSolutionCloner.

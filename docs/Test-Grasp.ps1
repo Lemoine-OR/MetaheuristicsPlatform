@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -16,7 +16,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 function Require-Contains(
     [string]$Relative,
@@ -24,12 +24,12 @@ function Require-Contains(
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
-    foreach ($marker in $Markers) {
+    foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if (-not $text.Contains($marker)) {
             throw "GRASP validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -42,63 +42,63 @@ if ($versionText -lt [version]"0.28.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspOptimizer.cs" @(
-        'Id = "grasp-feo-resende-1995"',
-        "IGraspConstructionProcedure<TSolution>",
-        "ILocalSearchProcedure<TSolution>",
-        "MetaheuristicFamily.Constructive",
-        "MetaheuristicMechanism.Constructive",
-        "GraspReferences.FeoResende1995",
-        "MaximumGraspIterations"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        'Id = "grasp-feo-resende-1995"', # Require this specific source or documentation marker in the checked file.
+        "IGraspConstructionProcedure<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "ILocalSearchProcedure<TSolution>", # Require this specific source or documentation marker in the checked file.
+        "MetaheuristicFamily.Constructive", # Require this specific source or documentation marker in the checked file.
+        "MetaheuristicMechanism.Constructive", # Require this specific source or documentation marker in the checked file.
+        "GraspReferences.FeoResende1995", # Require this specific source or documentation marker in the checked file.
+        "MaximumGraspIterations" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\CanonicalGraspConstructionProcedure.cs" @(
-        "ComputeThreshold",
-        "restrictedCandidateCount",
-        "random.NextInt32(restrictedCandidateCount)",
-        "best + alpha * (worst - best)",
-        "best - alpha * (best - worst)",
-        "GRASP greedy scores must be finite"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\CanonicalGraspConstructionProcedure.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ComputeThreshold", # Require this specific source or documentation marker in the checked file.
+        "restrictedCandidateCount", # Require this specific source or documentation marker in the checked file.
+        "random.NextInt32(restrictedCandidateCount)", # Require this specific source or documentation marker in the checked file.
+        "best + alpha * (worst - best)", # Require this specific source or documentation marker in the checked file.
+        "best - alpha * (best - worst)", # Require this specific source or documentation marker in the checked file.
+        "GRASP greedy scores must be finite" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspContracts.cs" @(
-        "IGraspCandidateEnumerator",
-        "IGraspConstructionModel",
-        "IGraspConstructionProcedure",
-        "GraspGreedyScoreSense"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspContracts.cs" @( # Resolve this input relative to the repository before testing its content.
+        "IGraspCandidateEnumerator", # Require this specific source or documentation marker in the checked file.
+        "IGraspConstructionModel", # Require this specific source or documentation marker in the checked file.
+        "IGraspConstructionProcedure", # Require this specific source or documentation marker in the checked file.
+        "GraspGreedyScoreSense" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspReferences.cs" @(
-        "10.1016/0167-6377(89)90002-3",
-        "10.1007/BF01096763"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspReferences.cs" @( # Resolve this input relative to the repository before testing its content.
+        "10.1016/0167-6377(89)90002-3", # Require the recorded publication DOI to remain present.
+        "10.1007/BF01096763" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\GraspTests.cs" @(
-        "AlphaZeroKeepsOnlyGreedyBestCandidateForMinimizationScore",
-        "AlphaOneAdmitsEntireCandidateListAndUsesUniformReservoirSelection",
-        "ConstructionIsAdaptiveAndRecomputesCandidateScoresAfterEachSelection",
-        "GraspOptimizerComposesConstructionAndReusableLocalSearch",
-        "StableIdAndRuntimeCatalogExposeCanonicalGrasp"
-    )
+    "tests\MetaheuristicsPlatform.Tests\GraspTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "AlphaZeroKeepsOnlyGreedyBestCandidateForMinimizationScore", # Require this specific source or documentation marker in the checked file.
+        "AlphaOneAdmitsEntireCandidateListAndUsesUniformReservoirSelection", # Require this specific source or documentation marker in the checked file.
+        "ConstructionIsAdaptiveAndRecomputesCandidateScoresAfterEachSelection", # Require this specific source or documentation marker in the checked file.
+        "GraspOptimizerComposesConstructionAndReusableLocalSearch", # Require this specific source or documentation marker in the checked file.
+        "StableIdAndRuntimeCatalogExposeCanonicalGrasp" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-        '"grasp-feo-resende-1995"'
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
+        '"grasp-feo-resende-1995"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
-        '"grasp-feo-resende-1995"',
-        '"constructive-methods"',
-        '"10.1007/BF01096763"'
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
+        '"grasp-feo-resende-1995"', # Require this specific source or documentation marker in the checked file.
+        '"constructive-methods"', # Require this specific source or documentation marker in the checked file.
+        '"10.1007/BF01096763"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\pages\algorithms\grasp-feo-resende-1995.md" @(
+    "docs\pages\algorithms\grasp-feo-resende-1995.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
         "## Complexity", # Require an account of computational cost.
@@ -113,16 +113,16 @@ Require-Contains `
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "grasp-feo-resende-1995",
-        "10.1007/BF01096763",
-        "\f["
-    )
+        "grasp-feo-resende-1995", # Require this specific source or documentation marker in the checked file.
+        "10.1007/BF01096763", # Require the recorded publication DOI to remain present.
+        "\f[" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\pages\families\constructive-methods.md" @(
-        "@page family_constructive_methods",
-        "grasp_feo_resende_1995"
-    )
+    "docs\pages\families\constructive-methods.md" @( # Resolve this input relative to the repository before testing its content.
+        "@page family_constructive_methods", # Require this specific source or documentation marker in the checked file.
+        "grasp_feo_resende_1995" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\grasp-catalog.json") |
@@ -161,11 +161,11 @@ if (@($families | Where-Object id -eq "constructive-methods").Count -ne 1) {
 }
 
 Require-Contains `
-    "README.md" @(
-        "public algorithms",
-        "### Constructive methods",
-        "grasp-feo-resende-1995"
-    )
+    "README.md" @( # Resolve this input relative to the repository before testing its content.
+        "public algorithms", # Require this specific source or documentation marker in the checked file.
+        "### Constructive methods", # Require the named section in the checked documentation.
+        "grasp-feo-resende-1995" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Write-Host `
     "GRASP core validation passed: canonical adaptive threshold-RCL construction + reusable local search." `

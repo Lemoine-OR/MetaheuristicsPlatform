@@ -15,7 +15,7 @@ public class IlsBanditHyperHeuristicOptimizerBenchmarks
     public double Optimize()
     {
         return new IlsBanditHyperHeuristicOptimizer()
-            .Optimize(
+            .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new IlsBanditHyperHeuristicParameters
                 {
@@ -23,7 +23,7 @@ public class IlsBanditHyperHeuristicOptimizerBenchmarks
                 },
                 new OptimizationOptions
                 {
-                    Seed = 123456UL
+                    Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 })
             .BestObjective;
     }

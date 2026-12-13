@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Decides whether a tabu candidate is allowed to override its tabu status.
 /// </summary>
 public interface ITabuAspirationCriterion
-{
+{ // Keep the implementation and owned state for ITabuAspirationCriterion within this type.
     /// <summary>
     /// Gets whether a tabu candidate objective must be evaluated before the criterion
     /// can reject it. False enables a zero-evaluation fast rejection path.
@@ -20,4 +20,4 @@ public interface ITabuAspirationCriterion
     bool IsAspirational( // Determines whether this candidate may override its tabu status.
         in TabuAspirationContext context, // Candidate and trajectory state available to the aspiration rule.
         OptimizationSense sense); // Optimization direction used for objective comparisons.
-}
+} // End the scope of the members that make up ITabuAspirationCriterion.

@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 
 /// <summary>Assigns the same relative weight to every informer.</summary>
 public sealed class EqualInformerWeightProvider : IInformerWeightProvider
-{
+{ // Keep the implementation and owned state for EqualInformerWeightProvider within this type.
     private EqualInformerWeightProvider()
     { // Establish the initial state of EqualInformerWeightProvider.
     } // Complete EqualInformerWeightProvider construction after its initialization steps.
@@ -25,11 +25,11 @@ public sealed class EqualInformerWeightProvider : IInformerWeightProvider
 
         if (weights.Length != informers.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Weight buffer length must equal informer count.",
                 nameof(weights));
         }
 
         weights.Fill(1.0);
     }
-}
+} // End the scope of the members that make up EqualInformerWeightProvider.

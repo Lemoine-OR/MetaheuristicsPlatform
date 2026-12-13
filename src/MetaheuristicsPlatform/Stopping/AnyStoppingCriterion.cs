@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Stopping;
 
 /// <summary>Stops as soon as any child criterion stops.</summary>
 public sealed class AnyStoppingCriterion : IStoppingCriterion
-{
+{ // Keep the implementation and owned state for AnyStoppingCriterion within this type.
     private readonly IReadOnlyList<IStoppingCriterion> _criteria;
 
     /// <summary>Groups an ordered collection of child stopping criteria.</summary>
@@ -36,7 +36,7 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
     /// <param name="sense">Objective direction forwarded to each evaluated child.</param>
     /// <returns>The first stop decision from a child, or a composite continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops as soon as one child asks to stop.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         foreach (IStoppingCriterion criterion in _criteria)
         { // Handle the current criterion from the input sequence.
             StoppingDecision decision = criterion.Evaluate(in state, sense);
@@ -47,5 +47,5 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
         } // Finish the current criterion before advancing the sequence.
 
         return StoppingDecision.Continue(Name);
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up AnyStoppingCriterion.

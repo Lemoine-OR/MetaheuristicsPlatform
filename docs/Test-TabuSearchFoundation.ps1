@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -67,11 +67,11 @@ $optimizerMarkers = @(
     "tabu-search-glover"
 )
 
-foreach ($marker in $optimizerMarkers) {
+foreach ($marker in $optimizerMarkers) { # Visit each required marker and report it precisely if absent.
     if (-not $optimizer.Contains($marker)) {
         throw "Tabu Search foundation: optimizer missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
         $optimizer,
@@ -91,7 +91,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $context.Contains($marker)) {
         throw "Tabu Search foundation: OptimizationContext missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 $ids =
     Get-Content (
@@ -144,7 +144,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $memory.Contains($marker)) {
         throw "Tabu Search foundation: expiration memory missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ($memory.Contains("Queue<ExpirationEntry>")) {
     throw "Tabu Search foundation: FIFO expiration queue is invalid for varying tenure."
@@ -187,7 +187,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Tabu Search foundation: documentation page missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ($page.Contains("\(") -or
     $page.Contains("\)")) {

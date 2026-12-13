@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
 /// <summary>Defines the settings passed to the Novel Self Adaptive Harmony Search implementation.</summary>
 public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for NovelSelfAdaptiveHarmonySearchParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
     /// <summary>Configured limit on newly improvised harmonies.</summary>
@@ -53,9 +53,9 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
         if (!double.IsFinite(FitnessStandardDeviationThreshold) ||
             FitnessStandardDeviationThreshold <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(FitnessStandardDeviationThreshold));
         }
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up NovelSelfAdaptiveHarmonySearchParameters.

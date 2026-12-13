@@ -17,8 +17,8 @@ public sealed class RveaOptimizerTests
 
         MultiobjectiveOptimizationResult result =
             new RveaOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                problem,
-                parameters,
+                problem, // Supply the objective, search space, and optimization sense for this run.
+                parameters, // Apply the method-specific configuration selected by the caller.
                 new OptimizationOptions { Seed = 987654321UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe;
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MoeadDeOptimizer :
     IMultiobjectiveOptimizer<MoeadDeParameters>
-{
+{ // Keep the implementation and owned state for MoeadDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -38,7 +38,7 @@ public sealed class MoeadDeOptimizer :
         MoeadDeParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -82,13 +82,13 @@ public sealed class MoeadDeOptimizer :
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             for (int subproblem = 0;
                  subproblem < n;
                  subproblem++)
-            {
+            { // Process the current item selected by the subproblem index.
                 int[] pool =
                     random.NextDouble() <
                     parameters.NeighborhoodMatingProbability
@@ -120,7 +120,7 @@ public sealed class MoeadDeOptimizer :
                 for (int coordinate = 0;
                      coordinate < d;
                      coordinate++)
-                {
+                { // Process the current item selected by the coordinate index.
                     if (coordinate == forced ||
                         random.NextDouble() <
                         parameters.CrossoverProbability)
@@ -130,7 +130,7 @@ public sealed class MoeadDeOptimizer :
                             (
                                 population[first].Position[coordinate] -
                                 population[second].Position[coordinate]);
-                }
+                } // Finish the current indexed update before advancing coordinate.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -181,8 +181,8 @@ public sealed class MoeadDeOptimizer :
                         replacements++;
                     }
                 } // Finish the current neighbor before advancing the sequence.
-            }
-        }
+            } // Finish the current indexed update before advancing subproblem.
+        } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
@@ -191,18 +191,18 @@ public sealed class MoeadDeOptimizer :
             evaluations,
             parameters.MaximumGenerations,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreateWeights(
         int count,
         int objectives,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateWeights.
         double[][] weights =
             new double[count][];
 
         for (int i = 0; i < count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (objectives == 2)
             {
                 double first =
@@ -223,20 +223,20 @@ public sealed class MoeadDeOptimizer :
                     MultiobjectiveAdvancedToolkit.RandomWeights(
                         objectives,
                         random);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return weights;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int[][] CreateNeighborhoods(
         double[][] weights,
         int size)
-    {
+    { // Prepare the inputs and configuration assembled by CreateNeighborhoods.
         int n = weights.Length;
         int[][] result = new int[n][];
 
-        for (int i = 0; i < n; i++)
-        {
+        for (int i = 0; i < n; i++) // Process all n indexed items in order.
+        { // Process the current item selected by the i index.
             int index = i;
 
             result[i] =
@@ -248,10 +248,10 @@ public sealed class MoeadDeOptimizer :
                                 weights[other]))
                     .Take(size)
                     .ToArray();
-        }
+        } // Finish the current indexed update before advancing i.
 
         return result;
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static double DistanceSquared(
         ReadOnlySpan<double> first,
@@ -260,11 +260,11 @@ public sealed class MoeadDeOptimizer :
         double sum = 0.0;
 
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
-        {
+        { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
             sum += delta * delta;
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }
-}
+} // End the scope of the members that make up MoeadDeOptimizer.

@@ -51,9 +51,9 @@ public class PsoParallelShapeSensitivityBenchmarks
                     double sum = 0.0;
 
                     for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
-                    {
+                    { // Process the current item selected by the i index.
                         sum += position[i] * position[i];
-                    }
+                    } // Finish the current indexed update before advancing i.
 
                     return sum;
                 },
@@ -100,8 +100,8 @@ public class PsoParallelShapeSensitivityBenchmarks
 
     private OptimizationResult<double[]> Run(PsoParameters parameters) =>
         _optimizer.Optimize(
-            _problem,
-            parameters,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
+            parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             _stopping,
             _runtime);

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// </summary>
 public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     IGeneticCrossoverMethod<double[]>
-{
+{ // Keep the implementation and owned state for BoundedSimulatedBinaryGeneticCrossoverMethod within this type.
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
 
@@ -31,7 +31,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
 
         if (lowerBounds.Count != upperBounds.Count)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Lower and upper bound vectors must have equal lengths.");
         }
 
@@ -42,7 +42,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             perVariableCrossoverProbability < 0.0 ||
             perVariableCrossoverProbability > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(perVariableCrossoverProbability));
         }
 
@@ -52,15 +52,15 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         for (int index = 0;
              index < _lowerBounds.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (!double.IsFinite(_lowerBounds[index]) ||
                 !double.IsFinite(_upperBounds[index]) ||
                 _lowerBounds[index] > _upperBounds[index])
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Bounds must be finite and lower <= upper.");
             }
-        }
+        } // Finish the current indexed update before advancing index.
 
         DistributionIndex = distributionIndex;
         PerVariableCrossoverProbability =
@@ -91,7 +91,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         if (firstParent.Length != secondParent.Length ||
             firstParent.Length != _lowerBounds.Length)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "SBX parents and bound vectors must have equal lengths.");
         }
 
@@ -107,7 +107,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         for (int index = 0;
              index < firstParent.Length;
              index++)
-        {
+        { // Process the current item selected by the index index.
             if (random.NextDouble() >= PerVariableCrossoverProbability)
                 continue;
 
@@ -175,7 +175,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
                 firstChild[index] = childLow;
                 secondChild[index] = childHigh;
             }
-        }
+        } // Finish the current indexed update before advancing index.
 
         return new(firstChild, secondChild);
     }
@@ -186,17 +186,17 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         for (int index = 0;
              index < values.Count;
              index++)
-        {
+        { // Process the current item selected by the index index.
             double value = values[index];
 
             if (!double.IsFinite(value) ||
                 value < _lowerBounds[index] ||
                 value > _upperBounds[index])
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(values),
                     "SBX requires finite parents inside the configured bounds.");
             }
-        }
+        } // Finish the current indexed update before advancing index.
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up BoundedSimulatedBinaryGeneticCrossoverMethod.

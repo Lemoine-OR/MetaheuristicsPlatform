@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     IEvaluationPipeline<TCandidate, TSolution>
     where TKey : notnull
-{
+{ // Keep the implementation and owned state for CachedEvaluationPipeline within this type.
     private readonly IEvaluationPipeline<TCandidate, TSolution> _inner;
     private readonly IEvaluationCacheKeySelector<TCandidate, TKey> _keySelector;
     private readonly IEvaluationCache<
@@ -69,7 +69,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
                 ImprovementFeedbackMode.Lamarckian &&
             candidateCloner is null)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Lamarckian caching requires an independent candidate snapshot cloner.",
                 nameof(candidateCloner));
         }
@@ -96,7 +96,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     public EvaluationPipelineResult<TSolution> Evaluate( // Evaluates or reuses the complete outcome associated with the candidate's key.
         ref TCandidate candidate, // Candidate used for lookup. A stored Lamarckian snapshot replaces it when available.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         // Select the key before feedback can replace or modify the candidate.
@@ -147,7 +147,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             entry.WasRepaired,
             entry.WasImproved,
             entry.FeedbackApplied);
-    }
+    } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>Invokes the configured cache's clear operation.</summary>
     public void ClearCache() => // Invokes the configured cache's clear operation.
@@ -157,7 +157,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         EvaluateAndSnapshot(
             TCandidate inputCandidate,
             CancellationToken cancellationToken)
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         TCandidate workingCandidate =
             FeedbackMode ==
                 ImprovementFeedbackMode.Lamarckian
@@ -168,7 +168,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         EvaluationPipelineResult<TSolution> result =
             _inner.Evaluate(
                 ref workingCandidate,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         TSolution solutionSnapshot =
             _solutionCloner.Clone(
@@ -192,5 +192,5 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             result.WasRepaired,
             result.WasImproved,
             result.FeedbackApplied);
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up CachedEvaluationPipeline.

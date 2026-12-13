@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso;
 
 /// <summary>Defines the settings passed to the Species Based Pso implementation.</summary>
 public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for SpeciesBasedPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 80; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -39,4 +39,4 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumOptima));
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up SpeciesBasedPsoParameters.

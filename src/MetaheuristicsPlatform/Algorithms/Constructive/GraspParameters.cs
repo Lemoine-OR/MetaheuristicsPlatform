@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
 /// <summary>Parameters for canonical GRASP.</summary>
 public sealed class GraspParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for GraspParameters within this type.
     /// <summary>
     /// Maximum number of complete construction + local-search GRASP iterations.
     /// </summary>
@@ -39,4 +39,4 @@ public sealed class GraspParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up GraspParameters.

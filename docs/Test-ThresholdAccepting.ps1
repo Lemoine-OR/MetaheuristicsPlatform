@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -16,7 +16,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 function Require-Contains(
     [string]$Relative,
@@ -24,12 +24,12 @@ function Require-Contains(
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
-    foreach ($marker in $Markers) {
+    foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if (-not $text.Contains($marker)) {
             throw "Threshold Accepting validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
@@ -40,72 +40,72 @@ if ([version]([string]$version.version) -lt [version]"0.33.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptancePolicy.cs" @(
-        "ITrajectoryAcceptancePolicy",
-        "TrajectoryTransitionQuality.Worsening",
-        "ComputeDegradation",
-        "degradation <=",
-        "Threshold"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptancePolicy.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ITrajectoryAcceptancePolicy", # Require this specific source or documentation marker in the checked file.
+        "TrajectoryTransitionQuality.Worsening", # Require this specific source or documentation marker in the checked file.
+        "ComputeDegradation", # Require this specific source or documentation marker in the checked file.
+        "degradation <=", # Require this specific source or documentation marker in the checked file.
+        "Threshold" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptingSchedules.cs" @(
-        "LinearThresholdSchedule",
-        "GeometricThresholdSchedule",
-        "ExplicitThresholdSchedule",
-        "non-increasing",
-        "IThresholdAcceptingSchedule"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptingSchedules.cs" @( # Resolve this input relative to the repository before testing its content.
+        "LinearThresholdSchedule", # Require this specific source or documentation marker in the checked file.
+        "GeometricThresholdSchedule", # Require this specific source or documentation marker in the checked file.
+        "ExplicitThresholdSchedule", # Require this specific source or documentation marker in the checked file.
+        "non-increasing", # Require this specific source or documentation marker in the checked file.
+        "IThresholdAcceptingSchedule" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptingOptimizer.cs" @(
-        'Id =',
-        '"threshold-accepting-dueck-scheuer-1990"',
-        "ReversibleTrajectoryStepExecutor",
-        "TrajectoryStepEvaluationAccounting.RegisterVisitedStep",
-        "TransitionsPerThresholdLevel",
-        "MinimumThreshold",
-        "10.1016/0021-9991(90)90201-B"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptingOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
+        'Id =', # Require this specific source or documentation marker in the checked file.
+        '"threshold-accepting-dueck-scheuer-1990"', # Require this specific source or documentation marker in the checked file.
+        "ReversibleTrajectoryStepExecutor", # Require this specific source or documentation marker in the checked file.
+        "TrajectoryStepEvaluationAccounting.RegisterVisitedStep", # Require this specific source or documentation marker in the checked file.
+        "TransitionsPerThresholdLevel", # Require this specific source or documentation marker in the checked file.
+        "MinimumThreshold", # Require this specific source or documentation marker in the checked file.
+        "10.1016/0021-9991(90)90201-B" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Trajectory\TrajectoryStepEvaluationAccounting.cs" @(
-        "RegisterExternalProbeEvaluation",
-        "step.Accepted",
-        "WouldImprove",
-        "PromoteOwnedExternalProbeSnapshot"
-    )
+    "src\MetaheuristicsPlatform\Trajectory\TrajectoryStepEvaluationAccounting.cs" @( # Resolve this input relative to the repository before testing its content.
+        "RegisterExternalProbeEvaluation", # Require this specific source or documentation marker in the checked file.
+        "step.Accepted", # Require this specific source or documentation marker in the checked file.
+        "WouldImprove", # Require this specific source or documentation marker in the checked file.
+        "PromoteOwnedExternalProbeSnapshot" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 Require-Contains `
-    "src\MetaheuristicsPlatform\Trajectory\TrajectoryObjectiveComparison.cs" @(
-        "ComputeDegradation",
-        "OptimizationSense.Minimize",
-        "OptimizationSense.Maximize"
-    )
+    "src\MetaheuristicsPlatform\Trajectory\TrajectoryObjectiveComparison.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ComputeDegradation", # Require this specific source or documentation marker in the checked file.
+        "OptimizationSense.Minimize", # Require this specific source or documentation marker in the checked file.
+        "OptimizationSense.Maximize" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\ThresholdAcceptingTests.cs" @(
-        "AcceptancePolicyUsesDeterministicWorseningThreshold",
-        "AcceptancePolicyMirrorsMaximizationSense",
-        "ZeroThresholdReducesAcceptanceToNonWorseningMoves",
-        "LinearScheduleReachesZeroExactly",
-        "ExplicitScheduleRequiresMonotoneThresholdSequence",
-        "OptimizerDeltaFastPathDoesNotApplyRejectedMove",
-        "OptimizerAdvancesThresholdLevelsAndStopsAtMinimum",
-        "StableIdCatalogAndDescriptorExposeThresholdAccepting"
-    )
+    "tests\MetaheuristicsPlatform.Tests\ThresholdAcceptingTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "AcceptancePolicyUsesDeterministicWorseningThreshold", # Require this specific source or documentation marker in the checked file.
+        "AcceptancePolicyMirrorsMaximizationSense", # Require this specific source or documentation marker in the checked file.
+        "ZeroThresholdReducesAcceptanceToNonWorseningMoves", # Require this specific source or documentation marker in the checked file.
+        "LinearScheduleReachesZeroExactly", # Require this specific source or documentation marker in the checked file.
+        "ExplicitScheduleRequiresMonotoneThresholdSequence", # Require this specific source or documentation marker in the checked file.
+        "OptimizerDeltaFastPathDoesNotApplyRejectedMove", # Require this specific source or documentation marker in the checked file.
+        "OptimizerAdvancesThresholdLevelsAndStopsAtMinimum", # Require this specific source or documentation marker in the checked file.
+        "StableIdCatalogAndDescriptorExposeThresholdAccepting" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-        "ThresholdAccepting",
-        '"threshold-accepting-dueck-scheuer-1990"'
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ThresholdAccepting", # Require this specific source or documentation marker in the checked file.
+        '"threshold-accepting-dueck-scheuer-1990"' # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
-        '"threshold-accepting-dueck-scheuer-1990"',
-        "ThresholdAcceptingOptimizer<TSolution,TMove,TUndo>",
-        "10.1016/0021-9991(90)90201-B"
-    )
+    "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
+        '"threshold-accepting-dueck-scheuer-1990"', # Require this specific source or documentation marker in the checked file.
+        "ThresholdAcceptingOptimizer<TSolution,TMove,TUndo>", # Require this specific source or documentation marker in the checked file.
+        "10.1016/0021-9991(90)90201-B" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\threshold-accepting-schedule-catalog.json") |
@@ -136,19 +136,19 @@ foreach ($entry in $implemented) {
 }
 
 Require-Contains `
-    "docs\pages\components\threshold-accepting-schedules.md" @(
-        "@page threshold_accepting_schedules",
-        "## Deterministic acceptance rule",
-        "## Implemented monotone threshold schedules",
-        "## Reviewed but intentionally deferred: Old Bachelor Acceptance",
-        "10.1016/0021-9991(90)90201-B",
-        "10.1137/S0036142995286076",
-        "10.1287/ijoc.7.4.417",
-        "\f["
-    )
+    "docs\pages\components\threshold-accepting-schedules.md" @( # Resolve this input relative to the repository before testing its content.
+        "@page threshold_accepting_schedules", # Require this specific source or documentation marker in the checked file.
+        "## Deterministic acceptance rule", # Require the named section in the checked documentation.
+        "## Implemented monotone threshold schedules", # Require the named section in the checked documentation.
+        "## Reviewed but intentionally deferred: Old Bachelor Acceptance", # Require the named section in the checked documentation.
+        "10.1016/0021-9991(90)90201-B", # Require the recorded publication DOI to remain present.
+        "10.1137/S0036142995286076", # Require the recorded publication DOI to remain present.
+        "10.1287/ijoc.7.4.417", # Require the recorded publication DOI to remain present.
+        "\f[" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\pages\algorithms\threshold-accepting-dueck-scheuer-1990.md" @(
+    "docs\pages\algorithms\threshold-accepting-dueck-scheuer-1990.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
         "## Complexity", # Require an account of computational cost.
@@ -163,29 +163,29 @@ Require-Contains `
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "@subpage threshold_accepting_schedules",
-        "threshold-accepting-dueck-scheuer-1990"
-    )
+        "@subpage threshold_accepting_schedules", # Require this specific source or documentation marker in the checked file.
+        "threshold-accepting-dueck-scheuer-1990" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\Build-ThresholdAcceptingScheduleDocumentation.ps1" @(
-        "Threshold Accepting Schedules",
-        "threshold-accepting-schedules.html",
-        "formulaMode",
+    "docs\Build-ThresholdAcceptingScheduleDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
+        "Threshold Accepting Schedules", # Require this specific source or documentation marker in the checked file.
+        "threshold-accepting-schedules.html", # Require this specific source or documentation marker in the checked file.
+        "formulaMode", # Require this specific source or documentation marker in the checked file.
         "formula-note", # Require the documented markup used for prose attached to a formula.
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
-    )
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "docs\build-documentation.ps1" @(
-        "Build-ThresholdAcceptingScheduleDocumentation.ps1"
-    )
+    "docs\build-documentation.ps1" @( # Resolve this input relative to the repository before testing its content.
+        "Build-ThresholdAcceptingScheduleDocumentation.ps1" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "README.md" @(
-        "threshold-accepting-dueck-scheuer-1990",
-        "components/threshold-accepting-schedules.html"
-    )
+    "README.md" @( # Resolve this input relative to the repository before testing its content.
+        "threshold-accepting-dueck-scheuer-1990", # Require this specific source or documentation marker in the checked file.
+        "components/threshold-accepting-schedules.html" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Write-Host `
     "Threshold Accepting validation passed: canonical deterministic acceptance + 3 executable monotone threshold schedules + Old Bachelor Acceptance reviewed/deferred + shared visited-candidate accounting." `

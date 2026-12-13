@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -17,7 +17,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 $build =
     Read-Utf8 ".github\workflows\build.yml"
@@ -48,7 +48,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $documentation.Contains($marker)) {
         throw "Release workflow topology: documentation workflow is missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ([regex]::IsMatch(
     $documentation,
@@ -64,7 +64,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $build.Contains($marker)) {
         throw "Release workflow topology: build workflow is missing validated-binary artifact marker '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "workflow_run:",
@@ -84,7 +84,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $release.Contains($marker)) {
         throw "Release workflow topology: release workflow is missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ($release.Contains("Build-All.ps1") -or
     $release.Contains("Build-Validated.ps1") -or
@@ -107,7 +107,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $release.Contains($marker)) {
         throw "Release workflow topology: stable workflow identity marker '$marker' is missing."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 if ($release.Contains('select(.name=="Build and Test")') -or
     $release.Contains('select(.name=="Build Documentation")')) {

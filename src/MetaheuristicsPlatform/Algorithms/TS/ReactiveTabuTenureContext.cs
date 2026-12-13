@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// has been recorded.
 /// </summary>
 public readonly struct ReactiveTabuTenureContext
-{
+{ // Keep the implementation and owned state for ReactiveTabuTenureContext within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="iteration">Search iteration associated with the observation.</param>
     /// <param name="repetition">Repetition information available for the current configuration.</param>
@@ -31,4 +31,4 @@ public readonly struct ReactiveTabuTenureContext
     public double CurrentObjective { get; } // Objective of the current search state.
     /// <summary>Best objective observed by the run at this checkpoint.</summary>
     public double BestObjective { get; } // Best objective observed by the run at this checkpoint.
-}
+} // End the scope of the members that make up ReactiveTabuTenureContext.

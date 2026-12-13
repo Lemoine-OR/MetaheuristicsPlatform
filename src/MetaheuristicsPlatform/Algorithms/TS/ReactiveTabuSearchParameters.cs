@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Parameters for the Battiti-Tecchiolli Reactive Tabu Search implementation.
 /// </summary>
 public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ReactiveTabuSearchParameters within this type.
     /// <summary>Gets the configured initial tabu tenure for the search.</summary>
     /// <remarks>The property initializer supplies <c>1</c>.</remarks>
     public int InitialTabuTenure { get; init; } = 1; // Gets the configured initial tabu tenure for the search.
@@ -97,7 +97,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
 
         if (TenureDecreaseAfterIterationsWithoutRepetition <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(TenureDecreaseAfterIterationsWithoutRepetition));
         }
 
@@ -105,26 +105,26 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
             CycleLengthMovingAverageAlpha <= 0.0 ||
             CycleLengthMovingAverageAlpha > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CycleLengthMovingAverageAlpha));
         }
 
         if (DiversificationRepetitionThreshold <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DiversificationRepetitionThreshold));
         }
 
         if (!double.IsFinite(DiversificationCycleMultiplier) ||
             DiversificationCycleMultiplier <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DiversificationCycleMultiplier));
         }
 
         if (MaximumDiversificationMoves <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumDiversificationMoves));
         }
 
@@ -136,7 +136,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
 
         if (IntensificationAfterIterationsWithoutImprovement < 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(IntensificationAfterIterationsWithoutImprovement));
         }
 
@@ -180,4 +180,4 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
             _ => throw new ArgumentOutOfRangeException(
                 nameof(AspirationCriterionKind))
         });
-}
+} // End the scope of the members that make up ReactiveTabuSearchParameters.

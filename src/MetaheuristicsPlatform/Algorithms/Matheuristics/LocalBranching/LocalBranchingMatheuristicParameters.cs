@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching;
 
 /// <summary>Defines the settings passed to the Local Branching Matheuristic implementation.</summary>
 public sealed class LocalBranchingMatheuristicParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for LocalBranchingMatheuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 8; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured hamming radius for the search.</summary>
@@ -23,4 +23,4 @@ public sealed class LocalBranchingMatheuristicParameters : IMetaheuristicParamet
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LocalBranchingMatheuristicParameters.

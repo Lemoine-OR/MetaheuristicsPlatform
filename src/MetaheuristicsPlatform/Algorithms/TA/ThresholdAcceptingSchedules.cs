@@ -21,20 +21,20 @@ public readonly record struct ThresholdAcceptingScheduleContext(
 
 /// <summary>Produces the threshold for the next trajectory level.</summary>
 public interface IThresholdAcceptingSchedule // Produces the threshold for the next trajectory level.
-{
+{ // Keep the implementation and owned state for IThresholdAcceptingSchedule within this type.
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The proposed acceptance threshold.</returns>
     double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
         in ThresholdAcceptingScheduleContext context); // Search state used by this operation.
-}
+} // End the scope of the members that make up IThresholdAcceptingSchedule.
 
 /// <summary>
 /// Linear monotone threshold reduction.
 /// </summary>
 public sealed class LinearThresholdSchedule :
     IThresholdAcceptingSchedule
-{
+{ // Keep the implementation and owned state for LinearThresholdSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="decrement">Amount subtracted at each threshold update.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -44,7 +44,7 @@ public sealed class LinearThresholdSchedule :
         if (!double.IsFinite(decrement) ||
             decrement <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(decrement));
         }
 
@@ -64,14 +64,14 @@ public sealed class LinearThresholdSchedule :
             0.0,
             context.CurrentThreshold -
             Decrement);
-}
+} // End the scope of the members that make up LinearThresholdSchedule.
 
 /// <summary>
 /// Geometric monotone threshold reduction.
 /// </summary>
 public sealed class GeometricThresholdSchedule :
     IThresholdAcceptingSchedule
-{
+{ // Keep the implementation and owned state for GeometricThresholdSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="alpha">Coefficient supplied to the policy&apos;s update rule.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -82,7 +82,7 @@ public sealed class GeometricThresholdSchedule :
             alpha <= 0.0 ||
             alpha >= 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(alpha));
         }
 
@@ -100,7 +100,7 @@ public sealed class GeometricThresholdSchedule :
         in ThresholdAcceptingScheduleContext context) => // Search state used by this operation.
         context.CurrentThreshold *
         Alpha;
-}
+} // End the scope of the members that make up GeometricThresholdSchedule.
 
 /// <summary>
 /// User-supplied finite non-increasing threshold sequence.
@@ -112,7 +112,7 @@ public sealed class GeometricThresholdSchedule :
 /// </remarks>
 public sealed class ExplicitThresholdSchedule :
     IThresholdAcceptingSchedule
-{
+{ // Keep the implementation and owned state for ExplicitThresholdSchedule within this type.
     private readonly double[] _thresholds;
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -129,7 +129,7 @@ public sealed class ExplicitThresholdSchedule :
 
         if (_thresholds.Length == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one explicit threshold is required.",
                 nameof(thresholds));
         }
@@ -140,28 +140,28 @@ public sealed class ExplicitThresholdSchedule :
         for (int i = 0;
              i < _thresholds.Length;
              i++)
-        {
+        { // Process the current item selected by the i index.
             double threshold =
                 _thresholds[i];
 
             if (!double.IsFinite(threshold) ||
                 threshold < 0.0)
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(thresholds),
                     "Explicit thresholds must be finite and non-negative.");
             }
 
             if (threshold > previous)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Explicit thresholds must be non-increasing.",
                     nameof(thresholds));
             }
 
             previous =
                 threshold;
-        }
+        } // Finish the current indexed update before advancing i.
     } // Complete ExplicitThresholdSchedule construction after its initialization steps.
 
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
@@ -183,4 +183,4 @@ public sealed class ExplicitThresholdSchedule :
         return
             _thresholds[index];
     }
-}
+} // End the scope of the members that make up ExplicitThresholdSchedule.

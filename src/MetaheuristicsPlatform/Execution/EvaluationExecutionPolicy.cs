@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Execution;
 /// Generic Auto decision policy for candidate evaluation.
 /// </summary>
 public static class EvaluationExecutionPolicy
-{
+{ // Keep the implementation and owned state for EvaluationExecutionPolicy within this type.
     /// <summary>Resolves the requested execution mode against workload and problem constraints.</summary>
     /// <param name="candidateCount">Number of independent candidate evaluations to schedule.</param>
     /// <param name="representationDimension">Dimension used to estimate work in automatic mode.</param>
@@ -117,4 +117,4 @@ public static class EvaluationExecutionPolicy
             candidateCount >= minimumCandidates &&
             work >= minimumWork;
     }
-}
+} // End the scope of the members that make up EvaluationExecutionPolicy.

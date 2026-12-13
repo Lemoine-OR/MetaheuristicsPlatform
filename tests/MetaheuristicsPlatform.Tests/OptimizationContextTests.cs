@@ -13,7 +13,7 @@ public sealed class OptimizationContextTests
         {
             Id = "test",
             Name = "Test Algorithm",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other,
             Mechanisms = MetaheuristicMechanism.None,
             SearchSpaces = SearchSpaceKind.Continuous
@@ -34,7 +34,7 @@ public sealed class OptimizationContextTests
         context.Evaluate(3.0);
         context.CompleteIteration();
 
-        StoppingDecision stop = context.EvaluateStopping();
+        StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         OptimizationResult<double> result = context.Complete(stop);
 
         Assert.True(stop.ShouldStop);
@@ -53,7 +53,7 @@ public sealed class OptimizationContextTests
         {
             Id = "evaluation-limit-test",
             Name = "Evaluation limit test",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other,
             Mechanisms = MetaheuristicMechanism.None,
             SearchSpaces = SearchSpaceKind.Continuous

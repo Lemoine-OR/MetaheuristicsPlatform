@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Graphs;
 /// Neighbor lists are sorted and contain no duplicate indices.
 /// </summary>
 public sealed class NeighborhoodGraph
-{
+{ // Keep the implementation and owned state for NeighborhoodGraph within this type.
     private readonly int[] _offsets;
     private readonly int[] _neighbors;
 
@@ -64,7 +64,7 @@ public sealed class NeighborhoodGraph
         int high = neighbors.Length - 1;
 
         while (low <= high)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             int mid = low + ((high - low) >> 1);
             int value = neighbors[mid];
 
@@ -81,7 +81,7 @@ public sealed class NeighborhoodGraph
             { // Handle the complementary case after the preceding condition failed.
                 high = mid - 1;
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return false;
     }
@@ -93,4 +93,4 @@ public sealed class NeighborhoodGraph
             throw new ArgumentOutOfRangeException(nameof(node));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up NeighborhoodGraph.

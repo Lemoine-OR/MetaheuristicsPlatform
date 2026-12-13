@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
 /// <summary>Defines the settings passed to the Differential Harmony Search implementation.</summary>
 public sealed class DifferentialHarmonySearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for DifferentialHarmonySearchParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
     /// <summary>Configured limit on newly improvised harmonies.</summary>
@@ -37,4 +37,4 @@ public sealed class DifferentialHarmonySearchParameters : IMetaheuristicParamete
         }
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up DifferentialHarmonySearchParameters.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 /// </summary>
 public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
     ILocalSearchProcedure<TSolution>
-{
+{ // Keep the implementation and owned state for VariableNeighborhoodDescentProcedure within this type.
     private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods;
     private readonly int _maximumNeighborhoodRestarts;
 
@@ -23,7 +23,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
         if (neighborhoods.Count == 0)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "At least one local-search neighborhood is required.",
                 nameof(neighborhoods));
         }
@@ -35,12 +35,12 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
         _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count];
         for (int i = 0; i < neighborhoods.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             _neighborhoods[i] = neighborhoods[i] ??
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Local-search neighborhoods must not contain null entries.",
                     nameof(neighborhoods));
-        }
+        } // Finish the current indexed update before advancing i.
 
         _maximumNeighborhoodRestarts = maximumNeighborhoodRestarts;
     } // Complete VariableNeighborhoodDescentProcedure construction after its initialization steps.
@@ -64,7 +64,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         long acceptedMoves = 0;
 
         while (neighborhoodIndex < _neighborhoods.Length)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double beforeFitness = currentFitness;
@@ -75,7 +75,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                     currentFitness,
                     context,
                     solutionCloner,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             currentFitness = result.Fitness;
             acceptedMoves += result.AcceptedMoves;
@@ -116,7 +116,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                 NeighborhoodRestarts: restarts,
                 AcceptedLocalMoves: acceptedMoves);
 
-            StoppingDecision stop = context.EvaluateStopping(state);
+            StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return new LocalSearchProcedureResult(
@@ -125,7 +125,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                     localOptimum: false,
                     stop);
             }
-        }
+        } // Return to the condition before attempting another pass.
 
         return new LocalSearchProcedureResult(
             currentFitness,
@@ -133,7 +133,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             localOptimum: true,
             StoppingDecision.Continue("VariableNeighborhoodLocalOptimum"));
     }
-}
+} // End the scope of the members that make up VariableNeighborhoodDescentProcedure.
 
 /// <summary>Observable state exposed while Variable Neighborhood Descent is running.</summary>
 public readonly record struct VariableNeighborhoodDescentState(

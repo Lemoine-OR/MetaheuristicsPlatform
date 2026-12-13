@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// DOI: 10.1109/CEC.2014.6900380.
 /// </remarks>
 public sealed class LShadeSuccessHistoryMemory
-{
+{ // Keep the implementation and owned state for LShadeSuccessHistoryMemory within this type.
     private readonly double[] _differentialWeights;
     private readonly double[] _crossoverProbabilities;
     private readonly bool[] _terminalCrossover;
@@ -28,7 +28,7 @@ public sealed class LShadeSuccessHistoryMemory
     { // Establish the initial state of LShadeSuccessHistoryMemory.
         if (capacity <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(capacity));
         }
 
@@ -36,7 +36,7 @@ public sealed class LShadeSuccessHistoryMemory
             initialValue <= 0.0 ||
             initialValue > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialValue));
         }
 
@@ -109,12 +109,12 @@ public sealed class LShadeSuccessHistoryMemory
 
     /// <summary>Marks the current crossover memory slot as terminal and advances the write position.</summary>
     public void UpdateTerminalCrossover() // Marks the current crossover memory slot as terminal and advances the write position.
-    {
+    { // Keep the intermediate state for UpdateTerminalCrossover local to this update.
         _terminalCrossover[Position] =
             true;
 
         Advance();
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     /// <summary>Stores the successful-parameter means in history and advances the write position.</summary>
     /// <param name="weightedLehmerMeanCr">The weighted Lehmer mean of successful crossover probabilities.</param>
@@ -122,7 +122,7 @@ public sealed class LShadeSuccessHistoryMemory
     public void Update( // Stores the successful-parameter means in history and advances the write position.
         double weightedLehmerMeanCr, // The weighted Lehmer mean of successful crossover probabilities.
         double weightedLehmerMeanF) // The weighted Lehmer mean of successful differential weights.
-    {
+    { // Keep the intermediate state for Update local to this update.
         if (_terminalCrossover[Position])
         {
             Advance();
@@ -133,7 +133,7 @@ public sealed class LShadeSuccessHistoryMemory
             weightedLehmerMeanCr <= 0.0 ||
             weightedLehmerMeanCr > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedLehmerMeanCr));
         }
 
@@ -141,7 +141,7 @@ public sealed class LShadeSuccessHistoryMemory
             weightedLehmerMeanF <= 0.0 ||
             weightedLehmerMeanF > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedLehmerMeanF));
         }
 
@@ -152,7 +152,7 @@ public sealed class LShadeSuccessHistoryMemory
             weightedLehmerMeanF;
 
         Advance();
-    }
+    } // Finish the update before the next search step observes the resulting state.
 
     private void Advance()
     {
@@ -169,8 +169,8 @@ public sealed class LShadeSuccessHistoryMemory
         if ((uint)index >=
             (uint)Capacity)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(index));
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up LShadeSuccessHistoryMemory.

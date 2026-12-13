@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
 /// <summary>Defines the settings passed to the Exploratory Harmony Search implementation.</summary>
 public sealed class ExploratoryHarmonySearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ExploratoryHarmonySearchParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
     /// <summary>Configured limit on newly improvised harmonies.</summary>
@@ -52,4 +52,4 @@ public sealed class ExploratoryHarmonySearchParameters : IMetaheuristicParameter
         }
 
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ExploratoryHarmonySearchParameters.

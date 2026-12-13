@@ -19,9 +19,9 @@ public sealed class SimulatedAnnealingCoolingScheduleTests
                 InitialTemperature: 10.0,
                 CurrentTemperature: 10.0);
 
-        Assert.Equal(
-            9.0,
-            schedule.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            9.0, // Supply the expected value from the fixture's contract.
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.
@@ -41,9 +41,9 @@ public sealed class SimulatedAnnealingCoolingScheduleTests
                 InitialTemperature: 10.0,
                 CurrentTemperature: 10.0);
 
-        Assert.Equal(
-            10.0 / 1.1,
-            schedule.GetNextTemperature(
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            10.0 / 1.1, // Supply the expected value from the fixture's contract.
+            schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context),
             precision: 12);
     } // End the scenario after all assertions have been evaluated.

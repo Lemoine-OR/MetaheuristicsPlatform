@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// spatial information and fully-informed social influence.
 /// </remarks>
 public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
-{
+{ // Keep the implementation and owned state for BarabasiAlbertScaleFreeTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="initialCliqueSize">Number of nodes in the initial clique.</param>
     /// <param name="edgesPerNewNode">Number of incident edges requested for each newly added node.</param>
@@ -61,7 +61,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
-    {
+    { // Prepare the inputs and configuration assembled by CreateGraph.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -69,7 +69,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
 
         if (InitialCliqueSize > n)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Initial clique size cannot exceed swarm size.");
         }
 
@@ -77,22 +77,22 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         int[] degrees = new int[n];
 
         for (int i = 0; i < InitialCliqueSize; i++)
-        {
+        { // Process the current item selected by the i index.
             for (int j = i + 1; j < InitialCliqueSize; j++)
-            {
+            { // Process the current item selected by the j index.
                 builder.AddEdge(i, j);
                 degrees[i]++;
                 degrees[j]++;
-            }
-        }
+            } // Finish the current indexed update before advancing j.
+        } // Finish the current indexed update before advancing i.
 
         for (int node = InitialCliqueSize; node < n; node++)
-        {
+        { // Process the current item selected by the node index.
             int targetCount = Math.Min(EdgesPerNewNode, node);
             HashSet<int> selected = [];
 
             while (selected.Count < targetCount)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 int target = SelectPreferentialTarget(
                     degrees,
                     node,
@@ -100,7 +100,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
                     random);
 
                 selected.Add(target);
-            }
+            } // Return to the condition before attempting another pass.
 
             foreach (int target in selected)
             { // Handle the current target from the input sequence.
@@ -108,11 +108,11 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
                 degrees[node]++;
                 degrees[target]++;
             } // Finish the current target before advancing the sequence.
-        }
+        } // Finish the current indexed update before advancing node.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
-    }
+    } // Finish construction before returning the requested component or value.
 
     private static int SelectPreferentialTarget(
         int[] degrees,
@@ -123,18 +123,18 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         long totalWeight = 0;
 
         for (int i = 0; i < exclusiveUpperBound; i++)
-        {
+        { // Process the current item selected by the i index.
             if (!excluded.Contains(i))
             {
                 totalWeight += Math.Max(1, degrees[i]);
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         double draw = random.NextDouble() * totalWeight;
         long cumulative = 0;
 
         for (int i = 0; i < exclusiveUpperBound; i++)
-        {
+        { // Process the current item selected by the i index.
             if (excluded.Contains(i))
             {
                 continue;
@@ -145,17 +145,17 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             {
                 return i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         for (int i = exclusiveUpperBound - 1; i >= 0; i--)
-        {
+        { // Process the current item selected by the i index.
             if (!excluded.Contains(i))
             {
                 return i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
-        throw new InvalidOperationException(
+        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "No preferential-attachment target is available.");
     }
-}
+} // End the scope of the members that make up BarabasiAlbertScaleFreeTopology.

@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// Classical stochastic cognitive + best-neighborhood attraction.
 /// </summary>
 public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
-{
+{ // Keep the implementation and owned state for CanonicalBestInfluencePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="cognitiveCoefficient">Acceleration coefficient toward the particle&apos;s personal best.</param>
     /// <param name="socialCoefficient">Acceleration coefficient toward the social guide.</param>
@@ -18,14 +18,14 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
         if (!double.IsFinite(cognitiveCoefficient) ||
             cognitiveCoefficient < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(cognitiveCoefficient));
         }
 
         if (!double.IsFinite(socialCoefficient) ||
             socialCoefficient < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(socialCoefficient));
         }
 
@@ -70,7 +70,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
 
         if (destination.Length != context.Dimension)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Expected destination dimension {context.Dimension}, " +
                 $"received {destination.Length}.",
                 nameof(destination));
@@ -91,7 +91,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
             context.GetPersonalBestPosition(guide);
 
         for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
-        {
+        { // Process the current item selected by the d index.
             double cognitive =
                 CognitiveCoefficient *
                 random.NextDouble() *
@@ -103,6 +103,6 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
                 (guideBest[d] - current[d]);
 
             destination[d] = cognitive + social;
-        }
+        } // Finish the current indexed update before advancing d.
     }
-}
+} // End the scope of the members that make up CanonicalBestInfluencePolicy.

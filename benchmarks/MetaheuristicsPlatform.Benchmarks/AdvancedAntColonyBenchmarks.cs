@@ -23,13 +23,13 @@ public class AdvancedAntColonyBenchmarks
                 _deposit);
 
         return optimizer.Optimize(
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             new AntColonySystemParameters
             {
                 AntCount = 32,
                 MaximumIterations = 5
             },
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }
@@ -43,13 +43,13 @@ public class AdvancedAntColonyBenchmarks
                 _deposit);
 
         return optimizer.Optimize(
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             new MaxMinAntSystemParameters
             {
                 AntCount = 32,
                 MaximumIterations = 5
             },
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea;
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class VaeaOptimizer :
     IMultiobjectiveOptimizer<VaeaParameters>
-{
+{ // Keep the implementation and owned state for VaeaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -38,7 +38,7 @@ public sealed class VaeaOptimizer :
         VaeaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -65,7 +65,7 @@ public sealed class VaeaOptimizer :
         for (int generation = 0;
              generation < parameters.MaximumGenerations;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MultiobjectiveToolkit.SortFronts(
@@ -77,7 +77,7 @@ public sealed class VaeaOptimizer :
 
             while (offspring.Count <
                    parameters.PopulationSize)
-            {
+            { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     MultiobjectiveToolkit.Tournament(
                         population,
@@ -111,7 +111,7 @@ public sealed class VaeaOptimizer :
                         problem,
                         child,
                         ref evaluations));
-            }
+            } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
                 new(population.Count + offspring.Count);
@@ -124,7 +124,7 @@ public sealed class VaeaOptimizer :
                     union,
                     parameters.PopulationSize,
                     problem.ObjectiveSenses);
-        }
+        } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
@@ -133,7 +133,7 @@ public sealed class VaeaOptimizer :
             evaluations,
             parameters.MaximumGenerations,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static List<MoCandidate> Select(
         IReadOnlyList<MoCandidate> candidates,
@@ -195,7 +195,7 @@ public sealed class VaeaOptimizer :
              objective < objectives &&
              chosen.Count < needed;
              objective++)
-        {
+        { // Process the current item selected by the objective index.
             int index = objective;
 
             MoCandidate extreme =
@@ -210,20 +210,20 @@ public sealed class VaeaOptimizer :
 
             if (!chosen.Contains(extreme))
                 chosen.Add(extreme);
-        }
+        } // Finish the current indexed update before advancing objective.
 
         foreach (MoCandidate item in chosen.ToArray())
             pool.Remove(item);
 
         while (chosen.Count < needed &&
                pool.Count > 0)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             int bestIndex = 0;
             double bestAngle =
                 double.NegativeInfinity;
 
             for (int i = 0; i < pool.Count; i++)
-            {
+            { // Process the current item selected by the i index.
                 double[] candidateDirection =
                     MultiobjectiveAdvancedToolkit.UnitDirection(
                         pool[i],
@@ -269,12 +269,12 @@ public sealed class VaeaOptimizer :
                     bestAngle = score;
                     bestIndex = i;
                 }
-            }
+            } // Finish the current indexed update before advancing i.
 
             chosen.Add(pool[bestIndex]);
             pool.RemoveAt(bestIndex);
-        }
+        } // Return to the condition before attempting another pass.
 
         return chosen;
     }
-}
+} // End the scope of the members that make up VaeaOptimizer.

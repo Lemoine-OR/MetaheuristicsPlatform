@@ -16,7 +16,7 @@ public sealed class KneaOptimizerTests
 
         MultiobjectiveOptimizationResult result =
             new KneaOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                problem,
+                problem, // Supply the objective, search space, and optimization sense for this run.
                 new KneaParameters { MaximumGenerations = 3 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions { Seed = 88776655UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.

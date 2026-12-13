@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch;
 
 /// <summary>Defines the settings passed to the Gravitational Search implementation.</summary>
 public sealed class GravitationalSearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for GravitationalSearchParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
@@ -27,4 +27,4 @@ public sealed class GravitationalSearchParameters : IMetaheuristicParameters
         if (!double.IsFinite(GravityDecay) || GravityDecay <= 0.0) throw new ArgumentOutOfRangeException(nameof(GravityDecay));
         if (!double.IsFinite(DistanceEpsilon) || DistanceEpsilon <= 0.0) throw new ArgumentOutOfRangeException(nameof(DistanceEpsilon));
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up GravitationalSearchParameters.

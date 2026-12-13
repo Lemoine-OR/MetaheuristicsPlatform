@@ -16,7 +16,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// Maximization is mirrored through <see cref="OptimizationSense"/>.
 /// </remarks>
 public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
-{
+{ // Keep the implementation and owned state for LateAcceptancePolicy within this type.
     private readonly double[] _history;
     private int _index;
 
@@ -96,4 +96,4 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
         double current) =>
         TrajectoryObjectiveComparison.IsBetter(sense, candidate, current) ||
         TrajectoryObjectiveComparison.IsEqual(candidate, current);
-}
+} // End the scope of the members that make up LateAcceptancePolicy.

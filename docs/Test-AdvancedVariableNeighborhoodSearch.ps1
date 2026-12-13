@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -16,7 +16,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return to the caller after decoding the requested file.
 
 function Require-Contains(
     [string]$Relative,
@@ -24,12 +24,12 @@ function Require-Contains(
 
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
-    foreach ($marker in $Markers) {
+    foreach ($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if (-not $text.Contains($marker)) {
             throw "v0.27 advanced VNS validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
 $versionText = [version]([string]$version.version)
@@ -39,46 +39,46 @@ if ($versionText -lt [version]"0.27.0") {
 }
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchContracts.cs" @(
-        "ISolutionDistance",
-        "AdvancedVariableNeighborhoodSearchState"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ISolutionDistance", # Require this specific source or documentation marker in the checked file.
+        "AdvancedVariableNeighborhoodSearchState" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchParameters.cs" @(
-        "ReducedVariableNeighborhoodSearchParameters",
-        "GeneralVariableNeighborhoodSearchParameters",
-        "SkewedVariableNeighborhoodSearchParameters",
-        "Alpha",
-        "MaximumNeighborhoodRestarts"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchParameters.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ReducedVariableNeighborhoodSearchParameters", # Require this specific source or documentation marker in the checked file.
+        "GeneralVariableNeighborhoodSearchParameters", # Require this specific source or documentation marker in the checked file.
+        "SkewedVariableNeighborhoodSearchParameters", # Require this specific source or documentation marker in the checked file.
+        "Alpha", # Require this specific source or documentation marker in the checked file.
+        "MaximumNeighborhoodRestarts" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchReferences.cs" @(
-        "HansenMladenovicTodosijevicHanafi2017",
-        "10.1007/s13675-016-0075-x"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchReferences.cs" @( # Resolve this input relative to the repository before testing its content.
+        "HansenMladenovicTodosijevicHanafi2017", # Require this specific source or documentation marker in the checked file.
+        "10.1007/s13675-016-0075-x" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchOptimizers.cs" @(
-        "ReducedVariableNeighborhoodSearchOptimizer",
-        "GeneralVariableNeighborhoodSearchOptimizer",
-        "SkewedVariableNeighborhoodSearchOptimizer",
-        'Id = "reduced-variable-neighborhood-search"',
-        'Id = "general-variable-neighborhood-search"',
-        'Id = "skewed-variable-neighborhood-search-hansen-mladenovic-2001"',
-        "VariableNeighborhoodDescentProcedure",
-        "ISolutionDistance"
-    )
+    "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchOptimizers.cs" @( # Resolve this input relative to the repository before testing its content.
+        "ReducedVariableNeighborhoodSearchOptimizer", # Require this specific source or documentation marker in the checked file.
+        "GeneralVariableNeighborhoodSearchOptimizer", # Require this specific source or documentation marker in the checked file.
+        "SkewedVariableNeighborhoodSearchOptimizer", # Require this specific source or documentation marker in the checked file.
+        'Id = "reduced-variable-neighborhood-search"', # Require this specific source or documentation marker in the checked file.
+        'Id = "general-variable-neighborhood-search"', # Require this specific source or documentation marker in the checked file.
+        'Id = "skewed-variable-neighborhood-search-hansen-mladenovic-2001"', # Require this specific source or documentation marker in the checked file.
+        "VariableNeighborhoodDescentProcedure", # Require this specific source or documentation marker in the checked file.
+        "ISolutionDistance" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains `
-    "tests\MetaheuristicsPlatform.Tests\AdvancedVariableNeighborhoodSearchTests.cs" @(
-        "RvnsFindsImprovementWithoutLocalSearch",
-        "GvnsUsesVariableNeighborhoodDescentAsImprovementPhase",
-        "SvnsAcceptsWorseDistantCandidateAndEscapesValley",
-        "SvnsWithZeroAlphaRejectsStrictlyWorseRecentering",
-        "AdvancedVnsDescriptorsCarryCanonicalReferences"
-    )
+    "tests\MetaheuristicsPlatform.Tests\AdvancedVariableNeighborhoodSearchTests.cs" @( # Resolve this input relative to the repository before testing its content.
+        "RvnsFindsImprovementWithoutLocalSearch", # Require this specific source or documentation marker in the checked file.
+        "GvnsUsesVariableNeighborhoodDescentAsImprovementPhase", # Require this specific source or documentation marker in the checked file.
+        "SvnsAcceptsWorseDistantCandidateAndEscapesValley", # Require this specific source or documentation marker in the checked file.
+        "SvnsWithZeroAlphaRejectsStrictlyWorseRecentering", # Require this specific source or documentation marker in the checked file.
+        "AdvancedVnsDescriptorsCarryCanonicalReferences" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 foreach ($page in @(
     "docs\pages\algorithms\reduced-variable-neighborhood-search.md",
@@ -87,19 +87,19 @@ foreach ($page in @(
 )) {
     Require-Contains $page @(
         "## Mathematical details", # Require a section for the method's mathematical formulation.
-        "10.1016/S0377-2217(00)00100-4",
-        "10.1007/s13675-016-0075-x"
-    )
+        "10.1016/S0377-2217(00)00100-4", # Require the recorded publication DOI to remain present.
+        "10.1007/s13675-016-0075-x" # Require the recorded publication DOI to remain present.
+    ) # Finish the markers required for this file before moving to the next check.
 }
 
 Require-Contains `
-    "docs\pages\components\advanced-variable-neighborhood-search-variants.md" @(
-        "RVNS",
-        "GVNS",
-        "SVNS",
-        "VNDS",
-        "Reviewed / deferred"
-    )
+    "docs\pages\components\advanced-variable-neighborhood-search-variants.md" @( # Resolve this input relative to the repository before testing its content.
+        "RVNS", # Require this specific source or documentation marker in the checked file.
+        "GVNS", # Require this specific source or documentation marker in the checked file.
+        "SVNS", # Require this specific source or documentation marker in the checked file.
+        "VNDS", # Require this specific source or documentation marker in the checked file.
+        "Reviewed / deferred" # Require this specific source or documentation marker in the checked file.
+    ) # Finish the markers required for this file before moving to the next check.
 
 $variantCatalog =
     (Read-Utf8 "docs\advanced-variable-neighborhood-search-catalog.json") |
@@ -150,7 +150,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     if (-not $readme.Contains($marker)) {
         throw "v0.27 advanced VNS validation: README is missing '$marker'."
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 Write-Host `
     "Advanced VNS validation passed: 3 executable variants (RVNS/GVNS/SVNS) + VNDS reviewed/deferred." `

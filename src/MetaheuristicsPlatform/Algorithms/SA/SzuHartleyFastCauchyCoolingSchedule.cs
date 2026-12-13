@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class SzuHartleyFastCauchyCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
-{
+{ // Keep the implementation and owned state for SzuHartleyFastCauchyCoolingSchedule within this type.
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         SimulatedAnnealingCoolingScheduleIds.SzuHartley1987;
@@ -25,4 +25,4 @@ public sealed class SzuHartleyFastCauchyCoolingSchedule :
         context.InitialTemperature /
         (context.CompletedTemperatureLevels +
          1.0);
-}
+} // End the scope of the members that make up SzuHartleyFastCauchyCoolingSchedule.

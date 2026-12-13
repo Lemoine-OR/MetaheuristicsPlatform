@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso;
 /// <summary>Implements Multiobjective Particle Swarm Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
-{
+{ // Keep the implementation and owned state for MopsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
@@ -33,7 +33,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         MopsoParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -47,21 +47,21 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
             MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         foreach (MoCandidate candidate in swarm) candidate.Velocity = new double[dimension];
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             for (int i = 0; i < swarm.Count; i++)
-            {
+            { // Process the current item selected by the i index.
                 MoCandidate leader = MultiobjectiveToolkit.SelectAdaptiveGridLeader(
                     archive, parameters.GridDivisions, problem.ObjectiveSenses, random);
                 double[] velocity = swarm[i].Velocity!;
                 for (int coordinate = 0; coordinate < dimension; coordinate++)
-                {
+                { // Process the current item selected by the coordinate index.
                     velocity[coordinate] =
                         parameters.InertiaWeight * velocity[coordinate] +
                         random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) +
                         random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]);
                     swarm[i].Position[coordinate] += velocity[coordinate];
-                }
+                } // Finish the current indexed update before advancing coordinate.
                 Mutate(swarm[i].Position, problem.SearchSpace, random, iteration, parameters.MaximumIterations, parameters.MutationRate);
                 ReflectBounds(swarm[i].Position, velocity, problem.SearchSpace);
                 MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(
@@ -74,12 +74,12 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                     personalBest[i] = MultiobjectiveToolkit.Clone(evaluated);
                 MultiobjectiveToolkit.InsertGridArchive(
                     archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
-            }
-        }
+            } // Finish the current indexed update before advancing i.
+        } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
             evaluations, parameters.MaximumIterations, seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
     private static void Mutate(
         double[] position,
         IBoundedContinuousSearchSpace space,
@@ -107,7 +107,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
         for (int coordinate = 0; coordinate < position.Length; coordinate++) // Visit each element of position in index order.
-        {
+        { // Process the current item selected by the coordinate index.
             if (position[coordinate] < lower[coordinate])
             {
                 position[coordinate] = lower[coordinate];
@@ -118,6 +118,6 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                 position[coordinate] = upper[coordinate];
                 velocity[coordinate] = -velocity[coordinate];
             }
-        }
+        } // Finish the current indexed update before advancing coordinate.
     }
-}
+} // End the scope of the members that make up MopsoOptimizer.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump;
 /// <remarks>Catalog applicability: Generic MILP feasibility search with binary variables, relaxation values/reduced costs and restricted pump subproblems.</remarks>
 public sealed class KernelPumpMatheuristicOptimizer :
     IExactRepairMatheuristicOptimizer<KernelPumpMatheuristicParameters>
-{
+{ // Keep the implementation and owned state for KernelPumpMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
@@ -18,11 +18,11 @@ public sealed class KernelPumpMatheuristicOptimizer :
             Id = MetaheuristicAlgorithmIds.KernelPumpMatheuristic,
             Name = "Kernel Pump",
             Acronym = "KP",
-            SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+            SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families =
                 MetaheuristicFamily.Other |
                 MetaheuristicFamily.Hybrid,
-            Mechanisms =
+            Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive |
                 MetaheuristicMechanism.Decomposition,
@@ -33,7 +33,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-            References =
+            References = // Associate the descriptor with its existing scientific reference records.
                 new[]
                 {
                     KernelPumpMatheuristicOptimizerReferences.Primary
@@ -51,7 +51,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
         KernelPumpMatheuristicParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
@@ -80,7 +80,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
 
         MatheuristicPoint relaxation =
             relaxationResult.Point ??
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Kernel Pump initial relaxation returned no point.");
 
         List<int[]> buckets =
@@ -102,7 +102,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             for (int pump = 0;
                  pump < parameters.MaximumPumpIterations;
                  pump++)
-            {
+            { // Process the current item selected by the pump index.
                 MatheuristicPoint target =
                     ExactRepairToolkit.RoundRelaxation(
                         domain,
@@ -148,9 +148,9 @@ public sealed class KernelPumpMatheuristicOptimizer :
 
                 currentRelaxation =
                     projected.Point ??
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Kernel Pump projection returned no point.");
-            }
+            } // Finish the current indexed update before advancing pump.
         } // Finish the current bucket before advancing the sequence.
 
         MatheuristicSolveResult exactFinish =
@@ -171,7 +171,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
         {
             MatheuristicPoint candidate =
                 exactFinish.Point ??
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Kernel Pump exact finish returned no point.");
 
             if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
@@ -185,7 +185,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             relaxationSolves,
             iteration,
             seed);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static List<int[]> BuildKernelPumpBuckets(
         IExactRepairMatheuristicDomain domain,
@@ -237,7 +237,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
         int offset = bucketSize;
 
         while (offset < ranked.Length)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             int[] bucket =
                 ranked.Skip(offset)
                     .Take(bucketSize)
@@ -245,11 +245,11 @@ public sealed class KernelPumpMatheuristicOptimizer :
 
             buckets.Add(bucket);
             offset += bucket.Length;
-        }
+        } // Return to the condition before attempting another pass.
 
         if (buckets.Count == 0)
             buckets.Add(Array.Empty<int>());
 
         return buckets;
     }
-}
+} // End the scope of the members that make up KernelPumpMatheuristicOptimizer.

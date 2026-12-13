@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// Runtime information supplied to a tabu-tenure policy after a move is selected.
 /// </summary>
 public readonly struct TabuTenureContext
-{
+{ // Keep the implementation and owned state for TabuTenureContext within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="iteration">Search iteration associated with the observation.</param>
     /// <param name="previousObjective">Objective before selecting and applying the move.</param>
@@ -45,4 +45,4 @@ public readonly struct TabuTenureContext
     public long TabuRejections { get; } // The number of candidate moves rejected under tabu restrictions.
     /// <summary>The number of tabu restrictions overridden by aspiration.</summary>
     public long AspirationOverrides { get; } // The number of tabu restrictions overridden by aspiration.
-}
+} // End the scope of the members that make up TabuTenureContext.

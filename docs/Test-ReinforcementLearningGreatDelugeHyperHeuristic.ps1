@@ -42,6 +42,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
             "Hyper-heuristic page marker missing for reinforcement-learning-great-deluge-hh-ozcan-misir-ochoa-burke-2010: {0}" -f
             $marker)
     }
-}
+} # Finish checking this marker before advancing the required list.
 
 Write-Host "Hyper-heuristic scientific contract GREEN: reinforcement-learning-great-deluge-hh-ozcan-misir-ochoa-burke-2010" -ForegroundColor Green

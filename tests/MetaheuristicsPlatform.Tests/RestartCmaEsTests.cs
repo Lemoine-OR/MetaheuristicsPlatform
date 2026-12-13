@@ -14,11 +14,11 @@ public sealed class RestartCmaEsTests
     { // Set up the input and exercise the contract under test.
         var optimizer = new IpopCmaEsOptimizer();
 
-        Assert.Equal(
-            "ipop-cma-es-auger-hansen-2005",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "ipop-cma-es-auger-hansen-2005", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -30,11 +30,11 @@ public sealed class RestartCmaEsTests
     { // Set up the input and exercise the contract under test.
         var optimizer = new BipopCmaEsOptimizer();
 
-        Assert.Equal(
-            "bipop-cma-es-hansen-2009",
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "bipop-cma-es-hansen-2009", // Supply the expected value from the fixture's contract.
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
@@ -64,9 +64,9 @@ public sealed class RestartCmaEsTests
         // 4 + 8 + 16 offspring evaluations.
         Assert.Equal(28, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaximumIpopCmaEsRestarts",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumIpopCmaEsRestarts", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -94,9 +94,9 @@ public sealed class RestartCmaEsTests
         // budgets tie at 8, therefore the next run is large with lambda=16.
         Assert.Equal(32, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(4, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(
-            "MaximumBipopCmaEsRestarts",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaximumBipopCmaEsRestarts", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Theory] // Run the scenario for each supplied input case.
@@ -118,7 +118,7 @@ public sealed class RestartCmaEsTests
             bipop
                 ? new BipopCmaEsOptimizer().Optimize(
                     CreateSphere(3),
-                    parameters,
+                    parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
                     new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
@@ -126,7 +126,7 @@ public sealed class RestartCmaEsTests
                         TestContext.Current.CancellationToken)
                 : new IpopCmaEsOptimizer().Optimize(
                     CreateSphere(3),
-                    parameters,
+                    parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
                     new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
@@ -134,9 +134,9 @@ public sealed class RestartCmaEsTests
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(7, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
-        Assert.Equal(
-            "MaxEvaluations",
-            result.StopDecision.Criterion);
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            "MaxEvaluations", // Supply the expected value from the fixture's contract.
+            result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -192,17 +192,17 @@ public sealed class RestartCmaEsTests
                 -10.0,
                 10.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static double Sphere(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return sum;
     }

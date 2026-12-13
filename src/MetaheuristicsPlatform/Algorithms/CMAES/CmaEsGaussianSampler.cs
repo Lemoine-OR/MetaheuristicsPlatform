@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES;
 /// transform over the platform random source.
 /// </summary>
 internal sealed class CmaEsGaussianSampler
-{
+{ // Keep the implementation and owned state for CmaEsGaussianSampler within this type.
     private bool _hasSpare;
     private double _spare;
 
@@ -36,7 +36,7 @@ internal sealed class CmaEsGaussianSampler
             u2 < 0.0 ||
             u2 >= 1.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The random source returned an invalid uniform variate.");
         }
 
@@ -62,8 +62,8 @@ internal sealed class CmaEsGaussianSampler
         Span<double> destination)
     {
         for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.
-        {
+        { // Process the current item selected by the i index.
             destination[i] = Next(random);
-        }
+        } // Finish the current indexed update before advancing i.
     }
-}
+} // End the scope of the members that make up CmaEsGaussianSampler.

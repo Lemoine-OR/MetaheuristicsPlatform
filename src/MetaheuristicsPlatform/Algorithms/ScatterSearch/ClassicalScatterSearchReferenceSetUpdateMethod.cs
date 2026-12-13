@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 /// </summary>
 public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     IScatterSearchReferenceSetUpdateMethod<TSolution>
-{
+{ // Keep the implementation and owned state for ClassicalScatterSearchReferenceSetUpdateMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="duplicateDistanceTolerance">Distance tolerance used to identify duplicate solutions.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -19,7 +19,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         if (!double.IsFinite(duplicateDistanceTolerance) ||
             duplicateDistanceTolerance < 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(duplicateDistanceTolerance));
         }
 
@@ -46,7 +46,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         IScatterSearchDistance<TSolution> distance, // Distance component used to compare solutions.
         OptimizationSense sense, // Direction in which objective values are compared.
         ISolutionCloner<TSolution> solutionCloner) // Component used to retain independent solution snapshots.
-    {
+    { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(referenceSet);
         ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
         ArgumentNullException.ThrowIfNull(distance);
@@ -58,13 +58,13 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         if (qualityReferenceSetSize <= 0 ||
             qualityReferenceSetSize >= referenceSetSize)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(qualityReferenceSetSize));
         }
 
         if (population.Count < referenceSetSize)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "The diversified population is smaller than the requested RefSet.",
                 nameof(population));
         }
@@ -109,12 +109,12 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         if (referenceSet.Count < qualityReferenceSetSize)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The diversified population does not contain enough distinct solutions for the quality tier.");
         }
 
         while (referenceSet.Count < referenceSetSize)
-        {
+        { // Perform one pass while the loop condition still permits progress.
             ScatterSearchReferencePoint<TSolution>? selected =
                 null;
 
@@ -158,7 +158,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
             if (selected is null)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The diversified population does not contain enough distinct solutions to fill the RefSet diversity tier.");
             }
 
@@ -168,8 +168,8 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     solutionCloner));
 
             remaining.Remove(selected);
-        }
-    }
+        } // Return to the condition before attempting another pass.
+    } // End initialization after setting up the initial search state.
 
     /// <summary>Attempts to incorporate the candidate into the reference set.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
@@ -204,14 +204,14 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         int worstIndex = 0;
 
         for (int i = 1; i < referenceSet.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             if (sense.IsBetter(
                     referenceSet[worstIndex].Objective,
                     referenceSet[i].Objective))
             {
                 worstIndex = i;
             }
-        }
+        } // Finish the current indexed update before advancing i.
 
         if (!sense.IsBetter(
                 candidate.Objective,
@@ -292,7 +292,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         if (!double.IsFinite(value) ||
             value < 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Scatter Search distance functions must return a finite non-negative value.");
         }
 
@@ -312,4 +312,4 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         return 0;
     }
-}
+} // End the scope of the members that make up ClassicalScatterSearchReferenceSetUpdateMethod.

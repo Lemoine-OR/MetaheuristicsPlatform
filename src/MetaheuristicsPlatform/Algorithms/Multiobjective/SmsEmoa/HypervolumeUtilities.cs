@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa;
 internal static class HypervolumeUtilities
-{
+{ // Keep the implementation and owned state for HypervolumeUtilities within this type.
     public static double Contribution(
         IReadOnlyList<MoCandidate> front,
         int index,
@@ -23,23 +23,23 @@ internal static class HypervolumeUtilities
         double[][] normalized = new double[points.Count][];
         double[] reference = new double[dimensions];
         for (int i = 0; i < points.Count; i++)
-        {
+        { // Process the current item selected by the i index.
             normalized[i] = new double[dimensions];
             for (int objective = 0; objective < dimensions; objective++)
                 normalized[i][objective] =
                     MultiobjectiveToolkit.Normalize(points[i].Objectives[objective], senses[objective]);
-        }
+        } // Finish the current indexed update before advancing i.
         for (int objective = 0; objective < dimensions; objective++)
-        {
+        { // Process the current item selected by the objective index.
             double min = double.PositiveInfinity;
             double max = double.NegativeInfinity;
             for (int i = 0; i < normalized.Length; i++) // Visit each element of normalized in index order.
-            {
+            { // Process the current item selected by the i index.
                 min = Math.Min(min, normalized[i][objective]);
                 max = Math.Max(max, normalized[i][objective]);
-            }
+            } // Finish the current indexed update before advancing i.
             reference[objective] = max + Math.Max(1e-9, 0.1 * Math.Max(max - min, 1e-9));
-        }
+        } // Finish the current indexed update before advancing objective.
         return Recursive(normalized, reference, dimensions);
     }
     private static double Recursive(double[][] points, double[] reference, int dimensions)
@@ -54,23 +54,23 @@ internal static class HypervolumeUtilities
         double bound = reference[dimensions - 1];
         double[][] ordered = points.OrderBy(point => point[dimensions - 1]).ToArray();
         for (int i = ordered.Length - 1; i >= 0; i--)
-        {
+        { // Process the current item selected by the i index.
             double value = ordered[i][dimensions - 1];
             double height = bound - value;
             if (height > 0.0)
             {
                 double[][] slice = new double[i + 1][];
                 for (int row = 0; row <= i; row++)
-                {
+                { // Process the current item selected by the row index.
                     slice[row] = new double[dimensions - 1];
                     Array.Copy(ordered[row], slice[row], dimensions - 1);
-                }
+                } // Finish the current indexed update before advancing row.
                 double[] subReference = new double[dimensions - 1];
                 Array.Copy(reference, subReference, dimensions - 1);
                 volume += Recursive(slice, subReference, dimensions - 1) * height;
                 bound = value;
             }
-        }
+        } // Finish the current indexed update before advancing i.
         return volume;
     }
-}
+} // End the scope of the members that make up HypervolumeUtilities.

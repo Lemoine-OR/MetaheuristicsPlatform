@@ -73,9 +73,9 @@ public sealed class EvaluationPipelineInstrumentationTests
         Assert.True(snapshot.ImproveTicks >= 0);
         Assert.True(snapshot.EvaluateTicks >= 0);
         Assert.True(snapshot.FeedbackTicks >= 0);
-        Assert.Equal(
-            1,
-            metrics
+        Assert.Equal( // Compare the observed result with the value required by this scenario.
+            1, // Supply the expected value from the fixture's contract.
+            metrics // Read the observed result to compare against the expectation.
                 .GetTotalLatencyHistogram()
                 .TotalObservations);
     } // End the scenario after all assertions have been evaluated.

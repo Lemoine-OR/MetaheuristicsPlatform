@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
-)
+) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
@@ -12,16 +12,16 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         throw "Demon-Based Acceptance validation: missing '$Relative'."
     }
     return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8)
-}
+} # Return to the caller after decoding the requested file.
 
-function Require-Contains([string]$Relative,[string[]]$Markers) {
+function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reusable check for required text in an input file.
     $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
-    foreach($marker in $Markers) {
+    foreach($marker in $Markers) { # Visit each required marker and report it precisely if absent.
         if(-not $text.Contains($marker)) {
             throw "Demon-Based Acceptance validation: '$Relative' is missing '$marker'."
         }
-    }
-}
+    } # Finish checking this marker before advancing the required list.
+} # Return successfully once every required marker has been checked.
 
 $version=(Read-Utf8 "version.json")|ConvertFrom-Json
 if([version]([string]$version.version) -lt [version]"0.36.0") {
@@ -29,46 +29,46 @@ if([version]([string]$version.version) -lt [version]"0.36.0") {
 }
 
 Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonAcceptanceReferences.cs" @(
-    "Creutz1983",
-    "Talbi2009",
-    "WoodDowns1998",
-    "ZimmermannSalamon1992"
-)
+    "Creutz1983", # Require this specific source or documentation marker in the checked file.
+    "Talbi2009", # Require this specific source or documentation marker in the checked file.
+    "WoodDowns1998", # Require this specific source or documentation marker in the checked file.
+    "ZimmermannSalamon1992" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonAcceptancePolicy.cs" @(
-    "energyChange <= Credit",
-    "Credit - energyChange",
-    "ComputeEnergyChange",
-    "Math.Max(0.0, next)"
-)
+    "energyChange <= Credit", # Require this specific source or documentation marker in the checked file.
+    "Credit - energyChange", # Require this specific source or documentation marker in the checked file.
+    "ComputeEnergyChange", # Require this specific source or documentation marker in the checked file.
+    "Math.Max(0.0, next)" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonBasedAcceptanceOptimizer.cs" @(
-    "demon-based-acceptance-talbi-2009",
-    "DemonAcceptanceReferences.Creutz1983",
-    "DemonAcceptanceReferences.Talbi2009",
-    "TrajectoryStepEvaluationAccounting.RegisterVisitedStep",
-    "policy.CompleteTransition"
-)
+    "demon-based-acceptance-talbi-2009", # Require this specific source or documentation marker in the checked file.
+    "DemonAcceptanceReferences.Creutz1983", # Require this specific source or documentation marker in the checked file.
+    "DemonAcceptanceReferences.Talbi2009", # Require this specific source or documentation marker in the checked file.
+    "TrajectoryStepEvaluationAccounting.RegisterVisitedStep", # Require this specific source or documentation marker in the checked file.
+    "policy.CompleteTransition" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
-    "demon-based-acceptance-talbi-2009"
-)
+    "demon-based-acceptance-talbi-2009" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "tests\MetaheuristicsPlatform.Tests\DemonBasedAcceptanceTests.cs" @(
-    "AcceptedMovesPreserveMinimizationEnergyInvariant",
-    "AcceptedMovesPreserveMaximizationEnergyInvariant",
-    "MaximizationMirrorsDemonEnergyOrientation",
-    "ExactDeltaRejectionDoesNotApplyMove",
-    "StableIdAndCatalogExposeDemonBasedAcceptance"
-)
+    "AcceptedMovesPreserveMinimizationEnergyInvariant", # Require this specific source or documentation marker in the checked file.
+    "AcceptedMovesPreserveMaximizationEnergyInvariant", # Require this specific source or documentation marker in the checked file.
+    "MaximizationMirrorsDemonEnergyOrientation", # Require this specific source or documentation marker in the checked file.
+    "ExactDeltaRejectionDoesNotApplyMove", # Require this specific source or documentation marker in the checked file.
+    "StableIdAndCatalogExposeDemonBasedAcceptance" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 Require-Contains "docs\pages\algorithms\demon-based-acceptance-talbi-2009.md" @(
-    "conserved-credit controller",
-    "10.1103/PhysRevLett.50.1411",
-    "10.1002/9780470496916.ch2",
-    "Zimmermann",
-    "@subpage acceptance_based_trajectory_methods"
-)
+    "conserved-credit controller", # Require this specific source or documentation marker in the checked file.
+    "10.1103/PhysRevLett.50.1411", # Require the recorded publication DOI to remain present.
+    "10.1002/9780470496916.ch2", # Require the recorded publication DOI to remain present.
+    "Zimmermann", # Require this specific source or documentation marker in the checked file.
+    "@subpage acceptance_based_trajectory_methods" # Require this specific source or documentation marker in the checked file.
+) # Finish the markers required for this file before moving to the next check.
 
 $catalog=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json
 $demon=@($catalog.entries|Where-Object { [string]$_.id -eq "acceptance.demon.budget" })

@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
 /// Defines a finite-dimensional continuous box-constrained search space.
 /// </summary>
 public interface IBoundedContinuousSearchSpace
-{
+{ // Keep the implementation and owned state for IBoundedContinuousSearchSpace within this type.
     /// <summary>Gets the number of decision variables.</summary>
     int Dimension { get; } // Gets the number of decision variables.
 
@@ -24,4 +24,4 @@ public interface IBoundedContinuousSearchSpace
 
     /// <summary>Clamps a position component-wise to the box bounds.</summary>
     void Clamp(Span<double> position); // Clamps a position component-wise to the box bounds.
-}
+} // End the scope of the members that make up IBoundedContinuousSearchSpace.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Stopping;
 
 /// <summary>Stops when the target fitness has been reached.</summary>
 public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
-{
+{ // Keep the implementation and owned state for TargetFitnessStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="targetFitness">Inclusive objective threshold. Infinity is accepted and NaN is rejected.</param>
     /// <exception cref="ArgumentOutOfRangeException">The threshold is NaN.</exception>
@@ -29,12 +29,12 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
     /// <param name="sense">Optimization direction. Determines whether reaching the target requires a lower or higher objective.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when the state has a best solution and its objective reaches the target.
-    {
+    { // Keep the evaluation state and temporary results scoped to this call.
         bool reached = state.HasBestSolution &&
                        sense.IsTargetReached(state.BestFitness, TargetFitness);
 
         return reached
             ? StoppingDecision.Stop(Name, $"Target fitness ({TargetFitness:G17}) reached.")
             : StoppingDecision.Continue(Name);
-    }
-}
+    } // Finish this evaluation path before returning control to the caller.
+} // End the scope of the members that make up TargetFitnessStoppingCriterion.

@@ -14,7 +14,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests
     { // Set up the input and exercise the contract under test.
         var optimizer = new ImprovedHarmonySearchDifferentialMutationOptimizer();
         Assert.Equal("improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012", optimizer.Descriptor.Id);
-        Assert.Contains(
+        Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1155/2012/147950");
     } // End the scenario after all assertions have been evaluated.
@@ -59,10 +59,10 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests
         var random = new MetaheuristicsPlatform.Random.Xoshiro256StarStarRandomSource(456UL);
 
         for (int i = 0; i < 1000; i++)
-        {
+        { // Process the current item selected by the i index.
             double scaleFactor = 0.6 + (0.4 * random.NextDouble());
             Assert.InRange(scaleFactor, 0.6, 1.0);
-        }
+        } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -95,7 +95,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            Sphere);
+            Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem CreateLinear(
         OptimizationSense sense) =>
@@ -106,11 +106,11 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests
 
     private static double Sphere(ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-        {
+        { // Process the current item selected by the i index.
             sum += x[i] * x[i];
-        }
+        } // Finish the current indexed update before advancing i.
         return sum;
     }
 

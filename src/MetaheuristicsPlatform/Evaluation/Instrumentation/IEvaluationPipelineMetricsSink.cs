@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
 /// Optional sink for evaluation-pipeline performance measurements.
 /// </summary>
 public interface IEvaluationPipelineMetricsSink
-{
+{ // Keep the implementation and owned state for IEvaluationPipelineMetricsSink within this type.
     /// <summary>Records measurements associated with a completed evaluation.</summary>
     /// <param name="measurement">Measurements captured for one evaluation.</param>
     void RecordEvaluation( // Records measurements associated with a completed evaluation.
@@ -15,4 +15,4 @@ public interface IEvaluationPipelineMetricsSink
 
     /// <summary>Records a request that required new cached evaluation work.</summary>
     void RecordCacheMiss(); // Records a request that required new cached evaluation work.
-}
+} // End the scope of the members that make up IEvaluationPipelineMetricsSink.

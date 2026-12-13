@@ -12,11 +12,11 @@ public readonly record struct DeIterationState(
     DeMutationStrategy MutationStrategy, // Mutation strategy recorded for this iteration.
     DeCrossoverStrategy CrossoverStrategy, // Crossover strategy recorded for this iteration.
     int AcceptedTrials) // Number of differential evolution trials accepted by selection.
-{
+{ // Keep the implementation and owned state for DeIterationState within this type.
     /// <summary>Fraction of trials accepted in the recorded population, or zero when it is empty.</summary>
     public double AcceptanceRatio =>
         PopulationSize == 0
             ? 0.0
             : (double)AcceptedTrials /
               PopulationSize;
-}
+} // End the scope of the members that make up DeIterationState.

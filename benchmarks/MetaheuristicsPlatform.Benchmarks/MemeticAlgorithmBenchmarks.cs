@@ -54,9 +54,9 @@ public class MemeticAlgorithmBenchmarks
                 _mutation);
 
         return optimizer.Optimize(
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             _gaParameters,
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }
@@ -75,9 +75,9 @@ public class MemeticAlgorithmBenchmarks
                 new LamarckianMemeticLearningPolicy());
 
         return optimizer.Optimize(
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             _memeticParameters,
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }
@@ -96,9 +96,9 @@ public class MemeticAlgorithmBenchmarks
                 new LamarckianMemeticLearningPolicy());
 
         return optimizer.Optimize(
-            _problem,
+            _problem, // Supply the objective, search space, and optimization sense for this run.
             _memeticParameters,
-            _cloner,
+            _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }

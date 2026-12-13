@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class HajekLogarithmicCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
-{
+{ // Keep the implementation and owned state for HajekLogarithmicCoolingSchedule within this type.
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         SimulatedAnnealingCoolingScheduleIds.Hajek1988;
@@ -35,4 +35,4 @@ public sealed class HajekLogarithmicCoolingSchedule :
             Math.Log(2.0) /
             denominator;
     }
-}
+} // End the scope of the members that make up HajekLogarithmicCoolingSchedule.

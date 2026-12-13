@@ -13,7 +13,7 @@ internal enum RestartCmaEsStrategy
 }
 
 internal static class RestartCmaEsKernel
-{
+{ // Keep the implementation and owned state for RestartCmaEsKernel within this type.
     private readonly record struct RunPlan(
         int RestartIndex,
         RestartCmaEsRegime Regime,
@@ -39,7 +39,7 @@ internal static class RestartCmaEsKernel
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
@@ -62,7 +62,7 @@ internal static class RestartCmaEsKernel
 
         if (dimension <= 0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Restart CMA-ES requires a positive search-space dimension.");
         }
 
@@ -94,7 +94,7 @@ internal static class RestartCmaEsKernel
                 stoppingCriterion,
                 options,
                 callback,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long largeBudget = 0;
         long smallBudget = 0;
@@ -137,7 +137,7 @@ internal static class RestartCmaEsKernel
         context.Start(initialState);
 
         for (int run = 0; run < totalRuns; run++)
-        {
+        { // Process the current item selected by the run index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             RunPlan plan;
@@ -236,7 +236,7 @@ internal static class RestartCmaEsKernel
                     plan,
                     largeBudget,
                     smallBudget,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             lastPlan = plan;
             lastOutcome = outcome;
@@ -284,7 +284,7 @@ internal static class RestartCmaEsKernel
                     outcome.StopDecision,
                     finalState);
             }
-        }
+        } // Finish the current indexed update before advancing run.
 
         string criterion =
             strategy == RestartCmaEsStrategy.Ipop
@@ -318,7 +318,7 @@ internal static class RestartCmaEsKernel
                 criterion,
                 message),
             completedState);
-    }
+    } // End the run after its result or stopping path has been resolved.
 
     private static RunOutcome RunOne(
         OptimizationContext<double[]> context,
@@ -346,11 +346,11 @@ internal static class RestartCmaEsKernel
         double squaredWeightSum = 0.0;
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
-        {
+        { // Process the current item selected by the i index.
             squaredWeightSum +=
                 weights[i] *
                 weights[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         double muEffective =
             1.0 /
@@ -422,11 +422,11 @@ internal static class RestartCmaEsKernel
             new double[dimension];
 
         for (int i = 0; i < dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             covariance[(i * dimension) + i] = 1.0;
             eigenvectors[(i * dimension) + i] = 1.0;
             axisScales[i] = 1.0;
-        }
+        } // Finish the current indexed update before advancing i.
 
         double conditionNumber = 1.0;
 
@@ -443,7 +443,7 @@ internal static class RestartCmaEsKernel
             new int[lambda];
 
         for (int k = 0; k < lambda; k++)
-        {
+        { // Process the current item selected by the k index.
             population[k] =
                 new double[dimension];
 
@@ -451,7 +451,7 @@ internal static class RestartCmaEsKernel
                 new double[dimension];
 
             order[k] = k;
-        }
+        } // Finish the current indexed update before advancing k.
 
         double[] z =
             new double[dimension];
@@ -474,7 +474,7 @@ internal static class RestartCmaEsKernel
         for (int generation = 1;
              generation <= parameters.MaximumGenerationsPerRestart;
              generation++)
-        {
+        { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double[] oldMean =
@@ -484,7 +484,7 @@ internal static class RestartCmaEsKernel
                 null;
 
             for (int k = 0; k < lambda; k++)
-            {
+            { // Process the current item selected by the k index.
                 gaussian.Fill(
                     context.Random,
                     z);
@@ -499,11 +499,11 @@ internal static class RestartCmaEsKernel
                     population[k];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     candidate[i] =
                         oldMean[i] +
                         (sigma * transformed[i]);
-                }
+                } // Finish the current indexed update before advancing i.
 
                 continuousProblem.SearchSpace.Clamp(
                     candidate.AsSpan());
@@ -512,12 +512,12 @@ internal static class RestartCmaEsKernel
                     normalizedSteps[k];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     step[i] =
                         (candidate[i] -
                          oldMean[i]) /
                         sigma;
-                }
+                } // Finish the current indexed update before advancing i.
 
                 RestartCmaEsState state =
                     new(
@@ -533,13 +533,13 @@ internal static class RestartCmaEsKernel
                         GenerationBestFitness: generationBest);
 
                 double objective =
-                    context.Evaluate(
-                        candidate,
-                        state);
+                    context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                        candidate, // Evaluate the proposed candidate through the run's accounting context.
+                        state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (!double.IsFinite(objective))
                 {
-                    throw new InvalidOperationException(
+                    throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "Restart CMA-ES requires finite objective values.");
                 }
 
@@ -572,7 +572,7 @@ internal static class RestartCmaEsKernel
                             LastSigma: sigma,
                             LastConditionNumber: conditionNumber);
                 }
-            }
+            } // Finish the current indexed update before advancing k.
 
             Array.Sort(
                 order,
@@ -588,7 +588,7 @@ internal static class RestartCmaEsKernel
                 mean.Length);
 
             for (int rank = 0; rank < mu; rank++)
-            {
+            { // Process the current item selected by the rank index.
                 int index =
                     order[rank];
 
@@ -599,20 +599,20 @@ internal static class RestartCmaEsKernel
                     population[index];
 
                 for (int i = 0; i < dimension; i++)
-                {
+                { // Process the current item selected by the i index.
                     mean[i] +=
                         weight *
                         candidate[i];
-                }
-            }
+                } // Finish the current indexed update before advancing i.
+            } // Finish the current indexed update before advancing rank.
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 deltaMean[i] =
                     (mean[i] -
                      oldMean[i]) /
                     sigma;
-            }
+            } // Finish the current indexed update before advancing i.
 
             CmaEsSymmetricEigenSolver.ApplyInverseSquareRoot(
                 eigenvectors,
@@ -627,13 +627,13 @@ internal static class RestartCmaEsKernel
                     muEffective);
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 pSigma[i] =
                     ((1.0 - cSigma) *
                      pSigma[i]) +
                     (sigmaPathScale *
                      whitenedDelta[i]);
-            }
+            } // Finish the current indexed update before advancing i.
 
             double pSigmaNorm =
                 EuclideanNorm(pSigma);
@@ -663,13 +663,13 @@ internal static class RestartCmaEsKernel
                     : 0.0;
 
             for (int i = 0; i < dimension; i++)
-            {
+            { // Process the current item selected by the i index.
                 pC[i] =
                     ((1.0 - cC) *
                      pC[i]) +
                     (covariancePathScale *
                      deltaMean[i]);
-            }
+            } // Finish the current indexed update before advancing i.
 
             double oldCovarianceFactor =
                 1.0 -
@@ -684,11 +684,11 @@ internal static class RestartCmaEsKernel
             for (int row = 0;
                  row < dimension;
                  row++)
-            {
+            { // Process the current item selected by the row index.
                 for (int column = 0;
                      column <= row;
                      column++)
-                {
+                { // Process the current item selected by the column index.
                     int rc =
                         (row * dimension) +
                         column;
@@ -707,7 +707,7 @@ internal static class RestartCmaEsKernel
                     for (int rank = 0;
                          rank < mu;
                          rank++)
-                    {
+                    { // Process the current item selected by the rank index.
                         int index =
                             order[rank];
 
@@ -718,7 +718,7 @@ internal static class RestartCmaEsKernel
                             weights[rank] *
                             step[row] *
                             step[column];
-                    }
+                    } // Finish the current indexed update before advancing rank.
 
                     updated +=
                         cMu *
@@ -726,7 +726,7 @@ internal static class RestartCmaEsKernel
 
                     if (!double.IsFinite(updated))
                     {
-                        throw new InvalidOperationException(
+                        throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "Restart CMA-ES covariance update became non-finite.");
                     }
 
@@ -737,8 +737,8 @@ internal static class RestartCmaEsKernel
                         (column * dimension) +
                         row] =
                         updated;
-                }
-            }
+                } // Finish the current indexed update before advancing column.
+            } // Finish the current indexed update before advancing row.
 
             sigma *=
                 Math.Exp(
@@ -749,7 +749,7 @@ internal static class RestartCmaEsKernel
             if (!double.IsFinite(sigma) ||
                 sigma <= 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Restart CMA-ES step-size adaptation produced an invalid sigma.");
             }
 
@@ -769,7 +769,7 @@ internal static class RestartCmaEsKernel
             if (!double.IsFinite(conditionNumber) ||
                 conditionNumber <= 0.0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Restart CMA-ES covariance condition estimate is invalid.");
             }
 
@@ -823,7 +823,7 @@ internal static class RestartCmaEsKernel
                         LastSigma: sigma,
                         LastConditionNumber: conditionNumber);
             }
-        }
+        } // Finish the current indexed update before advancing generation.
 
         return
             new RunOutcome(
@@ -854,7 +854,7 @@ internal static class RestartCmaEsKernel
         if (!double.IsFinite(resolved) ||
             resolved > int.MaxValue)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Restart CMA-ES population schedule exceeds Int32 capacity.");
         }
 
@@ -912,7 +912,7 @@ internal static class RestartCmaEsKernel
         {
             if (configured.Length != dimension)
             {
-                throw new ArgumentException(
+                throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "InitialMean dimension does not match the search space.",
                     nameof(configured));
             }
@@ -922,7 +922,7 @@ internal static class RestartCmaEsKernel
 
             if (!searchSpace.Contains(mean))
             {
-                throw new ArgumentOutOfRangeException(
+                throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(configured),
                     "InitialMean must belong to the bounded search space.");
             }
@@ -940,11 +940,11 @@ internal static class RestartCmaEsKernel
             searchSpace.UpperBounds;
 
         for (int i = 0; i < dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             center[i] =
                 0.5 *
                 (lower[i] + upper[i]);
-        }
+        } // Finish the current indexed update before advancing i.
 
         return center;
     }
@@ -952,7 +952,7 @@ internal static class RestartCmaEsKernel
     private static double[] SampleUniformMean(
         IBoundedContinuousSearchSpace searchSpace,
         MetaheuristicsPlatform.Random.IRandomSource random)
-    {
+    { // Draw the values required by the sampling operation.
         double[] mean =
             new double[searchSpace.Dimension];
 
@@ -963,15 +963,15 @@ internal static class RestartCmaEsKernel
             searchSpace.UpperBounds;
 
         for (int i = 0; i < mean.Length; i++) // Visit each element of mean in index order.
-        {
+        { // Process the current item selected by the i index.
             mean[i] =
                 lower[i] +
                 (random.NextDouble() *
                  (upper[i] - lower[i]));
-        }
+        } // Finish the current indexed update before advancing i.
 
         return mean;
-    }
+    } // End the sampling operation with the resulting value or output slots.
 
     private static double ResolveInitialStepSize(
         IBoundedContinuousSearchSpace searchSpace,
@@ -991,7 +991,7 @@ internal static class RestartCmaEsKernel
         double squaredWidthSum = 0.0;
 
         for (int i = 0; i < searchSpace.Dimension; i++)
-        {
+        { // Process the current item selected by the i index.
             double width =
                 upper[i] -
                 lower[i];
@@ -999,7 +999,7 @@ internal static class RestartCmaEsKernel
             squaredWidthSum +=
                 width *
                 width;
-        }
+        } // Finish the current indexed update before advancing i.
 
         double rmsWidth =
             Math.Sqrt(
@@ -1013,7 +1013,7 @@ internal static class RestartCmaEsKernel
         if (!double.IsFinite(sigma) ||
             sigma <= 0.0)
         {
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to derive a valid Restart CMA-ES initial step size.");
         }
 
@@ -1031,7 +1031,7 @@ internal static class RestartCmaEsKernel
         for (int rank = 0;
              rank < parentCount;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             double weight =
                 Math.Log(
                     parentCount + 0.5) -
@@ -1042,15 +1042,15 @@ internal static class RestartCmaEsKernel
 
             sum +=
                 weight;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         for (int rank = 0;
              rank < parentCount;
              rank++)
-        {
+        { // Process the current item selected by the rank index.
             weights[rank] /=
                 sum;
-        }
+        } // Finish the current indexed update before advancing rank.
 
         return weights;
     }
@@ -1061,11 +1061,11 @@ internal static class RestartCmaEsKernel
         double squared = 0.0;
 
         for (int i = 0; i < vector.Length; i++) // Visit each element of vector in index order.
-        {
+        { // Process the current item selected by the i index.
             squared +=
                 vector[i] *
                 vector[i];
-        }
+        } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(squared);
     }
@@ -1087,4 +1087,4 @@ internal static class RestartCmaEsKernel
 
         return 0;
     }
-}
+} // End the scope of the members that make up RestartCmaEsKernel.

@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// Mahdavi, Fesanghary and Damangir (2007).
 /// </summary>
 public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for ImprovedHarmonySearchParameters within this type.
     /// <summary>Gets the number of harmonies stored in Harmony Memory (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 5; // Gets the number of harmonies stored in Harmony Memory (HMS).
 
@@ -34,7 +34,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(HarmonyMemorySize),
                 HarmonyMemorySize,
                 "Harmony memory size must be positive.");
@@ -42,7 +42,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
 
         if (MaximumImprovisations <= 0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumImprovisations),
                 MaximumImprovisations,
                 "Maximum improvisations must be positive.");
@@ -63,14 +63,14 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         if (MinimumPitchAdjustmentRate >
             MaximumPitchAdjustmentRate)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "PAR_min must not exceed PAR_max.");
         }
 
         if (!double.IsFinite(MinimumPitchAdjustmentBandwidth) ||
             MinimumPitchAdjustmentBandwidth <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumPitchAdjustmentBandwidth),
                 MinimumPitchAdjustmentBandwidth,
                 "bw_min must be finite and strictly positive.");
@@ -79,7 +79,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         if (!double.IsFinite(MaximumPitchAdjustmentBandwidth) ||
             MaximumPitchAdjustmentBandwidth <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumPitchAdjustmentBandwidth),
                 MaximumPitchAdjustmentBandwidth,
                 "bw_max must be finite and strictly positive.");
@@ -88,7 +88,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         if (MinimumPitchAdjustmentBandwidth >
             MaximumPitchAdjustmentBandwidth)
         {
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "bw_min must not exceed bw_max.");
         }
     } // Return normally once the applicable validation checks have passed.
@@ -139,7 +139,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         if (generation < 1 ||
             generation > MaximumImprovisations)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation),
                 generation,
                 $"Generation must be in [1,{MaximumImprovisations}].");
@@ -154,10 +154,10 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
             value < 0.0 ||
             value > 1.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName,
                 value,
                 "Probability parameters must be finite and in [0,1].");
         }
     } // Return normally once the applicable validation checks have passed.
-}
+} // End the scope of the members that make up ImprovedHarmonySearchParameters.

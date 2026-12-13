@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 /// </summary>
 public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
     IMetaheuristic<TSolution,IteratedGreedyParameters>
-{
+{ // Keep the implementation and owned state for IteratedGreedyOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial;
     private readonly IIteratedGreedyDestruction<TSolution,TRemoved> _destruction;
     private readonly IIteratedGreedyConstruction<TSolution,TRemoved> _construction;
@@ -91,14 +91,14 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         Id = "iterated-greedy-ruiz-stutzle-2007",
         Name = "Iterated Greedy - Ruiz-Stützle",
         Acronym = "IG",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.Constructive,
         Mechanisms = MetaheuristicMechanism.Trajectory | MetaheuristicMechanism.Constructive,
         SearchSpaces =
             SearchSpaceKind.Binary | SearchSpaceKind.Integer | SearchSpaceKind.Permutation |
             SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References =
+        References = // Associate the descriptor with its existing scientific reference records.
         [
             IteratedGreedyReferences.RuizStutzle2007,
             IteratedGreedyReferences.StutzleRuiz2025
@@ -126,7 +126,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -140,7 +140,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long acceptedCandidates = 0;
         long rejectedCandidates = 0;
@@ -164,7 +164,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 context.Random);
 
         double currentObjective =
-            context.Evaluate(
+            context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                 current,
                 initialState);
 
@@ -176,7 +176,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     currentObjective,
                     context,
                     solutionCloner,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             localSearchInvocations++;
             acceptedLocalSearchMoves +=
@@ -221,7 +221,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
-        {
+        { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             long improvementCountBeforeIteration =
@@ -242,7 +242,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
 
             if (destructionSize <= 0)
             {
-                throw new InvalidOperationException(
+                throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "The Iterated Greedy destruction-size policy returned a non-positive size.");
             }
 
@@ -261,7 +261,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 in removed,
                 problem,
                 context.Random,
-                cancellationToken);
+                cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             _construction.Reconstruct(
                 ref candidate,
@@ -282,9 +282,9 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     acceptedLocalSearchMoves);
 
             double candidateObjective =
-                context.Evaluate(
-                    candidate,
-                    state);
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
+                    candidate, // Evaluate the proposed candidate through the run's accounting context.
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             // Audit fix v0.38.0: stopping criteria now receive the objective of the
             // complete reconstructed candidate that has just been evaluated.
@@ -314,7 +314,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                         candidateObjective,
                         context,
                         solutionCloner,
-                        cancellationToken);
+                        cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 localSearchInvocations++;
                 acceptedLocalSearchMoves +=
@@ -399,7 +399,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
-        }
+        } // Finish the current indexed update before advancing iteration.
 
         state =
             CreateState(
@@ -417,8 +417,8 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             StoppingDecision.Stop(
                 "MaximumIteratedGreedyIterations",
                 "The configured Iterated Greedy cycle limit was reached."),
-            state);
-    }
+            state); // Supply the algorithm's state snapshot for this lifecycle operation.
+    } // End the run after its result or stopping path has been resolved.
 
     private static IteratedGreedyState CreateState(
         int iterationsCompleted,
@@ -440,4 +440,4 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             rejectedCandidates,
             localSearchInvocations,
             acceptedLocalSearchMoves);
-}
+} // End the scope of the members that make up IteratedGreedyOptimizer.

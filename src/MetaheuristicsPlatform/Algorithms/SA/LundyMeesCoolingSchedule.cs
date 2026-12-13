@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// </remarks>
 public sealed class LundyMeesCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
-{
+{ // Keep the implementation and owned state for LundyMeesCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="beta">Coefficient controlling the temperature decrement in Lundy–Mees cooling.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -21,7 +21,7 @@ public sealed class LundyMeesCoolingSchedule :
         if (!double.IsFinite(beta) ||
             beta <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(beta));
         }
 
@@ -47,7 +47,7 @@ public sealed class LundyMeesCoolingSchedule :
         if (!double.IsFinite(temperature) ||
             temperature <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context));
         }
 
@@ -57,4 +57,4 @@ public sealed class LundyMeesCoolingSchedule :
              Beta *
              temperature);
     }
-}
+} // End the scope of the members that make up LundyMeesCoolingSchedule.

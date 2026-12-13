@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 
 /// <summary>Uses a constant short-term tabu tenure.</summary>
 public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
-{
+{ // Keep the implementation and owned state for FixedTabuTenurePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="tenure">Number of iterations for which the policy registers a restriction.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -32,4 +32,4 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         return Tenure;
     }
-}
+} // End the scope of the members that make up FixedTabuTenurePolicy.

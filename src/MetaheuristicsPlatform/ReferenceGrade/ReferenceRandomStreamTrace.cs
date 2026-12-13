@@ -15,7 +15,7 @@ public sealed record ReferenceRandomStreamEntry(
 
 /// <summary>Records the derivation of named random streams from a common seed.</summary>
 public sealed class ReferenceRandomStreamTrace // Records the derivation of named random streams from a common seed.
-{
+{ // Keep the implementation and owned state for ReferenceRandomStreamTrace within this type.
     private readonly List<ReferenceRandomStreamEntry> _entries = new();
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -39,13 +39,13 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
         int ordinal = 0) // The occurrence or slot index within that stream.
     {
         if (string.IsNullOrWhiteSpace(streamName))
-            throw new ArgumentException(
+            throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Random stream name must not be empty.",
                 nameof(streamName));
         if (ordinal < 0)
             throw new ArgumentOutOfRangeException(nameof(ordinal));
         if (_entries.Any(x => x.StreamName == streamName && x.Ordinal == ordinal))
-            throw new InvalidOperationException(
+            throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The same named random stream ordinal cannot be registered twice.");
 
         byte[] nameBytes = Encoding.UTF8.GetBytes(streamName.Trim());
@@ -59,4 +59,4 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
         _entries.Add(new ReferenceRandomStreamEntry(streamName.Trim(), ordinal, seed));
         return seed;
     }
-}
+} // End the scope of the members that make up ReferenceRandomStreamTrace.

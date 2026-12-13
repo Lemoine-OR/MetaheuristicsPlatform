@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constraints.StochasticRankingEs;
 /// <summary>Defines the settings passed to the Stochastic Ranking Es implementation.</summary>
 public sealed class StochasticRankingEsParameters : IMetaheuristicParameters
-{
+{ // Keep the implementation and owned state for StochasticRankingEsParameters within this type.
  /// <summary>Gets the configured mu for the search.</summary>
  /// <remarks>The property initializer supplies <c>20</c>.</remarks>
  public int Mu { get; init; }=20; // Gets the configured mu for the search.
@@ -22,4 +22,4 @@ public sealed class StochasticRankingEsParameters : IMetaheuristicParameters
          public double MinimumSigma { get; init; }=1e-5; // Lower bound used by mutation-scale adaptation.
  /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
  public void Validate(){if(Mu<2)throw new ArgumentOutOfRangeException(nameof(Mu));if(Lambda<Mu)throw new ArgumentOutOfRangeException(nameof(Lambda));if(MaximumGenerations<=0)throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));if(!double.IsFinite(ProbabilityObjective)||ProbabilityObjective<0.0||ProbabilityObjective>1.0)throw new ArgumentOutOfRangeException(nameof(ProbabilityObjective));if(!double.IsFinite(InitialSigma)||InitialSigma<=0.0)throw new ArgumentOutOfRangeException(nameof(InitialSigma));if(!double.IsFinite(SigmaDecay)||SigmaDecay<=0.0||SigmaDecay>1.0)throw new ArgumentOutOfRangeException(nameof(SigmaDecay));if(!double.IsFinite(MinimumSigma)||MinimumSigma<=0.0)throw new ArgumentOutOfRangeException(nameof(MinimumSigma));} // Keep parameter checks at the configuration boundary.
-}
+} // End the scope of the members that make up StochasticRankingEsParameters.

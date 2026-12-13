@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Random;
 /// Creates Xoshiro256** random sources.
 /// </summary>
 public sealed class Xoshiro256StarStarRandomSourceFactory : IRandomSourceFactory
-{
+{ // Keep the implementation and owned state for Xoshiro256StarStarRandomSourceFactory within this type.
     private Xoshiro256StarStarRandomSourceFactory()
     { // Establish the initial state of Xoshiro256StarStarRandomSourceFactory.
     } // Complete Xoshiro256StarStarRandomSourceFactory construction after its initialization steps.
@@ -17,4 +17,4 @@ public sealed class Xoshiro256StarStarRandomSourceFactory : IRandomSourceFactory
 
     /// <inheritdoc />
     public IRandomSource Create(ulong seed) => new Xoshiro256StarStarRandomSource(seed);
-}
+} // End the scope of the members that make up Xoshiro256StarStarRandomSourceFactory.

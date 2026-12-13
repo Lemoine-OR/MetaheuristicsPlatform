@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// This intentionally does not add the later Extended-GDA hill-climbing disjunct.
 /// </remarks>
 public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
-{
+{ // Keep the implementation and owned state for GreatDelugeAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialWaterLevel">Acceptance level used before the first update.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
@@ -64,4 +64,4 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
             _ => throw new ArgumentOutOfRangeException(nameof(context))
         };
     }
-}
+} // End the scope of the members that make up GreatDelugeAcceptancePolicy.

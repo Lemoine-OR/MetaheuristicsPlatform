@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// population algorithms. The public GA runs with no extension.
 /// </summary>
 internal interface IGeneticAlgorithmExecutionExtension<TSolution>
-{
+{ // Keep the implementation and owned state for IGeneticAlgorithmExecutionExtension within this type.
     /// <summary>Maps canonical GA execution counters to the algorithm-specific callback state.</summary>
     object CreateAlgorithmState(in GeneticAlgorithmState state); // Maps canonical GA execution counters to the algorithm-specific callback state.
 
@@ -25,4 +25,4 @@ internal interface IGeneticAlgorithmExecutionExtension<TSolution>
 
     /// <summary>Receives the final global-improvement outcome of a completed generation.</summary>
     void CompleteGeneration(bool improvedGlobalBest); // Receives the final global-improvement outcome of a completed generation.
-}
+} // End the scope of the members that make up IGeneticAlgorithmExecutionExtension.

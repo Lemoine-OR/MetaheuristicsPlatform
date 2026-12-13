@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 /// </summary>
 public sealed class GraspOptimizer<TSolution> :
     IMetaheuristic<TSolution, GraspParameters>
-{
+{ // Keep the implementation and owned state for GraspOptimizer within this type.
     private readonly IGraspConstructionProcedure<TSolution> _construction;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
@@ -34,11 +34,11 @@ public sealed class GraspOptimizer<TSolution> :
         Id = "grasp-feo-resende-1995",
         Name = "GRASP - Feo-Resende",
         Acronym = "GRASP",
-        SolutionModel = MetaheuristicSolutionModel.SingleSolution,
+        SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families =
             MetaheuristicFamily.Constructive |
             MetaheuristicFamily.LocalSearch,
-        Mechanisms =
+        Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Constructive |
             MetaheuristicMechanism.Neighborhood,
         SearchSpaces =
@@ -49,7 +49,7 @@ public sealed class GraspOptimizer<TSolution> :
             SearchSpaceKind.Mixed |
             SearchSpaceKind.Continuous,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
-        References =
+        References = // Associate the descriptor with its existing scientific reference records.
         [
             GraspReferences.FeoResende1989,
             GraspReferences.FeoResende1995
@@ -68,7 +68,7 @@ public sealed class GraspOptimizer<TSolution> :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -83,7 +83,7 @@ public sealed class GraspOptimizer<TSolution> :
             stoppingCriterion,
             options,
             callback,
-            cancellationToken);
+            cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new GraspState(
             OuterIterationsCompleted: 0,
@@ -92,7 +92,7 @@ public sealed class GraspOptimizer<TSolution> :
             AcceptedLocalMoves: 0,
             Alpha: parameters.Alpha);
 
-        context.Start(state);
+        context.Start(state); // Publish the initial state before advancing the search.
 
         long totalConstructionSteps = 0;
         long totalGreedyScoreEvaluations = 0;
@@ -101,7 +101,7 @@ public sealed class GraspOptimizer<TSolution> :
         for (int outerIteration = 1;
              outerIteration <= parameters.MaximumIterations;
              outerIteration++)
-        {
+        { // Process the current item selected by the outerIteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             GraspConstructionResult<TSolution> constructionResult =
@@ -110,7 +110,7 @@ public sealed class GraspOptimizer<TSolution> :
                     context.Random,
                     parameters.Alpha,
                     parameters.MaximumConstructionSteps,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             totalConstructionSteps +=
                 constructionResult.ConstructionSteps;
@@ -128,9 +128,9 @@ public sealed class GraspOptimizer<TSolution> :
                 constructionResult.Solution;
 
             double fitness =
-                context.Evaluate(
+                context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     solution,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             StoppingDecision stop =
                 context.EvaluateStopping(state);
@@ -146,7 +146,7 @@ public sealed class GraspOptimizer<TSolution> :
                     fitness,
                     context,
                     solutionCloner,
-                    cancellationToken);
+                    cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             totalAcceptedLocalMoves +=
                 localResult.AcceptedMoves;
@@ -162,7 +162,7 @@ public sealed class GraspOptimizer<TSolution> :
             {
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     localResult.StoppingDecision,
-                    state);
+                    state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
             context.CompleteIteration(
@@ -176,7 +176,7 @@ public sealed class GraspOptimizer<TSolution> :
             {
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
-        }
+        } // Finish the current indexed update before advancing outerIteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
@@ -188,8 +188,8 @@ public sealed class GraspOptimizer<TSolution> :
                 totalGreedyScoreEvaluations,
                 totalAcceptedLocalMoves,
                 parameters.Alpha));
-    }
-}
+    } // End the run after its result or stopping path has been resolved.
+} // End the scope of the members that make up GraspOptimizer.
 
 /// <summary>Observable GRASP state for callbacks and custom stopping criteria.</summary>
 public readonly record struct GraspState(
